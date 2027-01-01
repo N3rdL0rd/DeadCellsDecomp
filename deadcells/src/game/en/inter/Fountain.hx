@@ -304,7 +304,7 @@ class Fountain extends en.Interactive {
             flag = true;
         }
         if (!flag && !(0.0 < this._level.game.hero._level.game.data.heroInfection)) {
-            var text: String = Lang.t.get("Je n'en ai pas besoin.",null);
+            var text: String = Lang.t._("Je n'en ai pas besoin.");
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
@@ -327,7 +327,7 @@ class Fountain extends en.Interactive {
             var l: tool.EntityLight = super.createConfLight("FountainEmpty");
             l.offX = -96.0;
         } else {
-            by.popError(Lang.t.get("La fontaine est vide",null), null);
+            by.popError(Lang.t._("La fontaine est vide"), null);
         }
     }
 
@@ -358,7 +358,7 @@ class Fountain extends en.Interactive {
         }
         if (flag) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Utiliser",null), null, null);
+            e.addActivate(Lang.t._("Utiliser"), null, null);
         }
     }
 

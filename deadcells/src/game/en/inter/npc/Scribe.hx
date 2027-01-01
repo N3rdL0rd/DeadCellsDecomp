@@ -53,7 +53,7 @@ class Scribe extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var text: String = Lang.t.get("Encore mort ?",null);
+            var text: String = Lang.t._("Encore mort ?");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -70,11 +70,11 @@ class Scribe extends en.inter.Npc {
             }
         } else {
             var str: String = switch (Std.random(4)) {
-                case 0: Lang.t.get("Vous avez été lamentable.",null);
-                case 1: Lang.t.get("J'ai noté vos \"exploits\". Enfin si on peut appeler ça comme ça.",null);
-                case 2: Lang.t.get("Vous revoila. Evidemment.",null);
-                case 3: Lang.t.get("Encore mort ?",null);
-                default: Lang.t.get("Vous mourez de plus en plus vite à ce que je vois.",null);
+                case 0: Lang.t._("Vous avez été lamentable.");
+                case 1: Lang.t._("J'ai noté vos \"exploits\". Enfin si on peut appeler ça comme ça.");
+                case 2: Lang.t._("Vous revoila. Evidemment.");
+                case 3: Lang.t._("Encore mort ?");
+                default: Lang.t._("Vous mourez de plus en plus vite à ce que je vois.");
             }
             if (this.life > 0 && !this.destroyed) {
                 super.say(str, null, null, null);

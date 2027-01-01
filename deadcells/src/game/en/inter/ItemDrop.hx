@@ -942,14 +942,14 @@ class ItemDrop extends en.Interactive {
                 tooltip.title(str);
                 tooltip.text(this.item.getGameplayDesc(null), null, null);
                 if (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") {
-                    tooltip.takeAndSell(Lang.t.get("Ramasser",null), Lang.t.get("Recycler ({::v::@GO}{iconCoin@img})",{ _v: this.item.getSellValue(null) }));
+                    tooltip.takeAndSell(Lang.t._("Ramasser"), Lang.t._("Recycler ({::v::@GO}{iconCoin@img})",{ v: this.item.getSellValue(null) }));
                 } else {
-                    tooltip.activate(Lang.t.get("Ramasser",null), null, this.longPressPickup);
+                    tooltip.activate(Lang.t._("Ramasser"), null, this.longPressPickup);
                 }
             }
         } else {
-            tooltip.title(Lang.t.get("Artefact inconnu",null));
-            tooltip.activate(Lang.t.get("Ramasser",null), null, null);
+            tooltip.title(Lang.t._("Artefact inconnu"));
+            tooltip.activate(Lang.t._("Ramasser"), null, null);
         }
     }
 
@@ -1727,7 +1727,7 @@ class ItemDrop extends en.Interactive {
         } else {
             if (lp == this.longPressPickup) {
                 if (!this.item.isUsefulFor(by)) {
-                    super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
+                    super.popError(Lang.t._("Pas utile pour l'instant"), null);
                 } else {
                     this.removeLargeTip(true);
                     if (this.item.getKindId() == "TridentMapQuarter") {
@@ -1771,7 +1771,7 @@ class ItemDrop extends en.Interactive {
             by.onItemRecycling(this.item);
             super.destroy();
         } else {
-            super.popError(Lang.t.get("Impossible de vendre cet objet.",null), null);
+            super.popError(Lang.t._("Impossible de vendre cet objet."), null);
         }
     }
 

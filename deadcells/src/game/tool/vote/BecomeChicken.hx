@@ -12,7 +12,7 @@ class BecomeChicken extends tool.TwitchVote {
         this.longVoteLabels = true;
         super.set_keepDisplayNames(true);
         super.setForcedInitS(99999.0);
-        super.setDesc(Lang.t.get("Voulez-vous être le Poulet sur ce niveau ?",null));
+        super.setDesc(Lang.t._("Voulez-vous être le Poulet sur ce niveau ?"));
         super.addVoteOption("pickme", null, null);
         super.addAlias("pick", "pickme");
         super.addAlias("me", "pickme");
@@ -20,9 +20,9 @@ class BecomeChicken extends tool.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("Voulez-vous être le Poulet sur le niveau \"::level::\" ?",{ _level: Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null) }));
+        super.send(Lang.t._("Voulez-vous être le Poulet sur le niveau \"::level::\" ?",{ level: Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null) }));
         if (this.firstVoter != null) {
-            super.send(Lang.t.get("::user:: s'est proposé(e) en premier !",{ _user: "@" + this.firstVoter }));
+            super.send(Lang.t._("::user:: s'est proposé(e) en premier !",{ user: "@" + this.firstVoter }));
         }
         super.sendChoices();
         super.setExpireS(20.0);
@@ -44,7 +44,7 @@ class BecomeChicken extends tool.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
-            var text: String = (numVoter == 1 ? Lang.t.get("::num:: personne en lice !",{ _num: numVoter }) : Lang.t.get("::num:: personnes en lice !",{ _num: numVoter }));
+            var text: String = (numVoter == 1 ? Lang.t._("::num:: personne en lice !",{ num: numVoter }) : Lang.t._("::num:: personnes en lice !",{ num: numVoter }));
             this.votes[0].label = text;
             super.onResize();
             this.prevNumVoter = numVoter;
@@ -65,9 +65,9 @@ class BecomeChicken extends tool.TwitchVote {
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];
             var displayName: String = (this.userDisplayNames != null && this.userDisplayNames.exists(u) ? this.userDisplayNames.get(u) : "@" + u);
-            super.send(Lang.t.get("Le Poulet est ::user:: !",{ _user: displayName }));
-            super.send(Lang.t.get("::user:: est le Poulet ! Il peut taper \"::cmdYes::\" pour utiliser 1 charge de potion de soin, \"::cmdNo::\" pour refuser une demande de soin ou \"::cmdResign::\" pour abandonner ce rôle. Enfin, il peut entrer \"@::player:: votre message\" pour faire parler le Poulet en jeu !",{ _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal", _cmdResign: "resign", _user: displayName, _player: pr.Game.ME.twitch.playerUser }));
-            pr.Game.ME.log.twitch(Lang.t.get("Le Poulet est ::user:: !",{ _user: displayName }), null, null, Assets.getItem("Flask1"));
+            super.send(Lang.t._("Le Poulet est ::user:: !",{ user: displayName }));
+            super.send(Lang.t._("::user:: est le Poulet ! Il peut taper \"::cmdYes::\" pour utiliser 1 charge de potion de soin, \"::cmdNo::\" pour refuser une demande de soin ou \"::cmdResign::\" pour abandonner ce rôle. Enfin, il peut entrer \"@::player:: votre message\" pour faire parler le Poulet en jeu !",{ cmdYes: ["heal", "potion", "life"].join("\", \""), cmdNo: "noheal", cmdResign: "resign", user: displayName, player: pr.Game.ME.twitch.playerUser }));
+            pr.Game.ME.log.twitch(Lang.t._("Le Poulet est ::user:: !",{ user: displayName }), null, null, Assets.getItem("Flask1"));
             (new en.tpet.CaptainChicken(pr.Game.ME.curLevel, pr.Game.ME.hero, u, displayName)).init();
             pr.Game.ME.hero.mainSkillsManager.updateHealingTimers();
         }

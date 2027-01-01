@@ -12,7 +12,7 @@ class ChooseTalismanAffix extends tool.TwitchVote {
         this.type = type;
         this.showPct = false;
         this.longVoteLabels = true;
-        super.setDesc(Lang.t.get("Amélioration permanente du joueur :",null));
+        super.setDesc(Lang.t._("Amélioration permanente du joueur :"));
         this.affixes = ([] : Array<Rows.AffixRow2>);
         var talisman: tool.InventItem = pr.Game.ME.hero.inventory.getTalisman();
         var i: Int;
@@ -78,9 +78,9 @@ class ChooseTalismanAffix extends tool.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("QUEL SERA LE PROCHAIN BONUS PERMANENT ACCORDÉ AU JOUEUR ?",null));
+        super.send(Lang.t._("QUEL SERA LE PROCHAIN BONUS PERMANENT ACCORDÉ AU JOUEUR ?"));
         if (this.firstVoter != null) {
-            super.send(Lang.t.get("@::user:: a voté en premier.",{ _user: this.firstVoter }));
+            super.send(Lang.t._("@::user:: a voté en premier.",{ user: this.firstVoter }));
         }
         super.sendChoices();
         super.setExpireS(20.0);
@@ -110,7 +110,7 @@ class ChooseTalismanAffix extends tool.TwitchVote {
         var a: Rows.AffixRow2 = this.affixes[result - 1];
         var talisman: tool.InventItem = pr.Game.ME.hero.inventory.getTalisman();
         talisman.addAffix(a.id, true);
-        pr.Game.ME.log.twitch(talisman.getAffixDesc(a.id), Lang.t.get("Votre talisman a été amélioré :",null), 11255493, Assets.getItem("TwitchTalisman"));
+        pr.Game.ME.log.twitch(talisman.getAffixDesc(a.id), Lang.t._("Votre talisman a été amélioré :"), 11255493, Assets.getItem("TwitchTalisman"));
         pr.Game.ME.hero.onEquipedItemsChange(true);
     }
 }

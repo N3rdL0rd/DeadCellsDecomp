@@ -69,7 +69,7 @@ class ShopCategory extends en.Interactive {
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
-                return Lang.t.get("Aléatoire",null);
+                return Lang.t._("Aléatoire");
             }
             var roomAt2: Room;
             if (this._level == null) {
@@ -81,11 +81,11 @@ class ShopCategory extends en.Interactive {
             var enumIndex: Int = Type.enumIndex(roomAt2.merchant.type);
             switch (enumIndex) {
                 case 0, 2, 4:
-                    return Lang.t.get("Aléatoire",null);
+                    return Lang.t._("Aléatoire");
                 case 1:
-                    return Lang.t.get("Capacités aléatoires",null);
+                    return Lang.t._("Capacités aléatoires");
                 case 3:
-                    return Lang.t.get("Armes aléatoires",null);
+                    return Lang.t._("Armes aléatoires");
                 default:
                     return Lang.getTierName(this.cat);
             }
@@ -479,7 +479,7 @@ class ShopCategory extends en.Interactive {
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
-                cat = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                cat = Lang.t._("Obtenir des équipements aléatoires (Choix définitif).");
             } else {
                 var roomAt2: Room;
                 if (this._level == null) {
@@ -492,18 +492,18 @@ class ShopCategory extends en.Interactive {
                 enumIndex = Type.enumIndex(roomAt2.merchant.type);
                 switch (enumIndex) {
                     case 0, 2, 4:
-                        cat = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                        cat = Lang.t._("Obtenir des équipements aléatoires (Choix définitif).");
                     case 1:
-                        cat = Lang.t.get("Obtenir des Capacités aléatoires (Choix définitif).",null);
+                        cat = Lang.t._("Obtenir des Capacités aléatoires (Choix définitif).");
                     case 3:
-                        cat = Lang.t.get("Obtenir des Armes aléatoires (Choix définitif)",null);
+                        cat = Lang.t._("Obtenir des Armes aléatoires (Choix définitif)");
                 }
             }
             e.text(cat, null, null);
         } else {
-            e.text(Lang.t.get("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ _c: this.getCategoryName() }), null, null);
+            e.text(Lang.t._("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ c: this.getCategoryName() }), null, null);
         }
-        e.activate(Lang.t.get("Sélectionner",null), null, null);
+        e.activate(Lang.t._("Sélectionner"), null, null);
     }
 
     public override function postUpdate(): Void {

@@ -38,7 +38,7 @@ class HeroDeathContinue extends HeroDeathBase {
 
     public function continueScreen(): Void {
         if (this.gameOver != null) {
-            new Confirmation(this.gameOver, ((Lang.t.get("U29_CONTINUE_CONFIRMATION",null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t.get("U29_CONTINUE_CONFIRMATION_DESC",null)), () -> this.continueGame(), () -> this.endGame(), null, null, null);
+            new Confirmation(this.gameOver, ((Lang.t._("U29_CONTINUE_CONFIRMATION") : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t._("U29_CONTINUE_CONFIRMATION_DESC")), () -> this.continueGame(), () -> this.endGame(), null, null, null);
         }
     }
 

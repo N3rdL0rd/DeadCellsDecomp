@@ -248,7 +248,7 @@ class TwitchChest extends en.Interactive {
         }
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
         var gameLog: LogManager = this._level.game.log;
-        var text: String = Lang.t.get("La communauté est parvenue à ouvrir le coffre !",null);
+        var text: String = Lang.t._("La communauté est parvenue à ouvrir le coffre !");
         switch (this.items[0].kind) {
             case Weapon(id):
                 item = Assets.getItem(id);
@@ -807,7 +807,7 @@ class TwitchChest extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Tenter d'ouvrir le coffre",null), null, null);
+        e.addActivate(Lang.t._("Tenter d'ouvrir le coffre"), null, null);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {

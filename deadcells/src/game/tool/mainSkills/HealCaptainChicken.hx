@@ -38,19 +38,19 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             var cur = en.tpet.CaptainChicken.getCurrent();
             u = cur == null ? null : cur.userNick;
             var gameTwitch: tool.TwitchIrc = this.hero._level.game.twitch;
-            var msg = Lang.t.get("::user:: a été destitué du rôle de Poulet car il ne répondait pas.",{ _user: "@" + u });
+            var msg = Lang.t._("::user:: a été destitué du rôle de Poulet car il ne répondait pas.",{ user: "@" + u });
             gameTwitch.sendMessage(gameTwitch.mainChannel == null ? "__main" : gameTwitch.mainChannel, msg);
-            this.hero._level.game.log.twitch(Lang.t.get("Votre poulet ::user:: ne répond pas, un nouveau vote a été lancé.",{ _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
+            this.hero._level.game.log.twitch(Lang.t._("Votre poulet ::user:: ne répond pas, un nouveau vote a été lancé.",{ user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
             this.hero._level.game.banCurrentChicken();
         } else {
             var cur2 = en.tpet.CaptainChicken.getCurrent();
             u = cur2 == null ? null : cur2.userNick;
-            this.hero._level.game.log.text(Lang.t.get("Soin demandé à ::user:: (tentative ::n::)",{ _user: "@" + u, _n: this.healCalls }), 5820824, Assets.getItem("Flask1"), 0.66);
+            this.hero._level.game.log.text(Lang.t._("Soin demandé à ::user:: (tentative ::n::)",{ user: "@" + u, n: this.healCalls }), 5820824, Assets.getItem("Flask1"), 0.66);
             if (this.hero._level.game.data.twitchNewVoteSystem) {
                 this.hero._level.game.sendTwitchExtensionMessage("needHealing", haxe.format.JsonPrinter.print({ count: this.healCalls }, null, null));
             } else {
                 var gameTwitch2: tool.TwitchIrc = this.hero._level.game.twitch;
-                var msg2 = Lang.t.get("Poulet ::user::, j'ai besoin d'un soin : choisissez \"::cmdYes::\" ou \"::cmdNo::\".",{ _user: "@" + u, _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal" });
+                var msg2 = Lang.t._("Poulet ::user::, j'ai besoin d'un soin : choisissez \"::cmdYes::\" ou \"::cmdNo::\".",{ user: "@" + u, cmdYes: ["heal", "potion", "life"].join("\", \""), cmdNo: "noheal" });
                 gameTwitch2.sendMessage(gameTwitch2.mainChannel == null ? "__main" : gameTwitch2.mainChannel, msg2);
             }
         }
@@ -115,7 +115,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         }
         if (!this.canUse()) {
             this.hero._level.fx.flaskDepleted(this.hero, 16711680);
-            this.hero.popError(Lang.t.get("Pas besoin de soin",null), null);
+            this.hero.popError(Lang.t._("Pas besoin de soin"), null);
             return false;
         }
         if (this.hero._level.game.data.twitchChicken && !this.cd.hasSetF("callHeal", 5.0 * this.cd.baseFps, false)) {
@@ -149,14 +149,14 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             flag = false;
         }
         if (flag) {
-            this.hero._level.game.log.text(Lang.t.get("Fiole de soin remplie et PV restaurés",null), 16777215, null, null);
+            this.hero._level.game.log.text(Lang.t._("Fiole de soin remplie et PV restaurés"), 16777215, null, null);
         } else {
             var hero3: en.Hero = this.hero;
             if (hero3.life < hero3.maxLife) {
-                this.hero._level.game.log.text(Lang.t.get("PV restaurés",null), 16777215, null, null);
+                this.hero._level.game.log.text(Lang.t._("PV restaurés"), 16777215, null, null);
             } else {
                 if (super.get_healings() < super.get_maxHealings()) {
-                    this.hero._level.game.log.text(Lang.t.get("Fiole de soin remplie",null), 16777215, null, null);
+                    this.hero._level.game.log.text(Lang.t._("Fiole de soin remplie"), 16777215, null, null);
                 }
             }
         }

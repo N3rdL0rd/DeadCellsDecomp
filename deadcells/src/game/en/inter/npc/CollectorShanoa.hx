@@ -73,13 +73,13 @@ class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                super.say(Lang.t.get("DLCP_SHANOA_GREET_1",null), null, null, null);
+                super.say(Lang.t._("DLCP_SHANOA_GREET_1"), null, null, null);
             case 1:
-                super.say(Lang.t.get("DLCP_SHANOA_GREET_2",null), null, null, null);
+                super.say(Lang.t._("DLCP_SHANOA_GREET_2"), null, null, null);
             case 2:
-                super.say(Lang.t.get("DLCP_SHANOA_GREET_3",null), null, null, null);
+                super.say(Lang.t._("DLCP_SHANOA_GREET_3"), null, null, null);
             default:
-                super.say(Lang.t.get("DLCP_SHANOA_GREET_4",null), null, null, null);
+                super.say(Lang.t._("DLCP_SHANOA_GREET_4"), null, null, null);
         }
     }
 

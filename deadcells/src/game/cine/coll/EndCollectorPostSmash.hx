@@ -140,7 +140,7 @@ class EndCollectorPostSmash extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, true);
             this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
             2000;
-            this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !",null), null, null, null);
+            this.hero.say(Lang.t._("C'est enfin terminé... Quel gâchis !"), null, null, null);
             this.hero.spr.get_anim().play("what", null, null);
             1000;
             end;
@@ -150,17 +150,17 @@ class EndCollectorPostSmash extends GameCinematic {
             end("walk");
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
             500;
-            this.hero.say(Lang.t.get("Le remède...",null), null, null, null);
+            this.hero.say(Lang.t._("Le remède..."), null, null, null);
             end;
             this.closeAllSays();
             this.hero.spr.get_anim().play("lookAtHimself", null, null);
             this.dissolutionLevel = 5;
             2500;
             this.closeAllSays();
-            this.hero.say(Lang.t.get("On dirait qu'il fonctionne.",null), null, null, null);
+            this.hero.say(Lang.t._("On dirait qu'il fonctionne."), null, null, null);
             end;
             this.dissolutionLevel = 10;
-            this.hero.say(Lang.t.get("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?",null), null, null, null);
+            this.hero.say(Lang.t._("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?"), null, null, null);
             end;
             this.closeAllSays();
             pr.Game.ME.curLevel.viewport.slowDown(3.0, 0.2);
@@ -196,7 +196,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 25;
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.",null), null, null, null);
+        this.hero.say(Lang.t._("Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -255,7 +255,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1500, null);
         this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Adieu !",null), null, null, null);
+        this.hero.say(Lang.t._("Adieu !"), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);
@@ -268,7 +268,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        this.hom.say(Lang.t.get("...",null), null, null, null);
+        this.hom.say(Lang.t._("..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -284,7 +284,7 @@ class EndCollectorPostSmash extends GameCinematic {
         pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 0.0, 300.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hom.say(Lang.t.get("...Et bien quoi ??? Ça ne marche pas ?!",null), null, null, null);
+        this.hom.say(Lang.t._("...Et bien quoi ??? Ça ne marche pas ?!"), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.stopMusic(null);

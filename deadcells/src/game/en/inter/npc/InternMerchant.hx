@@ -36,7 +36,7 @@ class InternMerchant extends en.inter.Npc {
         super.onActivate(by, lp);
         switch (this.chatId++) {
             case 0:
-                var text: String = Lang.t.get("Euh. Bonjour, j'imagine ?",null);
+                var text: String = Lang.t._("Euh. Bonjour, j'imagine ?");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -52,7 +52,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("Vous voulez m'acheter quelque chose ?",null);
+                var text2: String = Lang.t._("Vous voulez m'acheter quelque chose ?");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -68,7 +68,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("C'est juste là.",null);
+                var text3: String = Lang.t._("C'est juste là.");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
@@ -84,7 +84,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 3:
-                var text4: String = Lang.t.get("Je n'ai pas grand chose, désolé.",null);
+                var text4: String = Lang.t._("Je n'ai pas grand chose, désolé.");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
@@ -100,7 +100,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 4:
-                var text5: String = Lang.t.get("Un jour, moi aussi j'aurai une vraie boutique.",null);
+                var text5: String = Lang.t._("Un jour, moi aussi j'aurai une vraie boutique.");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text5, null, null, null);
                     if (this.lastSay != null) {
@@ -116,7 +116,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 5:
-                var text6: String = Lang.t.get("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".",null);
+                var text6: String = Lang.t._("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text6, null, null, null);
                     if (this.lastSay != null) {
@@ -132,7 +132,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 6:
-                var text7: String = Lang.t.get("Achetez quelque chose sinon ils vont me punir !",null);
+                var text7: String = Lang.t._("Achetez quelque chose sinon ils vont me punir !");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text7, null, null, null);
                     if (this.lastSay != null) {
@@ -148,7 +148,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 7:
-                var text8: String = Lang.t.get("Allez, s'il vous plait !",null);
+                var text8: String = Lang.t._("Allez, s'il vous plait !");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text8, null, null, null);
                     if (this.lastSay != null) {
@@ -164,7 +164,7 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             default:
-                var text9: String = Lang.t.get("...",null);
+                var text9: String = Lang.t._("...");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text9, null, null, null);
                     if (this.lastSay != null) {

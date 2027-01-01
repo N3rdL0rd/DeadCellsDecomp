@@ -22,7 +22,7 @@ class Jump extends tool.HeroMainSkill {
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == "PrisonStart" && this.hero._level.game.user.tutorial.tryToStart("jump")) {
-            this.hero.createTutoControlTip(0, Lang.t.get("Sauter",null));
+            this.hero.createTutoControlTip(0, Lang.t._("Sauter"));
         }
     }
 

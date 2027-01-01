@@ -198,7 +198,7 @@ class SecretLever extends en.Interactive {
             var e: LightTip = super.createLightTip(null);
             e.setDelayS(1.5);
             e.distance = 24.0;
-            e.addActivate(Lang.t.get("Utiliser la rune",null), null, 16767232);
+            e.addActivate(Lang.t._("Utiliser la rune"), null, 16767232);
         }
     }
 

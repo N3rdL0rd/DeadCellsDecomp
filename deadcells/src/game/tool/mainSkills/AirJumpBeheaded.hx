@@ -85,7 +85,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
             e.addControl(0);
             e.addText("+", null);
             e.addControl(0);
-            e.addText(Lang.t.get("Double saut",null), null);
+            e.addText(Lang.t._("Double saut"), null);
         }
     }
 }

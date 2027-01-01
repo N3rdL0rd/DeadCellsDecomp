@@ -147,7 +147,7 @@ class ForceField extends en.Interactive {
         }
         if (inRange && !this.cd.hasSetS("greet", 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var text: String = Lang.t.get("Il y a sûrement quelque part un moyen d'ouvrir cette barrière...",null);
+            var text: String = Lang.t._("Il y a sûrement quelque part un moyen d'ouvrir cette barrière...");
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
                 gameHero2.say(text, null, null, null);
                 if (gameHero2.lastSay != null) {

@@ -71,8 +71,8 @@ class UsableBody extends en.Interactive {
             return;
         }
         var e: Tooltip = super.createLargeTip(null);
-        e.title(Lang.t.get("Corps décapité",null));
-        e.activate(Lang.t.get("Pénétrer",null), null, null);
+        e.title(Lang.t._("Corps décapité"));
+        e.activate(Lang.t._("Pénétrer"), null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

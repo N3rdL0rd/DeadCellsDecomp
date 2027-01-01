@@ -54,21 +54,21 @@ class GuillainMimic extends en.inter.Npc {
             var speechId3: Int = this.speechId;
             switch (speechId3) {
                 case 0:
-                    super.say(Lang.t.get("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_1",null), 13369344, null, null);
+                    super.say(Lang.t._("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_1"), 13369344, null, null);
                 case 1:
-                    super.say(Lang.t.get("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_2",null), 13369344, null, null);
+                    super.say(Lang.t._("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_2"), 13369344, null, null);
                 case 2:
-                    super.say(Lang.t.get("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_3",null), 13369344, null, null);
+                    super.say(Lang.t._("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_3"), 13369344, null, null);
                 case 3:
-                    super.say(Lang.t.get("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_4",null), 13369344, null, null);
+                    super.say(Lang.t._("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_4"), 13369344, null, null);
                 case 4:
-                    super.say(Lang.t.get("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_5",null), 13369344, null, null);
+                    super.say(Lang.t._("U34_GUILLAIN_MIMIC_ESCAPED_DIALOG_5"), 13369344, null, null);
                 case 5:
-                    super.say(Lang.t.get("...",null), 13369344, null, null);
+                    super.say(Lang.t._("..."), 13369344, null, null);
                 case 6:
-                    super.say(Lang.t.get("...",null), null, null, null);
+                    super.say(Lang.t._("..."), null, null, null);
                 default:
-                    text = Lang.t.get("...",null);
+                    text = Lang.t._("...");
                     if (this.life > 0 && !this.destroyed) {
                         super.say(text, null, null, null);
                         if (this.lastSay != null) {
@@ -85,15 +85,15 @@ class GuillainMimic extends en.inter.Npc {
             var speechId2: Int = this.speechId;
             switch (speechId2) {
                 case 0:
-                    super.say(Lang.t.get("U28_GUILLAIN_MIMIC_DIALOG_1",null), null, null, null);
+                    super.say(Lang.t._("U28_GUILLAIN_MIMIC_DIALOG_1"), null, null, null);
                 case 1:
-                    super.say(Lang.t.get("U28_GUILLAIN_MIMIC_DIALOG_2",null), null, null, null);
+                    super.say(Lang.t._("U28_GUILLAIN_MIMIC_DIALOG_2"), null, null, null);
                 case 2:
-                    super.say(Lang.t.get("U28_GUILLAIN_MIMIC_DIALOG_3",null), null, null, null);
+                    super.say(Lang.t._("U28_GUILLAIN_MIMIC_DIALOG_3"), null, null, null);
                 case 3:
-                    super.say(Lang.t.get("U28_GUILLAIN_MIMIC_DIALOG_4",null), null, null, null);
+                    super.say(Lang.t._("U28_GUILLAIN_MIMIC_DIALOG_4"), null, null, null);
                 default:
-                    super.say(Lang.t.get("...",null), null, null, null);
+                    super.say(Lang.t._("..."), null, null, null);
             }
         }
         this.speechId++;
@@ -101,7 +101,7 @@ class GuillainMimic extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var text: String = Lang.t.get("U28_GUILLAIN_MIMIC_GREET_1",null);
+        var text: String = Lang.t._("U28_GUILLAIN_MIMIC_GREET_1");
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {

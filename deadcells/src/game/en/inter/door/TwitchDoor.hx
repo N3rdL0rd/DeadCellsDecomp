@@ -36,7 +36,7 @@ class TwitchDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var text: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
+        var text: String = Lang.t._("Cette porte s'ouvrira à la fin des votes en cours.");
         if (by.life > 0 && !by.destroyed) {
             by.say(text, null, null, null);
             if (by.lastSay != null) {
@@ -56,7 +56,7 @@ class TwitchDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            e.addActivate(Lang.t._("Ouvrir"), null, null);
         }
     }
 

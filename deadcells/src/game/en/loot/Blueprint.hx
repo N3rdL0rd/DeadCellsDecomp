@@ -487,7 +487,7 @@ class Blueprint extends en.Loot {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Ramasser",null), null, null);
+        e.addActivate(Lang.t._("Ramasser"), null, null);
     }
 
     public override function dispose(): Void {
@@ -540,7 +540,7 @@ class Blueprint extends en.Loot {
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
             this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss");
         } else {
-            h.popError(Lang.t.get("Schéma déjà obtenu (::name::)",{ _name: Lang.t.get((cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).name, null) }), null);
+            h.popError(Lang.t._("Schéma déjà obtenu (::name::)",{ name: Lang.t.get((cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).name, null) }), null);
         }
         if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
             this._level.game.cd.setS("showEndScoreMode", 3.0, true, null);

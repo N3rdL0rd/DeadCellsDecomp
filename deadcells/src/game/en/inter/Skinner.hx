@@ -27,7 +27,7 @@ class Skinner extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Se changer",null), null, null);
+        e.addActivate(Lang.t._("Se changer"), null, null);
     }
 
     public function onCloseUI(): Void {

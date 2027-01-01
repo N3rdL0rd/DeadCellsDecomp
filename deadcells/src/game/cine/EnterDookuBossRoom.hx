@@ -233,12 +233,12 @@ class EDBR_Adele extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_ADELE_INTRO_1 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_ADELE_INTRO_1 || IT WAS NOT BY..."), 0, null, null);
                 end;
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_ADELE_INTRO_2 || I WAS CALLED HERE...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_ADELE_INTRO_2 || I WAS CALLED HERE..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_ADELE_INTRO_3 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_ADELE_INTRO_3 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
             });
@@ -334,7 +334,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_ADELE_INTRO_4 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_ADELE_INTRO_4 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -373,21 +373,21 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_2 || IT WAS NOT BY..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_3 || Tribute!?!",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_3 || Tribute!?!"), null, null, null);
                 end;
-                h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_4 || You steal men's souls...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_4 || You steal men's souls..."), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_5 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_5 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_6 || Your words are as ...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_6 || Your words are as ..."), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -415,7 +415,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_7 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_7 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -491,7 +491,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_8 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_8 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -500,7 +500,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         boss.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_9",null), null, null, null);
+        h.say(Lang.t._("DLCP_DOOKU_ALUCARD_INTRO_9"), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -539,29 +539,29 @@ class EDBR_Any extends EnterDookuBRCineBase {
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
                 if (pr.Game.ME.user.story.getNpcProgress(NpcId.RichterNpc) == 2) {
-                    h.say(Lang.t.get("DLCP_DOOKU_INTRO_RICHTER_FREE_1",null), null, null, null);
+                    h.say(Lang.t._("DLCP_DOOKU_INTRO_RICHTER_FREE_1"), null, null, null);
                 } else {
-                    h.say(Lang.t.get("DLCP_DOOKU_INTRO_1 || DIE MONSTER",null), null, null, null);
+                    h.say(Lang.t._("DLCP_DOOKU_INTRO_1 || DIE MONSTER"), null, null, null);
                 }
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_2 || IT WAS NOT BY..."), 0, null, null);
                 end;
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_INTRO_3 || I WAS CALLED HERE...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_3 || I WAS CALLED HERE..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_INTRO_4 || Tribute!?!",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_INTRO_4 || Tribute!?!"), null, null, null);
                 end;
-                h.say(Lang.t.get("DLCP_DOOKU_INTRO_5 || You steal men's souls...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_INTRO_5 || You steal men's souls..."), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_INTRO_6 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_6 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
                 if (pr.Game.ME.user.story.getNpcProgress(NpcId.RichterNpc) == 2) {
-                    h.say(Lang.t.get("DLCP_DOOKU_INTRO_RICHTER_FREE_2",null), null, null, null);
+                    h.say(Lang.t._("DLCP_DOOKU_INTRO_RICHTER_FREE_2"), null, null, null);
                 } else {
-                    h.say(Lang.t.get("DLCP_DOOKU_INTRO_7 || Your words are as ...",null), null, null, null);
+                    h.say(Lang.t._("DLCP_DOOKU_INTRO_7 || Your words are as ..."), null, null, null);
                 }
                 end;
                 h.closeSay();
@@ -590,7 +590,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_INTRO_8 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_8 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -616,7 +616,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_INTRO_9 || But enough talk.. ",null), 0, 0, 40);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_INTRO_9 || But enough talk.. "), 0, 0, 40);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -672,7 +672,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_INTRO_10 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_INTRO_10 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -839,13 +839,13 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_DOOKU_INTRO_1 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_DOOKU_INTRO_1 || IT WAS NOT BY..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_DOOKU_INTRO_2 || Tribute!?!",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_DOOKU_INTRO_2 || Tribute!?!"), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_DOOKU_INTRO_3 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_DOOKU_INTRO_3 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
             });
@@ -873,7 +873,7 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_DOOKU_INTRO_4 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_DOOKU_INTRO_4 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -949,7 +949,7 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_DOOKU_INTRO_5 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_DOOKU_INTRO_5 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -988,19 +988,19 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HM_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_HM_INTRO_2 || IT WAS NOT BY..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_3 || You steal men's souls...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HM_INTRO_3 || You steal men's souls..."), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_4 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_HM_INTRO_4 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_5 || Your words are as ...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HM_INTRO_5 || Your words are as ..."), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1028,7 +1028,7 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_HM_INTRO_6 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_HM_INTRO_6 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -1104,7 +1104,7 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_HM_INTRO_7 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_HM_INTRO_7 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1143,21 +1143,21 @@ class EDBR_Hector extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_2 || IT WAS NOT BY..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_3 || Tribute!?!",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_3 || Tribute!?!"), null, null, null);
                 end;
-                h.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_4 || You steal men's souls...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_4 || You steal men's souls..."), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_5 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_5 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_6 || Your words are as ...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_6 || Your words are as ..."), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1185,7 +1185,7 @@ class EDBR_Hector extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_7 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_7 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -1211,7 +1211,7 @@ class EDBR_Hector extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_8 || But enough talk.. ",null), 0, 0, 40);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_HECTOR_INTRO_8 || But enough talk.. "), 0, 0, 40);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -1266,7 +1266,7 @@ class EDBR_Hector extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_HECTOR_INTRO_9 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_HECTOR_INTRO_9 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1305,7 +1305,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_MARIA_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_MARIA_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1401,7 +1401,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_MARIA_INTRO_2 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_MARIA_INTRO_2 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1440,23 +1440,23 @@ class EDBR_Richter extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_2 || IT WAS NOT BY..."), 0, null, null);
                 end;
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_3 || I WAS CALLED HERE...",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_3 || I WAS CALLED HERE..."), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_4 || Tribute!?!",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_4 || Tribute!?!"), null, null, null);
                 end;
-                h.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_5 || You steal men's souls...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_5 || You steal men's souls..."), null, null, null);
                 end;
                 h.closeSay();
-                fakeDooku.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_6 || Religions",null), 0, null, null);
+                fakeDooku.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_6 || Religions"), 0, null, null);
                 end;
                 fakeDooku.closeSay();
-                h.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_7 || Your words are as ...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_7 || Your words are as ..."), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1484,7 +1484,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_8 || WHAT IS A MAN ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_8 || WHAT IS A MAN "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -1510,7 +1510,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_9 || But enough talk.. ",null), 0, 0, 40);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_RICHTER_INTRO_9 || But enough talk.. "), 0, 0, 40);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -1565,7 +1565,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_RICHTER_INTRO_10 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_RICHTER_INTRO_10 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1604,7 +1604,7 @@ class EDBR_Simon extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_SIMON_INTRO_1 || Your words are as ...",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_SIMON_INTRO_1 || Your words are as ..."), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1703,7 +1703,7 @@ class EDBR_Simon extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_SIMON_INTRO_2 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_SIMON_INTRO_2 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1742,7 +1742,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1839,7 +1839,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var text: String = Lang.t.get("DLCP_DOOKU_SYPHA_INTRO_2 || After tp text ",null);
+        var text: String = Lang.t._("DLCP_DOOKU_SYPHA_INTRO_2 || After tp text ");
         boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -1878,7 +1878,7 @@ class EDBR_Trevor extends EnterDookuBRCineBase {
                 pr.Game.ME.curLevel.viewport.turbo(3.0);
                 h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
                 end("start");
-                h.say(Lang.t.get("DLCP_DOOKU_TREVOR_INTRO_1 || DIE MONSTER",null), null, null, null);
+                h.say(Lang.t._("DLCP_DOOKU_TREVOR_INTRO_1 || DIE MONSTER"), null, null, null);
                 end;
                 h.closeSay();
             });
@@ -1900,7 +1900,7 @@ class EDBR_Trevor extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "next");
             this.cm.__add(function(): Void {
-        fakeDooku.say(Lang.t.get("DLCP_DOOKU_TREVOR_INTRO_2 || After tp text ",null), 0, null, null);
+        fakeDooku.say(Lang.t._("DLCP_DOOKU_TREVOR_INTRO_2 || After tp text "), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");

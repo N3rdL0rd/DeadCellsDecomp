@@ -25,7 +25,7 @@ class TentacleNote extends en.Interactive {
         if (this.isActive) {
             var e: LightTip = super.createLightTip(null);
             e.distance = 24.0;
-            e.addActivate(Lang.t.get("Inspecter",null), null, null);
+            e.addActivate(Lang.t._("Inspecter"), null, null);
         }
     }
 
@@ -49,17 +49,17 @@ class TentacleNote extends en.Interactive {
             this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
             by.lookAt(this);
             by.spr.get_anim().play("crouchInteract", null, null).loop(null);
-            by.say(Lang.t.get("Dear prisonner, || Fisherman's Letter",null), null, null, null);
+            by.say(Lang.t._("Dear prisonner, || Fisherman's Letter"), null, null, null);
             end;
-            by.say(Lang.t.get("Tired of killing the same monsters over and over?",null), null, null, null);
+            by.say(Lang.t._("Tired of killing the same monsters over and over?"), null, null, null);
             end;
-            by.say(Lang.t.get("Bored by the landscapes of this small island?",null), null, null, null);
+            by.say(Lang.t._("Bored by the landscapes of this small island?"), null, null, null);
             end;
-            by.say(Lang.t.get("Well, I definitely am.",null), null, null, null);
+            by.say(Lang.t._("Well, I definitely am."), null, null, null);
             end;
-            by.say(Lang.t.get("I think we can help each other.",null), null, null, null);
+            by.say(Lang.t._("I think we can help each other."), null, null, null);
             end;
-            by.say(Lang.t.get("Meet me in the sewers, where I’m restocking for food.",null), null, null, null);
+            by.say(Lang.t._("Meet me in the sewers, where I’m restocking for food."), null, null, null);
             end;
             this.onCompleteCine();
             gc.destroyed = true;

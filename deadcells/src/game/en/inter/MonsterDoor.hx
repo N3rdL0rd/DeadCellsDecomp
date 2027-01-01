@@ -422,7 +422,7 @@ class MonsterDoor extends en.inter.ZDoor {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         if (by.inDanger()) {
-            by.popError(Lang.t.get("Eliminez d'abord les ennemis proches !",null), null);
+            by.popError(Lang.t._("Eliminez d'abord les ennemis proches !"), null);
             return;
         }
         by.cancelMainSkills(null);
@@ -491,7 +491,7 @@ class MonsterDoor extends en.inter.ZDoor {
 
     public override function onFocus(): Void {
         super.onFocus();
-        super.createLightTip(null).addActivate(this.isBroken ? Lang.t.get("Entrer",null) : Lang.t.get("Ouvrir",null), null, null);
+        super.createLightTip(null).addActivate(this.isBroken ? Lang.t._("Entrer") : Lang.t._("Ouvrir"), null, null);
     }
 
     public override function postUpdate(): Void {

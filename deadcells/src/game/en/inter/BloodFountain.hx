@@ -122,7 +122,7 @@ class BloodFountain extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         if (by.inDanger()) {
-            by.popError(Lang.t.get("Eliminez d'abord les ennemis proches !",null), null);
+            by.popError(Lang.t._("Eliminez d'abord les ennemis proches !"), null);
         } else {
             if (!this.bloodFlowActive) {
                 this.triggerFountainCine();
@@ -139,7 +139,7 @@ class BloodFountain extends en.Interactive {
             } else {
                 var e: LightTip;
                 e = super.createLightTip(null);
-                e.addActivate(Lang.t.get("Examiner",null), null, null);
+                e.addActivate(Lang.t._("Examiner"), null, null);
             }
         }
     }

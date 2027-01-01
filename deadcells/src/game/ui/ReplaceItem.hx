@@ -255,7 +255,7 @@ class ReplaceItem extends Process {
         var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
-        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
+        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
         var equippedWeaponOn: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
         if (!((arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height))) {
@@ -277,13 +277,13 @@ class ReplaceItem extends Process {
         }
         return true;
     } };
-        var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [21], label: Lang.t.get("Garder en réserve", null), cond: function(): Bool {
+        var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [21], label: Lang.t._("Garder en réserve"), cond: function(): Bool {
         var itemData3: Rows.ItemRow2 = (cast item.getItemData());
         return (itemData3.group == 4 || itemData3.group == 5 || itemData3.group == 6) && pr.Game.ME.hero.inventory.canPutInBackpack(item);
     }, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, this.backpackIco) };
         var itemData4: Rows.ItemRow2 = (cast item.getItemData());
 
-        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, { acts: [(itemData4.group != 4 && itemData4.group != 5 && itemData4.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, { acts: [(itemData4.group != 4 && itemData4.group != 5 && itemData4.group != 6 ? 21 : 20)], label: Lang.t._("Inverser"), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t._("Valider"), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
         this.onResize();
         var fb2: FlowBox = this.fb;

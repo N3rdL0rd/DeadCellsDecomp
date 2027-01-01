@@ -137,7 +137,7 @@ class ReplaceSingleItem extends Process {
         }
         this.arrowLeft = hSprite2;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-        nativeArray[0] = cast { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
+        nativeArray[0] = cast { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         if (!((arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height))) {
             var arg0OiDesc: NewItemDesc = this.oiDesc;
@@ -148,8 +148,8 @@ class ReplaceSingleItem extends Process {
         }
         return true;
     } };
-        nativeArray[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        nativeArray[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        nativeArray[1] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
+        nativeArray[2] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();

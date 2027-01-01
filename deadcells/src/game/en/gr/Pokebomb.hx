@@ -87,7 +87,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 flag = true;
             }
             if (flag) {
-                super.popError(Lang.t.get("Cette créature ne peut être transformée !",null), null);
+                super.popError(Lang.t._("Cette créature ne peut être transformée !"), null);
                 this.dropItem(this.item);
             } else {
                 if (this._level == null) {
@@ -99,7 +99,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                     t._infos = Data.mob.byId.get(t.type);
                 }
                 if (user.getPokebombBlueprintFor(t._infos.id, cast this._level.game.hero.blueprints) == null) {
-                    super.popError(Lang.t.get("Aucun nouveau schéma à tirer de cette créature.",null), null);
+                    super.popError(Lang.t._("Aucun nouveau schéma à tirer de cette créature."), null);
                     this.dropItem(this.item);
                 } else {
                     t.turnIntoPokebombElite();

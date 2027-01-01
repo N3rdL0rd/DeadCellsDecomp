@@ -246,7 +246,7 @@ class Exit extends en.Interactive {
             flag2 = false;
         }
         if (flag2) {
-            return Lang.t.get("Next level",null);
+            return Lang.t._("Next level");
         }
         var langT: GetText = Lang.t;
         var level3: Rows.LevelRow2;
@@ -323,25 +323,25 @@ class Exit extends en.Interactive {
         }
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Sortir",null), null, null);
+        e.addActivate(Lang.t._("Sortir"), null, null);
         if (this.explorationIncentive && this._level.game.user.tutorial.dones.get("explorationBonusIncentive") != true) {
             var msgBox: ModalPopUp = new ModalPopUp();
-            msgBox.text(Lang.t.get("Incentivized biomes || Incentive door desc",null), 16774541, true);
+            msgBox.text(Lang.t._("Incentivized biomes || Incentive door desc"), 16774541, true);
             var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
             msgBox.icon(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
             msgBox.text("", null);
-            msgBox.text(Lang.t.get("You have visited this next biome way less than the other available from the current one.",null), null);
-            msgBox.text(Lang.t.get("Visiting it will provide a bonus to cells and gold drop.",null), null);
+            msgBox.text(Lang.t._("You have visited this next biome way less than the other available from the current one."), null);
+            msgBox.text(Lang.t._("Visiting it will provide a bonus to cells and gold drop."), null);
             this._level.game.user.tutorial.complete("explorationBonusIncentive", true);
         }
         if (this.cursed && this._level.game.user.tutorial.dones.get("seenCursedLevel") != true) {
             var msgBox: ModalPopUp = new ModalPopUp();
-            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level",null), 16774541, true);
+            msgBox.text(Lang.t._("U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level"), 16774541, true);
             var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
             msgBox.icon(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
             msgBox.text("", null);
-            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE1 - This level is cursed!",null), null);
-            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE2 - Cursed mobs will appear in it.",null), null);
+            msgBox.text(Lang.t._("U35_CURSED_LEVEL_POPUP_LINE1 - This level is cursed!"), null);
+            msgBox.text(Lang.t._("U35_CURSED_LEVEL_POPUP_LINE2 - Cursed mobs will appear in it."), null);
             this._level.game.user.tutorial.complete("seenCursedLevel", true);
         }
     }

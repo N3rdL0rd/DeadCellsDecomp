@@ -3694,7 +3694,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                 }
-                var onlyName85 = (t.length > 0 ? "\n" : "") + Lang.t.get("Ne profite pas de la mutation {::m::@CL}.",{ _m: mutationName2 });
+                var onlyName85 = (t.length > 0 ? "\n" : "") + Lang.t._("Ne profite pas de la mutation {::m::@CL}.",{ m: mutationName2 });
                 t2 = t + onlyName85;
                 mainTier3 = affixInfo.set_text(t2);
                 lastScrollableY += Std.int(affixInfo.get_textHeight() * affixInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
@@ -3872,10 +3872,10 @@ class NewItemDesc extends h2d.Layers {
             flowButton.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             flowButton.set_paddingTop(Std.int(this.get_pixelScale() * 3.0));
             super.addChild(flowButton);
-            flowButton.addChild(new ControlLabel([6],this.buyValue!=null ? Lang.t.get("Acheter",null) : Lang.t.get("Prendre",null),false,null,false,null));
+            flowButton.addChild(new ControlLabel([6],this.buyValue!=null ? Lang.t._("Acheter") : Lang.t._("Prendre"),false,null,false,null));
             var valid: Bool = true;
             if (this.sellValue != null) {
-                clSell = new ControlLabel([6], Lang.t.get("Recycler ({::v::@GO}{iconCoin@img})",{ _v: this.sellValue }), true, null, false, null);
+                clSell = new ControlLabel([6], Lang.t._("Recycler ({::v::@GO}{iconCoin@img})",{ v: this.sellValue }), true, null, false, null);
                 flowButton.addChild(clSell);
             }
             flowButton.reflow();
@@ -4276,20 +4276,20 @@ class NewItemDesc extends h2d.Layers {
                 itemData = (cast ii7._itemData);
                 if (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) {
                     if (this.ii.hasTag("NoUse")) {
-                        text2 = Lang.t.get("Aucune utilisation",null);
+                        text2 = Lang.t._("Aucune utilisation");
                     } else {
                         text2 = "";
                     }
                     t = t + text2;
                     if (this.ii.activeHasDamage()) {
-                        text3 = Lang.t.get("Inflige ::d:: dégâts",{ _d: getScaledValue(this.ii.getBaseActiveDamage(), tier) });
+                        text3 = Lang.t._("Inflige ::d:: dégâts",{ d: getScaledValue(this.ii.getBaseActiveDamage(), tier) });
                     } else {
                         text3 = "";
                     }
                     t = t + text3;
                     if (this.ii.activeHasDPS()) {
                         str2 = (t.length > 0 ? " - " : "");
-                        text = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getBaseActiveDPS(), tier) });
+                        text = Lang.t._("::d:: DPS",{ d: getScaledValue(this.ii.getBaseActiveDPS(), tier) });
                         str3 = str2 + text;
                     } else {
                         str3 = "";
@@ -4379,7 +4379,7 @@ class NewItemDesc extends h2d.Layers {
                             }
                             ii2._itemData = dataItem7.byId.get(text);
                         }
-                        str5 = str4 + langT.get("(::duration:: sec)",{ _duration: ii2._itemData.props.duration });
+                        str5 = str4 + langT._("(::duration:: sec)",{ duration: ii2._itemData.props.duration });
                     } else {
                         str5 = "";
                     }
@@ -4427,7 +4427,7 @@ class NewItemDesc extends h2d.Layers {
                     }
                     if (flag && t == "") {
                         if (this.ii.getPetBaseActiveDPS() > 0.0) {
-                            text4 = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getPetBaseActiveDPS(), tier) });
+                            text4 = Lang.t._("::d:: DPS",{ d: getScaledValue(this.ii.getPetBaseActiveDPS(), tier) });
                         } else {
                             text4 = "";
                         }
@@ -4437,36 +4437,36 @@ class NewItemDesc extends h2d.Layers {
             } else {
                 if (!this.ii.hasTag("NoCritical") && !this.ii.hasTag("CritSameAsNormalInUI")) {
                     if (this.ii.hasTag("AlwaysCritical")) {
-                        t = t + Lang.t.get("{::crit::@CC} DPS",{ _crit: critDps });
+                        t = t + Lang.t._("{::crit::@CC} DPS",{ crit: critDps });
                     } else {
-                        t = t + Lang.t.get("::val:: ({::crit::@CC}) DPS",{ _val: baseDps, _crit: critDps });
+                        t = t + Lang.t._("::val:: ({::crit::@CC}) DPS",{ val: baseDps, crit: critDps });
                     }
                 } else {
-                    t = t + Lang.t.get("::d:: DPS",{ _d: baseDps });
+                    t = t + Lang.t._("::d:: DPS",{ d: baseDps });
                 }
             }
         } else {
             var base: Int = getScaledValue(this.ii.getBaseShieldDamage(false), tier);
             var crit: Int = getScaledValue(this.ii.getBaseShieldDamage(true), tier);
-            var add: String = (Lang.t.get("Absorbe ::v::% dégâts",{ _v: this.ii.getShieldAbsorb() * 100.0 }) : LocaleString).add(" - ");
+            var add: String = (Lang.t._("Absorbe ::v::% dégâts",{ v: this.ii.getShieldAbsorb() * 100.0 }) : LocaleString).add(" - ");
             if (this.ii.hasTag("NoCritical")) {
-                text5 = Lang.t.get("Inflige ::d:: dégâts",{ _d: base });
+                text5 = Lang.t._("Inflige ::d:: dégâts",{ d: base });
             } else {
-                text5 = Lang.t.get("::d:: ({::crit::@CC}) dégâts",{ _d: base, _crit: crit });
+                text5 = Lang.t._("::d:: ({::crit::@CC}) dégâts",{ d: base, crit: crit });
             }
             t = t + (add : LocaleString).add(text5);
             var item: String = this.ii.getWeaponData().item;
             if (item == "AlucardShield") {
-                t = t + (" - " : LocaleString).add(Lang.t.get("::val:: ({::crit::@CC}) DPS",{ _val: baseDps, _crit: critDps }));
+                t = t + (" - " : LocaleString).add(Lang.t._("::val:: ({::crit::@CC}) DPS",{ val: baseDps, crit: critDps }));
             }
         }
         if (this.ii.getDamageBonus() > 0.0) {
             var str12: String = (t.length > 0 ? "\n" : "");
-            t = t + str12 + Lang.t.get("Dégâts +::n::%",{ _n: Std.int(this.ii.getDamageBonus() * 100.0) });
+            t = t + str12 + Lang.t._("Dégâts +::n::%",{ n: Std.int(this.ii.getDamageBonus() * 100.0) });
         }
         if (this.ii.getDamageReduction() > 0.0) {
             var str13: String = (t.length > 0 ? "\n" : "");
-            t = t + str13 + Lang.t.get("Dégâts subis -::n::%",{ _n: Std.int(this.ii.getDamageReduction() * 100.0) });
+            t = t + str13 + Lang.t._("Dégâts subis -::n::%",{ n: Std.int(this.ii.getDamageReduction() * 100.0) });
         }
         mainInfo.set_text(t);
     }

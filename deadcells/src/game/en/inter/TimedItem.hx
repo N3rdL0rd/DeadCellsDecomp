@@ -371,7 +371,7 @@ class TimedItem extends en.Interactive {
         } else {
             var e: LightTip = super.createLightTip(null);
             e.setDelayS(1.0);
-            e.addActivate(Lang.t.get("Examiner",null), null, null);
+            e.addActivate(Lang.t._("Examiner"), null, null);
         }
     }
 
@@ -868,7 +868,7 @@ class TimedItem extends en.Interactive {
         flag = true;
     }
     if (!(flag && this.item != null)) {
-        var text: String = Lang.t.get("Ce qui se trouvait sur cet autel a disparu il y a ::t::...",{ _t: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
+        var text: String = Lang.t._("Ce qui se trouvait sur cet autel a disparu il y a ::t::...",{ t: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
         if (by.life > 0 && !by.destroyed) {
             by.say(text, null, null, null);
             if (by.lastSay != null) {
@@ -909,11 +909,11 @@ class TimedItem extends en.Interactive {
             by.onItemRecycling(this.item);
             super.destroy();
         } else {
-            super.popError(Lang.t.get("Impossible de vendre cet objet.",null), null);
+            super.popError(Lang.t._("Impossible de vendre cet objet."), null);
         }
     } else {
         if (!this.item.isUsefulFor(by)) {
-            super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
+            super.popError(Lang.t._("Pas utile pour l'instant"), null);
         } else {
             by.pickItem(this, this.item, function(ok: Bool) {
                 if (ok) {

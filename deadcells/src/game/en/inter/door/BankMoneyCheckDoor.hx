@@ -58,10 +58,10 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if (this._level.game.data.debt > 0) {
             var e: Tooltip = super.createLargeTip(null);
             var frameNull: Null<Int> = null;
-            e.iconText(Assets.fx.getTile("iconGold", frameNull), Lang.t.get("U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::",{ _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
+            e.iconText(Assets.fx.getTile("iconGold", frameNull), Lang.t._("U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::",{ moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
         } else {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            e.addActivate(Lang.t._("Ouvrir"), null, null);
         }
     }
 
@@ -83,7 +83,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if (moneyLeftToPay > 0) {
             var unchanged: Bool = previousTotal == this.totalRepaidAmount;
             if (unchanged) {
-                super.popError(Lang.t.get("U28_MONEY_CHECKDOOR_REFUSAL",null), null);
+                super.popError(Lang.t._("U28_MONEY_CHECKDOOR_REFUSAL"), null);
                 this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
@@ -109,7 +109,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         }
         if ((this.totalRepaidAmount : UInt) > (0 : UInt)) {
             this._level.lAudio.playEvent(this.fullyRepayedSound, null, null, null);
-            super.popText(Lang.t.get("U28_MONEY_CHECKDOOR_FINALPAY",null), cast(Text.COLORS.get("GO"), Int));
+            super.popText(Lang.t._("U28_MONEY_CHECKDOOR_FINALPAY"), cast(Text.COLORS.get("GO"), Int));
             var value3: Null<Float> = 0.2;
             var value4: Null<Float> = 0.3;
             if (value4 == null) {

@@ -126,7 +126,7 @@ class RichterNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor",null);
+                var text: String = Lang.t._("DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -141,7 +141,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor",null);
+                var text2: String = Lang.t._("DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -156,7 +156,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor",null);
+                var text3: String = Lang.t._("DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
@@ -171,7 +171,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var text4: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor",null);
+                var text4: String = Lang.t._("DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
@@ -195,7 +195,7 @@ class RichterNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_1",null);
+                var text: String = Lang.t._("DLCP_RICHTER_PRISON_NPC_TALK_1");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -210,7 +210,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_2",null);
+                var text2: String = Lang.t._("DLCP_RICHTER_PRISON_NPC_TALK_2");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -225,7 +225,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_3",null);
+                var text3: String = Lang.t._("DLCP_RICHTER_PRISON_NPC_TALK_3");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
@@ -240,7 +240,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var text4: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_4",null);
+                var text4: String = Lang.t._("DLCP_RICHTER_PRISON_NPC_TALK_4");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
@@ -263,7 +263,7 @@ class RichterNpc extends en.inter.Npc {
         rseed.seed = seed;
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 2;
         if (randVal == 0) {
-            var text: String = Lang.t.get("DLCP_RICHTER_DOOKU_NPC_TALK_1",null);
+            var text: String = Lang.t._("DLCP_RICHTER_DOOKU_NPC_TALK_1");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -278,7 +278,7 @@ class RichterNpc extends en.inter.Npc {
                 }
             }
         } else {
-            var text: String = Lang.t.get("DLCP_RICHTER_DOOKU_NPC_TALK_2",null);
+            var text: String = Lang.t._("DLCP_RICHTER_DOOKU_NPC_TALK_2");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {

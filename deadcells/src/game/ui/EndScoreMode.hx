@@ -63,7 +63,7 @@ class EndScoreMode extends Process {
         this.titleText.set_textAlign(h2d.Text.Align.MultilineCenter);
         var titleText: Text = this.titleText;
         var caption: String;
-        caption = Lang.t.get("Défi Quotidien",null).toUpperCase();
+        caption = Lang.t._("Défi Quotidien").toUpperCase();
         titleText.set_text(caption);
         this.addSpacerLine();
         this.subTitleText = Assets.makeText(null, null, true, this.fb);
@@ -77,11 +77,11 @@ class EndScoreMode extends Process {
             if (pr.Game.ME.scoring.isBossBattle) {
                 this.scoreState = this.scoreState | 64;
             }
-            this.subTitleText.set_text(Lang.t.get("Vous êtes mort, dommage !",null));
+            this.subTitleText.set_text(Lang.t._("Vous êtes mort, dommage !"));
         } else {
             if (pr.Game.ME.scoring.isFail) {
                 this.scoreState = this.scoreState | 4;
-                this.subTitleText.set_text(Lang.t.get("Plus de temps, dommage !",null));
+                this.subTitleText.set_text(Lang.t._("Plus de temps, dommage !"));
             } else {
                 Achievements.setAchievement(EAchievement.FEAT_COMPLETE_1_DAILYRUN);
                 if ((pr.Game.ME.user.userStats.lastDailyRunWon == null || pr.Game.ME.user.userStats.lastDailyRunWon < Main.ME.dailyParam.date) && pr.Game.ME.user.howManyDaysBeforeDailyRun() != null) {
@@ -90,25 +90,25 @@ class EndScoreMode extends Process {
                 }
                 Main.ME.writeSave();
                 this.scoreState = this.scoreState | 1;
-                this.subTitleText.set_text(Lang.t.get("Félicitations, vous avez terminé la partie quotidienne !",null));
+                this.subTitleText.set_text(Lang.t._("Félicitations, vous avez terminé la partie quotidienne !"));
                 var daysLeft: Null<Int>;
                 daysLeft = pr.Game.ME.user.howManyDaysBeforeDailyRun();
                 if (daysLeft != null) {
                     this.subTitleText2.set_visible(true);
                     if (daysLeft == 1) {
-                        this.subTitleText2.set_text(Lang.t.get("Prochaine récompense dans ::num:: victoire quotidienne",{ _num: daysLeft }));
+                        this.subTitleText2.set_text(Lang.t._("Prochaine récompense dans ::num:: victoire quotidienne",{ num: daysLeft }));
                     } else {
-                        this.subTitleText2.set_text(Lang.t.get("Prochaine récompense dans ::num:: victoires quotidiennes",{ _num: daysLeft }));
+                        this.subTitleText2.set_text(Lang.t._("Prochaine récompense dans ::num:: victoires quotidiennes",{ num: daysLeft }));
                     }
                 }
-                this.stepBonus = this.addStep(Lang.t.get("Bonus de victoire contre le Boss :",null), Lang.t.untranslated(Std.int(cast 250)));
+                this.stepBonus = this.addStep(Lang.t._("Bonus de victoire contre le Boss :"), Lang.t.untranslated(Std.int(cast 250)));
                 pr.Game.ME.scoring.exploScore.addValue(Std.int(cast 250));
             }
         }
-        this.stepChrono = this.addStep(Lang.t.get("Temps Restant :",null), Lang.ftime(pr.Game.ME.scoring.getTimeLeftS(), true, null));
-        this.stepTotal = this.addStep(Lang.t.get("Score Total :",null), Lang.t.untranslated(0), true);
+        this.stepChrono = this.addStep(Lang.t._("Temps Restant :"), Lang.ftime(pr.Game.ME.scoring.getTimeLeftS(), true, null));
+        this.stepTotal = this.addStep(Lang.t._("Score Total :"), Lang.t.untranslated(0), true);
         this.addSpacerLine();
-        this.sendText = Assets.makeText(Lang.t.get("Connexion au serveur...",null), 1820644, true, this.fb);
+        this.sendText = Assets.makeText(Lang.t._("Connexion au serveur..."), 1820644, true, this.fb);
         this.sendText.alpha = 0.0;
         this.stepTotal.flow.alpha = 0.0;
         if (this.stepBonus != null) {
@@ -166,7 +166,7 @@ class EndScoreMode extends Process {
     }
 
     public function setControlLabel(fail: Bool): Void {
-        super.createControlLabel([cast { acts: [14], label: fail ? Lang.t.get("Réessayer l'envoi",null) : Lang.t.get("Recommencer",null), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t.get("Menu principal",null), cond: (null : (Void -> Bool)) }]);
+        super.createControlLabel([cast { acts: [14], label: fail ? Lang.t._("Réessayer l'envoi") : Lang.t._("Recommencer"), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t._("Menu principal"), cond: (null : (Void -> Bool)) }]);
     }
 
     public function saveScore(): Void {
@@ -183,13 +183,13 @@ class EndScoreMode extends Process {
         switch (r) {
         case Error(s):
             this.saveScoreSuccess = false;
-            this.sendText.set_text(Lang.t.get("Échec de l'envoi du score : ::reason::",{ _reason: s }));
+            this.sendText.set_text(Lang.t._("Échec de l'envoi du score : ::reason::",{ reason: s }));
             this.sendText.set_textColor(15081242);
             this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
         case Data(enumParam73):
             var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
             this.saveScoreSuccess = true;
-            this.sendText.set_text(Lang.t.get("Score envoyé avec succés !",null));
+            this.sendText.set_text(Lang.t._("Score envoyé avec succés !"));
             this.sendText.set_textColor(1632035);
             this.setControlLabel(false);
             this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
@@ -269,19 +269,19 @@ class EndScoreMode extends Process {
             var t1: String = null;
             var t2: String = null;
             if (sr.oldRank == null) {
-                t2 = Lang.t.get("Vous êtes monté au rang ::rng:: !",{ _rng: sr.newRank.pos });
+                t2 = Lang.t._("Vous êtes monté au rang ::rng:: !",{ rng: sr.newRank.pos });
             } else {
                 if (sr.newRank.pos < sr.oldRank.pos) {
-                    t1 = Lang.t.get("Vous avez battu votre record !",null);
-                    t2 = Lang.t.get("Vous êtes désormais au rang ::rng:: !",{ _rng: sr.newRank.pos });
+                    t1 = Lang.t._("Vous avez battu votre record !");
+                    t2 = Lang.t._("Vous êtes désormais au rang ::rng:: !",{ rng: sr.newRank.pos });
                 } else {
                     if (sr.newRank.pos >= sr.oldRank.pos) {
                         if (sr.oldRank.score == sr.newRank.score) {
-                            t1 = Lang.t.get("Malheureusement, vous n'avez pas battu votre record du jour, qui est de ::pts:: points.",{ _pts: sr.oldRank.score });
+                            t1 = Lang.t._("Malheureusement, vous n'avez pas battu votre record du jour, qui est de ::pts:: points.",{ pts: sr.oldRank.score });
                         } else {
-                            t1 = Lang.t.get("Vous avez battu votre record, mais pas assez pour changer de rang.",null);
+                            t1 = Lang.t._("Vous avez battu votre record, mais pas assez pour changer de rang.");
                         }
-                        t2 = Lang.t.get("Vous êtes toujours au rang ::rng::.",{ _rng: sr.newRank.pos });
+                        t2 = Lang.t._("Vous êtes toujours au rang ::rng::.",{ rng: sr.newRank.pos });
                     }
                 }
             }

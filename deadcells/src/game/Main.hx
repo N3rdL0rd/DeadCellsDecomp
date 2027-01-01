@@ -268,8 +268,8 @@ class Main extends Process {
             game.pause();
             game.hud.hide(null);
             var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
-            mp.text(Lang.t.get("Avertissement",null), null, true);
-            mp.text(Lang.t.get("Votre score ne pourra pas être enregistré, cette fonctionnalité nécessite d'être connecté sur ::platform::.",{ _platform: tool.ServerApi.getPlatformName() }), null, true);
+            mp.text(Lang.t._("Avertissement"), null, true);
+            mp.text(Lang.t._("Votre score ne pourra pas être enregistré, cette fonctionnalité nécessite d'être connecté sur ::platform::.",{ platform: tool.ServerApi.getPlatformName() }), null, true);
             mp.onClose = function() {
             game.hud.show(null);
             game.resume();
@@ -284,16 +284,16 @@ class Main extends Process {
                 } else {
                     this.transition(null, function():Process {
             var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
-            mp.text(Lang.t.get("Échec",null), null, true);
-            mp.text(Lang.t.get("Votre version n'est pas à jour. Veuillez mettre à jour le jeu, s'il vous plaît.",null), null, true);
+            mp.text(Lang.t._("Échec"), null, true);
+            mp.text(Lang.t._("Votre version n'est pas à jour. Veuillez mettre à jour le jeu, s'il vous plaît."), null, true);
             return new TitleScreen(null);
         }, (null:Null<Float>), null);
                 }
             }
         }, () -> this.transition(null, function():Process {
             var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
-            mp.text(Lang.t.get("Échec",null), null, true);
-            mp.text(Lang.t.get("Problème de connexion au serveur.\nVeuillez vérifier votre connexion internet.",null), null, true);
+            mp.text(Lang.t._("Échec"), null, true);
+            mp.text(Lang.t._("Problème de connexion au serveur.\nVeuillez vérifier votre connexion internet."), null, true);
             return new TitleScreen(null);
         }, (null:Null<Float>), null));
             return null;

@@ -77,7 +77,7 @@ class BankATMButton extends en.Interactive {
             this.reduceUseLeft();
         } else {
             this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
-            var text: String = Lang.t.get("U28_ATM_LIMIT",null);
+            var text: String = Lang.t._("U28_ATM_LIMIT");
             var color: Null<Int> = Text.COLORS.get("BR");
             if (color == null) {
                 color = 16777215;
@@ -112,7 +112,7 @@ class BankATMButton extends en.Interactive {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    var text: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
+                    var text: String = Lang.t._("U28_ATM_GIVE_MONEY_1");
                     if (this.life > 0 && !this.destroyed) {
                         this.say(text, null, null, null);
                         if (this.lastSay != null) {
@@ -125,7 +125,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 1:
-                    var text2: String = Lang.t.get("U28_ATM_GIVE_MONEY_2",null);
+                    var text2: String = Lang.t._("U28_ATM_GIVE_MONEY_2");
                     if (this.life > 0 && !this.destroyed) {
                         this.say(text2, null, null, null);
                         if (this.lastSay != null) {
@@ -138,7 +138,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 2:
-                    var text3: String = Lang.t.get("U28_ATM_GIVE_MONEY_3",null);
+                    var text3: String = Lang.t._("U28_ATM_GIVE_MONEY_3");
                     if (this.life > 0 && !this.destroyed) {
                         this.say(text3, null, null, null);
                         if (this.lastSay != null) {
@@ -151,7 +151,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 3:
-                    var text4: String = Lang.t.get("U28_ATM_GIVE_MONEY_4",null);
+                    var text4: String = Lang.t._("U28_ATM_GIVE_MONEY_4");
                     if (this.life > 0 && !this.destroyed) {
                         this.say(text4, null, null, null);
                         if (this.lastSay != null) {
@@ -164,7 +164,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 default:
-                    var text5: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
+                    var text5: String = Lang.t._("U28_ATM_GIVE_MONEY_1");
                     if (this.life > 0 && !this.destroyed) {
                         this.say(text5, null, null, null);
                         if (this.lastSay != null) {

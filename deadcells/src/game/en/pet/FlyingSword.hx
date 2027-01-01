@@ -175,121 +175,121 @@ class FlyingSword extends en.Pet {
     public function initSayDeck(): Void {
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(8);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("I hope you have food for me. || Flying sword voiceline: When invoked.",null);
+        nativeArray[0] = langT._("I hope you have food for me. || Flying sword voiceline: When invoked.");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("*yawn* ... Why did you wake me up for? || Flying sword voiceline: When invoked.",null);
+        nativeArray[1] = langT2._("*yawn* ... Why did you wake me up for? || Flying sword voiceline: When invoked.");
         var langT3: GetText = Lang.t;
-        nativeArray[2] = langT3.get("We're fighting? Who? Ah, doesn't matter! || Flying sword voiceline: When invoked.",null);
+        nativeArray[2] = langT3._("We're fighting? Who? Ah, doesn't matter! || Flying sword voiceline: When invoked.");
         var langT4: GetText = Lang.t;
-        nativeArray[3] = langT4.get("Où tu étais ? Et avec qui ? || Flying sword voiceline: When invoked.",null);
+        nativeArray[3] = langT4._("Où tu étais ? Et avec qui ? || Flying sword voiceline: When invoked.");
         var langT5: GetText = Lang.t;
-        nativeArray[4] = langT5.get("I missed you so much. || Flying sword voiceline: When invoked.",null);
+        nativeArray[4] = langT5._("I missed you so much. || Flying sword voiceline: When invoked.");
         var langT6: GetText = Lang.t;
-        nativeArray[5] = langT6.get("I’m not letting you out of my sight ever again. || Flying sword voiceline: When invoked.",null);
+        nativeArray[5] = langT6._("I’m not letting you out of my sight ever again. || Flying sword voiceline: When invoked.");
         var langT7: GetText = Lang.t;
-        nativeArray[6] = langT7.get("It’s just me and you from now on. || Flying sword voiceline: When invoked.",null);
+        nativeArray[6] = langT7._("It’s just me and you from now on. || Flying sword voiceline: When invoked.");
         var langT8: GetText = Lang.t;
-        nativeArray[7] = langT8.get("It’s so much better when we’re together. || Flying sword voiceline: When invoked.",null);
+        nativeArray[7] = langT8._("It’s so much better when we’re together. || Flying sword voiceline: When invoked.");
         this.appearDeck = cast hl.types.ArrayObj.alloc(nativeArray);
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(1);
         var langT9: GetText = Lang.t;
-        nativeArray2[0] = langT9.get("DLC3 Jealous FlyingSword just killed a pet : Is there something wrong ?",null);
+        nativeArray2[0] = langT9._("DLC3 Jealous FlyingSword just killed a pet : Is there something wrong ?");
         this.killedPetDeck = cast hl.types.ArrayObj.alloc(nativeArray2);
         var nativeArray3: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT10: GetText = Lang.t;
-        nativeArray3[0] = langT10.get("I feel like the island changed a bit... No, I must be imagining things. || Flying sword voiceline: Small talk.",null);
+        nativeArray3[0] = langT10._("I feel like the island changed a bit... No, I must be imagining things. || Flying sword voiceline: Small talk.");
         var langT11: GetText = Lang.t;
-        nativeArray3[1] = langT11.get("The last monster was kinda spicy... || Flying sword voiceline: Small talk.",null);
+        nativeArray3[1] = langT11._("The last monster was kinda spicy... || Flying sword voiceline: Small talk.");
         var langT12: GetText = Lang.t;
-        nativeArray3[2] = langT12.get("At least the landscape is pretty. || Flying sword voiceline: Small talk.",null);
+        nativeArray3[2] = langT12._("At least the landscape is pretty. || Flying sword voiceline: Small talk.");
         var langT13: GetText = Lang.t;
-        nativeArray3[3] = langT13.get("I'm glad I don't have a sense of smell. || Flying sword voiceline: Small talk.",null);
+        nativeArray3[3] = langT13._("I'm glad I don't have a sense of smell. || Flying sword voiceline: Small talk.");
         this.smallTalkDeck = cast hl.types.ArrayObj.alloc(nativeArray3);
         var nativeArray4: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT14: GetText = Lang.t;
-        nativeArray4[0] = langT14.get("Come on, hit something! || Flying sword voiceline: Will soon disappeared because it's bored.",null);
+        nativeArray4[0] = langT14._("Come on, hit something! || Flying sword voiceline: Will soon disappeared because it's bored.");
         var langT15: GetText = Lang.t;
-        nativeArray4[1] = langT15.get("I'm boooored... || Flying sword voiceline: Will soon disappeared because it's bored.",null);
+        nativeArray4[1] = langT15._("I'm boooored... || Flying sword voiceline: Will soon disappeared because it's bored.");
         var langT16: GetText = Lang.t;
-        nativeArray4[2] = langT16.get("Give me monsters!!! || Flying sword voiceline: Will soon disappeared because it's bored.",null);
+        nativeArray4[2] = langT16._("Give me monsters!!! || Flying sword voiceline: Will soon disappeared because it's bored.");
         var langT17: GetText = Lang.t;
-        nativeArray4[3] = langT17.get("Where's the fight ? || Flying sword voiceline: Will soon disappeared because it's bored.",null);
+        nativeArray4[3] = langT17._("Where's the fight ? || Flying sword voiceline: Will soon disappeared because it's bored.");
         this.impatientDeck = cast hl.types.ArrayObj.alloc(nativeArray4);
         var nativeArray5: hl.NativeArray<String> = new hl.NativeArray<String>(6);
         var langT18: GetText = Lang.t;
-        nativeArray5[0] = langT18.get("You never use me anyway! I'm off. || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[0] = langT18._("You never use me anyway! I'm off. || Flying sword voiceline: When disappearing.");
         var langT19: GetText = Lang.t;
-        nativeArray5[1] = langT19.get("You're boring, ciao! || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[1] = langT19._("You're boring, ciao! || Flying sword voiceline: When disappearing.");
         var langT20: GetText = Lang.t;
-        nativeArray5[2] = langT20.get("Wake me up when there's some action. || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[2] = langT20._("Wake me up when there's some action. || Flying sword voiceline: When disappearing.");
         var langT21: GetText = Lang.t;
-        nativeArray5[3] = langT21.get("You’re always busy! || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[3] = langT21._("You’re always busy! || Flying sword voiceline: When disappearing.");
         var langT22: GetText = Lang.t;
-        nativeArray5[4] = langT22.get("Pourquoi on ne peut pas tuer ensemble !? || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[4] = langT22._("Pourquoi on ne peut pas tuer ensemble !? || Flying sword voiceline: When disappearing.");
         var langT23: GetText = Lang.t;
-        nativeArray5[5] = langT23.get("On ne massacre plus comme avant... || Flying sword voiceline: When disappearing.",null);
+        nativeArray5[5] = langT23._("On ne massacre plus comme avant... || Flying sword voiceline: When disappearing.");
         this.disappearDeck = cast hl.types.ArrayObj.alloc(nativeArray5);
         var nativeArray6: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT24: GetText = Lang.t;
-        nativeArray6[0] = langT24.get("Yes! Let's kill them! || Flying sword voiceline: When grabbed by the Hero.",null);
+        nativeArray6[0] = langT24._("Yes! Let's kill them! || Flying sword voiceline: When grabbed by the Hero.");
         var langT25: GetText = Lang.t;
-        nativeArray6[1] = langT25.get("Come on! Kill them! || Flying sword voiceline: When grabbed by the Hero.",null);
+        nativeArray6[1] = langT25._("Come on! Kill them! || Flying sword voiceline: When grabbed by the Hero.");
         var langT26: GetText = Lang.t;
-        nativeArray6[2] = langT26.get("Nobody handles me like you do. || Flying sword voiceline: When grabbed by the Hero.",null);
+        nativeArray6[2] = langT26._("Nobody handles me like you do. || Flying sword voiceline: When grabbed by the Hero.");
         this.grabDeck = cast hl.types.ArrayObj.alloc(nativeArray6);
         var nativeArray7: hl.NativeArray<String> = new hl.NativeArray<String>(1);
         var langT27: GetText = Lang.t;
-        nativeArray7[0] = langT27.get("Let's go hunt some more! || Flying sword voiceline: When released by the Hero.",null);
+        nativeArray7[0] = langT27._("Let's go hunt some more! || Flying sword voiceline: When released by the Hero.");
         this.releaseDeck = cast hl.types.ArrayObj.alloc(nativeArray7);
         var nativeArray8: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT28: GetText = Lang.t;
-        nativeArray8[0] = langT28.get("I'm preparing this one! || Flying sword voiceline: When attacking an unmarked target.",null);
+        nativeArray8[0] = langT28._("I'm preparing this one! || Flying sword voiceline: When attacking an unmarked target.");
         var langT29: GetText = Lang.t;
-        nativeArray8[1] = langT29.get("Hey oh~ hey oh~ ! || Flying sword voiceline: When attacking an unmarked target.",null);
+        nativeArray8[1] = langT29._("Hey oh~ hey oh~ ! || Flying sword voiceline: When attacking an unmarked target.");
         var langT30: GetText = Lang.t;
-        nativeArray8[2] = langT30.get("Tayauuh! || Flying sword voiceline: When attacking an unmarked target.",null);
+        nativeArray8[2] = langT30._("Tayauuh! || Flying sword voiceline: When attacking an unmarked target.");
         this.attackUnmarkedDeck = cast hl.types.ArrayObj.alloc(nativeArray8);
         var nativeArray9: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT31: GetText = Lang.t;
-        nativeArray9[0] = langT31.get("Your blood is mine! || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).",null);
+        nativeArray9[0] = langT31._("Your blood is mine! || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).");
         var langT32: GetText = Lang.t;
-        nativeArray9[1] = langT32.get("Yummi! || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).",null);
+        nativeArray9[1] = langT32._("Yummi! || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).");
         var langT33: GetText = Lang.t;
-        nativeArray9[2] = langT33.get("Feels good, doesn't it? || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).",null);
+        nativeArray9[2] = langT33._("Feels good, doesn't it? || Flying sword voiceline: When attacking marked target (consuming the mark and hitting a crit).");
         this.attackConsumeDeck = cast hl.types.ArrayObj.alloc(nativeArray9);
         var nativeArray10: hl.NativeArray<String> = new hl.NativeArray<String>(2);
         var langT34: GetText = Lang.t;
-        nativeArray10[0] = langT34.get("This one is ready, let's kill it! || Flying sword voiceline: When a target has max number of marks.",null);
+        nativeArray10[0] = langT34._("This one is ready, let's kill it! || Flying sword voiceline: When a target has max number of marks.");
         var langT35: GetText = Lang.t;
-        nativeArray10[1] = langT35.get("Consume the marks! || Flying sword voiceline: When a target has max number of marks.",null);
+        nativeArray10[1] = langT35._("Consume the marks! || Flying sword voiceline: When a target has max number of marks.");
         this.attackFullMarkedDeck = cast hl.types.ArrayObj.alloc(nativeArray10);
         var nativeArray11: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT36: GetText = Lang.t;
-        nativeArray11[0] = langT36.get("Yes! || Flying sword voiceline: When the Hero consumes a mark.",null);
+        nativeArray11[0] = langT36._("Yes! || Flying sword voiceline: When the Hero consumes a mark.");
         var langT37: GetText = Lang.t;
-        nativeArray11[1] = langT37.get("Hit them! || Flying sword voiceline: When the Hero consumes a mark.",null);
+        nativeArray11[1] = langT37._("Hit them! || Flying sword voiceline: When the Hero consumes a mark.");
         var langT38: GetText = Lang.t;
-        nativeArray11[2] = langT38.get("More! || Flying sword voiceline: When the Hero consumes a mark.",null);
+        nativeArray11[2] = langT38._("More! || Flying sword voiceline: When the Hero consumes a mark.");
         var langT39: GetText = Lang.t;
-        nativeArray11[3] = langT39.get("Ahaha! || Flying sword voiceline: When the Hero consumes a mark.",null);
+        nativeArray11[3] = langT39._("Ahaha! || Flying sword voiceline: When the Hero consumes a mark.");
         this.parentHitMarkedDeck = cast hl.types.ArrayObj.alloc(nativeArray11);
         var nativeArray12: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT40: GetText = Lang.t;
-        nativeArray12[0] = langT40.get("Focus on the marked ones! || Flying sword voiceline: When the Hero hit an unmarked target.",null);
+        nativeArray12[0] = langT40._("Focus on the marked ones! || Flying sword voiceline: When the Hero hit an unmarked target.");
         var langT41: GetText = Lang.t;
-        nativeArray12[1] = langT41.get("I didn't mark this one! || Flying sword voiceline: When the Hero hit an unmarked target.",null);
+        nativeArray12[1] = langT41._("I didn't mark this one! || Flying sword voiceline: When the Hero hit an unmarked target.");
         var langT42: GetText = Lang.t;
-        nativeArray12[2] = langT42.get("Wrong target! || Flying sword voiceline: When the Hero hit an unmarked target.",null);
+        nativeArray12[2] = langT42._("Wrong target! || Flying sword voiceline: When the Hero hit an unmarked target.");
         var langT43: GetText = Lang.t;
-        nativeArray12[3] = langT43.get("Lemme mark them first! || Flying sword voiceline: When the Hero hit an unmarked target.",null);
+        nativeArray12[3] = langT43._("Lemme mark them first! || Flying sword voiceline: When the Hero hit an unmarked target.");
         this.parentHitNoMarkedDeck = cast hl.types.ArrayObj.alloc(nativeArray12);
         var nativeArray13: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT44: GetText = Lang.t;
-        nativeArray13[0] = langT44.get("Let me at it! || Flying sword voiceline: When the Hero has fully marked a target.",null);
+        nativeArray13[0] = langT44._("Let me at it! || Flying sword voiceline: When the Hero has fully marked a target.");
         var langT45: GetText = Lang.t;
-        nativeArray13[1] = langT45.get("I wanna eat it! || Flying sword voiceline: When the Hero has fully marked a target.",null);
+        nativeArray13[1] = langT45._("I wanna eat it! || Flying sword voiceline: When the Hero has fully marked a target.");
         var langT46: GetText = Lang.t;
-        nativeArray13[2] = langT46.get("Release me now! || Flying sword voiceline: When the Hero has fully marked a target.",null);
+        nativeArray13[2] = langT46._("Release me now! || Flying sword voiceline: When the Hero has fully marked a target.");
         this.parentHitFullMarkDeck = cast hl.types.ArrayObj.alloc(nativeArray13);
     }
 
@@ -2455,7 +2455,7 @@ class FlyingSword extends en.Pet {
     }
 
     public override function noPetReaction(): Void {
-        var text: String = Lang.t.get("U30_SERENADE_NOPAT",null);
+        var text: String = Lang.t._("U30_SERENADE_NOPAT");
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
@@ -2475,7 +2475,7 @@ class FlyingSword extends en.Pet {
         this._level.fx.attackAnnounce(this);
         this.cd.setS("noTalking", 2.0, false);
         if (this.petCount == 0) {
-            var text: String = Lang.t.get("U30_SERENADE_PAT_1",null);
+            var text: String = Lang.t._("U30_SERENADE_PAT_1");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -2492,7 +2492,7 @@ class FlyingSword extends en.Pet {
         } else {
             if (this.petCount == 1) {
                 var text: String;
-                text = Lang.t.get("U30_SERENADE_PAT_2",null);
+                text = Lang.t._("U30_SERENADE_PAT_2");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -2508,7 +2508,7 @@ class FlyingSword extends en.Pet {
                 }
             } else {
                 var text: String;
-                text = Lang.t.get("U30_SERENADE_PAT_3",null);
+                text = Lang.t._("U30_SERENADE_PAT_3");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -2538,7 +2538,7 @@ class FlyingSword extends en.Pet {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
         tool.atk.AttackUtils.hit(atk, (cast this.parent : en.Hero));
-        var text: String = Lang.t.get("U30_SERENADE_PAT_4",null);
+        var text: String = Lang.t._("U30_SERENADE_PAT_4");
         if (this.life > 0 && !this.destroyed) {
             this.say(text, null, null, null);
             if (this.lastSay != null) {

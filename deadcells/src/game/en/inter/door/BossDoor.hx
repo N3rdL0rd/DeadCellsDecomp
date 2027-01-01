@@ -84,7 +84,7 @@ class BossDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed && !this.locked) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            e.addActivate(Lang.t._("Ouvrir"), null, null);
         }
     }
 

@@ -170,7 +170,7 @@ class MobSelector extends GridSelector {
         var nameText: Text = this.nameText;
         var text: String;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            text = Lang.t.get("VERROUILLÉ",null);
+            text = Lang.t._("VERROUILLÉ");
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
@@ -182,7 +182,7 @@ class MobSelector extends GridSelector {
     }
 
     public override function getTitleText(): String {
-        return Lang.t.get("Select a mob",null);
+        return Lang.t._("Select a mob");
     }
 
     public function mobFromEntry(entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }): String {

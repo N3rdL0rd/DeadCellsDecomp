@@ -35,7 +35,7 @@ class CarmillaMask extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Examiner",null), null, null);
+        e.addActivate(Lang.t._("Examiner"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

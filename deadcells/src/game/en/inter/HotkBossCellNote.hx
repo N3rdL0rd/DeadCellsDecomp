@@ -31,7 +31,7 @@ class HotkBossCellNote extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(Lang.t.get("Inspecter",null), null, null);
+        e.addActivate(Lang.t._("Inspecter"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -43,11 +43,11 @@ class HotkBossCellNote extends en.Interactive {
             100;
             by.lookAt(this);
             by.spr.get_anim().play("remain", null, null).loop(null);
-            by.say(Lang.t.get("\"If you read this, it means that I'm dead.\" || 5th BC clue",null), null, null, null);
+            by.say(Lang.t._("\"If you read this, it means that I'm dead.\" || 5th BC clue"), null, null, null);
             end;
-            by.say(Lang.t.get("\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\"",null), null, null, null);
+            by.say(Lang.t._("\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\""), null, null, null);
             end;
-            by.say(Lang.t.get("\"The King entrusted him with something that mustn't fall in the wrong hands.\"",null), null, null, null);
+            by.say(Lang.t._("\"The King entrusted him with something that mustn't fall in the wrong hands.\""), null, null, null);
             end;
             by.closeSay();
             by.spr.get_anim().play("what", null, null);

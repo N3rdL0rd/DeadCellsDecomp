@@ -27,11 +27,11 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
             gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
             end;
             100;
-            this.say(Lang.t.get("Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto",null), null, null, null);
+            this.say(Lang.t._("Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto"), null, null, null);
             end;
-            this.say(Lang.t.get("It's all about training here... Kill or die trying!",null), null, null, null);
+            this.say(Lang.t._("It's all about training here... Kill or die trying!"), null, null, null);
             end;
-            this.say(Lang.t.get("And maybe try again.",null), null, null, null);
+            this.say(Lang.t._("And maybe try again."), null, null, null);
             end;
             this.closeSay();
             this.onComplete();
@@ -54,15 +54,15 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                     gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : Void -> Void));
                     end;
                     100;
-                    this.say(Lang.t.get("So this is were these doors lead! Neat! || TutoKnight boss room tuto first time",null), null, null, null);
+                    this.say(Lang.t._("So this is were these doors lead! Neat! || TutoKnight boss room tuto first time"), null, null, null);
                     end;
-                    this.say(Lang.t.get("I guess it works just like the other room, so go ahead and train all you want.",null), null, null, null);
+                    this.say(Lang.t._("I guess it works just like the other room, so go ahead and train all you want."), null, null, null);
                     end;
-                    this.say(Lang.t.get("Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto",null), null, null, null);
+                    this.say(Lang.t._("Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto"), null, null, null);
                     end;
-                    this.say(Lang.t.get("It's all about training here... Kill or die trying!",null), null, null, null);
+                    this.say(Lang.t._("It's all about training here... Kill or die trying!"), null, null, null);
                     end;
-                    this.say(Lang.t.get("And maybe try again.",null), null, null, null);
+                    this.say(Lang.t._("And maybe try again."), null, null, null);
                     end;
                     this.closeSay();
                     this.onCompleteProgress();
@@ -73,7 +73,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 var sentenceIndex: Int = Std.random(3);
                 switch (sentenceIndex) {
                     case 0:
-                        var label = Lang.t.get("Once more unto the breach, I see? || TutoKnight boss room emote",null);
+                        var label = Lang.t._("Once more unto the breach, I see? || TutoKnight boss room emote");
                         if (this.life > 0 && !this.destroyed) {
                             super.say(label, null, null, null);
                             if (this.lastSay != null) {
@@ -88,7 +88,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 1:
-                        var label2 = Lang.t.get("Good training!",null);
+                        var label2 = Lang.t._("Good training!");
                         if (this.life > 0 && !this.destroyed) {
                             super.say(label2, null, null, null);
                             if (this.lastSay != null) {
@@ -103,7 +103,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 2:
-                        var label3 = Lang.t.get("And once again, don't fear death.",null);
+                        var label3 = Lang.t._("And once again, don't fear death.");
                         if (this.life > 0 && !this.destroyed) {
                             super.say(label3, null, null, null);
                             if (this.lastSay != null) {

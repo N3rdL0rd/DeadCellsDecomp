@@ -45,8 +45,8 @@ class AssistMode extends OptionsBase {
     public override function initControlLabel(): Void {
         var isOnTuto: Bool = this.curSection == OptionsSection.AM_Tuto;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> !isOnTuto };
-        nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> !isOnTuto };
+        nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: () -> !isOnTuto };
+        nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: () -> !isOnTuto };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
     }
 
@@ -62,7 +62,7 @@ class AssistMode extends OptionsBase {
 
     public function showMain(): Void {
         Audio.ME.fadeModalEffect(1.0);
-        this.title.set_text(Lang.t.get("U29_ASSIST_MODE",null));
+        this.title.set_text(Lang.t._("U29_ASSIST_MODE"));
         var localBG: h2d.Graphics = super.createScroller(0.0);
         var scrollerFlow: h2d.Flow = this.scrollerFlow;
         var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -73,37 +73,37 @@ class AssistMode extends OptionsBase {
         }
         var rpPad = customStageWidth * 0.03;
         scrollerFlow.set_paddingLeft(Std.int(rpPad));
-        super.addToggleWidget(Lang.t.get("U29_REVEAL_MAP",null), Lang.t.get("U29_REVEAL_MAP_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_REVEAL_MAP"), Lang.t._("U29_REVEAL_MAP_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.revealMap;
             optionsAssistMode.revealMap = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.revealMap, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_AUTO_HIT_OPTION",null), Lang.t.get("U29_AUTO_HIT_OPTION_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_AUTO_HIT_OPTION"), Lang.t._("U29_AUTO_HIT_OPTION_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.modeAuto;
             optionsAssistMode.modeAuto = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.modeAuto, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_AUTO_BREAK_DOORS_OPTION",null), Lang.t.get("U29_AUTO_BREAK_DOORS_OPTION_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_AUTO_BREAK_DOORS_OPTION"), Lang.t._("U29_AUTO_BREAK_DOORS_OPTION_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.autoBreakDoors;
             optionsAssistMode.autoBreakDoors = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.autoBreakDoors, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_PARRY",null), Lang.t.get("U29_PARRY_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_PARRY"), Lang.t._("U29_PARRY_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.easyParry;
             optionsAssistMode.easyParry = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.easyParry, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_TRAP",null), Lang.t.get("U29_TRAP_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_TRAP"), Lang.t._("U29_TRAP_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.easyTrap;
             optionsAssistMode.easyTrap = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.easyTrap, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U35_SLOWER_MOBS",null), Lang.t.get("U35_SLOWER_MOBS_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U35_SLOWER_MOBS"), Lang.t._("U35_SLOWER_MOBS_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.slowerMobs;
             optionsAssistMode.slowerMobs = revealMap;
@@ -114,35 +114,35 @@ class AssistMode extends OptionsBase {
             isLocked = pr.Game.ME.lockAssistModeValues;
         }
         if (!isLocked) {
-            super.addSliderWidget(Lang.t.get("U29_TRAP_DAMAGE",null), function(v: Float): Void { Main.ME.options.assistMode.trapDamage = v; }, Main.ME.options.assistMode.trapDamage, 0.2, this.scrollerFlow, true, 0.2, cast 1, null);
-            super.addSliderWidget(Lang.t.get("U29_ENEMY_HEALTH",null), function(v: Float): Void { Main.ME.options.assistMode.enemyHealth = v; }, Main.ME.options.assistMode.enemyHealth, this.scrollerFlow, true, 0.2, cast 1, null);
-            super.addSliderWidget(Lang.t.get("U29_ENEMY_DAMAGE",null), function(v: Float): Void { Main.ME.options.assistMode.enemyDamage = v; }, Main.ME.options.assistMode.enemyDamage, this.scrollerFlow, true, 0.2, cast 1, null);
+            super.addSliderWidget(Lang.t._("U29_TRAP_DAMAGE"), function(v: Float): Void { Main.ME.options.assistMode.trapDamage = v; }, Main.ME.options.assistMode.trapDamage, 0.2, this.scrollerFlow, true, 0.2, cast 1, null);
+            super.addSliderWidget(Lang.t._("U29_ENEMY_HEALTH"), function(v: Float): Void { Main.ME.options.assistMode.enemyHealth = v; }, Main.ME.options.assistMode.enemyHealth, this.scrollerFlow, true, 0.2, cast 1, null);
+            super.addSliderWidget(Lang.t._("U29_ENEMY_DAMAGE"), function(v: Float): Void { Main.ME.options.assistMode.enemyDamage = v; }, Main.ME.options.assistMode.enemyDamage, this.scrollerFlow, true, 0.2, cast 1, null);
         }
-        super.addToggleWidget(Lang.t.get("U34_MIMIC_SPAWN",null), Lang.t.get("U34_MIMIC_SPAWN_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U34_MIMIC_SPAWN"), Lang.t._("U34_MIMIC_SPAWN_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.lockMimicSpawn;
             optionsAssistMode.lockMimicSpawn = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.lockMimicSpawn, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_CONTINUE_ENABLED",null), Lang.t.get("U29_CONTINUE_ENABLED_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_CONTINUE_ENABLED"), Lang.t._("U29_CONTINUE_ENABLED_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.continueEnabled;
             optionsAssistMode.continueEnabled = revealMap;
             return revealMap;
         }, Main.ME.options.assistMode.continueEnabled, this.scrollerFlow).needResize = true;
         if (Main.ME.options.assistMode.continueEnabled) {
-            var text: String = Lang.t.get("U29_CONTINUE_COUNT",null);
+            var text: String = Lang.t._("U29_CONTINUE_COUNT");
             super.addListWidget(text, null, function(v: Int): Void { Main.ME.options.assistMode.gameContinue = v; }, Main.ME.options.assistMode.gameContinue, 5, [
                 Lang.t.untranslated("0"),
                 Lang.t.untranslated("1"),
                 Lang.t.untranslated("3"),
                 Lang.t.untranslated("7"),
-                Lang.t.get("U29_INFINITE_CONTINUE",null)
+                Lang.t._("U29_INFINITE_CONTINUE")
             ], 5, this.scrollerFlow);
         }
         super.addSeparator(null, this.scrollerFlow);
-        super.addSimpleWidget(Lang.t.get("U29_ASSIST_MODE_RESET",null), null, this.resetAssistMode, 5, this.scrollerFlow);
-        super.addSimpleWidget(Lang.t.get("U29_ASSIST_MODE_DEACTIVATE",null), null, this.disableAssistMode, 5, this.scrollerFlow);
+        super.addSimpleWidget(Lang.t._("U29_ASSIST_MODE_RESET"), null, this.resetAssistMode, 5, this.scrollerFlow);
+        super.addSimpleWidget(Lang.t._("U29_ASSIST_MODE_DEACTIVATE"), null, this.disableAssistMode, 5, this.scrollerFlow);
     }
 
     public function showTuto(): Void {
@@ -157,7 +157,7 @@ class AssistMode extends OptionsBase {
             o.scaleY = v;
         }
         Audio.ME.fadeModalEffect(1.0);
-        this.title.set_text(Lang.t.get("U29_ASSIST_MODE",null));
+        this.title.set_text(Lang.t._("U29_ASSIST_MODE"));
         this.tutoBox = FlowBox.createBoxBlueAssist(this.mainFlow, 12, 12, 16777215);
         this.tutoBox.set_isVertical(true);
         this.tutoBox.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
@@ -216,17 +216,17 @@ class AssistMode extends OptionsBase {
         var curTutoPage: Int = this.curTutoPage;
         switch (curTutoPage) {
             case 0:
-                this.tutoText.set_text(Lang.t.get("U29_ASSIST_MODE_ENABLE_TEXT_1",null));
-                var ctrlLabel: ControlLabel = new ControlLabel([14], Lang.t.get("Suivant",null), null, null, null, null);
+                this.tutoText.set_text(Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_1"));
+                var ctrlLabel: ControlLabel = new ControlLabel([14], Lang.t._("Suivant"), null, null, null, null);
                 this.botFlow.addChild(ctrlLabel);
             case 1:
-                this.tutoText.set_text(Lang.t.get("U29_ASSIST_MODE_ENABLE_TEXT_2",null));
+                this.tutoText.set_text(Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_2"));
                 var ctrlLabelFlow: h2d.Flow = new h2d.Flow(this.botFlow);
                 ctrlLabelFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                 ctrlLabelFlow.set_horizontalSpacing(60);
-                var ctrlLabelValidate: ControlLabel = new ControlLabel([14], Lang.t.get("U29_ASSIST_MODE_ACTIVATE",null), null, null, null, null);
+                var ctrlLabelValidate: ControlLabel = new ControlLabel([14], Lang.t._("U29_ASSIST_MODE_ACTIVATE"), null, null, null, null);
                 ctrlLabelFlow.addChild(ctrlLabelValidate);
-                var ctrlLabelCancel: ControlLabel = new ControlLabel([16], Lang.t.get("Retour",null), null, null, null, null);
+                var ctrlLabelCancel: ControlLabel = new ControlLabel([16], Lang.t._("Retour"), null, null, null, null);
                 ctrlLabelFlow.addChild(ctrlLabelCancel);
             default:
                 var tutoText: Text = this.tutoText;

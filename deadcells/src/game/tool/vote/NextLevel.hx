@@ -11,7 +11,7 @@ class NextLevel extends tool.TwitchVote {
         this.longVoteLabels = true;
         this.locksTwitchDoor = false;
         super.setForcedInitS(99999.0);
-        super.setDesc(Lang.t.get("Ou voudriez-vous aller ensuite ?",null));
+        super.setDesc(Lang.t._("Ou voudriez-vous aller ensuite ?"));
         var exits: Array<String> = [];
         for (r in pr.Game.ME.curLevel.map.rooms) {
             if (r.exitLevel != null) {
@@ -88,9 +88,9 @@ class NextLevel extends tool.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("QUEL NIVEAU APRÈS CELUI-CI ?",null));
+        super.send(Lang.t._("QUEL NIVEAU APRÈS CELUI-CI ?"));
         if (this.firstVoter != null) {
-            super.send(Lang.t.get("@::user:: a voté en premier.",{ _user: this.firstVoter }));
+            super.send(Lang.t._("@::user:: a voté en premier.",{ user: this.firstVoter }));
         }
         super.sendChoices();
     }

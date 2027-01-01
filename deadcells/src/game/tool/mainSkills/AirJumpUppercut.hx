@@ -26,7 +26,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             tutoTip.addText("+", null);
             tutoTip.addControl(10);
             tutoTip.addControl(0);
-            tutoTip.addText(Lang.t.get("DLCP_UPPERCUT_RUNE_NAME",null), null);
+            tutoTip.addText(Lang.t._("DLCP_UPPERCUT_RUNE_NAME"), null);
         }
     }
 

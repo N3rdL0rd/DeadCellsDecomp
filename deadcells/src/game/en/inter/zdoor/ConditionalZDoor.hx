@@ -211,7 +211,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+        e.addActivate(Lang.t._("Ouvrir"), null, null);
     }
 
     public override function postUpdate(): Void {

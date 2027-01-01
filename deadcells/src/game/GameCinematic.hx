@@ -120,7 +120,7 @@ class GameCinematic extends Process {
         if (displayMilliseconds == null) {
             displayMilliseconds = false;
         }
-        this.timeText = Assets.makeText(Lang.t.get("{Temps total de la partie@ST}\n::time::",{ _time: Lang.ftime(pr.Game.ME.data.gameTimeS, false, displayMilliseconds) }), null, null, null);
+        this.timeText = Assets.makeText(Lang.t._("{Temps total de la partie@ST}\n::time::",{ time: Lang.ftime(pr.Game.ME.data.gameTimeS, false, displayMilliseconds) }), null, null, null);
         var t: Text = this.timeText;
         var h: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var y: Float = Std.int(h * 0.95 - this.timeText.get_textHeight() * 0.5);
@@ -419,7 +419,7 @@ class GameCinematic extends Process {
         if (pr.Game.ME.controller != null) {
             if (this.onSkip != null) {
                 if (this.skipTip == null && !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
-                    this.skipTip = new ControlLabel([16], Lang.t.get("::key::(MAINTENU) Passer",{ _key: "" }), false, null, false, null);
+                    this.skipTip = new ControlLabel([16], Lang.t._("::key::(MAINTENU) Passer",{ key: "" }), false, null, false, null);
                     this.skipTip.alpha = 0.4;
                     Main.ME.root.addChildAt(this.skipTip, Const.ROOT_DP_MAX);
                 }

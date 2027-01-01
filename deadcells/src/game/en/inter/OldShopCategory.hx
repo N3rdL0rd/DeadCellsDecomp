@@ -78,7 +78,7 @@ class OldShopCategory extends en.Interactive {
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
-                return Lang.t.get("Aléatoire",null);
+                return Lang.t._("Aléatoire");
             }
             var roomAt2: Room;
             if (this._level == null) {
@@ -89,33 +89,33 @@ class OldShopCategory extends en.Interactive {
             }
             switch (Type.enumIndex(roomAt2.merchant.type)) {
                 case 0, 2, 4:
-                    return Lang.t.get("Aléatoire",null);
+                    return Lang.t._("Aléatoire");
                 case 1:
-                    return Lang.t.get("Capacités aléatoires",null);
+                    return Lang.t._("Capacités aléatoires");
                 case 3:
-                    return Lang.t.get("Armes aléatoires",null);
+                    return Lang.t._("Armes aléatoires");
             }
         }
         oldCat = this.oldCat;
         if (oldCat == null) {
-            return Lang.t.get("???",null);
+            return Lang.t._("???");
         }
         oldCat2 = cast(oldCat, Int);
         switch (oldCat2) {
             case 0:
-                return Lang.t.get("Pièges déployés",null);
+                return Lang.t._("Pièges déployés");
             case 1:
-                return Lang.t.get("Grenades",null);
+                return Lang.t._("Grenades");
             case 3:
-                return Lang.t.get("Capacités diverses",null);
+                return Lang.t._("Capacités diverses");
             case 4:
-                return Lang.t.get("Mêlée",null);
+                return Lang.t._("Mêlée");
             case 5:
-                return Lang.t.get("Distance",null);
+                return Lang.t._("Distance");
             case 6:
-                return Lang.t.get("Boucliers",null);
+                return Lang.t._("Boucliers");
             default:
-                return Lang.t.get("???",null);
+                return Lang.t._("???");
         }
     }
 
@@ -513,7 +513,7 @@ class OldShopCategory extends en.Interactive {
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt2.merchant == null) {
-                text = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                text = Lang.t._("Obtenir des équipements aléatoires (Choix définitif).");
             } else {
                 if (this._level == null) {
                     roomAt = null;
@@ -527,18 +527,18 @@ class OldShopCategory extends en.Interactive {
                 }
                 switch (roomAt.merchant.type) {
                     case level.MerchantType.Mini, level.MerchantType.Heals, level.MerchantType.Talismans:
-                        text = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                        text = Lang.t._("Obtenir des équipements aléatoires (Choix définitif).");
                     case level.MerchantType.Actives:
-                        text = Lang.t.get("Obtenir des Capacités aléatoires (Choix définitif).",null);
+                        text = Lang.t._("Obtenir des Capacités aléatoires (Choix définitif).");
                     case level.MerchantType.Weapons:
-                        text = Lang.t.get("Obtenir des Armes aléatoires (Choix définitif)",null);
+                        text = Lang.t._("Obtenir des Armes aléatoires (Choix définitif)");
                 }
             }
             e.text(text, null, null);
         } else {
-            e.text(Lang.t.get("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ _c: this.getCategoryName() }), null, null);
+            e.text(Lang.t._("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ c: this.getCategoryName() }), null, null);
         }
-        e.activate(Lang.t.get("Sélectionner",null), null, null);
+        e.activate(Lang.t._("Sélectionner"), null, null);
     }
 
     public override function postUpdate(): Void {

@@ -69,9 +69,9 @@ class RewardPopup extends Process {
         this.box = UIBox.drawBoxValidation(0.0, 0.0, 6, 6, false, true);
         this.wrapper.addChild(this.box);
         if (isMetaItem) {
-            this.title = Assets.makeMedievalText(Lang.t.get("NEW_META_ITEM_UNLOCKED",null), null, this.wrapper, null);
+            this.title = Assets.makeMedievalText(Lang.t._("NEW_META_ITEM_UNLOCKED"), null, this.wrapper, null);
         } else {
-            this.title = Assets.makeMedievalText(Lang.t.get("NOUVEL OBJET DÉBLOQUÉ !",null), null, this.wrapper, null);
+            this.title = Assets.makeMedievalText(Lang.t._("NOUVEL OBJET DÉBLOQUÉ !"), null, this.wrapper, null);
         }
         var zzSmooth1: Null<Bool> = null;
         var wrapper2: h2d.Object = this.wrapper;
@@ -155,14 +155,14 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
         return;
     };
         if (item.group == 13) {
-            this.skinText = Assets.makeText(Lang.t.get("Vous pourrez vous équiper de cette tenue auprès du Tailleur, dans la salle des fioles.",null), null, true, this.wrapper);
+            this.skinText = Assets.makeText(Lang.t._("Vous pourrez vous équiper de cette tenue auprès du Tailleur, dans la salle des fioles."), null, true, this.wrapper);
             this.skinText.set_textColor(cast(Text.COLORS.get("MI"), Int));
         }
         if (item.id == "BankUnlock") {
-            this.skinText = Assets.makeText(Lang.t.get("U28_BANK_UNLOCK_DESC_ADD",null), null, true, this.wrapper);
+            this.skinText = Assets.makeText(Lang.t._("U28_BANK_UNLOCK_DESC_ADD"), null, true, this.wrapper);
             this.skinText.set_textColor(cast(Text.COLORS.get("MI"), Int));
         }
-        this.clYes = new ControlLabel([14], Lang.t.get("Valider",null), null, null, null, null);
+        this.clYes = new ControlLabel([14], Lang.t._("Valider"), null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
         this.clYes.interactive.onClick = (e) -> {

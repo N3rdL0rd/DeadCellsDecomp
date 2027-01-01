@@ -123,7 +123,7 @@ class CryptDemon extends en.inter.Npc {
         var frames: Float;
         super.onActivate(by, lp);
         if (this.cd.has("chatted")) {
-            var text: String = Lang.t.get("Suivez la lumière.",null);
+            var text: String = Lang.t._("Suivez la lumière.");
             if (this.life > 0 && !this.destroyed) {
                 this.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -147,20 +147,20 @@ class CryptDemon extends en.inter.Npc {
                 100;
                 self.h.lookAt(self);
                 300;
-                self.say(Lang.t.get("Voici donc l'anomalie qu'elle recherche...",null), null, null, null);
+                self.say(Lang.t._("Voici donc l'anomalie qu'elle recherche..."), null, null, null);
                 end;
                 self.closeAllSays();
                 self.h.spr.get_anim().play("me", null, null).stopOnLastFrame();
                 500;
-                self.say(Lang.t.get("Vous vous êtes aventuré bien loin sous la surface, Déchu.",null), null, null, null);
+                self.say(Lang.t._("Vous vous êtes aventuré bien loin sous la surface, Déchu."), null, null, null);
                 end;
-                self.say(Lang.t.get("Obscure est la voie que vous avez choisi d'emprunter...",null), null, null, null);
+                self.say(Lang.t._("Obscure est la voie que vous avez choisi d'emprunter..."), null, null, null);
                 end;
                 self.closeAllSays();
                 300;
-                self.say(Lang.t.get("La lumière des stèles gardiennes vous accompagnera.",null), null, null, null);
+                self.say(Lang.t._("La lumière des stèles gardiennes vous accompagnera."), null, null, null);
                 end;
-                self.say(Lang.t.get("Mais pour combien de temps encore ?",null), null, null, null);
+                self.say(Lang.t._("Mais pour combien de temps encore ?"), null, null, null);
                 end;
                 self.closeSay();
                 500;
@@ -171,7 +171,7 @@ class CryptDemon extends en.inter.Npc {
                 self.h.spr.get_anim().stopWithStateAnims();
                 500;
                 self._level.viewport.shakeS(0.3, 0.3, 0.6);
-                self.say(Lang.t.get("Derrière vous, la grosse LUMIERE, juste là !",null), 9175040, null, null);
+                self.say(Lang.t._("Derrière vous, la grosse LUMIERE, juste là !"), 9175040, null, null);
                 end;
                 self.closeAllSays();
                 self.h.spr.get_anim().play("me", null, null).stopOnLastFrame();
@@ -212,7 +212,7 @@ class CryptDemon extends en.inter.Npc {
     }, 0, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("yes", null, null); }, 0, null);
             gc.cm.__add(function() {}, 1200, null);
-            gc.cm.__add(() -> self.say(Lang.t.get("...",null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t._("..."), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() { self.h.spr.get_anim().play("what", null, null).reverse(); }, 0, null);
             gc.cm.__add(() -> self.h.spr.get_anim().stopWithStateAnims(), 0, null);

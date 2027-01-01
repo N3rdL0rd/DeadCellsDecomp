@@ -78,7 +78,7 @@ class Confirmation extends Process {
         this.text = Assets.makeText(str, null, true, this.fb);
         this.text.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
-        this.clYes = new ControlLabel([14], validateStr == null ? Lang.t.get("Oui",null) : validateStr, null, null, null, null);
+        this.clYes = new ControlLabel([14], validateStr == null ? Lang.t._("Oui") : validateStr, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
         this.clYes.interactive.onClick = function(e: hxd.Event) {
@@ -90,7 +90,7 @@ class Confirmation extends Process {
         };
         this.fControl.addChild(this.clYes);
         if (onCancel != null) {
-            this.clNo = new ControlLabel([16], cancelStr == null ? Lang.t.get("Non",null) : cancelStr, null, null, null, null);
+            this.clNo = new ControlLabel([16], cancelStr == null ? Lang.t._("Non") : cancelStr, null, null, null, null);
             this.fControl.addChild(this.clNo);
             this.clNo.set_enableInteractive(true);
             this.clNo.interactive.set_cursor(hxd.Cursor.Button);

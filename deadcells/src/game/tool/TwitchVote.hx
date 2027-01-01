@@ -369,7 +369,7 @@ class TwitchVote implements hxbit.Serializable {
         var cdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
         var frames: Float = (cdInst == null ? 0.0 : cdInst.frames);
         if (frames / this.cd.baseFps > 600.0) {
-            this.timeText.set_text(Lang.t.get("Attente...",null));
+            this.timeText.set_text(Lang.t._("Attente..."));
             this.timeText.set_textColor(11765868);
         } else {
             var timeText: Text = this.timeText;

@@ -67,7 +67,7 @@ class TrainingMobSwitch extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(Lang.t.get("Activer",null), null, null);
+        e.addActivate(Lang.t._("Activer"), null, null);
     }
 
     public function disable(): Void {

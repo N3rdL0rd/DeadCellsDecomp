@@ -9,7 +9,7 @@ class FlaskGogglesUI extends Process {
         super(Main.ME);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(1);
-        nativeArray[0] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        nativeArray[0] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
     }
 }

@@ -99,7 +99,7 @@ class JumpDown extends tool.HeroMainSkill {
                 e.addControl(12);
                 e.addText("+", null);
                 e.addControl(0);
-                e.addText(Lang.t.get("Descendre",null), null);
+                e.addText(Lang.t._("Descendre"), null);
             } else {
                 var flag3: Bool;
                 if (this.hero._level.game.user.tutorial.current == "jumpDown") {

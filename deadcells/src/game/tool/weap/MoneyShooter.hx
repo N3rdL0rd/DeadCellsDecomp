@@ -49,7 +49,7 @@ class MoneyShooter extends tool.Weapon {
     }
 
     public override function onOutOfAmmoTry(): Void {
-        this.owner.popError(Lang.t.get("Pas assez d'or !",null), null);
+        this.owner.popError(Lang.t._("Pas assez d'or !"), null);
     }
 
     public override function onExecute(): Bool {

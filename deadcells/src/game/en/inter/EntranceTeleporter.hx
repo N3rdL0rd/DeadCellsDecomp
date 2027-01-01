@@ -41,7 +41,7 @@ class EntranceTeleporter extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Retour à l'entrée",null), null, null);
+        e.addActivate(Lang.t._("Retour à l'entrée"), null, null);
     }
 
     public function getTargetRoom(): Room {
@@ -92,7 +92,7 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var text: String = Lang.t.get("Ca ne semble pas fonctionner.",null);
+        var text: String = Lang.t._("Ca ne semble pas fonctionner.");
         if (h.life > 0 && !h.destroyed) {
             h.say(text, null, null, null);
             if (h.lastSay != null) {

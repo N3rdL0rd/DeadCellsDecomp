@@ -139,7 +139,7 @@ class Lang {
                         n = 2;
                     }
                 } else {
-                    return Lang.t.get("::s::s",{ _s: s });
+                    return Lang.t._("::s::s",{ s: s });
                 }
                 var ms2: String;
                 ms2 = Std.string(ms);
@@ -149,7 +149,7 @@ class Lang {
                     }
                     ms2 = "0" + ms2;
                 }
-                return langT.get("::s::s ::ms::ms",{ _s: s, _ms: ms2 });
+                return langT._("::s::s ::ms::ms",{ s: s, ms: ms2 });
             }
             if (h == 0) {
                 if (cast(withMs, Bool)) {
@@ -168,7 +168,7 @@ class Lang {
                         }
                         ms3 = "0" + ms3;
                     }
-                    return langT2.get("::m::m ::s::s ::ms::ms",{ _m: m, _s: s, _ms: ms3 });
+                    return langT2._("::m::m ::s::s ::ms::ms",{ m: m, s: s, ms: ms3 });
                 }
                 var langT3: GetText;
                 langT3 = Lang.t;
@@ -177,7 +177,7 @@ class Lang {
                 while (str.length < 2) {
                     str = "0" + str;
                 }
-                return langT3.get("::m::m ::s::s",{ _m: m, _s: str });
+                return langT3._("::m::m ::s::s",{ m: m, s: str });
             }
             if (cast(withMs, Bool)) {
                 var langT4: GetText;
@@ -205,7 +205,7 @@ class Lang {
                     }
                     ms4 = "0" + ms4;
                 }
-                return langT4.get("::h::h ::m::m ::s::s ::ms::ms",{ _h: h, _m: str2, _s: str3, _ms: ms4 });
+                return langT4._("::h::h ::m::m ::s::s ::ms::ms",{ h: h, m: str2, s: str3, ms: ms4 });
             }
             var langT5: GetText = Lang.t;
             var str4: String = Std.string(m);
@@ -216,7 +216,7 @@ class Lang {
             while (str5.length < 2) {
                 str5 = "0" + str5;
             }
-            return langT5.get("::h::h ::m::m ::s::s",{ _h: h, _m: str4, _s: str5 });
+            return langT5._("::h::h ::m::m ::s::s",{ h: h, m: str4, s: str5 });
         }
         if (h == 0 && m == 0) {
             var langT6: GetText;
@@ -228,7 +228,7 @@ class Lang {
                     n4 = 2;
                 }
             } else {
-                return Lang.t.get("::s:: seconde(s)",{ _s: s });
+                return Lang.t._("::s:: seconde(s)",{ s: s });
             }
             var ms5: String;
             ms5 = Std.string(ms);
@@ -238,7 +238,7 @@ class Lang {
                 }
                 ms5 = "0" + ms5;
             }
-            return langT6.get("::s:: seconde(s) ::ms:: milliseconde(s)",{ _s: s, _ms: ms5 });
+            return langT6._("::s:: seconde(s) ::ms:: milliseconde(s)",{ s: s, ms: ms5 });
         }
         if (h == 0) {
             if (cast(withMs, Bool)) {
@@ -262,7 +262,7 @@ class Lang {
                     }
                     ms6 = "0" + ms6;
                 }
-                return langT7.get("::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ _m: m, _s: str6, _ms: ms6 });
+                return langT7._("::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ m: m, s: str6, ms: ms6 });
             }
             var langT8: GetText;
             langT8 = Lang.t;
@@ -271,7 +271,7 @@ class Lang {
             while (str7.length < 2) {
                 str7 = "0" + str7;
             }
-            return langT8.get("::m:: minute(s) ::s:: seconde(s)",{ _m: m, _s: str7 });
+            return langT8._("::m:: minute(s) ::s:: seconde(s)",{ m: m, s: str7 });
         }
         if (cast(withMs, Bool)) {
             var langT9: GetText;
@@ -299,7 +299,7 @@ class Lang {
                 }
                 ms7 = "0" + ms7;
             }
-            return langT9.get("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ _h: h, _m: str8, _s: str9, _ms: ms7 });
+            return langT9._("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ h: h, m: str8, s: str9, ms: ms7 });
         }
         var langT10: GetText = Lang.t;
         var str10: String = Std.string(m);
@@ -310,49 +310,49 @@ class Lang {
         while (str11.length < 2) {
             str11 = "0" + str11;
         }
-        return langT10.get("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)",{ _h: h, _m: str10, _s: str11 });
+        return langT10._("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)",{ h: h, m: str10, s: str11 });
     }
 
     public static function getCustomPresetName(id: CGPreset): String {
         switch (id) {
             case SpeedRun:
-                return Lang.t.get("Speed Run",null);
+                return Lang.t._("Speed Run");
             case FullBrut:
-                return Lang.t.get("J'aime la Brutalité",null);
+                return Lang.t._("J'aime la Brutalité");
             case FullTact:
-                return Lang.t.get("J'aime la Tactique",null);
+                return Lang.t._("J'aime la Tactique");
             case FullSurv:
-                return Lang.t.get("J'aime la Survie",null);
+                return Lang.t._("J'aime la Survie");
             case FullCaC:
-                return Lang.t.get("Au plus près du danger",null);
+                return Lang.t._("Au plus près du danger");
             case FullDistance:
-                return Lang.t.get("Chasseur prudent",null);
+                return Lang.t._("Chasseur prudent");
             case GlassNinja:
-                return Lang.t.get("Un coup, un mort (la vôtre)",null);
+                return Lang.t._("Un coup, un mort (la vôtre)");
             case Megafection:
-                return Lang.t.get("Maladie foudroyante",null);
+                return Lang.t._("Maladie foudroyante");
             case FireAndFlame:
-                return Lang.t.get("Tout feu tout flamme !",null);
+                return Lang.t._("Tout feu tout flamme !");
             case CustomPreset1:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 1 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 1 });
             case CustomPreset2:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 2 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 2 });
             case CustomPreset3:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 3 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 3 });
             case CustomPreset4:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 4 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 4 });
             case CustomPreset5:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 5 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 5 });
             case CustomPreset6:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 6 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 6 });
             case CustomPreset7:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 7 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 7 });
             case CustomPreset8:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 8 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 8 });
             case CustomPreset9:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 9 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 9 });
             case CustomPreset10:
-                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 10 });
+                return Lang.t._("Présélection personnalisée ::index::",{ index: 10 });
             default:
                 return null;
         }
@@ -361,249 +361,249 @@ class Lang {
     public static function getAchievementDesc(id: EAchievement): String {
         switch (id) {
             case BIOME_REACHED_COURTYARD:
-                return Lang.t.get("Vous avez atteint la Promenade des Condamnés pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Promenade des Condamnés pour la première fois !");
             case BIOME_REACHED_PRISONROOF:
-                return Lang.t.get("Vous avez atteint les Toits de la Prison pour la première fois !",null);
+                return Lang.t._("Vous avez atteint les Toits de la Prison pour la première fois !");
             case BIOME_REACHED_BRIDGE:
-                return Lang.t.get("Vous avez atteint le Pont Noir pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Pont Noir pour la première fois !");
             case BIOME_REACHED_OSSUARY:
-                return Lang.t.get("Vous avez atteint le Charnier pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Charnier pour la première fois !");
             case BIOME_REACHED_PRISONDEPTH:
-                return Lang.t.get("Vous avez atteint les Profondeurs de la Prison pour la première fois !",null);
+                return Lang.t._("Vous avez atteint les Profondeurs de la Prison pour la première fois !");
             case BIOME_REACHED_SEWERS:
-                return Lang.t.get("Vous avez atteint les Egouts Toxiques pour la première fois !",null);
+                return Lang.t._("Vous avez atteint les Egouts Toxiques pour la première fois !");
             case BIOME_REACHED_SEWERSDEPTH:
-                return Lang.t.get("Vous avez atteint l'Ancien Réseau d'Egouts pour la première fois !",null);
+                return Lang.t._("Vous avez atteint l'Ancien Réseau d'Egouts pour la première fois !");
             case BIOME_REACHED_STILTVILLAGE:
-                return Lang.t.get("Vous avez atteint le Gué des Brumes pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Gué des Brumes pour la première fois !");
             case BIOME_REACHED_CEMETERY:
-                return Lang.t.get("Vous avez atteint le Cimetière du Val pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Cimetière du Val pour la première fois !");
             case BIOME_REACHED_CRYPT:
-                return Lang.t.get("Vous avez atteint le Sépulcre Oublié pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Sépulcre Oublié pour la première fois !");
             case BIOME_REACHED_CLOCKTOWER:
-                return Lang.t.get("Vous avez atteint la Tour de l'Horloge pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Tour de l'Horloge pour la première fois !");
             case BIOME_REACHED_TOPCLOCKTOWER:
-                return Lang.t.get("Vous avez atteint la Salle de l'Horloge pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Salle de l'Horloge pour la première fois !");
             case BIOME_REACHED_ANCIENTTEMPLE:
-                return Lang.t.get("Vous avez atteint le Temple Ancien pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Temple Ancien pour la première fois !");
             case BIOME_REACHED_CASTLE:
-                return Lang.t.get("Vous avez atteint le Château pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Château pour la première fois !");
             case BIOME_REACHED_THRONE:
-                return Lang.t.get("Vous avez atteint le Trône pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Trône pour la première fois !");
             case EXPLO_GETRUNE_VINE:
-                return Lang.t.get("Vous avez absorbé la Rune des Vignes !",null);
+                return Lang.t._("Vous avez absorbé la Rune des Vignes !");
             case EXPLO_GETRUNE_SCORING:
-                return Lang.t.get("Vous avez absorbé la Rune du Challenger !",null);
+                return Lang.t._("Vous avez absorbé la Rune du Challenger !");
             case EXPLO_GETRUNE_TELEPORT:
-                return Lang.t.get("Vous avez absorbé la Rune de Téléportation !",null);
+                return Lang.t._("Vous avez absorbé la Rune de Téléportation !");
             case EXPLO_GETRUNE_BREAKGROUND:
-                return Lang.t.get("Vous avez absorbé la Rune du Bélier !",null);
+                return Lang.t._("Vous avez absorbé la Rune du Bélier !");
             case EXPLO_GETRUNE_WALLGRAB:
-                return Lang.t.get("Vous avez absorbé la Rune de l'Araignée !",null);
+                return Lang.t._("Vous avez absorbé la Rune de l'Araignée !");
             case EXPLO_FIRST_TIMEDDOOR:
-                return Lang.t.get("Vous avez ouvert votre première porte minutée !",null);
+                return Lang.t._("Vous avez ouvert votre première porte minutée !");
             case EXPLO_FIRST_RIFTCHALLENGE:
-                return Lang.t.get("Vous avez réussi une Faille de Défi !",null);
+                return Lang.t._("Vous avez réussi une Faille de Défi !");
             case EXPLO_FIRST_SECRETZONE:
-                return Lang.t.get("Vous avez trouvé votre première zone secrète !",null);
+                return Lang.t._("Vous avez trouvé votre première zone secrète !");
             case FEAT_KILLWITH_ELEVATOR:
-                return Lang.t.get("Tuer un ennemi avec un ascenseur.",null);
+                return Lang.t._("Tuer un ennemi avec un ascenseur.");
             case FEAT_KILLYOURSELF_ELEVATOR:
-                return Lang.t.get("Se suicider avec un ascenseur.",null);
+                return Lang.t._("Se suicider avec un ascenseur.");
             case FEAT_KILLYOURSELF_NOPE:
-                return Lang.t.get("Vous avez déjoué la mort !",null);
+                return Lang.t._("Vous avez déjoué la mort !");
             case FEAT_DEATH_LOST_100_CELLS:
-                return Lang.t.get("Vous êtes mort avec au moins 100 cellules sur vous.",null);
+                return Lang.t._("Vous êtes mort avec au moins 100 cellules sur vous.");
             case FEAT_DIVE_SPIKES:
-                return Lang.t.get("Faire une attaque plongeante... et atterrir dans des piques mortelles !",null);
+                return Lang.t._("Faire une attaque plongeante... et atterrir dans des piques mortelles !");
             case FEAT_ENDGAME_STARTWEAPON:
-                return Lang.t.get("Vous avez terminé le jeu avec l'épée, l'arc, ou le bouclier de départ.",null);
+                return Lang.t._("Vous avez terminé le jeu avec l'épée, l'arc, ou le bouclier de départ.");
             case FEAT_SURVIVE_CURSE:
-                return Lang.t.get("Être maudit... et y survivre !",null);
+                return Lang.t._("Être maudit... et y survivre !");
             case FEAT_COMPLETE_1_DAILYRUN:
-                return Lang.t.get("Vous avez terminé un défi quotidien, bravo !",null);
+                return Lang.t._("Vous avez terminé un défi quotidien, bravo !");
             case FIGHT_BEAT_100_ELITES:
-                return Lang.t.get("Vous avez triomphé de près de 100 monstres élites !",null);
+                return Lang.t._("Vous avez triomphé de près de 100 monstres élites !");
             case FIGHT_BEAT_BEHEMOTH:
-                return Lang.t.get("Vous avez battu \"Le Concierge\" !",null);
+                return Lang.t._("Vous avez battu \"Le Concierge\" !");
             case FIGHT_BEAT_BEHOLDER:
-                return Lang.t.get("Vous avez battu \"Conjonctivius\" !",null);
+                return Lang.t._("Vous avez battu \"Conjonctivius\" !");
             case FIGHT_BEAT_BERSERK:
-                return Lang.t.get("Vous avez battu la Gardienne du Temps !",null);
+                return Lang.t._("Vous avez battu la Gardienne du Temps !");
             case FIGHT_BEAT_KINGSHAND:
-                return Lang.t.get("Vous avez battu la Main du Roi !",null);
+                return Lang.t._("Vous avez battu la Main du Roi !");
             case FIGHT_BEAT_BEHEMOTH_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu \"Le Concierge\" sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu \"Le Concierge\" sans prendre le moindre coup !");
             case FIGHT_BEAT_BEHOLDER_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu \"Conjonctivius\" sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu \"Conjonctivius\" sans prendre le moindre coup !");
             case FIGHT_BEAT_BERSERK_NODAMAGE:
-                return Lang.t.get("Vous avez battu la Gardienne du Temps sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez battu la Gardienne du Temps sans prendre le moindre coup !");
             case FIGHT_BEAT_KINGSHAND_NODAMAGE:
-                return Lang.t.get("Vous avez battu La Main du Roi sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez battu La Main du Roi sans prendre le moindre coup !");
             case EQUIP_UNLOCK_10_WEAPONS:
-                return Lang.t.get("Vous avez débloqué 10 armes !",null);
+                return Lang.t._("Vous avez débloqué 10 armes !");
             case EQUIP_UNLOCK_10_ACTIVES:
-                return Lang.t.get("Vous avez débloqué 10 actifs !",null);
+                return Lang.t._("Vous avez débloqué 10 actifs !");
             case EQUIP_ENDGAME_YOLO:
-                return Lang.t.get("Vous avez terminé le jeu avec \"l'Ygdar Orus Li Ox\" en votre possession !",null);
+                return Lang.t._("Vous avez terminé le jeu avec \"l'Ygdar Orus Li Ox\" en votre possession !");
             case EQUIP_ENDGAME_CURSEDSWORD:
-                return Lang.t.get("Vous avez terminé le jeu avec l'Épée Maudite en votre possession !",null);
+                return Lang.t._("Vous avez terminé le jeu avec l'Épée Maudite en votre possession !");
             case EXPLO_GETBOSSRUNE_FIRST:
-                return Lang.t.get("Vous avez absorbé votre première Cellule Souche de Boss !",null);
+                return Lang.t._("Vous avez absorbé votre première Cellule Souche de Boss !");
             case EXPLO_GETBOSSRUNE_SECOND:
-                return Lang.t.get("Vous avez absorbé votre deuxième Cellule Souche de Boss !",null);
+                return Lang.t._("Vous avez absorbé votre deuxième Cellule Souche de Boss !");
             case EXPLO_GETBOSSRUNE_THIRD:
-                return Lang.t.get("Vous avez absorbé votre troisième Cellule Souche de Boss !",null);
+                return Lang.t._("Vous avez absorbé votre troisième Cellule Souche de Boss !");
             case EXPLO_GETBOSSRUNE_FOURTH:
-                return Lang.t.get("Vous avez absorbé votre quatrième Cellule Souche de Boss",null);
+                return Lang.t._("Vous avez absorbé votre quatrième Cellule Souche de Boss");
             case FEAT_ENDGAME_BOSSRUNE_1:
-                return Lang.t.get("Vous avez terminé le jeu avec une Cellule Souche de Boss d'inoculée !",null);
+                return Lang.t._("Vous avez terminé le jeu avec une Cellule Souche de Boss d'inoculée !");
             case FEAT_ENDGAME_BOSSRUNE_2:
-                return Lang.t.get("Vous avez terminé le jeu avec deux Cellules Souches de Boss d'inoculées !",null);
+                return Lang.t._("Vous avez terminé le jeu avec deux Cellules Souches de Boss d'inoculées !");
             case FEAT_ENDGAME_BOSSRUNE_3:
-                return Lang.t.get("Vous avez terminé le jeu avec trois Cellules Souches de Boss d'inoculées !",null);
+                return Lang.t._("Vous avez terminé le jeu avec trois Cellules Souches de Boss d'inoculées !");
             case FEAT_ENDGAME_BOSSRUNE_4:
-                return Lang.t.get("Vous avez terminé le jeu avec quatre Cellules Souches de Boss d'inoculées",null);
+                return Lang.t._("Vous avez terminé le jeu avec quatre Cellules Souches de Boss d'inoculées");
             case BIOME_REACHED_BEHOLDERPIT:
-                return Lang.t.get("Vous avez atteint la Crypte Nauséabonde pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Crypte Nauséabonde pour la première fois !");
             case EXPLO_GETBOSSRUNE_FIFTH:
-                return Lang.t.get("Vous avez absorbé votre cinquième Cellule Souche de Boss",null);
+                return Lang.t._("Vous avez absorbé votre cinquième Cellule Souche de Boss");
             case FIGHT_BEAT_GIANT:
-                return Lang.t.get("Vous avez battu Gigantus !",null);
+                return Lang.t._("Vous avez battu Gigantus !");
             case FIGHT_BEAT_COLLECTOR:
-                return Lang.t.get("Vous avez battu le Collector !",null);
+                return Lang.t._("Vous avez battu le Collector !");
             case BIOME_REACHED_CAVERN:
-                return Lang.t.get("Vous avez atteint la Caverne pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Caverne pour la première fois !");
             case BIOME_REACHED_ASTROLAB:
-                return Lang.t.get("Vous avez atteint l'Astrolab pour la première fois !",null);
+                return Lang.t._("Vous avez atteint l'Astrolab pour la première fois !");
             case BIOME_REACHED_GIANT:
-                return Lang.t.get("Vous avez atteint le Repaire du Gardien pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Repaire du Gardien pour la première fois !");
             case BIOME_REACHED_OBSERVATORY:
-                return Lang.t.get("Vous avez atteint l'Observatoire pour la première fois !",null);
+                return Lang.t._("Vous avez atteint l'Observatoire pour la première fois !");
             case FEAT_ENDGAME_BOSSRUNE_5:
-                return Lang.t.get("Vous avez terminé le jeu avec cinq Cellules Souches de Boss d'inoculées",null);
+                return Lang.t._("Vous avez terminé le jeu avec cinq Cellules Souches de Boss d'inoculées");
             case FIGHT_BEAT_GIANT_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu Gigantus sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu Gigantus sans prendre le moindre coup !");
             case FIGHT_BEAT_COLLECTOR_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu le Collecteur sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu le Collecteur sans prendre le moindre coup !");
             case FIGHT_BEAT_MAMATICK:
-                return Lang.t.get("Vous avez vaincu Maman Tique !",null);
+                return Lang.t._("Vous avez vaincu Maman Tique !");
             case FIGHT_BEAT_MAMATICK_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu Maman Tique sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu Maman Tique sans prendre le moindre coup !");
             case FEAT_ENDGAME_NOKILL_MUSHROOM_BOI:
-                return Lang.t.get("Vous avez terminé le jeu sans sacrifier le Compagnon Champignon une seule fois !",null);
+                return Lang.t._("Vous avez terminé le jeu sans sacrifier le Compagnon Champignon une seule fois !");
             case FEAT_EXPLODE_MUSHROOM_BOI:
-                return Lang.t.get("Sacrifier le Compagnon Champignon.",null);
+                return Lang.t._("Sacrifier le Compagnon Champignon.");
             case FEAT_SACRIFICE_MUSHROOM_BOI:
-                return Lang.t.get("Apaiser la colère de Maman Tique.",null);
+                return Lang.t._("Apaiser la colère de Maman Tique.");
             case FEAT_PRISON_NOBREAK_DOOR:
-                return Lang.t.get("Terminer le premier niveau sans briser de porte.",null);
+                return Lang.t._("Terminer le premier niveau sans briser de porte.");
             case BIOME_REACHED_GREENHOUSE:
-                return Lang.t.get("Vous avez atteint la Serre pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Serre pour la première fois !");
             case BIOME_REACHED_SWAMP:
-                return Lang.t.get("Vous avez atteint le Marais des Fugitifs pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Marais des Fugitifs pour la première fois !");
             case BIOME_REACHED_SWAMPHEART:
-                return Lang.t.get("Vous avez atteint la Tanière pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Tanière pour la première fois !");
             case BIOME_REACHED_PRISONCORRUPT:
-                return Lang.t.get("Vous avez atteint la Prison Corrompue pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Prison Corrompue pour la première fois !");
             case BIOME_REACHED_DISTILLERY:
-                return Lang.t.get("Vous avez atteint la Distillerie pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Distillerie pour la première fois !");
             case FEAT_FINISHLEVEL_NOLAUNCHER:
-                return Lang.t.get("Vous avez terminé la Distillerie sans utiliser le Lance-Tonneaux !",null);
+                return Lang.t._("Vous avez terminé la Distillerie sans utiliser le Lance-Tonneaux !");
             case FEAT_KILLWITH_BARREL:
-                return Lang.t.get("Vous avez tué un Travailleur Infecté avec son propre tonneau !",null);
+                return Lang.t._("Vous avez tué un Travailleur Infecté avec son propre tonneau !");
             case BIOME_REACHED_GARDENER:
-                return Lang.t.get("Vous avez atteint le Jardin Royal pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Jardin Royal pour la première fois !");
             case BIOME_REACHED_CLIFF:
-                return Lang.t.get("Vous avez atteint la Falaise pour la première fois !",null);
+                return Lang.t._("Vous avez atteint la Falaise pour la première fois !");
             case BIOME_REACHED_TUMULUS:
-                return Lang.t.get("Vous avez atteint le Tumulus pour la première fois !",null);
+                return Lang.t._("Vous avez atteint le Tumulus pour la première fois !");
             case FIGHT_BEAT_GARDENER_NOBOUNCE:
-                return Lang.t.get("Vous avez vaincu le Jardinier sans utiliser de champignon !",null);
+                return Lang.t._("Vous avez vaincu le Jardinier sans utiliser de champignon !");
             case FIGHT_BEAT_GARDENER:
-                return Lang.t.get("Vous avez vaincu le Jardinier !",null);
+                return Lang.t._("Vous avez vaincu le Jardinier !");
             case FIGHT_BEAT_GARDENER_NODAMAGE:
-                return Lang.t.get("Vous avez vaincu le Jardinier sans prendre le moindre coup !",null);
+                return Lang.t._("Vous avez vaincu le Jardinier sans prendre le moindre coup !");
             case FEAT_NECROMANT_REVIVE_3_MOBS:
-                return Lang.t.get("Vous avez laissé le Necromant ressusciter 3 ennemis",null);
+                return Lang.t._("Vous avez laissé le Necromant ressusciter 3 ennemis");
             case FEAT_FLYINGSWORD_JEALOUSY:
-                return Lang.t.get("Sacrifier un pet avec l'épée volante",null);
+                return Lang.t._("Sacrifier un pet avec l'épée volante");
             case FEAT_LIGHTNING_WATER_KILL:
-                return Lang.t.get("Tuer un ennemi par électrocution dans l'eau",null);
+                return Lang.t._("Tuer un ennemi par électrocution dans l'eau");
             case FEAT_COMBO_SICKLES:
-                return Lang.t.get("Vous avez fait un combo avec les serpes",null);
+                return Lang.t._("Vous avez fait un combo avec les serpes");
             case FEAT_PENDULO_TRAP_KILL:
-                return Lang.t.get("Vous avez tué un ennemi grâce à un piège",null);
+                return Lang.t._("Vous avez tué un ennemi grâce à un piège");
             case FEAT_COSTUME_REQUIRED:
-                return Lang.t.get("Vous vous êtes bien sapés",null);
+                return Lang.t._("Vous vous êtes bien sapés");
             case BIOME_REACHED_SHIPWRECK:
-                return Lang.t.get("Reach the Shipwreck for the first time! || Achievement desc",null);
+                return Lang.t._("Reach the Shipwreck for the first time! || Achievement desc");
             case BIOME_REACHED_LIGHTHOUSE:
-                return Lang.t.get("Reach the Lighthouse for the first time!",null);
+                return Lang.t._("Reach the Lighthouse for the first time!");
             case BIOME_REACHED_QUEENARENA:
-                return Lang.t.get("Reach the Crown for the first time!",null);
+                return Lang.t._("Reach the Crown for the first time!");
             case FIGHT_BEAT_QUEEN:
-                return Lang.t.get("You beat the Queen!",null);
+                return Lang.t._("You beat the Queen!");
             case FIGHT_BEAT_QUEEN_NODAMAGE:
-                return Lang.t.get("You beat the Queen without taking a single hit!",null);
+                return Lang.t._("You beat the Queen without taking a single hit!");
             case FIGHT_BEAT_QUEEN_FALL:
-                return Lang.t.get("Beat the Queen by pushing her into the void",null);
+                return Lang.t._("Beat the Queen by pushing her into the void");
             case FIGHT_BEAT_QUEEN_CARDS:
-                return Lang.t.get("Beat the Queen with the Killing Deck",null);
+                return Lang.t._("Beat the Queen with the Killing Deck");
             case FIGHT_BEAT_QUEEN_COSTUME:
-                return Lang.t.get("Beat the Queen with a Queen outfit",null);
+                return Lang.t._("Beat the Queen with a Queen outfit");
             case FEAT_STAPHY_EVOLVE:
-                return Lang.t.get("Get the Leghugger to evolve",null);
+                return Lang.t._("Get the Leghugger to evolve");
             case FEAT_KILL_PIRATE_CANNON:
-                return Lang.t.get("Kill a Pirate Captain with the Scavenged Bombard",null);
+                return Lang.t._("Kill a Pirate Captain with the Scavenged Bombard");
             case FEAT_WRECKINGBALL_STRIKE:
-                return Lang.t.get("Kill five enemies with a single throw and recall of the Wrecking Ball",null);
+                return Lang.t._("Kill five enemies with a single throw and recall of the Wrecking Ball");
             case FEAT_HANDHOOK_SPIKES:
-                return Lang.t.get("Throw an enemy into spikes using the Hand Hook",null);
+                return Lang.t._("Throw an enemy into spikes using the Hand Hook");
             case FEAT_SHARK_WATER:
-                return Lang.t.get("Help the shark get back to the water",null);
+                return Lang.t._("Help the shark get back to the water");
             case FEAT_SERVANT_COSTUME:
-                return Lang.t.get("Finish the Lighthouse while wearing a Servant outfit",null);
+                return Lang.t._("Finish the Lighthouse while wearing a Servant outfit");
             case FEAT_TWO_PETS:
-                return Lang.t.get("Have 2 pets active at the same time",null);
+                return Lang.t._("Have 2 pets active at the same time");
             case FEAT_STAPHY_KILL_STAPHY:
-                return Lang.t.get("Get the Leghugger to kill an Armored Shrimp",null);
+                return Lang.t._("Get the Leghugger to kill an Armored Shrimp");
             case FIGHT_BEAT_AMAZONS:
-                return Lang.t.get("You finished the Lighthouse!",null);
+                return Lang.t._("You finished the Lighthouse!");
             case FIGHT_BEAT_AMAZONS_NODAMAGE:
-                return Lang.t.get("You finished the Lighthouse without taking any damage!",null);
+                return Lang.t._("You finished the Lighthouse without taking any damage!");
             case BIOME_REACHED_BANK:
-                return Lang.t.get("U28_ACHIEV_DESC_BIOME_REACHED_BANK",null);
+                return Lang.t._("U28_ACHIEV_DESC_BIOME_REACHED_BANK");
             case FEAT_DEBT:
-                return Lang.t.get("U28_ACHIEV_DESC_FEAT_DEBT",null);
+                return Lang.t._("U28_ACHIEV_DESC_FEAT_DEBT");
             case FIGHT_BEAT_MIMIC:
-                return Lang.t.get("U28_ACHIEV_DESC_FIGHT_BEAT_MIMIC",null);
+                return Lang.t._("U28_ACHIEV_DESC_FIGHT_BEAT_MIMIC");
             case BIOME_REACHED_PGARDEN:
-                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_PGARDEN",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_BIOME_REACHED_PGARDEN");
             case BIOME_REACHED_PCASTLE:
-                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_PCASTLE",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_BIOME_REACHED_PCASTLE");
             case BIOME_REACHED_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_BIOME_REACHED_DEATH");
             case BIOME_REACHED_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_BIOME_REACHED_DOOKU");
             case FIGHT_BEAT_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH");
             case FIGHT_BEAT_DEATH_NODAMAGE:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH_NODAMAGE",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH_NODAMAGE");
             case FIGHT_BEAT_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU");
             case FIGHT_BEAT_DOOKU_BEAST:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_BEAST",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_BEAST");
             case FIGHT_BEAT_DOOKU_NODAMAGE:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_NO_DAMAGE",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_NO_DAMAGE");
             case FEAT_CAT_KILL_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_CAT_KILL_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FEAT_CAT_KILL_DEATH");
             case FEAT_AXE_KILL_WWOLF:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_AXE_KILL_WWOLF",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FEAT_AXE_KILL_WWOLF");
             case FEAT_VKILLER_KILL_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_VKILLER_KILL_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FEAT_VKILLER_KILL_DOOKU");
             case FEAT_BIBLE_MULTI_HIT:
-                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_BIBLE_MULTI_HIT",null);
+                return Lang.t._("DLCP_ACHIEV_DESC_FEAT_BIBLE_MULTI_HIT");
             default:
                 return null;
         }
@@ -612,249 +612,249 @@ class Lang {
     public static function getAchievementName(id: EAchievement): String {
         switch (id) {
             case BIOME_REACHED_COURTYARD:
-                return Lang.t.get("L'air frais a du bon",null);
+                return Lang.t._("L'air frais a du bon");
             case BIOME_REACHED_PRISONROOF:
-                return Lang.t.get("Une vue magnifique",null);
+                return Lang.t._("Une vue magnifique");
             case BIOME_REACHED_BRIDGE:
-                return Lang.t.get("Un moment de répit... ?",null);
+                return Lang.t._("Un moment de répit... ?");
             case BIOME_REACHED_OSSUARY:
-                return Lang.t.get("Comme une odeur de chair brulée",null);
+                return Lang.t._("Comme une odeur de chair brulée");
             case BIOME_REACHED_PRISONDEPTH:
-                return Lang.t.get("Des geoliers peu commode...",null);
+                return Lang.t._("Des geoliers peu commode...");
             case BIOME_REACHED_SEWERS:
-                return Lang.t.get("Pas besoin de plombier italien",null);
+                return Lang.t._("Pas besoin de plombier italien");
             case BIOME_REACHED_SEWERSDEPTH:
-                return Lang.t.get("Attention aux mycoses...",null);
+                return Lang.t._("Attention aux mycoses...");
             case BIOME_REACHED_STILTVILLAGE:
-                return Lang.t.get("Il est frais mon poisson !",null);
+                return Lang.t._("Il est frais mon poisson !");
             case BIOME_REACHED_CEMETERY:
-                return Lang.t.get("Vous auriez pu ramener des fleurs...",null);
+                return Lang.t._("Vous auriez pu ramener des fleurs...");
             case BIOME_REACHED_CRYPT:
-                return Lang.t.get("Peur du noir ?",null);
+                return Lang.t._("Peur du noir ?");
             case BIOME_REACHED_CLOCKTOWER:
-                return Lang.t.get("Tic... Tac...",null);
+                return Lang.t._("Tic... Tac...");
             case BIOME_REACHED_TOPCLOCKTOWER:
-                return Lang.t.get("Bataille au sommet",null);
+                return Lang.t._("Bataille au sommet");
             case BIOME_REACHED_ANCIENTTEMPLE:
-                return Lang.t.get("Pas le temps pour l'archéologie",null);
+                return Lang.t._("Pas le temps pour l'archéologie");
             case BIOME_REACHED_CASTLE:
-                return Lang.t.get("Prière de ne pas abîmer le marbre",null);
+                return Lang.t._("Prière de ne pas abîmer le marbre");
             case BIOME_REACHED_THRONE:
-                return Lang.t.get("Ployer le genou ? JAMAIS !",null);
+                return Lang.t._("Ployer le genou ? JAMAIS !");
             case EXPLO_GETRUNE_VINE:
-                return Lang.t.get("Fini les chatouillis !",null);
+                return Lang.t._("Fini les chatouillis !");
             case EXPLO_GETRUNE_SCORING:
-                return Lang.t.get("Fini la procrastination !",null);
+                return Lang.t._("Fini la procrastination !");
             case EXPLO_GETRUNE_TELEPORT:
-                return Lang.t.get("Fini le frottage !",null);
+                return Lang.t._("Fini le frottage !");
             case EXPLO_GETRUNE_BREAKGROUND:
-                return Lang.t.get("Fini la délicatesse !",null);
+                return Lang.t._("Fini la délicatesse !");
             case EXPLO_GETRUNE_WALLGRAB:
-                return Lang.t.get("Fini la pesanteur !",null);
+                return Lang.t._("Fini la pesanteur !");
             case EXPLO_FIRST_TIMEDDOOR:
-                return Lang.t.get("Rapide !",null);
+                return Lang.t._("Rapide !");
             case EXPLO_FIRST_RIFTCHALLENGE:
-                return Lang.t.get("Ca n'était pas si difficile que ça, si ?",null);
+                return Lang.t._("Ca n'était pas si difficile que ça, si ?");
             case EXPLO_FIRST_SECRETZONE:
-                return Lang.t.get("Fin limier",null);
+                return Lang.t._("Fin limier");
             case FEAT_KILLWITH_ELEVATOR:
-                return Lang.t.get("Attention à la fermeture des portes...",null);
+                return Lang.t._("Attention à la fermeture des portes...");
             case FEAT_KILLYOURSELF_ELEVATOR:
-                return Lang.t.get("La mort vient d'en haut",null);
+                return Lang.t._("La mort vient d'en haut");
             case FEAT_KILLYOURSELF_NOPE:
-                return Lang.t.get("Ah ah, pas cette fois !",null);
+                return Lang.t._("Ah ah, pas cette fois !");
             case FEAT_DEATH_LOST_100_CELLS:
-                return Lang.t.get("Quel gâchis...",null);
+                return Lang.t._("Quel gâchis...");
             case FEAT_DIVE_SPIKES:
-                return Lang.t.get("On l'a tous fait une fois...",null);
+                return Lang.t._("On l'a tous fait une fois...");
             case FEAT_ENDGAME_STARTWEAPON:
-                return Lang.t.get("Bah quoi, elles ne sont pas si mal, ces armes...",null);
+                return Lang.t._("Bah quoi, elles ne sont pas si mal, ces armes...");
             case FEAT_SURVIVE_CURSE:
-                return Lang.t.get("Péché absous",null);
+                return Lang.t._("Péché absous");
             case FEAT_COMPLETE_1_DAILYRUN:
-                return Lang.t.get("Toujours plus fort, toujours plus vite.",null);
+                return Lang.t._("Toujours plus fort, toujours plus vite.");
             case FIGHT_BEAT_100_ELITES:
-                return Lang.t.get("Même pas peur !",null);
+                return Lang.t._("Même pas peur !");
             case FIGHT_BEAT_BEHEMOTH:
-                return Lang.t.get("Fat & Furious",null);
+                return Lang.t._("Fat & Furious");
             case FIGHT_BEAT_BEHOLDER:
-                return Lang.t.get("T'as pas un truc dans l'oeil ?",null);
+                return Lang.t._("T'as pas un truc dans l'oeil ?");
             case FIGHT_BEAT_BERSERK:
-                return Lang.t.get("Fine lame",null);
+                return Lang.t._("Fine lame");
             case FIGHT_BEAT_KINGSHAND:
-                return Lang.t.get("Le dernier rempart tombe...",null);
+                return Lang.t._("Le dernier rempart tombe...");
             case FIGHT_BEAT_BEHEMOTH_NODAMAGE:
-                return Lang.t.get("Vite fait, bien fait",null);
+                return Lang.t._("Vite fait, bien fait");
             case FIGHT_BEAT_BEHOLDER_NODAMAGE:
-                return Lang.t.get("Avoir le compas dans l'oeil",null);
+                return Lang.t._("Avoir le compas dans l'oeil");
             case FIGHT_BEAT_BERSERK_NODAMAGE:
-                return Lang.t.get("Tel est pris...",null);
+                return Lang.t._("Tel est pris...");
             case FIGHT_BEAT_KINGSHAND_NODAMAGE:
-                return Lang.t.get("Terminé en un tour de main, ah ah !",null);
+                return Lang.t._("Terminé en un tour de main, ah ah !");
             case EQUIP_UNLOCK_10_WEAPONS:
-                return Lang.t.get("Slash ! Slash !",null);
+                return Lang.t._("Slash ! Slash !");
             case EQUIP_UNLOCK_10_ACTIVES:
-                return Lang.t.get("Bien équipé !",null);
+                return Lang.t._("Bien équipé !");
             case EQUIP_ENDGAME_YOLO:
-                return Lang.t.get("Jamais tombé au combat",null);
+                return Lang.t._("Jamais tombé au combat");
             case EQUIP_ENDGAME_CURSEDSWORD:
-                return Lang.t.get("J'aime vivre dangereusement",null);
+                return Lang.t._("J'aime vivre dangereusement");
             case EXPLO_GETBOSSRUNE_FIRST:
-                return Lang.t.get("Extraction chirurgicale",null);
+                return Lang.t._("Extraction chirurgicale");
             case EXPLO_GETBOSSRUNE_SECOND:
-                return Lang.t.get("Extraction d'une main de maître",null);
+                return Lang.t._("Extraction d'une main de maître");
             case EXPLO_GETBOSSRUNE_THIRD:
-                return Lang.t.get("Extraction d'une rare précision",null);
+                return Lang.t._("Extraction d'une rare précision");
             case EXPLO_GETBOSSRUNE_FOURTH:
-                return Lang.t.get("Extraction fine",null);
+                return Lang.t._("Extraction fine");
             case FEAT_ENDGAME_BOSSRUNE_1:
-                return Lang.t.get("Les choses sérieuses commencent...",null);
+                return Lang.t._("Les choses sérieuses commencent...");
             case FEAT_ENDGAME_BOSSRUNE_2:
-                return Lang.t.get("A vaincre sans péril...",null);
+                return Lang.t._("A vaincre sans péril...");
             case FEAT_ENDGAME_BOSSRUNE_3:
-                return Lang.t.get("Harder Better Faster Stronger",null);
+                return Lang.t._("Harder Better Faster Stronger");
             case FEAT_ENDGAME_BOSSRUNE_4:
-                return Lang.t.get("Allez, on s'accroche !",null);
+                return Lang.t._("Allez, on s'accroche !");
             case BIOME_REACHED_BEHOLDERPIT:
-                return Lang.t.get("Même les rats n'y vont plus...",null);
+                return Lang.t._("Même les rats n'y vont plus...");
             case EXPLO_GETBOSSRUNE_FIFTH:
-                return Lang.t.get("Extraction parfaite",null);
+                return Lang.t._("Extraction parfaite");
             case FIGHT_BEAT_GIANT:
-                return Lang.t.get("Ce n'est pas la taille qui compte",null);
+                return Lang.t._("Ce n'est pas la taille qui compte");
             case FIGHT_BEAT_COLLECTOR:
-                return Lang.t.get("Je mets les pieds où je veux...",null);
+                return Lang.t._("Je mets les pieds où je veux...");
             case BIOME_REACHED_CAVERN:
-                return Lang.t.get("Toi, tu creuses",null);
+                return Lang.t._("Toi, tu creuses");
             case BIOME_REACHED_ASTROLAB:
-                return Lang.t.get("Attention à la chute...",null);
+                return Lang.t._("Attention à la chute...");
             case BIOME_REACHED_GIANT:
-                return Lang.t.get("Chaud devant !",null);
+                return Lang.t._("Chaud devant !");
             case BIOME_REACHED_OBSERVATORY:
-                return Lang.t.get("La tête dans les étoiles",null);
+                return Lang.t._("La tête dans les étoiles");
             case FEAT_ENDGAME_BOSSRUNE_5:
-                return Lang.t.get("Bravo, tout simplement, bravo.",null);
+                return Lang.t._("Bravo, tout simplement, bravo.");
             case FIGHT_BEAT_GIANT_NODAMAGE:
-                return Lang.t.get("C'est l'histoire de David...",null);
+                return Lang.t._("C'est l'histoire de David...");
             case FIGHT_BEAT_COLLECTOR_NODAMAGE:
-                return Lang.t.get("Plus rien à collecter...",null);
+                return Lang.t._("Plus rien à collecter...");
             case FIGHT_BEAT_MAMATICK:
-                return Lang.t.get("Je t'ai à l'oeil ...",null);
+                return Lang.t._("Je t'ai à l'oeil ...");
             case FIGHT_BEAT_MAMATICK_NODAMAGE:
-                return Lang.t.get("Fini de me pomper l'air!",null);
+                return Lang.t._("Fini de me pomper l'air!");
             case FEAT_ENDGAME_NOKILL_MUSHROOM_BOI:
-                return Lang.t.get("C'est qui le plus beau des champignons?",null);
+                return Lang.t._("C'est qui le plus beau des champignons?");
             case FEAT_EXPLODE_MUSHROOM_BOI:
-                return Lang.t.get("Une place de choix en enfer",null);
+                return Lang.t._("Une place de choix en enfer");
             case FEAT_SACRIFICE_MUSHROOM_BOI:
-                return Lang.t.get("Pacte avec le diable",null);
+                return Lang.t._("Pacte avec le diable");
             case FEAT_PRISON_NOBREAK_DOOR:
-                return Lang.t.get("Gentleman",null);
+                return Lang.t._("Gentleman");
             case BIOME_REACHED_GREENHOUSE:
-                return Lang.t.get("Va jouer dehors !",null);
+                return Lang.t._("Va jouer dehors !");
             case BIOME_REACHED_SWAMP:
-                return Lang.t.get("Il est moche, il est puant, mais c'est leur marais !",null);
+                return Lang.t._("Il est moche, il est puant, mais c'est leur marais !");
             case BIOME_REACHED_SWAMPHEART:
-                return Lang.t.get("Dans la vase jusqu'aux genoux ...",null);
+                return Lang.t._("Dans la vase jusqu'aux genoux ...");
             case BIOME_REACHED_PRISONCORRUPT:
-                return Lang.t.get("Ne. Touche. A. Rien!",null);
+                return Lang.t._("Ne. Touche. A. Rien!");
             case BIOME_REACHED_DISTILLERY:
-                return Lang.t.get("Santé !",null);
+                return Lang.t._("Santé !");
             case FEAT_FINISHLEVEL_NOLAUNCHER:
-                return Lang.t.get("Sapeur né",null);
+                return Lang.t._("Sapeur né");
             case FEAT_KILLWITH_BARREL:
-                return Lang.t.get("Retour à l'envoyeur",null);
+                return Lang.t._("Retour à l'envoyeur");
             case BIOME_REACHED_GARDENER:
-                return Lang.t.get("Qui est entré dans mon mausolée ?!",null);
+                return Lang.t._("Qui est entré dans mon mausolée ?!");
             case BIOME_REACHED_CLIFF:
-                return Lang.t.get("Attention à la marche",null);
+                return Lang.t._("Attention à la marche");
             case BIOME_REACHED_TUMULUS:
-                return Lang.t.get("Croa Croa !",null);
+                return Lang.t._("Croa Croa !");
             case FIGHT_BEAT_GARDENER_NOBOUNCE:
-                return Lang.t.get("Boing non merci !",null);
+                return Lang.t._("Boing non merci !");
             case FIGHT_BEAT_GARDENER:
-                return Lang.t.get("L'arroseur arrosé",null);
+                return Lang.t._("L'arroseur arrosé");
             case FIGHT_BEAT_GARDENER_NODAMAGE:
-                return Lang.t.get("La main verte",null);
+                return Lang.t._("La main verte");
             case FEAT_NECROMANT_REVIVE_3_MOBS:
-                return Lang.t.get("Premiers soins",null);
+                return Lang.t._("Premiers soins");
             case FEAT_FLYINGSWORD_JEALOUSY:
-                return Lang.t.get("Moi jaloux ?",null);
+                return Lang.t._("Moi jaloux ?");
             case FEAT_LIGHTNING_WATER_KILL:
-                return Lang.t.get("A là CloClo",null);
+                return Lang.t._("A là CloClo");
             case FEAT_COMBO_SICKLES:
-                return Lang.t.get("Combo Sickles",null);
+                return Lang.t._("Combo Sickles");
             case FEAT_PENDULO_TRAP_KILL:
-                return Lang.t.get("Pris au piège",null);
+                return Lang.t._("Pris au piège");
             case FEAT_COSTUME_REQUIRED:
-                return Lang.t.get("Nous vous attendions...",null);
+                return Lang.t._("Nous vous attendions...");
             case BIOME_REACHED_SHIPWRECK:
-                return Lang.t.get("Iceberg right ahead!",null);
+                return Lang.t._("Iceberg right ahead!");
             case BIOME_REACHED_LIGHTHOUSE:
-                return Lang.t.get("8th wonder",null);
+                return Lang.t._("8th wonder");
             case BIOME_REACHED_QUEENARENA:
-                return Lang.t.get("A sparkle in the night",null);
+                return Lang.t._("A sparkle in the night");
             case FIGHT_BEAT_QUEEN:
-                return Lang.t.get("Her Majesty",null);
+                return Lang.t._("Her Majesty");
             case FIGHT_BEAT_QUEEN_NODAMAGE:
-                return Lang.t.get("Lilibet",null);
+                return Lang.t._("Lilibet");
             case FIGHT_BEAT_QUEEN_FALL:
-                return Lang.t.get("Long live the Queen",null);
+                return Lang.t._("Long live the Queen");
             case FIGHT_BEAT_QUEEN_CARDS:
-                return Lang.t.get("Full house",null);
+                return Lang.t._("Full house");
             case FIGHT_BEAT_QUEEN_COSTUME:
-                return Lang.t.get("On Her Majesty's Secret Service",null);
+                return Lang.t._("On Her Majesty's Secret Service");
             case FEAT_STAPHY_EVOLVE:
-                return Lang.t.get("Oh how fast they grow!",null);
+                return Lang.t._("Oh how fast they grow!");
             case FEAT_KILL_PIRATE_CANNON:
-                return Lang.t.get("Black flag",null);
+                return Lang.t._("Black flag");
             case FEAT_WRECKINGBALL_STRIKE:
-                return Lang.t.get("Spare!",null);
+                return Lang.t._("Spare!");
             case FEAT_HANDHOOK_SPIKES:
-                return Lang.t.get("Plank walk",null);
+                return Lang.t._("Plank walk");
             case FEAT_SHARK_WATER:
-                return Lang.t.get("Put that thing back where it came from or so help me",null);
+                return Lang.t._("Put that thing back where it came from or so help me");
             case FEAT_SERVANT_COSTUME:
-                return Lang.t.get("Infiltration",null);
+                return Lang.t._("Infiltration");
             case FEAT_TWO_PETS:
-                return Lang.t.get("Herder",null);
+                return Lang.t._("Herder");
             case FEAT_STAPHY_KILL_STAPHY:
-                return Lang.t.get("You're not my family",null);
+                return Lang.t._("You're not my family");
             case FIGHT_BEAT_AMAZONS:
-                return Lang.t.get("Firefighter",null);
+                return Lang.t._("Firefighter");
             case FIGHT_BEAT_AMAZONS_NODAMAGE:
-                return Lang.t.get("Unwavering loyalty",null);
+                return Lang.t._("Unwavering loyalty");
             case BIOME_REACHED_BANK:
-                return Lang.t.get("U28_ACHIEV_TITLE_BIOME_REACHED_BANK",null);
+                return Lang.t._("U28_ACHIEV_TITLE_BIOME_REACHED_BANK");
             case FEAT_DEBT:
-                return Lang.t.get("U28_ACHIEV_TITLE_FEAT_DEBT",null);
+                return Lang.t._("U28_ACHIEV_TITLE_FEAT_DEBT");
             case FIGHT_BEAT_MIMIC:
-                return Lang.t.get("U28_ACHIEV_TITLE_FIGHT_BEAT_MIMIC",null);
+                return Lang.t._("U28_ACHIEV_TITLE_FIGHT_BEAT_MIMIC");
             case BIOME_REACHED_PGARDEN:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_PGARDEN",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_BIOME_REACHED_PGARDEN");
             case BIOME_REACHED_PCASTLE:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_PCASTLE",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_BIOME_REACHED_PCASTLE");
             case BIOME_REACHED_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_BIOME_REACHED_DEATH");
             case BIOME_REACHED_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_BIOME_REACHED_DOOKU");
             case FIGHT_BEAT_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH");
             case FIGHT_BEAT_DEATH_NODAMAGE:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH_NODAMAGE",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH_NODAMAGE");
             case FIGHT_BEAT_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU");
             case FIGHT_BEAT_DOOKU_BEAST:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_BEAST",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_BEAST");
             case FIGHT_BEAT_DOOKU_NODAMAGE:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_NO_DAMAGE",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_NO_DAMAGE");
             case FEAT_CAT_KILL_DEATH:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_CAT_KILL_DEATH",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FEAT_CAT_KILL_DEATH");
             case FEAT_AXE_KILL_WWOLF:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_AXE_KILL_WWOLF",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FEAT_AXE_KILL_WWOLF");
             case FEAT_VKILLER_KILL_DOOKU:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_VKILLER_KILL_DOOKU",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FEAT_VKILLER_KILL_DOOKU");
             case FEAT_BIBLE_MULTI_HIT:
-                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_BIBLE_MULTI_HIT",null);
+                return Lang.t._("DLCP_ACHIEV_TITLE_FEAT_BIBLE_MULTI_HIT");
             default:
                 return null;
         }
@@ -863,29 +863,29 @@ class Lang {
     public static function getGPModeDesc(gpMode: GameplayMod): String {
         switch (gpMode) {
             case ForcedDarkness:
-                return Lang.t.get("OBSCURITÉ MORTELLE : le niveau est plongé dans la pénombre.",null);
+                return Lang.t._("OBSCURITÉ MORTELLE : le niveau est plongé dans la pénombre.");
             case DeathBombs:
-                return Lang.t.get("POT DE DÉPART : les ennemis lachent une bombe en mourant.",null);
+                return Lang.t._("POT DE DÉPART : les ennemis lachent une bombe en mourant.");
             case ExplodingDoors:
-                return Lang.t.get("PORTES PIÉGÉES : les portes explosent.",null);
+                return Lang.t._("PORTES PIÉGÉES : les portes explosent.");
             case BloodThirst:
-                return Lang.t.get("SOIF DE SANG : tuez des ennemis continuellement ou mourez !",null);
+                return Lang.t._("SOIF DE SANG : tuez des ennemis continuellement ou mourez !");
             case FullPoison:
-                return Lang.t.get("VENIMEUX : tous ce qui vous blesse vous empoisonne.",null);
+                return Lang.t._("VENIMEUX : tous ce qui vous blesse vous empoisonne.");
             case ChickenLightning:
-                return Lang.t.get("POULETHOR : le Poulet attaque les ennemis proches.",null);
+                return Lang.t._("POULETHOR : le Poulet attaque les ennemis proches.");
             case ExtraFlyingBois:
-                return Lang.t.get("HITCHCOCK : il y a des volatiles partout !",null);
+                return Lang.t._("HITCHCOCK : il y a des volatiles partout !");
             case InvisibleMobs:
-                return Lang.t.get("BRUMES : gare aux monstres invisibles !",null);
+                return Lang.t._("BRUMES : gare aux monstres invisibles !");
             case BulletHell:
-                return Lang.t.get("TIREURS : essayez de ne pas prendre un tir dans la tête.",null);
+                return Lang.t._("TIREURS : essayez de ne pas prendre un tir dans la tête.");
             case SpikedMushrooms:
-                return Lang.t.get("EMPALEURS : gare aux champignons...",null);
+                return Lang.t._("EMPALEURS : gare aux champignons...");
             case SuperJumps:
-                return Lang.t.get("SAUTS : vous pouvez sauter plusieurs fois en l'air",null);
+                return Lang.t._("SAUTS : vous pouvez sauter plusieurs fois en l'air");
             case RandomEquipment:
-                return Lang.t.get("ADAPTATION : L'équipement est remplacé par un autre du même type et de la couleur majoritaire à chaque niveau de transition",null);
+                return Lang.t._("ADAPTATION : L'équipement est remplacé par un autre du même type et de la couleur majoritaire à chaque niveau de transition");
             default:
                 return null;
         }
@@ -895,78 +895,78 @@ class Lang {
         if (plural) {
             switch (group) {
                 case 0:
-                    return Lang.t.get("Pièges déployables",null);
+                    return Lang.t._("Pièges déployables");
                 case 1:
-                    return Lang.t.get("Grenades",null);
+                    return Lang.t._("Grenades");
                 case 2:
-                    return Lang.t.get("Alliés",null);
+                    return Lang.t._("Alliés");
                 case 3:
-                    return Lang.t.get("Pouvoirs",null);
+                    return Lang.t._("Pouvoirs");
                 case 4:
-                    return Lang.t.get("Armes de mêlée",null);
+                    return Lang.t._("Armes de mêlée");
                 case 5:
-                    return Lang.t.get("Armes à distance",null);
+                    return Lang.t._("Armes à distance");
                 case 6:
-                    return Lang.t.get("Boucliers",null);
+                    return Lang.t._("Boucliers");
                 case 7:
-                    return Lang.t.get("Pendentifs",null);
+                    return Lang.t._("Pendentifs");
                 case 8:
-                    return Lang.t.get("Divers",null);
+                    return Lang.t._("Divers");
                 case 9:
-                    return Lang.t.get("Améliorations générales",null);
+                    return Lang.t._("Améliorations générales");
                 case 10:
-                    return Lang.t.get("Consommables",null);
+                    return Lang.t._("Consommables");
                 case 11:
-                    return Lang.t.get("Objets précieux",null);
+                    return Lang.t._("Objets précieux");
                 case 12:
-                    return Lang.t.get("Mutations",null);
+                    return Lang.t._("Mutations");
                 case 13:
-                    return Lang.t.get("Tenues",null);
+                    return Lang.t._("Tenues");
                 case 14:
-                    return Lang.t.get("Têtes",null);
+                    return Lang.t._("Têtes");
                 case 15:
-                    return Lang.t.get("Aspects",null);
+                    return Lang.t._("Aspects");
                 case 16:
-                    return Lang.t.get("U31_STATUE_UNLOCK_GROUP_NAME",null);
+                    return Lang.t._("U31_STATUE_UNLOCK_GROUP_NAME");
                 default:
                     return null;
             }
         } else {
             switch (group) {
                 case 0:
-                    return Lang.t.get("Piège déployable",null);
+                    return Lang.t._("Piège déployable");
                 case 1:
-                    return Lang.t.get("Grenade",null);
+                    return Lang.t._("Grenade");
                 case 2:
-                    return Lang.t.get("Allié",null);
+                    return Lang.t._("Allié");
                 case 3:
-                    return Lang.t.get("Pouvoir",null);
+                    return Lang.t._("Pouvoir");
                 case 4:
-                    return Lang.t.get("Arme de mêlée",null);
+                    return Lang.t._("Arme de mêlée");
                 case 5:
-                    return Lang.t.get("Arme à distance",null);
+                    return Lang.t._("Arme à distance");
                 case 6:
-                    return Lang.t.get("Bouclier",null);
+                    return Lang.t._("Bouclier");
                 case 7:
-                    return Lang.t.get("Pendentif",null);
+                    return Lang.t._("Pendentif");
                 case 8:
-                    return Lang.t.get("Divers",null);
+                    return Lang.t._("Divers");
                 case 9:
-                    return Lang.t.get("Amélioration générale",null);
+                    return Lang.t._("Amélioration générale");
                 case 10:
-                    return Lang.t.get("Consommable",null);
+                    return Lang.t._("Consommable");
                 case 11:
-                    return Lang.t.get("Objet précieux",null);
+                    return Lang.t._("Objet précieux");
                 case 12:
-                    return Lang.t.get("Mutation",null);
+                    return Lang.t._("Mutation");
                 case 13:
-                    return Lang.t.get("Tenue",null);
+                    return Lang.t._("Tenue");
                 case 14:
-                    return Lang.t.get("Tête",null);
+                    return Lang.t._("Tête");
                 case 15:
-                    return Lang.t.get("Aspect",null);
+                    return Lang.t._("Aspect");
                 case 16:
-                    return Lang.t.get("U31_STATUE_UNLOCK_GROUP_NAME",null);
+                    return Lang.t._("U31_STATUE_UNLOCK_GROUP_NAME");
                 default:
                     return null;
             }
@@ -1125,11 +1125,11 @@ class Lang {
         }
         switch (k) {
             case "Brutality":
-                return Lang.t.get("Brutalité",null);
+                return Lang.t._("Brutalité");
             case "Survival":
-                return Lang.t.get("Survie",null);
+                return Lang.t._("Survie");
             case "Tactic":
-                return Lang.t.get("Tactique",null);
+                return Lang.t._("Tactique");
             default:
                 return null;
         }
@@ -1672,13 +1672,13 @@ class Lang {
     public static function getFontName(font: String): String {
         switch (font) {
             case "adys":
-                return (Lang.t.get("U29_FONT_ADYS",null) : LocaleString).add(" {adysLogo@img}");
+                return (Lang.t._("U29_FONT_ADYS") : LocaleString).add(" {adysLogo@img}");
             case "arial":
                 return "Arial";
             case "classic":
-                return Lang.t.get("U29_FONT_CLASSIC",null);
+                return Lang.t._("U29_FONT_CLASSIC");
             case "legacy":
-                return Lang.t.get("U29_FONT_LEGACY",null);
+                return Lang.t._("U29_FONT_LEGACY");
             default:
                 tool.log.LogUtils.logError("Undefined font " + font, cast { fileName: "src/Lang.hx", lineNumber: 66, className: "Lang", methodName: "getFontName" });
                 return "Undefined font";

@@ -30,8 +30,8 @@ class VaniaAltar extends en.inter.ItemAltar {
     public override function onFocus(): Void {
         if (this.isEnabled) {
             var tooltip: Tooltip = super.createLargeTip(null);
-            tooltip.title(Lang.t.get("Artefact inconnu",null));
-            tooltip.activate(Lang.t.get("Ramasser",null), null, null);
+            tooltip.title(Lang.t._("Artefact inconnu"));
+            tooltip.activate(Lang.t._("Ramasser"), null, null);
         }
     }
 

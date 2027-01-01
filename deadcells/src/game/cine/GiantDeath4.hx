@@ -141,7 +141,7 @@ class GiantDeath4 extends GameCinematic {
             this.heroWalkUntil(hero, heroTarget, 1, () -> this.cm.signal(null));
             end;
             200;
-            this.boss.say(Lang.t.get("Vous m'avez battu loyalement...",null), null, null, null);
+            this.boss.say(Lang.t._("Vous m'avez battu loyalement..."), null, null, null);
             end;
             this.boss.closeSay();
             100;
@@ -158,7 +158,7 @@ class GiantDeath4 extends GameCinematic {
             this.boss.spr.set(null, "sadBroken", 0, false);
             this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
             500;
-            this.boss.say(Lang.t.get("Pas comme à l'époque...",null), null, null, null);
+            this.boss.say(Lang.t._("Pas comme à l'époque..."), null, null, null);
             end;
             this.boss.closeSay();
             100;
@@ -172,7 +172,7 @@ class GiantDeath4 extends GameCinematic {
             this.boss.spr.set(null, "sadBroken", 0, false);
             hero.spr.get_anim().play("what", null, null);
             800;
-            this.boss.say(Lang.t.get("Tenez, ceci pourrait vous servir plus qu'à moi finalement...",null), null, null, null);
+            this.boss.say(Lang.t._("Tenez, ceci pourrait vous servir plus qu'à moi finalement..."), null, null, null);
             end;
             this.boss.closeSay();
             100;
@@ -209,7 +209,7 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Faites un voeux...",null), null, null, null);
+        this.boss.say(Lang.t._("Faites un voeux..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -237,7 +237,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Je plaisante... Décidemment vous êtes vraiment...",null), null, null, null);
+        this.boss.say(Lang.t._("Je plaisante... Décidemment vous êtes vraiment..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);

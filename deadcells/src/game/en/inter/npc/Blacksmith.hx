@@ -71,7 +71,7 @@ class Blacksmith extends en.inter.Npc {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Parler",null), null, null);
+        e.addActivate(Lang.t._("Parler"), null, null);
     }
 
     public function headLookAt(e: Entity, opposite: Null<Bool> = false): Void {

@@ -88,6 +88,6 @@ class BiomeMobsSelector extends BiomeSelector {
     }
 
     public override function getTitleText(): String {
-        return Lang.t.get("U34_CHOOSE_MOBS_PRESET",null);
+        return Lang.t._("U34_CHOOSE_MOBS_PRESET");
     }
 }

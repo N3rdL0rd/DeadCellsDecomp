@@ -51,7 +51,7 @@ class CollectorPanelNpc extends en.inter.Npc {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Parler",null), null, null);
+        e.addActivate(Lang.t._("Parler"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -39,7 +39,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             500;
             pr.Game.ME.curLevel.viewport.track(this.boss, false);
             500;
-            this.boss.say(Lang.t.get("Mon... Mon roi ??",null), null, null, null);
+            this.boss.say(Lang.t._("Mon... Mon roi ??"), null, null, null);
             250;
             this.boss.spr.get_anim().play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             end("anim");
@@ -50,7 +50,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             300;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_kneel, null, null, null);
             700;
-            this.boss.say(Lang.t.get("Comment est-ce possible ?",null), null, null, null);
+            this.boss.say(Lang.t._("Comment est-ce possible ?"), null, null, null);
             500;
             this.boss.spr.get_anim().play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             end("anim");
@@ -60,7 +60,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
-            this.boss.say(Lang.t.get("?!",null), null, null, null);
+            this.boss.say(Lang.t._("?!"), null, null, null);
             1000;
             this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
@@ -71,7 +71,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             500;
-            this.boss.say(Lang.t.get("?!?",null), null, null, null);
+            this.boss.say(Lang.t._("?!?"), null, null, null);
             this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
@@ -81,7 +81,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             200;
-            this.boss.say(Lang.t.get("?!?!",null), null, null, null);
+            this.boss.say(Lang.t._("?!?!"), null, null, null);
             this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
@@ -89,10 +89,10 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.spr.get_anim().play("show", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
             pr.Game.ME.curLevel.fx.surprise(this.boss, null);
-            this.boss.say(Lang.t.get("Attendez... vous n'êtes pas le Roi !",null), null, null, null);
+            this.boss.say(Lang.t._("Attendez... vous n'êtes pas le Roi !"), null, null, null);
             end;
             this.boss.closeSay();
-            this.boss.say(Lang.t.get("Vous lui avez volé son corps !",null), null, null, null);
+            this.boss.say(Lang.t._("Vous lui avez volé son corps !"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout1, null, null);
             this.boss.spr.get_anim().play("pasContent", null, null);
             end;
@@ -100,7 +100,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.spr.get_anim().play("imposteur", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
             300;
-            this.boss.say(Lang.t.get("IMPOSTEUR !!",null), null, null, null);
+            this.boss.say(Lang.t._("IMPOSTEUR !!"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout2, null, null);
             end;
             this.boss.closeSay();

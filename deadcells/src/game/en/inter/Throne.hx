@@ -164,7 +164,7 @@ class Throne extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Tuer",null), null, null);
+        e.addActivate(Lang.t._("Tuer"), null, null);
     }
 
     public override function onFocusHomunculus(by: en.Homunculus): Void {
@@ -173,7 +173,7 @@ class Throne extends en.Interactive {
             return;
         }
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Posséder",null), null, null);
+        e.addActivate(Lang.t._("Posséder"), null, null);
     }
 
     public override function canBeActivatedByHomunculus(by: en.Homunculus): Bool {

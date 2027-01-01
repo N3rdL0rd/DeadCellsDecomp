@@ -47,23 +47,23 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             pr.Game.ME.curLevel.viewport.stopTracking();
             pr.Game.ME.curLevel.viewport.goTo(1560.0, this.hero.getCenterY(), null);
             500;
-            this.boss.say(Lang.t.get("VOUS!!!",null), null, null, null);
+            this.boss.say(Lang.t._("VOUS!!!"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
             this.boss.spr.get_anim().play("show", null, null);
             end;
-            this.boss.say(Lang.t.get("Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...",null), null, null, null);
+            this.boss.say(Lang.t._("Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être..."), null, null, null);
             end;
-            this.boss.say(Lang.t.get("Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...",null), null, null, null);
+            this.boss.say(Lang.t._("Tous ces efforts permanents que je fais pour contenir ce fléau sont vains..."), null, null, null);
             end;
             this.boss.spr.get_anim().play("show", null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
-            this.boss.say(Lang.t.get("PAR VOTRE FAUTE !",null), null, null, null);
+            this.boss.say(Lang.t._("PAR VOTRE FAUTE !"), null, null, null);
             pr.Game.ME.curLevel.viewport.shakeS(1.3, 1.3, 0.5);
             1500;
             this.boss.closeSay();
             this.hero.spr.get_anim().play("what", null, null);
             1000;
-            this.boss.say(Lang.t.get("Je n'ai plus le choix, je vais devoir faire quelques changements...",null), null, null, null);
+            this.boss.say(Lang.t._("Je n'ai plus le choix, je vais devoir faire quelques changements..."), null, null, null);
             3000;
             this.boss.closeSay();
         });
@@ -186,7 +186,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 800, null);
         this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Non mais ho !",null), null, null, null);
+        this.boss.say(Lang.t._("Non mais ho !"), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 2000, null);

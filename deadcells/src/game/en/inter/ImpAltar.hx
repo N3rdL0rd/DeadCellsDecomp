@@ -108,13 +108,13 @@ class ImpAltar extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(Lang.t.get("Activer",null), null, null);
+        e.addActivate(Lang.t._("Activer"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (by.inDanger()) {
-            by.popError(Lang.t.get("Eliminez d'abord les ennemis proches !",null), null);
+            by.popError(Lang.t._("Eliminez d'abord les ennemis proches !"), null);
             return;
         }
         var i: en.mob.Imp = (cast en.Mob.create("Imp", this._level, this.cx, this.cy, this._level.map.mobDmgTier) : en.mob.Imp);

@@ -166,13 +166,13 @@ class GoldNugget extends en.Interactive {
         for (i in 0...h.weaponsManager.mainWeapons.length) {
             var weapon: tool.Weapon = h.weaponsManager.mainWeapons[i];
             if (weapon != null && !weapon.item.hasTag("NoDamage")) {
-                e.addControlLabel([h.weaponsManager.weaponInputs[i]], Lang.t.get("Briser",null), null);
+                e.addControlLabel([h.weaponsManager.weaponInputs[i]], Lang.t._("Briser"), null);
                 validWeaponFound = true;
                 break;
             }
         }
         if (!validWeaponFound) {
-            e.addControlLabel([6], Lang.t.get("Briser",null), null);
+            e.addControlLabel([6], Lang.t._("Briser"), null);
         }
     }
 

@@ -427,7 +427,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 kindId = id;
         }
         if (kindId == this.skillInfos.requiredItem && this.hero._level.game.user.tutorial.tryToStart("RichterDodge")) {
-            this.hero.createTutoControlTip(1, Lang.t.get("DLCP_DASH_RUNE_NAME",null));
+            this.hero.createTutoControlTip(1, Lang.t._("DLCP_DASH_RUNE_NAME"));
         }
     }
 

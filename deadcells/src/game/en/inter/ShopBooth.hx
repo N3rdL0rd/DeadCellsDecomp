@@ -481,7 +481,7 @@ class ShopBooth extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (!this.item.isUsefulFor(by)) {
-            super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
+            super.popError(Lang.t._("Pas utile pour l'instant"), null);
         } else {
             if (this._level.game.data.money >= this.price) {
                 if (!this.get_isMimic()) {
@@ -508,7 +508,7 @@ class ShopBooth extends en.Interactive {
                 }
             } else {
                 if (!this.cd.hasSetF("tooExpensive", this.cd.baseFps, false)) {
-                    super.popError(Lang.t.get("Pas assez d'or !",null), null);
+                    super.popError(Lang.t._("Pas assez d'or !"), null);
                     this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
                 }
             }

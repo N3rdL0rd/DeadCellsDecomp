@@ -40,7 +40,7 @@ class ElevatorDoor extends en.inter.Door {
         var dir2: Int = (elevator == null ? this.dir : ((elevator.cx + elevator.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (dir != dir2) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("U28_CALL_ELEVATOR",null), null, null);
+            e.addActivate(Lang.t._("U28_CALL_ELEVATOR"), null, null);
         }
     }
 

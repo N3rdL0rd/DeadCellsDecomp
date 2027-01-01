@@ -114,7 +114,7 @@ class TriggeredDoor extends en.inter.Door {
         }
         msg = roomAt.rType;
         if (msg == "Collector") {
-            msg = Lang.t.get("Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.",null);
+            msg = Lang.t._("Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.");
             if (by.life > 0 && !by.destroyed) {
                 by.say(msg, null, null, null);
                 if (by.lastSay != null) {
@@ -142,7 +142,7 @@ class TriggeredDoor extends en.inter.Door {
             }
             msg = roomAt2.rTemplate;
             if (msg == "PerkShop") {
-                msg = Lang.t.get("Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.",null);
+                msg = Lang.t._("Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.");
                 if (by.life > 0 && !by.destroyed) {
                     by.say(msg, null, null, null);
                     if (by.lastSay != null) {
@@ -170,7 +170,7 @@ class TriggeredDoor extends en.inter.Door {
                 }
                 msg = roomAt3.rTemplate;
                 if (msg == "BossRushUpChoice") {
-                    msg = Lang.t.get("U31_BOSSRUSH_TIER_DOOR_HINT",null);
+                    msg = Lang.t._("U31_BOSSRUSH_TIER_DOOR_HINT");
                     if (by.life > 0 && !by.destroyed) {
                         by.say(msg, null, null, null);
                         if (by.lastSay != null) {
@@ -186,10 +186,10 @@ class TriggeredDoor extends en.inter.Door {
                 } else {
                     var msg2: String;
                     msg2 = switch (Std.random(4)) {
-                        case 1: Lang.t.get("Je ne peux pas l'ouvrir d'ici.",null);
-                        case 2: Lang.t.get("Cette porte est bloquée...",null);
-                        case 3: Lang.t.get("Un mécanisme bloque la porte.",null);
-                        default: Lang.t.get("Cette porte s'ouvre depuis un autre endroit.",null);
+                        case 1: Lang.t._("Je ne peux pas l'ouvrir d'ici.");
+                        case 2: Lang.t._("Cette porte est bloquée...");
+                        case 3: Lang.t._("Un mécanisme bloque la porte.");
+                        default: Lang.t._("Cette porte s'ouvre depuis un autre endroit.");
                     }
                     if (by.life > 0 && !by.destroyed) {
                         by.say(msg2, null, null, null);
@@ -216,7 +216,7 @@ class TriggeredDoor extends en.inter.Door {
             var byCenterY: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(dx * dx + byCenterY * byCenterY) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
                 var e: Pointer;
-                e = new Pointer(this, Lang.t.get("Porte ouverte",null), 12.0, 7308211);
+                e = new Pointer(this, Lang.t._("Porte ouverte"), 12.0, 7308211);
                 e.killOnReach = true;
             }
             super.openFast(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), null);
@@ -232,7 +232,7 @@ class TriggeredDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            e.addActivate(Lang.t._("Ouvrir"), null, null);
         }
     }
 

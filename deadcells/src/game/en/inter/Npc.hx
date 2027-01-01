@@ -128,7 +128,7 @@ class Npc extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Parler",null), null, null);
+        e.addActivate(Lang.t._("Parler"), null, null);
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
@@ -137,7 +137,7 @@ class Npc extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         if (this.requireNoMobAround && by.inDanger()) {
-            by.popError(Lang.t.get("Eliminez d'abord les ennemis proches !",null), null);
+            by.popError(Lang.t._("Eliminez d'abord les ennemis proches !"), null);
             return;
         }
         this.h = by;

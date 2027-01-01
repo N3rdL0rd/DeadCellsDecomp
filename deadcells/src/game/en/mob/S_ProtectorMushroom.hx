@@ -1238,7 +1238,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
             }
             this.mushExplose(range);
-            var text: String = Lang.t.get("Pourquoi ?",null);
+            var text: String = Lang.t._("Pourquoi ?");
             this.popText(text, 11141120);
             Achievements.setAchievement(EAchievement.FEAT_EXPLODE_MUSHROOM_BOI);
             var parent2: en.Hero = (cast this.parent : en.Hero);
@@ -1571,7 +1571,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function noPetReaction(): Void {
-        var text: String = Lang.t.get("U30_HARDY_NOPAT",null);
+        var text: String = Lang.t._("U30_HARDY_NOPAT");
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
@@ -1588,7 +1588,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function petReaction(): Void {
-        var text: String = Lang.t.get("U30_HARDY_PAT",null);
+        var text: String = Lang.t._("U30_HARDY_PAT");
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {

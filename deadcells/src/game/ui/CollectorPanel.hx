@@ -71,12 +71,12 @@ class CollectorPanel extends Process {
         this.root.addChild(this.mainFlow);
         var titleText: String;
         if (Std.is(collectorNpc, en.inter.npc.Collector)) {
-            titleText = Lang.t.get("LE COLLECTEUR",null);
+            titleText = Lang.t._("LE COLLECTEUR");
         } else {
             if (Std.is(collectorNpc, en.inter.npc.CollectorShanoa)) {
-                titleText = Lang.t.get("DLCP_COLLECTOR_SHANOA_NAME",null);
+                titleText = Lang.t._("DLCP_COLLECTOR_SHANOA_NAME");
             } else {
-                titleText = Lang.t.get("PAS LE COLLECTEUR",null);
+                titleText = Lang.t._("PAS LE COLLECTEUR");
             }
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
@@ -223,7 +223,7 @@ class CollectorPanel extends Process {
     }
 
     public function getEmptyStr(): String {
-        return Lang.t.get("\"Reviens me voir quand tu auras trouvé de nouveaux parchemins...\"",null);
+        return Lang.t._("\"Reviens me voir quand tu auras trouvé de nouveaux parchemins...\"");
     }
 
     public function canInvest(data: tool.ItemMetaManager.ItemProgress): Bool {
@@ -456,7 +456,7 @@ class CollectorPanel extends Process {
             var item: Rows.ItemRow2 = Data.item.byId.get(data.itemId);
             var user: User = pr.Game.ME.user;
             if (item.commonProps.reqItem != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItem)) {
-                status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer \"::name::\"",{ _name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
+                status.set_text(Lang.t._("{Verrouillé@LO} : débloquer \"::name::\"",{ name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
             } else {
                 var flag15: Bool;
                 if ((cast item : Data.Item).dlc != null) {
@@ -499,14 +499,14 @@ class CollectorPanel extends Process {
                 }
                 if (flag15) {
                     var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlc);
-                    status.set_text(Lang.t.get("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ _dlcName: tool.DLC.getDLCName(dlcEnum) }));
+                    status.set_text(Lang.t._("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ dlcName: tool.DLC.getDLCName(dlcEnum) }));
                 } else {
                     if (user.itemMeta.countUnlockedItems() < cast(item.commonProps.reqUnlocks, Int)) {
                         var n: Int = (cast(item.commonProps.reqUnlocks, Int) : Int) - user.itemMeta.countUnlockedItems();
                         if (n > 1) {
-                            status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer ::n:: objets supplémentaires",{ _n: n }));
+                            status.set_text(Lang.t._("{Verrouillé@LO} : débloquer ::n:: objets supplémentaires",{ n: n }));
                         } else {
-                            status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer 1 objet supplémentaire",null));
+                            status.set_text(Lang.t._("{Verrouillé@LO} : débloquer 1 objet supplémentaire"));
                         }
                     }
                 }
@@ -514,7 +514,7 @@ class CollectorPanel extends Process {
         } else {
             var group3: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
             if (group3 != 9) {
-                status.set_text(Lang.t.get("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}.",null));
+                status.set_text(Lang.t._("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}."));
             }
         }
         return () -> {

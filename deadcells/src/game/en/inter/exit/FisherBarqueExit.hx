@@ -162,13 +162,13 @@ class FisherBarqueExit extends en.inter.Exit {
                 end;
                 h.lookAt(this);
                 100;
-                this.say(Lang.t.get("So you came! || Fisherman second encounter, first time",null), null, null, null);
+                this.say(Lang.t._("So you came! || Fisherman second encounter, first time"), null, null, null);
                 end;
-                this.say(Lang.t.get("We'll set sail as soon as you're ready.",null), null, null, null);
+                this.say(Lang.t._("We'll set sail as soon as you're ready."), null, null, null);
                 end;
-                this.say(Lang.t.get("Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.",null), null, null, null);
+                this.say(Lang.t._("Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards."), null, null, null);
                 end;
-                this.say(Lang.t.get("But I'm sure you didn't come that far to get cold feet, did you?",null), null, null, null);
+                this.say(Lang.t._("But I'm sure you didn't come that far to get cold feet, did you?"), null, null, null);
                 end;
                 h.spr.get_anim().stopWithStateAnims();
                 this.closeSay();
@@ -179,7 +179,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var user: User = this._level == null ? null : this._level.game.user;
             user.story.incNpcProgress(NpcId.Fisherfish);
         } else {
-            super.say(Lang.t.get("Ready to go? || Fisherman asking hero before going to Shipwreck",null), null, null, null);
+            super.say(Lang.t._("Ready to go? || Fisherman asking hero before going to Shipwreck"), null, null, null);
         }
     }
 
@@ -212,7 +212,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var transitionTo2: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
             level3 = transitionTo2;
         }
-        return langT2.get("Sail to ::destName::",{ _destName: langT.get(level3.name, null) });
+        return langT2._("Sail to ::destName::",{ destName: langT.get(level3.name, null) });
     }
 
     public override function fixedUpdate(): Void {

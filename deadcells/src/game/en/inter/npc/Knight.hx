@@ -59,7 +59,7 @@ class Knight extends en.inter.Npc {
     public override function onFocus(): Void {
         if (this.gotKilled()) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Examiner",null), null, null);
+            e.addActivate(Lang.t._("Examiner"), null, null);
             var user: User = (this._level == null ? null : this._level.game.user);
             if (!user.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
                 var e: en.inter.ItemDrop;
@@ -80,7 +80,7 @@ class Knight extends en.inter.Npc {
         if (this.cd.has("chatted")) {
             if (this.gotKilled()) {
                 h2 = this.h;
-                var text: String = Lang.t.get("Elle est morte.",null);
+                var text: String = Lang.t._("Elle est morte.");
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(text, null, null, null);
                     if (h2.lastSay != null) {
@@ -92,7 +92,7 @@ class Knight extends en.inter.Npc {
                     }
                 }
             } else {
-                var text: String = Lang.t.get("Vous avez mieux à faire...",null);
+                var text: String = Lang.t._("Vous avez mieux à faire...");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -124,7 +124,7 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.lookAt(this);
                 300;
-                this.say(Lang.t.get("Vous ne seriez pas le prisonnier décapité, vous ?",null), null, null, null);
+                this.say(Lang.t._("Vous ne seriez pas le prisonnier décapité, vous ?"), null, null, null);
                 end;
                 this.closeSay();
                 150;
@@ -134,18 +134,18 @@ class Knight extends en.inter.Npc {
                 1250;
                 this.say("...", null, null, null);
                 end;
-                this.say(Lang.t.get("Vous avez perdu votre langue ?",null), null, null, null);
+                this.say(Lang.t._("Vous avez perdu votre langue ?"), null, null, null);
                 end;
-                this.say(Lang.t.get("Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.",null), 12589080, null, null);
+                this.say(Lang.t._("Oh. Oui, pardon. Vous N'AVEZ PLUS de langue."), 12589080, null, null);
                 end;
                 this.closeAllSays();
                 400;
-                this.say(Lang.t.get("Cela doit être étrange de revenir d'entre les morts.",null), null, null, null);
+                this.say(Lang.t._("Cela doit être étrange de revenir d'entre les morts."), null, null, null);
                 end;
                 this.closeAllSays();
                 this.h.spr.get_anim().play("what", null, null).setSpeed(1.5);
                 600;
-                this.say(Lang.t.get("Vous avez sûrement remarqué non ?",null), null, null, null);
+                this.say(Lang.t._("Vous avez sûrement remarqué non ?"), null, null, null);
                 end;
                 this.closeAllSays();
                 200;
@@ -153,11 +153,11 @@ class Knight extends en.inter.Npc {
                 600;
                 this.setHeadFlip(false);
                 200;
-                this.say(Lang.t.get("Vous ne pouvez plus mourir.",null), 12589080, null, null);
+                this.say(Lang.t._("Vous ne pouvez plus mourir."), 12589080, null, null);
                 end;
-                this.say(Lang.t.get("J'ignore pourquoi...",null), null, null, null);
+                this.say(Lang.t._("J'ignore pourquoi..."), null, null, null);
                 end;
-                this.say(Lang.t.get("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...",null), null, null, null);
+                this.say(Lang.t._("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question..."), null, null, null);
                 end;
                 this.closeAllSays();
                 this.h.spr.get_anim().play("travolta", null, null).setSpeed(0.75).onEnd(() -> gc.cm.signal("anim"));
@@ -175,9 +175,9 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.lookAt(this);
                 200;
-                this.say(Lang.t.get("Déjà de retour ?",null), null, null, null);
+                this.say(Lang.t._("Déjà de retour ?"), null, null, null);
                 end;
-                this.say(Lang.t.get("Ca n'a pas l'air de s'être très bien passé pour vous on dirait.",null), null, null, null);
+                this.say(Lang.t._("Ca n'a pas l'air de s'être très bien passé pour vous on dirait."), null, null, null);
                 end;
                 this.closeAllSays();
                 100;
@@ -187,7 +187,7 @@ class Knight extends en.inter.Npc {
                 1200;
                 this.setHeadFlip(false);
                 600;
-                this.say(Lang.t.get("Vous avez remarqué que tout semble différent à chaque fois ?",null), null, null, null);
+                this.say(Lang.t._("Vous avez remarqué que tout semble différent à chaque fois ?"), null, null, null);
                 end;
                 this.closeAllSays();
             });
@@ -216,9 +216,9 @@ class Knight extends en.inter.Npc {
                 }
             }, 0, null);
             gc1.cm.__add(function() {}, 600, null);
-            gc1.cm.__add(() -> this.say(Lang.t.get("On croirait presque que cette île est vivante.",null), 12589080, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t._("On croirait presque que cette île est vivante."), 12589080, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(Lang.t.get("C'est ridicule, n'est-ce pas ?",null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t._("C'est ridicule, n'est-ce pas ?"), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> onComplete(), 0, null);
             gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
@@ -232,9 +232,9 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.lookAt(this);
                 100;
-                this.say(Lang.t.get("Drôle d'endroit, tout de même.",null), null, null, null);
+                this.say(Lang.t._("Drôle d'endroit, tout de même."), null, null, null);
                 end;
-                this.say(Lang.t.get("Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.",null), null, null, null);
+                this.say(Lang.t._("Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur."), null, null, null);
                 end;
                 100;
                 this.setHeadFlip(true);
@@ -243,7 +243,7 @@ class Knight extends en.inter.Npc {
                 1200;
                 this.setHeadFlip(false);
                 300;
-                this.say(Lang.t.get("Vous y travaillez, n'est-ce pas ?",null), null, null, null);
+                this.say(Lang.t._("Vous y travaillez, n'est-ce pas ?"), null, null, null);
                 end;
                 this.closeAllSays();
                 100;
@@ -251,11 +251,11 @@ class Knight extends en.inter.Npc {
                 700;
                 this.setHeadFlip(false);
                 100;
-                this.say(Lang.t.get("Ah ah, oui... Evidemment que vous y travaillez.",null), null, null, null);
+                this.say(Lang.t._("Ah ah, oui... Evidemment que vous y travaillez."), null, null, null);
                 end;
                 this.closeAllSays();
                 500;
-                this.say(Lang.t.get("Comme tous les autres.",null), null, null, null);
+                this.say(Lang.t._("Comme tous les autres."), null, null, null);
                 end;
                 this.closeAllSays();
                 this.h.spr.get_anim().play("what", null, null);
@@ -273,7 +273,7 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.setAffectS(0, 99999.0);
                 500;
-                this.h.sayAside(Lang.t.get("Elle est MORTE.",null));
+                this.h.sayAside(Lang.t._("Elle est MORTE."));
                 end;
                 this.closeAllSays();
                 this.h.removeAllAffects(0);
@@ -292,7 +292,7 @@ class Knight extends en.inter.Npc {
                 var value: Float;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = Lang.t.get("Et c'est récent...",null);
+                var text: String = Lang.t._("Et c'est récent...");
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {
@@ -343,7 +343,7 @@ class Knight extends en.inter.Npc {
                 var value: Float;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = Lang.t.get("Oh... Intéressant !",null);
+                var text: String = Lang.t._("Oh... Intéressant !");
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {
@@ -374,7 +374,7 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.setAffectS(0, 99999.0);
                 500;
-                this.h.sayAside(Lang.t.get("Morte depuis un moment.",null));
+                this.h.sayAside(Lang.t._("Morte depuis un moment."));
                 end;
                 this.closeAllSays();
                 if (!(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("BroadSword")) {

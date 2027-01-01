@@ -177,7 +177,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        super.say(Lang.t.get("U32_NEOW_GREET_1",null), null, null, null);
+        super.say(Lang.t._("U32_NEOW_GREET_1"), null, null, null);
         this.talk();
     }
 
@@ -195,16 +195,16 @@ class SlayTheSpireNeow extends en.inter.Npc {
         gc.allowAutoSkipOption = false;
         gc.disableBars();
         gc.cm.create({
-            this.say(Lang.t.get("U32_NEOW_CINE_1",null), null, null, null);
+            this.say(Lang.t._("U32_NEOW_CINE_1"), null, null, null);
             this.talk();
             end;
             this.closeAllSays();
-            this.say(Lang.t.get("U32_NEOW_CINE_2",null), null, null, null);
+            this.say(Lang.t._("U32_NEOW_CINE_2"), null, null, null);
             this.talk();
             end;
             this.closeAllSays();
             this.dropItem();
-            this.say(Lang.t.get("U32_NEOW_CINE_3",null), null, null, null);
+            this.say(Lang.t._("U32_NEOW_CINE_3"), null, null, null);
             this.talk();
             800;
             end;
@@ -215,7 +215,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
             hero.dir = hero.dir * -1;
             1000;
             this.closeAllSays();
-            this.say(Lang.t.get("U32_NEOW_CINE_4",null), null, null, null);
+            this.say(Lang.t._("U32_NEOW_CINE_4"), null, null, null);
             this.talk();
             200;
             end;

@@ -81,7 +81,7 @@ class RiskOfRainRoom extends LoreManager {
                     this.stayAliveText = new Text(null, false, false, 1.0, null, null);
                     this.stayAliveText.set_textColor(16777215);
                     this.stayAliveText.set_textAlign(h2d.Text.Align.Center);
-                    this.stayAliveText.set_text(Lang.t.get("U32_ROR_STAY_ALIVE",null));
+                    this.stayAliveText.set_text(Lang.t._("U32_ROR_STAY_ALIVE"));
                     var stayAliveText2: Text;
                     stayAliveText2 = this.stayAliveText;
                     stayAliveText2.x = (e.cx + e.xr) * 24.0 - 7.199999999999999;

@@ -115,7 +115,7 @@ class HomonFountain extends en.Interactive {
         if (this._level.game.hero.inventory.hasItem("HomKey") && !this._level.game.hasCinematic() && !this._level.game.hero.controlsLocked()) {
             var user: User = (this._level == null ? null : this._level.game.user);
             if (user.br_numActivated() != 5) {
-                this.homonTip = this._level.game.hero.createTutoControlTip(28, Lang.t.get("Quitter le corps",null));
+                this.homonTip = this._level.game.hero.createTutoControlTip(28, Lang.t._("Quitter le corps"));
             }
         }
     }
@@ -123,7 +123,7 @@ class HomonFountain extends en.Interactive {
     public override function onFocusHomunculus(by: en.Homunculus): Void {
         super.onFocusHomunculus(by);
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Sortir",null), null, null);
+        e.addActivate(Lang.t._("Sortir"), null, null);
         if (this.homonTip != null) {
             this.homonTip.hide();
         }
@@ -133,7 +133,7 @@ class HomonFountain extends en.Interactive {
         super.onActivateHomunculus(by);
         var user: User = (this._level == null ? null : this._level.game.user);
         if (user.br_numActivated() == 5 && by.attachedToHero) {
-            by.say(Lang.t.get("L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue.",null), null, null, null);
+            by.say(Lang.t._("L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue."), null, null, null);
         } else {
             new HomunculusFountainExit();
         }

@@ -76,33 +76,33 @@ class TickPriest extends en.inter.Npc {
             var sid: Int = this.sid;
             switch (sid) {
                 case 0:
-                    t = Lang.t.get("Le sacrifice a été accepté ...",null);
+                    t = Lang.t._("Le sacrifice a été accepté ...");
                 case 1:
-                    t = Lang.t.get("Mère vous béni !",null);
+                    t = Lang.t._("Mère vous béni !");
                 case 2:
-                    t = Lang.t.get("Un miracle ... c'est un miracle ...",null);
+                    t = Lang.t._("Un miracle ... c'est un miracle ...");
                 case 3:
-                    t = Lang.t.get("Il faut faire PLUS de sacrifices...",null);
+                    t = Lang.t._("Il faut faire PLUS de sacrifices...");
                 default:
                     if ((this.sid : Int) % 2 == 0) {
-                        t = Lang.t.get("... plus de sacrifices ...",null);
+                        t = Lang.t._("... plus de sacrifices ...");
                     } else {
-                        t = Lang.t.get("...",null);
+                        t = Lang.t._("...");
                     }
             }
         } else {
             if (this.sid == 0) {
-                t = Lang.t.get("Bienvenue dans notre humble chapelle, fidèle ! Êtes-vous prêt à faire un sacrifice ?",null);
+                t = Lang.t._("Bienvenue dans notre humble chapelle, fidèle ! Êtes-vous prêt à faire un sacrifice ?");
             } else {
                 var random: Int;
                 random = Std.random(6);
                 t = switch (random) {
-                    case 0: Lang.t.get("Priez pour votre salut ... avec un sacrifice.",null);
-                    case 1: Lang.t.get("Les mots sont vaincs, seuls les sacrifices comptent ...",null);
-                    case 2: Lang.t.get("Êtes-vous véritablement un fidèle ?",null);
-                    case 3: Lang.t.get("Prouvez votre dévotion !",null);
-                    case 4: Lang.t.get("Mère, pardonnez cet enfant égaré... ",null);
-                    default: Lang.t.get("Le sacrifice vous sauvera ...",null);
+                    case 0: Lang.t._("Priez pour votre salut ... avec un sacrifice.");
+                    case 1: Lang.t._("Les mots sont vaincs, seuls les sacrifices comptent ...");
+                    case 2: Lang.t._("Êtes-vous véritablement un fidèle ?");
+                    case 3: Lang.t._("Prouvez votre dévotion !");
+                    case 4: Lang.t._("Mère, pardonnez cet enfant égaré... ");
+                    default: Lang.t._("Le sacrifice vous sauvera ...");
                 }
             }
         }
@@ -125,7 +125,7 @@ class TickPriest extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var text: String = Lang.t.get("Un nouveau disciple !",null);
+            var text: String = Lang.t._("Un nouveau disciple !");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -140,11 +140,11 @@ class TickPriest extends en.inter.Npc {
             }
         } else {
             var str: String = switch (Std.random(4)) {
-                case 0: Lang.t.get("Repentez-vous...",null);
-                case 1: Lang.t.get("Elle vous voit, et elle sourit !",null);
-                case 2: Lang.t.get("Approchez, mon enfant.",null);
-                case 3: Lang.t.get("Vous revoilà... Quelle dévotion !",null);
-                default: Lang.t.get("Qu'est-ce qu'il est lourd, ce chapeau.",null);
+                case 0: Lang.t._("Repentez-vous...");
+                case 1: Lang.t._("Elle vous voit, et elle sourit !");
+                case 2: Lang.t._("Approchez, mon enfant.");
+                case 3: Lang.t._("Vous revoilà... Quelle dévotion !");
+                default: Lang.t._("Qu'est-ce qu'il est lourd, ce chapeau.");
             }
             if (this.life > 0 && !this.destroyed) {
                 super.say(str, null, null, null);
@@ -162,7 +162,7 @@ class TickPriest extends en.inter.Npc {
     }
 
     public function reactToSacrifice(): Void {
-        var text: String = Lang.t.get("LE SACRIFICE !",null);
+        var text: String = Lang.t._("LE SACRIFICE !");
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {

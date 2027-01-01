@@ -351,7 +351,7 @@ class SkinSelector extends GridSelector {
         }
         lockedSprite.set_visible(true);
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            this.nameText.set_text(Lang.t.get("VERROUILLÉ",null));
+            this.nameText.set_text(Lang.t._("VERROUILLÉ"));
             this.descText.set_text(Lang.t.untranslated("???"));
             this.lockedSprite.removeShader(this.glitchShader);
             this.lockedSprite.set_visible(true);
@@ -1957,7 +1957,7 @@ class SkinSelector extends GridSelector {
                     }
                 }
                 nameText2.set_text(untranslated);
-                this.descText.set_text(Lang.t.get("U35_INCOMPATIBLE_SKIN",null));
+                this.descText.set_text(Lang.t._("U35_INCOMPATIBLE_SKIN"));
                 if ((cast this.lockedSprite.getShader(Glitch) : Glitch) == null) {
                     (cast this.lockedSprite.addShader(this.glitchShader) : Glitch);
                 }
@@ -3573,7 +3573,7 @@ class SkinSelector extends GridSelector {
     }
 
     public override function getTitleText(): String {
-        return Lang.t.get("Sélectionnez votre style",null);
+        return Lang.t._("Sélectionnez votre style");
     }
 
     public override function onResize(): Void {

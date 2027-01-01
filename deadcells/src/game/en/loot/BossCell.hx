@@ -437,7 +437,7 @@ class BossCell extends en.Loot {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Absorber",null), null, null);
+        e.addActivate(Lang.t._("Absorber"), null, null);
     }
 
     public override function dispose(): Void {

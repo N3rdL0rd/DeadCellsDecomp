@@ -41,7 +41,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.canUseActiveSkill(0) && this.hero._level.game.user.tutorial.tryToStart("RichterSkill")) {
-            this.hero.createTutoControlTip(this.activeSkills[0].key, Lang.t.get("Capacité active",null));
+            this.hero.createTutoControlTip(this.activeSkills[0].key, Lang.t._("Capacité active"));
         }
     }
 

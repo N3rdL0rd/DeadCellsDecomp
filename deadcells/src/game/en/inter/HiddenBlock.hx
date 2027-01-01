@@ -79,7 +79,7 @@ class HiddenBlock extends en.Interactive {
         if (this.item != null) {
             var e: LightTip = super.createLightTip(null);
             e.setDelayS(1.5);
-            e.addActivate(Lang.t.get("Gratter le mur",null), null, 16767232);
+            e.addActivate(Lang.t._("Gratter le mur"), null, 16767232);
         }
     }
 
@@ -266,7 +266,7 @@ class HiddenBlock extends en.Interactive {
         }
         this._level.fx.hiddenBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
         var gameLog: LogManager = this._level.game.log;
-        var text: String = Lang.t.get("Secret découvert",null);
+        var text: String = Lang.t._("Secret découvert");
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(id):

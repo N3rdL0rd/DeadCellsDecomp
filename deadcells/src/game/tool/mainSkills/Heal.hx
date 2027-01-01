@@ -323,7 +323,7 @@ class Heal extends tool.HeroMainSkill {
         }
         if (this.get_healings() < this.get_maxHealings()) {
             (cast this : tool.mainSkills.Heal).set_healings(this.get_healings() + 1);
-            this.hero._level.game.log.text(Lang.t.get("Fiole de santé +1",null), 16744461, Assets.getItem(k), null);
+            this.hero._level.game.log.text(Lang.t._("Fiole de santé +1"), 16744461, Assets.getItem(k), null);
         }
         HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
         var audio = Audio.ME;

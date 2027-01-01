@@ -35,13 +35,13 @@ class TopLighthouseGetAway extends en.Interactive {
     public override function onFocusHomunculus(by: en.Homunculus): Void {
         super.onFocusHomunculus(by);
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Sortir",null), null, null);
+        e.addActivate(Lang.t._("Sortir"), null, null);
     }
 
     public override function onActivateHomunculus(by: en.Homunculus): Void {
         super.onActivateHomunculus(by);
         if (by.attachedToHero && this._level.game.hero.inventory.countItemKind("LighthouseKey") > 0) {
-            by.say(Lang.t.get("L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue.",null), null, null, null);
+            by.say(Lang.t._("L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue."), null, null, null);
         } else {
             new LighthousePipeExit();
         }

@@ -114,7 +114,7 @@ class TextInput extends Process {
         this.textInput.focus();
         this.fb.onAfterReflow = () -> this.textInput.onChange();
         this.fControl = new h2d.Flow(null);
-        this.clYes = new ControlLabel([14], (validateStr == null ? Lang.t.get("Valider",null) : validateStr), null, null, null, null);
+        this.clYes = new ControlLabel([14], (validateStr == null ? Lang.t._("Valider") : validateStr), null, null, null, null);
         this.fControl.addChild(this.clYes);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
@@ -123,7 +123,7 @@ class TextInput extends Process {
             this.validate();
         }
     };
-        this.clNo = new ControlLabel([16], (cancelStr == null ? Lang.t.get("Annuler",null) : cancelStr), null, null, null, null);
+        this.clNo = new ControlLabel([16], (cancelStr == null ? Lang.t._("Annuler") : cancelStr), null, null, null, null);
         this.fControl.addChild(this.clNo);
         this.clNo.set_enableInteractive(true);
         this.clNo.interactive.set_cursor(hxd.Cursor.Button);

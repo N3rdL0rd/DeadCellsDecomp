@@ -47,11 +47,11 @@ class StartCollectorFight extends GameCinematic {
                     this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     this.boss.spr.get_anim().play("laugh", null, null);
-                    this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
+                    this.boss.say(Lang.t._("Cette sensation... Incroyable."), null, null, null);
                     end;
-                    this.boss.say(Lang.t.get("Je ne me suis pas senti aussi bien depuis une éternité !",null), null, null, null);
+                    this.boss.say(Lang.t._("Je ne me suis pas senti aussi bien depuis une éternité !"), null, null, null);
                     end;
-                    this.boss.say(Lang.t.get("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !",null), null, null, null);
+                    this.boss.say(Lang.t._("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !"), null, null, null);
                     end;
                     this.closeAllSays();
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
@@ -161,7 +161,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 600, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("C’est l’heure de la piqûre !",null), null, null, null);
+        this.boss.say(Lang.t._("C’est l’heure de la piqûre !"), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");

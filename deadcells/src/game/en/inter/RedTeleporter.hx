@@ -100,10 +100,10 @@ class RedTeleporter extends en.Interactive {
         if (!this._level.game.hero.inventory.hasItem("TeleportKey")) {
             e = super.createLightTip(null);
             e.setDelayS(1.0);
-            e.addActivate(Lang.t.get("Frotter",null), null, 16767232);
+            e.addActivate(Lang.t._("Frotter"), null, 16767232);
         } else {
             e = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Utiliser",null), null, null);
+            e.addActivate(Lang.t._("Utiliser"), null, null);
         }
     }
 

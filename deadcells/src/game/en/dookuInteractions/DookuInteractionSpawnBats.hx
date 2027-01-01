@@ -16,15 +16,15 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
     public override function initTexts(): Void {
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("DLCP_DOOKU_INTERACTION_SPAWNBATS_01",null);
+        nativeArray[0] = langT._("DLCP_DOOKU_INTERACTION_SPAWNBATS_01");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("DLCP_DOOKU_INTERACTION_SPAWNBATS_02",null);
+        nativeArray[1] = langT2._("DLCP_DOOKU_INTERACTION_SPAWNBATS_02");
         var langT3: GetText = Lang.t;
-        nativeArray[2] = langT3.get("DLCP_DOOKU_INTERACTION_SPAWNBATS_03",null);
+        nativeArray[2] = langT3._("DLCP_DOOKU_INTERACTION_SPAWNBATS_03");
         var langT4: GetText = Lang.t;
-        nativeArray[3] = langT4.get("DLCP_DOOKU_INTERACTION_SPAWNBATS_04",null);
+        nativeArray[3] = langT4._("DLCP_DOOKU_INTERACTION_SPAWNBATS_04");
         var langT5: GetText = Lang.t;
-        nativeArray[4] = langT5.get("DLCP_DOOKU_INTERACTION_SPAWNBATS_05",null);
+        nativeArray[4] = langT5._("DLCP_DOOKU_INTERACTION_SPAWNBATS_05");
         this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 

@@ -17,9 +17,9 @@ class Encourage extends tool.TwitchVote {
         this.locksTwitchDoor = false;
         super.setDesc(reason);
         this.words = new haxe.ds.StringMap<String>();
-        this.words.set("cheers", Lang.t.get("Courage !",null));
-        this.words.set("goodluck", Lang.t.get("Bonne chance !",null));
-        this.words.set("go", Lang.t.get("Vas y !",null));
+        this.words.set("cheers", Lang.t._("Courage !"));
+        this.words.set("goodluck", Lang.t._("Bonne chance !"));
+        this.words.set("go", Lang.t._("Vas y !"));
         this.words.set("doit", "Do it!");
         this.words.set("boi", "Boi!");
         this.words.set("<3", "<3");

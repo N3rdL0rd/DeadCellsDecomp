@@ -13,10 +13,10 @@ class FallTaunt extends tool.TwitchVote {
         this.keepOnNextLevel = true;
         this.blinkOnVote = false;
         this.locksTwitchDoor = false;
-        super.setDesc(Lang.t.get("Aaaaaah !",null));
+        super.setDesc(Lang.t._("Aaaaaah !"));
         this.words = new haxe.ds.StringMap<String>();
-        this.words.set("nicefall", Lang.t.get("Joli plongeon !",null));
-        this.words.set("ahah", Lang.t.get("Ah ah ah",null));
+        this.words.set("nicefall", Lang.t._("Joli plongeon !"));
+        this.words.set("ahah", Lang.t._("Ah ah ah"));
         this.words.set("lol", "LOL");
         this.words.set("rofl", "ROFL");
         this.words.set("boy", "Boi!");
@@ -32,7 +32,7 @@ class FallTaunt extends tool.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("Aaaaaah !",null));
+        super.send(Lang.t._("Aaaaaah !"));
         super.sendChoices();
         super.setExpireS(10.0);
     }

@@ -295,7 +295,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.state == 1) {
-            e.addActivate(Lang.t.get("Entrer",null), null, null);
+            e.addActivate(Lang.t._("Entrer"), null, null);
         }
     }
 

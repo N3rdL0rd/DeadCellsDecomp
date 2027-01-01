@@ -5520,7 +5520,7 @@ class Mob extends Entity {
             flag12 = false;
         }
         if (flag12 && this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
-            new tool.vote.Praise(Lang.t.get("Le boss a été vaincu !",null));
+            new tool.vote.Praise(Lang.t._("Le boss a été vaincu !"));
         }
         var grenade: Bool;
         if (this.affects[30].length <= 0) {
@@ -6176,14 +6176,14 @@ class Mob extends Entity {
                     }
                     FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12255232, 120.0, cast 5, cast 3, null);
                     Boot.ME.slowMo(1.0, 0.3, null, null);
-                    super.popText(Lang.t.get("BOSS EXECUTÉ !",null), 12255232);
+                    super.popText(Lang.t._("BOSS EXECUTÉ !"), 12255232);
                     if (Main.ME != null && Main.ME.options.noBlood == false) {
                         this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1, 0.75 + Math.random() * 0.25, null, false);
                         this._level.fx.playAnimOld((Std.random(2) == 0 ? "fx_bloodA/bloodA" : "fxBloodB/bloodB"), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -1, 1.75, 0.5, false);
                     }
                 } else {
                     FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
-                    super.popText(Lang.t.get("EXECUTED!",null), 12255232);
+                    super.popText(Lang.t._("EXECUTED!"), 12255232);
                 }
                 this.life = 0;
                 a.inflictedDmg = 99999;
@@ -6362,7 +6362,7 @@ class Mob extends Entity {
                     }
                     str = (rtName : LocaleString).add(rtSuffix);
             }
-            var text: String = langT.get("Utilisez ::name:: !",{ _name: str });
+            var text: String = langT._("Utilisez ::name:: !",{ name: str });
             var iKind2: tool.InventItemKind = i.kind;
             var tile: h2d.Tile = switch (iKind2) {
                 case Weapon(id):
@@ -7572,9 +7572,9 @@ class Mob extends Entity {
                 if (this.life > 0) {
                     var f = this.getThawDiminishingFactor();
                     if (f <= 0.0 || this.getAffectResist(133) >= 1.0) {
-                        super.popText(Lang.t.get("Résiste",null), 2651298);
+                        super.popText(Lang.t._("Résiste"), 2651298);
                     } else {
-                        super.popText(Lang.t.get("Ralenti",null), 6860505);
+                        super.popText(Lang.t._("Ralenti"), 6860505);
                     }
                     this.setAffectS(133, f * 1.2 * cast(super.hasReceivedAffix("LongThaw") ? (cast Data.affix.byId.get("LongThaw") : Rows.AffixRow).props.power : 1, Int), cast 1, null);
                     this.setAffectS(8, f * 0.6);
@@ -7633,9 +7633,9 @@ class Mob extends Entity {
                 if (flag2) {
                     var f = this.getThawDiminishingFactor();
                     if (f <= 0.0 || this.getAffectResist(133) >= 1.0) {
-                        e.popText(Lang.t.get("Résiste",null), 2651298);
+                        e.popText(Lang.t._("Résiste"), 2651298);
                     } else {
-                        e.popText(Lang.t.get("Ralenti",null), 6860505);
+                        e.popText(Lang.t._("Ralenti"), 6860505);
                     }
                     e.setAffectS(133, f * 1.7 * cast(super.hasReceivedAffix("LongThaw") ? (cast Data.affix.byId.get("LongThaw") : Rows.AffixRow).props.power : 1, Int), cast 1, null);
                 }
@@ -7657,7 +7657,7 @@ class Mob extends Entity {
         if (x == 46 && sec > 0.0 && !cast(ignoreResist, Bool) && this.life > 0) {
             f = this.getDiminishingFactor(75, 1, 4, this.diminishingReturnFallOff * 1.3);
             if (0.0 >= f || this.getAffectResist(46) >= 1.0) {
-                super.popText(Lang.t.get("Résiste",null), 10066329);
+                super.popText(Lang.t._("Résiste"), 10066329);
             }
             sec *= f;
         }
@@ -7665,12 +7665,12 @@ class Mob extends Entity {
         if (x != 90 && x != 88 && x != 89 && x != 91) {
             if (x == 119) {
                 if ((this.getAffectResist(90) >= 1.0 || this.getAffectResist(89) >= 1.0) && !this.cd.hasSetF("resistNotif", this.cd.baseFps, false)) {
-                    super.popText(Lang.t.get("Résiste",null), 2651298);
+                    super.popText(Lang.t._("Résiste"), 2651298);
                 }
             }
         } else {
             if (this.getAffectResist(x) >= 1.0 && !this.cd.hasSetF("resistNotif", this.cd.baseFps, false)) {
-                super.popText(Lang.t.get("Résiste",null), 2651298);
+                super.popText(Lang.t._("Résiste"), 2651298);
             }
         }
         if (x == 137) {
@@ -9182,7 +9182,7 @@ class Mob extends Entity {
                     this.bump(-0.4, -0.2, null);
                     this.lockAiS(0.7);
                     if (!this.cd.hasSetS("leavePf", 3.0, false)) {
-                        super.popError(Lang.t.get("Yolo!",null), 11187413);
+                        super.popError(Lang.t._("Yolo!"), 11187413);
                     }
                 }
                 var pf5: Platform;
@@ -9258,7 +9258,7 @@ class Mob extends Entity {
                     this.bump(0.4, -0.2, null);
                     this.lockAiS(0.7);
                     if (!this.cd.hasSetS("leavePf", 3.0, false)) {
-                        super.popError(Lang.t.get("Yolo!",null), 11187413);
+                        super.popError(Lang.t._("Yolo!"), 11187413);
                     }
                 }
             }

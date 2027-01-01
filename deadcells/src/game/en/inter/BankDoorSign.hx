@@ -57,12 +57,12 @@ class BankDoorSign extends en.Interactive {
         gc.cm.create({
             by.lookAt(this);
             by.spr.get_anim().play("remain", null, null).loop(null);
-            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_1",null), null, null, null);
+            by.say(Lang.t._("U28_BANKER_SIGN_DIALOG_1"), null, null, null);
             end;
             by.spr.get_anim().play("what", null, null);
-            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_2",null), null, null, null);
+            by.say(Lang.t._("U28_BANKER_SIGN_DIALOG_2"), null, null, null);
             end;
-            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_3",null), null, null, null);
+            by.say(Lang.t._("U28_BANKER_SIGN_DIALOG_3"), null, null, null);
             end;
             by.closeSay();
             gc.destroyed = true;

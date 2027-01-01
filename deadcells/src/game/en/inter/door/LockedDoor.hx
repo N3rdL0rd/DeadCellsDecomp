@@ -186,7 +186,7 @@ class LockedDoorButton extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         if (this.door._closed && this.door.locked) {
-            super.createLightTip(null).addActivate(Lang.t.get("Déverrouiller",null), null, this.hasKey() ? null : 16711680);
+            super.createLightTip(null).addActivate(Lang.t._("Déverrouiller"), null, this.hasKey() ? null : 16711680);
         }
     }
 
@@ -316,7 +316,7 @@ class LockedDoorButton extends en.Interactive {
                     }
                     rtResult917 = (rtName : LocaleString).add(rtSuffix);
             }
-            var text: String = langT.get("Clé requise : ::name::",{ _name: rtResult917 });
+            var text: String = langT._("Clé requise : ::name::",{ name: rtResult917 });
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
@@ -453,7 +453,7 @@ class LockedDoorButton extends en.Interactive {
             }
             var rtResult: String = rtResult6652;
             var rtResult2 = rtResult6652;
-            super.popText(langT2.get("Ouvert avec : ::key:: !",{ _key: rtResult2 }), 16768768);
+            super.popText(langT2._("Ouvert avec : ::key:: !",{ key: rtResult2 }), 16768768);
             this._level.game.hero.inventory.removeOne(this.door.keyKind);
             var me: HUD = HUD.ME;
             me.keyStock.removeChildren();

@@ -158,7 +158,7 @@ class TimedDoor extends en.inter.Door {
         super.onActivate(by, lp);
         var diff: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((diff < 0.0 ? 0.0 : diff) <= 0.0 && !this.cd.hasSetS("talk", 0.4, false) && !this.cd.has("done")) {
-            var text: String = Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
+            var text: String = Lang.t._("Cette porte a été condamnée il y a ::time::. Dommage...",{ time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
@@ -179,7 +179,7 @@ class TimedDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            e.addActivate(Lang.t._("Ouvrir"), null, null);
         }
     }
 
@@ -192,7 +192,7 @@ class TimedDoor extends en.inter.Door {
             super.applyPermanentlyOpen();
         }
         if (k == "announce") {
-            this._level.game.log.text(Lang.t.get("Porte minutée déverrouillée !",null), null, null, null);
+            this._level.game.log.text(Lang.t._("Porte minutée déverrouillée !"), null, null, null);
             Achievements.setAchievement(EAchievement.EXPLO_FIRST_TIMEDDOOR);
         }
     }
@@ -300,7 +300,7 @@ class TimedDoor extends en.inter.Door {
                     cd6 = this.cd;
                     cd6.setF("done", 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
-                        new tool.vote.Praise(Lang.t.get("Porte minutée ouverte !",null));
+                        new tool.vote.Praise(Lang.t._("Porte minutée ouverte !"));
                     }
                 }
             }

@@ -58,7 +58,7 @@ class AspectSelect extends Process {
         this.root.addChildAt(this.fbMain, 0);
         this.fbMain.set_isVertical(true);
         this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(Lang.t.get("Title",null), null, this.fbMain, null);
+        this.title = Assets.makeMedievalText(Lang.t._("Title"), null, this.fbMain, null);
         this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
@@ -78,8 +78,8 @@ class AspectSelect extends Process {
         this.line = hSprite;
         this.line.alpha = 0.2;
         var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
-        cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) },
-        cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }];
+        cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) },
+        cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
         this.aspectMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -282,7 +282,7 @@ class AspectSelect extends Process {
         gbColor.y = (color2 >> 8 & 255) / 255.0;
         gbColor.z = (color2 & 255) / 255.0;
         gbColor.w = (color2 >>> 24) / 255.0;
-        this.warning = Assets.makeText(Lang.t.get("U34_ASPECT_WARNING || Aspect warning",null), 16711680, true, this.fbMain);
+        this.warning = Assets.makeText(Lang.t._("U34_ASPECT_WARNING || Aspect warning"), 16711680, true, this.fbMain);
         this.curAspectId = 0;
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();

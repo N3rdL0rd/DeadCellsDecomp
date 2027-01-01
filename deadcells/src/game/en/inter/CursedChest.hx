@@ -94,31 +94,31 @@ class CursedChest extends en.Interactive {
         super.initGfx();
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(9);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("Hé ! Vous là ! Ouvrez moi !",null);
+        nativeArray[0] = langT._("Hé ! Vous là ! Ouvrez moi !");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("J'ai été TRÈS vilain.",null);
+        nativeArray[1] = langT2._("J'ai été TRÈS vilain.");
         var langT3: GetText = Lang.t;
-        nativeArray[2] = langT3.get("Ouvrez moi FORT !",null);
+        nativeArray[2] = langT3._("Ouvrez moi FORT !");
         var langT4: GetText = Lang.t;
-        nativeArray[3] = langT4.get("Je suis un vilain coffre qui mérite d'être puni...",null);
+        nativeArray[3] = langT4._("Je suis un vilain coffre qui mérite d'être puni...");
         var langT5: GetText = Lang.t;
-        nativeArray[4] = langT5.get("Hmmm... J'ai tant à vous donner...",null);
+        nativeArray[4] = langT5._("Hmmm... J'ai tant à vous donner...");
         var langT6: GetText = Lang.t;
-        nativeArray[5] = langT6.get("Je suis un coffre très cachotier vous savez.",null);
+        nativeArray[5] = langT6._("Je suis un coffre très cachotier vous savez.");
         var langT7: GetText = Lang.t;
-        nativeArray[6] = langT7.get("Vous ne voulez pas voir ce que je vous réserve ?",null);
+        nativeArray[6] = langT7._("Vous ne voulez pas voir ce que je vous réserve ?");
         var langT8: GetText = Lang.t;
-        nativeArray[7] = langT8.get("Allez... Je mérite bien une petite fessée...",null);
+        nativeArray[7] = langT8._("Allez... Je mérite bien une petite fessée...");
         var langT9: GetText = Lang.t;
-        nativeArray[8] = langT9.get("MAIS FRAPPEZ MOI BON SANG !!",null);
+        nativeArray[8] = langT9._("MAIS FRAPPEZ MOI BON SANG !!");
         this.talks = cast hl.types.ArrayObj.alloc(nativeArray);
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT10: GetText = Lang.t;
-        nativeArray2[0] = langT10.get("DLCP_CURSEDCHEST_REACT_CAT_1",null);
+        nativeArray2[0] = langT10._("DLCP_CURSEDCHEST_REACT_CAT_1");
         var langT11: GetText = Lang.t;
-        nativeArray2[1] = langT11.get("DLCP_CURSEDCHEST_REACT_CAT_2",null);
+        nativeArray2[1] = langT11._("DLCP_CURSEDCHEST_REACT_CAT_2");
         var langT12: GetText = Lang.t;
-        nativeArray2[2] = langT12.get("DLCP_CURSEDCHEST_REACT_CAT_3",null);
+        nativeArray2[2] = langT12._("DLCP_CURSEDCHEST_REACT_CAT_3");
         this.catReacts = cast hl.types.ArrayObj.alloc(nativeArray2);
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;
@@ -686,7 +686,7 @@ class CursedChest extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Ouvrir",null), null, null);
+        e.addActivate(Lang.t._("Ouvrir"), null, null);
     }
 
     public override function postUpdate(): Void {
@@ -1392,9 +1392,9 @@ class CursedChest extends en.Interactive {
         }
         if (flag2) {
             this.cd.setS("announce", 99999.0, false);
-            this._level.game.log.text(Lang.t.get("Trésor maudit découvert",null), 16777215, Assets.ui.getTile("chestCurse"), 0.6);
+            this._level.game.log.text(Lang.t._("Trésor maudit découvert"), 16777215, Assets.ui.getTile("chestCurse"), 0.6);
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
-                new tool.vote.DoOrDont(Lang.t.get("Un coffre maudit a été trouvé !",null));
+                new tool.vote.DoOrDont(Lang.t._("Un coffre maudit a été trouvé !"));
             }
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom1);
         }

@@ -30,10 +30,10 @@ class BossSelector extends GridSelector {
         this.closeOnValidate = false;
         this.parentDoor = parentDoor;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
-        nativeArray[0] = cast { acts: [14], label: Lang.t.get("Sélectionner", null), cond: (null : (Void -> Bool)) };
-        nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        nativeArray[2] = cast { acts: [15], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        nativeArray[3] = cast { acts: [21], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) };
+        nativeArray[0] = cast { acts: [14], label: Lang.t._("Sélectionner"), cond: (null : (Void -> Bool)) };
+        nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
+        nativeArray[2] = cast { acts: [15], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
+        nativeArray[3] = cast { acts: [21], label: Lang.t._("Sélectionner/Désélectionner tout"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
     }
 
@@ -668,7 +668,7 @@ class BossSelector extends GridSelector {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
-        new Confirmation(this, Lang.t.get("U34_CONFIRM_BR_CUSTOM",null), function(): Void {
+        new Confirmation(this, Lang.t._("U34_CONFIRM_BR_CUSTOM"), function(): Void {
                 this.close();
                 Audio.ME.stopMusic(cast 1);
                 (new UseBRDoor(pr.Game.ME.hero, this.parentDoor, function(): Void {

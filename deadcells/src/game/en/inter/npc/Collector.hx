@@ -59,7 +59,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         if (this.progress == 0) {
             new MeetCollector(h, this);
         } else {
-            var text: String = Lang.t.get("Tiens, tiens. Mais qui voilà...",null);
+            var text: String = Lang.t._("Tiens, tiens. Mais qui voilà...");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {

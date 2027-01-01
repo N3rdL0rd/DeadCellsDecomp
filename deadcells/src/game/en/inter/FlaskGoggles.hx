@@ -212,7 +212,7 @@ class FlaskGoggles extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate((Lang.t.untranslated(this.price + " " + "{iconCoin@img}" + " - ") : LocaleString).add(Lang.t.get("Regarder",null)), null, null);
+        e.addActivate((Lang.t.untranslated(this.price + " " + "{iconCoin@img}" + " - ") : LocaleString).add(Lang.t._("Regarder")), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -234,7 +234,7 @@ class FlaskGoggles extends en.Interactive {
             gc.disableShowHUD = true;
             gc.onDisposeCb = this.enterGoggles;
         } else {
-            super.popError(Lang.t.get("Pas assez d'or !",null), null);
+            super.popError(Lang.t._("Pas assez d'or !"), null);
             this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
         }
     }

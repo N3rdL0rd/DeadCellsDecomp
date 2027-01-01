@@ -154,11 +154,11 @@ class SewerCreature extends en.inter.Npc {
                 random2 = Std.random(5);
                 var str: String;
                 str = switch (random2) {
-                    case 0: Lang.t.get("Rapporte la moi vite !",null);
-                    case 1: Lang.t.get("Elle est quelque part dans le coin ! Je le sais, je le SENS !",null);
-                    case 2: Lang.t.get("Tu l'as trouvée ?",null);
-                    case 3: Lang.t.get("Oh ma chère petite rune, où te trouves-tu...",null);
-                    default: Lang.t.get("Ca y est ? Tu l'as ?",null);
+                    case 0: Lang.t._("Rapporte la moi vite !");
+                    case 1: Lang.t._("Elle est quelque part dans le coin ! Je le sais, je le SENS !");
+                    case 2: Lang.t._("Tu l'as trouvée ?");
+                    case 3: Lang.t._("Oh ma chère petite rune, où te trouves-tu...");
+                    default: Lang.t._("Ca y est ? Tu l'as ?");
                 }
                 if (this.life > 0 && !this.destroyed) {
                     super.say(str, null, null, null);
@@ -179,11 +179,11 @@ class SewerCreature extends en.inter.Npc {
                     random3 = Std.random(5);
                     var str2: String;
                     str2 = switch (random3) {
-                        case 0: Lang.t.get("Qu'est ce que tu attends ?! Vas-y !",null);
-                        case 1: Lang.t.get("Ça n'est pas en restant ici que tu vas récupérer la... ma rune...",null);
-                        case 2: Lang.t.get("Un peu de courage !",null);
-                        case 3: Lang.t.get("Un peu de nerf !",null);
-                        default: Lang.t.get("Tu ne voudrais pas abandonner une pauvre âme en peine, hein, dis moi ?",null);
+                        case 0: Lang.t._("Qu'est ce que tu attends ?! Vas-y !");
+                        case 1: Lang.t._("Ça n'est pas en restant ici que tu vas récupérer la... ma rune...");
+                        case 2: Lang.t._("Un peu de courage !");
+                        case 3: Lang.t._("Un peu de nerf !");
+                        default: Lang.t._("Tu ne voudrais pas abandonner une pauvre âme en peine, hein, dis moi ?");
                     }
                     if (this.life > 0 && !this.destroyed) {
                         super.say(str2, null, null, null);
@@ -202,7 +202,7 @@ class SewerCreature extends en.inter.Npc {
             }
         } else {
             var h2: en.Hero = this.h;
-            var text: String = (this.talkDone ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
+            var text: String = (this.talkDone ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne..."));
             if (h2.life > 0 && !h2.destroyed) {
                 h2.say(text, null, null, null);
                 if (h2.lastSay != null) {
@@ -251,7 +251,7 @@ class SewerCreature extends en.inter.Npc {
                         this.closeAllSays();
                         this.leave();
                     } else {
-                        this.h.sayAside(Lang.t.get("Il n'y a personne...",null));
+                        this.h.sayAside(Lang.t._("Il n'y a personne..."));
                     }
                     1000;
                     this.onEndCinematic(gc);
@@ -264,7 +264,7 @@ class SewerCreature extends en.inter.Npc {
             } else {
                 var h2: en.Hero;
                 h2 = this.h;
-                var text: String = (this.willShow ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
+                var text: String = (this.willShow ? Lang.t._("Il n'y a plus personne...") : Lang.t._("Il n'y a personne..."));
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(text, null, null, null);
                     if (h2.lastSay != null) {
@@ -347,26 +347,26 @@ class SewerCreature extends en.inter.Npc {
                     h.cancelVelocities();
                     this._level.viewport.track(this, null);
                     gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 8, this.dir, (null : (Void -> Void)));
-                    gc.cm.__addParallel(function(){var text=Lang.t.get("HEY TOI !",null); this.say(text, 12589080, null, null);},1500,null);
+                    gc.cm.__addParallel(function(){var text=Lang.t._("HEY TOI !"); this.say(text, 12589080, null, null);},1500,null);
                     end("walk");
                     this._level.fx.attackAnnounce(h);
                     200;
                     h.dir = this.dir;
                     500;
-                    this.say(Lang.t.get("Viens voir un peu là !",null), null, null, null);
+                    this.say(Lang.t._("Viens voir un peu là !"), null, null, null);
                     end;
                     this.closeAllSays();
                     gc.heroWalkUntilEntity(h, this, cast 48, (null : (Void -> Void)));
                     end("walk");
                     this.show();
                     500;
-                    this.say(Lang.t.get("Un peu lent, mais t'as l'air de comprendre ce que je dis...",null), null, null, null);
+                    this.say(Lang.t._("Un peu lent, mais t'as l'air de comprendre ce que je dis..."), null, null, null);
                     end;
-                    this.say(Lang.t.get("J'ai perdu une r... Je veux dire MA rune. Du coup, je suis coincé ici.",null), null, null, null);
+                    this.say(Lang.t._("J'ai perdu une r... Je veux dire MA rune. Du coup, je suis coincé ici."), null, null, null);
                     end;
-                    this.say(Lang.t.get("Et j'ai BESOIN de ma rune...",null), 12589080, null, null);
+                    this.say(Lang.t._("Et j'ai BESOIN de ma rune..."), 12589080, null, null);
                     end;
-                    this.say(Lang.t.get("Tu ne voudrais pas aller me la chercher ?",null), null, null, null);
+                    this.say(Lang.t._("Tu ne voudrais pas aller me la chercher ?"), null, null, null);
                     end;
                     this.closeAllSays();
                     h.spr.get_anim().play("me", null, null);
@@ -375,9 +375,9 @@ class SewerCreature extends en.inter.Npc {
                     1200;
                     h.spr.get_anim().play("yes", null, null);
                     1000;
-                    this.say(Lang.t.get("Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille.",null), null, null, null);
+                    this.say(Lang.t._("Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille."), null, null, null);
                     end;
-                    this.say(Lang.t.get("Rapporte la moi vite !",null), null, null, null);
+                    this.say(Lang.t._("Rapporte la moi vite !"), null, null, null);
                     end;
                     500;
                     this.onEndCinematic(gc);
@@ -393,12 +393,12 @@ class SewerCreature extends en.inter.Npc {
                     h.cancelVelocities();
                     this.spr.get_anim().stopWithStateAnims();
                     this._level.viewport.track(this, null);
-                    this.say(Lang.t.get("Ah ! Te revoilà !",null), null, null, null);
+                    this.say(Lang.t._("Ah ! Te revoilà !"), null, null, null);
                     end;
                     this.closeAllSays();
                     gc.heroWalkUntilEntity(h, this, cast 48, (null : (Void -> Void)));
                     end("walk");
-                    this.say(Lang.t.get("C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !",null), null, null, null);
+                    this.say(Lang.t._("C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !"), null, null, null);
                     end;
                     this.closeAllSays();
                     gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 139.2 * this.dir, -this.dir, (null : (Void -> Void)));
@@ -408,11 +408,11 @@ class SewerCreature extends en.inter.Npc {
                     h.lookAt(this);
                     h.spr.get_anim().play("no", null, null);
                     1000;
-                    this.say(Lang.t.get("Quoi ? Mais non, tu n'as rien à craindre !",null), null, null, null);
+                    this.say(Lang.t._("Quoi ? Mais non, tu n'as rien à craindre !"), null, null, null);
                     end;
-                    this.say(Lang.t.get("Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !",null), null, null, null);
+                    this.say(Lang.t._("Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !"), null, null, null);
                     end;
-                    this.say(Lang.t.get("Alors... VAS-Y !",null), 12589080, null, null);
+                    this.say(Lang.t._("Alors... VAS-Y !"), 12589080, null, null);
                     end;
                     500;
                     this.onEndCinematic(gc);
@@ -424,28 +424,28 @@ class SewerCreature extends en.inter.Npc {
                     h.cancelVelocities();
                     this.spr.get_anim().stopWithStateAnims();
                     this._level.viewport.track(this, null);
-                    this.say(Lang.t.get("Hey, par ici !",null), null, null, null);
+                    this.say(Lang.t._("Hey, par ici !"), null, null, null);
                     end;
                     this.closeAllSays();
                     gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
                     end("walk");
-                    this.say(Lang.t.get("J'ai vu ton combat, c'était plutôt impressionant.",null), null, null, null);
+                    this.say(Lang.t._("J'ai vu ton combat, c'était plutôt impressionant."), null, null, null);
                     end;
-                    this.say(Lang.t.get("Est-ce que... tu l'as récupérée ?",null), null, null, null);
+                    this.say(Lang.t._("Est-ce que... tu l'as récupérée ?"), null, null, null);
                     end;
                     this.closeAllSays();
                     h.spr.get_anim().play("ohYes", null, null);
                     1000;
-                    this.say(Lang.t.get("Très bien. Maintenant, donne la moi.",null), null, null, null);
+                    this.say(Lang.t._("Très bien. Maintenant, donne la moi."), null, null, null);
                     end;
                     this.closeAllSays();
                     h.spr.get_anim().play("remain", null, null);
                     1200;
                     h.spr.get_anim().play("no", null, null);
                     1000;
-                    this.say(Lang.t.get("J'ai dit...",null), null, null, null);
+                    this.say(Lang.t._("J'ai dit..."), null, null, null);
                     end;
-                    this.say(Lang.t.get("DONNE LA MOI !",null), 12589080, null, null);
+                    this.say(Lang.t._("DONNE LA MOI !"), 12589080, null, null);
                     100;
                     this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
                     h.bumpAwayFrom(this, null, null);
@@ -455,9 +455,9 @@ class SewerCreature extends en.inter.Npc {
                     h.spr.get_anim().play("fuckOff", null, null);
                     1500;
                     this.spr.get_anim().stopWithStateAnims();
-                    this.say(Lang.t.get("J'en étais sûr... Tu es comme les autres, après tout...",null), null, null, null);
+                    this.say(Lang.t._("J'en étais sûr... Tu es comme les autres, après tout..."), null, null, null);
                     end;
-                    this.say(Lang.t.get("Tu vas le regretter...",null), null, null, null);
+                    this.say(Lang.t._("Tu vas le regretter..."), null, null, null);
                     end;
                     this.closeAllSays();
                     h.spr.get_anim().play("what", null, null);
@@ -480,21 +480,21 @@ class SewerCreature extends en.inter.Npc {
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
             if (Std.random(2) == 0) {
-                super.say(Lang.t.get("DONNE MOI LA RUNE !",null), null, null, null);
+                super.say(Lang.t._("DONNE MOI LA RUNE !"), null, null, null);
             } else {
-                super.say(Lang.t.get("C'est MA rune !",null), null, null, null);
+                super.say(Lang.t._("C'est MA rune !"), null, null, null);
             }
         } else {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    super.say(Lang.t.get("DONNE LA MOI !",null), 12589080, null, null);
+                    super.say(Lang.t._("DONNE LA MOI !"), 12589080, null, null);
                 case 1:
-                    super.say(Lang.t.get("A MOIIII !",null), 12589080, null, null);
+                    super.say(Lang.t._("A MOIIII !"), 12589080, null, null);
                 case 2:
-                    super.say(Lang.t.get("RAH !",null), 12589080, null, null);
+                    super.say(Lang.t._("RAH !"), 12589080, null, null);
                 default:
-                    super.say(Lang.t.get("ALLEZ !",null), 12589080, null, null);
+                    super.say(Lang.t._("ALLEZ !"), 12589080, null, null);
             }
         }
     }
@@ -505,19 +505,19 @@ class SewerCreature extends en.inter.Npc {
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
             if (Std.random(2) == 0) {
-                super.say(Lang.t.get("Je VEUX ma rune !",null), null, null, null);
+                super.say(Lang.t._("Je VEUX ma rune !"), null, null, null);
             } else {
-                super.say(Lang.t.get("Je récupèrerai ma rune, sois-en sûr...",null), null, null, null);
+                super.say(Lang.t._("Je récupèrerai ma rune, sois-en sûr..."), null, null, null);
             }
         } else {
             var random: Int = Std.random(3);
             switch (random) {
                 case 0:
-                    super.say(Lang.t.get("Je VEUX ma rune !",null), null, null, null);
+                    super.say(Lang.t._("Je VEUX ma rune !"), null, null, null);
                 case 1:
-                    super.say(Lang.t.get("Je la récupèrerai, sois-en sûr...",null), null, null, null);
+                    super.say(Lang.t._("Je la récupèrerai, sois-en sûr..."), null, null, null);
                 default:
-                    super.say(Lang.t.get("Tu ne perds rien pour attendre...",null), null, null, null);
+                    super.say(Lang.t._("Tu ne perds rien pour attendre..."), null, null, null);
             }
         }
     }
@@ -560,9 +560,9 @@ class SewerCreature extends en.inter.Npc {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isPresent) {
-            e.addActivate(Lang.t.get("Parler",null), null, null);
+            e.addActivate(Lang.t._("Parler"), null, null);
         } else {
-            e.addActivate(Lang.t.get("Regarder",null), null, null);
+            e.addActivate(Lang.t._("Regarder"), null, null);
         }
     }
 

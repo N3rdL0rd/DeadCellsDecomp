@@ -48,7 +48,7 @@ class HeadSelector extends GridSelector {
 
     public override function setControlLabel(): Void {
         var cond: (Void -> Bool) = null;
-        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: cond }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: cond }]);
+        super.createControlLabel([cast { acts: [14], label: Lang.t._("Valider"), cond: cond }, cast { acts: [16], label: Lang.t._("Retour"), cond: cond }]);
     }
 
     public override function pauseGame(): Void {
@@ -240,7 +240,7 @@ class HeadSelector extends GridSelector {
         var info3: { var head: tool.HeroHead; var id: String; };
         var head6: { var head: tool.HeroHead; var id: String; };
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            this.nameText.set_text(Lang.t.get("VERROUILLÉ",null));
+            this.nameText.set_text(Lang.t._("VERROUILLÉ"));
             var unknown = "???";
             this.descText.set_text(unknown);
             this.hintText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
@@ -1853,7 +1853,7 @@ class HeadSelector extends GridSelector {
                     }
                 }
                 nameText2.set_text(untranslated);
-                this.descText.set_text(Lang.t.get("U35_INCOMPATIBLE_HEAD",null));
+                this.descText.set_text(Lang.t._("U35_INCOMPATIBLE_HEAD"));
                 var blank = "";
                 this.hintText.set_text(blank);
                 if (super.getEntryAt(this.curX, this.curY) == null) {
@@ -3478,7 +3478,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function getTitleText(): String {
-        return Lang.t.get("U34_TAILORDAUGHTER_UI_TITLE",null);
+        return Lang.t._("U34_TAILORDAUGHTER_UI_TITLE");
     }
 
     public override function onResize(): Void {

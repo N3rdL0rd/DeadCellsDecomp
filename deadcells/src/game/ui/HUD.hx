@@ -2210,7 +2210,7 @@ class HUD extends Process {
                 this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
                 var gameTime: Text;
                 gameTime = this.gameTime;
-                gameTime.set_text(((!this.game.isGameTimeRunning() ? "[" + Lang.t.get("Pause",null) + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
+                gameTime.set_text(((!this.game.isGameTimeRunning() ? "[" + Lang.t._("Pause") + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
                     var bossCellBG4: UIBox;
                     bossCellBG4 = this.bossCellBG;
@@ -2248,7 +2248,7 @@ class HUD extends Process {
             }
             if (!flag3 && this.game.curLevel != null) {
                 this.curSeed.set_textColor(4540523);
-                this.curSeed.set_text(Lang.t.get("Seed : ::seed::",{ _seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) }));
+                this.curSeed.set_text(Lang.t._("Seed : ::seed::",{ seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) }));
                 var curSeed: Text;
                 curSeed = this.curSeed;
                 var text: String;

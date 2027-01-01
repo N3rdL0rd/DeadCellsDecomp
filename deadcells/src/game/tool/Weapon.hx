@@ -2007,7 +2007,7 @@ class Weapon {
     }
 
     public function onOutOfAmmoTry(): Void {
-        this.owner.popError(Lang.t.get("Plus de munitions",null), null);
+        this.owner.popError(Lang.t._("Plus de munitions"), null);
         if (!this.owner.cd.has("ammoTip")) {
             for (e in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 var flag: Bool;
@@ -2027,7 +2027,7 @@ class Weapon {
                 }
                 var p: Pointer;
                 if (flag) {
-                    p = new Pointer(e.snappedEnt, Lang.t.get("Munitions accrochées sur cet ennemi",null), 3.8, 10214874);
+                    p = new Pointer(e.snappedEnt, Lang.t._("Munitions accrochées sur cet ennemi"), 3.8, 10214874);
                     var ownerCd: tool.Cooldown;
                     ownerCd = this.owner.cd;
                     ownerCd.setF("ammoTip", 4.0 * this.owner.cd.baseFps, false);
@@ -2055,7 +2055,7 @@ class Weapon {
                     flag3 = false;
                 }
                 if (flag3) {
-                    p = new Pointer(e, Lang.t.get("Ramassez l'objet ici",null), 3.8, 10214874);
+                    p = new Pointer(e, Lang.t._("Ramassez l'objet ici"), 3.8, 10214874);
                     var ownerCd2: tool.Cooldown;
                     ownerCd2 = this.owner.cd;
                     ownerCd2.setF("ammoTip", 4.0 * this.owner.cd.baseFps, false);

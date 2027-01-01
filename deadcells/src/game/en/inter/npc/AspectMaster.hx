@@ -58,7 +58,7 @@ class AspectMaster extends en.inter.Npc {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Parler",null), null, null);
+        e.addActivate(Lang.t._("Parler"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -75,7 +75,7 @@ class AspectMaster extends en.inter.Npc {
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
-            var text: String = Lang.t.get("U35_ASPECTMASTER_NOTAVAILABLE",null);
+            var text: String = Lang.t._("U35_ASPECTMASTER_NOTAVAILABLE");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -119,19 +119,19 @@ class AspectMaster extends en.inter.Npc {
                 gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null:Void->Void));
                 end;
                 100;
-                this.say(Lang.t.get("Hello! I just arrived here! || Doc Guillain first dialog",null), null, null, null);
+                this.say(Lang.t._("Hello! I just arrived here! || Doc Guillain first dialog"), null, null, null);
                 end;
-                this.say(Lang.t.get("I'm the new doctor.",null), null, null, null);
+                this.say(Lang.t._("I'm the new doctor."), null, null, null);
                 end;
-                this.say(Lang.t.get("I noticed that you were having a hard time surviving the island and I'm looking for a new guin... ahem... collaborator, to help me do some experiments! I call them Aspects.",null), null, null, null);
+                this.say(Lang.t._("I noticed that you were having a hard time surviving the island and I'm looking for a new guin... ahem... collaborator, to help me do some experiments! I call them Aspects."), null, null, null);
                 end;
-                this.say(Lang.t.get("They are incredible enhancements, designed to make their host way stronger.",null), null, null, null);
+                this.say(Lang.t._("They are incredible enhancements, designed to make their host way stronger."), null, null, null);
                 end;
-                this.say(Lang.t.get("Would you like to try one? Come on, it's free!",null), null, null, null);
+                this.say(Lang.t._("Would you like to try one? Come on, it's free!"), null, null, null);
                 end;
-                this.say(Lang.t.get("I mean, I owe you that much, considering that I developed them using your corp... errrm, stuff that I found.",null), null, null, null);
+                this.say(Lang.t._("I mean, I owe you that much, considering that I developed them using your corp... errrm, stuff that I found."), null, null, null);
                 end;
-                this.say(Lang.t.get("Oh and come back often! I tend to develop new Aspects with every new... source of material!",null), null, null, null);
+                this.say(Lang.t._("Oh and come back often! I tend to develop new Aspects with every new... source of material!"), null, null, null);
                 end;
                 this.closeSay();
                 onComplete();
@@ -155,7 +155,7 @@ class AspectMaster extends en.inter.Npc {
         var random: Int = Std.random(3);
         switch (random) {
             case 0:
-                var text: String = Lang.t.get("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes",null);
+                var text: String = Lang.t._("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -170,7 +170,7 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("Over here! Come give your body to science!",null);
+                var text2: String = Lang.t._("Over here! Come give your body to science!");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -185,7 +185,7 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("My other collaborators? Let's just say that they... HAD to quit.",null);
+                var text3: String = Lang.t._("My other collaborators? Let's just say that they... HAD to quit.");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {

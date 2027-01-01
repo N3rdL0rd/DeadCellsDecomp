@@ -126,7 +126,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 4500, null);
         this.cm.__add(function(): Void {
-        this.king.say(Lang.t.get("Y'a pas à dire...",null), null, null, null);
+        this.king.say(Lang.t._("Y'a pas à dire..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -142,7 +142,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 4000, null);
         this.cm.__add(function(): Void {
-        this.king.say(Lang.t.get("On se fait quand même BIEN chier, maintenant...",null), null, null, null);
+        this.king.say(Lang.t._("On se fait quand même BIEN chier, maintenant..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -234,7 +234,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 800, null);
         this.cm.__add(function(): Void {
-        this.king.say(Lang.t.get("Qu'est ce que...",null), null, null, null);
+        this.king.say(Lang.t._("Qu'est ce que..."), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

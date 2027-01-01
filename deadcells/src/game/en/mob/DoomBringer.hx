@@ -379,7 +379,7 @@ class DoomBringer extends en.Mob {
             var saying: String;
             switch (rndSaying) {
                 case 0:
-                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_0",null);
+                    saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_0");
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -392,7 +392,7 @@ class DoomBringer extends en.Mob {
                         }
                     }
                 case 1:
-                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_1",null);
+                    saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_1");
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -405,7 +405,7 @@ class DoomBringer extends en.Mob {
                         }
                     }
                 case 2:
-                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_2",null);
+                    saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_2");
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -435,7 +435,7 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var text: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_0",null);
+                var text: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_0");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -450,7 +450,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_1",null);
+                var text2: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_1");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -465,7 +465,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_2",null);
+                var text3: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_2");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
@@ -487,7 +487,7 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var text: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_0",null);
+                var text: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_0");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -502,7 +502,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var text2: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_1",null);
+                var text2: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_1");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
@@ -517,7 +517,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var text3: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_2",null);
+                var text3: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_2");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {

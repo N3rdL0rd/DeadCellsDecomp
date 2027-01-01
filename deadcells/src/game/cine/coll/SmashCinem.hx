@@ -45,7 +45,7 @@ class SmashCinem extends KeyframesCinematic {
         this.endMask.alpha = 0.0;
         this.root.addChildAt(this.endMask, 999);
         this.isEnding = false;
-        this.clb = new ControlLabel([14], Lang.t.get("Frapper",null), null, null, null, null);
+        this.clb = new ControlLabel([14], Lang.t._("Frapper"), null, null, null, null);
         this.root.addChildAt(this.clb, 10);
         this.waitForActionFrame = [33, 76, 119, 162, 171];
         this.texts.push(this.funnyTexts[Std.random(this.funnyTexts.length)]);
@@ -72,7 +72,7 @@ class SmashCinem extends KeyframesCinematic {
         super.next();
         this.tw.createMs(this.startMask.alpha, 1>0.0, 300.0);
         this.delayer.addS("newText", function() {
-        var nt: String = (this.texts.length > 0 ? this.texts.shift() : Lang.t.get("...",null));
+        var nt: String = (this.texts.length > 0 ? this.texts.shift() : Lang.t._("..."));
         this.setText(nt);
     }, 0.5);
     }

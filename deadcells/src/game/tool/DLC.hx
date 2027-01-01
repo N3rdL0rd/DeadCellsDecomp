@@ -28,15 +28,15 @@ class DLC {
     public static function getDLCInfo(id: tool.DLCId): { var desc: String; var img: String; var kind: String; } {
         switch (id) {
             case RiseOfTheGiant:
-                return { desc: Lang.t.get("Deux nouveaux niveaux, deux nouveaux boss et des tonnes de nouveau contenu à explorer et débloquer... Si vous êtes bon... très bon. Voici le plus grand défi auquel vous ferez face dans Dead Cells. Tuez. Mourez. Apprenez. Et mourez encore un peu.", null), img: "slot_ROTG", kind: Lang.t.get("DLC Gratuit", null) };
+                return { desc: Lang.t._("Deux nouveaux niveaux, deux nouveaux boss et des tonnes de nouveau contenu à explorer et débloquer... Si vous êtes bon... très bon. Voici le plus grand défi auquel vous ferez face dans Dead Cells. Tuez. Mourez. Apprenez. Et mourez encore un peu."), img: "slot_ROTG", kind: Lang.t._("DLC Gratuit") };
             case BadSeed:
-                return { desc: Lang.t.get("Explorez un Arboretum luxuriant, pataugez au cœur d'un Marais suffoquant et affrontez un nouveau boss. Ce contenu conçu pour étendre l'univers de Dead Cells est accessible dès le début du jeu et rendra vos runs encore plus variées.", null), img: "slot_TBS", kind: Lang.t.get("Contenu Additionnel", null) };
+                return { desc: Lang.t._("Explorez un Arboretum luxuriant, pataugez au cœur d'un Marais suffoquant et affrontez un nouveau boss. Ce contenu conçu pour étendre l'univers de Dead Cells est accessible dès le début du jeu et rendra vos runs encore plus variées."), img: "slot_TBS", kind: Lang.t._("Contenu Additionnel") };
             case FatalFalls:
-                return { desc: Lang.t.get("DLC2_DESCRIPTION_TEXT", null), img: "slot_FF", kind: Lang.t.get("Contenu Additionnel", null) };
+                return { desc: Lang.t._("DLC2_DESCRIPTION_TEXT"), img: "slot_FF", kind: Lang.t._("Contenu Additionnel") };
             case TheQueenAndTheSea:
-                return { desc: Lang.t.get("DLC3_DESCRIPTION_TEXT", null), img: "slot_TQATS", kind: Lang.t.get("Contenu Additionnel", null) };
+                return { desc: Lang.t._("DLC3_DESCRIPTION_TEXT"), img: "slot_TQATS", kind: Lang.t._("Contenu Additionnel") };
             case Purple:
-                return { desc: Lang.t.get("DLCP_DESCRIPTION_TEXT", null), img: "slot_RTC", kind: Lang.t.get("Nouveau DLC", null) };
+                return { desc: Lang.t._("DLCP_DESCRIPTION_TEXT"), img: "slot_RTC", kind: Lang.t._("Nouveau DLC") };
             default:
                 return null;
         }
@@ -45,15 +45,15 @@ class DLC {
     public static function getDLCName(id: tool.DLCId): String {
         switch (id) {
             case RiseOfTheGiant:
-                return Lang.t.get("Rise of The Giant",null);
+                return Lang.t._("Rise of The Giant");
             case BadSeed:
-                return Lang.t.get("The Bad Seed",null);
+                return Lang.t._("The Bad Seed");
             case FatalFalls:
-                return Lang.t.get("Fatal Falls",null);
+                return Lang.t._("Fatal Falls");
             case TheQueenAndTheSea:
-                return Lang.t.get("The Queen and the Sea",null);
+                return Lang.t._("The Queen and the Sea");
             case Purple:
-                return Lang.t.get("DLCP_NAME_TEXT",null);
+                return Lang.t._("DLCP_NAME_TEXT");
             default:
                 return null;
         }

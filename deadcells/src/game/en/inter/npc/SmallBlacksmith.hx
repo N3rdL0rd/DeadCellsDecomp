@@ -87,7 +87,7 @@ class SmallBlacksmith extends en.inter.Npc {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Reforger",null), null, null);
+        e.addActivate(Lang.t._("Reforger"), null, null);
     }
 
     public function headLookAt(e: Entity, opposite: Null<Bool> = false): Void {

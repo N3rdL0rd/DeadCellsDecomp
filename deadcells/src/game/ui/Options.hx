@@ -79,7 +79,7 @@ class Options extends OptionsBase {
     }
 
     public override function initControlLabel(): Void {
-        super.createControlLabel([cast { acts: [20], label: Lang.t.get("Installer/Désinstaller un mod", null), cond: () -> this.isOnAModSection() }, cast { acts: [16], label: Lang.t.get("Quitter", null), cond: () -> this.isOnAModSection() }, cast { acts: [9], label: Lang.t.get("Démarrer une partie", null), cond: () -> this.isOnAModSection() }, cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> !this.isOnAModSection() }]);
+        super.createControlLabel([cast { acts: [20], label: Lang.t._("Installer/Désinstaller un mod"), cond: () -> this.isOnAModSection() }, cast { acts: [16], label: Lang.t._("Quitter"), cond: () -> this.isOnAModSection() }, cast { acts: [9], label: Lang.t._("Démarrer une partie"), cond: () -> this.isOnAModSection() }, cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t._("Retour"), cond: () -> !this.isOnAModSection() }]);
     }
 
     public override function clean(): Void {
@@ -134,27 +134,27 @@ class Options extends OptionsBase {
     }
 
     public function getPadTxt(): String {
-        return Lang.t.get("Manette",null);
+        return Lang.t._("Manette");
     }
 
     public function showMain(): Void {
         Audio.ME.fadeModalEffect(1.0);
-        this.title.set_text(Lang.t.get("OPTIONS",null));
+        this.title.set_text(Lang.t._("OPTIONS"));
         var padTxt: String = this.getPadTxt();
         if (Boot.ME.controller.activeGamepads.length > 0) {
             super.addSimpleWidget(padTxt, null, () -> this.setSection(OptionsSection.S_Gamepad), 5, null);
         }
-        super.addSimpleWidget(Lang.t.get("Clavier - Souris",null), null, () -> this.setSection(OptionsSection.S_Keyboard), 5, null);
-        super.addSimpleWidget(Lang.t.get("Gameplay",null), null, () -> this.setSection(OptionsSection.S_GP), 5, null);
-        super.addSimpleWidget(Lang.t.get("Vidéo",null), null, () -> this.setSection(OptionsSection.S_Video), 5, null);
-        super.addSimpleWidget(Lang.t.get("U29_ACCESSIBILITY_NAME",null), null, () -> this.setSection(OptionsSection.S_Accessibility), 5, null);
-        super.addSimpleWidget(Lang.t.get("Sons",null), null, () -> this.setSection(OptionsSection.S_Sound), 5, null);
-        super.addSimpleWidget(Lang.t.get("Langue",null), null, () -> this.setSection(OptionsSection.S_Lang), 5, null);
-        super.addSimpleWidget(Lang.t.get("Régime alimentaire",null), null, () -> this.setSection(OptionsSection.S_Food), 5, null);
-        super.addSimpleWidget(Lang.t.get("Intégration streaming",null), null, () -> this.setSection(OptionsSection.S_Stream), 5, null);
-        super.addSimpleWidget(Lang.t.get("Crédits",null), null, () -> this.setSection(OptionsSection.S_Credits), 5, null);
+        super.addSimpleWidget(Lang.t._("Clavier - Souris"), null, () -> this.setSection(OptionsSection.S_Keyboard), 5, null);
+        super.addSimpleWidget(Lang.t._("Gameplay"), null, () -> this.setSection(OptionsSection.S_GP), 5, null);
+        super.addSimpleWidget(Lang.t._("Vidéo"), null, () -> this.setSection(OptionsSection.S_Video), 5, null);
+        super.addSimpleWidget(Lang.t._("U29_ACCESSIBILITY_NAME"), null, () -> this.setSection(OptionsSection.S_Accessibility), 5, null);
+        super.addSimpleWidget(Lang.t._("Sons"), null, () -> this.setSection(OptionsSection.S_Sound), 5, null);
+        super.addSimpleWidget(Lang.t._("Langue"), null, () -> this.setSection(OptionsSection.S_Lang), 5, null);
+        super.addSimpleWidget(Lang.t._("Régime alimentaire"), null, () -> this.setSection(OptionsSection.S_Food), 5, null);
+        super.addSimpleWidget(Lang.t._("Intégration streaming"), null, () -> this.setSection(OptionsSection.S_Stream), 5, null);
+        super.addSimpleWidget(Lang.t._("Crédits"), null, () -> this.setSection(OptionsSection.S_Credits), 5, null);
         if (this.pauseUI == null) {
-            super.addSimpleWidget(Lang.t.get("U29_ASSIST_MODE",null), null, function() {
+            super.addSimpleWidget(Lang.t._("U29_ASSIST_MODE"), null, function() {
         this.mainFlow.removeChildren();
         for (ow in this.widgets) {
             if (ow != null && ow.parent != null) {
@@ -165,8 +165,8 @@ class Options extends OptionsBase {
         new AssistMode(this.pauseUI, true);
     }, 5, null);
         }
-        super.addSimpleWidget(Lang.t.get("Options par défaut",null), null, function() {
-            new Confirmation(this, Lang.t.get("Restaurer les valeurs par défaut de toutes les options ?",null), function(): Void {
+        super.addSimpleWidget(Lang.t._("Options par défaut"), null, function() {
+            new Confirmation(this, Lang.t._("Restaurer les valeurs par défaut de toutes les options ?"), function(): Void {
                 std.Options.reset();
                 Pkg_libs_Process.resizeAll();
             }, function(): Void {
@@ -175,40 +175,40 @@ class Options extends OptionsBase {
     }
 
     public function addCommonControlOptions(): Void {
-        var text: String = Lang.t.get("U29_LONG_ACTIVATE_BIND",null);
-        var text2: String = Lang.t.get("U29_LONG_ACTIVATE_BIND_DESC",null);
+        var text: String = Lang.t._("U29_LONG_ACTIVATE_BIND");
+        var text2: String = Lang.t._("U29_LONG_ACTIVATE_BIND_DESC");
         var optionsLongActivateBind: Int = Main.ME.options.longActivateBind;
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(2);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("U29_LONG_ACTIVATE_BIND_DEFAULT",null);
+        nativeArray[0] = langT._("U29_LONG_ACTIVATE_BIND_DEFAULT");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("U29_LONG_ACTIVATE_BIND_CUSTOM_BIND",null);
+        nativeArray[1] = langT2._("U29_LONG_ACTIVATE_BIND_CUSTOM_BIND");
         super.addListWidget(text, text2, function(v): Void { Main.ME.options.longActivateBind = v; }, optionsLongActivateBind, 2, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
-        var text3: String = Lang.t.get("U29_DIVE_ATTACK_BIND",null);
-        var text4: String = Lang.t.get("U29_DIVE_ATTACK_BIND_DESC",null);
+        var text3: String = Lang.t._("U29_DIVE_ATTACK_BIND");
+        var text4: String = Lang.t._("U29_DIVE_ATTACK_BIND_DESC");
         var optionsDiveAttackBind: Int = Main.ME.options.diveAttackBind;
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT3: GetText = Lang.t;
-        nativeArray2[0] = langT3.get("U29_DIVE_ATTACK_BIND_DEFAULT",null);
+        nativeArray2[0] = langT3._("U29_DIVE_ATTACK_BIND_DEFAULT");
         var langT4: GetText = Lang.t;
-        nativeArray2[1] = langT4.get("U29_DIVE_ATTACK_BIND_HOLD_DOWN",null);
+        nativeArray2[1] = langT4._("U29_DIVE_ATTACK_BIND_HOLD_DOWN");
         var langT5: GetText = Lang.t;
-        nativeArray2[2] = langT5.get("U29_DIVE_ATTACK_BIND_DOUBLE_TAP",null);
+        nativeArray2[2] = langT5._("U29_DIVE_ATTACK_BIND_DOUBLE_TAP");
         var langT6: GetText = Lang.t;
-        nativeArray2[3] = langT6.get("U29_DIVE_ATTACK_BIND_CUSTOM_BIND",null);
+        nativeArray2[3] = langT6._("U29_DIVE_ATTACK_BIND_CUSTOM_BIND");
         super.addListWidget(text3, text4, function(v): Void { Main.ME.options.diveAttackBind = v; }, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
-        var text5: String = Lang.t.get("U35_JUMP_DOWN_BIND",null);
-        var text6: String = Lang.t.get("U35_JUMP_DOWN_BIND_DESC",null);
+        var text5: String = Lang.t._("U35_JUMP_DOWN_BIND");
+        var text6: String = Lang.t._("U35_JUMP_DOWN_BIND_DESC");
         var optionsJumpDownBind: Int = Main.ME.options.jumpDownBind;
         var nativeArray3: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT7: GetText = Lang.t;
-        nativeArray3[0] = langT7.get("U35_JUMP_DOWN_BIND_DEFAULT",null);
+        nativeArray3[0] = langT7._("U35_JUMP_DOWN_BIND_DEFAULT");
         var langT8: GetText = Lang.t;
-        nativeArray3[1] = langT8.get("U35_JUMP_DOWN_BIND_HOLD_DOWN",null);
+        nativeArray3[1] = langT8._("U35_JUMP_DOWN_BIND_HOLD_DOWN");
         var langT9: GetText = Lang.t;
-        nativeArray3[2] = langT9.get("U35_JUMP_DOWN_BIND_DOUBLE_TAP",null);
+        nativeArray3[2] = langT9._("U35_JUMP_DOWN_BIND_DOUBLE_TAP");
         var langT10: GetText = Lang.t;
-        nativeArray3[3] = langT10.get("U35_JUMP_DOWN_BIND_CUSTOM_BIND",null);
+        nativeArray3[3] = langT10._("U35_JUMP_DOWN_BIND_CUSTOM_BIND");
         super.addListWidget(text5, text6, function(v): Void { Main.ME.options.jumpDownBind = v; }, optionsJumpDownBind, 4, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
     }
 
@@ -218,15 +218,15 @@ class Options extends OptionsBase {
         var rtReceiver = this.title;
         var rtArgument = padTxt.toUpperCase();
         rtReceiver.set_text(rtArgument);
-        super.addSimpleWidget(Lang.t.get("U30_REBIND_GAMEPAD",null), null, () -> this.setSection(OptionsSection.S_GamepadRebind), 5, this.scrollerFlow);
-        var defaultPadTxt: String = Lang.t.get("Rétablit les touches d'origine. || XBox Terminology",null);
-        super.addSimpleWidget(Lang.t.get("Configuration par défaut",null), defaultPadTxt, function() {
+        super.addSimpleWidget(Lang.t._("U30_REBIND_GAMEPAD"), null, () -> this.setSection(OptionsSection.S_GamepadRebind), 5, this.scrollerFlow);
+        var defaultPadTxt: String = Lang.t._("Rétablit les touches d'origine. || XBox Terminology");
+        super.addSimpleWidget(Lang.t._("Configuration par défaut"), defaultPadTxt, function() {
         Main.ME.options.resetPadMapping();
         Main.ME.options.apply();
         this.onResize();
     }, 5, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U29_GAMEPAD_SEPARATOR_MORE",null), this.scrollerFlow);
-        var vibrationTxt: String = Lang.t.get("Vibrations || XBox terminology",null);
+        super.addSeparator(Lang.t._("U29_GAMEPAD_SEPARATOR_MORE"), this.scrollerFlow);
+        var vibrationTxt: String = Lang.t._("Vibrations || XBox terminology");
         super.addToggleWidget(vibrationTxt, null, function(): Bool {
         var options: std.Options = Main.ME.options;
         var optionsGamepadRumble: Bool = Main.ME.options.gamepadRumble;
@@ -238,38 +238,38 @@ class Options extends OptionsBase {
         return Main.ME.options.gamepadRumble;
     }, Main.ME.options.gamepadRumble, this.scrollerFlow);
         this.addCommonControlOptions();
-        var text: String = Lang.t.get("U29_LSTICK_FUNCTION",null);
-        var text2: String = Lang.t.get("U29_LSTICK_FUNCTION_DESC",null);
+        var text: String = Lang.t._("U29_LSTICK_FUNCTION");
+        var text2: String = Lang.t._("U29_LSTICK_FUNCTION_DESC");
         var optionsLstickFunction: Int = Main.ME.options.lstickFunction;
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("U29_LSTICK_MOVEMENT",null);
+        nativeArray[0] = langT._("U29_LSTICK_MOVEMENT");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("U29_LSTICK_CAMERA",null);
+        nativeArray[1] = langT2._("U29_LSTICK_CAMERA");
         var langT3: GetText = Lang.t;
-        nativeArray[2] = langT3.get("U29_LSTICK_BINDABLE",null);
+        nativeArray[2] = langT3._("U29_LSTICK_BINDABLE");
         super.addListWidget(text, text2, function(v): Void { Main.ME.options.lstickFunction = v; }, optionsLstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
-        var text3: String = Lang.t.get("U29_RSTICK_FUNCTION",null);
-        var text4: String = Lang.t.get("U29_RSTICK_FUNCTION_DESC",null);
+        var text3: String = Lang.t._("U29_RSTICK_FUNCTION");
+        var text4: String = Lang.t._("U29_RSTICK_FUNCTION_DESC");
         var optionsRstickFunction: Int = Main.ME.options.rstickFunction;
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT4: GetText = Lang.t;
-        nativeArray2[0] = langT4.get("U29_RSTICK_MOVEMENT",null);
+        nativeArray2[0] = langT4._("U29_RSTICK_MOVEMENT");
         var langT5: GetText = Lang.t;
-        nativeArray2[1] = langT5.get("U29_RSTICK_CAMERA",null);
+        nativeArray2[1] = langT5._("U29_RSTICK_CAMERA");
         var langT6: GetText = Lang.t;
-        nativeArray2[2] = langT6.get("U29_RSTICK_BINDABLE",null);
+        nativeArray2[2] = langT6._("U29_RSTICK_BINDABLE");
         super.addListWidget(text3, text4, function(v): Void { Main.ME.options.rstickFunction = v; }, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
-        var text5: String = Lang.t.get("U29_DPAD_FUNCTION || XBox terminology",null);
-        var text6: String = Lang.t.get("U29_DPAD_FUNCTION_DESC || XBox terminology",null);
+        var text5: String = Lang.t._("U29_DPAD_FUNCTION || XBox terminology");
+        var text6: String = Lang.t._("U29_DPAD_FUNCTION_DESC || XBox terminology");
         var optionsDpadFunction: Int = Main.ME.options.dpadFunction;
         var nativeArray3: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT7: GetText = Lang.t;
-        nativeArray3[0] = langT7.get("U29_DPAD_MOVEMENT",null);
+        nativeArray3[0] = langT7._("U29_DPAD_MOVEMENT");
         var langT8: GetText = Lang.t;
-        nativeArray3[1] = langT8.get("U29_DPAD_CAMERA",null);
+        nativeArray3[1] = langT8._("U29_DPAD_CAMERA");
         var langT9: GetText = Lang.t;
-        nativeArray3[2] = langT9.get("U29_DPAD_BINDABLE",null);
+        nativeArray3[2] = langT9._("U29_DPAD_BINDABLE");
         super.addListWidget(text5, text6, function(v): Void { Main.ME.options.dpadFunction = v; }, optionsDpadFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
         super.updateScroller();
     }
@@ -288,45 +288,45 @@ class Options extends OptionsBase {
         var rtReceiver = this.title;
         var rtArgument = padTxt.toUpperCase();
         rtReceiver.set_text(rtArgument);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Sauter",null), 0);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Sauter"), 0);
         if (Main.ME.options.diveAttackBind == 3) {
-            super.addGamepadWidget(this.scrollerFlow, Lang.t.get("U29_DIVE_ATTACK",null), 36);
+            super.addGamepadWidget(this.scrollerFlow, Lang.t._("U29_DIVE_ATTACK"), 36);
         }
         if (Main.ME.options.jumpDownBind == 3) {
-            super.addGamepadWidget(this.scrollerFlow, Lang.t.get("U35_JUMP_DOWN",null), 37);
+            super.addGamepadWidget(this.scrollerFlow, Lang.t._("U35_JUMP_DOWN"), 37);
         }
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Roulade",null), 1);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Arme principale",null), 2);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Arme secondaire",null), 3);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Compétence gauche",null), 5);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Compétence droite",null), 4);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Se soigner",null), 7);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Utiliser",null), 6);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Roulade"), 1);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Arme principale"), 2);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Arme secondaire"), 3);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Compétence gauche"), 5);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Compétence droite"), 4);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Se soigner"), 7);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Utiliser"), 6);
         if (Main.ME.options.longActivateBind == 1) {
-            super.addGamepadWidget(this.scrollerFlow, Lang.t.get("U29_LONG_ACTIVATE",null), 35);
+            super.addGamepadWidget(this.scrollerFlow, Lang.t._("U29_LONG_ACTIVATE"), 35);
         }
         if (cast(tool.Save.hasHomunculus(), Bool)) {
-            super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Quitter/rejoindre le corps",null), 28);
+            super.addGamepadWidget(this.scrollerFlow, Lang.t._("Quitter/rejoindre le corps"), 28);
         }
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Pause",null), 8);
-        super.addGamepadWidget(this.scrollerFlow, Lang.t.get("Voir la carte",null), 9);
-        super.addSliderWidget(Lang.t.get("Left stick deadzone",null), Main.ME.options.setDeadZoneLeftJoystick, Main.ME.options.leftStickDeadzone, 0.02, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("Right stick deadzone",null), Main.ME.options.setDeadZoneRightJoystick, Main.ME.options.rightStickDeadzone, 0.02, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U35_TRIGGER_DEADZONE",null), Main.ME.options.setTriggerDeadZone, Main.ME.options.triggerDeadzone, 0.02, this.scrollerFlow, true);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Pause"), 8);
+        super.addGamepadWidget(this.scrollerFlow, Lang.t._("Voir la carte"), 9);
+        super.addSliderWidget(Lang.t._("Left stick deadzone"), Main.ME.options.setDeadZoneLeftJoystick, Main.ME.options.leftStickDeadzone, 0.02, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("Right stick deadzone"), Main.ME.options.setDeadZoneRightJoystick, Main.ME.options.rightStickDeadzone, 0.02, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U35_TRIGGER_DEADZONE"), Main.ME.options.setTriggerDeadZone, Main.ME.options.triggerDeadzone, 0.02, this.scrollerFlow, true);
         super.updateScroller();
     }
 
     public function showKeyboard(): Void {
         super.createScroller(0.0);
-        this.title.set_text(Lang.t.get("CLAVIER - SOURIS",null));
-        super.addSimpleWidget(Lang.t.get("U29_REBIND_KEYBOARD",null), null, () -> this.setSection(OptionsSection.S_KeyboardRebind), 5, this.scrollerFlow);
-        super.addSimpleWidget(Lang.t.get("Configuration par défaut",null), Lang.t.get("Rétablit les touches d'origine.",null), function() {
+        this.title.set_text(Lang.t._("CLAVIER - SOURIS"));
+        super.addSimpleWidget(Lang.t._("U29_REBIND_KEYBOARD"), null, () -> this.setSection(OptionsSection.S_KeyboardRebind), 5, this.scrollerFlow);
+        super.addSimpleWidget(Lang.t._("Configuration par défaut"), Lang.t._("Rétablit les touches d'origine."), function() {
         Main.ME.options.resetKeyMapping();
         Main.ME.options.apply();
         this.onResize();
     }, 5, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U29_KEYBOARD_SEPARATOR_MORE",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Capturer souris",null), Lang.t.get("Si le jeu est actif, la souris ne peut pas quitter la zone d'affichage.",null), () -> {
+        super.addSeparator(Lang.t._("U29_KEYBOARD_SEPARATOR_MORE"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("Capturer souris"), Lang.t._("Si le jeu est actif, la souris ne peut pas quitter la zone d'affichage."), () -> {
         var options: std.Options = Main.ME.options;
         var optionsCaptureMouse: Bool = Main.ME.options.captureMouse;
         options.captureMouse = !optionsCaptureMouse;
@@ -345,92 +345,92 @@ class Options extends OptionsBase {
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
         var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         scrollerFlow3.set_minWidth(scrollerFlow4.set_maxWidth(Std.int(customStageWidth2 * 0.8)));
-        this.title.set_text(Lang.t.get("CLAVIER - SOURIS",null));
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Haut",null), 10);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Gauche",null), 11);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Bas",null), 12);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Droite",null), 13);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Sauter",null), 0);
+        this.title.set_text(Lang.t._("CLAVIER - SOURIS"));
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Haut"), 10);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Gauche"), 11);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Bas"), 12);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Droite"), 13);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Sauter"), 0);
         if (Main.ME.options.diveAttackBind == 3) {
-            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("U29_DIVE_ATTACK",null), 36);
+            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("U29_DIVE_ATTACK"), 36);
         }
         if (Main.ME.options.jumpDownBind == 3) {
-            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("U35_JUMP_DOWN",null), 37);
+            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("U35_JUMP_DOWN"), 37);
         }
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Roulade",null), 1);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Arme principale",null), 2);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Arme secondaire",null), 3);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Compétence gauche",null), 5);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Compétence droite",null), 4);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Utiliser",null), 6);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Se soigner",null), 7);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Haut (caméra)",null), 29);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Gauche (caméra)",null), 30);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Bas (caméra)",null), 31);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Droite (caméra)",null), 32);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Roulade"), 1);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Arme principale"), 2);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Arme secondaire"), 3);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Compétence gauche"), 5);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Compétence droite"), 4);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Utiliser"), 6);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Se soigner"), 7);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Haut (caméra)"), 29);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Gauche (caméra)"), 30);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Bas (caméra)"), 31);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Droite (caméra)"), 32);
         if (cast(tool.Save.hasHomunculus(), Bool)) {
-            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Quitter/rejoindre le corps",null), 28);
+            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Quitter/rejoindre le corps"), 28);
         }
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Pause",null), 8);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Voir la carte",null), 9);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : focus",null), 19);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : zoom avant",null), 17);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : zoom arrière",null), 18);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : haut",null), 26);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : gauche",null), 24);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : bas",null), 27);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Carte : droite",null), 25);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Suivant",null), 23);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Précédent",null), 22);
-        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("Swap backpack item",null), 34);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Pause"), 8);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Voir la carte"), 9);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : focus"), 19);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : zoom avant"), 17);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : zoom arrière"), 18);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : haut"), 26);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : gauche"), 24);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : bas"), 27);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Carte : droite"), 25);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Suivant"), 23);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Précédent"), 22);
+        super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("Swap backpack item"), 34);
         if (Main.ME.options.longActivateBind == 1) {
-            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t.get("U29_LONG_ACTIVATE",null), 35);
+            super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, Lang.t._("U29_LONG_ACTIVATE"), 35);
         }
         super.updateScroller();
     }
 
     public function showGP(): Void {
         var localBG: h2d.Graphics = super.createScroller(0.0);
-        this.title.set_text(Lang.t.get("GAMEPLAY",null));
-        super.addToggleWidget(Lang.t.get("Rester appuyé pour attaquer",null), Lang.t.get("Restez appuyé sur le bouton d'attaque pour enchaîner les coups de l'arme.",null), function(): Bool {
+        this.title.set_text(Lang.t._("GAMEPLAY"));
+        super.addToggleWidget(Lang.t._("Rester appuyé pour attaquer"), Lang.t._("Restez appuyé sur le bouton d'attaque pour enchaîner les coups de l'arme."), function(): Bool {
         return Main.ME.options.holdToAttack = !Main.ME.options.holdToAttack;
     }, Main.ME.options.holdToAttack, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_HOLD_TO_JUMP || XBox terminology",null), Lang.t.get("U34_HOLD_TO_JUMP_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_HOLD_TO_JUMP || XBox terminology"), Lang.t._("U34_HOLD_TO_JUMP_DESC"), function(): Bool {
         return Main.ME.options.holdToJump = !Main.ME.options.holdToJump;
     }, Main.ME.options.holdToJump, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_PRESS_TOGGLE_SHIELD",null), Lang.t.get("U29_PRESS_TOGGLE_SHIELD_DESC || XBox terminology",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_PRESS_TOGGLE_SHIELD"), Lang.t._("U29_PRESS_TOGGLE_SHIELD_DESC || XBox terminology"), function(): Bool {
         return Main.ME.options.pressToggleShield = !Main.ME.options.pressToggleShield;
     }, Main.ME.options.pressToggleShield, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Rester appuyé pour rouler",null), Lang.t.get("Restez appuyé sur le bouton pour enchaîner les roulades.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Rester appuyé pour rouler"), Lang.t._("Restez appuyé sur le bouton pour enchaîner les roulades."), function(): Bool {
         return Main.ME.options.holdToDodge = !Main.ME.options.holdToDodge;
     }, Main.ME.options.holdToDodge, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Roulade intelligente",null), Lang.t.get("Interrompt la roulade si elle vous fait tomber d'une plate-forme sur une longue distance.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Roulade intelligente"), Lang.t._("Interrompt la roulade si elle vous fait tomber d'une plate-forme sur une longue distance."), function(): Bool {
         return Main.ME.options.stopDodgeOnCliff = !Main.ME.options.stopDodgeOnCliff;
     }, Main.ME.options.stopDodgeOnCliff, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U29_GAMEPLAY_SEPARATOR_TIMER",null), this.scrollerFlow);
+        super.addSeparator(Lang.t._("U29_GAMEPLAY_SEPARATOR_TIMER"), this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addRadioWidget(Lang.t.get("Timer par défaut",null), Lang.t.get("Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.",null), function(): Bool {
+            super.addRadioWidget(Lang.t._("Timer par défaut"), Lang.t._("Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes."), function(): Bool {
             if (Main.ME.options.timerPermanent != 0) {
                 Main.ME.options.timerPermanent = 0;
             }
             return Main.ME.options.timerPermanent == 0;
         }, Main.ME.options.timerPermanent == 0, this.scrollerFlow);
-            super.addRadioWidget(Lang.t.get("Timer semi-permanent",null), Lang.t.get("Le timer ne s'arrêtera plus dans les salles spéciales.",null), function(): Bool {
+            super.addRadioWidget(Lang.t._("Timer semi-permanent"), Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales."), function(): Bool {
             if (Main.ME.options.timerPermanent != 1) {
                 Main.ME.options.timerPermanent = 1;
             }
             return Main.ME.options.timerPermanent == 1;
         }, Main.ME.options.timerPermanent == 1, this.scrollerFlow);
-            super.addRadioWidget(Lang.t.get("Timer permanent",null), Lang.t.get("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.",null), function(): Bool {
+            super.addRadioWidget(Lang.t._("Timer permanent"), Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes."), function(): Bool {
             if (Main.ME.options.timerPermanent != 2) {
                 Main.ME.options.timerPermanent = 2;
             }
             return Main.ME.options.timerPermanent == 2;
         }, Main.ME.options.timerPermanent == 2, this.scrollerFlow);
         }
-        super.addToggleWidget(Lang.t.get("U34_SPEEDRUN_PANEL",null), null, function(): Bool {
+        super.addToggleWidget(Lang.t._("U34_SPEEDRUN_PANEL"), null, function(): Bool {
         Main.ME.options.speedrunPanel = !Main.ME.options.speedrunPanel;
         if (HUD.ME != null) {
             HUD.ME.initSpeedrunPanel();
@@ -438,70 +438,70 @@ class Options extends OptionsBase {
         this.onResize();
         return Main.ME.options.speedrunPanel;
     }, Main.ME.options.speedrunPanel, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U34_SPEEDRUN_MODE",null), null, function(): Bool {
+        super.addToggleWidget(Lang.t._("U34_SPEEDRUN_MODE"), null, function(): Bool {
         if (!Main.ME.options.speedrunMode) {
-            new Confirmation(this, Lang.t.get("U34_SET_SPEEDRUN_MODE",null), () -> this.setSpeedrunMode(true), () -> this.setSpeedrunMode(false), null, null, null);
+            new Confirmation(this, Lang.t._("U34_SET_SPEEDRUN_MODE"), () -> this.setSpeedrunMode(true), () -> this.setSpeedrunMode(false), null, null, null);
         } else {
             this.setSpeedrunMode(false);
         }
         return Main.ME.options.speedrunMode;
     }, Main.ME.options.speedrunMode, this.scrollerFlow);
         if (Main.ME.options.speedrunPanel && Main.ME.user != null && Main.ME.user.userStats != null && Main.ME.user.userStats.speedrunData != null && Main.ME.user.userStats.speedrunData.bestTimePerLevel.length > 0) {
-            super.addSimpleWidget(Lang.t.get("U34_SPEEDRUN_PANEL_RESET",null), null, function(): Void {
-            new Confirmation(this, Lang.t.get("U34_SPEEDRUN_CONFIRM_PANEL_RESET",null), () -> Main.ME.user.userStats.speedrunData.reset(), function(): Void {
+            super.addSimpleWidget(Lang.t._("U34_SPEEDRUN_PANEL_RESET"), null, function(): Void {
+            new Confirmation(this, Lang.t._("U34_SPEEDRUN_CONFIRM_PANEL_RESET"), () -> Main.ME.user.userStats.speedrunData.reset(), function(): Void {
             }, null, null, null);
         }, 5, this.scrollerFlow);
         }
-        super.addSeparator(Lang.t.get("U29_GAMEPLAY_SEPARATOR_FEEEDBACK",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Tutorial contrôles",null), Lang.t.get("Affiche les explications des contrôles en début de partie.",null), function(): Bool {
+        super.addSeparator(Lang.t._("U29_GAMEPLAY_SEPARATOR_FEEEDBACK"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("Tutorial contrôles"), Lang.t._("Affiche les explications des contrôles en début de partie."), function(): Bool {
         return Main.ME.options.controlTuto = !Main.ME.options.controlTuto;
     }, Main.ME.options.controlTuto, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Roulade prête",null), Lang.t.get("Léger feedback indiquant que la compétence d'esquive est prête.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Roulade prête"), Lang.t._("Léger feedback indiquant que la compétence d'esquive est prête."), function(): Bool {
         return Main.ME.options.showDodgeCd = !Main.ME.options.showDodgeCd;
     }, Main.ME.options.showDodgeCd, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Annonce d'attaques",null), Lang.t.get("Affiche un \"{!@CC}\" lorsqu'un ennemi va attaquer.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Annonce d'attaques"), Lang.t._("Affiche un \"{!@CC}\" lorsqu'un ennemi va attaquer."), function(): Bool {
         return Main.ME.options.enemyAnnounce = !Main.ME.options.enemyAnnounce;
     }, Main.ME.options.enemyAnnounce, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Désactiver les annonces d'attaques hors écran",null), Lang.t.get("Cache le \"{!@CC}\" lorsqu'un ennemi va attaquer depuis l'extérieur de l'écran.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Désactiver les annonces d'attaques hors écran"), Lang.t._("Cache le \"{!@CC}\" lorsqu'un ennemi va attaquer depuis l'extérieur de l'écran."), function(): Bool {
         return Main.ME.options.offScreenAnnounceOff = !Main.ME.options.offScreenAnnounceOff;
     }, Main.ME.options.offScreenAnnounceOff, this.scrollerFlow);
-        super.addSliderWidget(Lang.t.get("U29_ATTACK_ANNOUNCE_SCALE",null), function(v: Float): Void {
+        super.addSliderWidget(Lang.t._("U29_ATTACK_ANNOUNCE_SCALE"), function(v: Float): Void {
         Main.ME.options.attackAnnounceScale = v;
     }, Main.ME.options.attackAnnounceScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
-        super.addSeparator(Lang.t.get("U29_GAMEPLAY_SEPARATOR_MISC",null), this.scrollerFlow);
+        super.addSeparator(Lang.t._("U29_GAMEPLAY_SEPARATOR_MISC"), this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("U29_DISABLE_LORE_ROOMS",null), Lang.t.get("Les salles de narration optionnelles ne seront plus générées dans les niveaux.",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("U29_DISABLE_LORE_ROOMS"), Lang.t._("Les salles de narration optionnelles ne seront plus générées dans les niveaux."), function(): Bool {
             return Main.ME.options.disableLoreRooms = !Main.ME.options.disableLoreRooms;
         }, Main.ME.options.disableLoreRooms, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("Passer les cinématiques",null), Lang.t.get("Passe automatiquement les cinématiques.",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("Passer les cinématiques"), Lang.t._("Passe automatiquement les cinématiques."), function(): Bool {
             return Main.ME.options.skipCinematics = !Main.ME.options.skipCinematics;
         }, Main.ME.options.skipCinematics, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("Disable Gameplay Slow Motion",null), null, function(): Bool {
+            super.addToggleWidget(Lang.t._("Disable Gameplay Slow Motion"), null, function(): Bool {
             return Main.ME.options.disableSlowMo = !Main.ME.options.disableSlowMo;
         }, Main.ME.options.disableSlowMo, this.scrollerFlow);
         }
-        super.addSeparator(Lang.t.get("U29_GAMEPLAY_SEPARATOR_STEAM",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Activer la synchronisation Steam Cloud",null), Lang.t.get("Il est conseillé de désactiver cette fonctionnalité si vous souhaitez jouer hors-ligne.",null), function(): Bool {
+        super.addSeparator(Lang.t._("U29_GAMEPLAY_SEPARATOR_STEAM"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("Activer la synchronisation Steam Cloud"), Lang.t._("Il est conseillé de désactiver cette fonctionnalité si vous souhaitez jouer hors-ligne."), function(): Bool {
         Cloud.enable(!Cloud.isEnabledForApp());
         tool.File.saveSteamCloudStatus();
         if (tool.File.canTransfer()) {
             if (Cloud.isEnabledForApp()) {
-                new Confirmation(null, Lang.t.get("Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !",null), function(): Void {
+                new Confirmation(null, Lang.t._("Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !"), function(): Void {
                     tool.File.transferLocalToCloud();
                 }, function(): Void {
                 }, null, null, null);
             } else {
-                new Confirmation(null, Lang.t.get("Souhaitez-vous transférer vos sauvegardes Steam Cloud sur votre ordinateur ?\nAttention, si vous aviez déjà des sauvegarde locales, elles seront définitivement perdues !",null), function(): Void {
+                new Confirmation(null, Lang.t._("Souhaitez-vous transférer vos sauvegardes Steam Cloud sur votre ordinateur ?\nAttention, si vous aviez déjà des sauvegarde locales, elles seront définitivement perdues !"), function(): Void {
                     tool.File.transferCloudToLocal();
                 }, function(): Void {
                 }, null, null, null);
@@ -509,7 +509,7 @@ class Options extends OptionsBase {
         }
         return Cloud.isEnabledForApp();
     }, Cloud.isEnabledForApp(), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Activer l'interface des mods",null), Lang.t.get("Permet d'afficher une page supplémentaire pour toute nouvelle partie afin d'activer ou désactiver des mods.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Activer l'interface des mods"), Lang.t._("Permet d'afficher une page supplémentaire pour toute nouvelle partie afin d'activer ou désactiver des mods."), function(): Bool {
         return Main.ME.options.showModsUI = !Main.ME.options.showModsUI;
     }, Main.ME.options.showModsUI, this.scrollerFlow);
         super.updateScroller();
@@ -519,19 +519,19 @@ class Options extends OptionsBase {
     public function showVideo(): Void {
         var rpMenu = this;
         super.createScroller(0.0);
-        this.title.set_text(Lang.t.get("VIDÉO",null));
-        super.addRadioWidget(Lang.t.get("Plein écran",null), null, function(): Void { Main.ME.options.displayMode = 1; }, Main.ME.options.displayMode == 1, this.scrollerFlow);
+        this.title.set_text(Lang.t._("VIDÉO"));
+        super.addRadioWidget(Lang.t._("Plein écran"), null, function(): Void { Main.ME.options.displayMode = 1; }, Main.ME.options.displayMode == 1, this.scrollerFlow);
 #if deadcells_windows
         super.addRadioWidget(Lang.t.get("Plein écran fenêtré",null), null, () -> { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
 #end
-        super.addRadioWidget(Lang.t.get("Fenêtré",null), null, function(): Void { Main.ME.options.displayMode = 0; }, Main.ME.options.displayMode == 0, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Activer VSync",null), null, function(): Bool {
+        super.addRadioWidget(Lang.t._("Fenêtré"), null, function(): Void { Main.ME.options.displayMode = 0; }, Main.ME.options.displayMode == 0, this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("Activer VSync"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsVsync: Bool = Main.ME.options.vsync;
             options.vsync = !optionsVsync;
             return !optionsVsync;
         }, Main.ME.options.vsync, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U29_VIDEO_SEPARATOR_INTERFACE",null), this.scrollerFlow);
+        super.addSeparator(Lang.t._("U29_VIDEO_SEPARATOR_INTERFACE"), this.scrollerFlow);
         if (tool.DLC.installMaskCacheDirty) {
             var installMask: Int = 0;
             var n: Int = 1;
@@ -559,15 +559,15 @@ class Options extends OptionsBase {
                 flag = tool.DLC.installMask & 16 != 0;
         }
         if (flag) {
-            var text: String = Lang.t.get("CHANGE_TITLESCREEN",null);
+            var text: String = Lang.t._("CHANGE_TITLESCREEN");
             super.addListWidget(text, null, function(v: Int): Void {
                 Main.ME.options.titleScreen = v;
                 if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
                     TitleScreen.ME.resetTitleScreen();
                 }
-            }, Main.ME.options.titleScreen, 2, [Lang.t.get("CHANGE_TITLESCREEN_BASE",null), Lang.t.get("CHANGE_TITLESCREEN_DLCP",null)], 0, this.scrollerFlow);
+            }, Main.ME.options.titleScreen, 2, [Lang.t._("CHANGE_TITLESCREEN_BASE"), Lang.t._("CHANGE_TITLESCREEN_DLCP")], 0, this.scrollerFlow);
         }
-        super.addToggleWidget(Lang.t.get("U29_SYNERGY_FEEDBACK",null), null, function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_SYNERGY_FEEDBACK"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsSynergyFeedback: Bool = Main.ME.options.synergyFeedback;
             options.synergyFeedback = !optionsSynergyFeedback;
@@ -603,7 +603,7 @@ class Options extends OptionsBase {
                     break;
                 }
             }
-            var text: String = Lang.t.get("U29_FONT_CHOICE",null);
+            var text: String = Lang.t._("U29_FONT_CHOICE");
             var available_fontsLength: Int = available_fonts.length;
             var texts: Array<String> = ([] : Array<String>);
             for (f in available_fonts) {
@@ -616,46 +616,46 @@ class Options extends OptionsBase {
             }, index, available_fontsLength, texts, this.scrollerFlow).needResize = true;
         }
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("U29_DISABLE_CURSE_POPUP",null), Lang.t.get("La pop-up expliquant le fonctionnement de la malédiction n'apparaitra plus.",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("U29_DISABLE_CURSE_POPUP"), Lang.t._("La pop-up expliquant le fonctionnement de la malédiction n'apparaitra plus."), function(): Bool {
                 var options: std.Options = Main.ME.options;
                 var optionsHideCursePopup: Bool = Main.ME.options.hideCursePopup;
                 options.hideCursePopup = !optionsHideCursePopup;
                 return !optionsHideCursePopup;
             }, Main.ME.options.hideCursePopup, this.scrollerFlow);
         }
-        super.addSeparator(Lang.t.get("U35_VIDEO_SEPARATOR_CONTROL_ICONS",null), this.scrollerFlow);
-        var text: String = Lang.t.get("U35_CONTROL_ICONS_TYPES",null);
-        super.addListWidget(text, null, function(v: Int): Void { Main.ME.options.controlIconsType = v; }, Main.ME.options.controlIconsType, 3, [Lang.t.get("U35_CONTROL_ICONS_LEGACY",null), Lang.t.get("U35_CONTROL_ICONS_NEW",null), Lang.t.get("U35_CONTROL_ICONS_BIG",null)], 5, this.scrollerFlow);
-        var text2: String = Lang.t.get("U35_CONTROL_ICONS_OVERRIDE",null);
-        super.addListWidget(text2, null, function(v: Int): Void { Main.ME.options.overrideControlIconsController = v; }, Main.ME.options.overrideControlIconsController, 6, [Lang.t.get("U35_CONTROL_ICONS_AUTODETECT",null), Lang.t.get("U35_CONTROL_ICONS_XBOX",null), Lang.t.get("U35_CONTROL_ICONS_PS4",null), Lang.t.get("U35_CONTROL_ICONS_PS5",null), Lang.t.get("U35_CONTROL_ICONS_JOYCONS",null), Lang.t.get("U35_CONTROL_ICONS_SWITCH_PRO",null)], 5, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U29_VIDEO_SEPARATOR_HUD_LAYOUT",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Place le sac à dos à côté des armes",null), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
-        var text3: String = Lang.t.get("Pourcentage de transparence de l'icone backpack",null);
+        super.addSeparator(Lang.t._("U35_VIDEO_SEPARATOR_CONTROL_ICONS"), this.scrollerFlow);
+        var text: String = Lang.t._("U35_CONTROL_ICONS_TYPES");
+        super.addListWidget(text, null, function(v: Int): Void { Main.ME.options.controlIconsType = v; }, Main.ME.options.controlIconsType, 3, [Lang.t._("U35_CONTROL_ICONS_LEGACY"), Lang.t._("U35_CONTROL_ICONS_NEW"), Lang.t._("U35_CONTROL_ICONS_BIG")], 5, this.scrollerFlow);
+        var text2: String = Lang.t._("U35_CONTROL_ICONS_OVERRIDE");
+        super.addListWidget(text2, null, function(v: Int): Void { Main.ME.options.overrideControlIconsController = v; }, Main.ME.options.overrideControlIconsController, 6, [Lang.t._("U35_CONTROL_ICONS_AUTODETECT"), Lang.t._("U35_CONTROL_ICONS_XBOX"), Lang.t._("U35_CONTROL_ICONS_PS4"), Lang.t._("U35_CONTROL_ICONS_PS5"), Lang.t._("U35_CONTROL_ICONS_JOYCONS"), Lang.t._("U35_CONTROL_ICONS_SWITCH_PRO")], 5, this.scrollerFlow);
+        super.addSeparator(Lang.t._("U29_VIDEO_SEPARATOR_HUD_LAYOUT"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("Place le sac à dos à côté des armes"), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
+        var text3: String = Lang.t._("Pourcentage de transparence de l'icone backpack");
         var backpackAlphaChanged: ((Float) -> Float) = this.backpackAlphaChanged;
         var backpackAlphaChanged3: ((Float) -> Void);
         backpackAlphaChanged3 = backpackAlphaChanged;
         super.addSliderWidget(text3, backpackAlphaChanged3, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true);
-        var text4: String = Lang.t.get("U29_HUD_ALPHA_NAME",null);
+        var text4: String = Lang.t._("U29_HUD_ALPHA_NAME");
         var hudAlphaChanged: ((Float) -> Float) = this.hudAlphaChanged;
         var hudAlphaChanged3: ((Float) -> Void);
         hudAlphaChanged3 = hudAlphaChanged;
         super.addSliderWidget(text4, hudAlphaChanged3, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
-        var text5: String = Lang.t.get("U29_HUD_SIZE_NAME",null);
+        var text5: String = Lang.t._("U29_HUD_SIZE_NAME");
         var hudSizeChanged: ((Float) -> Float) = this.hudSizeChanged;
         var hudSizeChanged3: ((Float) -> Void);
         hudSizeChanged3 = hudSizeChanged;
         super.addSliderWidget(text5, hudSizeChanged3, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
-        super.addSeparator(Lang.t.get("U29_VIDEO_SEPARATOR_HUD_ELEMENTS",null), this.scrollerFlow);
-        var hideControlsDesc: String = Lang.t.get("Masque les touches de l'interface. || XBox terminology",null);
-        super.addToggleWidget(Lang.t.get("Masquer contrôles",null), hideControlsDesc, function(): Bool {
+        super.addSeparator(Lang.t._("U29_VIDEO_SEPARATOR_HUD_ELEMENTS"), this.scrollerFlow);
+        var hideControlsDesc: String = Lang.t._("Masque les touches de l'interface. || XBox terminology");
+        super.addToggleWidget(Lang.t._("Masquer contrôles"), hideControlsDesc, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsHideControls: Bool = Main.ME.options.hideControls;
             options.hideControls = !optionsHideControls;
             return !optionsHideControls;
         }, Main.ME.options.hideControls, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_CRIT_FEEDBACK",null), null, function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_CRIT_FEEDBACK"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsCritFeedback: Bool = Main.ME.options.critFeedback;
             options.critFeedback = !optionsCritFeedback;
@@ -668,22 +668,22 @@ class Options extends OptionsBase {
             }
             return Main.ME.options.critFeedback;
         }, Main.ME.options.critFeedback, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Afficher le pourcentage de vie restant",null), Lang.t.get("La barre de vie indiquera le pourcentage de vie restant en plus du nombre de points de vie actuel.",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("Afficher le pourcentage de vie restant"), Lang.t._("La barre de vie indiquera le pourcentage de vie restant en plus du nombre de points de vie actuel."), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsShowLifeAsPct: Bool = Main.ME.options.showLifeAsPct;
             options.showLifeAsPct = !optionsShowLifeAsPct;
             return !optionsShowLifeAsPct;
         }, Main.ME.options.showLifeAsPct, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("Afficher le nombre de monstres tués sans être touché",null), null, function(): Bool {
+        super.addToggleWidget(Lang.t._("Afficher le nombre de monstres tués sans être touché"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsShowKillCount: Bool = Main.ME.options.showKillCount;
             options.showKillCount = !optionsShowKillCount;
             return !optionsShowKillCount;
         }, Main.ME.options.showKillCount, this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("Afficher les millisecondes",null), Lang.t.get("Les millisecondes seront affichées dans le temps de jeu et entre les niveaux.",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("Afficher les millisecondes"), Lang.t._("Les millisecondes seront affichées dans le temps de jeu et entre les niveaux."), function(): Bool {
                 var options: std.Options = Main.ME.options;
                 var optionsDisplayMilliseconds: Bool = Main.ME.options.displayMilliseconds;
                 options.displayMilliseconds = !optionsDisplayMilliseconds;
@@ -691,9 +691,9 @@ class Options extends OptionsBase {
             }, Main.ME.options.displayMilliseconds, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
-            this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
+            this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
         } else {
-            super.addToggleWidget(Lang.t.get("Afficher la seed",null), Lang.t.get("Affiche les informations de seed et de build au dessus de la minimap.",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("Afficher la seed"), Lang.t._("Affiche les informations de seed et de build au dessus de la minimap."), function(): Bool {
                 var options: std.Options = Main.ME.options;
                 var optionsDisplaySeed: Bool = Main.ME.options.displaySeed;
                 options.displaySeed = !optionsDisplaySeed;
@@ -738,16 +738,16 @@ class Options extends OptionsBase {
 
     public function showAccessibility(): Void {
         super.createScroller(0.0);
-        this.title.set_text(Lang.t.get("U29_ACCESSIBILITY_NAME",null));
-        super.addToggleWidget(Lang.t.get("Activer les Flash Lumineux",null), Lang.t.get("U29_ENABLE_BRIGHT_FLASHES_DESC",null), function(): Bool {
+        this.title.set_text(Lang.t._("U29_ACCESSIBILITY_NAME"));
+        super.addToggleWidget(Lang.t._("Activer les Flash Lumineux"), Lang.t._("U29_ENABLE_BRIGHT_FLASHES_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsLightFlashes: Bool = Main.ME.options.lightFlashes;
             options.lightFlashes = !optionsLightFlashes;
             return !optionsLightFlashes;
         }, Main.ME.options.lightFlashes, this.scrollerFlow);
-        super.addSliderWidget(Lang.t.get("U29_PARTICLE_LIMIT",null), this.particleLimiterChanged, Main.ME.options.particleLimiterValue, 0.1, this.scrollerFlow, true, 0.1);
+        super.addSliderWidget(Lang.t._("U29_PARTICLE_LIMIT"), this.particleLimiterChanged, Main.ME.options.particleLimiterValue, 0.1, this.scrollerFlow, true, 0.1);
         if (this.pauseUI == null) {
-            super.addToggleWidget(Lang.t.get("NO_BLOOD_OPTION",null), Lang.t.get("NO_BLOOD_OPTION_DESC",null), function(): Bool {
+            super.addToggleWidget(Lang.t._("NO_BLOOD_OPTION"), Lang.t._("NO_BLOOD_OPTION_DESC"), function(): Bool {
                 var options: std.Options = Main.ME.options;
                 var optionsNoBlood: Bool = Main.ME.options.noBlood;
                 options.noBlood = !optionsNoBlood;
@@ -755,7 +755,7 @@ class Options extends OptionsBase {
             }, Main.ME.options.noBlood, this.scrollerFlow);
         } else {
             var text: Text = new Text(this.scrollerFlow, true, null);
-            text.set_text(Lang.t.get("NO_BLOOD_OPTION_IMPOSSIBLE",null));
+            text.set_text(Lang.t._("NO_BLOOD_OPTION_IMPOSSIBLE"));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             var rpGuiKey = "op_paddingLeftSub";
             var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -768,58 +768,58 @@ class Options extends OptionsBase {
             var paddingLeft: Int = Std.int(value * customStageWidth2);
             this.scrollerFlow.getProperties(text).paddingLeft = paddingLeft;
         }
-        super.addToggleWidget(Lang.t.get("U29_ALT_FAKE_BLACK_WALLS_OPTION",null), Lang.t.get("U29_ALT_FAKE_BLACK_WALLS_OPTION_DESC",null), function(): Bool {
+        super.addToggleWidget(Lang.t._("U29_ALT_FAKE_BLACK_WALLS_OPTION"), Lang.t._("U29_ALT_FAKE_BLACK_WALLS_OPTION_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsAltFakeBlackWalls: Bool = Main.ME.options.altFakeBlackWalls;
             options.altFakeBlackWalls = !optionsAltFakeBlackWalls;
             return !optionsAltFakeBlackWalls;
         }, Main.ME.options.altFakeBlackWalls, this.scrollerFlow);
-        super.addHSVColorWidget(Lang.t.get("U29_BG_FILTER",null), Lang.t.get("U29_BG_FILTER_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_BG_FILTER"), Lang.t._("U29_BG_FILTER_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var v: Bool = !Main.ME.options.backgroundDarkenerShow;
             options.backgroundDarkenerShow = v;
             return v;
         }, Main.ME.options.backgroundDarkenerShow, function(v: Int): Void { Main.ME.options.backgroundDarkenerColor = v; }, Main.ME.options.backgroundDarkenerColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.backgroundDarkenerShow) {
-            super.addSliderWidget(Lang.t.get("U29_BG_FILTER_OPACITY",null), function(v: Float): Void { Main.ME.options.backgroundDarkenerAlpha = v; }, Main.ME.options.backgroundDarkenerAlpha, 0.1, this.scrollerFlow, true);
+            super.addSliderWidget(Lang.t._("U29_BG_FILTER_OPACITY"), function(v: Float): Void { Main.ME.options.backgroundDarkenerAlpha = v; }, Main.ME.options.backgroundDarkenerAlpha, 0.1, this.scrollerFlow, true);
         }
-        super.addHSVColorWidget(Lang.t.get("U35_TEXT_BACKGROUND",null), Lang.t.get("U35_TEXT_BACKGROUND_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U35_TEXT_BACKGROUND"), Lang.t._("U35_TEXT_BACKGROUND_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var v: Bool = !Main.ME.options.textBackground;
             options.textBackground = v;
             return v;
         }, Main.ME.options.textBackground, function(v: Int): Void { Main.ME.options.textBackgroundColor = v; }, Main.ME.options.textBackgroundColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.textBackground) {
-            super.addSliderWidget(Lang.t.get("U35_TEXT_BACKGROUND_OPACITY",null), function(v: Float): Void { Main.ME.options.textBackgroundAlpha = v; }, Main.ME.options.textBackgroundAlpha, 0.1, this.scrollerFlow, true);
+            super.addSliderWidget(Lang.t._("U35_TEXT_BACKGROUND_OPACITY"), function(v: Float): Void { Main.ME.options.textBackgroundAlpha = v; }, Main.ME.options.textBackgroundAlpha, 0.1, this.scrollerFlow, true);
         }
-        super.addSeparator(Lang.t.get("U35_ACCESS_SEPARATOR_INVERT",null), this.scrollerFlow);
-        var invertPlayerMovement: String = Lang.t.get("U35_INVERT_PLAYER_MOVEMENT",null);
+        super.addSeparator(Lang.t._("U35_ACCESS_SEPARATOR_INVERT"), this.scrollerFlow);
+        var invertPlayerMovement: String = Lang.t._("U35_INVERT_PLAYER_MOVEMENT");
         super.addToggleWidget(invertPlayerMovement, null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsInvertPlayerMovements: Bool = Main.ME.options.invertPlayerMovements;
             options.invertPlayerMovements = !optionsInvertPlayerMovements;
             return !optionsInvertPlayerMovements;
         }, Main.ME.options.invertPlayerMovements, this.scrollerFlow);
-        var invertCamMovementTxt: String = Lang.t.get("U35_INVERT_CAM_MOVEMENT",null);
+        var invertCamMovementTxt: String = Lang.t._("U35_INVERT_CAM_MOVEMENT");
         super.addToggleWidget(invertCamMovementTxt, null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsInvertCameraMovements: Bool = Main.ME.options.invertCameraMovements;
             options.invertCameraMovements = !optionsInvertCameraMovements;
             return !optionsInvertCameraMovements;
         }, Main.ME.options.invertCameraMovements, this.scrollerFlow);
-        super.addSeparator(Lang.t.get("U35_ACCESS_SEPARATOR_CAMERA",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_ENABLE_SCREEN_SHAKE",null), Lang.t.get("U29_ENABLE_SCREEN_SHAKE_DESC",null), function(): Bool {
+        super.addSeparator(Lang.t._("U35_ACCESS_SEPARATOR_CAMERA"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("U29_ENABLE_SCREEN_SHAKE"), Lang.t._("U29_ENABLE_SCREEN_SHAKE_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsScreenShakes: Bool = Main.ME.options.screenShakes;
             options.screenShakes = !optionsScreenShakes;
             return !optionsScreenShakes;
         }, Main.ME.options.screenShakes, this.scrollerFlow);
-        super.addSliderWidget(Lang.t.get("U35_CAMERA_PLAYER_MOVEMENT_INFLUENCE",null), function(v: Float): Void { Main.ME.options.cameraPlayerMovementInfluence = v; }, Main.ME.options.cameraPlayerMovementInfluence, 0.1, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U35_CAMERA_COMBAT_INFLUENCE",null), function(v: Float): Void { Main.ME.options.cameraCombatInfluence = v; }, Main.ME.options.cameraCombatInfluence, 0.1, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U35_PLAYER_CAMERA_SPEED",null), function(v: Float): Void { Main.ME.options.playerCameraSpeed = v; }, Main.ME.options.playerCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
-        super.addSliderWidget(Lang.t.get("U35_POI_CAMERA_SPEED",null), function(v: Float): Void { Main.ME.options.poiCameraSpeed = v; }, Main.ME.options.poiCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
-        super.addSeparator(Lang.t.get("U29_ACCESS_SEPARATOR_OUTLINES",null), this.scrollerFlow);
-        super.addHSVColorWidget(Lang.t.get("U29_HERO_OUTLINE",null), Lang.t.get("U29_HERO_OUTLINE_DESC",null), function(): Bool {
+        super.addSliderWidget(Lang.t._("U35_CAMERA_PLAYER_MOVEMENT_INFLUENCE"), function(v: Float): Void { Main.ME.options.cameraPlayerMovementInfluence = v; }, Main.ME.options.cameraPlayerMovementInfluence, 0.1, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U35_CAMERA_COMBAT_INFLUENCE"), function(v: Float): Void { Main.ME.options.cameraCombatInfluence = v; }, Main.ME.options.cameraCombatInfluence, 0.1, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U35_PLAYER_CAMERA_SPEED"), function(v: Float): Void { Main.ME.options.playerCameraSpeed = v; }, Main.ME.options.playerCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
+        super.addSliderWidget(Lang.t._("U35_POI_CAMERA_SPEED"), function(v: Float): Void { Main.ME.options.poiCameraSpeed = v; }, Main.ME.options.poiCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
+        super.addSeparator(Lang.t._("U29_ACCESS_SEPARATOR_OUTLINES"), this.scrollerFlow);
+        super.addHSVColorWidget(Lang.t._("U29_HERO_OUTLINE"), Lang.t._("U29_HERO_OUTLINE_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsOutlineHero: Bool = Main.ME.options.outlineHero;
             options.outlineHero = !optionsOutlineHero;
@@ -838,7 +838,7 @@ class Options extends OptionsBase {
                 pr.Game.ME.hero.enableOutline();
             }
         }, Main.ME.options.outlineHeroColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_MOBS_OUTLINE",null), Lang.t.get("U29_MOBS_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_MOBS_OUTLINE"), Lang.t._("U29_MOBS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(32068));
@@ -852,7 +852,7 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
         }
     }, Main.ME.options.outlineMobsColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_NPCS_OUTLINE",null), Lang.t.get("U29_NPCS_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_NPCS_OUTLINE"), Lang.t._("U29_NPCS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineNPCs = !Main.ME.options.outlineNPCs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
@@ -872,7 +872,7 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
         }
     }, Main.ME.options.outlineNPCsColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_ACTIVES_OUTLINE",null), Lang.t.get("U29_ACTIVES_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_ACTIVES_OUTLINE"), Lang.t._("U29_ACTIVES_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineActives = !Main.ME.options.outlineActives;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
@@ -896,13 +896,13 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_PROJECTILES_OUTLINE",null), Lang.t.get("U29_PROJECTILES_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_PROJECTILES_OUTLINE"), Lang.t._("U29_PROJECTILES_OUTLINE_DESC"), function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsOutlineProjectiles: Bool = Main.ME.options.outlineProjectiles;
             options.outlineProjectiles = !optionsOutlineProjectiles;
             return !optionsOutlineProjectiles;
         }, Main.ME.options.outlineProjectiles, function(v: Int): Void { Main.ME.options.outlineProjectilesColor = v; }, Main.ME.options.outlineProjectilesColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_SECRETS_OUTLINE",null), Lang.t.get("U29_SECRETS_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_SECRETS_OUTLINE"), Lang.t._("U29_SECRETS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
@@ -930,7 +930,7 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
         }
     }, Main.ME.options.outlineSecretsColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U35_SPIKES_OUTLINE",null), Lang.t.get("U35_SPIKES_OUTLINE_DESC",null), function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U35_SPIKES_OUTLINE"), Lang.t._("U35_SPIKES_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineSpikes = !Main.ME.options.outlineSpikes;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(22462));
@@ -944,8 +944,8 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSpikesColor, null); }
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;
-        super.addSeparator(Lang.t.get("U29_ACCESS_SEPARATOR_TIERS",null), this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U29_HUD_TIER_ICONS",null), null, function(): Bool {
+        super.addSeparator(Lang.t._("U29_ACCESS_SEPARATOR_TIERS"), this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("U29_HUD_TIER_ICONS"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var optionsTierIcons: Bool = Main.ME.options.tierIcons;
             options.tierIcons = !optionsTierIcons;
@@ -954,7 +954,7 @@ class Options extends OptionsBase {
             }
             return Main.ME.options.tierIcons;
         }, Main.ME.options.tierIcons, this.scrollerFlow);
-        super.addHSVColorWidget(Lang.t.get("U29_OVERRIDE_COLOR_{BRUTALITY@BR}_OPTION",null), null, function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_OVERRIDE_COLOR_{BRUTALITY@BR}_OPTION"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var v: Bool = !Main.ME.options.doOverrideBrutalityColor;
             options.doOverrideBrutalityColor = v;
@@ -964,7 +964,7 @@ class Options extends OptionsBase {
             Main.ME.options.overrideBrutalityColor = v;
             Text.applyTierColors();
         }, Main.ME.options.overrideBrutalityColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_OVERRIDE_COLOR_{TACTIC@TA}_OPTION",null), null, function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_OVERRIDE_COLOR_{TACTIC@TA}_OPTION"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var v: Bool = !Main.ME.options.doOverrideTacticColor;
             options.doOverrideTacticColor = v;
@@ -974,7 +974,7 @@ class Options extends OptionsBase {
             Main.ME.options.overrideTacticColor = v;
             Text.applyTierColors();
         }, Main.ME.options.overrideTacticColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(Lang.t.get("U29_OVERRIDE_COLOR_{SURVIVAL@SU}_OPTION",null), null, function(): Bool {
+        super.addHSVColorWidget(Lang.t._("U29_OVERRIDE_COLOR_{SURVIVAL@SU}_OPTION"), null, function(): Bool {
             var options: std.Options = Main.ME.options;
             var v: Bool = !Main.ME.options.doOverrideSurvivalColor;
             options.doOverrideSurvivalColor = v;
@@ -984,10 +984,10 @@ class Options extends OptionsBase {
             Main.ME.options.overrideSurvivalColor = v;
             Text.applyTierColors();
         }, Main.ME.options.overrideSurvivalColor, this.scrollerFlow).needResize = true;
-        super.addSeparator(Lang.t.get("U29_ACCESS_SEPARATOR_TEXTS",null), this.scrollerFlow);
-        super.addSliderWidget(Lang.t.get("U29_ITEM_NAME_TEXTS_SIZE_NAME",null), function(v: Float): Void { Main.ME.options.itemNameTextScale = v; }, Main.ME.options.itemNameTextScale, 0.1, this.scrollerFlow, true, 1.0, 1.5, null);
-        super.addSliderWidget(Lang.t.get("U29_ITEM_DESC_TEXTS_SIZE_NAME",null), function(v: Float): Void { Main.ME.options.itemDescTextScale = v; }, Main.ME.options.itemDescTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
-        super.addSliderWidget(Lang.t.get("U29_DIALOGUE_TEXTS_SIZE_NAME",null), function(v: Float): Void { Main.ME.options.dialogueTextScale = v; }, Main.ME.options.dialogueTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
+        super.addSeparator(Lang.t._("U29_ACCESS_SEPARATOR_TEXTS"), this.scrollerFlow);
+        super.addSliderWidget(Lang.t._("U29_ITEM_NAME_TEXTS_SIZE_NAME"), function(v: Float): Void { Main.ME.options.itemNameTextScale = v; }, Main.ME.options.itemNameTextScale, 0.1, this.scrollerFlow, true, 1.0, 1.5, null);
+        super.addSliderWidget(Lang.t._("U29_ITEM_DESC_TEXTS_SIZE_NAME"), function(v: Float): Void { Main.ME.options.itemDescTextScale = v; }, Main.ME.options.itemDescTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
+        super.addSliderWidget(Lang.t._("U29_DIALOGUE_TEXTS_SIZE_NAME"), function(v: Float): Void { Main.ME.options.dialogueTextScale = v; }, Main.ME.options.dialogueTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
         this.scrollerFlow.reflow();
     }
 
@@ -1087,17 +1087,17 @@ class Options extends OptionsBase {
     public function showSound(): Void {
         super.createScroller(0.0);
         Audio.ME.fadeModalEffect(0.0);
-        this.title.set_text(Lang.t.get("SONS",null));
-        super.addToggleWidget(Lang.t.get("Muet",null), null, function(): Bool { return Main.ME.options.mute = !Main.ME.options.mute; }, Main.ME.options.mute, this.scrollerFlow);
-        super.addSliderWidget(Lang.t.get("Volume Principal",null), function(v): Void { Main.ME.options.masterVolume = v; }, Main.ME.options.masterVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("Volume Musique",null), function(v): Void { Main.ME.options.musicVolume = v; }, Main.ME.options.musicVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("Volume Effets",null), function(v): Void { Main.ME.options.sfxVolume = v; }, Main.ME.options.sfxVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("Volume Ambiance",null), function(v): Void { Main.ME.options.ambientVolume = v; }, Main.ME.options.ambientVolume, this.scrollerFlow, true);
-        super.addToggleWidget(Lang.t.get("Play shop music || Shop music option",null), Lang.t.get("Entering a shop interrupts the biome's music.",null), function(): Bool { return Main.ME.options.playShopMusic = !Main.ME.options.playShopMusic; }, Main.ME.options.playShopMusic, this.scrollerFlow);
-        super.addToggleWidget(Lang.t.get("U28_PLAY_ELEVATOR_MUSIC || Elevator music option",null), Lang.t.get("U28_PLAY_ELEVATOR_MUSIC_DESC",null), function(): Bool { return Main.ME.options.playElevatorMusic = !Main.ME.options.playElevatorMusic; }, Main.ME.options.playElevatorMusic, this.scrollerFlow);
-        var alternativeMusicName: String = Lang.t.get("Bandes-sons alternatives",null);
+        this.title.set_text(Lang.t._("SONS"));
+        super.addToggleWidget(Lang.t._("Muet"), null, function(): Bool { return Main.ME.options.mute = !Main.ME.options.mute; }, Main.ME.options.mute, this.scrollerFlow);
+        super.addSliderWidget(Lang.t._("Volume Principal"), function(v): Void { Main.ME.options.masterVolume = v; }, Main.ME.options.masterVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("Volume Musique"), function(v): Void { Main.ME.options.musicVolume = v; }, Main.ME.options.musicVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("Volume Effets"), function(v): Void { Main.ME.options.sfxVolume = v; }, Main.ME.options.sfxVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("Volume Ambiance"), function(v): Void { Main.ME.options.ambientVolume = v; }, Main.ME.options.ambientVolume, this.scrollerFlow, true);
+        super.addToggleWidget(Lang.t._("Play shop music || Shop music option"), Lang.t._("Entering a shop interrupts the biome's music."), function(): Bool { return Main.ME.options.playShopMusic = !Main.ME.options.playShopMusic; }, Main.ME.options.playShopMusic, this.scrollerFlow);
+        super.addToggleWidget(Lang.t._("U28_PLAY_ELEVATOR_MUSIC || Elevator music option"), Lang.t._("U28_PLAY_ELEVATOR_MUSIC_DESC"), function(): Bool { return Main.ME.options.playElevatorMusic = !Main.ME.options.playElevatorMusic; }, Main.ME.options.playElevatorMusic, this.scrollerFlow);
+        var alternativeMusicName: String = Lang.t._("Bandes-sons alternatives");
         if (this.pauseUI == null) {
-            super.addSimpleWidget(alternativeMusicName, Lang.t.get("Choisissez le style musical de la bande-son.",null), () -> this.setSection(OptionsSection.S_Music), 5, this.scrollerFlow);
+            super.addSimpleWidget(alternativeMusicName, Lang.t._("Choisissez le style musical de la bande-son."), () -> this.setSection(OptionsSection.S_Music), 5, this.scrollerFlow);
         } else {
             var text: Text = new Text(null, true, null);
             text.set_text(alternativeMusicName);
@@ -1112,11 +1112,11 @@ class Options extends OptionsBase {
             var customStageWidth2: Float = customStageWidth;
             var paddingLeft: Int = Std.int(value * customStageWidth2);
             this.scrollerFlow.getProperties(text).paddingLeft = paddingLeft;
-            this.addForbiddenAlertText(Lang.t.get("Le changement de bande-son n'est possible qu'à l'écran titre.",null));
+            this.addForbiddenAlertText(Lang.t._("Le changement de bande-son n'est possible qu'à l'écran titre."));
         }
-        super.addSeparator(Lang.t.get("U29_SOUND_SEPARATOR_ADVANCED",null), this.scrollerFlow);
-        super.addSimpleWidget(Lang.t.get("U29_SFX_VOLUMES_OPTIONS",null), null, () -> this.setSection(OptionsSection.S_SfxVol), this.scrollerFlow);
-        super.addSimpleWidget(Lang.t.get("U29_SFX_ADVANCED_OPTIONS",null), null, () -> this.setSection(OptionsSection.S_SfxAdv), this.scrollerFlow);
+        super.addSeparator(Lang.t._("U29_SOUND_SEPARATOR_ADVANCED"), this.scrollerFlow);
+        super.addSimpleWidget(Lang.t._("U29_SFX_VOLUMES_OPTIONS"), null, () -> this.setSection(OptionsSection.S_SfxVol), this.scrollerFlow);
+        super.addSimpleWidget(Lang.t._("U29_SFX_ADVANCED_OPTIONS"), null, () -> this.setSection(OptionsSection.S_SfxAdv), this.scrollerFlow);
         super.updateScroller();
     }
 
@@ -1129,10 +1129,10 @@ class Options extends OptionsBase {
         var fn: (Void -> Void);
         var flag2: Bool;
         var flow: h2d.Flow;
-        this.title.set_text(Lang.t.get("BANDES-SONS ALTERNATIVES",null));
+        this.title.set_text(Lang.t._("BANDES-SONS ALTERNATIVES"));
         if (this.pauseUI != null) {
             var text: Text = new Text(null, true, null);
-            text.set_text(Lang.t.get("Le changement de bande-son n'est possible qu'à l'écran titre.",null));
+            text.set_text(Lang.t._("Le changement de bande-son n'est possible qu'à l'écran titre."));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
             var layoutKey_1: String = "op_paddingLeftSub";
@@ -1151,7 +1151,7 @@ class Options extends OptionsBase {
             this.mainFlow.getProperties(text).paddingLeft = paddingLeft;
             return;
         }
-        var t: Text = Assets.makeText(Lang.t.get("Choisissez le style musical de la bande-son.",null), Text.COLORS.get("ST"), true, this.mainFlow);
+        var t: Text = Assets.makeText(Lang.t._("Choisissez le style musical de la bande-son."), Text.COLORS.get("ST"), true, this.mainFlow);
         var layoutKey_2: String = "op_paddingLeftSub";
         var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
@@ -1222,27 +1222,27 @@ class Options extends OptionsBase {
 
     public function showSfxVolumes(): Void {
         super.createScroller(0.0);
-        this.title.set_text(Lang.t.get("U26_SFX_VOLUMES_MENU",null));
-        super.addSliderWidget(Lang.t.get("U29_ACTIVES_VOLUME",null), function(v): Void { Main.ME.options.sfxActVolume = v; }, Main.ME.options.sfxActVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_MOBS_VOLUME",null), function(v): Void { Main.ME.options.sfxEnmVolume = v; }, Main.ME.options.sfxEnmVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_ENVIRONMENT_VOLUME",null), function(v): Void { Main.ME.options.sfxEnvVolume = v; }, Main.ME.options.sfxEnvVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_HERO_VOLUME",null), function(v): Void { Main.ME.options.sfxHeroVolume = v; }, Main.ME.options.sfxHeroVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_INTERACTIVES_VOLUME",null), function(v): Void { Main.ME.options.sfxInterVolume = v; }, Main.ME.options.sfxInterVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_NPC_VOLUME",null), function(v): Void { Main.ME.options.sfxNpcVolume = v; }, Main.ME.options.sfxNpcVolume, this.scrollerFlow, true);
-        super.addSliderWidget(Lang.t.get("U29_WEAPONS_VOLUME",null), function(v): Void { Main.ME.options.sfxWeapVolume = v; }, Main.ME.options.sfxWeapVolume, this.scrollerFlow, true);
+        this.title.set_text(Lang.t._("U26_SFX_VOLUMES_MENU"));
+        super.addSliderWidget(Lang.t._("U29_ACTIVES_VOLUME"), function(v): Void { Main.ME.options.sfxActVolume = v; }, Main.ME.options.sfxActVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_MOBS_VOLUME"), function(v): Void { Main.ME.options.sfxEnmVolume = v; }, Main.ME.options.sfxEnmVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_ENVIRONMENT_VOLUME"), function(v): Void { Main.ME.options.sfxEnvVolume = v; }, Main.ME.options.sfxEnvVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_HERO_VOLUME"), function(v): Void { Main.ME.options.sfxHeroVolume = v; }, Main.ME.options.sfxHeroVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_INTERACTIVES_VOLUME"), function(v): Void { Main.ME.options.sfxInterVolume = v; }, Main.ME.options.sfxInterVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_NPC_VOLUME"), function(v): Void { Main.ME.options.sfxNpcVolume = v; }, Main.ME.options.sfxNpcVolume, this.scrollerFlow, true);
+        super.addSliderWidget(Lang.t._("U29_WEAPONS_VOLUME"), function(v): Void { Main.ME.options.sfxWeapVolume = v; }, Main.ME.options.sfxWeapVolume, this.scrollerFlow, true);
         super.updateScroller();
     }
 
     public function showSfxAdvanced(): Void {
-        this.title.set_text(Lang.t.get("U26_ADVANCED_SFX_MENU",null));
+        this.title.set_text(Lang.t._("U26_ADVANCED_SFX_MENU"));
         var localBG: h2d.Graphics = super.createScroller(0.0);
         var sfxReductionOptions: Array<String> = [
-            Lang.t.get("U29_SFX_REDUC_DISABLED",null),
-            Lang.t.get("U29_SFX_REDUC_LOW",null),
-            Lang.t.get("U29_SFX_REDUC_MIDDLE",null),
-            Lang.t.get("U29_SFX_REDUC_HIGH",null)
+            Lang.t._("U29_SFX_REDUC_DISABLED"),
+            Lang.t._("U29_SFX_REDUC_LOW"),
+            Lang.t._("U29_SFX_REDUC_MIDDLE"),
+            Lang.t._("U29_SFX_REDUC_HIGH")
         ];
-        super.addListWidget(Lang.t.get("U29_SFX_REDUCTION_WIDGET",null), Lang.t.get("U29_SFX_REDUCTION_WIDGET_DESC",null), function(v: Int): Void {
+        super.addListWidget(Lang.t._("U29_SFX_REDUCTION_WIDGET"), Lang.t._("U29_SFX_REDUCTION_WIDGET_DESC"), function(v: Int): Void {
             Main.ME.options.sfxThresholdId = v;
             if (v == 0) {
                 Main.ME.options.sfxThreshold = -1;
@@ -1255,22 +1255,22 @@ class Options extends OptionsBase {
             }
         }, Main.ME.options.sfxThresholdId, sfxReductionOptions.length, sfxReductionOptions, this.scrollerFlow);
         var sfxPrioritiesOptions: Array<String> = [
-            Lang.t.get("U29_SFX_DEFAULT_PRIO",null),
-            Lang.t.get("U29_SFX_CUSTOM_PRIO",null)
+            Lang.t._("U29_SFX_DEFAULT_PRIO"),
+            Lang.t._("U29_SFX_CUSTOM_PRIO")
         ];
-        super.addListWidget(Lang.t.get("U29_SFX_PRIO_PRESET",null), Lang.t.get("U29_SFX_PRIO_PRESET_DESC",null), function(v: Int) {
+        super.addListWidget(Lang.t._("U29_SFX_PRIO_PRESET"), Lang.t._("U29_SFX_PRIO_PRESET_DESC"), function(v: Int) {
         Main.ME.options.sfxPrioPresetId = v;
         this.onResize();
     }, Main.ME.options.sfxPrioPresetId, sfxPrioritiesOptions.length, sfxPrioritiesOptions, this.scrollerFlow);
         if (Main.ME.options.sfxPrioPresetId == sfxPrioritiesOptions.length - 1) {
-            super.addSliderWidget(Lang.t.get("U29_ACTIVES_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_MOBS_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_ENVIRONMENT_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_HERO_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_INTERACTIVES_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_NPC_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(Lang.t.get("U29_WEAPONS_PRIORITY",null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSimpleWidget(Lang.t.get("U29_DEFAULT_SFX_PRIORITIES",null), null, function() {
+            super.addSliderWidget(Lang.t._("U29_ACTIVES_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_MOBS_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_ENVIRONMENT_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_HERO_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_INTERACTIVES_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_NPC_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(Lang.t._("U29_WEAPONS_PRIORITY"), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSimpleWidget(Lang.t._("U29_DEFAULT_SFX_PRIORITIES"), null, function() {
         Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].reset();
         this.onResize();
     }, this.scrollerFlow);
@@ -1282,10 +1282,10 @@ class Options extends OptionsBase {
     public function showLang(): Void {
         var customStageWidth: Int;
         Lang.init();
-        this.title.set_text(Lang.t.get("LANGUE",null));
+        this.title.set_text(Lang.t._("LANGUE"));
         if (this.pauseUI != null) {
             var text: Text = new Text(null, true, null);
-            text.set_text(Lang.t.get("Le changement de langue n'est possible qu'à l'écran titre.",null));
+            text.set_text(Lang.t._("Le changement de langue n'est possible qu'à l'écran titre."));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
             var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1307,15 +1307,15 @@ class Options extends OptionsBase {
         for (lg in Lang.LANGS) {
             super.addRadioLangWidget(this.scrollerFlow, Std.string(lg.name), lg.id, Lang.LANG != lg.id, lg.chars);
         }
-        super.addSimpleWidget(Lang.t.get("Télécharger une autre langue",null), null, () -> Main.openURL("https://steamcommunity.com/workshop/browse/?appid=588650&section=readytouseitems&requiredtags%5B%5D=language"), 0, null);
+        super.addSimpleWidget(Lang.t._("Télécharger une autre langue"), null, () -> Main.openURL("https://steamcommunity.com/workshop/browse/?appid=588650&section=readytouseitems&requiredtags%5B%5D=language"), 0, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }
 
     public function showFood(): Void {
         var customStageWidth: Int;
-        this.title.set_text(Lang.t.get("RÉGIME ALIMENTAIRE",null));
-        var t: Text = Assets.makeText(Lang.t.get("Vous pouvez modifier l'aspect des aliments trouvés en jeu. Ce changement n'est qu'esthétique.",null), Text.COLORS.get("ST"), true, this.mainFlow);
+        this.title.set_text(Lang.t._("RÉGIME ALIMENTAIRE"));
+        var t: Text = Assets.makeText(Lang.t._("Vous pouvez modifier l'aspect des aliments trouvés en jeu. Ce changement n'est qu'esthétique."), Text.COLORS.get("ST"), true, this.mainFlow);
         var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
@@ -1329,55 +1329,55 @@ class Options extends OptionsBase {
         var customStageWidth2: Float = customStageWidth;
         var paddingLeft: Int = Std.int(value * customStageWidth2);
         this.mainFlow.getProperties(t).paddingLeft = paddingLeft;
-        super.addRadioWidget(Lang.t.get("Omnivore",null), Lang.t.get("Randomize the appearance of food in your runs. You know what they say about a balanced diet.",null), function(): Void {
+        super.addRadioWidget(Lang.t._("Omnivore"), Lang.t._("Randomize the appearance of food in your runs. You know what they say about a balanced diet."), function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Random;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Random, null);
-        super.addRadioWidget(Lang.t.get("Carnivore",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Carnivore"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Carnivorous;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Carnivorous, null);
-        super.addRadioWidget(Lang.t.get("Castlevaniesque",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Castlevaniesque"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Castlevanious;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Castlevanious, null);
-        super.addRadioWidget(Lang.t.get("Végétarien",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Végétarien"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Vegetarian;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Vegetarian, null);
-        super.addRadioWidget(Lang.t.get("Frugivore",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Frugivore"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Frugivore;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Frugivore, null);
-        super.addRadioWidget(Lang.t.get("Monstrueux",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Monstrueux"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Monstrous;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Monstrous, null);
-        super.addRadioWidget(Lang.t.get("Baguette",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Baguette"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Baguette;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.Baguette, null);
-        super.addRadioWidget(Lang.t.get("Half-Life",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Half-Life"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.HalfLife;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
             options.foodKind = (Reflect.field(meta, Std.string(random)) : Dynamic).opt[0];
         }, Main.ME.options.get_foodKindEnum() == FoodKind.HalfLife, null);
-        super.addRadioWidget(Lang.t.get("Cheese",null), null, function(): Void {
+        super.addRadioWidget(Lang.t._("Cheese"), null, function(): Void {
             var options: std.Options = Main.ME.options;
             var random: FoodKind = FoodKind.Cheese;
             var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
@@ -1388,11 +1388,11 @@ class Options extends OptionsBase {
     public function showMods(): Void {
         var localBG: h2d.Graphics = super.createScroller(1.0);
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
-        this.title.set_text(Lang.t.get("MODS",null));
-        var text: Text = Assets.makeText(Lang.t.get("Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici.",null), Text.COLORS.get("ST"), true, this.mainFlow);
+        this.title.set_text(Lang.t._("MODS"));
+        var text: Text = Assets.makeText(Lang.t._("Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici."), Text.COLORS.get("ST"), true, this.mainFlow);
         text.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int));
         text.set_textAlign(h2d.Text.Align.Center);
-        super.addRadioWidget(Lang.t.get("Aucun",null), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
+        super.addRadioWidget(Lang.t._("Aucun"), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
             var index: Int;
             index = 0;
@@ -1416,7 +1416,7 @@ class Options extends OptionsBase {
             enable = index < this.activatedMods.length;
             var untranslated: String;
             untranslated = Lang.t.untranslated(modState.name);
-            var text: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t.get("Attention, ce mod peut débloquer certains objets automatiquement.",null) : null) : Lang.t.get("Ce mod n'est pas compatible avec ceux déjà activés",null);
+            var text: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t._("Attention, ce mod peut débloquer certains objets automatiquement.") : null) : Lang.t._("Ce mod n'est pas compatible avec ceux déjà activés");
             var onVal: (Void -> Bool);
             onVal = () -> {
         var activatedMods2: Array<haxe.Int64>;
@@ -1464,7 +1464,7 @@ class Options extends OptionsBase {
     }
 
     public function showCredits(): Void {
-        this.title.set_text(Lang.t.get("CREDITS",null));
+        this.title.set_text(Lang.t._("CREDITS"));
         {
             var mainFlow: h2d.Flow = this.mainFlow;
             var bg2: BG = this.bg;
@@ -1527,7 +1527,7 @@ class Options extends OptionsBase {
         Assets.makeText("Noémie \"Grouny\" SZMRZSIK-COHARD", Text.COLORS.get("ST"), true, f);
         Assets.makeText("Thomas \"Carduus\" VASSEUR", Text.COLORS.get("ST"), true, f);
         f.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(Lang.t.get("Son et Musique",null), null, true, f);
+        Assets.makeText(Lang.t._("Son et Musique"), null, true, f);
         Assets.makeText("Yoann \"Valmont\" LAULAN", Text.COLORS.get("ST"), true, f);
         Assets.makeText("Thomas \"RaisetheDead\" Chastagnol", Text.COLORS.get("ST"), true, f);
         f.addSpacing(Std.int(this.get_pixelScale() * 10.0));
@@ -1585,7 +1585,7 @@ class Options extends OptionsBase {
         var value4: Float = cast(v04, Float) * 0.01;
         f2.set_paddingRight(Std.int(value4 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
         f2.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        Assets.makeText(Lang.t.get("Remerciements",null), null, true, f2);
+        Assets.makeText(Lang.t._("Remerciements"), null, true, f2);
         var zzSmooth0: Null<Bool> = null;
         var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC", 0);
         if (f2 != null) {
@@ -1603,11 +1603,11 @@ class Options extends OptionsBase {
         var scaleX: Float = this.get_pixelScale() * 0.4;
         cncLogo.scaleX = scaleX;
         cncLogo.scaleY = scaleX;
-        Assets.makeText(Lang.t.get("Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.",null), Text.COLORS.get("ST"), true, f2);
+        Assets.makeText(Lang.t._("Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique."), Text.COLORS.get("ST"), true, f2);
         f2.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(Lang.t.get("Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON.",null), Text.COLORS.get("ST"), true, f2);
+        Assets.makeText(Lang.t._("Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON."), Text.COLORS.get("ST"), true, f2);
         f2.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(Lang.t.get("Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !",null), Text.COLORS.get("ST"), true, f2);
+        Assets.makeText(Lang.t._("Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !"), Text.COLORS.get("ST"), true, f2);
         this.widgetsHorizontal = true;
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 5.0));
         {
@@ -1694,8 +1694,8 @@ class Options extends OptionsBase {
                 var owInteractive: h2d.Interactive = ow.interactive;
                 owInteractive.x = 0.0;
             };
-            createWidgetLogo(Lang.t.get("Motion Twin sur Facebook",null), "logoFacebook", "https://www.facebook.com/motiontwin");
-            createWidgetLogo(Lang.t.get("Motion Twin sur Twitter",null), "logoTwitter", "https://twitter.com/motiontwin");
+            createWidgetLogo(Lang.t._("Motion Twin sur Facebook"), "logoFacebook", "https://www.facebook.com/motiontwin");
+            createWidgetLogo(Lang.t._("Motion Twin sur Twitter"), "logoTwitter", "https://twitter.com/motiontwin");
             f.reflow();
             var cbmpScroller2: h2d.Mask = this.cbmpScroller;
             cbmpScroller2.height -= f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
@@ -1827,12 +1827,12 @@ class Options extends OptionsBase {
 
     public function showStream(): Void {
         var title = this.title;
-        var titleStr = Lang.t.get("Intégration streaming",null).toUpperCase();
+        var titleStr = Lang.t._("Intégration streaming").toUpperCase();
         title.set_text(titleStr);
         if (this.streamStatus == null) {
             this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
-            Assets.makeText(Lang.t.get("Chargement...",null), null, true, this.mainFlow);
+            Assets.makeText(Lang.t._("Chargement..."), null, true, this.mainFlow);
             if (!this.cd.has("streamRefresh")) {
                 tool.ServerApi.getStreamStatus(this.onStreamStatus);
             }
@@ -1844,10 +1844,10 @@ class Options extends OptionsBase {
                 case Error(e):
                     this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                     this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
-                    Assets.makeText(Lang.t.get("Erreur de chargement : ::e::",{ _e: e }), null, true, this.mainFlow);
+                    Assets.makeText(Lang.t._("Erreur de chargement : ::e::",{ e: e }), null, true, this.mainFlow);
                 case Data(enumParam446):
                     var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = enumParam446;
-                    var warningText: Text = Assets.makeText(Lang.t.get("Certains changements ne seront pris en compte qu'à la prochaine partie.",null), null, true, this.mainFlow);
+                    var warningText: Text = Assets.makeText(Lang.t._("Certains changements ne seront pris en compte qu'à la prochaine partie."), null, true, this.mainFlow);
                     warningText.set_textColor(cast(Text.COLORS.get("MI"), Int));
                     var layoutKey: String = "op_paddingLeftMain";
                     var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1872,11 +1872,11 @@ class Options extends OptionsBase {
         }
         return Main.ME.options.useTwitch;
     };
-                    super.addToggleWidget(Lang.t.get("Activer l'intégration streaming",null), null, toggleTwitch, Main.ME.options.useTwitch, null).needResize = true;
+                    super.addToggleWidget(Lang.t._("Activer l'intégration streaming"), null, toggleTwitch, Main.ME.options.useTwitch, null).needResize = true;
                     if (Main.ME.options.useTwitch) {
-                        var subText: String = (d.nick == null ? Lang.t.get("Aucun compte actuellement associé",null) : Lang.t.get("Compte ::service:: associé : ::nickname::",{ _service: d.serviceName, _nickname: d.nick }));
+                        var subText: String = (d.nick == null ? Lang.t._("Aucun compte actuellement associé") : Lang.t._("Compte ::service:: associé : ::nickname::",{ service: d.serviceName, nickname: d.nick }));
                         if (d.url != null) {
-                            super.addSimpleWidget(Lang.t.get("Configurer",null), subText, () -> {
+                            super.addSimpleWidget(Lang.t._("Configurer"), subText, () -> {
         this.refreshStreamStatus();
         Main.openUrlInBrowser(d.url);
         return;
@@ -1884,58 +1884,58 @@ class Options extends OptionsBase {
                         }
                         if (this.streamStatus != null && d.nick != null) {
                             var localBG: h2d.Graphics = super.createScroller(3.5);
-                            super.addToggleWidget(Lang.t.get("Utiliser le nouveau système de vote",null), Lang.t.get("Les votes passeront par le widget plutôt que par le tchat. Nécessite que vous activiez l'extension \"Dead Cells\" sur votre chaine Twitch.",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Utiliser le nouveau système de vote"), Lang.t._("Les votes passeront par le widget plutôt que par le tchat. Nécessite que vous activiez l'extension \"Dead Cells\" sur votre chaine Twitch."), function(): Bool {
                                 return Main.ME.options.twitchNewVoteSystem = !Main.ME.options.twitchNewVoteSystem;
                             }, Main.ME.options.twitchNewVoteSystem, this.scrollerFlow).needResize = true;
-                            super.addToggleWidget(Lang.t.get("Activer le Poulet",null), Lang.t.get("Un spectateur sera tiré au sort parmis ceux s'étant proposé et sera garant de votre potion !",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer le Poulet"), Lang.t._("Un spectateur sera tiré au sort parmis ceux s'étant proposé et sera garant de votre potion !"), function(): Bool {
                                 return Main.ME.options.twitchChicken = !Main.ME.options.twitchChicken;
                             }, Main.ME.options.twitchChicken, this.scrollerFlow).needResize = true;
-                            var tw: OptionWidget = super.addToggleWidget(Lang.t.get("Autoriser le Poulet à vous soigner en dehors de vos demandes.",null), Lang.t.get("Celui devra attendre votre demande si désactivé.",null), function(): Bool {
+                            var tw: OptionWidget = super.addToggleWidget(Lang.t._("Autoriser le Poulet à vous soigner en dehors de vos demandes."), Lang.t._("Celui devra attendre votre demande si désactivé."), function(): Bool {
                                 return Main.ME.options.twitchFreeChicken = !Main.ME.options.twitchFreeChicken;
                             }, Main.ME.options.twitchFreeChicken, this.scrollerFlow);
                             var paddingLeft2: Int = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = paddingLeft2;
-                            tw = super.addToggleWidget(Lang.t.get("Autoriser le Poulet à parler.",null), Lang.t.get("Le spectateur qui contrôle le Poulet pourra le faire parler.",null), function(): Bool {
+                            tw = super.addToggleWidget(Lang.t._("Autoriser le Poulet à parler."), Lang.t._("Le spectateur qui contrôle le Poulet pourra le faire parler."), function(): Bool {
                                 return Main.ME.options.twitchChickenSpeak = !Main.ME.options.twitchChickenSpeak;
                             }, Main.ME.options.twitchChickenSpeak, this.scrollerFlow);
                             var paddingLeft3: Int = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = paddingLeft3;
                             if (pr.Game.ME != null && !pr.Game.ME.destroyed && en.tpet.CaptainChicken.getCurrent() != null) {
-                                var sw: OptionWidget = super.addSimpleWidget(Lang.t.get("Bannir le Poulet actuel",null), null, function(): Void {
+                                var sw: OptionWidget = super.addSimpleWidget(Lang.t._("Bannir le Poulet actuel"), null, function(): Void {
                                     var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
                                     var u: String = (current == null ? null : current.userNick);
                                     var twitch: tool.TwitchIrc = pr.Game.ME.twitch;
-                                    var text: String = Lang.t.get("::user:: a été destitué du rôle de Poulet.",{ _user: "@" + u });
+                                    var text: String = Lang.t._("::user:: a été destitué du rôle de Poulet.",{ user: "@" + u });
                                     twitch.sendMessage(((twitch.mainChannel == null ? "__main" : twitch.mainChannel)), text);
-                                    pr.Game.ME.log.twitch(Lang.t.get("::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.",{ _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
+                                    pr.Game.ME.log.twitch(Lang.t._("::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.",{ user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
                                     pr.Game.ME.banCurrentChicken();
                                 }, 0, this.scrollerFlow);
                                 var paddingLeft4: Int = Std.int(this.get_pixelScale() * 25.0);
                                 this.scrollerFlow.getProperties(sw).paddingLeft = paddingLeft4;
                             }
-                            super.addToggleWidget(Lang.t.get("Activer le contrôle du Boss",null), Lang.t.get("Un spectateur tiré au sort parmis ceux s'étant proposé sera le Boss et pourra lancer certaines attaques spéciales !",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer le contrôle du Boss"), Lang.t._("Un spectateur tiré au sort parmis ceux s'étant proposé sera le Boss et pourra lancer certaines attaques spéciales !"), function(): Bool {
                                 return Main.ME.options.twitchBoss = !Main.ME.options.twitchBoss;
                             }, Main.ME.options.twitchBoss, this.scrollerFlow);
                             if (Std.int(cast 3) > 0) {
-                                super.addToggleWidget(Lang.t.get("Activer les modifications de niveau",null), Lang.t.get("A chaque niveau de transition, les spectateurs pourront choisir une modification (bonne ou mauvaise !) pour le prochain niveau !",null), function(): Bool {
+                                super.addToggleWidget(Lang.t._("Activer les modifications de niveau"), Lang.t._("A chaque niveau de transition, les spectateurs pourront choisir une modification (bonne ou mauvaise !) pour le prochain niveau !"), function(): Bool {
                                     return Main.ME.options.twitchLevelsMods = !Main.ME.options.twitchLevelsMods;
                                 }, Main.ME.options.twitchLevelsMods, this.scrollerFlow);
                             }
-                            super.addToggleWidget(Lang.t.get("Activer les Livres de la Communauté",null), Lang.t.get("Les spectateurs pourront choisir quel parchemin de puissance vous donner.",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer les Livres de la Communauté"), Lang.t._("Les spectateurs pourront choisir quel parchemin de puissance vous donner."), function(): Bool {
                                 return Main.ME.options.twitchCommunityScroll = !Main.ME.options.twitchCommunityScroll;
                             }, Main.ME.options.twitchCommunityScroll, this.scrollerFlow);
-                            super.addToggleWidget(Lang.t.get("Activer les Coffres de la Communauté",null), Lang.t.get("Les spectateurs essaieront d'ouvrir ces coffres spéciaux pendant que vous vous battrez !",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer les Coffres de la Communauté"), Lang.t._("Les spectateurs essaieront d'ouvrir ces coffres spéciaux pendant que vous vous battrez !"), function(): Bool {
                                 return Main.ME.options.twitchChest = !Main.ME.options.twitchChest;
                             }, Main.ME.options.twitchChest, this.scrollerFlow);
-                            super.addToggleWidget(Lang.t.get("Activer les aides aux secrets",null), Lang.t.get("Les spectateurs pourront vous signaler si ils ont remarqué un secret (mais pas son emplacement, ah ah !).",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer les aides aux secrets"), Lang.t._("Les spectateurs pourront vous signaler si ils ont remarqué un secret (mais pas son emplacement, ah ah !)."), function(): Bool {
                                 return Main.ME.options.twitchSecretTip = !Main.ME.options.twitchSecretTip;
                             }, Main.ME.options.twitchSecretTip, this.scrollerFlow);
                             if (Std.int(cast 0) > 0) {
-                                super.addToggleWidget(Lang.t.get("Activer les améliorations permanentes du Talisman",null), Lang.t.get("A chaque niveau de transition, les spectateurs choisiront quel amélioration apporter à votre Talisman.",null), function(): Bool {
+                                super.addToggleWidget(Lang.t._("Activer les améliorations permanentes du Talisman"), Lang.t._("A chaque niveau de transition, les spectateurs choisiront quel amélioration apporter à votre Talisman."), function(): Bool {
                                     return Main.ME.options.twitchTalismanAffix = !Main.ME.options.twitchTalismanAffix;
                                 }, Main.ME.options.twitchTalismanAffix, this.scrollerFlow);
                             }
-                            super.addToggleWidget(Lang.t.get("Activer les commentaires",null), Lang.t.get("Les spectateurs pourront vous envoyer directement des messages de temps à autres pour célébrer (ou non) vos exploits !",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer les commentaires"), Lang.t._("Les spectateurs pourront vous envoyer directement des messages de temps à autres pour célébrer (ou non) vos exploits !"), function(): Bool {
         var out: Bool = Main.ME.options.twitchCommentary = !Main.ME.options.twitchCommentary;
         if (!Main.ME.options.twitchCommentary) {
             this.refreshTwitchVote(tool.vote.DoOrDont);
@@ -1944,14 +1944,14 @@ class Options extends OptionsBase {
         }
         return out;
     }, Main.ME.options.twitchCommentary, this.scrollerFlow);
-                            super.addToggleWidget(Lang.t.get("Activer l'indication de niveau",null), Lang.t.get("Les spectateurs pourront vous indiquer quel sortie ils souhaitent vous voir emprunter (mais c'est vous qui déciderez d'où aller).",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Activer l'indication de niveau"), Lang.t._("Les spectateurs pourront vous indiquer quel sortie ils souhaitent vous voir emprunter (mais c'est vous qui déciderez d'où aller)."), function(): Bool {
         var out: Bool = Main.ME.options.twitchLevelSuggestion = !Main.ME.options.twitchLevelSuggestion;
         if (!Main.ME.options.twitchLevelSuggestion) {
             this.refreshTwitchVote(tool.vote.NextLevel);
         }
         return out;
     }, Main.ME.options.twitchLevelSuggestion, this.scrollerFlow);
-                            super.addToggleWidget(Lang.t.get("Fenêtres de vote à droite",null), Lang.t.get("À gauche si désactivé",null), function(): Bool {
+                            super.addToggleWidget(Lang.t._("Fenêtres de vote à droite"), Lang.t._("À gauche si désactivé"), function(): Bool {
                                 var out: Bool = Main.ME.options.twitchUIIsOnRight = !Main.ME.options.twitchUIIsOnRight;
                                 if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
                                     pr.Game.ME.voteWinMan.onResize();

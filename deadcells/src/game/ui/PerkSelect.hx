@@ -70,7 +70,7 @@ class PerkSelect extends Process {
         this.root.addChildAt(this.fbMain, 0);
         this.fbMain.set_isVertical(true);
         this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(Lang.t.get("Title",null), null, this.fbMain, null);
+        this.title = Assets.makeMedievalText(Lang.t._("Title"), null, this.fbMain, null);
         var maxPerksHere: Int = this.getMaxPerksHere();
         maxPerksHere -= this.hero.inventory.countItemGroup(12);
         if (maxPerksHere == 0) {
@@ -98,9 +98,9 @@ class PerkSelect extends Process {
         this.line = hSprite;
         this.line.alpha = 0.2;
         var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
-        cast { acts: [22, 23], label: Lang.t.get("Changer de catégorie", null), cond: (null : (Void -> Bool)) },
-        cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) },
-        cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }];
+        cast { acts: [22, 23], label: Lang.t._("Changer de catégorie"), cond: (null : (Void -> Bool)) },
+        cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) },
+        cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
@@ -250,15 +250,15 @@ class PerkSelect extends Process {
         for (p in perkItems) {
             if (lastGroup != p.tier1) {
                 if (p.tier1 == "Brutality") {
-                    texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@BR}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                    texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@BR}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                 } else {
                     if (p.tier1 == "Tactic") {
-                        texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@TA}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                        texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@TA}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                     } else {
                         if (p.tier1 == "Survival") {
-                            texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@SU}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                            texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@SU}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                         } else {
-                            texts.push(Assets.makeText(Lang.t.get("Mutations Générales",null), null, true, this.perkFlow));
+                            texts.push(Assets.makeText(Lang.t._("Mutations Générales"), null, true, this.perkFlow));
                         }
                     }
                 }
@@ -3003,11 +3003,11 @@ class PerkSelect extends Process {
 
     public function refreshResetLabel(): Void {
         if (pr.Game.ME.isTraining() || (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            this.reset.set_text(Lang.t.get("Reset mutations || Mutation reset",null));
+            this.reset.set_text(Lang.t._("Reset mutations || Mutation reset"));
         } else {
             this.reset.set_text(pr.Game.ME.data.money < this.getResetCost()
-                ? Lang.t.get("Reset mutations ({::gold::@LO}{iconCoin@img})",{ _gold: this.getResetCost() })
-                : Lang.t.get("Reset mutations ({::gold::@GO}{iconCoin@img})",{ _gold: this.getResetCost() }));
+                ? Lang.t._("Reset mutations ({::gold::@LO}{iconCoin@img})",{ gold: this.getResetCost() })
+                : Lang.t._("Reset mutations ({::gold::@GO}{iconCoin@img})",{ gold: this.getResetCost() }));
         }
     }
 
@@ -3197,7 +3197,7 @@ class PerkSelect extends Process {
         }
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            var text: String = Lang.t.get("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ _gold: this.getResetCost() });
+            var text: String = Lang.t._("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ gold: this.getResetCost() });
             new Confirmation(this, text, () -> this.resetPerks(), function(): Void {
             }, null, null, hxd.Res.sfx.inter.pick_buy);
         } else {

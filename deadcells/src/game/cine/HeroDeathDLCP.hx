@@ -88,22 +88,22 @@ class HeroDeathDLCP extends HeroDeathBase {
             var hero2: en.Hero = this.hero;
             var t: String;
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
-                t = Lang.t.get("Mort par infection",null);
+                t = Lang.t._("Mort par infection");
             } else {
                 var hero3: en.Hero;
                 hero3 = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
-                        t = Lang.t.get("Corps détruit (dégâts x4)",null);
+                        t = Lang.t._("Corps détruit (dégâts x4)");
                     } else {
                         if (!this.hero.inventory.hasEquipedAffix("DoubleDamage") && !this.hero.inventory.hasEquipedAffix("DoubleDamage")) {
-                            t = Lang.t.get("Corps détruit",null);
+                            t = Lang.t._("Corps détruit");
                         } else {
-                            t = Lang.t.get("Corps détruit (dégâts x2)",null);
+                            t = Lang.t._("Corps détruit (dégâts x2)");
                         }
                     }
                 } else {
-                    t = Lang.t.get("Mort par malédiction",null);
+                    t = Lang.t._("Mort par malédiction");
                 }
             }
             this.gameOver = new GameOver(t, true, { chars: "latin", font: "avril" });

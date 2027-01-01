@@ -90,7 +90,7 @@ class Freeze extends tool.Weapon {
                     e1Cd = e2.cd;
                     e1Cd.setF("recentFrostBlast", 18.0 * e2.cd.baseFps, false);
                 } else {
-                    e2.popText(Lang.t.get("Résiste",null), 16748823);
+                    e2.popText(Lang.t._("Résiste"), 16748823);
                 }
                 anyHit = true;
             }

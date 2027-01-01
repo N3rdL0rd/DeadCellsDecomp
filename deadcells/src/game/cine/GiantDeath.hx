@@ -54,7 +54,7 @@ class GiantDeath extends GameCinematic {
                 this.heroWalkUntil(hero, heroTarget, 1, () -> this.cm.signal(null));
                 end;
                 200;
-                this.boss.say(Lang.t.get("Vous étiez un exemple pour nous tous...",null), null, null, null);
+                this.boss.say(Lang.t._("Vous étiez un exemple pour nous tous..."), null, null, null);
                 end;
                 this.boss.closeSay();
                 100;
@@ -73,13 +73,13 @@ class GiantDeath extends GameCinematic {
                 300;
                 this.boss.spr.set(null, "sadBroken", 0);
                 200;
-                this.boss.say(Lang.t.get("Pourquoi vous êtes vous conforté dans le choix de la destruction?",null), null, null, null);
+                this.boss.say(Lang.t._("Pourquoi vous êtes vous conforté dans le choix de la destruction?"), null, null, null);
                 end;
                 this.boss.closeSay();
                 500;
                 hero.spr.get_anim().play("what", null, null);
                 800;
-                this.boss.say(Lang.t.get("Vous avez même fini par détruire votre propre corps...",null), null, null, null);
+                this.boss.say(Lang.t._("Vous avez même fini par détruire votre propre corps..."), null, null, null);
                 end;
                 this.boss.closeSay();
                 300;
@@ -97,7 +97,7 @@ class GiantDeath extends GameCinematic {
                 this.boss.spr.set(null, "sadBroken", 0);
                 this.boss.setHeadOffset(0.0, 28.799999999999997, null, null);
                 500;
-                this.boss.say(Lang.t.get("Mon roi...",null), null, null, null);
+                this.boss.say(Lang.t._("Mon roi..."), null, null, null);
                 end;
                 this.boss.closeSay();
                 200;
@@ -106,7 +106,7 @@ class GiantDeath extends GameCinematic {
                 this.boss.moveTo(this.boss.get_idleX(), groundY - 48.0, 0.5, null);
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
                 800;
-                this.boss.say(Lang.t.get("Vous...",null), null, null, null);
+                this.boss.say(Lang.t._("Vous..."), null, null, null);
                 end;
                 this.boss.closeSay();
                 200;
@@ -123,7 +123,7 @@ class GiantDeath extends GameCinematic {
                 this.boss.rightHand.stopMove();
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_fuck, null, null, null);
                 pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 1.0);
-                this.boss.say(Lang.t.get("VOUS ETES UN GROS CON !!!",null), null, null, null);
+                this.boss.say(Lang.t._("VOUS ETES UN GROS CON !!!"), null, null, null);
                 this.boss.lastSay.offset(96.0, 192.0);
                 Audio.ME.stopOverrideMusic(null);
                 800 >> hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame();

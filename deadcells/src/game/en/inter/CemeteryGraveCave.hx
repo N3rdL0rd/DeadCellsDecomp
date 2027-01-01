@@ -113,7 +113,7 @@ class CemeteryGraveCave extends en.Interactive {
         var opened: Null<Int> = story.counters.exists("cavernDoorOpened") ? story.counters.get("cavernDoorOpened") : 0;
         if (opened != 1) {
             super.createLightTip(null).addActivate(
-                this.hasKey() ? Lang.t.get("Utiliser",null) : Lang.t.get("Inspecter",null),
+                this.hasKey() ? Lang.t._("Utiliser") : Lang.t._("Inspecter"),
                 null, null);
         }
     }
@@ -267,10 +267,10 @@ class CemeteryGraveCave extends en.Interactive {
                 by.lookAt(this);
                 100;
                 by.spr.get_anim().play("remain", null, null).loop(null);
-                this.narrate(by, Lang.t.get("Drôle d'idée d'avoir placé une tombe sous terre...",null), null);
+                this.narrate(by, Lang.t._("Drôle d'idée d'avoir placé une tombe sous terre..."), null);
                 end;
                 by.spr.get_anim().play("what", null, null).stopOnLastFrame();
-                this.narrate(by, Lang.t.get("Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !",null), null);
+                this.narrate(by, Lang.t._("Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !"), null);
                 end;
                 this.closeSay();
                 this._level.viewport.track(by, null);

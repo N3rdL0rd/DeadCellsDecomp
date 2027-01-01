@@ -43,11 +43,11 @@ class UIDlc extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(Lang.t.get("Contenu Additionnel",null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t._("Contenu Additionnel"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
+        nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         this.mask = new h2d.Mask(0, 0, this.fb);
         this.fMenu = new h2d.Flow(this.mask);
@@ -588,7 +588,7 @@ class DLCWindow extends h2d.Layers {
             case Purple:
                 installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        var installedText: String = (installMaskCacheDirty ? ((Lang.t.untranslated("{") : LocaleString).add(Lang.t.get("Installé",null)) : LocaleString).add(Lang.t.untranslated("@AF}")) : ((Lang.t.untranslated("{") : LocaleString).add(dlcInfo.kind) : LocaleString).add(Lang.t.untranslated("@CC}")));
+        var installedText: String = (installMaskCacheDirty ? ((Lang.t.untranslated("{") : LocaleString).add(Lang.t._("Installé")) : LocaleString).add(Lang.t.untranslated("@AF}")) : ((Lang.t.untranslated("{") : LocaleString).add(dlcInfo.kind) : LocaleString).add(Lang.t.untranslated("@CC}")));
         var tSlot: Text = Assets.makeText(((dlcName : LocaleString).add(Lang.t.untranslated("\n")) : LocaleString).add(installedText), null, true, this);
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();

@@ -45,7 +45,7 @@ class SaveChoice extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(Lang.t.get("SAUVEGARDES",null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t._("SAUVEGARDES"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
@@ -64,21 +64,21 @@ class SaveChoice extends Process {
         this.line = hSprite;
         this.line.alpha = 0.2;
         this.saves = ([] : Array<SaveWindow>);
-        super.createControlLabel(cast ([{ acts: [21], label: Lang.t.get("Supprimer", null), cond: function(): Bool {
+        super.createControlLabel(cast ([{ acts: [21], label: Lang.t._("Supprimer"), cond: function(): Bool {
         if (!this.isCopying) {
             if (this.saves[this.curSaveId] != null) {
                 return this.saves[this.curSaveId].si.exists;
             }
         }
         return false;
-    } }, { acts: [20], label: Lang.t.get("Copier", null), cond: function(): Bool {
+    } }, { acts: [20], label: Lang.t._("Copier"), cond: function(): Bool {
         if (!this.isCopying) {
             if (this.saves[this.curSaveId] != null) {
                 return this.saves[this.curSaveId].si.exists;
             }
         }
         return false;
-    } }, { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+    } }, { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.saveMask = new h2d.Mask(0, 0, this.fb);
         this.fSave = new h2d.Flow(this.saveMask);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
@@ -323,7 +323,7 @@ class SaveChoice extends Process {
             if (this.copyFromSlot != this.saves[this.curSaveId].si.index) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 this.fControlLabel.set_visible(false);
-                new Confirmation(this, ((Lang.t.get("Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?",{ _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t.get("(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)",{ _to: this.saves[this.curSaveId].si.index + 1 })), function() {
+                new Confirmation(this, ((Lang.t._("Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?",{ from: this.copyFromSlot + 1, to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t._("(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)",{ to: this.saves[this.curSaveId].si.index + 1 })), function() {
         this.fControlLabel.set_visible(true);
         tool.Save.copy(this.copyFromSlot, this.saves[this.curSaveId].si.index);
         this.isCopying = false;
@@ -359,7 +359,7 @@ class SaveChoice extends Process {
         }
         this.fControlLabel.set_visible(false);
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
-        var text: String = Lang.t.get("Êtes vous sûr de vouloir supprimer cette sauvegarde ?",null);
+        var text: String = Lang.t._("Êtes vous sûr de vouloir supprimer cette sauvegarde ?");
         var onValidate: (Void -> Void) = function() {
         var index: Null<Int>;
         this.fControlLabel.set_visible(true);
@@ -811,7 +811,7 @@ class SaveWindow extends h2d.Layers {
                 logo.y = hei;
             }
         }
-        var text2: String = (isCurSlot ? Lang.t.get("0::index:: (actif)",{ _index: si.index + 1 }) : Lang.t.get("0::index::",{ _index: si.index + 1 }));
+        var text2: String = (isCurSlot ? Lang.t._("0::index:: (actif)",{ index: si.index + 1 }) : Lang.t._("0::index::",{ index: si.index + 1 }));
         var tSlot: Text = Assets.makeText(text2, null, true, this);
         var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
@@ -893,7 +893,7 @@ class SaveWindow extends h2d.Layers {
         line.y = y;
         var tEmpty: Text;
         if (!si.exists) {
-            tEmpty = Assets.makeText(Lang.t.get("Vide",null), null, true, this);
+            tEmpty = Assets.makeText(Lang.t._("Vide"), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
@@ -906,7 +906,7 @@ class SaveWindow extends h2d.Layers {
             if (si.versionNumber == (cast 20)) {
                 text = Lang.t.untranslated("This save was used in the private alpha of \"Fatal Falls\".\n" + "It is incompatible with the current version of the game but will unlock when \"Fatal Falls\" is released.\n" + "We sincerely apologise for the inconvenience.");
             } else {
-                text = Lang.t.get("Error while loading this save.",null);
+                text = Lang.t._("Error while loading this save.");
             }
             var color: Int = (si.versionNumber == (cast 20) ? 16776960 : 16711680);
             tEmpty = Assets.makeText(text, color, true, this);
@@ -919,7 +919,7 @@ class SaveWindow extends h2d.Layers {
             return;
         }
         if (!si.usable || si.user == null) {
-            tEmpty = Assets.makeText(Lang.t.get("Sauvegarde incompatible avec la version actuelle du jeu",null), null, true, this);
+            tEmpty = Assets.makeText(Lang.t._("Sauvegarde incompatible avec la version actuelle du jeu"), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
@@ -928,15 +928,15 @@ class SaveWindow extends h2d.Layers {
             tEmpty.y = y4;
             return;
         }
-        var strDate = (si.lastChange == null ? Lang.t.untranslated("") : Lang.t.get("::d::/::m::/::y:: ::hour::",{ _d: DateTools.format(si.lastChange, "%d"), _m: DateTools.format(si.lastChange, "%m"), _y: DateTools.format(si.lastChange, "%y"), _hour: DateTools.format(si.lastChange, "%H:%M") }));
-        var tTime: Text = Assets.makeText((Lang.t.get("Dernière partie :",null) : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
+        var strDate = (si.lastChange == null ? Lang.t.untranslated("") : Lang.t._("::d::/::m::/::y:: ::hour::",{ d: DateTools.format(si.lastChange, "%d"), m: DateTools.format(si.lastChange, "%m"), y: DateTools.format(si.lastChange, "%y"), hour: DateTools.format(si.lastChange, "%H:%M") }));
+        var tTime: Text = Assets.makeText((Lang.t._("Dernière partie :") : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
         tTime.maxWidthWanted = wid;
         tTime.onResize();
         tTime.set_textAlign(h2d.Text.Align.Center);
         var y5: Float = line.y + pixel(3.0);
         tTime.x = 0.0;
         tTime.y = y5;
-        var tRun: Text = Assets.makeText((Lang.t.get("Nombre de runs :",null) : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
+        var tRun: Text = Assets.makeText((Lang.t._("Nombre de runs :") : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
         tRun.maxWidthWanted = wid;
         tRun.onResize();
         tRun.set_textAlign(h2d.Text.Align.Center);

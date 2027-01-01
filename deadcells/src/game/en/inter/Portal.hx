@@ -249,7 +249,7 @@ class Portal extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Traverser",null), null, null);
+        e.addActivate(Lang.t._("Traverser"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -113,8 +113,8 @@ class MoneyDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: Tooltip = super.createLargeTip(null);
-            e.text(Lang.t.get("\"Payez le tribut, ou retournez sur vos pas !\"",null), 10333644, null);
-            e.activate(Lang.t.get("Payer",null), null, null);
+            e.text(Lang.t._("\"Payez le tribut, ou retournez sur vos pas !\""), 10333644, null);
+            e.activate(Lang.t._("Payer"), null, null);
         }
     }
 

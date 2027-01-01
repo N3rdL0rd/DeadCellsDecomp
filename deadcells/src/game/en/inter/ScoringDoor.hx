@@ -308,7 +308,7 @@ class ScoringDoor extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Utiliser",null), null, null);
+        e.addActivate(Lang.t._("Utiliser"), null, null);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
@@ -381,7 +381,7 @@ class ScoringDoor extends en.Interactive {
     };
         } else {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-            var text: String = Lang.t.get("Impossible de l'ouvrir...",null);
+            var text: String = Lang.t._("Impossible de l'ouvrir...");
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {

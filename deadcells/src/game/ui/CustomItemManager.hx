@@ -81,7 +81,7 @@ class CustomItemManager extends Process {
         this.root.addChildAt(this.fbItems, 1);
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
-        super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null }, { acts: [21], label: Lang.t.get("Défaut", null), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t._("Changer de groupe d'objet"), cond: () -> group != null }, { acts: [21], label: Lang.t._("Défaut"), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t._("Sélectionner/Désélectionner tout"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
@@ -175,7 +175,7 @@ class CustomItemManager extends Process {
                     minWidth = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(statusIcon).minWidth = minWidth;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t.get("Nécessite d'être débloqué auprès du Collecteur",null));
+                    text.set_text(Lang.t._("Nécessite d'être débloqué auprès du Collecteur"));
                     text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
                     text.onResize();
                 case 1:
@@ -186,7 +186,7 @@ class CustomItemManager extends Process {
                     bmp.scaleX = arg0PixelScale;
                     bmp.scaleY = arg0PixelScale;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t.get("Disponible",null));
+                    text.set_text(Lang.t._("Disponible"));
                 case 2:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
                     arg0PixelScale2 = this.get_pixelScale();
@@ -196,7 +196,7 @@ class CustomItemManager extends Process {
                     minWidth3 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(bmp).minWidth = minWidth3;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t.get("Pas disponible",null));
+                    text.set_text(Lang.t._("Pas disponible"));
             }
         }
     };

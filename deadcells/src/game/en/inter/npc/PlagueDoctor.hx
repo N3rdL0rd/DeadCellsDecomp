@@ -31,7 +31,7 @@ class PlagueDoctor extends en.inter.Npc {
             return;
         }
         if (this.cd.has("cured")) {
-            var text: String = Lang.t.get("Je sais que c'est bon, mais il ne faut pas en abuser...",null);
+            var text: String = Lang.t._("Je sais que c'est bon, mais il ne faut pas en abuser...");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
@@ -61,23 +61,23 @@ class PlagueDoctor extends en.inter.Npc {
                 100;
                 this.h.lookAt(this);
                 300;
-                this.say(Lang.t.get("Ah ! Un client !",null), null, null, null);
+                this.say(Lang.t._("Ah ! Un client !"), null, null, null);
                 end;
-                this.say(Lang.t.get("Vous avez la peau bien pâle, vous avez dû attraper la maladie...",null), null, null, null);
+                this.say(Lang.t._("Vous avez la peau bien pâle, vous avez dû attraper la maladie..."), null, null, null);
                 end;
                 this.closeSay();
                 150;
                 this.h.spr.get_anim().play("what", null, null);
                 1250;
-                this.say(Lang.t.get("Ne vous inquiétez pas, je sais comment soigner les gens.",null), null, null, null);
+                this.say(Lang.t._("Ne vous inquiétez pas, je sais comment soigner les gens."), null, null, null);
                 end;
-                this.say(Lang.t.get("Je ne suis pas comme ce charlatan d'alchimiste !",null), null, null, null);
+                this.say(Lang.t._("Je ne suis pas comme ce charlatan d'alchimiste !"), null, null, null);
                 end;
-                this.say(Lang.t.get("Il n'y connaît rien...",null), null, null, null);
+                this.say(Lang.t._("Il n'y connaît rien..."), null, null, null);
                 end;
-                this.say(Lang.t.get("Je suis un homme de science moi !",null), null, null, null);
+                this.say(Lang.t._("Je suis un homme de science moi !"), null, null, null);
                 end;
-                this.say(Lang.t.get("Bref approchez et détendez vous, ca risque de piquer un peu.",null), null, null, null);
+                this.say(Lang.t._("Bref approchez et détendez vous, ca risque de piquer un peu."), null, null, null);
                 end;
                 this.closeAllSays();
                 if (this.progress == 0) {
@@ -100,16 +100,16 @@ class PlagueDoctor extends en.inter.Npc {
             100;
             this.h.lookAt(this);
             300;
-            this.say(Lang.t.get("Eh voila ! Ca va mieux hein ?",null), null, null, null);
+            this.say(Lang.t._("Eh voila ! Ca va mieux hein ?"), null, null, null);
             end;
             100;
             this.h.spr.get_anim().play("fuckOff", null, null);
             1500;
-            this.say(Lang.t.get("Quoi ? Une bonne petite saignée ca marche à tous les coups !",null), null, null, null);
+            this.say(Lang.t._("Quoi ? Une bonne petite saignée ca marche à tous les coups !"), null, null, null);
             end;
-            this.say(Lang.t.get("Faites pas votre chochotte...",null), null, null, null);
+            this.say(Lang.t._("Faites pas votre chochotte..."), null, null, null);
             end;
-            this.say(Lang.t.get("Tenez prenez un bonbon, c'est offert par la maison.",null), null, null, null);
+            this.say(Lang.t._("Tenez prenez un bonbon, c'est offert par la maison."), null, null, null);
             end;
             gc.destroyed = true;
         });

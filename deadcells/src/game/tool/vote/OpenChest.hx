@@ -10,30 +10,30 @@ class OpenChest extends tool.TwitchVote {
         super();
         this.chest = e;
         super.set_oneVotePerUser(false);
-        super.setDesc(Lang.t.get("Ouvrez le coffre :",null));
+        super.setDesc(Lang.t._("Ouvrez le coffre :"));
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(11);
         var langT: GetText = Lang.t;
-        nativeArray[0] = langT.get("paf",null);
+        nativeArray[0] = langT._("paf");
         var langT2: GetText = Lang.t;
-        nativeArray[1] = langT2.get("pif",null);
+        nativeArray[1] = langT2._("pif");
         var langT3: GetText = Lang.t;
-        nativeArray[2] = langT3.get("pouf",null);
+        nativeArray[2] = langT3._("pouf");
         var langT4: GetText = Lang.t;
-        nativeArray[3] = langT4.get("bam",null);
+        nativeArray[3] = langT4._("bam");
         var langT5: GetText = Lang.t;
-        nativeArray[4] = langT5.get("toc",null);
+        nativeArray[4] = langT5._("toc");
         var langT6: GetText = Lang.t;
-        nativeArray[5] = langT6.get("tac",null);
+        nativeArray[5] = langT6._("tac");
         var langT7: GetText = Lang.t;
-        nativeArray[6] = langT7.get("boum",null);
+        nativeArray[6] = langT7._("boum");
         var langT8: GetText = Lang.t;
-        nativeArray[7] = langT8.get("crac",null);
+        nativeArray[7] = langT8._("crac");
         var langT9: GetText = Lang.t;
-        nativeArray[8] = langT9.get("poc",null);
+        nativeArray[8] = langT9._("poc");
         var langT10: GetText = Lang.t;
-        nativeArray[9] = langT10.get("bing",null);
+        nativeArray[9] = langT10._("bing");
         var langT11: GetText = Lang.t;
-        nativeArray[10] = langT11.get("pan",null);
+        nativeArray[10] = langT11._("pan");
         var words: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         super.addVoteOption(words.splice(Std.random(words.length), 1)[0], null, null);
         super.addVoteOption(words.splice(Std.random(words.length), 1)[0], null, null);
@@ -44,9 +44,9 @@ class OpenChest extends tool.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("OUVREZ LE COFFRE !",null));
+        super.send(Lang.t._("OUVREZ LE COFFRE !"));
         if (this.firstVoter != null) {
-            super.send(Lang.t.get("Premier coup porté par @::user::.",{ _user: this.firstVoter }));
+            super.send(Lang.t._("Premier coup porté par @::user::.",{ user: this.firstVoter }));
         }
         super.sendChoices();
     }

@@ -61,7 +61,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         if (this.progress == 0) {
             new MeetCollectorIntern(h, this);
         } else {
-            var text: String = Lang.t.get("Salut !",null);
+            var text: String = Lang.t._("Salut !");
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {

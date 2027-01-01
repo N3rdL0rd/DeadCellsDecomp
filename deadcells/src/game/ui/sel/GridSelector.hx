@@ -142,7 +142,7 @@ class GridSelector extends Process {
     }
 
     public function setControlLabel(): Void {
-        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }]);
+        super.createControlLabel([cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }]);
     }
 
     public function getTitleText(): String {

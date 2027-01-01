@@ -13,15 +13,15 @@ class BecomeBoss extends tool.TwitchVote {
         this.longVoteLabels = true;
         super.set_keepDisplayNames(true);
         super.setForcedInitS(99999.0);
-        super.setDesc(Lang.t.get("Voulez-vous être le Boss?",null));
+        super.setDesc(Lang.t._("Voulez-vous être le Boss?"));
         super.addVoteOption("boss", null, null);
     }
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(Lang.t.get("Voulez-vous être le Boss?",null));
+        super.send(Lang.t._("Voulez-vous être le Boss?"));
         if (this.firstVoter != null) {
-            super.send(Lang.t.get("::user:: s'est proposé(e) en premier !",{ _user: "@" + this.firstVoter }));
+            super.send(Lang.t._("::user:: s'est proposé(e) en premier !",{ user: "@" + this.firstVoter }));
         }
         super.sendChoices();
         super.setExpireS(15.0);
@@ -43,7 +43,7 @@ class BecomeBoss extends tool.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
-            var text: String = (numVoter == 1 ? Lang.t.get("::num:: personne en lice !",{ _num: numVoter }) : Lang.t.get("::num:: personnes en lice !",{ _num: numVoter }));
+            var text: String = (numVoter == 1 ? Lang.t._("::num:: personne en lice !",{ num: numVoter }) : Lang.t._("::num:: personnes en lice !",{ num: numVoter }));
             this.votes[0].label = text;
             super.onResize();
             this.prevNumVoter = numVoter;
@@ -67,9 +67,9 @@ class BecomeBoss extends tool.TwitchVote {
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];
             var displayName: String = (this.userDisplayNames != null && this.userDisplayNames.exists(u)) ? this.userDisplayNames.get(u) : "@" + u;
-            super.send(Lang.t.get("Le Boss est ::user:: !",{ _user: displayName }));
-            super.send(Lang.t.get("::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !",{ _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", _t: (20 : Float), _user: displayName }));
-            pr.Game.ME.log.twitch(Lang.t.get("Le Boss est ::user:: !",{ _user: displayName }), null, null, Assets.getItem("Flask1"));
+            super.send(Lang.t._("Le Boss est ::user:: !",{ user: displayName }));
+            super.send(Lang.t._("::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !",{ cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", t: (20 : Float), user: displayName }));
+            pr.Game.ME.log.twitch(Lang.t._("Le Boss est ::user:: !",{ user: displayName }), null, null, Assets.getItem("Flask1"));
             pr.Game.ME.data.twitchBossUser = u;
             pr.Game.ME.data.twitchBossDisplayName = displayName;
         }

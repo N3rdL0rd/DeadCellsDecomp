@@ -290,51 +290,51 @@ class Options {
     public static function keyName(code: Int): String {
         switch (code) {
             case 0:
-                return Lang.t.get("Clic G. || Mouse left click",null);
+                return Lang.t._("Clic G. || Mouse left click");
             case 1:
-                return Lang.t.get("Clic D. || Mouse right click",null);
+                return Lang.t._("Clic D. || Mouse right click");
             case 2:
-                return Lang.t.get("Clic M. || Mouse middle click",null);
+                return Lang.t._("Clic M. || Mouse middle click");
             case 3:
-                return Lang.t.get("Clic Préc. || Mouse back click",null);
+                return Lang.t._("Clic Préc. || Mouse back click");
             case 4:
-                return Lang.t.get("Clic Suiv. || Mouse forward click",null);
+                return Lang.t._("Clic Suiv. || Mouse forward click");
             case 8:
-                return Lang.t.get("Retour || Backspace key",null);
+                return Lang.t._("Retour || Backspace key");
             case 9:
-                return Lang.t.get("Tab",null);
+                return Lang.t._("Tab");
             case 13:
-                return Lang.t.get("Entrée",null);
+                return Lang.t._("Entrée");
             case 16:
-                return Lang.t.get("Maj || Shift key",null);
+                return Lang.t._("Maj || Shift key");
             case 17:
-                return Lang.t.get("Ctrl || Ctrl key",null);
+                return Lang.t._("Ctrl || Ctrl key");
             case 18:
-                return Lang.t.get("Alt || Alt key",null);
+                return Lang.t._("Alt || Alt key");
             case 27:
-                return Lang.t.get("Echap || Escape key",null);
+                return Lang.t._("Echap || Escape key");
             case 32:
-                return Lang.t.get("Espace",null);
+                return Lang.t._("Espace");
             case 33:
-                return Lang.t.get("Page préc.",null);
+                return Lang.t._("Page préc.");
             case 34:
-                return Lang.t.get("Page suiv.",null);
+                return Lang.t._("Page suiv.");
             case 35:
-                return Lang.t.get("Fin || End key",null);
+                return Lang.t._("Fin || End key");
             case 36:
-                return Lang.t.get("Début || Home key",null);
+                return Lang.t._("Début || Home key");
             case 37:
-                return Lang.t.get("Gauche",null);
+                return Lang.t._("Gauche");
             case 38:
-                return Lang.t.get("Haut",null);
+                return Lang.t._("Haut");
             case 39:
-                return Lang.t.get("Droite",null);
+                return Lang.t._("Droite");
             case 40:
-                return Lang.t.get("Bas",null);
+                return Lang.t._("Bas");
             case 45:
-                return Lang.t.get("Insér.",null);
+                return Lang.t._("Insér.");
             case 46:
-                return Lang.t.get("Suppr.",null);
+                return Lang.t._("Suppr.");
             case 48:
                 return "0";
             case 49:
@@ -408,37 +408,37 @@ class Options {
             case 90:
                 return "Z";
             case 96:
-                return Lang.t.get("Num. 0",null);
+                return Lang.t._("Num. 0");
             case 97:
-                return Lang.t.get("Num. 1",null);
+                return Lang.t._("Num. 1");
             case 98:
-                return Lang.t.get("Num. 2",null);
+                return Lang.t._("Num. 2");
             case 99:
-                return Lang.t.get("Num. 3",null);
+                return Lang.t._("Num. 3");
             case 100:
-                return Lang.t.get("Num. 4",null);
+                return Lang.t._("Num. 4");
             case 101:
-                return Lang.t.get("Num. 5",null);
+                return Lang.t._("Num. 5");
             case 102:
-                return Lang.t.get("Num. 6",null);
+                return Lang.t._("Num. 6");
             case 103:
-                return Lang.t.get("Num. 7",null);
+                return Lang.t._("Num. 7");
             case 104:
-                return Lang.t.get("Num. 8",null);
+                return Lang.t._("Num. 8");
             case 105:
-                return Lang.t.get("Num. 9",null);
+                return Lang.t._("Num. 9");
             case 106:
-                return Lang.t.get("Num. *",null);
+                return Lang.t._("Num. *");
             case 107:
-                return Lang.t.get("Num. +",null);
+                return Lang.t._("Num. +");
             case 108:
-                return Lang.t.get("Num. Entrée",null);
+                return Lang.t._("Num. Entrée");
             case 109:
-                return Lang.t.get("Num. -",null);
+                return Lang.t._("Num. -");
             case 110:
-                return Lang.t.get("Num. .",null);
+                return Lang.t._("Num. .");
             case 111:
-                return Lang.t.get("Num. /",null);
+                return Lang.t._("Num. /");
             case 112:
                 return "F1";
             case 113:
@@ -464,20 +464,20 @@ class Options {
             case 123:
                 return "F12";
             case 272:
-                return Lang.t.get("Maj. G. || Left shift key",null);
+                return Lang.t._("Maj. G. || Left shift key");
             case 273:
-                return Lang.t.get("Ctrl G. || Left control key",null);
+                return Lang.t._("Ctrl G. || Left control key");
             case 274:
-                return Lang.t.get("Alt G. || Left Alt key",null);
+                return Lang.t._("Alt G. || Left Alt key");
             case 528:
-                return Lang.t.get("Maj. D. || Right shift key",null);
+                return Lang.t._("Maj. D. || Right shift key");
             case 529:
-                return Lang.t.get("Ctrl D. || Right control key",null);
+                return Lang.t._("Ctrl D. || Right control key");
             default:
                 if (code != 530) {
                     return "?";
                 }
-                return Lang.t.get("Alt D. || Right Alt key",null);
+                return Lang.t._("Alt D. || Right Alt key");
         }
     }
 

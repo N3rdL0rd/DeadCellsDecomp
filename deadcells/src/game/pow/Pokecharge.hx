@@ -409,7 +409,7 @@ class Pokecharge extends Power {
         this.target = dh.getBest();
         this.ok = false;
         if (this.target == null) {
-            owner.popError(Lang.t.get("Aucune cible",null), null);
+            owner.popError(Lang.t._("Aucune cible"), null);
         } else {
             var itemData2: Rows.ItemRow2;
             if (this.item == null) {
@@ -440,7 +440,7 @@ class Pokecharge extends Power {
             super.setDurationS(cast(ct, Float) + cast(itemData3.props.duration, Float));
             if (this.isTooFar()) {
                 super.setDurationS(cast(ct, Float) + 0.15);
-                owner.popError(Lang.t.get("Trop loin!",null), 8885980);
+                owner.popError(Lang.t._("Trop loin!"), 8885980);
             } else {
                 var lifeRatio: Float;
                 lifeRatio = this.target.getLifeRatio();
@@ -454,7 +454,7 @@ class Pokecharge extends Power {
                 }
                 if (cast(itemData4.props.prct, Float) < lifeRatio) {
                     super.setDurationS(cast(ct, Float) + 0.15);
-                    this.target.popError(Lang.t.get("Trop de vie!",null), 16764994);
+                    this.target.popError(Lang.t._("Trop de vie!"), 16764994);
                 } else {
                     this.target.setAffectS(8, 0.6);
                     this.ok = true;
@@ -484,12 +484,12 @@ class Pokecharge extends Power {
             }
             if (k != null) {
                 (new en.loot.Blueprint(this.owner._level, this.target.cx, this.target.cy, k)).init();
-                this.owner._level.game.log.text(Lang.t.get("Nouveau schéma découvert",null), 16772224, null, null);
+                this.owner._level.game.log.text(Lang.t._("Nouveau schéma découvert"), 16772224, null, null);
                 for (m in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     m.refreshIcons();
                 }
             } else {
-                this.owner._level.game.log.text(Lang.t.get("Aucun nouveau schéma",null), 16772224, null, null);
+                this.owner._level.game.log.text(Lang.t._("Aucun nouveau schéma"), 16772224, null, null);
             }
             this.target.removeAllAffects(60);
             this.target.kill();
@@ -556,7 +556,7 @@ class Pokecharge extends Power {
             flag = false;
         }
         if (flag) {
-            this.owner.popError(Lang.t.get("Échec",null), null);
+            this.owner.popError(Lang.t._("Échec"), null);
             this.removeItem();
             if (!this.destroyed) {
                 this.destroyed = true;
@@ -567,7 +567,7 @@ class Pokecharge extends Power {
             return;
         }
         if (this.owner.isUnconscious()) {
-            this.owner.popError(Lang.t.get("Interruption",null), null);
+            this.owner.popError(Lang.t._("Interruption"), null);
             if (!this.destroyed) {
                 this.destroyed = true;
                 if (!this.owner.destroyed && this.owner._level != null) {

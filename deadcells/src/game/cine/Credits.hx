@@ -358,7 +358,7 @@ class Credits extends GameCinematic {
     public function createKatanaZeroEasterEgg(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
         if (pr.Game.ME.hero != null && pr.Game.ME.hero.hasSkin(null, "KatanaZero")) {
             var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
-            s.addName(null, Lang.t.get("U32_KATANA_YES_SHOULD_WORK",null));
+            s.addName(null, Lang.t._("U32_KATANA_YES_SHOULD_WORK"));
             fadeSections.push(s);
             return;
         }

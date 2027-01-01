@@ -14,10 +14,10 @@ class DeathTaunt extends tool.TwitchVote {
         this.locksTwitchDoor = false;
         super.setDesc(reason);
         this.words = new haxe.ds.StringMap();
-        this.words.set("nooo", { s: Lang.t.get("Nooon !", null), c: 14149643 });
+        this.words.set("nooo", { s: Lang.t._("Nooon !"), c: 14149643 });
         this.words.set("awww", { s: "Awww...", c: 14149643 });
         this.words.set(":'(", { s: ":'(", c: 14149643 });
-        this.words.set("ouch", { s: Lang.t.get("Ouch !", null), c: 14149643 });
+        this.words.set("ouch", { s: Lang.t._("Ouch !"), c: 14149643 });
         this.words.set("<3", { s: "<3", c: 14149643 });
         this.words.set("lol", { s: "LOL", c: 14293055 });
         this.words.set("boo", { s: "Boooo!", c: 14293055 });

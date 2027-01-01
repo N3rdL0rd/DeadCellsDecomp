@@ -681,7 +681,7 @@ class Screamer extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if ((this.pointer == null || this.pointer.destroyed) && this.isAwake && this.life > 0 && !this.destroyed) {
-            this.pointer = new Pointer(this, Lang.t.get("Éliminez le !",null), 99999.0, 13503262);
+            this.pointer = new Pointer(this, Lang.t._("Éliminez le !"), 99999.0, 13503262);
             this.pointer.closeDistCase = 5.0;
         }
         for (b in this.birds) {

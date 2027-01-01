@@ -136,7 +136,7 @@ class Gift extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Secouer",null), null, null);
+        e.addActivate(Lang.t._("Secouer"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

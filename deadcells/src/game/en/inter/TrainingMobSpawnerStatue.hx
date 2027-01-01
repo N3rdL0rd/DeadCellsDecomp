@@ -56,7 +56,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Select a mob || Mob select",null), null, null);
+        e.addActivate(Lang.t._("Select a mob || Mob select"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

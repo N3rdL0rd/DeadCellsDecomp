@@ -209,7 +209,7 @@ class Merchant extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(Lang.t.get("Parler",null), null, null);
+        e.addActivate(Lang.t._("Parler"), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -226,12 +226,12 @@ class Merchant extends en.Interactive {
             var t: String;
             switch (this.sid) {
                 case 0:
-                    t = Lang.t.get("Pff... Pas moyen de trouver un bon morceau ici...",null);
+                    t = Lang.t._("Pff... Pas moyen de trouver un bon morceau ici...");
                 case 1:
-                    t = Lang.t.get("Tiens, prends ça, je m'en sert pas de toute façon... Et si tu trouves un bon plat, ramènes-m'en un peu, d'accord ?",null);
+                    t = Lang.t._("Tiens, prends ça, je m'en sert pas de toute façon... Et si tu trouves un bon plat, ramènes-m'en un peu, d'accord ?");
                 default:
                     this.sid = -1;
-                    t = Lang.t.get("...",null);
+                    t = Lang.t._("...");
             }
             this.sid++;
             if (this.life > 0 && !this.destroyed) {
@@ -250,26 +250,26 @@ class Merchant extends en.Interactive {
                 if (!this.hasSaidEasterEgg && this._level.game.hero.inventory.countItemKind("Pan") > 0 && this._level.game.hero.inventory.countItemKind("TentacleWhip") > 0) {
                     this.hasSaidEasterEgg = true;
                     this.sid--;
-                    t = Lang.t.get("Tentacule grillée ! Très bon choix !",null);
+                    t = Lang.t._("Tentacule grillée ! Très bon choix !");
                 } else {
                     switch (this.sid) {
                         case 0:
-                            t = Lang.t.get("Tout est à vendre !",null);
+                            t = Lang.t._("Tout est à vendre !");
                         case 1:
-                            t = Lang.t.get("Qu'est-ce qu'il vous faut ?",null);
+                            t = Lang.t._("Qu'est-ce qu'il vous faut ?");
                         case 2:
-                            t = Lang.t.get("Vous achetez quelque chose ou bien ?",null);
+                            t = Lang.t._("Vous achetez quelque chose ou bien ?");
                         case 3:
-                            t = Lang.t.get("Dites, ça va finir par me gonfler...",null);
+                            t = Lang.t._("Dites, ça va finir par me gonfler...");
                         case 4:
-                            t = Lang.t.get("...",null);
+                            t = Lang.t._("...");
                         case 5:
-                            t = Lang.t.get("BON ! Vous m'achetez quelque chose ?!",null);
+                            t = Lang.t._("BON ! Vous m'achetez quelque chose ?!");
                         case 6:
-                            t = Lang.t.get("Fallait que je tombe sur l'idiot de l'île.",null);
+                            t = Lang.t._("Fallait que je tombe sur l'idiot de l'île.");
                         default:
                             this.sid = -1;
-                            t = Lang.t.get("...",null);
+                            t = Lang.t._("...");
                     }
                 }
                 this.sid++;
@@ -284,7 +284,7 @@ class Merchant extends en.Interactive {
                     }
                 }
             } else {
-                var text: String = Lang.t.get("Je n'ai rien à vous vendre, dégagez !",null);
+                var text: String = Lang.t._("Je n'ai rien à vous vendre, dégagez !");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {

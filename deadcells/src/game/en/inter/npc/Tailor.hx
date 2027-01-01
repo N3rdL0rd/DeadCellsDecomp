@@ -81,25 +81,25 @@ class Tailor extends en.inter.Npc {
                 hero.spr.get_anim().play("what", null, null);
                 this._level.fx.attackAnnounce(hero);
                 300 >> this._level.viewport.track(this, null);
-                300 >> this.say(Lang.t.get("Et bah c'est pas trop tôt !",null), null, null, null);
+                300 >> this.say(Lang.t._("Et bah c'est pas trop tôt !"), null, null, null);
                 end;
                 this.closeAllSays();
-                this.say(Lang.t.get("Approchez, approchez je vais pas vous couper...",null), null, null, null);
+                this.say(Lang.t._("Approchez, approchez je vais pas vous couper..."), null, null, null);
                 end;
                 this.closeAllSays();
                 gc.heroWalkUntilEntity(hero, this, cast 96, (null : Void -> Void));
                 end("walk");
-                this.say(Lang.t.get("Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.",null), null, null, null);
+                this.say(Lang.t._("Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là."), null, null, null);
                 end;
                 this.closeAllSays();
                 this.setHeadFlip(true);
                 this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null);
                 2000;
-                this.say(Lang.t.get("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.",null), null, null, null);
+                this.say(Lang.t._("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur."), null, null, null);
                 end;
                 this.setHeadFlip(false);
                 this._level.viewport.track(this, null);
-                this.say(Lang.t.get("Vous lui apportez des schémas de tenue, et je vous les confectionne !",null), null, null, null);
+                this.say(Lang.t._("Vous lui apportez des schémas de tenue, et je vous les confectionne !"), null, null, null);
                 end;
                 this.closeAllSays();
                 this.h.spr.get_anim().play("ohYes", null, null);
@@ -116,9 +116,9 @@ class Tailor extends en.inter.Npc {
                 gc.cm.create({
                     this._level.viewport.track(this, null);
                     this.closeAllSays();
-                    this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null);
+                    this.say(Lang.t._("U34_UNLOCK_SCISSOR_CINE_1"), null, null, null);
                     end;
-                    this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null);
+                    this.say(Lang.t._("U34_UNLOCK_SCISSOR_CINE_2"), null, null, null);
                     end;
                     this.closeAllSays();
                     this.onComplete();
@@ -147,11 +147,11 @@ class Tailor extends en.inter.Npc {
                             @:bypassAccessor arg0Daughter.dir = 1;
                         }, 0, null);
                         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_1",null), null, null, null), 0, null);
+                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_1"), null, null, null), 0, null);
                         gc.cm.__add(function() {}, 0, "");
-                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_2",null), null, null, null), 0, null);
+                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_2"), null, null, null), 0, null);
                         gc.cm.__add(function() {}, 0, "");
-                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_3",null), null, null, null), 0, null);
+                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_3"), null, null, null), 0, null);
                         gc.cm.__add(function() {}, 0, "");
                         gc.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc.cm.__add(() -> this.onComplete(), 0, null);
@@ -166,10 +166,10 @@ class Tailor extends en.inter.Npc {
     public function dance(): Void {
         super.lookAt(this._level.game.hero);
         var txts: Array<String> = [
-            Lang.t.get("Vous êtes MA-GNI-FIQUE !",null),
-            Lang.t.get("SU-PERBE !",null),
-            Lang.t.get("Si seulement Karl pouvait vous voir...",null),
-            Lang.t.get("J'ADORE, J'ADHÈRE",null)
+            Lang.t._("Vous êtes MA-GNI-FIQUE !"),
+            Lang.t._("SU-PERBE !"),
+            Lang.t._("Si seulement Karl pouvait vous voir..."),
+            Lang.t._("J'ADORE, J'ADHÈRE")
         ];
         var txt: String = txts[Std.random(txts.length)];
         if (this.life > 0 && !this.destroyed) {

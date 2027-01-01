@@ -837,7 +837,7 @@ class HiddenTrigger extends en.Interactive {
                                 door.applyPermanentlyOpen();
                             }
                         case "paxEnd":
-                            this._level.game.log.textWithTitle(Lang.t.get("A suivre...",null), Lang.t.get("Félicitations ! Vous avez atteint la fin de cette demo !",null), null, null);
+                            this._level.game.log.textWithTitle(Lang.t._("A suivre..."), Lang.t._("Félicitations ! Vous avez atteint la fin de cette demo !"), null, null);
                         case "portableDoorTrigger":
                             var worthy: Bool = true;
                             var levelMap18: LevelMap;
@@ -1390,7 +1390,7 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "secret":
                             if (Std.is(by, en.Hero)) {
-                                this._level.game.log.text(Lang.t.get("Zone secrète découverte !",null), 16777215, null, 0.6);
+                                this._level.game.log.text(Lang.t._("Zone secrète découverte !"), 16777215, null, 0.6);
                                 Achievements.setAchievement(EAchievement.EXPLO_FIRST_SECRETZONE);
                                 tool.vote.SecretTip.onSecretFound();
                             }
