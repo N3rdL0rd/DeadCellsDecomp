@@ -14,6 +14,7 @@ class CamFog extends hxsl.Shader {
         @param var lContribs : Vec3;
         @param var speed : Float;
         @param var cameraPos : Vec2;
+        var calculatedUV : Vec2;
         var pixelColor : Vec4;
         var absolutePosition : Vec4;
         var screenUV : Vec2;

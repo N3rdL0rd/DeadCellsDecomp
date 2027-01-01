@@ -12,6 +12,7 @@ class Foggy extends hxsl.Shader {
         @param var speed : Float;
         @param var scale : Float;
         @param var power : Float;
+        var calculatedUV : Vec2;
         var pixelColor : Vec4;
         var absolutePosition : Vec4;
 
