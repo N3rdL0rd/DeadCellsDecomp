@@ -225,7 +225,7 @@ class AspectSelect extends Process {
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
         var rtSuffix14: String;
-        var enumParam3: String;
+        var text: String;
         var onlyName14: String;
         var rtSuffix15: String;
         var onlyName15: String;
@@ -687,7 +687,7 @@ class AspectSelect extends Process {
                 if (ii.hasAffix("Colorless")) {
                     var langT2 = Lang.t;
                     var iiKind3 = ii.kind;
-                    var enumParam3:String;
+                    var text:String;
                     switch (iiKind3) {
                         case Weapon(rtValue):
                             var onlyName13 = ii.getOnlyName(rtBatchNames);
@@ -699,7 +699,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix14 = rtSuffix;
                             }
-                            enumParam3 = (onlyName13 : LocaleString).add(rtSuffix14);
+                            text = (onlyName13 : LocaleString).add(rtSuffix14);
                         case Active(rtValue):
                             var onlyName14 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix15: String;
@@ -710,7 +710,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix15 = rtSuffix;
                             }
-                            enumParam3 = (onlyName14 : LocaleString).add(rtSuffix15);
+                            text = (onlyName14 : LocaleString).add(rtSuffix15);
                         case Talisman(rtValue):
                             var onlyName15 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix16: String;
@@ -721,7 +721,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix16 = rtSuffix;
                             }
-                            enumParam3 = (onlyName15 : LocaleString).add(rtSuffix16);
+                            text = (onlyName15 : LocaleString).add(rtSuffix16);
                         case BagItem(rtValue):
                             var onlyName16 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix17: String;
@@ -732,9 +732,9 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix17 = rtSuffix;
                             }
-                            enumParam3 = (onlyName16 : LocaleString).add(rtSuffix17);
+                            text = (onlyName16 : LocaleString).add(rtSuffix17);
                         case __D_Passive:
-                            enumParam3 = "";
+                            text = "";
                         case Consumable(rtValue):
                             var onlyName17 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix18: String;
@@ -745,7 +745,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix18 = rtSuffix;
                             }
-                            enumParam3 = (onlyName17 : LocaleString).add(rtSuffix18);
+                            text = (onlyName17 : LocaleString).add(rtSuffix18);
                         case PreciousLoot(rtValue):
                             var onlyName18 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix19: String;
@@ -756,7 +756,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix19 = rtSuffix;
                             }
-                            enumParam3 = (onlyName18 : LocaleString).add(rtSuffix19);
+                            text = (onlyName18 : LocaleString).add(rtSuffix19);
                         case Meta(rtValue):
                             var onlyName19 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix20: String;
@@ -767,7 +767,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix20 = rtSuffix;
                             }
-                            enumParam3 = (onlyName19 : LocaleString).add(rtSuffix20);
+                            text = (onlyName19 : LocaleString).add(rtSuffix20);
                         case Perk(rtValue):
                             var onlyName20 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix21: String;
@@ -778,7 +778,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix21 = rtSuffix;
                             }
-                            enumParam3 = (onlyName20 : LocaleString).add(rtSuffix21);
+                            text = (onlyName20 : LocaleString).add(rtSuffix21);
                         case Skin(rtValue):
                             var onlyName21 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix22: String;
@@ -789,7 +789,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix22 = rtSuffix;
                             }
-                            enumParam3 = (onlyName21 : LocaleString).add(rtSuffix22);
+                            text = (onlyName21 : LocaleString).add(rtSuffix22);
                         case Head(rtValue):
                             var onlyName22 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix23: String;
@@ -800,7 +800,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix23 = rtSuffix;
                             }
-                            enumParam3 = (onlyName22 : LocaleString).add(rtSuffix23);
+                            text = (onlyName22 : LocaleString).add(rtSuffix23);
                         case Aspect(rtValue):
                             var onlyName23 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix24: String;
@@ -811,7 +811,7 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix24 = rtSuffix;
                             }
-                            enumParam3 = (onlyName23 : LocaleString).add(rtSuffix24);
+                            text = (onlyName23 : LocaleString).add(rtSuffix24);
                         case BossRushStatueUnlock(rtValue):
                             var onlyName24 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix25: String;
@@ -822,9 +822,9 @@ class AspectSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix25 = rtSuffix;
                             }
-                            enumParam3 = (onlyName24 : LocaleString).add(rtSuffix25);
+                            text = (onlyName24 : LocaleString).add(rtSuffix25);
                     }
-                    untranslated = langT2.untranslated("{" + enumParam3 + "@CL}");
+                    untranslated = langT2.untranslated("{" + text + "@CL}");
                 } else {
                     var hasTier:Bool;
                     if (rtTier == null) {
@@ -1193,36 +1193,36 @@ class AspectSelect extends Process {
                                     if (ii._itemData == null) {
                                         var dataItem3 = Data.item;
                                         var iiKind8 = ii.kind;
-                                        var enumParam3:String;
+                                        var text:String;
                                         switch (iiKind8) {
                                             case Weapon(var733):
-                                                enumParam3 = var733;
+                                                text = var733;
                                             case Active(var734):
-                                                enumParam3 = var734;
+                                                text = var734;
                                             case Talisman(var735):
-                                                enumParam3 = var735;
+                                                text = var735;
                                             case BagItem(var736):
-                                                enumParam3 = var736;
+                                                text = var736;
                                             case __D_Passive:
-                                                enumParam3 = null;
+                                                text = null;
                                             case Consumable(var738):
-                                                enumParam3 = var738;
+                                                text = var738;
                                             case PreciousLoot(var739):
-                                                enumParam3 = var739;
+                                                text = var739;
                                             case Meta(var740):
-                                                enumParam3 = var740;
+                                                text = var740;
                                             case Perk(var741):
-                                                enumParam3 = var741;
+                                                text = var741;
                                             case Skin(var742):
-                                                enumParam3 = var742;
+                                                text = var742;
                                             case Head(var743):
-                                                enumParam3 = var743;
+                                                text = var743;
                                             case Aspect(var744):
-                                                enumParam3 = var744;
+                                                text = var744;
                                             case BossRushStatueUnlock(var745):
-                                                enumParam3 = var745;
+                                                text = var745;
                                         }
-                                        ii._itemData = dataItem3.byId.get(enumParam3);
+                                        ii._itemData = dataItem3.byId.get(text);
                                     }
                                     flag2 = ii._itemData.tier1Id != null;
                                 } else {
@@ -1838,7 +1838,7 @@ class AspectSelect extends Process {
                         if (rtTier == "Brutality") {
                             var langT8 = Lang.t;
                             var iiKind14 = ii.kind;
-                            var enumParam3:String;
+                            var text:String;
                             switch (iiKind14) {
                                 case Weapon(rtValue):
                                     var onlyName97 = ii.getOnlyName(rtBatchNames);
@@ -1850,7 +1850,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix98 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName97 : LocaleString).add(rtSuffix98);
+                                    text = (onlyName97 : LocaleString).add(rtSuffix98);
                                 case Active(rtValue):
                                     var onlyName98 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix99: String;
@@ -1861,7 +1861,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix99 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName98 : LocaleString).add(rtSuffix99);
+                                    text = (onlyName98 : LocaleString).add(rtSuffix99);
                                 case Talisman(rtValue):
                                     var onlyName99 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix100: String;
@@ -1872,7 +1872,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix100 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName99 : LocaleString).add(rtSuffix100);
+                                    text = (onlyName99 : LocaleString).add(rtSuffix100);
                                 case BagItem(rtValue):
                                     var onlyName100 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix101: String;
@@ -1883,9 +1883,9 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix101 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName100 : LocaleString).add(rtSuffix101);
+                                    text = (onlyName100 : LocaleString).add(rtSuffix101);
                                 case __D_Passive:
-                                    enumParam3 = "";
+                                    text = "";
                                 case Consumable(rtValue):
                                     var onlyName101 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix102: String;
@@ -1896,7 +1896,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix102 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName101 : LocaleString).add(rtSuffix102);
+                                    text = (onlyName101 : LocaleString).add(rtSuffix102);
                                 case PreciousLoot(rtValue):
                                     var onlyName102 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix103: String;
@@ -1907,7 +1907,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix103 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName102 : LocaleString).add(rtSuffix103);
+                                    text = (onlyName102 : LocaleString).add(rtSuffix103);
                                 case Meta(rtValue):
                                     var onlyName103 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix104: String;
@@ -1918,7 +1918,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix104 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName103 : LocaleString).add(rtSuffix104);
+                                    text = (onlyName103 : LocaleString).add(rtSuffix104);
                                 case Perk(rtValue):
                                     var onlyName104 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix105: String;
@@ -1929,7 +1929,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix105 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName104 : LocaleString).add(rtSuffix105);
+                                    text = (onlyName104 : LocaleString).add(rtSuffix105);
                                 case Skin(rtValue):
                                     var onlyName105 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix106: String;
@@ -1940,7 +1940,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix106 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName105 : LocaleString).add(rtSuffix106);
+                                    text = (onlyName105 : LocaleString).add(rtSuffix106);
                                 case Head(rtValue):
                                     var onlyName106 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix107: String;
@@ -1951,7 +1951,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix107 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName106 : LocaleString).add(rtSuffix107);
+                                    text = (onlyName106 : LocaleString).add(rtSuffix107);
                                 case Aspect(rtValue):
                                     var onlyName107 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix108: String;
@@ -1962,7 +1962,7 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix108 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName107 : LocaleString).add(rtSuffix108);
+                                    text = (onlyName107 : LocaleString).add(rtSuffix108);
                                 case BossRushStatueUnlock(rtValue):
                                     var onlyName108 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix109: String;
@@ -1973,14 +1973,14 @@ class AspectSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix109 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName108 : LocaleString).add(rtSuffix109);
+                                    text = (onlyName108 : LocaleString).add(rtSuffix109);
                             }
-                            untranslated = langT8.untranslated("{" + enumParam3 + "@BR}");
+                            untranslated = langT8.untranslated("{" + text + "@BR}");
                         } else {
                             if (rtTier == "Tactic") {
                                 var langT9 = Lang.t;
                                 var iiKind15 = ii.kind;
-                                var enumParam3:String;
+                                var text:String;
                                 switch (iiKind15) {
                                     case Weapon(rtValue):
                                         var onlyName109 = ii.getOnlyName(rtBatchNames);
@@ -1992,7 +1992,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix110 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName109 : LocaleString).add(rtSuffix110);
+                                        text = (onlyName109 : LocaleString).add(rtSuffix110);
                                     case Active(rtValue):
                                         var onlyName110 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix111: String;
@@ -2003,7 +2003,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix111 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName110 : LocaleString).add(rtSuffix111);
+                                        text = (onlyName110 : LocaleString).add(rtSuffix111);
                                     case Talisman(rtValue):
                                         var onlyName111 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix112: String;
@@ -2014,7 +2014,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix112 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName111 : LocaleString).add(rtSuffix112);
+                                        text = (onlyName111 : LocaleString).add(rtSuffix112);
                                     case BagItem(rtValue):
                                         var onlyName112 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix113: String;
@@ -2025,9 +2025,9 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix113 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName112 : LocaleString).add(rtSuffix113);
+                                        text = (onlyName112 : LocaleString).add(rtSuffix113);
                                     case __D_Passive:
-                                        enumParam3 = "";
+                                        text = "";
                                     case Consumable(rtValue):
                                         var onlyName113 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix114: String;
@@ -2038,7 +2038,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix114 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName113 : LocaleString).add(rtSuffix114);
+                                        text = (onlyName113 : LocaleString).add(rtSuffix114);
                                     case PreciousLoot(rtValue):
                                         var onlyName114 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix115: String;
@@ -2049,7 +2049,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix115 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName114 : LocaleString).add(rtSuffix115);
+                                        text = (onlyName114 : LocaleString).add(rtSuffix115);
                                     case Meta(rtValue):
                                         var onlyName115 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix116: String;
@@ -2060,7 +2060,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix116 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName115 : LocaleString).add(rtSuffix116);
+                                        text = (onlyName115 : LocaleString).add(rtSuffix116);
                                     case Perk(rtValue):
                                         var onlyName116 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix117: String;
@@ -2071,7 +2071,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix117 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName116 : LocaleString).add(rtSuffix117);
+                                        text = (onlyName116 : LocaleString).add(rtSuffix117);
                                     case Skin(rtValue):
                                         var onlyName117 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix118: String;
@@ -2082,7 +2082,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix118 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName117 : LocaleString).add(rtSuffix118);
+                                        text = (onlyName117 : LocaleString).add(rtSuffix118);
                                     case Head(rtValue):
                                         var onlyName118 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix119: String;
@@ -2093,7 +2093,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix119 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName118 : LocaleString).add(rtSuffix119);
+                                        text = (onlyName118 : LocaleString).add(rtSuffix119);
                                     case Aspect(rtValue):
                                         var onlyName119 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix120: String;
@@ -2104,7 +2104,7 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix120 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName119 : LocaleString).add(rtSuffix120);
+                                        text = (onlyName119 : LocaleString).add(rtSuffix120);
                                     case BossRushStatueUnlock(rtValue):
                                         var onlyName120 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix121: String;
@@ -2115,14 +2115,14 @@ class AspectSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix121 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName120 : LocaleString).add(rtSuffix121);
+                                        text = (onlyName120 : LocaleString).add(rtSuffix121);
                                 }
-                                untranslated = langT9.untranslated("{" + enumParam3 + "@TA}");
+                                untranslated = langT9.untranslated("{" + text + "@TA}");
                             } else {
                                 if (rtTier == "Survival") {
                                     var langT10 = Lang.t;
                                     var iiKind16 = ii.kind;
-                                    var enumParam3:String;
+                                    var text:String;
                                     switch (iiKind16) {
                                         case Weapon(rtValue):
                                             var onlyName121 = ii.getOnlyName(rtBatchNames);
@@ -2134,7 +2134,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix122 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName121 : LocaleString).add(rtSuffix122);
+                                            text = (onlyName121 : LocaleString).add(rtSuffix122);
                                         case Active(rtValue):
                                             var onlyName122 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix123: String;
@@ -2145,7 +2145,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix123 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName122 : LocaleString).add(rtSuffix123);
+                                            text = (onlyName122 : LocaleString).add(rtSuffix123);
                                         case Talisman(rtValue):
                                             var onlyName123 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix124: String;
@@ -2156,7 +2156,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix124 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName123 : LocaleString).add(rtSuffix124);
+                                            text = (onlyName123 : LocaleString).add(rtSuffix124);
                                         case BagItem(rtValue):
                                             var onlyName124 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix125: String;
@@ -2167,9 +2167,9 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix125 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName124 : LocaleString).add(rtSuffix125);
+                                            text = (onlyName124 : LocaleString).add(rtSuffix125);
                                         case __D_Passive:
-                                            enumParam3 = "";
+                                            text = "";
                                         case Consumable(rtValue):
                                             var onlyName125 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix126: String;
@@ -2180,7 +2180,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix126 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName125 : LocaleString).add(rtSuffix126);
+                                            text = (onlyName125 : LocaleString).add(rtSuffix126);
                                         case PreciousLoot(rtValue):
                                             var onlyName126 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix127: String;
@@ -2191,7 +2191,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix127 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName126 : LocaleString).add(rtSuffix127);
+                                            text = (onlyName126 : LocaleString).add(rtSuffix127);
                                         case Meta(rtValue):
                                             var onlyName127 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix128: String;
@@ -2202,7 +2202,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix128 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName127 : LocaleString).add(rtSuffix128);
+                                            text = (onlyName127 : LocaleString).add(rtSuffix128);
                                         case Perk(rtValue):
                                             var onlyName128 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix129: String;
@@ -2213,7 +2213,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix129 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName128 : LocaleString).add(rtSuffix129);
+                                            text = (onlyName128 : LocaleString).add(rtSuffix129);
                                         case Skin(rtValue):
                                             var onlyName129 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix130: String;
@@ -2224,7 +2224,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix130 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName129 : LocaleString).add(rtSuffix130);
+                                            text = (onlyName129 : LocaleString).add(rtSuffix130);
                                         case Head(rtValue):
                                             var onlyName130 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix131: String;
@@ -2235,7 +2235,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix131 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName130 : LocaleString).add(rtSuffix131);
+                                            text = (onlyName130 : LocaleString).add(rtSuffix131);
                                         case Aspect(rtValue):
                                             var onlyName131 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix132: String;
@@ -2246,7 +2246,7 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix132 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName131 : LocaleString).add(rtSuffix132);
+                                            text = (onlyName131 : LocaleString).add(rtSuffix132);
                                         case BossRushStatueUnlock(rtValue):
                                             var onlyName132 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix133: String;
@@ -2257,9 +2257,9 @@ class AspectSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix133 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName132 : LocaleString).add(rtSuffix133);
+                                            text = (onlyName132 : LocaleString).add(rtSuffix133);
                                     }
-                                    untranslated = langT10.untranslated("{" + enumParam3 + "@SU}");
+                                    untranslated = langT10.untranslated("{" + text + "@SU}");
                                 } else {
                                     var iiKind17 = ii.kind;
                                     switch (iiKind17) {

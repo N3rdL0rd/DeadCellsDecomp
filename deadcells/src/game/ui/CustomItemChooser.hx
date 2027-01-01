@@ -4619,7 +4619,7 @@ class CustomItemChooser extends Process {
     }
 
     public override function update(): Void {
-        var enumParam: String;
+        var kindId2: String;
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
         var nativeArray2: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
         var nativeArray3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
@@ -4669,49 +4669,49 @@ class CustomItemChooser extends Process {
             var isPressed: Bool = controller9.isPressed(14);
             if (isPressed) {
                 var userItemMeta: tool.ItemMetaManager = this.cg.user.itemMeta;
-                var enumParam2:String;
+                var kindId3:String;
                 var iiKind: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                 switch (iiKind) {
                     case Weapon(var554):
-                        enumParam2 = var554;
-                        enumParam = var554;
+                        kindId3 = var554;
+                        kindId2 = var554;
                     case Active(var555):
-                        enumParam2 = var555;
-                        enumParam = var555;
+                        kindId3 = var555;
+                        kindId2 = var555;
                     case Talisman(var556):
-                        enumParam2 = var556;
-                        enumParam = var556;
+                        kindId3 = var556;
+                        kindId2 = var556;
                     case BagItem(var557):
-                        enumParam2 = var557;
-                        enumParam = var557;
+                        kindId3 = var557;
+                        kindId2 = var557;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(var559):
-                        enumParam2 = var559;
-                        enumParam = var559;
+                        kindId3 = var559;
+                        kindId2 = var559;
                     case PreciousLoot(var560):
-                        enumParam2 = var560;
-                        enumParam = var560;
+                        kindId3 = var560;
+                        kindId2 = var560;
                     case Meta(var561):
-                        enumParam2 = var561;
-                        enumParam = var561;
+                        kindId3 = var561;
+                        kindId2 = var561;
                     case Perk(var562):
-                        enumParam2 = var562;
-                        enumParam = var562;
+                        kindId3 = var562;
+                        kindId2 = var562;
                     case Skin(var563):
-                        enumParam2 = var563;
-                        enumParam = var563;
+                        kindId3 = var563;
+                        kindId2 = var563;
                     case Head(var564):
-                        enumParam2 = var564;
-                        enumParam = var564;
+                        kindId3 = var564;
+                        kindId2 = var564;
                     case Aspect(var565):
-                        enumParam2 = var565;
-                        enumParam = var565;
+                        kindId3 = var565;
+                        kindId2 = var565;
                     case BossRushStatueUnlock(var566):
-                        enumParam2 = var566;
-                        enumParam = var566;
+                        kindId3 = var566;
+                        kindId2 = var566;
                 }
-                if (!userItemMeta.hasUnlockedItem(enumParam2)) {
+                if (!userItemMeta.hasUnlockedItem(kindId3)) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
@@ -4722,33 +4722,33 @@ class CustomItemChooser extends Process {
                             var kind2: tool.InventItemKind = ii2.kind;
                             switch (kind2) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii2._itemData = dataItem.byId.get(enumParam);
+                            ii2._itemData = dataItem.byId.get(kindId2);
                         }
                         var itemData = ii2._itemData;
                         if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
@@ -4766,33 +4766,33 @@ class CustomItemChooser extends Process {
                                 var kind3: tool.InventItemKind = ii3.kind;
                                 switch (kind3) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                ii3._itemData = dataItem2.byId.get(enumParam);
+                                ii3._itemData = dataItem2.byId.get(kindId2);
                             }
                             var itemData2 = ii3._itemData;
                             if (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) {
@@ -4814,33 +4814,33 @@ class CustomItemChooser extends Process {
                                 var kind4: tool.InventItemKind = curSkillSelectedIi.kind;
                                 switch (kind4) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                curSkillSelectedIi._itemData = dataItem3.byId.get(enumParam);
+                                curSkillSelectedIi._itemData = dataItem3.byId.get(kindId2);
                             }
                             var itemData3 = curSkillSelectedIi._itemData;
                             flag = (itemData3.group == Data.Item_group.Melee || itemData3.group == Data.Item_group.Ranged || itemData3.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
@@ -4877,33 +4877,33 @@ class CustomItemChooser extends Process {
                                     var kind5: tool.InventItemKind = curSkillSelectedIi2.kind;
                                     switch (kind5) {
                                         case Weapon(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Active(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Talisman(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case BagItem(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case __D_Passive:
-                                            enumParam = null;
+                                            kindId2 = null;
                                         case Consumable(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case PreciousLoot(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Meta(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Perk(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Skin(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Head(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Aspect(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case BossRushStatueUnlock(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                     }
-                                    curSkillSelectedIi2._itemData = dataItem4.byId.get(enumParam);
+                                    curSkillSelectedIi2._itemData = dataItem4.byId.get(kindId2);
                                 }
                                 var itemData4 = curSkillSelectedIi2._itemData;
                                 flag2 = (itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
@@ -4940,33 +4940,33 @@ class CustomItemChooser extends Process {
                                         var kind6: tool.InventItemKind = curSkillSelectedIi3.kind;
                                         switch (kind6) {
                                             case Weapon(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Active(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Talisman(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case BagItem(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case __D_Passive:
-                                                enumParam = null;
+                                                kindId2 = null;
                                             case Consumable(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case PreciousLoot(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Meta(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Perk(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Skin(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Head(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Aspect(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case BossRushStatueUnlock(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                         }
-                                        curSkillSelectedIi3._itemData = dataItem5.byId.get(enumParam);
+                                        curSkillSelectedIi3._itemData = dataItem5.byId.get(kindId2);
                                     }
                                     var itemData5 = curSkillSelectedIi3._itemData;
                                     flag3 = (itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
@@ -5024,133 +5024,133 @@ class CustomItemChooser extends Process {
                             var iiKind2: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind2) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedLeftWeapon = { id: enumParam, forgeLevel: upgradeLevel };
+                            this.cg.cgData.forcedLeftWeapon = { id: kindId2, forgeLevel: upgradeLevel };
                         }
                         if (this.curSkillSelected == this.rWeapon) {
                             var iiKind3: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind3) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel2: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedRightWeapon = { id: enumParam, forgeLevel: upgradeLevel2 };
+                            this.cg.cgData.forcedRightWeapon = { id: kindId2, forgeLevel: upgradeLevel2 };
                         }
                         if (this.curSkillSelected == this.lSkill) {
                             var iiKind4: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind4) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel3: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedLeftSkill = { id: enumParam, forgeLevel: upgradeLevel3 };
+                            this.cg.cgData.forcedLeftSkill = { id: kindId2, forgeLevel: upgradeLevel3 };
                         }
                         if (this.curSkillSelected == this.rSkill) {
                             var iiKind5: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind5) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel4: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedRightSkill = { id: enumParam, forgeLevel: upgradeLevel4 };
+                            this.cg.cgData.forcedRightSkill = { id: kindId2, forgeLevel: upgradeLevel4 };
                         }
                         var ii4: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                         if (ii4._itemData == null) {
@@ -5158,33 +5158,33 @@ class CustomItemChooser extends Process {
                             var kind7: tool.InventItemKind = ii4.kind;
                             switch (kind7) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii4._itemData = dataItem6.byId.get(enumParam);
+                            ii4._itemData = dataItem6.byId.get(kindId2);
                         }
                         var itemData6 = ii4._itemData;
                         if ((itemData6.group == Data.Item_group.Melee || itemData6.group == Data.Item_group.Ranged || itemData6.group == Data.Item_group.Shield) && (ii4.hasTag("DualWeaponBase") || ii4.hasTag("DualWeaponOffhand"))) {
@@ -5201,33 +5201,33 @@ class CustomItemChooser extends Process {
                                 var kind8: tool.InventItemKind = ii6.kind;
                                 switch (kind8) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                ii6._itemData = dataItem7.byId.get(enumParam);
+                                ii6._itemData = dataItem7.byId.get(kindId2);
                             }
                             var clone2: tool.InventItem = ii5.clone(false, ii6._itemData.commonProps.itemId.toString());
                             lWeapon.useItem(clone2);
@@ -5235,67 +5235,67 @@ class CustomItemChooser extends Process {
                                 var kind9: tool.InventItemKind = clone2.kind;
                                 switch (kind9) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
                                 var upgradeLevel5: Int = clone2.getUpgradeLevel();
-                                this.cg.cgData.forcedLeftWeapon = { id: enumParam, forgeLevel: upgradeLevel5 };
+                                this.cg.cgData.forcedLeftWeapon = { id: kindId2, forgeLevel: upgradeLevel5 };
                             }
                             if (lWeapon == this.rWeapon) {
                                 var kind10: tool.InventItemKind = clone2.kind;
                                 switch (kind10) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
                                 var upgradeLevel6: Int = clone2.getUpgradeLevel();
-                                this.cg.cgData.forcedRightWeapon = { id: enumParam, forgeLevel: upgradeLevel6 };
+                                this.cg.cgData.forcedRightWeapon = { id: kindId2, forgeLevel: upgradeLevel6 };
                             }
                         }
                         this.curSkillSelected = null;
@@ -5396,49 +5396,49 @@ class CustomItemChooser extends Process {
             var isPressed7: Bool = controller14.isPressed(14);
             if (isPressed7) {
                 var userItemMeta2: tool.ItemMetaManager = this.cg.user.itemMeta;
-                var enumParam2:String;
+                var kindId3:String;
                 var iiKind6: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                 switch (iiKind6) {
                     case Weapon(var2425):
-                        enumParam2 = var2425;
-                        enumParam = var2425;
+                        kindId3 = var2425;
+                        kindId2 = var2425;
                     case Active(var2426):
-                        enumParam2 = var2426;
-                        enumParam = var2426;
+                        kindId3 = var2426;
+                        kindId2 = var2426;
                     case Talisman(var2427):
-                        enumParam2 = var2427;
-                        enumParam = var2427;
+                        kindId3 = var2427;
+                        kindId2 = var2427;
                     case BagItem(var2428):
-                        enumParam2 = var2428;
-                        enumParam = var2428;
+                        kindId3 = var2428;
+                        kindId2 = var2428;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(var2430):
-                        enumParam2 = var2430;
-                        enumParam = var2430;
+                        kindId3 = var2430;
+                        kindId2 = var2430;
                     case PreciousLoot(var2431):
-                        enumParam2 = var2431;
-                        enumParam = var2431;
+                        kindId3 = var2431;
+                        kindId2 = var2431;
                     case Meta(var2432):
-                        enumParam2 = var2432;
-                        enumParam = var2432;
+                        kindId3 = var2432;
+                        kindId2 = var2432;
                     case Perk(var2433):
-                        enumParam2 = var2433;
-                        enumParam = var2433;
+                        kindId3 = var2433;
+                        kindId2 = var2433;
                     case Skin(var2434):
-                        enumParam2 = var2434;
-                        enumParam = var2434;
+                        kindId3 = var2434;
+                        kindId2 = var2434;
                     case Head(var2435):
-                        enumParam2 = var2435;
-                        enumParam = var2435;
+                        kindId3 = var2435;
+                        kindId2 = var2435;
                     case Aspect(var2436):
-                        enumParam2 = var2436;
-                        enumParam = var2436;
+                        kindId3 = var2436;
+                        kindId2 = var2436;
                     case BossRushStatueUnlock(var2437):
-                        enumParam2 = var2437;
-                        enumParam = var2437;
+                        kindId3 = var2437;
+                        kindId2 = var2437;
                 }
-                if (!userItemMeta2.hasUnlockedItem(enumParam2)) {
+                if (!userItemMeta2.hasUnlockedItem(kindId3)) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
@@ -5449,33 +5449,33 @@ class CustomItemChooser extends Process {
                             var kind11: tool.InventItemKind = ii7.kind;
                             switch (kind11) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii7._itemData = dataItem8.byId.get(enumParam);
+                            ii7._itemData = dataItem8.byId.get(kindId2);
                         }
                         var itemData7 = ii7._itemData;
                         if (itemData7.group == Data.Item_group.Melee || itemData7.group == Data.Item_group.Ranged || itemData7.group == Data.Item_group.Shield) {
@@ -5493,33 +5493,33 @@ class CustomItemChooser extends Process {
                                 var kind12: tool.InventItemKind = ii8.kind;
                                 switch (kind12) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                ii8._itemData = dataItem9.byId.get(enumParam);
+                                ii8._itemData = dataItem9.byId.get(kindId2);
                             }
                             var itemData8 = ii8._itemData;
                             if (itemData8.group == Data.Item_group.DeployedTrap || itemData8.group == Data.Item_group.Grenade || itemData8.group == Data.Item_group.SideKick || itemData8.group == Data.Item_group.Power) {
@@ -5541,33 +5541,33 @@ class CustomItemChooser extends Process {
                                 var kind13: tool.InventItemKind = curSkillSelectedIi4.kind;
                                 switch (kind13) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                curSkillSelectedIi4._itemData = dataItem10.byId.get(enumParam);
+                                curSkillSelectedIi4._itemData = dataItem10.byId.get(kindId2);
                             }
                             var itemData9 = curSkillSelectedIi4._itemData;
                             flag4 = (itemData9.group == Data.Item_group.Melee || itemData9.group == Data.Item_group.Ranged || itemData9.group == Data.Item_group.Shield) && (curSkillSelectedIi4.hasTag("DualWeaponBase") || curSkillSelectedIi4.hasTag("DualWeaponOffhand"));
@@ -5604,33 +5604,33 @@ class CustomItemChooser extends Process {
                                     var kind14: tool.InventItemKind = curSkillSelectedIi5.kind;
                                     switch (kind14) {
                                         case Weapon(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Active(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Talisman(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case BagItem(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case __D_Passive:
-                                            enumParam = null;
+                                            kindId2 = null;
                                         case Consumable(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case PreciousLoot(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Meta(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Perk(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Skin(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Head(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case Aspect(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                         case BossRushStatueUnlock(id):
-                                            enumParam = id;
+                                            kindId2 = id;
                                     }
-                                    curSkillSelectedIi5._itemData = dataItem11.byId.get(enumParam);
+                                    curSkillSelectedIi5._itemData = dataItem11.byId.get(kindId2);
                                 }
                                 var itemData10 = curSkillSelectedIi5._itemData;
                                 flag5 = (itemData10.group == Data.Item_group.Melee || itemData10.group == Data.Item_group.Ranged || itemData10.group == Data.Item_group.Shield) && (curSkillSelectedIi5.hasTag("DualWeaponBase") || curSkillSelectedIi5.hasTag("DualWeaponOffhand"));
@@ -5667,33 +5667,33 @@ class CustomItemChooser extends Process {
                                         var kind15: tool.InventItemKind = curSkillSelectedIi6.kind;
                                         switch (kind15) {
                                             case Weapon(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Active(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Talisman(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case BagItem(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case __D_Passive:
-                                                enumParam = null;
+                                                kindId2 = null;
                                             case Consumable(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case PreciousLoot(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Meta(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Perk(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Skin(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Head(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case Aspect(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                             case BossRushStatueUnlock(id):
-                                                enumParam = id;
+                                                kindId2 = id;
                                         }
-                                        curSkillSelectedIi6._itemData = dataItem12.byId.get(enumParam);
+                                        curSkillSelectedIi6._itemData = dataItem12.byId.get(kindId2);
                                     }
                                     var itemData11 = curSkillSelectedIi6._itemData;
                                     flag6 = (itemData11.group == Data.Item_group.Melee || itemData11.group == Data.Item_group.Ranged || itemData11.group == Data.Item_group.Shield) && (curSkillSelectedIi6.hasTag("DualWeaponBase") || curSkillSelectedIi6.hasTag("DualWeaponOffhand"));
@@ -5751,133 +5751,133 @@ class CustomItemChooser extends Process {
                             var iiKind7: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind7) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel7: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedLeftWeapon = { id: enumParam, forgeLevel: upgradeLevel7 };
+                            this.cg.cgData.forcedLeftWeapon = { id: kindId2, forgeLevel: upgradeLevel7 };
                         }
                         if (this.curSkillSelected == this.rWeapon) {
                             var iiKind8: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind8) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel8: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedRightWeapon = { id: enumParam, forgeLevel: upgradeLevel8 };
+                            this.cg.cgData.forcedRightWeapon = { id: kindId2, forgeLevel: upgradeLevel8 };
                         }
                         if (this.curSkillSelected == this.lSkill) {
                             var iiKind9: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind9) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel9: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedLeftSkill = { id: enumParam, forgeLevel: upgradeLevel9 };
+                            this.cg.cgData.forcedLeftSkill = { id: kindId2, forgeLevel: upgradeLevel9 };
                         }
                         if (this.curSkillSelected == this.rSkill) {
                             var iiKind10: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
                             switch (iiKind10) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
                             var upgradeLevel10: Int = this.getItemAt(this.curX, this.curY).ii.getUpgradeLevel();
-                            this.cg.cgData.forcedRightSkill = { id: enumParam, forgeLevel: upgradeLevel10 };
+                            this.cg.cgData.forcedRightSkill = { id: kindId2, forgeLevel: upgradeLevel10 };
                         }
                         var ii9: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                         if (ii9._itemData == null) {
@@ -5885,33 +5885,33 @@ class CustomItemChooser extends Process {
                             var kind16: tool.InventItemKind = ii9.kind;
                             switch (kind16) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii9._itemData = dataItem13.byId.get(enumParam);
+                            ii9._itemData = dataItem13.byId.get(kindId2);
                         }
                         var itemData12 = ii9._itemData;
                         if ((itemData12.group == Data.Item_group.Melee || itemData12.group == Data.Item_group.Ranged || itemData12.group == Data.Item_group.Shield) && (ii9.hasTag("DualWeaponBase") || ii9.hasTag("DualWeaponOffhand"))) {
@@ -5928,33 +5928,33 @@ class CustomItemChooser extends Process {
                                 var kind17: tool.InventItemKind = ii11.kind;
                                 switch (kind17) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
-                                ii11._itemData = dataItem14.byId.get(enumParam);
+                                ii11._itemData = dataItem14.byId.get(kindId2);
                             }
                             var clone3: tool.InventItem = ii10.clone(false, ii11._itemData.commonProps.itemId.toString());
                             lWeapon2.useItem(clone3);
@@ -5962,67 +5962,67 @@ class CustomItemChooser extends Process {
                                 var kind18: tool.InventItemKind = clone3.kind;
                                 switch (kind18) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
                                 var upgradeLevel11: Int = clone3.getUpgradeLevel();
-                                this.cg.cgData.forcedLeftWeapon = { id: enumParam, forgeLevel: upgradeLevel11 };
+                                this.cg.cgData.forcedLeftWeapon = { id: kindId2, forgeLevel: upgradeLevel11 };
                             }
                             if (lWeapon2 == this.rWeapon) {
                                 var kind19: tool.InventItemKind = clone3.kind;
                                 switch (kind19) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId2 = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId2 = id;
                                 }
                                 var upgradeLevel12: Int = clone3.getUpgradeLevel();
-                                this.cg.cgData.forcedRightWeapon = { id: enumParam, forgeLevel: upgradeLevel12 };
+                                this.cg.cgData.forcedRightWeapon = { id: kindId2, forgeLevel: upgradeLevel12 };
                             }
                         }
                         this.curSkillSelected = null;

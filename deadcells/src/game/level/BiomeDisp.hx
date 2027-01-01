@@ -325,7 +325,7 @@ class BiomeDisp extends LevelDisp {
         var item: Data.Item;
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
-        var enumParam: String;
+        var kindId: String;
         var onlySkin: Bool = sr.rTemplate == "SkinningRoom";
         if (onlySkin) {
             var items: Array<Data.Item> = ([] : Array<Data.Item>);
@@ -333,16 +333,16 @@ class BiomeDisp extends LevelDisp {
                 var fromItem: tool.InventItem = tool.InventItem.fromItem(item3.id.toString(), null);
                 if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    enumParam = fromItem.getKindId();
-                    itemData = dataItem.byId.get(enumParam);
+                    kindId = fromItem.getKindId();
+                    itemData = dataItem.byId.get(kindId);
                     fromItem._itemData = itemData;
                 }
                 var flag: Bool;
                 if (fromItem._itemData.group == Data.Item_group.Skin && !fromItem.hasTag("NotRealItem")) {
                     var dlc2: String = item3.dlcId.toString();
-                    enumParam = dlc2;
+                    kindId = dlc2;
                     if (dlc2 != null) {
-                        enumParam = dlc2;
+                        kindId = dlc2;
                         var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
                         if (tool.DLC.installMaskCacheDirty) {
                             var installMask: Int = 0;
@@ -388,15 +388,15 @@ class BiomeDisp extends LevelDisp {
             for (item5 in Cdb.getAllItemsInGame(true)) {
                 if (item5._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    enumParam = item5.getKindId();
-                    itemData = dataItem2.byId.get(enumParam);
+                    kindId = item5.getKindId();
+                    itemData = dataItem2.byId.get(kindId);
                     item5._itemData = itemData;
                 }
                 var dlc3: String = item5._itemData.dlcId.toString();
-                enumParam = dlc3;
+                kindId = dlc3;
                 var flag2: Bool;
                 if (dlc3 != null) {
-                    enumParam = dlc3;
+                    kindId = dlc3;
                     var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                     if (tool.DLC.installMaskCacheDirty) {
                         var installMask2: Int = 0;
@@ -431,8 +431,8 @@ class BiomeDisp extends LevelDisp {
             }
             list = ([] : Array<String>);
             for (inventItem in inventItems) {
-                enumParam = inventItem.getKindId();
-                list.push(enumParam);
+                kindId = inventItem.getKindId();
+                list.push(kindId);
             }
             itemsNeeded = list;
         }

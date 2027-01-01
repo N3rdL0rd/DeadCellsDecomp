@@ -555,7 +555,7 @@ class UpgradeShrine extends en.Interactive {
             new TierItemFoundScoring(by, this, this.item, this.icon.x, this.icon.y, null);
         } else {
             kindId = this.item.getKindId();
-            var enumParam2: String = "TwitchAnyUp";
+            var text2: String = "TwitchAnyUp";
             if (kindId == "TwitchAnyUp"
                 || this.item.getKindId() == "TwitchBTUp"
                 || this.item.getKindId() == "TwitchBSUp"

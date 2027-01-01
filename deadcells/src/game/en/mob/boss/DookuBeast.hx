@@ -592,7 +592,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var enumParam: String;
+        var kindId: String;
         var itemData: Data.Item;
         var kind: tool.InventItemKind;
         if (this._level.game.isBossRush()) {
@@ -607,77 +607,77 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var itemKind: tool.InventItemKind = item.kind;
                         switch (itemKind) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId = id;
                         }
-                        item._itemData = dataItem.byId.get(enumParam);
+                        item._itemData = dataItem.byId.get(kindId);
                     }
                     itemData = (item._itemData);
                     if (itemData.group == Data.Item_group.Meta) {
-                        enumParam = "BossRune1";
+                        kindId = "BossRune1";
                         if (itemData.id != Data.ItemKind.BossRune1) {
-                            enumParam = "BossRune2";
+                            kindId = "BossRune2";
                             if (itemData.id != Data.ItemKind.BossRune2) {
-                                enumParam = "BossRune3";
+                                kindId = "BossRune3";
                                 if (itemData.id != Data.ItemKind.BossRune3) {
-                                    enumParam = "BossRune4";
+                                    kindId = "BossRune4";
                                     if (itemData.id != Data.ItemKind.BossRune4) {
-                                        enumParam = "BossRune5";
+                                        kindId = "BossRune5";
                                         if (itemData.id == Data.ItemKind.BossRune5) {
                                             if (!isTrainingOrBossRush) {
                                                 kind = item.kind;
                                                 switch (kind) {
                                                     case Weapon(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Active(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Talisman(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case BagItem(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case __D_Passive:
-                                                        enumParam = null;
+                                                        kindId = null;
                                                     case Consumable(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case PreciousLoot(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Meta(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Perk(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Skin(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Head(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case Aspect(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                     case BossRushStatueUnlock(id):
-                                                        enumParam = id;
+                                                        kindId = id;
                                                 }
-                                                Main.ME.user.deathItem = cast enumParam;
+                                                Main.ME.user.deathItem = cast kindId;
                                             }
                                             this.loots.remove(loot);
                                             break;
@@ -687,33 +687,33 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             kind = item.kind;
                                             switch (kind) {
                                                 case Weapon(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Active(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Talisman(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case BagItem(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    kindId = null;
                                                 case Consumable(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case PreciousLoot(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Meta(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Perk(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Skin(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Head(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case Aspect(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                                 case BossRushStatueUnlock(id):
-                                                    enumParam = id;
+                                                    kindId = id;
                                             }
-                                            Main.ME.user.deathItem = cast enumParam;
+                                            Main.ME.user.deathItem = cast kindId;
                                         }
                                         this.loots.remove(loot);
                                         break;
@@ -723,33 +723,33 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         kind = item.kind;
                                         switch (kind) {
                                             case Weapon(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Active(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Talisman(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case BagItem(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case __D_Passive:
-                                                enumParam = null;
+                                                kindId = null;
                                             case Consumable(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case PreciousLoot(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Meta(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Perk(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Skin(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Head(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case Aspect(id):
-                                                enumParam = id;
+                                                kindId = id;
                                             case BossRushStatueUnlock(id):
-                                                enumParam = id;
+                                                kindId = id;
                                         }
-                                        Main.ME.user.deathItem = cast enumParam;
+                                        Main.ME.user.deathItem = cast kindId;
                                     }
                                     this.loots.remove(loot);
                                     break;
@@ -759,33 +759,33 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     kind = item.kind;
                                     switch (kind) {
                                         case Weapon(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Active(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Talisman(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case BagItem(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case __D_Passive:
-                                            enumParam = null;
+                                            kindId = null;
                                         case Consumable(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case PreciousLoot(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Meta(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Perk(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Skin(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Head(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case Aspect(id):
-                                            enumParam = id;
+                                            kindId = id;
                                         case BossRushStatueUnlock(id):
-                                            enumParam = id;
+                                            kindId = id;
                                     }
-                                    Main.ME.user.deathItem = cast enumParam;
+                                    Main.ME.user.deathItem = cast kindId;
                                 }
                                 this.loots.remove(loot);
                                 break;
@@ -795,33 +795,33 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 kind = item.kind;
                                 switch (kind) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        kindId = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        kindId = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        kindId = id;
                                 }
-                                Main.ME.user.deathItem = cast enumParam;
+                                Main.ME.user.deathItem = cast kindId;
                             }
                             this.loots.remove(loot);
                             break;

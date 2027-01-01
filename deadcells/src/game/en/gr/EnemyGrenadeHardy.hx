@@ -48,7 +48,7 @@ class EnemyGrenadeHardy extends en.Grenade {
             tool.atk.AttackUtils.createFromMobAndHit(this.tHardy, this.skillInf.power, null, hero);
         } else {
             kindId = item.getKindId();
-            var enumParam2: String = "ParryBlade";
+            var text: String = "ParryBlade";
             if (kindId == "ParryBlade") {
                 var tier: Int = hero.getRelevantTierFor(item);
                 tHardy2 = this.tHardy;

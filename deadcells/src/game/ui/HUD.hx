@@ -944,7 +944,7 @@ class HUD extends Process {
     }
 
     public function initItems(hero: en.Hero): Void {
-        var enumParam: String;
+        var kindId2: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var kind6: tool.InventItemKind;
@@ -1008,7 +1008,7 @@ class HUD extends Process {
         this.goldCombo.setValue(heroGoldCombo, false);
         this.debtCount.setValue(this.game.data.debt, false);
         var mapId: String = this.game.curLevel.map.id;
-        var enumParam2: String;
+        var kindId3: String;
         if (mapId == "Bank" && this.game.data.debt > 0) {
             this.setDebtCountVisibility();
         }
@@ -1037,33 +1037,33 @@ class HUD extends Process {
                 var kind3: tool.InventItemKind = item.kind;
                 switch (kind3) {
                     case Weapon(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Active(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Talisman(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BagItem(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Meta(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Perk(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Skin(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Head(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Aspect(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                 }
-                flag = enumParam2 == "QuarterUp";
+                flag = kindId3 == "QuarterUp";
             } else {
                 flag = true;
             }
@@ -1071,45 +1071,45 @@ class HUD extends Process {
                 var kind4: tool.InventItemKind = item.kind;
                 switch (kind4) {
                     case Weapon(var204):
-                        enumParam = var204;
-                        enumParam2 = var204;
+                        kindId2 = var204;
+                        kindId3 = var204;
                     case Active(var205):
-                        enumParam = var205;
-                        enumParam2 = var205;
+                        kindId2 = var205;
+                        kindId3 = var205;
                     case Talisman(var206):
-                        enumParam = var206;
-                        enumParam2 = var206;
+                        kindId2 = var206;
+                        kindId3 = var206;
                     case BagItem(var207):
-                        enumParam = var207;
-                        enumParam2 = var207;
+                        kindId2 = var207;
+                        kindId3 = var207;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(var209):
-                        enumParam = var209;
-                        enumParam2 = var209;
+                        kindId2 = var209;
+                        kindId3 = var209;
                     case PreciousLoot(var210):
-                        enumParam = var210;
-                        enumParam2 = var210;
+                        kindId2 = var210;
+                        kindId3 = var210;
                     case Meta(var211):
-                        enumParam = var211;
-                        enumParam2 = var211;
+                        kindId2 = var211;
+                        kindId3 = var211;
                     case Perk(var212):
-                        enumParam = var212;
-                        enumParam2 = var212;
+                        kindId2 = var212;
+                        kindId3 = var212;
                     case Skin(var213):
-                        enumParam = var213;
-                        enumParam2 = var213;
+                        kindId2 = var213;
+                        kindId3 = var213;
                     case Head(var214):
-                        enumParam = var214;
-                        enumParam2 = var214;
+                        kindId2 = var214;
+                        kindId3 = var214;
                     case Aspect(var215):
-                        enumParam = var215;
-                        enumParam2 = var215;
+                        kindId2 = var215;
+                        kindId3 = var215;
                     case BossRushStatueUnlock(var216):
-                        enumParam = var216;
-                        enumParam2 = var216;
+                        kindId2 = var216;
+                        kindId3 = var216;
                 }
-                Icon.createItemIcon(enumParam2, this.keyStock);
+                Icon.createItemIcon(kindId3, this.keyStock);
             }
         }
         this.perkStock.removeChildren();
@@ -1119,121 +1119,121 @@ class HUD extends Process {
                 kind5 = item2.kind;
                 switch (kind5) {
                     case Weapon(var231):
-                        enumParam = var231;
-                        enumParam2 = var231;
+                        kindId2 = var231;
+                        kindId3 = var231;
                     case Active(var232):
-                        enumParam = var232;
-                        enumParam2 = var232;
+                        kindId2 = var232;
+                        kindId3 = var232;
                     case Talisman(var233):
-                        enumParam = var233;
-                        enumParam2 = var233;
+                        kindId2 = var233;
+                        kindId3 = var233;
                     case BagItem(var234):
-                        enumParam = var234;
-                        enumParam2 = var234;
+                        kindId2 = var234;
+                        kindId3 = var234;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(var236):
-                        enumParam = var236;
-                        enumParam2 = var236;
+                        kindId2 = var236;
+                        kindId3 = var236;
                     case PreciousLoot(var237):
-                        enumParam = var237;
-                        enumParam2 = var237;
+                        kindId2 = var237;
+                        kindId3 = var237;
                     case Meta(var238):
-                        enumParam = var238;
-                        enumParam2 = var238;
+                        kindId2 = var238;
+                        kindId3 = var238;
                     case Perk(var239):
-                        enumParam = var239;
-                        enumParam2 = var239;
+                        kindId2 = var239;
+                        kindId3 = var239;
                     case Skin(var240):
-                        enumParam = var240;
-                        enumParam2 = var240;
+                        kindId2 = var240;
+                        kindId3 = var240;
                     case Head(var241):
-                        enumParam = var241;
-                        enumParam2 = var241;
+                        kindId2 = var241;
+                        kindId3 = var241;
                     case Aspect(var242):
-                        enumParam = var242;
-                        enumParam2 = var242;
+                        kindId2 = var242;
+                        kindId3 = var242;
                     case BossRushStatueUnlock(var243):
-                        enumParam = var243;
-                        enumParam2 = var243;
+                        kindId2 = var243;
+                        kindId3 = var243;
                 }
-                item2._itemData = dataItem.byId.get(enumParam2);
+                item2._itemData = dataItem.byId.get(kindId3);
             }
             if (item2._itemData.group == Data.Item_group.Perk) {
                 kind6 = item2.kind;
                 switch (kind6) {
                     case Weapon(var251):
-                        enumParam = var251;
-                        enumParam2 = var251;
+                        kindId2 = var251;
+                        kindId3 = var251;
                     case Active(var252):
-                        enumParam = var252;
-                        enumParam2 = var252;
+                        kindId2 = var252;
+                        kindId3 = var252;
                     case Talisman(var253):
-                        enumParam = var253;
-                        enumParam2 = var253;
+                        kindId2 = var253;
+                        kindId3 = var253;
                     case BagItem(var254):
-                        enumParam = var254;
-                        enumParam2 = var254;
+                        kindId2 = var254;
+                        kindId3 = var254;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(var256):
-                        enumParam = var256;
-                        enumParam2 = var256;
+                        kindId2 = var256;
+                        kindId3 = var256;
                     case PreciousLoot(var257):
-                        enumParam = var257;
-                        enumParam2 = var257;
+                        kindId2 = var257;
+                        kindId3 = var257;
                     case Meta(var258):
-                        enumParam = var258;
-                        enumParam2 = var258;
+                        kindId2 = var258;
+                        kindId3 = var258;
                     case Perk(var259):
-                        enumParam = var259;
-                        enumParam2 = var259;
+                        kindId2 = var259;
+                        kindId3 = var259;
                     case Skin(var260):
-                        enumParam = var260;
-                        enumParam2 = var260;
+                        kindId2 = var260;
+                        kindId3 = var260;
                     case Head(var261):
-                        enumParam = var261;
-                        enumParam2 = var261;
+                        kindId2 = var261;
+                        kindId3 = var261;
                     case Aspect(var262):
-                        enumParam = var262;
-                        enumParam2 = var262;
+                        kindId2 = var262;
+                        kindId3 = var262;
                     case BossRushStatueUnlock(var263):
-                        enumParam = var263;
-                        enumParam2 = var263;
+                        kindId2 = var263;
+                        kindId3 = var263;
                 }
-                createItemIcon = Icon.createItemIcon(enumParam2, this.perkStock);
+                createItemIcon = Icon.createItemIcon(kindId3, this.perkStock);
                 var hasPerkCooldownFor: Bool;
                 if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
                     kind2 = item2.kind;
                     switch (kind2) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId2 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId2 = id;
                     }
-                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, enumParam);
+                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, kindId2);
                 } else {
                     hasPerkCooldownFor = false;
                 }
@@ -1250,65 +1250,65 @@ class HUD extends Process {
                 kind7 = item3.kind;
                 switch (kind7) {
                     case Weapon(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Active(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Talisman(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BagItem(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Meta(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Perk(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Skin(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Head(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Aspect(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                 }
-                item3._itemData = dataItem2.byId.get(enumParam2);
+                item3._itemData = dataItem2.byId.get(kindId3);
             }
             if (item3._itemData.group == Data.Item_group.Aspect) {
                 kind8 = item3.kind;
                 switch (kind8) {
                     case Weapon(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Active(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Talisman(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BagItem(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam2 = null;
+                        kindId3 = null;
                     case Consumable(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Meta(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Perk(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Skin(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Head(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case Aspect(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam2 = id;
+                        kindId3 = id;
                 }
-                Icon.createItemIcon(enumParam2, this.aspectStock);
+                Icon.createItemIcon(kindId3, this.aspectStock);
             }
         }
         this.updateLifeSize(null);
@@ -1591,8 +1591,8 @@ class HUD extends Process {
             var inventoryItem2: tool.InventItem;
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var enumParam3: String;
-            var enumParam4: String;
+            var kindId2: String;
+            var kindId3: String;
             var kind9: tool.InventItemKind;
             var inventoryItem3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -1676,89 +1676,89 @@ class HUD extends Process {
                                 kind8 = inventoryItem2.kind;
                                 switch (kind8) {
                                     case Weapon(var238):
-                                        enumParam3 = var238;
-                                        enumParam4 = var238;
+                                        kindId2 = var238;
+                                        kindId3 = var238;
                                     case Active(var239):
-                                        enumParam3 = var239;
-                                        enumParam4 = var239;
+                                        kindId2 = var239;
+                                        kindId3 = var239;
                                     case Talisman(var240):
-                                        enumParam3 = var240;
-                                        enumParam4 = var240;
+                                        kindId2 = var240;
+                                        kindId3 = var240;
                                     case BagItem(var241):
-                                        enumParam3 = var241;
-                                        enumParam4 = var241;
+                                        kindId2 = var241;
+                                        kindId3 = var241;
                                     case __D_Passive:
-                                        enumParam4 = null;
+                                        kindId3 = null;
                                     case Consumable(var243):
-                                        enumParam3 = var243;
-                                        enumParam4 = var243;
+                                        kindId2 = var243;
+                                        kindId3 = var243;
                                     case PreciousLoot(var244):
-                                        enumParam3 = var244;
-                                        enumParam4 = var244;
+                                        kindId2 = var244;
+                                        kindId3 = var244;
                                     case Meta(var245):
-                                        enumParam3 = var245;
-                                        enumParam4 = var245;
+                                        kindId2 = var245;
+                                        kindId3 = var245;
                                     case Perk(var246):
-                                        enumParam3 = var246;
-                                        enumParam4 = var246;
+                                        kindId2 = var246;
+                                        kindId3 = var246;
                                     case Skin(var247):
-                                        enumParam3 = var247;
-                                        enumParam4 = var247;
+                                        kindId2 = var247;
+                                        kindId3 = var247;
                                     case Head(var248):
-                                        enumParam3 = var248;
-                                        enumParam4 = var248;
+                                        kindId2 = var248;
+                                        kindId3 = var248;
                                     case Aspect(var249):
-                                        enumParam3 = var249;
-                                        enumParam4 = var249;
+                                        kindId2 = var249;
+                                        kindId3 = var249;
                                     case BossRushStatueUnlock(var250):
-                                        enumParam3 = var250;
-                                        enumParam4 = var250;
+                                        kindId2 = var250;
+                                        kindId3 = var250;
                                 }
-                                inventoryItem2._itemData = dataItem.byId.get(enumParam4);
+                                inventoryItem2._itemData = dataItem.byId.get(kindId3);
                             }
                             if (inventoryItem2._itemData.group == Data.Item_group.Perk) {
                                 kind9 = inventoryItem2.kind;
                                 switch (kind9) {
                                     case Weapon(var258):
-                                        enumParam3 = var258;
-                                        enumParam4 = var258;
+                                        kindId2 = var258;
+                                        kindId3 = var258;
                                     case Active(var259):
-                                        enumParam3 = var259;
-                                        enumParam4 = var259;
+                                        kindId2 = var259;
+                                        kindId3 = var259;
                                     case Talisman(var260):
-                                        enumParam3 = var260;
-                                        enumParam4 = var260;
+                                        kindId2 = var260;
+                                        kindId3 = var260;
                                     case BagItem(var261):
-                                        enumParam3 = var261;
-                                        enumParam4 = var261;
+                                        kindId2 = var261;
+                                        kindId3 = var261;
                                     case __D_Passive:
-                                        enumParam4 = null;
+                                        kindId3 = null;
                                     case Consumable(var263):
-                                        enumParam3 = var263;
-                                        enumParam4 = var263;
+                                        kindId2 = var263;
+                                        kindId3 = var263;
                                     case PreciousLoot(var264):
-                                        enumParam3 = var264;
-                                        enumParam4 = var264;
+                                        kindId2 = var264;
+                                        kindId3 = var264;
                                     case Meta(var265):
-                                        enumParam3 = var265;
-                                        enumParam4 = var265;
+                                        kindId2 = var265;
+                                        kindId3 = var265;
                                     case Perk(var266):
-                                        enumParam3 = var266;
-                                        enumParam4 = var266;
+                                        kindId2 = var266;
+                                        kindId3 = var266;
                                     case Skin(var267):
-                                        enumParam3 = var267;
-                                        enumParam4 = var267;
+                                        kindId2 = var267;
+                                        kindId3 = var267;
                                     case Head(var268):
-                                        enumParam3 = var268;
-                                        enumParam4 = var268;
+                                        kindId2 = var268;
+                                        kindId3 = var268;
                                     case Aspect(var269):
-                                        enumParam3 = var269;
-                                        enumParam4 = var269;
+                                        kindId2 = var269;
+                                        kindId3 = var269;
                                     case BossRushStatueUnlock(var270):
-                                        enumParam3 = var270;
-                                        enumParam4 = var270;
+                                        kindId2 = var270;
+                                        kindId3 = var270;
                                 }
-                                var createItemIcon = Icon.createItemIcon(enumParam4, this.perkStock);
+                                var createItemIcon = Icon.createItemIcon(kindId3, this.perkStock);
                                 var hasPerkCooldownFor: Bool;
                                 hasPerkCooldownFor = this.game != null
                                     && this.game.hero != null

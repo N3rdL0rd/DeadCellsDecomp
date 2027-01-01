@@ -720,24 +720,24 @@ class LootGen {
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
             var spawnCond: ((tool.InventItem) -> Bool) = function(item: tool.InventItem): Bool {
                 var itemKind: tool.InventItemKind = item.kind;
-                var enumParam: String;
+                var kindId2: String;
                 switch (itemKind) {
-                    case Weapon(id): enumParam = id;
-                    case Active(id): enumParam = id;
-                    case Talisman(id): enumParam = id;
-                    case BagItem(id): enumParam = id;
-                    case __D_Passive: enumParam = null;
-                    case Consumable(id): enumParam = id;
-                    case PreciousLoot(id): enumParam = id;
-                    case Meta(id): enumParam = id;
-                    case Perk(id): enumParam = id;
-                    case Skin(id): enumParam = id;
-                    case Head(id): enumParam = id;
-                    case Aspect(id): enumParam = id;
-                    case BossRushStatueUnlock(id): enumParam = id;
-                    default: enumParam = "";
+                    case Weapon(id): kindId2 = id;
+                    case Active(id): kindId2 = id;
+                    case Talisman(id): kindId2 = id;
+                    case BagItem(id): kindId2 = id;
+                    case __D_Passive: kindId2 = null;
+                    case Consumable(id): kindId2 = id;
+                    case PreciousLoot(id): kindId2 = id;
+                    case Meta(id): kindId2 = id;
+                    case Perk(id): kindId2 = id;
+                    case Skin(id): kindId2 = id;
+                    case Head(id): kindId2 = id;
+                    case Aspect(id): kindId2 = id;
+                    case BossRushStatueUnlock(id): kindId2 = id;
+                    default: kindId2 = "";
                 }
-                return !pr.Game.ME.bossRush.isItemDisabled(enumParam);
+                return !pr.Game.ME.bossRush.isItemDisabled(kindId2);
             };
             var pool: tool.ItemPool = null;
             pool = switch (pr.Game.ME.bossRush.mainTier) {
@@ -1509,7 +1509,7 @@ class LootGen {
         this.initLegendayPool();
         this.initAllGems();
         var rooms: Array<Room> = ([] : Array<Room>);
-        var enumParam2: String;
+        var color2: String;
         for (room2 in this.rooms) {
             if(room2.rType=="Combat"||room2.rType=="Corridor")rooms.push(room2);
         }
@@ -2384,9 +2384,9 @@ class LootGen {
                         m.m.loots.push(LootType.InvItem(i));
                         existingScrollRooms.push(m.r);
                         var obj9: Dynamic = 'Added scroll ${Std.string(i)} on mob ${Std.string(m.m)} in ${Std.string(m.r)}';
-                        var noIcon:h2d.Tile=null;var enumParam2: Null<Int> = 16755370;
-                        if (enumParam2 == null) {
-                            enumParam2 = 16777215;
+                        var noIcon:h2d.Tile=null;var color2: Null<Int> = 16755370;
+                        if (color2 == null) {
+                            color2 = 16777215;
                         }
                         var lastLog10=level.LootGen.LAST_LOG;
                         if (i != null) {
@@ -2422,7 +2422,7 @@ class LootGen {
                         } else {
                             item8=noIcon;
                         }
-                        lastLog10.push({ icon: item8, str: Std.string(obj9), c: cast(enumParam2, Int) });
+                        lastLog10.push({ icon: item8, str: Std.string(obj9), c: cast(color2, Int) });
                         scrollMobsCount++;
                         return true;
                     };
@@ -2555,7 +2555,7 @@ class LootGen {
                             var item: tool.InventItem = null;
                             if (this.user != null) {
                                 var all:Array<Data.Item>=[];for(item9 in Data.item.all.castArray()){var flag5:Bool;if(item9.droppable&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item9.id.toString()))&&owner.user.itemMeta.hasUnlockedItem(item9.id.toString())&&(item9.group==Data.Item_group.Grenade||item9.group==Data.Item_group.Power||item9.group==Data.Item_group.DeployedTrap)){var roomLoots:Array<RoomLoot>=[];for(loot2 in room.loots){var flag6:Bool;switch(loot2){
-                                                case FreeItem(enumParam4375,enumParam4374,var2899,check):var kindId:String;switch(var2899.kind){
+                                                case FreeItem(cx8,cy8,var2899,check):var kindId:String;switch(var2899.kind){
                                                     case Weapon(id):
                                                         kindId = id;
                                                     case Active(id):
@@ -2583,7 +2583,7 @@ class LootGen {
                                                     case BossRushStatueUnlock(id):
                                                         kindId = id;
                                                 }
-                                                flag6 = kindId == item9.id.toString() && cx == enumParam4375;
+                                                flag6 = kindId == item9.id.toString() && cx == cx8;
                                                 default:
                                                     flag6 = false;
                                             }

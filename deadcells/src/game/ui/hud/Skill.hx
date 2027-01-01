@@ -71,7 +71,7 @@ class Skill extends h2d.Layers {
     public var tmpPoint: h2d.col.Point;
 
     public function new(act: Null<Int>, p: h2d.Object, ctrlBg: Bool = true, _showTierIcon: Bool = false) {
-        var enumParam: String;
+        var text2: String;
         var id2_2: String;
         var itemData: Data.Item;
         var tier12: String;
@@ -106,42 +106,42 @@ class Skill extends h2d.Layers {
                     var kind2: tool.InventItemKind = ii3.kind;
                     switch (kind2) {
                         case Weapon(var31):
-                            enumParam = var31;
+                            text2 = var31;
                             id2_2 = var31;
                         case Active(var81):
-                            enumParam = var81;
+                            text2 = var81;
                             id2_2 = var81;
                         case Talisman(var82):
-                            enumParam = var82;
+                            text2 = var82;
                             id2_2 = var82;
                         case BagItem(var83):
-                            enumParam = var83;
+                            text2 = var83;
                             id2_2 = var83;
                         case __D_Passive:
                             id2_2 = null;
                         case Consumable(var85):
-                            enumParam = var85;
+                            text2 = var85;
                             id2_2 = var85;
                         case PreciousLoot(var86):
-                            enumParam = var86;
+                            text2 = var86;
                             id2_2 = var86;
                         case Meta(var87):
-                            enumParam = var87;
+                            text2 = var87;
                             id2_2 = var87;
                         case Perk(var88):
-                            enumParam = var88;
+                            text2 = var88;
                             id2_2 = var88;
                         case Skin(var89):
-                            enumParam = var89;
+                            text2 = var89;
                             id2_2 = var89;
                         case Head(var90):
-                            enumParam = var90;
+                            text2 = var90;
                             id2_2 = var90;
                         case Aspect(var91):
-                            enumParam = var91;
+                            text2 = var91;
                             id2_2 = var91;
                         case BossRushStatueUnlock(var92):
-                            enumParam = var92;
+                            text2 = var92;
                             id2_2 = var92;
                     }
                     ii3._itemData = dataItem.byId.get(id2_2);
@@ -156,42 +156,42 @@ class Skill extends h2d.Layers {
                         kind3 = ii3.kind;
                         switch (kind3) {
                             case Weapon(var101):
-                                enumParam = var101;
+                                text2 = var101;
                                 id2_2 = var101;
                             case Active(var102):
-                                enumParam = var102;
+                                text2 = var102;
                                 id2_2 = var102;
                             case Talisman(var103):
-                                enumParam = var103;
+                                text2 = var103;
                                 id2_2 = var103;
                             case BagItem(var104):
-                                enumParam = var104;
+                                text2 = var104;
                                 id2_2 = var104;
                             case __D_Passive:
                                 id2_2 = null;
                             case Consumable(var106):
-                                enumParam = var106;
+                                text2 = var106;
                                 id2_2 = var106;
                             case PreciousLoot(var107):
-                                enumParam = var107;
+                                text2 = var107;
                                 id2_2 = var107;
                             case Meta(var108):
-                                enumParam = var108;
+                                text2 = var108;
                                 id2_2 = var108;
                             case Perk(var109):
-                                enumParam = var109;
+                                text2 = var109;
                                 id2_2 = var109;
                             case Skin(var110):
-                                enumParam = var110;
+                                text2 = var110;
                                 id2_2 = var110;
                             case Head(var111):
-                                enumParam = var111;
+                                text2 = var111;
                                 id2_2 = var111;
                             case Aspect(var112):
-                                enumParam = var112;
+                                text2 = var112;
                                 id2_2 = var112;
                             case BossRushStatueUnlock(var113):
-                                enumParam = var113;
+                                text2 = var113;
                                 id2_2 = var113;
                         }
                         ii3._itemData = dataItem2.byId.get(id2_2);
@@ -214,72 +214,72 @@ class Skill extends h2d.Layers {
                         kind4 = ii2.kind;
                         switch (kind4) {
                             case Weapon(id):
-                                enumParam = id;
+                                text2 = id;
                             case Active(id):
-                                enumParam = id;
+                                text2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                text2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                text2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                text2 = id;
                             case Head(id):
-                                enumParam = id;
+                                text2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text2 = id;
                         }
-                        ii2._itemData = dataItem3.byId.get(enumParam);
+                        ii2._itemData = dataItem3.byId.get(text2);
                     }
                     id2_2 = ii2._itemData.tier1Id.toString();
-                    enumParam = id3;
+                    text2 = id3;
                     if (id2_2 != id3) {
                         if (ii2._itemData == null) {
                             dataItem4 = Data.item;
                             kind5 = ii2.kind;
                             switch (kind5) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    text2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    text2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text2 = id;
                             }
-                            ii2._itemData = dataItem4.byId.get(enumParam);
+                            ii2._itemData = dataItem4.byId.get(text2);
                         }
                         id2_2 = ii2._itemData.tier2Id.toString();
-                        enumParam = id3;
+                        text2 = id3;
                         flag2 = id2_2 == id3;
                     } else {
                         flag2 = true;
@@ -553,7 +553,7 @@ class Skill extends h2d.Layers {
     }
 
     public function setBgColors(i: tool.InventItem, isInit: Bool = true): Void {
-        var enumParam: String;
+        var text2: String;
         var item: Data.Item;
         var newActiveTiers: Array<Data.Tier> = ([] : Array<Data.Tier>);
         var rtIterator8916Rows = Data.tier.all;
@@ -568,69 +568,69 @@ class Skill extends h2d.Layers {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (ii2.kind) {
                         case Weapon(id):
-                            enumParam = id;
+                            text2 = id;
                         case Active(id):
-                            enumParam = id;
+                            text2 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text2 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text2 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text2 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text2 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text2 = id;
                         case Meta(id):
-                            enumParam = id;
+                            text2 = id;
                         case Perk(id):
-                            enumParam = id;
+                            text2 = id;
                         case Skin(id):
-                            enumParam = id;
+                            text2 = id;
                         case Head(id):
-                            enumParam = id;
+                            text2 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text2 = id;
                     }
-                    ii2._itemData = dataItem.byId.get(enumParam);
+                    ii2._itemData = dataItem.byId.get(text2);
                 }
-                enumParam = tId;
+                text2 = tId;
                 if (ii2._itemData.tier1Id.toString() != tId) {
                     if (ii2._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (ii2.kind) {
                             case Weapon(id):
-                                enumParam = id;
+                                text2 = id;
                             case Active(id):
-                                enumParam = id;
+                                text2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                text2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                text2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                text2 = id;
                             case Head(id):
-                                enumParam = id;
+                                text2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text2 = id;
                         }
-                        ii2._itemData = dataItem2.byId.get(enumParam);
+                        ii2._itemData = dataItem2.byId.get(text2);
                     }
-                    enumParam = tId;
+                    text2 = tId;
                     flag = ii2._itemData.tier2Id.toString() == tId;
                 } else {
                     flag = true;
@@ -970,7 +970,7 @@ class Skill extends h2d.Layers {
         }
         var flag3:Bool;
         if (this.ii != null && this.icon != null) {
-                var kindId:String; var enumParam:String;
+                var kindId:String; var text2:String;
             kindId = i.getKindId();
                 var kindId2: String = this.ii.getKindId();
             flag3 = kindId != kindId2;
@@ -1169,7 +1169,7 @@ class Skill extends h2d.Layers {
                 this.removeTierIcon();
             }
         } else {
-                var kindId:String; var enumParam:String;
+                var kindId:String; var text2:String;
             kindId = i.getKindId();
             if (kindId == this.ii.getKindId()) {
                 this.setBgColors(i, false);

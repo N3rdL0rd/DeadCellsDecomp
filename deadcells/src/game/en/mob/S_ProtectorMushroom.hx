@@ -720,7 +720,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var flag: Bool;
         if (itemToRemove != null) {
             kindId = itemToRemove.getKindId();
-            var enumParam2: String = "SpawnFriendlyHardy";
+            var text2: String = "SpawnFriendlyHardy";
             flag = kindId == "SpawnFriendlyHardy" || itemToRemove.getKindId() == "ExplodeFriendlyHardy";
         } else {
             flag = false;

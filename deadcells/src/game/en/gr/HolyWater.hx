@@ -246,7 +246,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var text: String;
         var itemData: Data.Item;
         var props: Data.Item_props;
         var propsPower2: Float;
@@ -264,33 +264,33 @@ class HolyWater extends en.gr.GrenadeSkill {
             var kind5: tool.InventItemKind = item4.kind;
             switch (kind5) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item4._itemData = dataItem4.byId.get(enumParam);
+            item4._itemData = dataItem4.byId.get(text);
         }
         var range: Null<Float> = item4._itemData.commonProps.explosionRange;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
@@ -311,33 +311,33 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var kind6: tool.InventItemKind = item3.kind;
                 switch (kind6) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item3._itemData = dataItem5.byId.get(enumParam);
+                item3._itemData = dataItem5.byId.get(text);
             }
             itemData = (item3._itemData);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, item3._itemData.props.power);
@@ -350,33 +350,33 @@ class HolyWater extends en.gr.GrenadeSkill {
             var kind7: tool.InventItemKind = item5.kind;
             switch (kind7) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item5._itemData = dataItem6.byId.get(enumParam);
+            item5._itemData = dataItem6.byId.get(text);
         }
         var propsPower: Dynamic = item5._itemData.props.power;
         var valueRnd: libs.Rand = null;
@@ -421,8 +421,8 @@ class HolyWater extends en.gr.GrenadeSkill {
                             }
                         }
                 case TClass(String):
-                    enumParam = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
-                    propsPower2 = cast(Std.parseInt("0x" + enumParam), Int);
+                    text = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
+                    propsPower2 = cast(Std.parseInt("0x" + text), Int);
                 default:
                     propsPower2 = 0.0;
             }
@@ -480,33 +480,33 @@ class HolyWater extends en.gr.GrenadeSkill {
             var kind8: tool.InventItemKind = item6.kind;
             switch (kind8) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item6._itemData = dataItem7.byId.get(enumParam);
+            item6._itemData = dataItem7.byId.get(text);
         }
         Bresenham.iterateDisc(cx3, cy2, Std.int(cast(item6._itemData.props.distance, Float)), function(x: Int, y: Int) {
         var kindId: String;

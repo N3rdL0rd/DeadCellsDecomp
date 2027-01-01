@@ -23,7 +23,7 @@ class Hook extends Power {
         hookSource.init();
         var itemData: Data.Item;
         var kind: tool.InventItemKind;
-        var enumParam: String;
+        var text: String;
         if (this.item == null) {
             itemData = null;
         } else {
@@ -138,7 +138,7 @@ class Hook extends Power {
     };
         chain.onRetractComplete = (e) -> {
         var itemData: Data.Item;
-        var enumParam: String;
+        var text: String;
         if (e && this.hookedEntity != null) {
             var hookedEntity: Entity = this.hookedEntity;
             if (this.item == null) {

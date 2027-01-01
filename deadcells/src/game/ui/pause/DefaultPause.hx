@@ -149,7 +149,7 @@ class DefaultPause extends Pause {
                 this.options[this.curOptionId].cb();
             }
         };
-        var enumParam: String;
+        var text2: String;
         interactive.onOver = (op) -> {
             if (this.locked) {
                 return;
@@ -799,11 +799,11 @@ class DefaultPause extends Pause {
                             case Weapon(_):
                                 var onlyName13: String = item.getOnlyName(rpShortName);
                                 if (item.hasLevels()) {
-                                    enumParam = (" " : LocaleString).add(item.getNameSuffix());
+                                    text2 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    enumParam = "";
+                                    text2 = "";
                                 }
-                                enumParam = (onlyName13 : LocaleString).add(enumParam);
+                                text2 = (onlyName13 : LocaleString).add(text2);
                             case Active(_):
                                 var onlyName14: String = item.getOnlyName(rpShortName);
                                 var str14: String;
@@ -812,7 +812,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str14 = "";
                                 }
-                                enumParam = (onlyName14 : LocaleString).add(str14);
+                                text2 = (onlyName14 : LocaleString).add(str14);
                             case Talisman(_):
                                 var onlyName15: String = item.getOnlyName(rpShortName);
                                 var str15: String;
@@ -821,7 +821,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str15 = "";
                                 }
-                                enumParam = (onlyName15 : LocaleString).add(str15);
+                                text2 = (onlyName15 : LocaleString).add(str15);
                             case BagItem(_):
                                 var onlyName16: String = item.getOnlyName(rpShortName);
                                 var str16: String;
@@ -830,9 +830,9 @@ class DefaultPause extends Pause {
                                 } else {
                                     str16 = "";
                                 }
-                                enumParam = (onlyName16 : LocaleString).add(str16);
+                                text2 = (onlyName16 : LocaleString).add(str16);
                             case __D_Passive:
-                                enumParam = "";
+                                text2 = "";
                             case Consumable(_):
                                 var onlyName17: String = item.getOnlyName(rpShortName);
                                 var str17: String;
@@ -841,7 +841,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str17 = "";
                                 }
-                                enumParam = (onlyName17 : LocaleString).add(str17);
+                                text2 = (onlyName17 : LocaleString).add(str17);
                             case PreciousLoot(_):
                                 var onlyName18: String = item.getOnlyName(rpShortName);
                                 var str18: String;
@@ -850,7 +850,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str18 = "";
                                 }
-                                enumParam = (onlyName18 : LocaleString).add(str18);
+                                text2 = (onlyName18 : LocaleString).add(str18);
                             case Meta(_):
                                 var onlyName19: String = item.getOnlyName(rpShortName);
                                 var str19: String;
@@ -859,7 +859,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str19 = "";
                                 }
-                                enumParam = (onlyName19 : LocaleString).add(str19);
+                                text2 = (onlyName19 : LocaleString).add(str19);
                             case Perk(_):
                                 var onlyName20: String = item.getOnlyName(rpShortName);
                                 var str20: String;
@@ -868,7 +868,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str20 = "";
                                 }
-                                enumParam = (onlyName20 : LocaleString).add(str20);
+                                text2 = (onlyName20 : LocaleString).add(str20);
                             case Skin(_):
                                 var onlyName21: String = item.getOnlyName(rpShortName);
                                 var str21: String;
@@ -877,7 +877,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str21 = "";
                                 }
-                                enumParam = (onlyName21 : LocaleString).add(str21);
+                                text2 = (onlyName21 : LocaleString).add(str21);
                             case Head(_):
                                 var onlyName22: String = item.getOnlyName(rpShortName);
                                 var str22: String;
@@ -886,7 +886,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str22 = "";
                                 }
-                                enumParam = (onlyName22 : LocaleString).add(str22);
+                                text2 = (onlyName22 : LocaleString).add(str22);
                             case Aspect(_):
                                 var onlyName23: String = item.getOnlyName(rpShortName);
                                 var str23: String;
@@ -895,7 +895,7 @@ class DefaultPause extends Pause {
                                 } else {
                                     str23 = "";
                                 }
-                                enumParam = (onlyName23 : LocaleString).add(str23);
+                                text2 = (onlyName23 : LocaleString).add(str23);
                             case BossRushStatueUnlock(_):
                                 var onlyName24: String = item.getOnlyName(rpShortName);
                                 var str24: String;
@@ -904,9 +904,9 @@ class DefaultPause extends Pause {
                                 } else {
                                     str24 = "";
                                 }
-                                enumParam = (onlyName24 : LocaleString).add(str24);
+                                text2 = (onlyName24 : LocaleString).add(str24);
                         }
-                        untranslated = langT2.untranslated("{" + enumParam + "@CL}");
+                        untranslated = langT2.untranslated("{" + text2 + "@CL}");
                     } else {
                         var flag: Bool;
                         if (mainTier == null) {
@@ -915,42 +915,42 @@ class DefaultPause extends Pause {
                                 var itemKind6: tool.InventItemKind = item.kind;
                                 switch (itemKind6) {
                                     case Weapon(var1084):
-                                        enumParam = var1084;
+                                        text2 = var1084;
                                         str = var1084;
                                     case Active(var1085):
-                                        enumParam = var1085;
+                                        text2 = var1085;
                                         str = var1085;
                                     case Talisman(var1086):
-                                        enumParam = var1086;
+                                        text2 = var1086;
                                         str = var1086;
                                     case BagItem(var1087):
-                                        enumParam = var1087;
+                                        text2 = var1087;
                                         str = var1087;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var1089):
-                                        enumParam = var1089;
+                                        text2 = var1089;
                                         str = var1089;
                                     case PreciousLoot(var1090):
-                                        enumParam = var1090;
+                                        text2 = var1090;
                                         str = var1090;
                                     case Meta(var1091):
-                                        enumParam = var1091;
+                                        text2 = var1091;
                                         str = var1091;
                                     case Perk(var1092):
-                                        enumParam = var1092;
+                                        text2 = var1092;
                                         str = var1092;
                                     case Skin(var1093):
-                                        enumParam = var1093;
+                                        text2 = var1093;
                                         str = var1093;
                                     case Head(var1094):
-                                        enumParam = var1094;
+                                        text2 = var1094;
                                         str = var1094;
                                     case Aspect(var1095):
-                                        enumParam = var1095;
+                                        text2 = var1095;
                                         str = var1095;
                                     case BossRushStatueUnlock(var1096):
-                                        enumParam = var1096;
+                                        text2 = var1096;
                                         str = var1096;
                                 }
                                 item._itemData = dataItem4.byId.get(str);
@@ -965,42 +965,42 @@ class DefaultPause extends Pause {
                                 var itemKind7: tool.InventItemKind = item.kind;
                                 switch (itemKind7) {
                                     case Weapon(var1107):
-                                        enumParam = var1107;
+                                        text2 = var1107;
                                         str = var1107;
                                     case Active(var1108):
-                                        enumParam = var1108;
+                                        text2 = var1108;
                                         str = var1108;
                                     case Talisman(var1109):
-                                        enumParam = var1109;
+                                        text2 = var1109;
                                         str = var1109;
                                     case BagItem(var1110):
-                                        enumParam = var1110;
+                                        text2 = var1110;
                                         str = var1110;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var1112):
-                                        enumParam = var1112;
+                                        text2 = var1112;
                                         str = var1112;
                                     case PreciousLoot(var1113):
-                                        enumParam = var1113;
+                                        text2 = var1113;
                                         str = var1113;
                                     case Meta(var1114):
-                                        enumParam = var1114;
+                                        text2 = var1114;
                                         str = var1114;
                                     case Perk(var1115):
-                                        enumParam = var1115;
+                                        text2 = var1115;
                                         str = var1115;
                                     case Skin(var1116):
-                                        enumParam = var1116;
+                                        text2 = var1116;
                                         str = var1116;
                                     case Head(var1117):
-                                        enumParam = var1117;
+                                        text2 = var1117;
                                         str = var1117;
                                     case Aspect(var1118):
-                                        enumParam = var1118;
+                                        text2 = var1118;
                                         str = var1118;
                                     case BossRushStatueUnlock(var1119):
-                                        enumParam = var1119;
+                                        text2 = var1119;
                                         str = var1119;
                                 }
                                 item._itemData = dataItem5.byId.get(str);
@@ -1248,46 +1248,46 @@ class DefaultPause extends Pause {
                                             switch (itemKind10) {
                                                 case Weapon(var1367):
                                                     str25 = var1367;
-                                                    enumParam = var1367;
+                                                    text2 = var1367;
                                                 case Active(var1368):
                                                     str25 = var1368;
-                                                    enumParam = var1368;
+                                                    text2 = var1368;
                                                 case Talisman(var1369):
                                                     str25 = var1369;
-                                                    enumParam = var1369;
+                                                    text2 = var1369;
                                                 case BagItem(var1370):
                                                     str25 = var1370;
-                                                    enumParam = var1370;
+                                                    text2 = var1370;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text2 = null;
                                                 case Consumable(var1372):
                                                     str25 = var1372;
-                                                    enumParam = var1372;
+                                                    text2 = var1372;
                                                 case PreciousLoot(var1373):
                                                     str25 = var1373;
-                                                    enumParam = var1373;
+                                                    text2 = var1373;
                                                 case Meta(var1374):
                                                     str25 = var1374;
-                                                    enumParam = var1374;
+                                                    text2 = var1374;
                                                 case Perk(var1375):
                                                     str25 = var1375;
-                                                    enumParam = var1375;
+                                                    text2 = var1375;
                                                 case Skin(var1376):
                                                     str25 = var1376;
-                                                    enumParam = var1376;
+                                                    text2 = var1376;
                                                 case Head(var1377):
                                                     str25 = var1377;
-                                                    enumParam = var1377;
+                                                    text2 = var1377;
                                                 case Aspect(var1378):
                                                     str25 = var1378;
-                                                    enumParam = var1378;
+                                                    text2 = var1378;
                                                 case BossRushStatueUnlock(var1379):
                                                     str25 = var1379;
-                                                    enumParam = var1379;
+                                                    text2 = var1379;
                                             }
-                                            item._itemData = dataItem6.byId.get(enumParam);
+                                            item._itemData = dataItem6.byId.get(text2);
                                         }
-                                        flag2 = item._itemData.tier1Id.toString() != (enumParam = null);
+                                        flag2 = item._itemData.tier1Id.toString() != (text2 = null);
                                     } else {
                                         flag2 = false;
                                     }
@@ -1297,33 +1297,33 @@ class DefaultPause extends Pause {
                                             var itemKind11: tool.InventItemKind = item.kind;
                                             switch (itemKind11) {
                                                 case Weapon(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Active(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Talisman(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case BagItem(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text2 = null;
                                                 case Consumable(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case PreciousLoot(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Meta(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Perk(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Skin(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Head(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case Aspect(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                                 case BossRushStatueUnlock(id):
-                                                    enumParam = id;
+                                                    text2 = id;
                                             }
-                                            item._itemData = dataItem7.byId.get(enumParam);
+                                            item._itemData = dataItem7.byId.get(text2);
                                         }
                                         untranslated = item.getHtmlName(item._itemData.tier1Id.toString());
                                     } else {
@@ -1802,11 +1802,11 @@ class DefaultPause extends Pause {
                                     case Weapon(_):
                                         var onlyName97: String = item.getOnlyName(rpShortName);
                                         if (item.hasLevels()) {
-                                            enumParam = (" " : LocaleString).add(item.getNameSuffix());
+                                            text2 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            enumParam = "";
+                                            text2 = "";
                                         }
-                                        enumParam = (onlyName97 : LocaleString).add(enumParam);
+                                        text2 = (onlyName97 : LocaleString).add(text2);
                                     case Active(_):
                                         var onlyName98: String = item.getOnlyName(rpShortName);
                                         var str93: String;
@@ -1815,7 +1815,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str93 = "";
                                         }
-                                        enumParam = (onlyName98 : LocaleString).add(str93);
+                                        text2 = (onlyName98 : LocaleString).add(str93);
                                     case Talisman(_):
                                         var onlyName99: String = item.getOnlyName(rpShortName);
                                         var str94: String;
@@ -1824,7 +1824,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str94 = "";
                                         }
-                                        enumParam = (onlyName99 : LocaleString).add(str94);
+                                        text2 = (onlyName99 : LocaleString).add(str94);
                                     case BagItem(_):
                                         var onlyName100: String = item.getOnlyName(rpShortName);
                                         var str95: String;
@@ -1833,9 +1833,9 @@ class DefaultPause extends Pause {
                                         } else {
                                             str95 = "";
                                         }
-                                        enumParam = (onlyName100 : LocaleString).add(str95);
+                                        text2 = (onlyName100 : LocaleString).add(str95);
                                     case __D_Passive:
-                                        enumParam = "";
+                                        text2 = "";
                                     case Consumable(_):
                                         var onlyName101: String = item.getOnlyName(rpShortName);
                                         var str96: String;
@@ -1844,7 +1844,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str96 = "";
                                         }
-                                        enumParam = (onlyName101 : LocaleString).add(str96);
+                                        text2 = (onlyName101 : LocaleString).add(str96);
                                     case PreciousLoot(_):
                                         var onlyName102: String = item.getOnlyName(rpShortName);
                                         var str97: String;
@@ -1853,7 +1853,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str97 = "";
                                         }
-                                        enumParam = (onlyName102 : LocaleString).add(str97);
+                                        text2 = (onlyName102 : LocaleString).add(str97);
                                     case Meta(_):
                                         var onlyName103: String = item.getOnlyName(rpShortName);
                                         var str98: String;
@@ -1862,7 +1862,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str98 = "";
                                         }
-                                        enumParam = (onlyName103 : LocaleString).add(str98);
+                                        text2 = (onlyName103 : LocaleString).add(str98);
                                     case Perk(_):
                                         var onlyName104: String = item.getOnlyName(rpShortName);
                                         var str99: String;
@@ -1871,7 +1871,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str99 = "";
                                         }
-                                        enumParam = (onlyName104 : LocaleString).add(str99);
+                                        text2 = (onlyName104 : LocaleString).add(str99);
                                     case Skin(_):
                                         var onlyName105: String = item.getOnlyName(rpShortName);
                                         var str100: String;
@@ -1880,7 +1880,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str100 = "";
                                         }
-                                        enumParam = (onlyName105 : LocaleString).add(str100);
+                                        text2 = (onlyName105 : LocaleString).add(str100);
                                     case Head(_):
                                         var onlyName106: String = item.getOnlyName(rpShortName);
                                         var str101: String;
@@ -1889,7 +1889,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str101 = "";
                                         }
-                                        enumParam = (onlyName106 : LocaleString).add(str101);
+                                        text2 = (onlyName106 : LocaleString).add(str101);
                                     case Aspect(_):
                                         var onlyName107: String = item.getOnlyName(rpShortName);
                                         var str102: String;
@@ -1898,7 +1898,7 @@ class DefaultPause extends Pause {
                                         } else {
                                             str102 = "";
                                         }
-                                        enumParam = (onlyName107 : LocaleString).add(str102);
+                                        text2 = (onlyName107 : LocaleString).add(str102);
                                     case BossRushStatueUnlock(_):
                                         var onlyName108: String = item.getOnlyName(rpShortName);
                                         var str103: String;
@@ -1907,9 +1907,9 @@ class DefaultPause extends Pause {
                                         } else {
                                             str103 = "";
                                         }
-                                        enumParam = (onlyName108 : LocaleString).add(str103);
+                                        text2 = (onlyName108 : LocaleString).add(str103);
                                 }
-                                untranslated = langT8.untranslated("{" + enumParam + "@BR}");
+                                untranslated = langT8.untranslated("{" + text2 + "@BR}");
                             } else {
                                 if (mainTier == "Tactic") {
                                     var langT9: GetText = Lang.t;
@@ -1918,11 +1918,11 @@ class DefaultPause extends Pause {
                                         case Weapon(_):
                                             var onlyName109: String = item.getOnlyName(rpShortName);
                                             if (item.hasLevels()) {
-                                                enumParam = (" " : LocaleString).add(item.getNameSuffix());
+                                                text2 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                enumParam = "";
+                                                text2 = "";
                                             }
-                                            enumParam = (onlyName109 : LocaleString).add(enumParam);
+                                            text2 = (onlyName109 : LocaleString).add(text2);
                                         case Active(_):
                                             var onlyName110: String = item.getOnlyName(rpShortName);
                                             var str104: String;
@@ -1931,7 +1931,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str104 = "";
                                             }
-                                            enumParam = (onlyName110 : LocaleString).add(str104);
+                                            text2 = (onlyName110 : LocaleString).add(str104);
                                         case Talisman(_):
                                             var onlyName111: String = item.getOnlyName(rpShortName);
                                             var str105: String;
@@ -1940,7 +1940,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str105 = "";
                                             }
-                                            enumParam = (onlyName111 : LocaleString).add(str105);
+                                            text2 = (onlyName111 : LocaleString).add(str105);
                                         case BagItem(_):
                                             var onlyName112: String = item.getOnlyName(rpShortName);
                                             var str106: String;
@@ -1949,9 +1949,9 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str106 = "";
                                             }
-                                            enumParam = (onlyName112 : LocaleString).add(str106);
+                                            text2 = (onlyName112 : LocaleString).add(str106);
                                         case __D_Passive:
-                                            enumParam = "";
+                                            text2 = "";
                                         case Consumable(_):
                                             var onlyName113: String = item.getOnlyName(rpShortName);
                                             var str107: String;
@@ -1960,7 +1960,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str107 = "";
                                             }
-                                            enumParam = (onlyName113 : LocaleString).add(str107);
+                                            text2 = (onlyName113 : LocaleString).add(str107);
                                         case PreciousLoot(_):
                                             var onlyName114: String = item.getOnlyName(rpShortName);
                                             var str108: String;
@@ -1969,7 +1969,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str108 = "";
                                             }
-                                            enumParam = (onlyName114 : LocaleString).add(str108);
+                                            text2 = (onlyName114 : LocaleString).add(str108);
                                         case Meta(_):
                                             var onlyName115: String = item.getOnlyName(rpShortName);
                                             var str109: String;
@@ -1978,7 +1978,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str109 = "";
                                             }
-                                            enumParam = (onlyName115 : LocaleString).add(str109);
+                                            text2 = (onlyName115 : LocaleString).add(str109);
                                         case Perk(_):
                                             var onlyName116: String = item.getOnlyName(rpShortName);
                                             var str110: String;
@@ -1987,7 +1987,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str110 = "";
                                             }
-                                            enumParam = (onlyName116 : LocaleString).add(str110);
+                                            text2 = (onlyName116 : LocaleString).add(str110);
                                         case Skin(_):
                                             var onlyName117: String = item.getOnlyName(rpShortName);
                                             var str111: String;
@@ -1996,7 +1996,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str111 = "";
                                             }
-                                            enumParam = (onlyName117 : LocaleString).add(str111);
+                                            text2 = (onlyName117 : LocaleString).add(str111);
                                         case Head(_):
                                             var onlyName118: String = item.getOnlyName(rpShortName);
                                             var str112: String;
@@ -2005,7 +2005,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str112 = "";
                                             }
-                                            enumParam = (onlyName118 : LocaleString).add(str112);
+                                            text2 = (onlyName118 : LocaleString).add(str112);
                                         case Aspect(_):
                                             var onlyName119: String = item.getOnlyName(rpShortName);
                                             var str113: String;
@@ -2014,7 +2014,7 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str113 = "";
                                             }
-                                            enumParam = (onlyName119 : LocaleString).add(str113);
+                                            text2 = (onlyName119 : LocaleString).add(str113);
                                         case BossRushStatueUnlock(_):
                                             var onlyName120: String = item.getOnlyName(rpShortName);
                                             var str114: String;
@@ -2023,9 +2023,9 @@ class DefaultPause extends Pause {
                                             } else {
                                                 str114 = "";
                                             }
-                                            enumParam = (onlyName120 : LocaleString).add(str114);
+                                            text2 = (onlyName120 : LocaleString).add(str114);
                                     }
-                                    untranslated = langT9.untranslated("{" + enumParam + "@TA}");
+                                    untranslated = langT9.untranslated("{" + text2 + "@TA}");
                                 } else {
                                     if (mainTier == "Survival") {
                                         var langT10: GetText = Lang.t;
@@ -2034,11 +2034,11 @@ class DefaultPause extends Pause {
                                             case Weapon(_):
                                                 var onlyName121: String = item.getOnlyName(rpShortName);
                                                 if (item.hasLevels()) {
-                                                    enumParam = (" " : LocaleString).add(item.getNameSuffix());
+                                                    text2 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    enumParam = "";
+                                                    text2 = "";
                                                 }
-                                                enumParam = (onlyName121 : LocaleString).add(enumParam);
+                                                text2 = (onlyName121 : LocaleString).add(text2);
                                             case Active(_):
                                                 var onlyName122: String = item.getOnlyName(rpShortName);
                                                 var str115: String;
@@ -2047,7 +2047,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str115 = "";
                                                 }
-                                                enumParam = (onlyName122 : LocaleString).add(str115);
+                                                text2 = (onlyName122 : LocaleString).add(str115);
                                             case Talisman(_):
                                                 var onlyName123: String = item.getOnlyName(rpShortName);
                                                 var str116: String;
@@ -2056,7 +2056,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str116 = "";
                                                 }
-                                                enumParam = (onlyName123 : LocaleString).add(str116);
+                                                text2 = (onlyName123 : LocaleString).add(str116);
                                             case BagItem(_):
                                                 var onlyName124: String = item.getOnlyName(rpShortName);
                                                 var str117: String;
@@ -2065,9 +2065,9 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str117 = "";
                                                 }
-                                                enumParam = (onlyName124 : LocaleString).add(str117);
+                                                text2 = (onlyName124 : LocaleString).add(str117);
                                             case __D_Passive:
-                                                enumParam = "";
+                                                text2 = "";
                                             case Consumable(_):
                                                 var onlyName125: String = item.getOnlyName(rpShortName);
                                                 var str118: String;
@@ -2076,7 +2076,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str118 = "";
                                                 }
-                                                enumParam = (onlyName125 : LocaleString).add(str118);
+                                                text2 = (onlyName125 : LocaleString).add(str118);
                                             case PreciousLoot(_):
                                                 var onlyName126: String = item.getOnlyName(rpShortName);
                                                 var str119: String;
@@ -2085,7 +2085,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str119 = "";
                                                 }
-                                                enumParam = (onlyName126 : LocaleString).add(str119);
+                                                text2 = (onlyName126 : LocaleString).add(str119);
                                             case Meta(_):
                                                 var onlyName127: String = item.getOnlyName(rpShortName);
                                                 var str120: String;
@@ -2094,7 +2094,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str120 = "";
                                                 }
-                                                enumParam = (onlyName127 : LocaleString).add(str120);
+                                                text2 = (onlyName127 : LocaleString).add(str120);
                                             case Perk(_):
                                                 var onlyName128: String = item.getOnlyName(rpShortName);
                                                 var str121: String;
@@ -2103,7 +2103,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str121 = "";
                                                 }
-                                                enumParam = (onlyName128 : LocaleString).add(str121);
+                                                text2 = (onlyName128 : LocaleString).add(str121);
                                             case Skin(_):
                                                 var onlyName129: String = item.getOnlyName(rpShortName);
                                                 var str122: String;
@@ -2112,7 +2112,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str122 = "";
                                                 }
-                                                enumParam = (onlyName129 : LocaleString).add(str122);
+                                                text2 = (onlyName129 : LocaleString).add(str122);
                                             case Head(_):
                                                 var onlyName130: String = item.getOnlyName(rpShortName);
                                                 var str123: String;
@@ -2121,7 +2121,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str123 = "";
                                                 }
-                                                enumParam = (onlyName130 : LocaleString).add(str123);
+                                                text2 = (onlyName130 : LocaleString).add(str123);
                                             case Aspect(_):
                                                 var onlyName131: String = item.getOnlyName(rpShortName);
                                                 var str124: String;
@@ -2130,7 +2130,7 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str124 = "";
                                                 }
-                                                enumParam = (onlyName131 : LocaleString).add(str124);
+                                                text2 = (onlyName131 : LocaleString).add(str124);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName132: String = item.getOnlyName(rpShortName);
                                                 var str125: String;
@@ -2139,9 +2139,9 @@ class DefaultPause extends Pause {
                                                 } else {
                                                     str125 = "";
                                                 }
-                                                enumParam = (onlyName132 : LocaleString).add(str125);
+                                                text2 = (onlyName132 : LocaleString).add(str125);
                                         }
-                                        untranslated = langT10.untranslated("{" + enumParam + "@SU}");
+                                        untranslated = langT10.untranslated("{" + text2 + "@SU}");
                                     } else {
                                         var itemKind19: tool.InventItemKind = item.kind;
                                         switch (itemKind19) {
@@ -2364,7 +2364,7 @@ class DefaultPause extends Pause {
     }
 
     public function reflowPerks(): Void {
-        var enumParam: String;
+        var text2: String;
         var mainTier: String;
         var tierIcon: TierIcon;
         var scaleX: Float;
@@ -2373,7 +2373,7 @@ class DefaultPause extends Pause {
         var t: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
-        var enumParam2: String;
+        var text3: String;
         var t2: String;
         var tt: Text;
         var me: Main;
@@ -2406,7 +2406,7 @@ class DefaultPause extends Pause {
             flowIcon.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (Main.ME.options.tierIcons) {
                 mainTier = item.getItemData().tier1Id.toString();
-                enumParam = mainTier;
+                text2 = mainTier;
                 tierIcon = new TierIcon(mainTier, flowIcon);
                 scaleX = this.get_pixelScale() * 0.6;
                 tierIcon.scaleX = scaleX;
@@ -2416,33 +2416,33 @@ class DefaultPause extends Pause {
             itemKind3 = item.kind;
             switch (itemKind3) {
                 case Weapon(id):
-                    enumParam = id;
+                    text2 = id;
                 case Active(id):
-                    enumParam = id;
+                    text2 = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text2 = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text2 = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text2 = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text2 = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text2 = id;
                 case Meta(id):
-                    enumParam = id;
+                    text2 = id;
                 case Perk(id):
-                    enumParam = id;
+                    text2 = id;
                 case Skin(id):
-                    enumParam = id;
+                    text2 = id;
                 case Head(id):
-                    enumParam = id;
+                    text2 = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text2 = id;
             }
-            bmp = Icon.createItemIcon(enumParam, flowIcon);
+            bmp = Icon.createItemIcon(text2, flowIcon);
             t = "";
             if (Main.ME.options.synergyFeedback) {
                 if (item._itemData == null) {
@@ -2450,40 +2450,40 @@ class DefaultPause extends Pause {
                     itemKind2 = item.kind;
                     switch (itemKind2) {
                         case Weapon(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Active(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Talisman(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case BagItem(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case __D_Passive:
-                            enumParam2 = null;
+                            text3 = null;
                         case Consumable(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case PreciousLoot(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Meta(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Perk(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Skin(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Head(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case Aspect(id):
-                            enumParam2 = id;
+                            text3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam2 = id;
+                            text3 = id;
                     }
-                    item._itemData = dataItem2.byId.get(enumParam2);
+                    item._itemData = dataItem2.byId.get(text3);
                 }
                 for (synergy in item._itemData.synergy.castArray()) {
                     t = t + SynergyUIHandler.getSynergyIcon(synergy.tagId.toString(), null);
                 }
             }
-            enumParam2 = item.getGameplayDesc(null);
-            t2 = t + enumParam2;
+            text3 = item.getGameplayDesc(null);
+            t2 = t + text3;
             tt = Assets.makeText(Lang.t.untranslated(t2), null, false, flow);
             me = Main.ME;
             options = me.options;

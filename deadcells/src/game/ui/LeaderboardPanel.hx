@@ -188,8 +188,8 @@ class LeaderboardPanel extends Process {
             var d: { var date: String; var index: Int; var scores: Array<{ var date: Float; var isFriend: Bool; var isMine: Bool; var name: String; var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }>; var seed: Int; };
             switch (res) {
                 case Error(s):
-                case Data(enumParam13):
-                    d = enumParam13;
+                case Data(payload):
+                    d = payload;
                     this.data = d;
                     this.renderData();
             }

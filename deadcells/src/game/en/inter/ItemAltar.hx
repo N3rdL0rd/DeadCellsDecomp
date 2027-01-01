@@ -133,45 +133,45 @@ class ItemAltar extends en.Interactive {
         if (this.isEnabled) {
             var minimap: MiniMap = HUD.ME.minimap;
             var item: h2d.Tile;
-            var enumParam: String;
+            var kindId: String;
             switch (this.item.kind) {
                 case Weapon(var10):
-                    enumParam = var10;
+                    kindId = var10;
                     item = Assets.getItem(var10);
                 case Active(var18):
-                    enumParam = var18;
+                    kindId = var18;
                     item = Assets.getItem(var18);
                 case Talisman(var20):
-                    enumParam = var20;
+                    kindId = var20;
                     item = Assets.getItem(var20);
                 case BagItem(var22):
-                    enumParam = var22;
+                    kindId = var22;
                     item = Assets.getItem(var22);
                 case __D_Passive:
                     item = null;
                 case Consumable(var25):
-                    enumParam = var25;
+                    kindId = var25;
                     item = Assets.getItem(var25);
                 case PreciousLoot(var27):
-                    enumParam = var27;
+                    kindId = var27;
                     item = Assets.getItem(var27);
                 case Meta(var29):
-                    enumParam = var29;
+                    kindId = var29;
                     item = Assets.getItem(var29);
                 case Perk(var31):
-                    enumParam = var31;
+                    kindId = var31;
                     item = Assets.getItem(var31);
                 case Skin(var33):
-                    enumParam = var33;
+                    kindId = var33;
                     item = Assets.getItem(var33);
                 case Head(var35):
-                    enumParam = var35;
+                    kindId = var35;
                     item = Assets.getItem(var35);
                 case Aspect(var37):
-                    enumParam = var37;
+                    kindId = var37;
                     item = Assets.getItem(var37);
                 case BossRushStatueUnlock(var39):
-                    enumParam = var39;
+                    kindId = var39;
                     item = Assets.getItem(var39);
             }
             minimap.track(this, null, null, null, null, item, null, this.item.getKindId());

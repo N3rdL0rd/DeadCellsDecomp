@@ -146,8 +146,8 @@ class Main extends Process {
                     if (onFail != null) {
                         onFail();
                     }
-                case Data(enumParam15):
-                    var d: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = enumParam15;
+                case Data(payload):
+                    var d: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = payload;
                     this.dailyParam = d;
                     if (onLoad != null) {
                         onLoad();
@@ -577,8 +577,8 @@ class Main extends Process {
             switch (streamStatus) {
                 case Error(_):
                     return false;
-                case Data(enumParam15):
-                    d = enumParam15;
+                case Data(payload):
+                    d = payload;
                     return d.nick != null;
                 default:
                     return false;

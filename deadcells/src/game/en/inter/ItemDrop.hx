@@ -45,7 +45,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, isNew: Bool, inArmory: Bool = false) {
-        var enumParam: String;
+        var kindId2: String;
         var str: String;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -82,42 +82,42 @@ class ItemDrop extends en.Interactive {
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(var24):
-                    enumParam = var24;
+                    kindId2 = var24;
                     str = var24;
                 case Active(var96):
-                    enumParam = var96;
+                    kindId2 = var96;
                     str = var96;
                 case Talisman(var97):
-                    enumParam = var97;
+                    kindId2 = var97;
                     str = var97;
                 case BagItem(var98):
-                    enumParam = var98;
+                    kindId2 = var98;
                     str = var98;
                 case __D_Passive:
                     str = null;
                 case Consumable(var100):
-                    enumParam = var100;
+                    kindId2 = var100;
                     str = var100;
                 case PreciousLoot(var101):
-                    enumParam = var101;
+                    kindId2 = var101;
                     str = var101;
                 case Meta(var102):
-                    enumParam = var102;
+                    kindId2 = var102;
                     str = var102;
                 case Perk(var103):
-                    enumParam = var103;
+                    kindId2 = var103;
                     str = var103;
                 case Skin(var104):
-                    enumParam = var104;
+                    kindId2 = var104;
                     str = var104;
                 case Head(var105):
-                    enumParam = var105;
+                    kindId2 = var105;
                     str = var105;
                 case Aspect(var106):
-                    enumParam = var106;
+                    kindId2 = var106;
                     str = var106;
                 case BossRushStatueUnlock(var107):
-                    enumParam = var107;
+                    kindId2 = var107;
                     str = var107;
             }
             i._itemData = dataItem.byId.get(str);
@@ -129,42 +129,42 @@ class ItemDrop extends en.Interactive {
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(var121):
-                enumParam = var121;
+                kindId2 = var121;
                 str = var121;
             case Active(var122):
-                enumParam = var122;
+                kindId2 = var122;
                 str = var122;
             case Talisman(var123):
-                enumParam = var123;
+                kindId2 = var123;
                 str = var123;
             case BagItem(var124):
-                enumParam = var124;
+                kindId2 = var124;
                 str = var124;
             case __D_Passive:
                 str = null;
             case Consumable(var126):
-                enumParam = var126;
+                kindId2 = var126;
                 str = var126;
             case PreciousLoot(var127):
-                enumParam = var127;
+                kindId2 = var127;
                 str = var127;
             case Meta(var128):
-                enumParam = var128;
+                kindId2 = var128;
                 str = var128;
             case Perk(var129):
-                enumParam = var129;
+                kindId2 = var129;
                 str = var129;
             case Skin(var130):
-                enumParam = var130;
+                kindId2 = var130;
                 str = var130;
             case Head(var131):
-                enumParam = var131;
+                kindId2 = var131;
                 str = var131;
             case Aspect(var132):
-                enumParam = var132;
+                kindId2 = var132;
                 str = var132;
             case BossRushStatueUnlock(var133):
-                enumParam = var133;
+                kindId2 = var133;
                 str = var133;
         }
         var highActivationPriority: Bool;
@@ -521,46 +521,46 @@ class ItemDrop extends en.Interactive {
             if (!levelMap3.hasMarker("NoMinimap", this.cx, this.cy)) {
                 var minimap: MiniMap;
                 minimap = HUD.ME.minimap;
-                var enumParam: String;
+                var kindId2: String;
                 var item: h2d.Tile;
                 switch (this.item.kind) {
                     case Weapon(var67):
-                        enumParam = var67;
+                        kindId2 = var67;
                         item = Assets.getItem(var67);
                     case Active(var68):
-                        enumParam = var68;
+                        kindId2 = var68;
                         item = Assets.getItem(var68);
                     case Talisman(var70):
-                        enumParam = var70;
+                        kindId2 = var70;
                         item = Assets.getItem(var70);
                     case BagItem(var72):
-                        enumParam = var72;
+                        kindId2 = var72;
                         item = Assets.getItem(var72);
                     case __D_Passive:
                         item = null;
                     case Consumable(var75):
-                        enumParam = var75;
+                        kindId2 = var75;
                         item = Assets.getItem(var75);
                     case PreciousLoot(var77):
-                        enumParam = var77;
+                        kindId2 = var77;
                         item = Assets.getItem(var77);
                     case Meta(var79):
-                        enumParam = var79;
+                        kindId2 = var79;
                         item = Assets.getItem(var79);
                     case Perk(var81):
-                        enumParam = var81;
+                        kindId2 = var81;
                         item = Assets.getItem(var81);
                     case Skin(var83):
-                        enumParam = var83;
+                        kindId2 = var83;
                         item = Assets.getItem(var83);
                     case Head(var85):
-                        enumParam = var85;
+                        kindId2 = var85;
                         item = Assets.getItem(var85);
                     case Aspect(var87):
-                        enumParam = var87;
+                        kindId2 = var87;
                         item = Assets.getItem(var87);
                     case BossRushStatueUnlock(var89):
-                        enumParam = var89;
+                        kindId2 = var89;
                         item = Assets.getItem(var89);
                 }
                 minimap.track(this, null, null, null, null, item, null, this.item.getKindId());
@@ -1376,39 +1376,39 @@ class ItemDrop extends en.Interactive {
             case BossRushStatueUnlock(id):
                 kindId = id;
         }
-        var enumParam2: String = "AnyUp";
+        var kindId2: String = "AnyUp";
         var flag: Bool;
         if (kindId != "AnyUp") {
             var itemKind2: tool.InventItemKind = this.item.kind;
             switch (itemKind2) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    kindId2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    kindId2 = id;
             }
-            flag = enumParam2 == "BTUp";
+            flag = kindId2 == "BTUp";
         } else {
             flag = true;
         }
@@ -1417,33 +1417,33 @@ class ItemDrop extends en.Interactive {
             var itemKind3: tool.InventItemKind = this.item.kind;
             switch (itemKind3) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    kindId2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    kindId2 = id;
             }
-            flag2 = enumParam2 == "BSUp";
+            flag2 = kindId2 == "BSUp";
         } else {
             flag2 = true;
         }
@@ -1452,33 +1452,33 @@ class ItemDrop extends en.Interactive {
             var itemKind4: tool.InventItemKind = this.item.kind;
             switch (itemKind4) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    kindId2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    kindId2 = id;
             }
-            flag3 = enumParam2 == "TSUp";
+            flag3 = kindId2 == "TSUp";
         } else {
             flag3 = true;
         }
@@ -1487,33 +1487,33 @@ class ItemDrop extends en.Interactive {
             var itemKind5: tool.InventItemKind = this.item.kind;
             switch (itemKind5) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    kindId2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    kindId2 = id;
             }
-            flag4 = enumParam2 == "QuarterUp";
+            flag4 = kindId2 == "QuarterUp";
         } else {
             flag4 = true;
         }
@@ -1524,34 +1524,34 @@ class ItemDrop extends en.Interactive {
             var itemKind6: tool.InventItemKind = this.item.kind;
             switch (itemKind6) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    kindId2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    kindId2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    kindId2 = id;
             }
-            var enumParam3: String = "TridentMapQuarter";
-            if (enumParam2 == "TridentMapQuarter") {
+            var kindId3: String = "TridentMapQuarter";
+            if (kindId2 == "TridentMapQuarter") {
                 var rtPaired7546Obj = this._level.lAudio;
                 rtPaired7546Obj.playEventAt(hxd.Res.sfx.inter.drop_blueprint, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             } else {
@@ -1561,33 +1561,33 @@ class ItemDrop extends en.Interactive {
                     kind = item.kind;
                     switch (kind) {
                         case Weapon(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam3 = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam3 = id;
+                            kindId3 = id;
                     }
-                    item._itemData = dataItem.byId.get(enumParam3);
+                    item._itemData = dataItem.byId.get(kindId3);
                 }
                 if (item._itemData.group == Data.Item_group.PreciousLoot) {
                     var rtPaired9345Obj = this._level.lAudio;

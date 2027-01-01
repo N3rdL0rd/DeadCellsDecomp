@@ -175,7 +175,7 @@ class Tailor extends en.inter.Npc {
     }
 
     public function onComplete(): Void {
-        var enumParam: String;
+        var kindId: String;
         var str: String;
         var user: User;
         var user2: User;
@@ -212,42 +212,42 @@ class Tailor extends en.inter.Npc {
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(var85):
-                    enumParam = var85;
+                    kindId = var85;
                     str = var85;
                 case Active(var86):
-                    enumParam = var86;
+                    kindId = var86;
                     str = var86;
                 case Talisman(var87):
-                    enumParam = var87;
+                    kindId = var87;
                     str = var87;
                 case BagItem(var88):
-                    enumParam = var88;
+                    kindId = var88;
                     str = var88;
                 case __D_Passive:
                     str = null;
                 case Consumable(var90):
-                    enumParam = var90;
+                    kindId = var90;
                     str = var90;
                 case PreciousLoot(var91):
-                    enumParam = var91;
+                    kindId = var91;
                     str = var91;
                 case Meta(var92):
-                    enumParam = var92;
+                    kindId = var92;
                     str = var92;
                 case Perk(var93):
-                    enumParam = var93;
+                    kindId = var93;
                     str = var93;
                 case Skin(var94):
-                    enumParam = var94;
+                    kindId = var94;
                     str = var94;
                 case Head(var95):
-                    enumParam = var95;
+                    kindId = var95;
                     str = var95;
                 case Aspect(var96):
-                    enumParam = var96;
+                    kindId = var96;
                     str = var96;
                 case BossRushStatueUnlock(var97):
-                    enumParam = var97;
+                    kindId = var97;
                     str = var97;
             }
             user3.itemMeta.revealItem(str, true);

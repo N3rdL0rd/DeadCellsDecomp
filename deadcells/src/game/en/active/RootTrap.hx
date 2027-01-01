@@ -119,7 +119,7 @@ class RootTrap extends en.Active {
                 return;
             }
         }
-        var enumParam: String;
+        var text: String;
         if (this.victim == null) {
             var reset: tool.Team.TeamMobIterator;
             if (this._team == null) {
@@ -178,33 +178,33 @@ class RootTrap extends en.Active {
                                 var kind2: tool.InventItemKind = item3.kind;
                                 switch (kind2) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        text = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        text = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        text = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        text = id;
                                 }
-                                item3._itemData = dataItem.byId.get(enumParam);
+                                item3._itemData = dataItem.byId.get(text);
                             }
                             itemData = (item3._itemData);
                         }
@@ -238,33 +238,33 @@ class RootTrap extends en.Active {
                     var kind3: tool.InventItemKind = item4.kind;
                     switch (kind3) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item4._itemData = dataItem2.byId.get(enumParam);
+                    item4._itemData = dataItem2.byId.get(text);
                 }
                 itemData2 = (item4._itemData);
             }
@@ -289,8 +289,8 @@ class RootTrap extends en.Active {
                         } else {
                             propsDps4 = Std.string(propsDps);
                         }
-                        enumParam = propsDps4.substr(1, 999);
-                        propsDps2 = cast(Std.parseInt("0x" + enumParam), Int);
+                        text = propsDps4.substr(1, 999);
+                        propsDps2 = cast(Std.parseInt("0x" + text), Int);
                     default:
                         propsDps2 = 0.0;
                 }
@@ -304,33 +304,33 @@ class RootTrap extends en.Active {
                     var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item5._itemData = dataItem3.byId.get(enumParam);
+                    item5._itemData = dataItem3.byId.get(text);
                 }
                 itemData3 = (item5._itemData);
             }

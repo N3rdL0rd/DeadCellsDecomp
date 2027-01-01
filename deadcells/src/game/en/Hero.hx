@@ -1923,8 +1923,8 @@ class Hero extends Entity {
     }
 
     public function pickItem(from: Entity, i: tool.InventItem, onComplete: ((Bool) -> Void)): Void {
-        var enumParam: String;
-        var enumParam2: String;
+        var kindId3: String;
+        var text2: String;
         var onComplete2: ((Bool) -> Void);
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -2004,34 +2004,34 @@ class Hero extends Entity {
                             var iKind2: tool.InventItemKind = i.kind;
                             switch (iKind2) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId3 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                             }
-                            var enumParam2 = "ScoringKey";
-                            flag = enumParam != enumParam2;
+                            var text2 = "ScoringKey";
+                            flag = kindId3 != text2;
                         } else {
                             flag = false;
                         }
@@ -2041,15 +2041,15 @@ class Hero extends Entity {
                             switch (iKind3) {
                                 case Weapon(_):
                                     var onlyName: String = i.getOnlyName(rpShort);
-                                    var enumParam3: String;
+                                    var nameSuffix: String;
                                     if (i.hasLevels()) {
-                                        enumParam2 = " ";
-                                        enumParam3 = (enumParam2 : LocaleString).add(i.getNameSuffix());
+                                        text2 = " ";
+                                        nameSuffix = (text2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        enumParam2 = "";
-                                        enumParam3 = enumParam2;
+                                        text2 = "";
+                                        nameSuffix = text2;
                                     }
-                                    enumParam2 = (onlyName : LocaleString).add(enumParam3);
+                                    text2 = (onlyName : LocaleString).add(nameSuffix);
                                 case Active(_):
                                     var onlyName2: String = i.getOnlyName(rpShort);
                                     var rpSpace2: String;
@@ -2060,7 +2060,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace2 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName2 : LocaleString).add(rpSpace2);
+                                    text2 = (onlyName2 : LocaleString).add(rpSpace2);
                                 case Talisman(_):
                                     var onlyName3: String = i.getOnlyName(rpShort);
                                     var rpSpace3: String;
@@ -2071,7 +2071,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace3 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName3 : LocaleString).add(rpSpace3);
+                                    text2 = (onlyName3 : LocaleString).add(rpSpace3);
                                 case BagItem(_):
                                     var onlyName4: String = i.getOnlyName(rpShort);
                                     var rpSpace4: String;
@@ -2082,9 +2082,9 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace4 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName4 : LocaleString).add(rpSpace4);
+                                    text2 = (onlyName4 : LocaleString).add(rpSpace4);
                                 case __D_Passive:
-                                    enumParam2 = "";
+                                    text2 = "";
                                 case Consumable(_):
                                     var onlyName5: String = i.getOnlyName(rpShort);
                                     var rpSpace5: String;
@@ -2095,7 +2095,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace5 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName5 : LocaleString).add(rpSpace5);
+                                    text2 = (onlyName5 : LocaleString).add(rpSpace5);
                                 case PreciousLoot(_):
                                     var onlyName6: String = i.getOnlyName(rpShort);
                                     var rpSpace6: String;
@@ -2106,7 +2106,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace6 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName6 : LocaleString).add(rpSpace6);
+                                    text2 = (onlyName6 : LocaleString).add(rpSpace6);
                                 case Meta(_):
                                     var onlyName7: String = i.getOnlyName(rpShort);
                                     var rpSpace7: String;
@@ -2117,7 +2117,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace7 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName7 : LocaleString).add(rpSpace7);
+                                    text2 = (onlyName7 : LocaleString).add(rpSpace7);
                                 case Perk(_):
                                     var onlyName8: String = i.getOnlyName(rpShort);
                                     var rpSpace8: String;
@@ -2128,7 +2128,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace8 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName8 : LocaleString).add(rpSpace8);
+                                    text2 = (onlyName8 : LocaleString).add(rpSpace8);
                                 case Skin(_):
                                     var onlyName9: String = i.getOnlyName(rpShort);
                                     var rpSpace9: String;
@@ -2139,7 +2139,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace9 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName9 : LocaleString).add(rpSpace9);
+                                    text2 = (onlyName9 : LocaleString).add(rpSpace9);
                                 case Head(_):
                                     var onlyName10: String = i.getOnlyName(rpShort);
                                     var rpSpace10: String;
@@ -2150,7 +2150,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace10 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName10 : LocaleString).add(rpSpace10);
+                                    text2 = (onlyName10 : LocaleString).add(rpSpace10);
                                 case Aspect(_):
                                     var onlyName11: String = i.getOnlyName(rpShort);
                                     var rpSpace11: String;
@@ -2161,7 +2161,7 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace11 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName11 : LocaleString).add(rpSpace11);
+                                    text2 = (onlyName11 : LocaleString).add(rpSpace11);
                                 case BossRushStatueUnlock(_):
                                     var onlyName12: String = i.getOnlyName(rpShort);
                                     var rpSpace12: String;
@@ -2172,9 +2172,9 @@ class Hero extends Entity {
                                         var rpSpace = "";
                                         rpSpace12 = rpSpace;
                                     }
-                                    enumParam2 = (onlyName12 : LocaleString).add(rpSpace12);
+                                    text2 = (onlyName12 : LocaleString).add(rpSpace12);
                             }
-                            new tool.vote.Praise(enumParam2);
+                            new tool.vote.Praise(text2);
                         }
                         var oldOnComplete2 = onComplete;
                         onComplete2 = (v) -> {
@@ -2309,77 +2309,77 @@ class Hero extends Entity {
             var iKind4: tool.InventItemKind = i.kind;
             switch (iKind4) {
                 case Weapon(var456):
-                    enumParam2 = var456;
-                    enumParam = var456;
+                    text2 = var456;
+                    kindId3 = var456;
                 case Active(var457):
-                    enumParam2 = var457;
-                    enumParam = var457;
+                    text2 = var457;
+                    kindId3 = var457;
                 case Talisman(var458):
-                    enumParam2 = var458;
-                    enumParam = var458;
+                    text2 = var458;
+                    kindId3 = var458;
                 case BagItem(var459):
-                    enumParam2 = var459;
-                    enumParam = var459;
+                    text2 = var459;
+                    kindId3 = var459;
                 case __D_Passive:
-                    enumParam = null;
+                    kindId3 = null;
                 case Consumable(var461):
-                    enumParam2 = var461;
-                    enumParam = var461;
+                    text2 = var461;
+                    kindId3 = var461;
                 case PreciousLoot(var462):
-                    enumParam2 = var462;
-                    enumParam = var462;
+                    text2 = var462;
+                    kindId3 = var462;
                 case Meta(var463):
-                    enumParam2 = var463;
-                    enumParam = var463;
+                    text2 = var463;
+                    kindId3 = var463;
                 case Perk(var464):
-                    enumParam2 = var464;
-                    enumParam = var464;
+                    text2 = var464;
+                    kindId3 = var464;
                 case Skin(var465):
-                    enumParam2 = var465;
-                    enumParam = var465;
+                    text2 = var465;
+                    kindId3 = var465;
                 case Head(var466):
-                    enumParam2 = var466;
-                    enumParam = var466;
+                    text2 = var466;
+                    kindId3 = var466;
                 case Aspect(var467):
-                    enumParam2 = var467;
-                    enumParam = var467;
+                    text2 = var467;
+                    kindId3 = var467;
                 case BossRushStatueUnlock(var468):
-                    enumParam2 = var468;
-                    enumParam = var468;
+                    text2 = var468;
+                    kindId3 = var468;
             }
-            var itemInInventory: tool.InventItem = this.inventory.findItemKindOrTransformed(enumParam, true);
+            var itemInInventory: tool.InventItem = this.inventory.findItemKindOrTransformed(kindId3, true);
             if (i._itemData == null) {
                 dataItem = Data.item;
                 var iKind5: tool.InventItemKind = i.kind;
                 switch (iKind5) {
                     case Weapon(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Active(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Talisman(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case BagItem(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case __D_Passive:
-                        enumParam2 = null;
+                        text2 = null;
                     case Consumable(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case PreciousLoot(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Meta(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Perk(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Skin(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Head(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case Aspect(id):
-                        enumParam2 = id;
+                        text2 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam2 = id;
+                        text2 = id;
                 }
-                i._itemData = dataItem.byId.get(enumParam2);
+                i._itemData = dataItem.byId.get(text2);
             }
             var group2: Int = i._itemData.group.toInt();
             if (group2 == 7) {
@@ -2391,33 +2391,33 @@ class Hero extends Entity {
                     var iKind6: tool.InventItemKind = i.kind;
                     switch (iKind6) {
                         case Weapon(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Active(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Talisman(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case BagItem(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case __D_Passive:
-                            enumParam2 = null;
+                            text2 = null;
                         case Consumable(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case PreciousLoot(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Meta(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Perk(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Skin(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Head(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case Aspect(id):
-                            enumParam2 = id;
+                            text2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam2 = id;
+                            text2 = id;
                     }
-                    i._itemData = dataItem2.byId.get(enumParam2);
+                    i._itemData = dataItem2.byId.get(text2);
                 }
                 itemData = (i._itemData);
                 if ((itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield || !i.hasTag("DualWeaponBase") && !i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() == null && !i.authorizeDoublons() && itemInInventory != null) {
@@ -2429,33 +2429,33 @@ class Hero extends Entity {
                         var iKind7: tool.InventItemKind = i.kind;
                         switch (iKind7) {
                             case Weapon(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Active(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Talisman(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case BagItem(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case __D_Passive:
-                                enumParam2 = null;
+                                text2 = null;
                             case Consumable(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case PreciousLoot(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Meta(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Perk(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Skin(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Head(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case Aspect(id):
-                                enumParam2 = id;
+                                text2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam2 = id;
+                                text2 = id;
                         }
-                        i._itemData = dataItem3.byId.get(enumParam2);
+                        i._itemData = dataItem3.byId.get(text2);
                     }
                     itemData2 = (i._itemData);
                     if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && this.inventory.nbWeapons == 1) {
@@ -2468,33 +2468,33 @@ class Hero extends Entity {
                             var iKind8: tool.InventItemKind = i.kind;
                             switch (iKind8) {
                                 case Weapon(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Active(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Talisman(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BagItem(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case __D_Passive:
-                                    enumParam2 = null;
+                                    text2 = null;
                                 case Consumable(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case PreciousLoot(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Meta(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Perk(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Skin(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Head(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Aspect(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                             }
-                            i._itemData = dataItem4.byId.get(enumParam2);
+                            i._itemData = dataItem4.byId.get(text2);
                         }
                         itemData3 = (i._itemData);
                         if ((itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power) && this.inventory.nbActives == 1) {
@@ -2507,33 +2507,33 @@ class Hero extends Entity {
                                 var iKind9: tool.InventItemKind = i.kind;
                                 switch (iKind9) {
                                     case Weapon(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Active(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Talisman(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BagItem(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case __D_Passive:
-                                        enumParam2 = null;
+                                        text2 = null;
                                     case Consumable(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case PreciousLoot(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Meta(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Perk(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Skin(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Head(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Aspect(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                 }
-                                i._itemData = dataItem5.byId.get(enumParam2);
+                                i._itemData = dataItem5.byId.get(text2);
                             }
                             itemData4 = (i._itemData);
                             if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) || i.get_pairedItem() != null) {
@@ -2541,33 +2541,33 @@ class Hero extends Entity {
                                     var iKind10: tool.InventItemKind = i.kind;
                                     switch (iKind10) {
                                         case Weapon(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Active(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Talisman(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case BagItem(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case __D_Passive:
-                                            enumParam2 = null;
+                                            text2 = null;
                                         case Consumable(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case PreciousLoot(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Meta(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Perk(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Skin(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Head(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case Aspect(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                         case BossRushStatueUnlock(id):
-                                            enumParam2 = id;
+                                            text2 = id;
                                     }
-                                    var str: String = "Dual Weapon picked up without paired item: " + enumParam2;
+                                    var str: String = "Dual Weapon picked up without paired item: " + text2;
                                     tool.log.LogUtils.logWarning(str, cast { fileName: "src/en/Hero.hx", lineNumber: 1637, className: "en.Hero", methodName: "pickItem" });
                                     var kindId:String;
                                     if (i._itemData == null) {
@@ -2626,8 +2626,8 @@ class Hero extends Entity {
                     var levelMap: LevelMap = this.getLevelMap();
                     roomAt = levelMap.getRoomAt(this.cx, this.cy);
                 }
-                enumParam = "Entrance";
-                if (roomAt.rType == enumParam) {
+                kindId3 = "Entrance";
+                if (roomAt.rType == kindId3) {
                     i.posID = 0;
                     var old = this.inventory.getEquippedWeaponOn(0);
                     var flag:Bool;
@@ -2637,33 +2637,33 @@ class Hero extends Entity {
                             var iKind12: tool.InventItemKind = i.kind;
                             switch (iKind12) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId3 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId3 = id;
                             }
-                            i._itemData = dataItem7.byId.get(enumParam);
+                            i._itemData = dataItem7.byId.get(kindId3);
                         }
                         itemData5 = (i._itemData);
                         flag = itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield;
@@ -2681,33 +2681,33 @@ class Hero extends Entity {
                 var iKind13: tool.InventItemKind = i.kind;
                 switch (iKind13) {
                     case Weapon(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Active(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Talisman(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case BagItem(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId3 = null;
                     case Consumable(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Meta(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Perk(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Skin(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Head(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case Aspect(id):
-                        enumParam = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        kindId3 = id;
                 }
-                i._itemData = dataItem8.byId.get(enumParam);
+                i._itemData = dataItem8.byId.get(kindId3);
             }
             var group3: Int = i._itemData.group.toInt();
             if (group3 == 7) {
@@ -2722,33 +2722,33 @@ class Hero extends Entity {
                     var iKind14: tool.InventItemKind = i.kind;
                     switch (iKind14) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem9.byId.get(enumParam);
+                    i._itemData = dataItem9.byId.get(kindId3);
                 }
                 itemData7 = (i._itemData);
                 var flag3: Bool;
@@ -2758,33 +2758,33 @@ class Hero extends Entity {
                         var iKind15: tool.InventItemKind = i.kind;
                         switch (iKind15) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId3 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId3 = id;
                         }
-                        i._itemData = dataItem10.byId.get(enumParam);
+                        i._itemData = dataItem10.byId.get(kindId3);
                     }
                     itemData8 = (i._itemData);
                     flag3 = (itemData8.group == Data.Item_group.Melee || itemData8.group == Data.Item_group.Ranged || itemData8.group == Data.Item_group.Shield) && this.inventory.hasDualWeapon();
@@ -2853,7 +2853,7 @@ class Hero extends Entity {
         var inf3: Data.Affix;
         var i2: tool.InventItem;
         var v: Int;
-        var enumParam: String;
+        var kindId3: String;
         var value4: String;
         var unlockItem: Bool;
         if (i.hasAffix("BlueprintOnPick")) {
@@ -2891,7 +2891,7 @@ class Hero extends Entity {
         } else {
             unlockItem = false;
         }
-        var enumParam2: String;
+        var text2: String;
         var str: String;
         if (unlockItem) {
             var iKind9: tool.InventItemKind = i.kind;
@@ -2927,34 +2927,34 @@ class Hero extends Entity {
             var iKind2: tool.InventItemKind = i.kind;
             switch (iKind2) {
                 case Weapon(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Active(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Talisman(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case BagItem(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case __D_Passive:
-                    enumParam2 = null;
+                    text2 = null;
                 case Consumable(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case PreciousLoot(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Meta(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Perk(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Skin(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Head(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case Aspect(id):
-                    enumParam2 = id;
+                    text2 = id;
                 case BossRushStatueUnlock(id):
-                    enumParam2 = id;
+                    text2 = id;
             }
             var gameLog: LogManager = this._level.game.log;
-            gameLog.blueprint((enumParam = enumParam2), (str = r), true, false);
+            gameLog.blueprint((kindId3 = text2), (str = r), true, false);
         }
         var iKind10: tool.InventItemKind = i.kind;
         switch (iKind10) {
@@ -2964,33 +2964,33 @@ class Hero extends Entity {
                     var iKind11: tool.InventItemKind = i.kind;
                     switch (iKind11) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem.byId.get(enumParam);
+                    i._itemData = dataItem.byId.get(kindId3);
                 }
                 var itemData: Data.Item = (cast i._itemData);
                 if ((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield ) && i.posID == 2) {
@@ -3005,33 +3005,33 @@ class Hero extends Entity {
                     var iKind12: tool.InventItemKind = i.kind;
                     switch (iKind12) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem2.byId.get(enumParam);
+                    i._itemData = dataItem2.byId.get(kindId3);
                 }
                 var itemData2: Data.Item = (cast i._itemData);
                 if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() != null) {
@@ -3053,33 +3053,33 @@ class Hero extends Entity {
                     var iKind14: tool.InventItemKind = i.kind;
                     switch (iKind14) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem3.byId.get(enumParam);
+                    i._itemData = dataItem3.byId.get(kindId3);
                 }
                 var itemData3: Data.Item = (cast i._itemData);
                 if ((itemData3.group == Data.Item_group.Melee || itemData3.group == Data.Item_group.Ranged || itemData3.group == Data.Item_group.Shield ) && i.posID == 2) {
@@ -3094,33 +3094,33 @@ class Hero extends Entity {
                     var iKind15: tool.InventItemKind = i.kind;
                     switch (iKind15) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem4.byId.get(enumParam);
+                    i._itemData = dataItem4.byId.get(kindId3);
                 }
                 var itemData4: Data.Item = (cast i._itemData);
                 if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() != null) {
@@ -3147,89 +3147,89 @@ class Hero extends Entity {
                 switch (iKind17) {
                     case Weapon(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Active(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Talisman(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BagItem(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId3 = null;
                     case Consumable(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Meta(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Perk(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Skin(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Head(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Aspect(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                 }
-                if (enumParam != null) {
-                    switch (enumParam) {
+                if (kindId3 != null) {
+                    switch (kindId3) {
                         case "BankFloor1Keycard", "BankFloor2Keycard", "BankFloor3Keycard":
                             var iKind3: tool.InventItemKind = i.kind;
                             switch (iKind3) {
                                 case Weapon(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Active(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Talisman(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BagItem(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case __D_Passive:
-                                    enumParam2 = null;
+                                    text2 = null;
                                 case Consumable(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case PreciousLoot(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Meta(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Perk(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Skin(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Head(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Aspect(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                             }
                             var kindId: String;
-                            if (enumParam2 == "BankFloor1Keycard") {
+                            if (text2 == "BankFloor1Keycard") {
                                 this._level.getEntities(en.inter.door.BankNpcDoor)[0].openAndUnlock();
                             }
                             var n2: Int = 0;
@@ -3310,8 +3310,8 @@ class Hero extends Entity {
                             this.onEquipedItemsChange();
                             var me: Audio = Audio.ME;
                             var loader = hxd.Res.get_loader();
-                            enumParam2 = "sfx/inter/pick_book.wav";
-                            me.playUIEvent((cast loader.loadCache(enumParam2, hxd.res.Sound) : hxd.res.Sound), null);
+                            text2 = "sfx/inter/pick_book.wav";
+                            me.playUIEvent((cast loader.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "QuarterUp":
                             if ((this.inventory.countItemKind("QuarterUp") : Int) % 4 == 0) {
                                 new TierSelect(this, from, i);
@@ -3355,8 +3355,8 @@ class Hero extends Entity {
                             this.onEquipedItemsChange();
                             var me2: Audio = Audio.ME;
                             var loader2 = hxd.Res.get_loader();
-                            enumParam2 = "sfx/inter/pick_book.wav";
-                            me2.playUIEvent((cast loader2.loadCache(enumParam2, hxd.res.Sound) : hxd.res.Sound), null);
+                            text2 = "sfx/inter/pick_book.wav";
+                            me2.playUIEvent((cast loader2.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TacticUp":
                             var gameLog4: LogManager = this._level.game.log;
                             var value4 = Lang.t._("{Tactique@TA} augmentée !");
@@ -3393,8 +3393,8 @@ class Hero extends Entity {
                             this.onEquipedItemsChange();
                             var me3: Audio = Audio.ME;
                             var loader3 = hxd.Res.get_loader();
-                            enumParam2 = "sfx/inter/pick_book.wav";
-                            me3.playUIEvent((cast loader3.loadCache(enumParam2, hxd.res.Sound) : hxd.res.Sound), null);
+                            text2 = "sfx/inter/pick_book.wav";
+                            me3.playUIEvent((cast loader3.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TridentKey":
                             if (this.inventory.hasItem("TridentMap")) {
                                 this.inventory.removeAll("TridentMap");
@@ -3433,15 +3433,15 @@ class Hero extends Entity {
                     switch (iKind21) {
                         case Weapon(_):
                             var onlyName: String = i.getOnlyName(rpShort);
-                            var enumParam4: String;
+                            var nameSuffix: String;
                             if (i.hasLevels()) {
-                                enumParam2 = " ";
-                                enumParam4 = (enumParam2 : LocaleString).add(i.getNameSuffix());
+                                text2 = " ";
+                                nameSuffix = (text2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                enumParam2 = "";
-                                enumParam4 = enumParam2;
+                                text2 = "";
+                                nameSuffix = text2;
                             }
-                            enumParam2 = (onlyName : LocaleString).add(enumParam4);
+                            text2 = (onlyName : LocaleString).add(nameSuffix);
                         case Active(_):
                             var onlyName2: String = i.getOnlyName(rpShort);
                             var rpSpace2: String;
@@ -3452,7 +3452,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace2 = rpSpace;
                             }
-                            enumParam2 = (onlyName2 : LocaleString).add(rpSpace2);
+                            text2 = (onlyName2 : LocaleString).add(rpSpace2);
                         case Talisman(_):
                             var onlyName3: String = i.getOnlyName(rpShort);
                             var rpSpace3: String;
@@ -3463,7 +3463,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace3 = rpSpace;
                             }
-                            enumParam2 = (onlyName3 : LocaleString).add(rpSpace3);
+                            text2 = (onlyName3 : LocaleString).add(rpSpace3);
                         case BagItem(_):
                             var onlyName4: String = i.getOnlyName(rpShort);
                             var rpSpace4: String;
@@ -3474,9 +3474,9 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace4 = rpSpace;
                             }
-                            enumParam2 = (onlyName4 : LocaleString).add(rpSpace4);
+                            text2 = (onlyName4 : LocaleString).add(rpSpace4);
                         case __D_Passive:
-                            enumParam2 = "";
+                            text2 = "";
                         case Consumable(_):
                             var onlyName5: String = i.getOnlyName(rpShort);
                             var rpSpace5: String;
@@ -3487,7 +3487,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace5 = rpSpace;
                             }
-                            enumParam2 = (onlyName5 : LocaleString).add(rpSpace5);
+                            text2 = (onlyName5 : LocaleString).add(rpSpace5);
                         case PreciousLoot(_):
                             var onlyName6: String = i.getOnlyName(rpShort);
                             var rpSpace6: String;
@@ -3498,7 +3498,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace6 = rpSpace;
                             }
-                            enumParam2 = (onlyName6 : LocaleString).add(rpSpace6);
+                            text2 = (onlyName6 : LocaleString).add(rpSpace6);
                         case Meta(_):
                             var onlyName7: String = i.getOnlyName(rpShort);
                             var rpSpace7: String;
@@ -3509,7 +3509,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace7 = rpSpace;
                             }
-                            enumParam2 = (onlyName7 : LocaleString).add(rpSpace7);
+                            text2 = (onlyName7 : LocaleString).add(rpSpace7);
                         case Perk(_):
                             var onlyName8: String = i.getOnlyName(rpShort);
                             var rpSpace8: String;
@@ -3520,7 +3520,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace8 = rpSpace;
                             }
-                            enumParam2 = (onlyName8 : LocaleString).add(rpSpace8);
+                            text2 = (onlyName8 : LocaleString).add(rpSpace8);
                         case Skin(_):
                             var onlyName9: String = i.getOnlyName(rpShort);
                             var rpSpace9: String;
@@ -3531,7 +3531,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace9 = rpSpace;
                             }
-                            enumParam2 = (onlyName9 : LocaleString).add(rpSpace9);
+                            text2 = (onlyName9 : LocaleString).add(rpSpace9);
                         case Head(_):
                             var onlyName10: String = i.getOnlyName(rpShort);
                             var rpSpace10: String;
@@ -3542,7 +3542,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace10 = rpSpace;
                             }
-                            enumParam2 = (onlyName10 : LocaleString).add(rpSpace10);
+                            text2 = (onlyName10 : LocaleString).add(rpSpace10);
                         case Aspect(_):
                             var onlyName11: String = i.getOnlyName(rpShort);
                             var rpSpace11: String;
@@ -3553,7 +3553,7 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace11 = rpSpace;
                             }
-                            enumParam2 = (onlyName11 : LocaleString).add(rpSpace11);
+                            text2 = (onlyName11 : LocaleString).add(rpSpace11);
                         case BossRushStatueUnlock(_):
                             var onlyName12: String = i.getOnlyName(rpShort);
                             var rpSpace12: String;
@@ -3564,9 +3564,9 @@ class Hero extends Entity {
                                 var rpSpace = "";
                                 rpSpace12 = rpSpace;
                             }
-                            enumParam2 = (onlyName12 : LocaleString).add(rpSpace12);
+                            text2 = (onlyName12 : LocaleString).add(rpSpace12);
                     }
-                    var value4 = Std.string(enumParam2);
+                    var value4 = Std.string(text2);
                     var iKind22: tool.InventItemKind = i.kind;
                     switch (iKind22) {
                         case Weapon(id):
@@ -3607,56 +3607,56 @@ class Hero extends Entity {
                     switch (iKind23) {
                         case Weapon(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Active(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Talisman(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case BagItem(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Meta(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Perk(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Skin(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Head(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case Aspect(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
                             value4 = id;
-                            enumParam2 = id;
-                            enumParam = id;
+                            text2 = id;
+                            kindId3 = id;
                     }
-                    i._itemData = dataItem5.byId.get(enumParam);
+                    i._itemData = dataItem5.byId.get(kindId3);
                 }
                 var inf: Data.Item = (cast i._itemData);
                 if (i.isSmallHealing() || i.isLargeHealing()) {
@@ -3689,56 +3689,56 @@ class Hero extends Entity {
                         switch (iKind24) {
                             case Weapon(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Active(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Talisman(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case BagItem(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId3 = null;
                             case Consumable(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case PreciousLoot(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Meta(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Perk(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Skin(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Head(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case Aspect(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                             case BossRushStatueUnlock(id):
                                 value4 = id;
-                                enumParam2 = id;
-                                enumParam = id;
+                                text2 = id;
+                                kindId3 = id;
                         }
-                        this.addInfection(cast((cast dataItem6.byId.get(enumParam) : Data.Item).props.count, Int), false, true);
+                        this.addInfection(cast((cast dataItem6.byId.get(kindId3) : Data.Item).props.count, Int), false, true);
                     }
                     if (this._level.game.data.heroInfection > 0.0 && i.hasAffix("CleanFood")) {
                         n = Std.int(cast(Data.affix.byId.get("CleanFood").props.prct, Float) * this.getInfectionMax());
@@ -3753,57 +3753,57 @@ class Hero extends Entity {
                 switch (iKind25) {
                     case Weapon(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Active(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Talisman(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BagItem(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId3 = null;
                     case Consumable(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Meta(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Perk(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Skin(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Head(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Aspect(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                 }
-                if (enumParam != null) {
-                    switch (enumParam) {
+                if (kindId3 != null) {
+                    switch (kindId3) {
                         case "AllUp":
                             var i2 = tool.InventItem.fromItem("SurvivalUp", null);
                             this.inventory.add(i2);
@@ -3894,34 +3894,34 @@ class Hero extends Entity {
                                         var kind: tool.InventItemKind = this.inventory.getTalisman().kind;
                                         switch (kind) {
                                             case Weapon(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Active(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Talisman(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case BagItem(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case __D_Passive:
-                                                enumParam2 = null;
+                                                text2 = null;
                                             case Consumable(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case PreciousLoot(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Meta(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Perk(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Skin(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Head(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case Aspect(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                             case BossRushStatueUnlock(id):
-                                                enumParam2 = id;
+                                                text2 = id;
                                         }
                                         str = "PrisonerCloth";
-                                        flag = enumParam2 == str;
+                                        flag = text2 == str;
                                     } else {
                                         flag = false;
                                     }
@@ -3998,33 +3998,33 @@ class Hero extends Entity {
                                 var iKind28: tool.InventItemKind = i.kind;
                                 switch (iKind28) {
                                     case Weapon(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Active(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Talisman(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BagItem(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case __D_Passive:
-                                        enumParam2 = null;
+                                        text2 = null;
                                     case Consumable(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case PreciousLoot(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Meta(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Perk(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Skin(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Head(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Aspect(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                 }
-                                i._itemData = dataItem7.byId.get(enumParam2);
+                                i._itemData = dataItem7.byId.get(text2);
                             }
                             this.removeInfection(Std.int(cast(i._itemData.props.prct, Float) * this.getInfectionMax()), null, null);
                         case "InfectionRemedySmall":
@@ -4033,33 +4033,33 @@ class Hero extends Entity {
                                 var iKind29: tool.InventItemKind = i.kind;
                                 switch (iKind29) {
                                     case Weapon(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Active(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Talisman(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BagItem(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case __D_Passive:
-                                        enumParam2 = null;
+                                        text2 = null;
                                     case Consumable(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case PreciousLoot(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Meta(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Perk(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Skin(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Head(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case Aspect(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam2 = id;
+                                        text2 = id;
                                 }
-                                i._itemData = dataItem8.byId.get(enumParam2);
+                                i._itemData = dataItem8.byId.get(text2);
                             }
                             inf2 = (cast i._itemData);
                             var propsPower: Dynamic = inf2.props.power;
@@ -4127,33 +4127,33 @@ class Hero extends Entity {
                             var iKind31: tool.InventItemKind = i.kind;
                             switch (iKind31) {
                                 case Weapon(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Active(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Talisman(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BagItem(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case __D_Passive:
-                                    enumParam2 = null;
+                                    text2 = null;
                                 case Consumable(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case PreciousLoot(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Meta(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Perk(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Skin(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Head(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case Aspect(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam2 = id;
+                                    text2 = id;
                             }
-                            i._itemData = dataItem9.byId.get(enumParam = enumParam2);
+                            i._itemData = dataItem9.byId.get(kindId3 = text2);
                         }
                         value2 = Const.prettifyPrice(cast(i._itemData.props.power, Float));
                         value = value2;
@@ -4168,33 +4168,33 @@ class Hero extends Entity {
                         var iKind32: tool.InventItemKind = i.kind;
                         switch (iKind32) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId3 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId3 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId3 = id;
                         }
-                        i._itemData = dataItem10.byId.get(enumParam);
+                        i._itemData = dataItem10.byId.get(kindId3);
                     }
                     game.addScore(from, cast(i._itemData.props.power, Int));
                 } else {
@@ -4204,34 +4204,34 @@ class Hero extends Entity {
                     var iKind33: tool.InventItemKind = i.kind;
                     switch (iKind33) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId3 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId3 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId3 = id;
                     }
                     var kindId: String;
-                    if (enumParam == "CursedGem") {
+                    if (kindId3 == "CursedGem") {
                         if (i._itemData == null) {
                             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var iKind34: tool.InventItemKind = i.kind;
@@ -4276,56 +4276,56 @@ class Hero extends Entity {
                 switch (iKind35) {
                     case Weapon(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Active(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Talisman(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BagItem(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId3 = null;
                     case Consumable(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case PreciousLoot(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Meta(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Perk(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Skin(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Head(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case Aspect(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                     case BossRushStatueUnlock(id):
                         value4 = id;
-                        enumParam2 = id;
-                        enumParam = id;
+                        text2 = id;
+                        kindId3 = id;
                 }
-                if (user4.itemMeta.addPermanentItem(enumParam)) {
+                if (user4.itemMeta.addPermanentItem(kindId3)) {
                     this.inventory.add(i);
                     this._level.game.modalPause();
                     var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -4334,55 +4334,55 @@ class Hero extends Entity {
                         case Weapon(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Active(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Talisman(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case BagItem(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case __D_Passive:
-                            enumParam2 = null;
+                            text2 = null;
                         case Consumable(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case PreciousLoot(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Meta(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Perk(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Skin(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Head(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case Aspect(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                         case BossRushStatueUnlock(id):
                             value4 = id;
                             str = id;
-                            enumParam2 = id;
+                            text2 = id;
                     }
-                    new RewardPopup(dataItem12.byId.get(enumParam2), () -> this._level.game.resume());
+                    new RewardPopup(dataItem12.byId.get(text2), () -> this._level.game.resume());
                     var iKind37: tool.InventItemKind = i.kind;
                     switch (iKind37) {
                         case Weapon(id):

@@ -76,8 +76,8 @@ class TwitchIrc {
         switch (r) {
             case Error(e):
                 this._error(e);
-            case Data(enumParam):
-                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = enumParam;
+            case Data(payload):
+                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = payload;
                 if (d.token == null || d.nick == null) {
                     this._error("Missing data");
                     return;

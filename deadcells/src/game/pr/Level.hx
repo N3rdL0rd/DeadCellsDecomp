@@ -3125,7 +3125,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function updatedDelayedLoots(): Void {
-        var enumParam: String;
+        var kindId2: String;
         var str: String;
         var itemDrop: en.inter.ItemDrop;
         var itemDrop2: en.inter.ItemDrop;
@@ -3147,42 +3147,42 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     iKind = i.kind;
                     switch (iKind) {
                         case Weapon(var19):
-                            enumParam = var19;
+                            kindId2 = var19;
                             str = var19;
                         case Active(var51):
-                            enumParam = var51;
+                            kindId2 = var51;
                             str = var51;
                         case Talisman(var52):
-                            enumParam = var52;
+                            kindId2 = var52;
                             str = var52;
                         case BagItem(var53):
-                            enumParam = var53;
+                            kindId2 = var53;
                             str = var53;
                         case __D_Passive:
                             str = null;
                         case Consumable(var55):
-                            enumParam = var55;
+                            kindId2 = var55;
                             str = var55;
                         case PreciousLoot(var56):
-                            enumParam = var56;
+                            kindId2 = var56;
                             str = var56;
                         case Meta(var57):
-                            enumParam = var57;
+                            kindId2 = var57;
                             str = var57;
                         case Perk(var58):
-                            enumParam = var58;
+                            kindId2 = var58;
                             str = var58;
                         case Skin(var59):
-                            enumParam = var59;
+                            kindId2 = var59;
                             str = var59;
                         case Head(var60):
-                            enumParam = var60;
+                            kindId2 = var60;
                             str = var60;
                         case Aspect(var61):
-                            enumParam = var61;
+                            kindId2 = var61;
                             str = var61;
                         case BossRushStatueUnlock(var62):
-                            enumParam = var62;
+                            kindId2 = var62;
                             str = var62;
                     }
                     if (str == null) {

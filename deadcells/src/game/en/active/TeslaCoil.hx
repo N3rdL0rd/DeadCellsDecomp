@@ -104,7 +104,7 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function fixedUpdate(): Void {
-        var enumParam: String;
+        var text: String;
         var aoeDurationS: Float;
         var itemData: Data.Item;
         var item4: tool.InventItem;
@@ -186,33 +186,33 @@ class TeslaCoil extends en.active.Turret {
                             kind3 = item4.kind;
                             switch (kind3) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    text = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    text = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    text = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text = id;
                             }
-                            item4._itemData = dataItem2.byId.get(enumParam);
+                            item4._itemData = dataItem2.byId.get(text);
                         }
                         itemData = (item4._itemData);
                     }
@@ -226,33 +226,33 @@ class TeslaCoil extends en.active.Turret {
                             kind4 = item5.kind;
                             switch (kind4) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    text = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    text = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    text = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text = id;
                             }
-                            item5._itemData = dataItem3.byId.get(enumParam);
+                            item5._itemData = dataItem3.byId.get(text);
                         }
                         itemData2 = (item5._itemData);
                     }
@@ -284,33 +284,33 @@ class TeslaCoil extends en.active.Turret {
                                 kind5 = item6.kind;
                                 switch (kind5) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        text = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        text = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        text = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        text = id;
                                 }
-                                item6._itemData = dataItem4.byId.get(enumParam);
+                                item6._itemData = dataItem4.byId.get(text);
                             }
                             itemData3 = (item6._itemData);
                         }
@@ -324,33 +324,33 @@ class TeslaCoil extends en.active.Turret {
                                 kind6 = item7.kind;
                                 switch (kind6) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        text = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        text = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        text = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        text = id;
                                 }
-                                item7._itemData = dataItem5.byId.get(enumParam);
+                                item7._itemData = dataItem5.byId.get(text);
                             }
                             itemData4 = (item7._itemData);
                         }
@@ -365,33 +365,33 @@ class TeslaCoil extends en.active.Turret {
                                 kind7 = item8.kind;
                                 switch (kind7) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        text = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        text = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        text = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        text = id;
                                 }
-                                item8._itemData = dataItem6.byId.get(enumParam);
+                                item8._itemData = dataItem6.byId.get(text);
                             }
                             itemData5 = (item8._itemData);
                         }
@@ -415,8 +415,8 @@ class TeslaCoil extends en.active.Turret {
                                             } else {
                                                 propsDps3 = Std.string(propsDps);
                                             }
-                                            enumParam = propsDps3.substr(1, 999);
-                                            propsDps2 = cast(Std.parseInt("0x" + enumParam), Int);
+                                            text = propsDps3.substr(1, 999);
+                                            propsDps2 = cast(Std.parseInt("0x" + text), Int);
                                         }
                                     } else {
                                         propsDps4 = propsDps;
@@ -470,33 +470,33 @@ class TeslaCoil extends en.active.Turret {
                                 kind8 = item9.kind;
                                 switch (kind8) {
                                     case Weapon(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Active(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Talisman(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BagItem(id):
-                                        enumParam = id;
+                                        text = id;
                                     case __D_Passive:
-                                        enumParam = null;
+                                        text = null;
                                     case Consumable(id):
-                                        enumParam = id;
+                                        text = id;
                                     case PreciousLoot(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Meta(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Perk(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Skin(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Head(id):
-                                        enumParam = id;
+                                        text = id;
                                     case Aspect(id):
-                                        enumParam = id;
+                                        text = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam = id;
+                                        text = id;
                                 }
-                                item9._itemData = dataItem7.byId.get(enumParam);
+                                item9._itemData = dataItem7.byId.get(text);
                             }
                             itemData6 = (item9._itemData);
                         }
@@ -513,33 +513,33 @@ class TeslaCoil extends en.active.Turret {
                                     kind9 = item10.kind;
                                     switch (kind9) {
                                         case Weapon(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Active(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Talisman(id):
-                                            enumParam = id;
+                                            text = id;
                                         case BagItem(id):
-                                            enumParam = id;
+                                            text = id;
                                         case __D_Passive:
-                                            enumParam = null;
+                                            text = null;
                                         case Consumable(id):
-                                            enumParam = id;
+                                            text = id;
                                         case PreciousLoot(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Meta(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Perk(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Skin(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Head(id):
-                                            enumParam = id;
+                                            text = id;
                                         case Aspect(id):
-                                            enumParam = id;
+                                            text = id;
                                         case BossRushStatueUnlock(id):
-                                            enumParam = id;
+                                            text = id;
                                     }
-                                    item10._itemData = dataItem8.byId.get(enumParam);
+                                    item10._itemData = dataItem8.byId.get(text);
                                 }
                                 itemData7 = (item10._itemData);
                             }

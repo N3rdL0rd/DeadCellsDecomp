@@ -49,7 +49,7 @@ class LeechBuff extends PassivePower {
         var itemData8: Data.Item;
         var item10: tool.InventItem;
         super.onCooldownEnd(k, idx);
-        var enumParam: String = "casting";
+        var text: String = "casting";
         if (k == "casting") {
             var tier: Int = this.owner.getRelevantTierFor(this.item);
             if (this.item == null) {

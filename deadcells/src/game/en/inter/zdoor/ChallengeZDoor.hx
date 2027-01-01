@@ -66,8 +66,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
             case Timed(_):
                 var type3: ZDoorType = this.type;
                 switch (type3) {
-                    case Timed(enumParam74):
-                        value2 = enumParam74 * 60.0 + 1.0 - this._level.game.data.gameTimeS;
+                    case Timed(mins2):
+                        value2 = mins2 * 60.0 + 1.0 - this._level.game.data.gameTimeS;
                         value = (value2 < 0.0 ? 0.0 : value2);
                     default:
                         value = 0.0;

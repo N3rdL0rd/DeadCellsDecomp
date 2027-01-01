@@ -19,7 +19,7 @@ class KnivesCircle extends Power {
         if (this.item == null) {
             itemData = null;
         } else {
-            var enumParam: String;
+            var text: String;
             var item6: tool.InventItem = this.item;
             itemData = (item6.getItemData());
         }
@@ -31,7 +31,7 @@ class KnivesCircle extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var enumParam: String;
+                var text: String;
                 var item7: tool.InventItem;
                 item7 = this.item;
                 itemData2 = (item7.getItemData());

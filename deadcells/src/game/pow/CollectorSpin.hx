@@ -402,7 +402,7 @@ class CollectorSpin extends Power {
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
         if (!this.cd.has("chargingCollectorSpin") && timeLeft > 0.0) {
             var itemData: Data.Item;
-            var enumParam: String;
+            var text: String;
             if (this.item == null) {
                 itemData = null;
             } else {
@@ -865,9 +865,9 @@ class CollectorSpin extends Power {
                         var item5: tool.InventItem = this.item;
                         if (item5._itemData == null) {
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            enumParam = item5.getKindId();
+                            text = item5.getKindId();
                             var byId2: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
-                            item5._itemData = dataItem3.byId.get(enumParam);
+                            item5._itemData = dataItem3.byId.get(text);
                         }
                         itemData3 = (item5._itemData);
                     }
@@ -901,9 +901,9 @@ class CollectorSpin extends Power {
                         var item7: tool.InventItem = this.item;
                         if (item7._itemData == null) {
                             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            enumParam = item7.getKindId();
+                            text = item7.getKindId();
                             var byId3: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
-                            item7._itemData = dataItem4.byId.get(enumParam);
+                            item7._itemData = dataItem4.byId.get(text);
                         }
                         itemData4 = (item7._itemData);
                     }
@@ -927,8 +927,8 @@ class CollectorSpin extends Power {
                                         propsDps4 = 0.0;
                                     } else {
                                         var propsDps5: String = (propsDps == null ? null : Std.string(propsDps));
-                                        enumParam = propsDps5.substr(1, 999);
-                                        propsDps4 = cast(Std.parseInt("0x" + enumParam), Int);
+                                        text = propsDps5.substr(1, 999);
+                                        propsDps4 = cast(Std.parseInt("0x" + text), Int);
                                     }
                                 } else {
                                     var propsDps3: Array<Float> = propsDps;
@@ -982,9 +982,9 @@ class CollectorSpin extends Power {
                         var item8: tool.InventItem = this.item;
                         if (item8._itemData == null) {
                             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            enumParam = item8.getKindId();
+                            text = item8.getKindId();
                             var byId4: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
-                            item8._itemData = dataItem5.byId.get(enumParam);
+                            item8._itemData = dataItem5.byId.get(text);
                         }
                         itemData5 = (item8._itemData);
                     }
@@ -1451,9 +1451,9 @@ class CollectorSpin extends Power {
                             var item10: tool.InventItem = this.item;
                             if (item10._itemData == null) {
                                 var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                enumParam = item10.getKindId();
+                                text = item10.getKindId();
                                 var byId5: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
-                                item10._itemData = dataItem6.byId.get(enumParam);
+                                item10._itemData = dataItem6.byId.get(text);
                             }
                             itemData6 = (item10._itemData);
                         }
@@ -1477,8 +1477,8 @@ class CollectorSpin extends Power {
                                             propsDps6 = 0.0;
                                         } else {
                                             var propsDps7: String = (propsDps2 == null ? null : Std.string(propsDps2));
-                                            enumParam = propsDps7.substr(1, 999);
-                                            propsDps6 = cast(Std.parseInt("0x" + enumParam), Int);
+                                            text = propsDps7.substr(1, 999);
+                                            propsDps6 = cast(Std.parseInt("0x" + text), Int);
                                         }
                                     } else {
                                         var propsDps8: Array<Float> = propsDps2;
@@ -1531,9 +1531,9 @@ class CollectorSpin extends Power {
                             var item11: tool.InventItem = this.item;
                             if (item11._itemData == null) {
                                 var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                enumParam = item11.getKindId();
+                                text = item11.getKindId();
                                 var byId6: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
-                                item11._itemData = dataItem7.byId.get(enumParam);
+                                item11._itemData = dataItem7.byId.get(text);
                             }
                             itemData7 = (item11._itemData);
                         }

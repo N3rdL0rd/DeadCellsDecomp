@@ -35,7 +35,7 @@ class DamageBuff extends Power {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
-        var enumParam: String = "casting";
+        var text: String = "casting";
         if (k == "casting") {
             var itemData: Data.Item;
             if (this.item == null) {

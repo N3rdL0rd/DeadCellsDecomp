@@ -118,7 +118,7 @@ class Orb extends en.Bullet {
 }
 
     public override function fixedUpdate(): Void {
-        var enumParam: String;
+        var kindId: String;
         var propsDps: Dynamic;
         var rand: libs.Rand = null;
         var flag: Bool = false;
@@ -194,33 +194,33 @@ class Orb extends en.Bullet {
                         kind3 = item4.kind;
                         switch (kind3) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId = id;
                         }
-                        item4._itemData = dataItem2.byId.get(enumParam);
+                        item4._itemData = dataItem2.byId.get(kindId);
                     }
                     a = tool.atk.AttackUtils.createFromHeroItem(parent3, item2, propsDps2 * cast(item4._itemData.props.tick, Float));
                     a.carrier = this;
@@ -265,33 +265,33 @@ class Orb extends en.Bullet {
                 kind4 = item5.kind;
                 switch (kind4) {
                     case Weapon(id):
-                        enumParam = id;
+                        kindId = id;
                     case Active(id):
-                        enumParam = id;
+                        kindId = id;
                     case Talisman(id):
-                        enumParam = id;
+                        kindId = id;
                     case BagItem(id):
-                        enumParam = id;
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId = null;
                     case Consumable(id):
-                        enumParam = id;
+                        kindId = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        kindId = id;
                     case Meta(id):
-                        enumParam = id;
+                        kindId = id;
                     case Perk(id):
-                        enumParam = id;
+                        kindId = id;
                     case Skin(id):
-                        enumParam = id;
+                        kindId = id;
                     case Head(id):
-                        enumParam = id;
+                        kindId = id;
                     case Aspect(id):
-                        enumParam = id;
+                        kindId = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        kindId = id;
                 }
-                item5._itemData = dataItem3.byId.get(enumParam);
+                item5._itemData = dataItem3.byId.get(kindId);
             }
             flag4 = dist >= cast(item5._itemData.props.distance, Float);
         } else {

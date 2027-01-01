@@ -13,7 +13,7 @@ class TierItemFoundScoring extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var enumParam: String;
+        var kindId: String;
         var str: String;
         var c: Int;
         super();
@@ -21,42 +21,42 @@ class TierItemFoundScoring extends GameCinematic {
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {
             case Weapon(var11):
-                enumParam = var11;
+                kindId = var11;
                 str = var11;
             case Active(var46):
-                enumParam = var46;
+                kindId = var46;
                 str = var46;
             case Talisman(var47):
-                enumParam = var47;
+                kindId = var47;
                 str = var47;
             case BagItem(var48):
-                enumParam = var48;
+                kindId = var48;
                 str = var48;
             case __D_Passive:
                 str = null;
             case Consumable(var50):
-                enumParam = var50;
+                kindId = var50;
                 str = var50;
             case PreciousLoot(var51):
-                enumParam = var51;
+                kindId = var51;
                 str = var51;
             case Meta(value):
-                enumParam = value;
+                kindId = value;
                 str = value;
             case Perk(var53):
-                enumParam = var53;
+                kindId = var53;
                 str = var53;
             case Skin(var54):
-                enumParam = var54;
+                kindId = var54;
                 str = var54;
             case Head(var55):
-                enumParam = var55;
+                kindId = var55;
                 str = var55;
             case Aspect(var56):
-                enumParam = var56;
+                kindId = var56;
                 str = var56;
             case BossRushStatueUnlock(var57):
-                enumParam = var57;
+                kindId = var57;
                 str = var57;
         }
         this.icon = Icon.createItemIcon(str, null);
@@ -66,11 +66,11 @@ class TierItemFoundScoring extends GameCinematic {
         var icon: Icon = this.icon;
         icon.x = iconX;
         icon.y = iconY - ih * 0.5;
-        enumParam = item.getKindId();
-        if (enumParam == null) {
+        kindId = item.getKindId();
+        if (kindId == null) {
             c = 4477883;
         } else {
-            c = switch (enumParam) {
+            c = switch (kindId) {
                 case "BrutalityUp": 14492213;
                 case "SurvivalUp": 7971619;
                 case "TacticUp": 11763255;

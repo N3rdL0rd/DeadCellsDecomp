@@ -73,7 +73,7 @@ class BulletBlade extends tool.Weapon {
                 anyHit = true;
             }
         }
-        var enumParam: String;
+        var text: String;
         var flag: Bool;
         if (this.castBullets) {
             var item2: tool.InventItem = this.item;
@@ -83,33 +83,33 @@ class BulletBlade extends tool.Weapon {
             } else {
                 switch (item2.kind) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                flag2 = enumParam != null;
+                flag2 = text != null;
             }
             var hasAmmo: Bool;
             if (flag2) {
@@ -117,33 +117,33 @@ class BulletBlade extends tool.Weapon {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (item2.kind) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item2._itemData = dataItem.byId.get(enumParam);
+                    item2._itemData = dataItem.byId.get(text);
                 }
                 hasAmmo = item2._itemData.commonProps.ammo != null;
             } else {
@@ -207,8 +207,8 @@ class BulletBlade extends tool.Weapon {
                         }
 
                 case TClass(String):
-                            enumParam = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
-                            dmgPower2 = cast(Std.parseInt("0x" + enumParam), Int);
+                            text = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
+                            dmgPower2 = cast(Std.parseInt("0x" + text), Int);
 
                 default:
                     dmgPower2 = 0.0;
@@ -228,33 +228,33 @@ class BulletBlade extends tool.Weapon {
                 } else {
                     switch (item3.kind) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    flag4 = enumParam != null;
+                    flag4 = text != null;
                 }
                 var hasAmmo: Bool;
                 if (flag4) {
@@ -262,33 +262,33 @@ class BulletBlade extends tool.Weapon {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (item3.kind) {
                             case Weapon(id):
-                                enumParam = id;
+                                text = id;
                             case Active(id):
-                                enumParam = id;
+                                text = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text = id;
                             case Meta(id):
-                                enumParam = id;
+                                text = id;
                             case Perk(id):
-                                enumParam = id;
+                                text = id;
                             case Skin(id):
-                                enumParam = id;
+                                text = id;
                             case Head(id):
-                                enumParam = id;
+                                text = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text = id;
                         }
-                        item3._itemData = dataItem2.byId.get(enumParam);
+                        item3._itemData = dataItem2.byId.get(text);
                     }
                     hasAmmo = item3._itemData.commonProps.ammo != null;
                 } else {
@@ -320,8 +320,8 @@ class BulletBlade extends tool.Weapon {
                         pivot.isUndefined = false;
                     }
                 }
-                enumParam = bSpr.groupName;
-                if ("auraShard" != enumParam) {
+                text = bSpr.groupName;
+                if ("auraShard" != text) {
                     bSpr.groupName = "auraShard";
                 }
                 if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
@@ -330,9 +330,9 @@ class BulletBlade extends tool.Weapon {
                     groupName = bSpr.groupName;
                     bSpr.group = ((groupName == null ? lib3.currentGroup : lib3.groups.get(groupName)));
                     var lib2: SpriteLib = bSpr.lib;
-                    enumParam = bSpr.groupName;
+                    text = bSpr.groupName;
                     var currentGroup: LibGroup;
-                    currentGroup = (enumParam == null ? lib2.currentGroup : lib2.groups.get(enumParam));
+                    currentGroup = (text == null ? lib2.currentGroup : lib2.groups.get(text));
                     bSpr.frameData = ((currentGroup == null ? null : currentGroup.frames[rtVisualFrame]));
                     if (bSpr.frameData == null) {
                         throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';

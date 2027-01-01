@@ -172,8 +172,8 @@ class EndScoreMode extends Process {
             this.sendText.set_text(Lang.t._("Échec de l'envoi du score : ::reason::",{ reason: s }));
             this.sendText.set_textColor(15081242);
             this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
-        case Data(enumParam73):
-            var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
+        case Data(payload):
+            var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = payload;
             this.saveScoreSuccess = true;
             this.sendText.set_text(Lang.t._("Score envoyé avec succés !"));
             this.sendText.set_textColor(1632035);

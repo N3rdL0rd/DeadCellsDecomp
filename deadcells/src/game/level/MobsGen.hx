@@ -91,8 +91,8 @@ class MobGenInfos {
             switch (typeof) {
                 case TInt, TFloat:
                     mg.minPackSize = mg.maxPackSize = cast(data.packSize, Int);
-                case TClass(enumParam54):
-                    if (enumParam54 == hl.types.ArrayBase) {
+                case TClass(cls):
+                    if (cls == hl.types.ArrayBase) {
                         mg.minPackSize = Std.int(cast(data.packSize[0], Float));
                         if (cast((data.packSize : Dynamic).length, Float) > 1.0) {
                             mg.maxPackSize = Std.int(cast(data.packSize[1], Float));
@@ -659,8 +659,8 @@ class MobsGen {
                         switch (typeof) {
                             case TInt, TFloat:
                                 n2 = companion.number;
-                            case TClass(enumParam251):
-                                if (enumParam251 == hl.types.ArrayBase) {
+                            case TClass(cls):
+                                if (cls == hl.types.ArrayBase) {
                                     if (cast((companion.number : Dynamic).length, Float) > 1.0) {
                                         var rseed4: Rand = this.rseed;
                                         var dyn: Int = cast(companion.number[0], Int);

@@ -37,8 +37,8 @@ class NewsPanel extends Process {
         switch (r) {
             case Error(_):
                 NewsPanel.data = null;
-            case Data(enumParam12):
-                var d: { var image: String; var text: String; var title: String; var url: String; } = enumParam12;
+            case Data(payload):
+                var d: { var image: String; var text: String; var title: String; var url: String; } = payload;
                 NewsPanel.data = d;
         }
         if (!this.destroyed) {

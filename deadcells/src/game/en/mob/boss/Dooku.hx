@@ -530,7 +530,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var taunt: String;
         var kindId: String;
-        var enumParam2: String;
+        var text: String;
         super.onDamage(a);
         if (this.cd.has("taunt")) {
             return;
@@ -550,7 +550,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var flag: Bool;
             if (a.sourceItem != null) {
                 kindId = a.sourceItem.getKindId();
-                enumParam2 = "SpawnCat";
+                text = "SpawnCat";
                 flag = kindId == "SpawnCat" || a.sourceItem.getKindId() == "CatAttack";
             } else {
                 flag = false;

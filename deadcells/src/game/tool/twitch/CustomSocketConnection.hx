@@ -82,8 +82,8 @@ class CustomSocketConnection {
         switch (r) {
             case Error(e):
                 throw e;
-            case Data(enumParam18):
-                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = enumParam18;
+            case Data(payload2):
+                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = payload2;
                 if (d.token == null || d.nick == null) {
                     throw "Missing data";
                 }

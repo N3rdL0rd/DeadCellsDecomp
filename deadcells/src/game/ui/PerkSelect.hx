@@ -356,7 +356,7 @@ class PerkSelect extends Process {
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
         var rtSuffix14: String;
-        var enumParam3: String;
+        var text2: String;
         var onlyName14: String;
         var rtSuffix15: String;
         var onlyName15: String;
@@ -848,7 +848,7 @@ class PerkSelect extends Process {
                 if (ii.hasAffix("Colorless")) {
                     var langT2 = Lang.t;
                     var iiKind3 = ii.kind;
-                    var enumParam3:String;
+                    var text2:String;
                     switch (iiKind3) {
                         case Weapon(rtValue):
                             var onlyName13 = ii.getOnlyName(rtBatchNames);
@@ -860,7 +860,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix14 = rtSuffix;
                             }
-                            enumParam3 = (onlyName13 : LocaleString).add(rtSuffix14);
+                            text2 = (onlyName13 : LocaleString).add(rtSuffix14);
                         case Active(rtValue):
                             var onlyName14 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix15: String;
@@ -871,7 +871,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix15 = rtSuffix;
                             }
-                            enumParam3 = (onlyName14 : LocaleString).add(rtSuffix15);
+                            text2 = (onlyName14 : LocaleString).add(rtSuffix15);
                         case Talisman(rtValue):
                             var onlyName15 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix16: String;
@@ -882,7 +882,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix16 = rtSuffix;
                             }
-                            enumParam3 = (onlyName15 : LocaleString).add(rtSuffix16);
+                            text2 = (onlyName15 : LocaleString).add(rtSuffix16);
                         case BagItem(rtValue):
                             var onlyName16 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix17: String;
@@ -893,9 +893,9 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix17 = rtSuffix;
                             }
-                            enumParam3 = (onlyName16 : LocaleString).add(rtSuffix17);
+                            text2 = (onlyName16 : LocaleString).add(rtSuffix17);
                         case __D_Passive:
-                            enumParam3 = "";
+                            text2 = "";
                         case Consumable(rtValue):
                             var onlyName17 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix18: String;
@@ -906,7 +906,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix18 = rtSuffix;
                             }
-                            enumParam3 = (onlyName17 : LocaleString).add(rtSuffix18);
+                            text2 = (onlyName17 : LocaleString).add(rtSuffix18);
                         case PreciousLoot(rtValue):
                             var onlyName18 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix19: String;
@@ -917,7 +917,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix19 = rtSuffix;
                             }
-                            enumParam3 = (onlyName18 : LocaleString).add(rtSuffix19);
+                            text2 = (onlyName18 : LocaleString).add(rtSuffix19);
                         case Meta(rtValue):
                             var onlyName19 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix20: String;
@@ -928,7 +928,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix20 = rtSuffix;
                             }
-                            enumParam3 = (onlyName19 : LocaleString).add(rtSuffix20);
+                            text2 = (onlyName19 : LocaleString).add(rtSuffix20);
                         case Perk(rtValue):
                             var onlyName20 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix21: String;
@@ -939,7 +939,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix21 = rtSuffix;
                             }
-                            enumParam3 = (onlyName20 : LocaleString).add(rtSuffix21);
+                            text2 = (onlyName20 : LocaleString).add(rtSuffix21);
                         case Skin(rtValue):
                             var onlyName21 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix22: String;
@@ -950,7 +950,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix22 = rtSuffix;
                             }
-                            enumParam3 = (onlyName21 : LocaleString).add(rtSuffix22);
+                            text2 = (onlyName21 : LocaleString).add(rtSuffix22);
                         case Head(rtValue):
                             var onlyName22 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix23: String;
@@ -961,7 +961,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix23 = rtSuffix;
                             }
-                            enumParam3 = (onlyName22 : LocaleString).add(rtSuffix23);
+                            text2 = (onlyName22 : LocaleString).add(rtSuffix23);
                         case Aspect(rtValue):
                             var onlyName23 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix24: String;
@@ -972,7 +972,7 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix24 = rtSuffix;
                             }
-                            enumParam3 = (onlyName23 : LocaleString).add(rtSuffix24);
+                            text2 = (onlyName23 : LocaleString).add(rtSuffix24);
                         case BossRushStatueUnlock(rtValue):
                             var onlyName24 = ii.getOnlyName(rtBatchNames);
                             var rtSuffix25: String;
@@ -983,9 +983,9 @@ class PerkSelect extends Process {
                                 var rtSuffix = "";
                                 rtSuffix25 = rtSuffix;
                             }
-                            enumParam3 = (onlyName24 : LocaleString).add(rtSuffix25);
+                            text2 = (onlyName24 : LocaleString).add(rtSuffix25);
                     }
-                    untranslated = langT2.untranslated("{" + enumParam3 + "@CL}");
+                    untranslated = langT2.untranslated("{" + text2 + "@CL}");
                 } else {
                     var hasTier:Bool;
                     if (rtTier == null) {
@@ -1353,36 +1353,36 @@ class PerkSelect extends Process {
                                     if (ii._itemData == null) {
                                         var dataItem3 = Data.item;
                                         var iiKind8 = ii.kind;
-                                        var enumParam3:String;
+                                        var text2:String;
                                         switch (iiKind8) {
                                             case Weapon(var735):
-                                                enumParam3 = var735;
+                                                text2 = var735;
                                             case Active(var736):
-                                                enumParam3 = var736;
+                                                text2 = var736;
                                             case Talisman(var737):
-                                                enumParam3 = var737;
+                                                text2 = var737;
                                             case BagItem(var738):
-                                                enumParam3 = var738;
+                                                text2 = var738;
                                             case __D_Passive:
-                                                enumParam3 = null;
+                                                text2 = null;
                                             case Consumable(var740):
-                                                enumParam3 = var740;
+                                                text2 = var740;
                                             case PreciousLoot(var741):
-                                                enumParam3 = var741;
+                                                text2 = var741;
                                             case Meta(var742):
-                                                enumParam3 = var742;
+                                                text2 = var742;
                                             case Perk(var743):
-                                                enumParam3 = var743;
+                                                text2 = var743;
                                             case Skin(var744):
-                                                enumParam3 = var744;
+                                                text2 = var744;
                                             case Head(var745):
-                                                enumParam3 = var745;
+                                                text2 = var745;
                                             case Aspect(var746):
-                                                enumParam3 = var746;
+                                                text2 = var746;
                                             case BossRushStatueUnlock(var747):
-                                                enumParam3 = var747;
+                                                text2 = var747;
                                         }
-                                        ii._itemData = dataItem3.byId.get(enumParam3);
+                                        ii._itemData = dataItem3.byId.get(text2);
                                     }
                                     flag2 = ii._itemData.tier1Id != null;
                                 } else {
@@ -1998,7 +1998,7 @@ class PerkSelect extends Process {
                         if (rtTier == "Brutality") {
                             var langT8 = Lang.t;
                             var iiKind14 = ii.kind;
-                            var enumParam3:String;
+                            var text2:String;
                             switch (iiKind14) {
                                 case Weapon(rtValue):
                                     var onlyName97 = ii.getOnlyName(rtBatchNames);
@@ -2010,7 +2010,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix98 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName97 : LocaleString).add(rtSuffix98);
+                                    text2 = (onlyName97 : LocaleString).add(rtSuffix98);
                                 case Active(rtValue):
                                     var onlyName98 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix99: String;
@@ -2021,7 +2021,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix99 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName98 : LocaleString).add(rtSuffix99);
+                                    text2 = (onlyName98 : LocaleString).add(rtSuffix99);
                                 case Talisman(rtValue):
                                     var onlyName99 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix100: String;
@@ -2032,7 +2032,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix100 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName99 : LocaleString).add(rtSuffix100);
+                                    text2 = (onlyName99 : LocaleString).add(rtSuffix100);
                                 case BagItem(rtValue):
                                     var onlyName100 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix101: String;
@@ -2043,9 +2043,9 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix101 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName100 : LocaleString).add(rtSuffix101);
+                                    text2 = (onlyName100 : LocaleString).add(rtSuffix101);
                                 case __D_Passive:
-                                    enumParam3 = "";
+                                    text2 = "";
                                 case Consumable(rtValue):
                                     var onlyName101 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix102: String;
@@ -2056,7 +2056,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix102 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName101 : LocaleString).add(rtSuffix102);
+                                    text2 = (onlyName101 : LocaleString).add(rtSuffix102);
                                 case PreciousLoot(rtValue):
                                     var onlyName102 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix103: String;
@@ -2067,7 +2067,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix103 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName102 : LocaleString).add(rtSuffix103);
+                                    text2 = (onlyName102 : LocaleString).add(rtSuffix103);
                                 case Meta(rtValue):
                                     var onlyName103 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix104: String;
@@ -2078,7 +2078,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix104 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName103 : LocaleString).add(rtSuffix104);
+                                    text2 = (onlyName103 : LocaleString).add(rtSuffix104);
                                 case Perk(rtValue):
                                     var onlyName104 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix105: String;
@@ -2089,7 +2089,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix105 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName104 : LocaleString).add(rtSuffix105);
+                                    text2 = (onlyName104 : LocaleString).add(rtSuffix105);
                                 case Skin(rtValue):
                                     var onlyName105 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix106: String;
@@ -2100,7 +2100,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix106 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName105 : LocaleString).add(rtSuffix106);
+                                    text2 = (onlyName105 : LocaleString).add(rtSuffix106);
                                 case Head(rtValue):
                                     var onlyName106 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix107: String;
@@ -2111,7 +2111,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix107 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName106 : LocaleString).add(rtSuffix107);
+                                    text2 = (onlyName106 : LocaleString).add(rtSuffix107);
                                 case Aspect(rtValue):
                                     var onlyName107 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix108: String;
@@ -2122,7 +2122,7 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix108 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName107 : LocaleString).add(rtSuffix108);
+                                    text2 = (onlyName107 : LocaleString).add(rtSuffix108);
                                 case BossRushStatueUnlock(rtValue):
                                     var onlyName108 = ii.getOnlyName(rtBatchNames);
                                     var rtSuffix109: String;
@@ -2133,14 +2133,14 @@ class PerkSelect extends Process {
                                         var rtSuffix = "";
                                         rtSuffix109 = rtSuffix;
                                     }
-                                    enumParam3 = (onlyName108 : LocaleString).add(rtSuffix109);
+                                    text2 = (onlyName108 : LocaleString).add(rtSuffix109);
                             }
-                            untranslated = langT8.untranslated("{" + enumParam3 + "@BR}");
+                            untranslated = langT8.untranslated("{" + text2 + "@BR}");
                         } else {
                             if (rtTier == "Tactic") {
                                 var langT9 = Lang.t;
                                 var iiKind15 = ii.kind;
-                                var enumParam3:String;
+                                var text2:String;
                                 switch (iiKind15) {
                                     case Weapon(rtValue):
                                         var onlyName109 = ii.getOnlyName(rtBatchNames);
@@ -2152,7 +2152,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix110 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName109 : LocaleString).add(rtSuffix110);
+                                        text2 = (onlyName109 : LocaleString).add(rtSuffix110);
                                     case Active(rtValue):
                                         var onlyName110 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix111: String;
@@ -2163,7 +2163,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix111 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName110 : LocaleString).add(rtSuffix111);
+                                        text2 = (onlyName110 : LocaleString).add(rtSuffix111);
                                     case Talisman(rtValue):
                                         var onlyName111 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix112: String;
@@ -2174,7 +2174,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix112 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName111 : LocaleString).add(rtSuffix112);
+                                        text2 = (onlyName111 : LocaleString).add(rtSuffix112);
                                     case BagItem(rtValue):
                                         var onlyName112 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix113: String;
@@ -2185,9 +2185,9 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix113 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName112 : LocaleString).add(rtSuffix113);
+                                        text2 = (onlyName112 : LocaleString).add(rtSuffix113);
                                     case __D_Passive:
-                                        enumParam3 = "";
+                                        text2 = "";
                                     case Consumable(rtValue):
                                         var onlyName113 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix114: String;
@@ -2198,7 +2198,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix114 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName113 : LocaleString).add(rtSuffix114);
+                                        text2 = (onlyName113 : LocaleString).add(rtSuffix114);
                                     case PreciousLoot(rtValue):
                                         var onlyName114 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix115: String;
@@ -2209,7 +2209,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix115 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName114 : LocaleString).add(rtSuffix115);
+                                        text2 = (onlyName114 : LocaleString).add(rtSuffix115);
                                     case Meta(rtValue):
                                         var onlyName115 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix116: String;
@@ -2220,7 +2220,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix116 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName115 : LocaleString).add(rtSuffix116);
+                                        text2 = (onlyName115 : LocaleString).add(rtSuffix116);
                                     case Perk(rtValue):
                                         var onlyName116 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix117: String;
@@ -2231,7 +2231,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix117 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName116 : LocaleString).add(rtSuffix117);
+                                        text2 = (onlyName116 : LocaleString).add(rtSuffix117);
                                     case Skin(rtValue):
                                         var onlyName117 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix118: String;
@@ -2242,7 +2242,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix118 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName117 : LocaleString).add(rtSuffix118);
+                                        text2 = (onlyName117 : LocaleString).add(rtSuffix118);
                                     case Head(rtValue):
                                         var onlyName118 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix119: String;
@@ -2253,7 +2253,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix119 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName118 : LocaleString).add(rtSuffix119);
+                                        text2 = (onlyName118 : LocaleString).add(rtSuffix119);
                                     case Aspect(rtValue):
                                         var onlyName119 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix120: String;
@@ -2264,7 +2264,7 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix120 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName119 : LocaleString).add(rtSuffix120);
+                                        text2 = (onlyName119 : LocaleString).add(rtSuffix120);
                                     case BossRushStatueUnlock(rtValue):
                                         var onlyName120 = ii.getOnlyName(rtBatchNames);
                                         var rtSuffix121: String;
@@ -2275,14 +2275,14 @@ class PerkSelect extends Process {
                                             var rtSuffix = "";
                                             rtSuffix121 = rtSuffix;
                                         }
-                                        enumParam3 = (onlyName120 : LocaleString).add(rtSuffix121);
+                                        text2 = (onlyName120 : LocaleString).add(rtSuffix121);
                                 }
-                                untranslated = langT9.untranslated("{" + enumParam3 + "@TA}");
+                                untranslated = langT9.untranslated("{" + text2 + "@TA}");
                             } else {
                                 if (rtTier == "Survival") {
                                     var langT10 = Lang.t;
                                     var iiKind16 = ii.kind;
-                                    var enumParam3:String;
+                                    var text2:String;
                                     switch (iiKind16) {
                                         case Weapon(rtValue):
                                             var onlyName121 = ii.getOnlyName(rtBatchNames);
@@ -2294,7 +2294,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix122 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName121 : LocaleString).add(rtSuffix122);
+                                            text2 = (onlyName121 : LocaleString).add(rtSuffix122);
                                         case Active(rtValue):
                                             var onlyName122 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix123: String;
@@ -2305,7 +2305,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix123 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName122 : LocaleString).add(rtSuffix123);
+                                            text2 = (onlyName122 : LocaleString).add(rtSuffix123);
                                         case Talisman(rtValue):
                                             var onlyName123 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix124: String;
@@ -2316,7 +2316,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix124 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName123 : LocaleString).add(rtSuffix124);
+                                            text2 = (onlyName123 : LocaleString).add(rtSuffix124);
                                         case BagItem(rtValue):
                                             var onlyName124 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix125: String;
@@ -2327,9 +2327,9 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix125 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName124 : LocaleString).add(rtSuffix125);
+                                            text2 = (onlyName124 : LocaleString).add(rtSuffix125);
                                         case __D_Passive:
-                                            enumParam3 = "";
+                                            text2 = "";
                                         case Consumable(rtValue):
                                             var onlyName125 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix126: String;
@@ -2340,7 +2340,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix126 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName125 : LocaleString).add(rtSuffix126);
+                                            text2 = (onlyName125 : LocaleString).add(rtSuffix126);
                                         case PreciousLoot(rtValue):
                                             var onlyName126 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix127: String;
@@ -2351,7 +2351,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix127 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName126 : LocaleString).add(rtSuffix127);
+                                            text2 = (onlyName126 : LocaleString).add(rtSuffix127);
                                         case Meta(rtValue):
                                             var onlyName127 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix128: String;
@@ -2362,7 +2362,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix128 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName127 : LocaleString).add(rtSuffix128);
+                                            text2 = (onlyName127 : LocaleString).add(rtSuffix128);
                                         case Perk(rtValue):
                                             var onlyName128 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix129: String;
@@ -2373,7 +2373,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix129 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName128 : LocaleString).add(rtSuffix129);
+                                            text2 = (onlyName128 : LocaleString).add(rtSuffix129);
                                         case Skin(rtValue):
                                             var onlyName129 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix130: String;
@@ -2384,7 +2384,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix130 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName129 : LocaleString).add(rtSuffix130);
+                                            text2 = (onlyName129 : LocaleString).add(rtSuffix130);
                                         case Head(rtValue):
                                             var onlyName130 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix131: String;
@@ -2395,7 +2395,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix131 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName130 : LocaleString).add(rtSuffix131);
+                                            text2 = (onlyName130 : LocaleString).add(rtSuffix131);
                                         case Aspect(rtValue):
                                             var onlyName131 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix132: String;
@@ -2406,7 +2406,7 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix132 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName131 : LocaleString).add(rtSuffix132);
+                                            text2 = (onlyName131 : LocaleString).add(rtSuffix132);
                                         case BossRushStatueUnlock(rtValue):
                                             var onlyName132 = ii.getOnlyName(rtBatchNames);
                                             var rtSuffix133: String;
@@ -2417,9 +2417,9 @@ class PerkSelect extends Process {
                                                 var rtSuffix = "";
                                                 rtSuffix133 = rtSuffix;
                                             }
-                                            enumParam3 = (onlyName132 : LocaleString).add(rtSuffix133);
+                                            text2 = (onlyName132 : LocaleString).add(rtSuffix133);
                                     }
-                                    untranslated = langT10.untranslated("{" + enumParam3 + "@SU}");
+                                    untranslated = langT10.untranslated("{" + text2 + "@SU}");
                                 } else {
                                     var iiKind17 = ii.kind;
                                     switch (iiKind17) {
@@ -2796,7 +2796,7 @@ class PerkSelect extends Process {
                 iiKind19 = iiKind2;
         }
         if (!this.alreadyKnown(iiKind19)) {
-            var enumParam2: String;
+            var text3: String;
             return this.requirementsOk(ii.getKindId());
         }
         return false;
@@ -3027,7 +3027,7 @@ class PerkSelect extends Process {
     public function resetPerks(): Void {
         var perkAllowBypass: haxe.Constraints.IMap<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var enumParam: String;
+        var kindId2: String;
         var str: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -3040,42 +3040,42 @@ class PerkSelect extends Process {
                 iKind = i.kind;
                 switch (iKind) {
                     case Weapon(var48):
-                        enumParam = var48;
+                        kindId2 = var48;
                         str = var48;
                     case Active(var49):
-                        enumParam = var49;
+                        kindId2 = var49;
                         str = var49;
                     case Talisman(var50):
-                        enumParam = var50;
+                        kindId2 = var50;
                         str = var50;
                     case BagItem(var51):
-                        enumParam = var51;
+                        kindId2 = var51;
                         str = var51;
                     case __D_Passive:
                         str = null;
                     case Consumable(var53):
-                        enumParam = var53;
+                        kindId2 = var53;
                         str = var53;
                     case PreciousLoot(var54):
-                        enumParam = var54;
+                        kindId2 = var54;
                         str = var54;
                     case Meta(var55):
-                        enumParam = var55;
+                        kindId2 = var55;
                         str = var55;
                     case Perk(var56):
-                        enumParam = var56;
+                        kindId2 = var56;
                         str = var56;
                     case Skin(var57):
-                        enumParam = var57;
+                        kindId2 = var57;
                         str = var57;
                     case Head(var58):
-                        enumParam = var58;
+                        kindId2 = var58;
                         str = var58;
                     case Aspect(var59):
-                        enumParam = var59;
+                        kindId2 = var59;
                         str = var59;
                     case BossRushStatueUnlock(var60):
-                        enumParam = var60;
+                        kindId2 = var60;
                         str = var60;
                 }
                 perkAllowBypass.set(str, true);
@@ -3094,42 +3094,42 @@ class PerkSelect extends Process {
                 kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(var83):
-                        enumParam = var83;
+                        kindId2 = var83;
                         str = var83;
                     case Active(var84):
-                        enumParam = var84;
+                        kindId2 = var84;
                         str = var84;
                     case Talisman(var85):
-                        enumParam = var85;
+                        kindId2 = var85;
                         str = var85;
                     case BagItem(var86):
-                        enumParam = var86;
+                        kindId2 = var86;
                         str = var86;
                     case __D_Passive:
                         str = null;
                     case Consumable(var88):
-                        enumParam = var88;
+                        kindId2 = var88;
                         str = var88;
                     case PreciousLoot(var89):
-                        enumParam = var89;
+                        kindId2 = var89;
                         str = var89;
                     case Meta(var90):
-                        enumParam = var90;
+                        kindId2 = var90;
                         str = var90;
                     case Perk(var91):
-                        enumParam = var91;
+                        kindId2 = var91;
                         str = var91;
                     case Skin(var92):
-                        enumParam = var92;
+                        kindId2 = var92;
                         str = var92;
                     case Head(var93):
-                        enumParam = var93;
+                        kindId2 = var93;
                         str = var93;
                     case Aspect(var94):
-                        enumParam = var94;
+                        kindId2 = var94;
                         str = var94;
                     case BossRushStatueUnlock(var95):
-                        enumParam = var95;
+                        kindId2 = var95;
                         str = var95;
                 }
                 item._itemData = dataItem.byId.get(str);
@@ -3138,42 +3138,42 @@ class PerkSelect extends Process {
                 kind4 = item.kind;
                 switch (kind4) {
                     case Weapon(var103):
-                        enumParam = var103;
+                        kindId2 = var103;
                         str = var103;
                     case Active(var104):
-                        enumParam = var104;
+                        kindId2 = var104;
                         str = var104;
                     case Talisman(var105):
-                        enumParam = var105;
+                        kindId2 = var105;
                         str = var105;
                     case BagItem(var106):
-                        enumParam = var106;
+                        kindId2 = var106;
                         str = var106;
                     case __D_Passive:
                         str = null;
                     case Consumable(var108):
-                        enumParam = var108;
+                        kindId2 = var108;
                         str = var108;
                     case PreciousLoot(var109):
-                        enumParam = var109;
+                        kindId2 = var109;
                         str = var109;
                     case Meta(var110):
-                        enumParam = var110;
+                        kindId2 = var110;
                         str = var110;
                     case Perk(var111):
-                        enumParam = var111;
+                        kindId2 = var111;
                         str = var111;
                     case Skin(var112):
-                        enumParam = var112;
+                        kindId2 = var112;
                         str = var112;
                     case Head(var113):
-                        enumParam = var113;
+                        kindId2 = var113;
                         str = var113;
                     case Aspect(var114):
-                        enumParam = var114;
+                        kindId2 = var114;
                         str = var114;
                     case BossRushStatueUnlock(var115):
-                        enumParam = var115;
+                        kindId2 = var115;
                         str = var115;
                 }
                 createItemIcon = Icon.createItemIcon(str, me.perkStock);
@@ -3199,7 +3199,7 @@ class PerkSelect extends Process {
     }
 
     public function onChoose(): Void {
-        var enumParam: String;
+        var kindId2: String;
         var str: String;
         var iiKind2: tool.InventItemKind;
         var pt: h2d.col.Point;
@@ -3209,42 +3209,42 @@ class PerkSelect extends Process {
             var iiKind: tool.InventItemKind = this.perks[this.curPerkId].ii.kind;
             switch (iiKind) {
                 case Weapon(var53):
-                    enumParam = var53;
+                    kindId2 = var53;
                     str = var53;
                 case Active(var54):
-                    enumParam = var54;
+                    kindId2 = var54;
                     str = var54;
                 case Talisman(var55):
-                    enumParam = var55;
+                    kindId2 = var55;
                     str = var55;
                 case BagItem(var56):
-                    enumParam = var56;
+                    kindId2 = var56;
                     str = var56;
                 case __D_Passive:
                     str = null;
                 case Consumable(var58):
-                    enumParam = var58;
+                    kindId2 = var58;
                     str = var58;
                 case PreciousLoot(var59):
-                    enumParam = var59;
+                    kindId2 = var59;
                     str = var59;
                 case Meta(var60):
-                    enumParam = var60;
+                    kindId2 = var60;
                     str = var60;
                 case Perk(var61):
-                    enumParam = var61;
+                    kindId2 = var61;
                     str = var61;
                 case Skin(var62):
-                    enumParam = var62;
+                    kindId2 = var62;
                     str = var62;
                 case Head(var63):
-                    enumParam = var63;
+                    kindId2 = var63;
                     str = var63;
                 case Aspect(var64):
-                    enumParam = var64;
+                    kindId2 = var64;
                     str = var64;
                 case BossRushStatueUnlock(var65):
-                    enumParam = var65;
+                    kindId2 = var65;
                     str = var65;
             }
             var flag: Bool;
@@ -3252,33 +3252,33 @@ class PerkSelect extends Process {
                 iiKind2 = this.perks[this.curPerkId].ii.kind;
                 switch (iiKind2) {
                     case Weapon(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Active(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Talisman(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case BagItem(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case __D_Passive:
-                        enumParam = null;
+                        kindId2 = null;
                     case Consumable(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Meta(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Perk(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Skin(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Head(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case Aspect(id):
-                        enumParam = id;
+                        kindId2 = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        kindId2 = id;
                 }
-                flag = !this.requirementsOk(enumParam);
+                flag = !this.requirementsOk(kindId2);
             } else {
                 flag = true;
             }
@@ -3317,7 +3317,7 @@ class PerkSelect extends Process {
     }
 
     public function goToPrevCategory(): Void {
-        var enumParam: String;
+        var kindId2: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
@@ -3332,50 +3332,50 @@ class PerkSelect extends Process {
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var tier14: String;
-        var enumParam2: String;
+        var kindId3: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         var flag: Bool;
         if (this.perks[this.curPerkId].ii != null) {
             var ii2: tool.InventItem = this.perks[this.curPerkId].ii;
             var tier12: String = ii2.getItemData().tier1Id.toString();
-            enumParam = "Brutality";
+            kindId2 = "Brutality";
             if (tier12 != "Brutality") {
                 if (ii2._itemData == null) {
                     dataItem2 = Data.item;
                     kind3 = ii2.kind;
                     switch (kind3) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId2 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId2 = id;
                     }
-                    ii2._itemData = dataItem2.byId.get(enumParam);
+                    ii2._itemData = dataItem2.byId.get(kindId2);
                 }
                 tier22 = ii2._itemData.tier2Id.toString();
-                enumParam = "Brutality";
+                kindId2 = "Brutality";
                 flag = tier22 == "Brutality";
             } else {
                 flag = true;
@@ -3394,72 +3394,72 @@ class PerkSelect extends Process {
                     kind4 = ii3.kind;
                     switch (kind4) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId2 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId2 = id;
                     }
-                    ii3._itemData = dataItem3.byId.get(enumParam);
+                    ii3._itemData = dataItem3.byId.get(kindId2);
                 }
                 tier13 = ii3._itemData.tier1Id.toString();
-                enumParam = "Tactic";
+                kindId2 = "Tactic";
                 if (tier13 != "Tactic") {
                     if (ii3._itemData == null) {
                         dataItem4 = Data.item;
                         kind5 = ii3.kind;
                         switch (kind5) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId2 = id;
                         }
-                        ii3._itemData = dataItem4.byId.get(enumParam);
+                        ii3._itemData = dataItem4.byId.get(kindId2);
                     }
                     tier23 = ii3._itemData.tier2Id.toString();
-                    enumParam = "Tactic";
+                    kindId2 = "Tactic";
                     flag2 = tier23 == "Tactic";
                 } else {
                     flag2 = true;
@@ -3478,69 +3478,69 @@ class PerkSelect extends Process {
                         kind6 = ii4.kind;
                         switch (kind6) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId2 = id;
                         }
-                        ii4._itemData = dataItem5.byId.get(enumParam);
+                        ii4._itemData = dataItem5.byId.get(kindId2);
                     }
                     tier14 = ii4._itemData.tier1Id.toString();
-                    enumParam2 = "Survival";
+                    kindId3 = "Survival";
                     if (tier14 != "Survival") {
                         if (ii4._itemData == null) {
                             dataItem6 = Data.item;
                             kind7 = ii4.kind;
                             switch (kind7) {
                                 case Weapon(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Active(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Talisman(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case BagItem(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case __D_Passive:
-                                    enumParam2 = null;
+                                    kindId3 = null;
                                 case Consumable(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case PreciousLoot(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Meta(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Perk(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Skin(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Head(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case Aspect(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam2 = id;
+                                    kindId3 = id;
                             }
-                            ii4._itemData = dataItem6.byId.get(enumParam2);
+                            ii4._itemData = dataItem6.byId.get(kindId3);
                         }
                         flag3 = ii4._itemData.tier2Id == Data.TierKind.Survival;
                     } else {
@@ -3564,7 +3564,7 @@ class PerkSelect extends Process {
         var ii2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var enumParam: String;
+        var kindId2: String;
         var tier12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -3580,7 +3580,7 @@ class PerkSelect extends Process {
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var tier14: String;
-        var enumParam2: String;
+        var kindId3: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         if (this.perks[this.curPerkId].ii == null && this.brutFirstPerk != null) {
@@ -3594,72 +3594,72 @@ class PerkSelect extends Process {
                     kind2 = ii2.kind;
                     switch (kind2) {
                         case Weapon(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Active(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Talisman(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BagItem(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case __D_Passive:
-                            enumParam = null;
+                            kindId2 = null;
                         case Consumable(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Meta(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Perk(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Skin(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Head(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case Aspect(id):
-                            enumParam = id;
+                            kindId2 = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            kindId2 = id;
                     }
-                    ii2._itemData = dataItem.byId.get(enumParam);
+                    ii2._itemData = dataItem.byId.get(kindId2);
                 }
                 tier12 = ii2._itemData.tier1Id.toString();
-                enumParam = "Brutality";
+                kindId2 = "Brutality";
                 if (tier12 != "Brutality") {
                     if (ii2._itemData == null) {
                         dataItem2 = Data.item;
                         kind3 = ii2.kind;
                         switch (kind3) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId2 = id;
                         }
-                        ii2._itemData = dataItem2.byId.get(enumParam);
+                        ii2._itemData = dataItem2.byId.get(kindId2);
                     }
                     tier22 = ii2._itemData.tier2Id.toString();
-                    enumParam = "Brutality";
+                    kindId2 = "Brutality";
                     flag = tier22 == "Brutality";
                 } else {
                     flag = true;
@@ -3678,72 +3678,72 @@ class PerkSelect extends Process {
                         kind4 = ii3.kind;
                         switch (kind4) {
                             case Weapon(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Active(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Talisman(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BagItem(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case __D_Passive:
-                                enumParam = null;
+                                kindId2 = null;
                             case Consumable(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Meta(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Perk(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Skin(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Head(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case Aspect(id):
-                                enumParam = id;
+                                kindId2 = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                kindId2 = id;
                         }
-                        ii3._itemData = dataItem3.byId.get(enumParam);
+                        ii3._itemData = dataItem3.byId.get(kindId2);
                     }
                     tier13 = ii3._itemData.tier1Id.toString();
-                    enumParam = "Tactic";
+                    kindId2 = "Tactic";
                     if (tier13 != "Tactic") {
                         if (ii3._itemData == null) {
                             dataItem4 = Data.item;
                             kind5 = ii3.kind;
                             switch (kind5) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii3._itemData = dataItem4.byId.get(enumParam);
+                            ii3._itemData = dataItem4.byId.get(kindId2);
                         }
                         tier23 = ii3._itemData.tier2Id.toString();
-                        enumParam = "Tactic";
+                        kindId2 = "Tactic";
                         flag2 = tier23 == "Tactic";
                     } else {
                         flag2 = true;
@@ -3762,69 +3762,69 @@ class PerkSelect extends Process {
                             kind6 = ii4.kind;
                             switch (kind6) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    kindId2 = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    kindId2 = id;
                             }
-                            ii4._itemData = dataItem5.byId.get(enumParam);
+                            ii4._itemData = dataItem5.byId.get(kindId2);
                         }
                         tier14 = ii4._itemData.tier1Id.toString();
-                        enumParam2 = "Survival";
+                        kindId3 = "Survival";
                         if (tier14 != "Survival") {
                             if (ii4._itemData == null) {
                                 dataItem6 = Data.item;
                                 kind7 = ii4.kind;
                                 switch (kind7) {
                                     case Weapon(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Active(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Talisman(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case BagItem(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case __D_Passive:
-                                        enumParam2 = null;
+                                        kindId3 = null;
                                     case Consumable(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case PreciousLoot(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Meta(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Perk(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Skin(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Head(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case Aspect(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                     case BossRushStatueUnlock(id):
-                                        enumParam2 = id;
+                                        kindId3 = id;
                                 }
-                                ii4._itemData = dataItem6.byId.get(enumParam2);
+                                ii4._itemData = dataItem6.byId.get(kindId3);
                             }
                             flag3 = ii4._itemData.tier2Id == Data.TierKind.Survival;
                         } else {

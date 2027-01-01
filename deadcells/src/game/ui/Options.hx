@@ -1803,8 +1803,8 @@ class Options extends OptionsBase {
                     this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                     this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
                     Assets.makeText(Lang.t._("Erreur de chargement : ::e::",{ e: e }), null, true, this.mainFlow);
-                case Data(enumParam446):
-                    var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = enumParam446;
+                case Data(payload):
+                    var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = payload;
                     var warningText: Text = Assets.makeText(Lang.t._("Certains changements ne seront pris en compte qu'à la prochaine partie."), null, true, this.mainFlow);
                     warningText.set_textColor(cast(Text.COLORS.get("MI"), Int));
                     var layoutKey: String = "op_paddingLeftMain";
@@ -1952,8 +1952,8 @@ class Options extends OptionsBase {
         }
         switch (r) {
             case Error(e):
-            case Data(enumParam25):
-                var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = enumParam25;
+            case Data(payload):
+                var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = payload;
                 if (Main.ME.options.useTwitch && d.nick == null && this.autoRefreshStreamStatus) {
                     this.refreshStreamStatus();
                 }

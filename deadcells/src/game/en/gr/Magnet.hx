@@ -42,7 +42,7 @@ class Magnet extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var text: String;
         var level3: pr.Level = this._level;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
@@ -53,7 +53,7 @@ class Magnet extends en.gr.GrenadeSkill {
         magnet.init();
         if (this.item.hasAffix("Echo")) {
             magnet.onExplode = function() {
-        var enumParam: String;
+        var text: String;
         var level2: pr.Level = this._level;
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;

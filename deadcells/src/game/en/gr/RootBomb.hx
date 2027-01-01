@@ -44,7 +44,7 @@ class RootBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var text: String;
         var item: Data.Item;
         var propsPower2: Float;
         var value: Float;
@@ -61,33 +61,33 @@ class RootBomb extends en.gr.GrenadeSkill {
             var kind2: tool.InventItemKind = item3.kind;
             switch (kind2) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item3._itemData = dataItem.byId.get(enumParam);
+            item3._itemData = dataItem.byId.get(text);
         }
         th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
         var entitys: Array<Entity> = ([] : Array<Entity>);
@@ -108,33 +108,33 @@ class RootBomb extends en.gr.GrenadeSkill {
                 var kind3: tool.InventItemKind = item8.kind;
                 switch (kind3) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item8._itemData = dataItem2.byId.get(enumParam);
+                item8._itemData = dataItem2.byId.get(text);
             }
             e.setAffectS(15, cast(item8._itemData.props.duration, Float) * e.getDiminishingFactor(17, 5, 15, null));
             var parent: en.Hero = (cast this.parent : en.Hero);
@@ -145,33 +145,33 @@ class RootBomb extends en.gr.GrenadeSkill {
                 var kind4: tool.InventItemKind = item5.kind;
                 switch (kind4) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item5._itemData = dataItem3.byId.get(enumParam);
+                item5._itemData = dataItem3.byId.get(text);
             }
             var dotDmg: Float = parent.getDoTValue(item4, item5._itemData.props.dps, e, null);
             var item6: tool.InventItem = this.item;
@@ -180,33 +180,33 @@ class RootBomb extends en.gr.GrenadeSkill {
                 var kind5: tool.InventItemKind = item6.kind;
                 switch (kind5) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item6._itemData = dataItem4.byId.get(enumParam);
+                item6._itemData = dataItem4.byId.get(text);
             }
             e.setAffectS(102, cast(item6._itemData.props.duration, Float), dotDmg, null);
             e.cancelVelocities();
@@ -217,33 +217,33 @@ class RootBomb extends en.gr.GrenadeSkill {
                 var kind6: tool.InventItemKind = item7.kind;
                 switch (kind6) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item7._itemData = dataItem5.byId.get(enumParam);
+                item7._itemData = dataItem5.byId.get(text);
             }
             fx2.roots(e, cast(item7._itemData.props.duration, Float), c);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, 1);
@@ -255,33 +255,33 @@ class RootBomb extends en.gr.GrenadeSkill {
             var kind7: tool.InventItemKind = item9.kind;
             switch (kind7) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item9._itemData = dataItem6.byId.get(enumParam);
+            item9._itemData = dataItem6.byId.get(text);
         }
         var maxRangeCase: Float = cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float);
         var item10: tool.InventItem = this.item;
@@ -290,33 +290,33 @@ class RootBomb extends en.gr.GrenadeSkill {
             var kind8: tool.InventItemKind = item10.kind;
             switch (kind8) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item10._itemData = dataItem7.byId.get(enumParam);
+            item10._itemData = dataItem7.byId.get(text);
         }
         var propsPower: Dynamic = item10._itemData.props.power;
         var valueRnd: libs.Rand = null;
@@ -361,8 +361,8 @@ class RootBomb extends en.gr.GrenadeSkill {
                             }
                         }
                 case TClass(String):
-                    enumParam = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
-                    propsPower2 = cast(Std.parseInt("0x" + enumParam), Int);
+                    text = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
+                    propsPower2 = cast(Std.parseInt("0x" + text), Int);
                 default:
                     propsPower2 = 0.0;
             }
@@ -415,33 +415,33 @@ class RootBomb extends en.gr.GrenadeSkill {
             var kind9: tool.InventItemKind = item11.kind;
             switch (kind9) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item11._itemData = dataItem8.byId.get(enumParam);
+            item11._itemData = dataItem8.byId.get(text);
         }
         fx3.rootNova(xPx, centerY, cast(item11._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, c);
         this._level.fx.flashMask(c, 0.2, 0.1);
@@ -454,33 +454,33 @@ class RootBomb extends en.gr.GrenadeSkill {
             var kind10: tool.InventItemKind = item12.kind;
             switch (kind10) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item12._itemData = dataItem9.byId.get(enumParam);
+            item12._itemData = dataItem9.byId.get(text);
         }
         FlashLight.create(level2, xPx2, centerY2, c, 24.0 * (cast(item12._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float)), 1.5, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);

@@ -306,7 +306,7 @@ class SkinSelector extends GridSelector {
             this.lockedSprite.set_visible(true);
         } else {
             var str: String;
-            var enumParam: String;
+            var text: String;
             var str2: String;
             if (this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
                 var nameText2: Text = this.nameText;
@@ -443,11 +443,11 @@ class SkinSelector extends GridSelector {
                             case Weapon(_):
                                 var onlyName13: String = fromItem2.getOnlyName(rpShortName);
                                 if (fromItem2.hasLevels()) {
-                                    enumParam = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    enumParam = "";
+                                    text = "";
                                 }
-                                enumParam = (onlyName13 : LocaleString).add(enumParam);
+                                text = (onlyName13 : LocaleString).add(text);
                             case Active(_):
                                 var onlyName14: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -456,7 +456,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName14 : LocaleString).add(suffixText);
+                                text = (onlyName14 : LocaleString).add(suffixText);
                             case Talisman(_):
                                 var onlyName15: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -465,7 +465,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName15 : LocaleString).add(suffixText);
+                                text = (onlyName15 : LocaleString).add(suffixText);
                             case BagItem(_):
                                 var onlyName16: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -474,9 +474,9 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName16 : LocaleString).add(suffixText);
+                                text = (onlyName16 : LocaleString).add(suffixText);
                             case __D_Passive:
-                                enumParam = "";
+                                text = "";
                             case Consumable(_):
                                 var onlyName17: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -485,7 +485,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName17 : LocaleString).add(suffixText);
+                                text = (onlyName17 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
                                 var onlyName18: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -494,7 +494,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName18 : LocaleString).add(suffixText);
+                                text = (onlyName18 : LocaleString).add(suffixText);
                             case Meta(_):
                                 var onlyName19: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -503,7 +503,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName19 : LocaleString).add(suffixText);
+                                text = (onlyName19 : LocaleString).add(suffixText);
                             case Perk(_):
                                 var onlyName20: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -512,7 +512,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName20 : LocaleString).add(suffixText);
+                                text = (onlyName20 : LocaleString).add(suffixText);
                             case Skin(_):
                                 var onlyName21: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -521,7 +521,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName21 : LocaleString).add(suffixText);
+                                text = (onlyName21 : LocaleString).add(suffixText);
                             case Head(_):
                                 var onlyName22: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -530,7 +530,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName22 : LocaleString).add(suffixText);
+                                text = (onlyName22 : LocaleString).add(suffixText);
                             case Aspect(_):
                                 var onlyName23: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -539,7 +539,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName23 : LocaleString).add(suffixText);
+                                text = (onlyName23 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
                                 var onlyName24: String = fromItem2.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -548,9 +548,9 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName24 : LocaleString).add(suffixText);
+                                text = (onlyName24 : LocaleString).add(suffixText);
                         }
-                        untranslated = langT2.untranslated("{" + enumParam + "@CL}");
+                        untranslated = langT2.untranslated("{" + text + "@CL}");
                     } else {
                         var flag: Bool;
                         if (tier == null) {
@@ -559,42 +559,42 @@ class SkinSelector extends GridSelector {
                                 var kind4: tool.InventItemKind = fromItem2.kind;
                                 switch (kind4) {
                                     case Weapon(var642):
-                                        enumParam = var642;
+                                        text = var642;
                                         str = var642;
                                     case Active(var643):
-                                        enumParam = var643;
+                                        text = var643;
                                         str = var643;
                                     case Talisman(var644):
-                                        enumParam = var644;
+                                        text = var644;
                                         str = var644;
                                     case BagItem(var645):
-                                        enumParam = var645;
+                                        text = var645;
                                         str = var645;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var647):
-                                        enumParam = var647;
+                                        text = var647;
                                         str = var647;
                                     case PreciousLoot(var648):
-                                        enumParam = var648;
+                                        text = var648;
                                         str = var648;
                                     case Meta(var649):
-                                        enumParam = var649;
+                                        text = var649;
                                         str = var649;
                                     case Perk(var650):
-                                        enumParam = var650;
+                                        text = var650;
                                         str = var650;
                                     case Skin(var651):
-                                        enumParam = var651;
+                                        text = var651;
                                         str = var651;
                                     case Head(var652):
-                                        enumParam = var652;
+                                        text = var652;
                                         str = var652;
                                     case Aspect(var653):
-                                        enumParam = var653;
+                                        text = var653;
                                         str = var653;
                                     case BossRushStatueUnlock(var654):
-                                        enumParam = var654;
+                                        text = var654;
                                         str = var654;
                                 }
                                 fromItem2._itemData = dataItem.byId.get(str);
@@ -609,42 +609,42 @@ class SkinSelector extends GridSelector {
                                 var kind5: tool.InventItemKind = fromItem2.kind;
                                 switch (kind5) {
                                     case Weapon(var664):
-                                        enumParam = var664;
+                                        text = var664;
                                         str = var664;
                                     case Active(var665):
-                                        enumParam = var665;
+                                        text = var665;
                                         str = var665;
                                     case Talisman(var666):
-                                        enumParam = var666;
+                                        text = var666;
                                         str = var666;
                                     case BagItem(var667):
-                                        enumParam = var667;
+                                        text = var667;
                                         str = var667;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var669):
-                                        enumParam = var669;
+                                        text = var669;
                                         str = var669;
                                     case PreciousLoot(var670):
-                                        enumParam = var670;
+                                        text = var670;
                                         str = var670;
                                     case Meta(var671):
-                                        enumParam = var671;
+                                        text = var671;
                                         str = var671;
                                     case Perk(var672):
-                                        enumParam = var672;
+                                        text = var672;
                                         str = var672;
                                     case Skin(var673):
-                                        enumParam = var673;
+                                        text = var673;
                                         str = var673;
                                     case Head(var674):
-                                        enumParam = var674;
+                                        text = var674;
                                         str = var674;
                                     case Aspect(var675):
-                                        enumParam = var675;
+                                        text = var675;
                                         str = var675;
                                     case BossRushStatueUnlock(var676):
-                                        enumParam = var676;
+                                        text = var676;
                                         str = var676;
                                 }
                                 fromItem2._itemData = dataItem2.byId.get(str);
@@ -891,46 +891,46 @@ class SkinSelector extends GridSelector {
                                             switch (kind8) {
                                                 case Weapon(var924):
                                                     str2 = var924;
-                                                    enumParam = var924;
+                                                    text = var924;
                                                 case Active(var925):
                                                     str2 = var925;
-                                                    enumParam = var925;
+                                                    text = var925;
                                                 case Talisman(var926):
                                                     str2 = var926;
-                                                    enumParam = var926;
+                                                    text = var926;
                                                 case BagItem(var927):
                                                     str2 = var927;
-                                                    enumParam = var927;
+                                                    text = var927;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text = null;
                                                 case Consumable(var929):
                                                     str2 = var929;
-                                                    enumParam = var929;
+                                                    text = var929;
                                                 case PreciousLoot(var930):
                                                     str2 = var930;
-                                                    enumParam = var930;
+                                                    text = var930;
                                                 case Meta(var931):
                                                     str2 = var931;
-                                                    enumParam = var931;
+                                                    text = var931;
                                                 case Perk(var932):
                                                     str2 = var932;
-                                                    enumParam = var932;
+                                                    text = var932;
                                                 case Skin(var933):
                                                     str2 = var933;
-                                                    enumParam = var933;
+                                                    text = var933;
                                                 case Head(var934):
                                                     str2 = var934;
-                                                    enumParam = var934;
+                                                    text = var934;
                                                 case Aspect(var935):
                                                     str2 = var935;
-                                                    enumParam = var935;
+                                                    text = var935;
                                                 case BossRushStatueUnlock(var936):
                                                     str2 = var936;
-                                                    enumParam = var936;
+                                                    text = var936;
                                             }
-                                            fromItem2._itemData = dataItem3.byId.get(enumParam);
+                                            fromItem2._itemData = dataItem3.byId.get(text);
                                         }
-                                        flag2 = fromItem2._itemData.tier1Id.toString() != (enumParam = null);
+                                        flag2 = fromItem2._itemData.tier1Id.toString() != (text = null);
                                     } else {
                                         flag2 = false;
                                     }
@@ -940,33 +940,33 @@ class SkinSelector extends GridSelector {
                                             var kind9: tool.InventItemKind = fromItem2.kind;
                                             switch (kind9) {
                                                 case Weapon(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Active(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Talisman(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case BagItem(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text = null;
                                                 case Consumable(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case PreciousLoot(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Meta(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Perk(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Skin(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Head(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Aspect(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case BossRushStatueUnlock(id):
-                                                    enumParam = id;
+                                                    text = id;
                                             }
-                                            fromItem2._itemData = dataItem4.byId.get(enumParam);
+                                            fromItem2._itemData = dataItem4.byId.get(text);
                                         }
                                         untranslated = fromItem2.getHtmlName(fromItem2._itemData.tier1Id.toString());
                                     } else {
@@ -1445,11 +1445,11 @@ class SkinSelector extends GridSelector {
                                     case Weapon(_):
                                         var onlyName97: String = fromItem2.getOnlyName(rpShortName);
                                         if (fromItem2.hasLevels()) {
-                                            enumParam = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            enumParam = "";
+                                            text = "";
                                         }
-                                        enumParam = (onlyName97 : LocaleString).add(enumParam);
+                                        text = (onlyName97 : LocaleString).add(text);
                                     case Active(_):
                                         var onlyName98: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1458,7 +1458,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName98 : LocaleString).add(suffixText);
+                                        text = (onlyName98 : LocaleString).add(suffixText);
                                     case Talisman(_):
                                         var onlyName99: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1467,7 +1467,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName99 : LocaleString).add(suffixText);
+                                        text = (onlyName99 : LocaleString).add(suffixText);
                                     case BagItem(_):
                                         var onlyName100: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1476,9 +1476,9 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName100 : LocaleString).add(suffixText);
+                                        text = (onlyName100 : LocaleString).add(suffixText);
                                     case __D_Passive:
-                                        enumParam = "";
+                                        text = "";
                                     case Consumable(_):
                                         var onlyName101: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1487,7 +1487,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName101 : LocaleString).add(suffixText);
+                                        text = (onlyName101 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
                                         var onlyName102: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1496,7 +1496,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName102 : LocaleString).add(suffixText);
+                                        text = (onlyName102 : LocaleString).add(suffixText);
                                     case Meta(_):
                                         var onlyName103: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1505,7 +1505,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName103 : LocaleString).add(suffixText);
+                                        text = (onlyName103 : LocaleString).add(suffixText);
                                     case Perk(_):
                                         var onlyName104: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1514,7 +1514,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName104 : LocaleString).add(suffixText);
+                                        text = (onlyName104 : LocaleString).add(suffixText);
                                     case Skin(_):
                                         var onlyName105: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1523,7 +1523,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName105 : LocaleString).add(suffixText);
+                                        text = (onlyName105 : LocaleString).add(suffixText);
                                     case Head(_):
                                         var onlyName106: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1532,7 +1532,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName106 : LocaleString).add(suffixText);
+                                        text = (onlyName106 : LocaleString).add(suffixText);
                                     case Aspect(_):
                                         var onlyName107: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1541,7 +1541,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName107 : LocaleString).add(suffixText);
+                                        text = (onlyName107 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
                                         var onlyName108: String = fromItem2.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -1550,9 +1550,9 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName108 : LocaleString).add(suffixText);
+                                        text = (onlyName108 : LocaleString).add(suffixText);
                                 }
-                                untranslated = langT8.untranslated("{" + enumParam + "@BR}");
+                                untranslated = langT8.untranslated("{" + text + "@BR}");
                             } else {
                                 if (tier == "Tactic") {
                                     var langT9: GetText = Lang.t;
@@ -1561,11 +1561,11 @@ class SkinSelector extends GridSelector {
                                         case Weapon(_):
                                             var onlyName109: String = fromItem2.getOnlyName(rpShortName);
                                             if (fromItem2.hasLevels()) {
-                                                enumParam = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                enumParam = "";
+                                                text = "";
                                             }
-                                            enumParam = (onlyName109 : LocaleString).add(enumParam);
+                                            text = (onlyName109 : LocaleString).add(text);
                                         case Active(_):
                                             var onlyName110: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1574,7 +1574,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName110 : LocaleString).add(suffixText);
+                                            text = (onlyName110 : LocaleString).add(suffixText);
                                         case Talisman(_):
                                             var onlyName111: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1583,7 +1583,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName111 : LocaleString).add(suffixText);
+                                            text = (onlyName111 : LocaleString).add(suffixText);
                                         case BagItem(_):
                                             var onlyName112: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1592,9 +1592,9 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName112 : LocaleString).add(suffixText);
+                                            text = (onlyName112 : LocaleString).add(suffixText);
                                         case __D_Passive:
-                                            enumParam = "";
+                                            text = "";
                                         case Consumable(_):
                                             var onlyName113: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1603,7 +1603,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName113 : LocaleString).add(suffixText);
+                                            text = (onlyName113 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
                                             var onlyName114: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1612,7 +1612,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName114 : LocaleString).add(suffixText);
+                                            text = (onlyName114 : LocaleString).add(suffixText);
                                         case Meta(_):
                                             var onlyName115: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1621,7 +1621,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName115 : LocaleString).add(suffixText);
+                                            text = (onlyName115 : LocaleString).add(suffixText);
                                         case Perk(_):
                                             var onlyName116: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1630,7 +1630,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName116 : LocaleString).add(suffixText);
+                                            text = (onlyName116 : LocaleString).add(suffixText);
                                         case Skin(_):
                                             var onlyName117: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1639,7 +1639,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName117 : LocaleString).add(suffixText);
+                                            text = (onlyName117 : LocaleString).add(suffixText);
                                         case Head(_):
                                             var onlyName118: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1648,7 +1648,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName118 : LocaleString).add(suffixText);
+                                            text = (onlyName118 : LocaleString).add(suffixText);
                                         case Aspect(_):
                                             var onlyName119: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1657,7 +1657,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName119 : LocaleString).add(suffixText);
+                                            text = (onlyName119 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
                                             var onlyName120: String = fromItem2.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -1666,9 +1666,9 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName120 : LocaleString).add(suffixText);
+                                            text = (onlyName120 : LocaleString).add(suffixText);
                                     }
-                                    untranslated = langT9.untranslated("{" + enumParam + "@TA}");
+                                    untranslated = langT9.untranslated("{" + text + "@TA}");
                                 } else {
                                     if (tier == "Survival") {
                                         var langT10: GetText = Lang.t;
@@ -1677,11 +1677,11 @@ class SkinSelector extends GridSelector {
                                             case Weapon(_):
                                                 var onlyName121: String = fromItem2.getOnlyName(rpShortName);
                                                 if (fromItem2.hasLevels()) {
-                                                    enumParam = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    enumParam = "";
+                                                    text = "";
                                                 }
-                                                enumParam = (onlyName121 : LocaleString).add(enumParam);
+                                                text = (onlyName121 : LocaleString).add(text);
                                             case Active(_):
                                                 var onlyName122: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1690,7 +1690,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName122 : LocaleString).add(suffixText);
+                                                text = (onlyName122 : LocaleString).add(suffixText);
                                             case Talisman(_):
                                                 var onlyName123: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1699,7 +1699,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName123 : LocaleString).add(suffixText);
+                                                text = (onlyName123 : LocaleString).add(suffixText);
                                             case BagItem(_):
                                                 var onlyName124: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1708,9 +1708,9 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName124 : LocaleString).add(suffixText);
+                                                text = (onlyName124 : LocaleString).add(suffixText);
                                             case __D_Passive:
-                                                enumParam = "";
+                                                text = "";
                                             case Consumable(_):
                                                 var onlyName125: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1719,7 +1719,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName125 : LocaleString).add(suffixText);
+                                                text = (onlyName125 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
                                                 var onlyName126: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1728,7 +1728,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName126 : LocaleString).add(suffixText);
+                                                text = (onlyName126 : LocaleString).add(suffixText);
                                             case Meta(_):
                                                 var onlyName127: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1737,7 +1737,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName127 : LocaleString).add(suffixText);
+                                                text = (onlyName127 : LocaleString).add(suffixText);
                                             case Perk(_):
                                                 var onlyName128: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1746,7 +1746,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName128 : LocaleString).add(suffixText);
+                                                text = (onlyName128 : LocaleString).add(suffixText);
                                             case Skin(_):
                                                 var onlyName129: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1755,7 +1755,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName129 : LocaleString).add(suffixText);
+                                                text = (onlyName129 : LocaleString).add(suffixText);
                                             case Head(_):
                                                 var onlyName130: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1764,7 +1764,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName130 : LocaleString).add(suffixText);
+                                                text = (onlyName130 : LocaleString).add(suffixText);
                                             case Aspect(_):
                                                 var onlyName131: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1773,7 +1773,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName131 : LocaleString).add(suffixText);
+                                                text = (onlyName131 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName132: String = fromItem2.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -1782,9 +1782,9 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName132 : LocaleString).add(suffixText);
+                                                text = (onlyName132 : LocaleString).add(suffixText);
                                         }
-                                        untranslated = langT10.untranslated("{" + enumParam + "@SU}");
+                                        untranslated = langT10.untranslated("{" + text + "@SU}");
                                     } else {
                                         var kind17: tool.InventItemKind = fromItem2.kind;
                                         switch (kind17) {
@@ -2045,11 +2045,11 @@ class SkinSelector extends GridSelector {
                             case Weapon(_):
                                 var onlyName157: String = fromItem3.getOnlyName(rpShortName);
                                 if (fromItem3.hasLevels()) {
-                                    enumParam = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    enumParam = "";
+                                    text = "";
                                 }
-                                enumParam = (onlyName157 : LocaleString).add(enumParam);
+                                text = (onlyName157 : LocaleString).add(text);
                             case Active(_):
                                 var onlyName158: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2058,7 +2058,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName158 : LocaleString).add(suffixText);
+                                text = (onlyName158 : LocaleString).add(suffixText);
                             case Talisman(_):
                                 var onlyName159: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2067,7 +2067,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName159 : LocaleString).add(suffixText);
+                                text = (onlyName159 : LocaleString).add(suffixText);
                             case BagItem(_):
                                 var onlyName160: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2076,9 +2076,9 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName160 : LocaleString).add(suffixText);
+                                text = (onlyName160 : LocaleString).add(suffixText);
                             case __D_Passive:
-                                enumParam = "";
+                                text = "";
                             case Consumable(_):
                                 var onlyName161: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2087,7 +2087,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName161 : LocaleString).add(suffixText);
+                                text = (onlyName161 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
                                 var onlyName162: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2096,7 +2096,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName162 : LocaleString).add(suffixText);
+                                text = (onlyName162 : LocaleString).add(suffixText);
                             case Meta(_):
                                 var onlyName163: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2105,7 +2105,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName163 : LocaleString).add(suffixText);
+                                text = (onlyName163 : LocaleString).add(suffixText);
                             case Perk(_):
                                 var onlyName164: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2114,7 +2114,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName164 : LocaleString).add(suffixText);
+                                text = (onlyName164 : LocaleString).add(suffixText);
                             case Skin(_):
                                 var onlyName165: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2123,7 +2123,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName165 : LocaleString).add(suffixText);
+                                text = (onlyName165 : LocaleString).add(suffixText);
                             case Head(_):
                                 var onlyName166: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2132,7 +2132,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName166 : LocaleString).add(suffixText);
+                                text = (onlyName166 : LocaleString).add(suffixText);
                             case Aspect(_):
                                 var onlyName167: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2141,7 +2141,7 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName167 : LocaleString).add(suffixText);
+                                text = (onlyName167 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
                                 var onlyName168: String = fromItem3.getOnlyName(rpShortName);
                                 var suffixText: String;
@@ -2150,9 +2150,9 @@ class SkinSelector extends GridSelector {
                                 } else {
                                     suffixText = "";
                                 }
-                                enumParam = (onlyName168 : LocaleString).add(suffixText);
+                                text = (onlyName168 : LocaleString).add(suffixText);
                         }
-                        untranslated2 = langT12.untranslated("{" + enumParam + "@CL}");
+                        untranslated2 = langT12.untranslated("{" + text + "@CL}");
                     } else {
                         var flag3: Bool;
                         if (tier == null) {
@@ -2161,42 +2161,42 @@ class SkinSelector extends GridSelector {
                                 var kind20: tool.InventItemKind = fromItem3.kind;
                                 switch (kind20) {
                                     case Weapon(var2178):
-                                        enumParam = var2178;
+                                        text = var2178;
                                         str = var2178;
                                     case Active(var2179):
-                                        enumParam = var2179;
+                                        text = var2179;
                                         str = var2179;
                                     case Talisman(var2180):
-                                        enumParam = var2180;
+                                        text = var2180;
                                         str = var2180;
                                     case BagItem(var2181):
-                                        enumParam = var2181;
+                                        text = var2181;
                                         str = var2181;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var2183):
-                                        enumParam = var2183;
+                                        text = var2183;
                                         str = var2183;
                                     case PreciousLoot(var2184):
-                                        enumParam = var2184;
+                                        text = var2184;
                                         str = var2184;
                                     case Meta(var2185):
-                                        enumParam = var2185;
+                                        text = var2185;
                                         str = var2185;
                                     case Perk(var2186):
-                                        enumParam = var2186;
+                                        text = var2186;
                                         str = var2186;
                                     case Skin(var2187):
-                                        enumParam = var2187;
+                                        text = var2187;
                                         str = var2187;
                                     case Head(var2188):
-                                        enumParam = var2188;
+                                        text = var2188;
                                         str = var2188;
                                     case Aspect(var2189):
-                                        enumParam = var2189;
+                                        text = var2189;
                                         str = var2189;
                                     case BossRushStatueUnlock(var2190):
-                                        enumParam = var2190;
+                                        text = var2190;
                                         str = var2190;
                                 }
                                 fromItem3._itemData = dataItem5.byId.get(str);
@@ -2211,42 +2211,42 @@ class SkinSelector extends GridSelector {
                                 var kind21: tool.InventItemKind = fromItem3.kind;
                                 switch (kind21) {
                                     case Weapon(var2201):
-                                        enumParam = var2201;
+                                        text = var2201;
                                         str = var2201;
                                     case Active(var2202):
-                                        enumParam = var2202;
+                                        text = var2202;
                                         str = var2202;
                                     case Talisman(var2203):
-                                        enumParam = var2203;
+                                        text = var2203;
                                         str = var2203;
                                     case BagItem(var2204):
-                                        enumParam = var2204;
+                                        text = var2204;
                                         str = var2204;
                                     case __D_Passive:
                                         str = null;
                                     case Consumable(var2206):
-                                        enumParam = var2206;
+                                        text = var2206;
                                         str = var2206;
                                     case PreciousLoot(var2207):
-                                        enumParam = var2207;
+                                        text = var2207;
                                         str = var2207;
                                     case Meta(var2208):
-                                        enumParam = var2208;
+                                        text = var2208;
                                         str = var2208;
                                     case Perk(var2209):
-                                        enumParam = var2209;
+                                        text = var2209;
                                         str = var2209;
                                     case Skin(var2210):
-                                        enumParam = var2210;
+                                        text = var2210;
                                         str = var2210;
                                     case Head(var2211):
-                                        enumParam = var2211;
+                                        text = var2211;
                                         str = var2211;
                                     case Aspect(var2212):
-                                        enumParam = var2212;
+                                        text = var2212;
                                         str = var2212;
                                     case BossRushStatueUnlock(var2213):
-                                        enumParam = var2213;
+                                        text = var2213;
                                         str = var2213;
                                 }
                                 fromItem3._itemData = dataItem6.byId.get(str);
@@ -2493,46 +2493,46 @@ class SkinSelector extends GridSelector {
                                             switch (kind24) {
                                                 case Weapon(var2462):
                                                     str2 = var2462;
-                                                    enumParam = var2462;
+                                                    text = var2462;
                                                 case Active(var2463):
                                                     str2 = var2463;
-                                                    enumParam = var2463;
+                                                    text = var2463;
                                                 case Talisman(var2464):
                                                     str2 = var2464;
-                                                    enumParam = var2464;
+                                                    text = var2464;
                                                 case BagItem(var2465):
                                                     str2 = var2465;
-                                                    enumParam = var2465;
+                                                    text = var2465;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text = null;
                                                 case Consumable(var2467):
                                                     str2 = var2467;
-                                                    enumParam = var2467;
+                                                    text = var2467;
                                                 case PreciousLoot(var2468):
                                                     str2 = var2468;
-                                                    enumParam = var2468;
+                                                    text = var2468;
                                                 case Meta(var2469):
                                                     str2 = var2469;
-                                                    enumParam = var2469;
+                                                    text = var2469;
                                                 case Perk(var2470):
                                                     str2 = var2470;
-                                                    enumParam = var2470;
+                                                    text = var2470;
                                                 case Skin(var2471):
                                                     str2 = var2471;
-                                                    enumParam = var2471;
+                                                    text = var2471;
                                                 case Head(var2472):
                                                     str2 = var2472;
-                                                    enumParam = var2472;
+                                                    text = var2472;
                                                 case Aspect(var2473):
                                                     str2 = var2473;
-                                                    enumParam = var2473;
+                                                    text = var2473;
                                                 case BossRushStatueUnlock(var2474):
                                                     str2 = var2474;
-                                                    enumParam = var2474;
+                                                    text = var2474;
                                             }
-                                            fromItem3._itemData = dataItem7.byId.get(enumParam);
+                                            fromItem3._itemData = dataItem7.byId.get(text);
                                         }
-                                        flag4 = fromItem3._itemData.tier1Id.toString() != (enumParam = null);
+                                        flag4 = fromItem3._itemData.tier1Id.toString() != (text = null);
                                     } else {
                                         flag4 = false;
                                     }
@@ -2542,33 +2542,33 @@ class SkinSelector extends GridSelector {
                                             var kind25: tool.InventItemKind = fromItem3.kind;
                                             switch (kind25) {
                                                 case Weapon(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Active(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Talisman(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case BagItem(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case __D_Passive:
-                                                    enumParam = null;
+                                                    text = null;
                                                 case Consumable(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case PreciousLoot(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Meta(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Perk(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Skin(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Head(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case Aspect(id):
-                                                    enumParam = id;
+                                                    text = id;
                                                 case BossRushStatueUnlock(id):
-                                                    enumParam = id;
+                                                    text = id;
                                             }
-                                            fromItem3._itemData = dataItem8.byId.get(enumParam);
+                                            fromItem3._itemData = dataItem8.byId.get(text);
                                         }
                                         untranslated2 = fromItem3.getHtmlName(fromItem3._itemData.tier1Id.toString());
                                     } else {
@@ -3047,11 +3047,11 @@ class SkinSelector extends GridSelector {
                                     case Weapon(_):
                                         var onlyName241: String = fromItem3.getOnlyName(rpShortName);
                                         if (fromItem3.hasLevels()) {
-                                            enumParam = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            enumParam = "";
+                                            text = "";
                                         }
-                                        enumParam = (onlyName241 : LocaleString).add(enumParam);
+                                        text = (onlyName241 : LocaleString).add(text);
                                     case Active(_):
                                         var onlyName242: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3060,7 +3060,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName242 : LocaleString).add(suffixText);
+                                        text = (onlyName242 : LocaleString).add(suffixText);
                                     case Talisman(_):
                                         var onlyName243: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3069,7 +3069,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName243 : LocaleString).add(suffixText);
+                                        text = (onlyName243 : LocaleString).add(suffixText);
                                     case BagItem(_):
                                         var onlyName244: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3078,9 +3078,9 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName244 : LocaleString).add(suffixText);
+                                        text = (onlyName244 : LocaleString).add(suffixText);
                                     case __D_Passive:
-                                        enumParam = "";
+                                        text = "";
                                     case Consumable(_):
                                         var onlyName245: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3089,7 +3089,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName245 : LocaleString).add(suffixText);
+                                        text = (onlyName245 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
                                         var onlyName246: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3098,7 +3098,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName246 : LocaleString).add(suffixText);
+                                        text = (onlyName246 : LocaleString).add(suffixText);
                                     case Meta(_):
                                         var onlyName247: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3107,7 +3107,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName247 : LocaleString).add(suffixText);
+                                        text = (onlyName247 : LocaleString).add(suffixText);
                                     case Perk(_):
                                         var onlyName248: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3116,7 +3116,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName248 : LocaleString).add(suffixText);
+                                        text = (onlyName248 : LocaleString).add(suffixText);
                                     case Skin(_):
                                         var onlyName249: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3125,7 +3125,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName249 : LocaleString).add(suffixText);
+                                        text = (onlyName249 : LocaleString).add(suffixText);
                                     case Head(_):
                                         var onlyName250: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3134,7 +3134,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName250 : LocaleString).add(suffixText);
+                                        text = (onlyName250 : LocaleString).add(suffixText);
                                     case Aspect(_):
                                         var onlyName251: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3143,7 +3143,7 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName251 : LocaleString).add(suffixText);
+                                        text = (onlyName251 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
                                         var onlyName252: String = fromItem3.getOnlyName(rpShortName);
                                         var suffixText: String;
@@ -3152,9 +3152,9 @@ class SkinSelector extends GridSelector {
                                         } else {
                                             suffixText = "";
                                         }
-                                        enumParam = (onlyName252 : LocaleString).add(suffixText);
+                                        text = (onlyName252 : LocaleString).add(suffixText);
                                 }
-                                untranslated2 = langT18.untranslated("{" + enumParam + "@BR}");
+                                untranslated2 = langT18.untranslated("{" + text + "@BR}");
                             } else {
                                 if (tier == "Tactic") {
                                     var langT19: GetText = Lang.t;
@@ -3163,11 +3163,11 @@ class SkinSelector extends GridSelector {
                                         case Weapon(_):
                                             var onlyName253: String = fromItem3.getOnlyName(rpShortName);
                                             if (fromItem3.hasLevels()) {
-                                                enumParam = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                enumParam = "";
+                                                text = "";
                                             }
-                                            enumParam = (onlyName253 : LocaleString).add(enumParam);
+                                            text = (onlyName253 : LocaleString).add(text);
                                         case Active(_):
                                             var onlyName254: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3176,7 +3176,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName254 : LocaleString).add(suffixText);
+                                            text = (onlyName254 : LocaleString).add(suffixText);
                                         case Talisman(_):
                                             var onlyName255: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3185,7 +3185,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName255 : LocaleString).add(suffixText);
+                                            text = (onlyName255 : LocaleString).add(suffixText);
                                         case BagItem(_):
                                             var onlyName256: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3194,9 +3194,9 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName256 : LocaleString).add(suffixText);
+                                            text = (onlyName256 : LocaleString).add(suffixText);
                                         case __D_Passive:
-                                            enumParam = "";
+                                            text = "";
                                         case Consumable(_):
                                             var onlyName257: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3205,7 +3205,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName257 : LocaleString).add(suffixText);
+                                            text = (onlyName257 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
                                             var onlyName258: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3214,7 +3214,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName258 : LocaleString).add(suffixText);
+                                            text = (onlyName258 : LocaleString).add(suffixText);
                                         case Meta(_):
                                             var onlyName259: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3223,7 +3223,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName259 : LocaleString).add(suffixText);
+                                            text = (onlyName259 : LocaleString).add(suffixText);
                                         case Perk(_):
                                             var onlyName260: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3232,7 +3232,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName260 : LocaleString).add(suffixText);
+                                            text = (onlyName260 : LocaleString).add(suffixText);
                                         case Skin(_):
                                             var onlyName261: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3241,7 +3241,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName261 : LocaleString).add(suffixText);
+                                            text = (onlyName261 : LocaleString).add(suffixText);
                                         case Head(_):
                                             var onlyName262: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3250,7 +3250,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName262 : LocaleString).add(suffixText);
+                                            text = (onlyName262 : LocaleString).add(suffixText);
                                         case Aspect(_):
                                             var onlyName263: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3259,7 +3259,7 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName263 : LocaleString).add(suffixText);
+                                            text = (onlyName263 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
                                             var onlyName264: String = fromItem3.getOnlyName(rpShortName);
                                             var suffixText: String;
@@ -3268,9 +3268,9 @@ class SkinSelector extends GridSelector {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            enumParam = (onlyName264 : LocaleString).add(suffixText);
+                                            text = (onlyName264 : LocaleString).add(suffixText);
                                     }
-                                    untranslated2 = langT19.untranslated("{" + enumParam + "@TA}");
+                                    untranslated2 = langT19.untranslated("{" + text + "@TA}");
                                 } else {
                                     if (tier == "Survival") {
                                         var langT20: GetText = Lang.t;
@@ -3279,11 +3279,11 @@ class SkinSelector extends GridSelector {
                                             case Weapon(_):
                                                 var onlyName265: String = fromItem3.getOnlyName(rpShortName);
                                                 if (fromItem3.hasLevels()) {
-                                                    enumParam = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    enumParam = "";
+                                                    text = "";
                                                 }
-                                                enumParam = (onlyName265 : LocaleString).add(enumParam);
+                                                text = (onlyName265 : LocaleString).add(text);
                                             case Active(_):
                                                 var onlyName266: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3292,7 +3292,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName266 : LocaleString).add(suffixText);
+                                                text = (onlyName266 : LocaleString).add(suffixText);
                                             case Talisman(_):
                                                 var onlyName267: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3301,7 +3301,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName267 : LocaleString).add(suffixText);
+                                                text = (onlyName267 : LocaleString).add(suffixText);
                                             case BagItem(_):
                                                 var onlyName268: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3310,9 +3310,9 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName268 : LocaleString).add(suffixText);
+                                                text = (onlyName268 : LocaleString).add(suffixText);
                                             case __D_Passive:
-                                                enumParam = "";
+                                                text = "";
                                             case Consumable(_):
                                                 var onlyName269: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3321,7 +3321,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName269 : LocaleString).add(suffixText);
+                                                text = (onlyName269 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
                                                 var onlyName270: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3330,7 +3330,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName270 : LocaleString).add(suffixText);
+                                                text = (onlyName270 : LocaleString).add(suffixText);
                                             case Meta(_):
                                                 var onlyName271: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3339,7 +3339,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName271 : LocaleString).add(suffixText);
+                                                text = (onlyName271 : LocaleString).add(suffixText);
                                             case Perk(_):
                                                 var onlyName272: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3348,7 +3348,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName272 : LocaleString).add(suffixText);
+                                                text = (onlyName272 : LocaleString).add(suffixText);
                                             case Skin(_):
                                                 var onlyName273: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3357,7 +3357,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName273 : LocaleString).add(suffixText);
+                                                text = (onlyName273 : LocaleString).add(suffixText);
                                             case Head(_):
                                                 var onlyName274: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3366,7 +3366,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName274 : LocaleString).add(suffixText);
+                                                text = (onlyName274 : LocaleString).add(suffixText);
                                             case Aspect(_):
                                                 var onlyName275: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3375,7 +3375,7 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName275 : LocaleString).add(suffixText);
+                                                text = (onlyName275 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName276: String = fromItem3.getOnlyName(rpShortName);
                                                 var suffixText: String;
@@ -3384,9 +3384,9 @@ class SkinSelector extends GridSelector {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                enumParam = (onlyName276 : LocaleString).add(suffixText);
+                                                text = (onlyName276 : LocaleString).add(suffixText);
                                         }
-                                        untranslated2 = langT20.untranslated("{" + enumParam + "@SU}");
+                                        untranslated2 = langT20.untranslated("{" + text + "@SU}");
                                     } else {
                                         var kind33: tool.InventItemKind = fromItem3.kind;
                                         switch (kind33) {

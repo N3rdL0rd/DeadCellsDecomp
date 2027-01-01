@@ -23,7 +23,7 @@ class TimedItem extends en.Interactive {
     @:s public var frozenTime: Null<Float>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, sec: Float) {
-        var enumParam: String;
+        var kindId: String;
         var str: String;
         this.item = i;
         super(lvl, x, y);
@@ -37,42 +37,42 @@ class TimedItem extends en.Interactive {
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(var13):
-                enumParam = var13;
+                kindId = var13;
                 str = var13;
             case Active(var29):
-                enumParam = var29;
+                kindId = var29;
                 str = var29;
             case Talisman(var30):
-                enumParam = var30;
+                kindId = var30;
                 str = var30;
             case BagItem(var31):
-                enumParam = var31;
+                kindId = var31;
                 str = var31;
             case __D_Passive:
                 str = null;
             case Consumable(var33):
-                enumParam = var33;
+                kindId = var33;
                 str = var33;
             case PreciousLoot(var34):
-                enumParam = var34;
+                kindId = var34;
                 str = var34;
             case Meta(var35):
-                enumParam = var35;
+                kindId = var35;
                 str = var35;
             case Perk(var36):
-                enumParam = var36;
+                kindId = var36;
                 str = var36;
             case Skin(var37):
-                enumParam = var37;
+                kindId = var37;
                 str = var37;
             case Head(var38):
-                enumParam = var38;
+                kindId = var38;
                 str = var38;
             case Aspect(var39):
-                enumParam = var39;
+                kindId = var39;
                 str = var39;
             case BossRushStatueUnlock(var40):
-                enumParam = var40;
+                kindId = var40;
                 str = var40;
         }
         var highActivationPriority: Bool;

@@ -15,39 +15,39 @@ class DualBow extends tool.weap.BaseBow {
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var item2: tool.InventItem = this.item;
-        var enumParam: String;
+        var text: String;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
             switch (kind2) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item2._itemData = dataItem.byId.get(enumParam);
+            item2._itemData = dataItem.byId.get(text);
         }
         var n: Int = (cast(item2._itemData.props.count, Int) : Int) * (this.item.hasAffix("DoubleBullets") ? 2 : 1);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -68,8 +68,8 @@ class DualBow extends tool.weap.BaseBow {
                         if (dmgCls != String) {
                             dmgPower2 = 0.0;
                         } else {
-                            enumParam = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
-                            dmgPower2 = cast(Std.parseInt("0x" + enumParam), Int);
+                            text = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
+                            dmgPower2 = cast(Std.parseInt("0x" + text), Int);
                         }
                     } else {
                         var dmgArr: Array<Float> = dmgPower;
@@ -114,33 +114,33 @@ class DualBow extends tool.weap.BaseBow {
             var kind3: tool.InventItemKind = item3.kind;
             switch (kind3) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item3._itemData = dataItem2.byId.get(enumParam);
+            item3._itemData = dataItem2.byId.get(text);
         }
         var dist: Null<Float> = item3._itemData.props.range;
         while (i < n) {

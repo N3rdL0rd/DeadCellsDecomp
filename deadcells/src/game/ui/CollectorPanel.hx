@@ -2050,7 +2050,7 @@ class ListEntry extends ListItem {
     public var isPush: Bool;
 
     public function new(data: tool.ItemMetaManager.ItemProgress, header: ListHeader, flow: h2d.Flow) {
-        var enumParam: String;
+        var text2: String;
         this.isPush = false;
         super(flow);
         this.flow = flow;

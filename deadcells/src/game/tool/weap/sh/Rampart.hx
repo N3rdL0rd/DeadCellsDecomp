@@ -56,7 +56,7 @@ class Rampart extends tool.weap.BaseShield {
     }
 
     public override function onOwnerCooldownEnd(k: String, idx: Int): Void {
-        var enumParam: String = "beforeWarnEndRampartBubble";
+        var text: String = "beforeWarnEndRampartBubble";
         if (k == "beforeWarnEndRampartBubble") {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;

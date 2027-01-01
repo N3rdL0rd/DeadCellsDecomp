@@ -552,7 +552,7 @@ class RunicShrine extends en.Interactive {
         super.onActivate(by, lp);
         this.icon.set_visible(false);
         kindId = this.item.getKindId();
-        var enumParam2: String = "QuarterUp";
+        var kindId2: String = "QuarterUp";
         if (kindId == "QuarterUp") {
             if ((by.inventory.countItemKind("QuarterUp") : Int) % 4 == 3) {
                 new TierItemFound(by, this, this.item, this.icon.x, this.icon.y, null);
@@ -560,9 +560,9 @@ class RunicShrine extends en.Interactive {
                 new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3));
             }
         } else {
-            enumParam2 = this.item.getKindId();
-            var enumParam3: String = "TwitchAnyUp";
-            if (enumParam2 == "TwitchAnyUp"
+            kindId2 = this.item.getKindId();
+            var text2: String = "TwitchAnyUp";
+            if (kindId2 == "TwitchAnyUp"
                 || this.item.getKindId() == "TwitchBTUp"
                 || this.item.getKindId() == "TwitchBSUp"
                 || this.item.getKindId() == "TwitchTSUp") {

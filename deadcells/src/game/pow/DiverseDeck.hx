@@ -201,7 +201,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
         super.doPassive();
         var maxLife: Int = (cast this.owner : en.Hero).maxLife;
         var itemData: Data.Item;
-        var enumParam: String;
+        var text: String;
         if (this.item == null) {
             itemData = null;
         } else {
@@ -211,33 +211,33 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item3._itemData = dataItem.byId.get(enumParam);
+                item3._itemData = dataItem.byId.get(text);
             }
             itemData = (item3._itemData);
         }
@@ -257,33 +257,33 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                         var kind3: tool.InventItemKind = item4.kind;
                         switch (kind3) {
                             case Weapon(id):
-                                enumParam = id;
+                                text = id;
                             case Active(id):
-                                enumParam = id;
+                                text = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text = id;
                             case Meta(id):
-                                enumParam = id;
+                                text = id;
                             case Perk(id):
-                                enumParam = id;
+                                text = id;
                             case Skin(id):
-                                enumParam = id;
+                                text = id;
                             case Head(id):
-                                enumParam = id;
+                                text = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text = id;
                         }
-                        item4._itemData = dataItem2.byId.get(enumParam);
+                        item4._itemData = dataItem2.byId.get(text);
                     }
                     itemData2 = (item4._itemData);
                 }
@@ -331,8 +331,8 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                             aBaseDmg2 = 0.0;
                         } else {
                             var aBaseDmg3: String = (aBaseDmg == null ? null : Std.string(aBaseDmg));
-                            enumParam = aBaseDmg3.substr(1, 999);
-                            aBaseDmg2 = cast(Std.parseInt("0x" + enumParam), Int);
+                            text = aBaseDmg3.substr(1, 999);
+                            aBaseDmg2 = cast(Std.parseInt("0x" + text), Int);
                         }
                     } else {
                         var aBaseDmg4: Array<Float> = aBaseDmg;
@@ -385,33 +385,33 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 var kind4: tool.InventItemKind = item5.kind;
                 switch (kind4) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item5._itemData = dataItem3.byId.get(enumParam);
+                item5._itemData = dataItem3.byId.get(text);
             }
             itemData3 = (item5._itemData);
         }
@@ -851,7 +851,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var cd3: tool.Cooldown;
         var itemData;
         var item: tool.InventItem;
-        var enumParam: String = "lightning";
+        var text: String = "lightning";
         if (k == "lightning") {
             this.endLightningCount--;
             if (this.endLightningCount > 0) {

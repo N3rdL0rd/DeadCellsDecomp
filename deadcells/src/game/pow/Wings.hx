@@ -617,7 +617,7 @@ class Wings extends Power {
     });
         var i: Int = 0;
         var itemData4: Data.Item;
-        var enumParam: String;
+        var text: String;
         if (this.item == null) {
             itemData4 = null;
         } else {
@@ -627,33 +627,33 @@ class Wings extends Power {
                 var kind3: tool.InventItemKind = item3.kind;
                 switch (kind3) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item3._itemData = dataItem2.byId.get(enumParam);
+                item3._itemData = dataItem2.byId.get(text);
             }
             itemData4 = (item3._itemData);
         }
@@ -680,33 +680,33 @@ class Wings extends Power {
                         var kind4: tool.InventItemKind = item5.kind;
                         switch (kind4) {
                             case Weapon(id):
-                                enumParam = id;
+                                text = id;
                             case Active(id):
-                                enumParam = id;
+                                text = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text = id;
                             case Meta(id):
-                                enumParam = id;
+                                text = id;
                             case Perk(id):
-                                enumParam = id;
+                                text = id;
                             case Skin(id):
-                                enumParam = id;
+                                text = id;
                             case Head(id):
-                                enumParam = id;
+                                text = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text = id;
                         }
-                        item5._itemData = dataItem3.byId.get(enumParam);
+                        item5._itemData = dataItem3.byId.get(text);
                     }
                     itemData3 = (item5._itemData);
                 }
@@ -729,8 +729,8 @@ class Wings extends Power {
                                     propsDps3 = 0.0;
                                 } else {
                                     var propsDps4: String = (propsDps == null ? null : Std.string(propsDps));
-                                    enumParam = propsDps4.substr(1, 999);
-                                    propsDps3 = cast(Std.parseInt("0x" + enumParam), Int);
+                                    text = propsDps4.substr(1, 999);
+                                    propsDps3 = cast(Std.parseInt("0x" + text), Int);
                                 }
                             } else {
                                 propsDps2 = propsDps;
@@ -770,33 +770,33 @@ class Wings extends Power {
                         kind5 = item6.kind;
                         switch (kind5) {
                             case Weapon(id):
-                                enumParam = id;
+                                text = id;
                             case Active(id):
-                                enumParam = id;
+                                text = id;
                             case Talisman(id):
-                                enumParam = id;
+                                text = id;
                             case BagItem(id):
-                                enumParam = id;
+                                text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                                enumParam = id;
+                                text = id;
                             case PreciousLoot(id):
-                                enumParam = id;
+                                text = id;
                             case Meta(id):
-                                enumParam = id;
+                                text = id;
                             case Perk(id):
-                                enumParam = id;
+                                text = id;
                             case Skin(id):
-                                enumParam = id;
+                                text = id;
                             case Head(id):
-                                enumParam = id;
+                                text = id;
                             case Aspect(id):
-                                enumParam = id;
+                                text = id;
                             case BossRushStatueUnlock(id):
-                                enumParam = id;
+                                text = id;
                         }
-                        item6._itemData = dataItem4.byId.get(enumParam);
+                        item6._itemData = dataItem4.byId.get(text);
                     }
                     itemData = (item6._itemData);
                 }
@@ -818,33 +818,33 @@ class Wings extends Power {
                             var kind6: tool.InventItemKind = item7.kind;
                             switch (kind6) {
                                 case Weapon(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Active(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Talisman(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BagItem(id):
-                                    enumParam = id;
+                                    text = id;
                                 case __D_Passive:
-                                    enumParam = null;
+                                    text = null;
                                 case Consumable(id):
-                                    enumParam = id;
+                                    text = id;
                                 case PreciousLoot(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Meta(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Perk(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Skin(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Head(id):
-                                    enumParam = id;
+                                    text = id;
                                 case Aspect(id):
-                                    enumParam = id;
+                                    text = id;
                                 case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text = id;
                             }
-                            item7._itemData = dataItem5.byId.get(enumParam);
+                            item7._itemData = dataItem5.byId.get(text);
                         }
                         itemData5 = (item7._itemData);
                     }

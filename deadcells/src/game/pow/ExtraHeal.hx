@@ -63,7 +63,7 @@ class ExtraHeal extends Power {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
-        var enumParam: String = "casting";
+        var text: String = "casting";
         if (k == "casting") {
             var c: Int = 1109865;
             var itemData: Data.Item;
@@ -76,33 +76,33 @@ class ExtraHeal extends Power {
                     var kind2: tool.InventItemKind = item3.kind;
                     switch (kind2) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item3._itemData = dataItem.byId.get(enumParam);
+                    item3._itemData = dataItem.byId.get(text);
                 }
                 itemData = (item3._itemData);
             }
@@ -118,33 +118,33 @@ class ExtraHeal extends Power {
                     var kind3: tool.InventItemKind = item4.kind;
                     switch (kind3) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item4._itemData = dataItem2.byId.get(enumParam);
+                    item4._itemData = dataItem2.byId.get(text);
                 }
                 itemData2 = (item4._itemData);
             }
@@ -166,8 +166,8 @@ class ExtraHeal extends Power {
                                 propsPrct2 = 0.0;
                             } else {
                                 var propsPrct3: String = (propsPrct == null ? null : Std.string(propsPrct));
-                                enumParam = propsPrct3.substr(1, 999);
-                                propsPrct2 = cast(Std.parseInt("0x" + enumParam), Int);
+                                text = propsPrct3.substr(1, 999);
+                                propsPrct2 = cast(Std.parseInt("0x" + text), Int);
                             }
                         } else {
                             var propsPrct4: Array<Float> = cast cast propsPrct;
@@ -191,33 +191,33 @@ class ExtraHeal extends Power {
                     var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item5._itemData = dataItem3.byId.get(enumParam);
+                    item5._itemData = dataItem3.byId.get(text);
                 }
                 itemData3 = (item5._itemData);
             }
@@ -232,33 +232,33 @@ class ExtraHeal extends Power {
                     var kind5: tool.InventItemKind = item6.kind;
                     switch (kind5) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item6._itemData = dataItem4.byId.get(enumParam);
+                    item6._itemData = dataItem4.byId.get(text);
                 }
                 itemData4 = (item6._itemData);
             }
@@ -287,33 +287,33 @@ class ExtraHeal extends Power {
                     var kind6: tool.InventItemKind = item7.kind;
                     switch (kind6) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item7._itemData = dataItem5.byId.get(enumParam);
+                    item7._itemData = dataItem5.byId.get(text);
                 }
                 itemData5 = (item7._itemData);
             }
@@ -330,33 +330,33 @@ class ExtraHeal extends Power {
                     var kind7: tool.InventItemKind = item8.kind;
                     switch (kind7) {
                         case Weapon(id):
-                            enumParam = id;
+                            text = id;
                         case Active(id):
-                            enumParam = id;
+                            text = id;
                         case Talisman(id):
-                            enumParam = id;
+                            text = id;
                         case BagItem(id):
-                            enumParam = id;
+                            text = id;
                         case __D_Passive:
-                            enumParam = null;
+                            text = null;
                         case Consumable(id):
-                            enumParam = id;
+                            text = id;
                         case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                         case Meta(id):
-                            enumParam = id;
+                            text = id;
                         case Perk(id):
-                            enumParam = id;
+                            text = id;
                         case Skin(id):
-                            enumParam = id;
+                            text = id;
                         case Head(id):
-                            enumParam = id;
+                            text = id;
                         case Aspect(id):
-                            enumParam = id;
+                            text = id;
                         case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                     }
-                    item8._itemData = dataItem6.byId.get(enumParam);
+                    item8._itemData = dataItem6.byId.get(text);
                 }
                 itemData6 = (item8._itemData);
             }

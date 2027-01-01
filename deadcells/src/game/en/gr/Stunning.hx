@@ -29,7 +29,7 @@ class Stunning extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var text: String;
         var itemData: Data.Item;
         var propsPower2: Float;
         var value: Float;

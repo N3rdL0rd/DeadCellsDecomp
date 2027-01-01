@@ -176,7 +176,7 @@ class DamageAura extends Power {
             var team: tool.Team = owner2._team;
             e = team.opponentsIterator.reset(team);
         }
-        var enumParam: String;
+        var text: String;
         while (e.hasNext()) {
             var e2: Entity = e.next();
             var owner5: Entity = this.owner;
@@ -231,9 +231,9 @@ class DamageAura extends Power {
                     var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        enumParam = item4.getKindId();
+                        text = item4.getKindId();
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
-                        item4._itemData = dataItem.byId.get(enumParam);
+                        item4._itemData = dataItem.byId.get(text);
                     }
                     itemData = (item4._itemData);
                 }
@@ -286,8 +286,8 @@ class DamageAura extends Power {
                                 }
                             }
                         case TClass(String):
-                            enumParam = (propsDps == null ? null : Std.string(propsDps)).substr(1, 999);
-                            propsDps3 = cast(Std.parseInt("0x" + enumParam), Int);
+                            text = (propsDps == null ? null : Std.string(propsDps)).substr(1, 999);
+                            propsDps3 = cast(Std.parseInt("0x" + text), Int);
                         default:
                             propsDps3 = 0.0;
                     }
@@ -299,9 +299,9 @@ class DamageAura extends Power {
                     var item5: tool.InventItem = this.item;
                     if (item5._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        enumParam = item5.getKindId();
+                        text = item5.getKindId();
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
-                        item5._itemData = dataItem2.byId.get(enumParam);
+                        item5._itemData = dataItem2.byId.get(text);
                     }
                     itemData2 = (item5._itemData);
                 }
@@ -320,9 +320,9 @@ class DamageAura extends Power {
                     var item6: tool.InventItem = this.item;
                     if (item6._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        enumParam = item6.getKindId();
+                        text = item6.getKindId();
                         var byId4: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
-                        item6._itemData = dataItem3.byId.get(enumParam);
+                        item6._itemData = dataItem3.byId.get(text);
                     }
                     itemData3 = (item6._itemData);
                 }
@@ -381,9 +381,9 @@ class DamageAura extends Power {
                         var item7: tool.InventItem = this.item;
                         if (item7._itemData == null) {
                             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            enumParam = item7.getKindId();
+                            text = item7.getKindId();
                             var byId5: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
-                            item7._itemData = dataItem4.byId.get(enumParam);
+                            item7._itemData = dataItem4.byId.get(text);
                         }
                         itemData4 = (item7._itemData);
                     }
@@ -436,8 +436,8 @@ class DamageAura extends Power {
                                     }
                                 }
                             case TClass(String):
-                                enumParam = (propsDps2 == null ? null : Std.string(propsDps2)).substr(1, 999);
-                                propsDps4 = cast(Std.parseInt("0x" + enumParam), Int);
+                                text = (propsDps2 == null ? null : Std.string(propsDps2)).substr(1, 999);
+                                propsDps4 = cast(Std.parseInt("0x" + text), Int);
                             default:
                                 propsDps4 = 0.0;
                         }
@@ -449,9 +449,9 @@ class DamageAura extends Power {
                         var item8: tool.InventItem = this.item;
                         if (item8._itemData == null) {
                             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            enumParam = item8.getKindId();
+                            text = item8.getKindId();
                             var byId6: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
-                            item8._itemData = dataItem5.byId.get(enumParam);
+                            item8._itemData = dataItem5.byId.get(text);
                         }
                         itemData5 = (item8._itemData);
                     }

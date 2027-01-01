@@ -183,7 +183,7 @@ class Heal extends tool.HeroMainSkill {
                 kindId = id;
         }
         if (kindId != null) {
-            var enumParam2: String = "FlaskRefill";
+            var text2: String = "FlaskRefill";
             if (kindId == "FlaskRefill") {
                 this.addHealingFlaskUnit(i.getKindId());
             }

@@ -17,46 +17,46 @@ class TierItemFound extends GameCinematic {
         super();
         hero.cancelVelocities();
         var itemKind: tool.InventItemKind = item.kind;
-        var enumParam: String;
+        var kindId: String;
         var str: String;
         switch (itemKind) {
             case Weapon(var11):
-                enumParam = var11;
+                kindId = var11;
                 str = var11;
             case Active(var66):
-                enumParam = var66;
+                kindId = var66;
                 str = var66;
             case Talisman(var67):
-                enumParam = var67;
+                kindId = var67;
                 str = var67;
             case BagItem(var68):
-                enumParam = var68;
+                kindId = var68;
                 str = var68;
             case __D_Passive:
                 str = null;
             case Consumable(var70):
-                enumParam = var70;
+                kindId = var70;
                 str = var70;
             case PreciousLoot(var71):
-                enumParam = var71;
+                kindId = var71;
                 str = var71;
             case Meta(var72):
-                enumParam = var72;
+                kindId = var72;
                 str = var72;
             case Perk(var73):
-                enumParam = var73;
+                kindId = var73;
                 str = var73;
             case Skin(var74):
-                enumParam = var74;
+                kindId = var74;
                 str = var74;
             case Head(var75):
-                enumParam = var75;
+                kindId = var75;
                 str = var75;
             case Aspect(var76):
-                enumParam = var76;
+                kindId = var76;
                 str = var76;
             case BossRushStatueUnlock(var77):
-                enumParam = var77;
+                kindId = var77;
                 str = var77;
         }
         this.icon = Icon.createItemIcon(str, null);
@@ -65,12 +65,12 @@ class TierItemFound extends GameCinematic {
         var icon: Icon = this.icon;
         icon.x = iconX;
         icon.y = iconY - ih * 0.5;
-        enumParam = item.getKindId();
+        kindId = item.getKindId();
         var c: Int;
-        if (enumParam == null) {
+        if (kindId == null) {
             c = 4477883;
         } else {
-            c = switch (enumParam) {
+            c = switch (kindId) {
                 case "BrutalityUp": 14492213;
                 case "SurvivalUp": 7971619;
                 case "TacticUp": 11763255;

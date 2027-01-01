@@ -424,7 +424,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         };
         g.onTrigger = function():Void {
             var hero2: en.Hero = this.hero;
-            var enumParam4: String;
+            var text2: String;
             var kindId: String;
             if (hero2.life <= 0 || hero2.destroyed) {
                 g.destroy();
@@ -433,34 +433,34 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var kind2: tool.InventItemKind = i.kind;
             switch (kind2) {
                 case Weapon(id):
-                    enumParam4 = id;
+                    text2 = id;
                 case Active(var50):
-                    enumParam4 = var50;
+                    text2 = var50;
                 case Talisman(var51):
-                    enumParam4 = var51;
+                    text2 = var51;
                 case BagItem(flag):
-                    enumParam4 = flag;
+                    text2 = flag;
                 case __D_Passive:
-                    enumParam4 = null;
+                    text2 = null;
                 case Consumable(var54):
-                    enumParam4 = var54;
+                    text2 = var54;
                 case PreciousLoot(levelMap2):
-                    enumParam4 = levelMap2;
+                    text2 = levelMap2;
                 case Meta(var56):
-                    enumParam4 = var56;
+                    text2 = var56;
                 case Perk(n3):
-                    enumParam4 = n3;
+                    text2 = n3;
                 case Skin(n4):
-                    enumParam4 = n4;
+                    text2 = n4;
                 case Head(var59):
-                    enumParam4 = var59;
+                    text2 = var59;
                 case Aspect(var60):
-                    enumParam4 = var60;
+                    text2 = var60;
                 case BossRushStatueUnlock(var61):
-                    enumParam4 = var61;
+                    text2 = var61;
             }
             var e: en.Active;
-            if (enumParam4 == null) {
+            if (text2 == null) {
                 e = en.Active.create(this.hero, g, i);
                 this.activeSkills[id].registerEntity(e, true);
                 this.hero._level.fx.activeDeployed((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 11510906);
@@ -468,7 +468,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var e2: en.inter.DarknessRemover;
                 var door: en.inter.door.EtheralDoor;
                 var propsCount: Null<Int>;
-                switch (enumParam4) {
+                switch (text2) {
                     case "DarknessLantern":
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -795,7 +795,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
         var kindId: String = i.getKindId();
-        var enumParam2: String = "CollectorSpin";
+        var text2: String = "CollectorSpin";
         if (kindId != "CollectorSpin") {
             super.interruptPowers(pow.CollectorSpin);
         }
@@ -845,7 +845,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
         var i: tool.InventItem = this.hero.inventory.getActiveOn(id);
         var kindId: String = i.getKindId();
-        var enumParam2: String = "CollectorSpin";
+        var kindId3: String = "CollectorSpin";
         if (kindId == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             if (this.hero.cells <= pow.CollectorSpin.getCellsNeeded()) {
                 var hero3: en.Hero = this.hero;
@@ -854,33 +854,33 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 return false;
             }
         }
-        enumParam2 = i.getKindId();
-        var enumParam3: String = "ExtraHeal";
-        if (enumParam2 == "ExtraHeal" && this.hero._level != null && this.hero._level.getRunningPowers(pow.ExtraHeal, this.hero, i, cast this.__atkRunningPowers).length > 0) {
+        kindId3 = i.getKindId();
+        var kindId4: String = "ExtraHeal";
+        if (kindId3 == "ExtraHeal" && this.hero._level != null && this.hero._level.getRunningPowers(pow.ExtraHeal, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             var hero4: en.Hero = this.hero;
             var hero5: en.Hero = this.hero;
             this.hero._level.fx.refusal((hero4.cx + hero4.xr) * 24.0, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, null);
             return false;
         }
-        enumParam3 = i.getKindId();
-        var enumParam4: String = "LeechBuff";
-        if (enumParam3 == "LeechBuff" && this.hero.life == 1) {
+        kindId4 = i.getKindId();
+        var kindId5: String = "LeechBuff";
+        if (kindId4 == "LeechBuff" && this.hero.life == 1) {
             var hero6: en.Hero = this.hero;
             var hero7: en.Hero = this.hero;
             this.hero._level.fx.refusal((hero6.cx + hero6.xr) * 24.0, (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5, null);
             return false;
         }
-        enumParam4 = i.getKindId();
-        var enumParam5: String = "GardenerSickles";
-        if (enumParam4 == "GardenerSickles" && this.hero._level != null && this.hero._level.getRunningPowers(pow.GardenerSicklesPower, this.hero, i, cast this.__atkRunningPowers).length > 0) {
+        kindId5 = i.getKindId();
+        var kindId6: String = "GardenerSickles";
+        if (kindId5 == "GardenerSickles" && this.hero._level != null && this.hero._level.getRunningPowers(pow.GardenerSicklesPower, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             var hero8: en.Hero = this.hero;
             var hero9: en.Hero = this.hero;
             this.hero._level.fx.refusal((hero8.cx + hero8.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, null);
             return false;
         }
-        enumParam5 = i.getKindId();
-        var enumParam6: String = "DamageAura";
-        if (enumParam5 == "DamageAura" && this.hero._level != null && this.hero._level.getRunningPowers(pow.DamageAura, this.hero, i, cast this.__atkRunningPowers).length > 0) {
+        kindId6 = i.getKindId();
+        var text2: String = "DamageAura";
+        if (kindId6 == "DamageAura" && this.hero._level != null && this.hero._level.getRunningPowers(pow.DamageAura, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             var hero10: en.Hero = this.hero;
             var hero11: en.Hero = this.hero;
             this.hero._level.fx.refusal((hero10.cx + hero10.xr) * 24.0, (hero11.cy + hero11.yr) * 24.0 - hero11.hei * 0.5, null);

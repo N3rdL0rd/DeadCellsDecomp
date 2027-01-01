@@ -237,7 +237,7 @@ class GroundSaw extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var enumParam: String;
+        var text: String;
         var itemData: Data.Item;
         var itemData2: Data.Item;
         var itemData3: Data.Item;
@@ -256,33 +256,33 @@ class GroundSaw extends en.Active {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (item3.kind) {
                             case Weapon(id):
-                            enumParam = id;
+                            text = id;
                             case Active(id):
-                            enumParam = id;
+                            text = id;
                             case Talisman(id):
-                            enumParam = id;
+                            text = id;
                             case BagItem(id):
-                            enumParam = id;
+                            text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                            enumParam = id;
+                            text = id;
                             case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                             case Meta(id):
-                            enumParam = id;
+                            text = id;
                             case Perk(id):
-                            enumParam = id;
+                            text = id;
                             case Skin(id):
-                            enumParam = id;
+                            text = id;
                             case Head(id):
-                            enumParam = id;
+                            text = id;
                             case Aspect(id):
-                            enumParam = id;
+                            text = id;
                             case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                         }
-                        item3._itemData = dataItem.byId.get(enumParam);
+                        item3._itemData = dataItem.byId.get(text);
                     }
                     itemData5 = (item3._itemData);
                 }
@@ -298,33 +298,33 @@ class GroundSaw extends en.Active {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (item4.kind) {
                             case Weapon(id):
-                            enumParam = id;
+                            text = id;
                             case Active(id):
-                            enumParam = id;
+                            text = id;
                             case Talisman(id):
-                            enumParam = id;
+                            text = id;
                             case BagItem(id):
-                            enumParam = id;
+                            text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                            enumParam = id;
+                            text = id;
                             case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                             case Meta(id):
-                            enumParam = id;
+                            text = id;
                             case Perk(id):
-                            enumParam = id;
+                            text = id;
                             case Skin(id):
-                            enumParam = id;
+                            text = id;
                             case Head(id):
-                            enumParam = id;
+                            text = id;
                             case Aspect(id):
-                            enumParam = id;
+                            text = id;
                             case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                         }
-                        item4._itemData = dataItem2.byId.get(enumParam);
+                        item4._itemData = dataItem2.byId.get(text);
                     }
                     itemData = (item4._itemData);
                 }
@@ -370,7 +370,7 @@ class GroundSaw extends en.Active {
                             }
                         }
                         case TClass(String):
-                        propsDps2 = cast(Std.parseInt("0x" + (enumParam = (propsDps == null ? null : Std.string(propsDps)).substr(1, 999))), Int);
+                        propsDps2 = cast(Std.parseInt("0x" + (text = (propsDps == null ? null : Std.string(propsDps)).substr(1, 999))), Int);
                         default:
                         propsDps2 = 0.0;
                     }
@@ -383,33 +383,33 @@ class GroundSaw extends en.Active {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (item5.kind) {
                             case Weapon(id):
-                            enumParam = id;
+                            text = id;
                             case Active(id):
-                            enumParam = id;
+                            text = id;
                             case Talisman(id):
-                            enumParam = id;
+                            text = id;
                             case BagItem(id):
-                            enumParam = id;
+                            text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                             case Consumable(id):
-                            enumParam = id;
+                            text = id;
                             case PreciousLoot(id):
-                            enumParam = id;
+                            text = id;
                             case Meta(id):
-                            enumParam = id;
+                            text = id;
                             case Perk(id):
-                            enumParam = id;
+                            text = id;
                             case Skin(id):
-                            enumParam = id;
+                            text = id;
                             case Head(id):
-                            enumParam = id;
+                            text = id;
                             case Aspect(id):
-                            enumParam = id;
+                            text = id;
                             case BossRushStatueUnlock(id):
-                            enumParam = id;
+                            text = id;
                         }
-                        item5._itemData = dataItem3.byId.get(enumParam);
+                        item5._itemData = dataItem3.byId.get(text);
                     }
                     itemData2 = (item5._itemData);
                 }
@@ -436,33 +436,33 @@ class GroundSaw extends en.Active {
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 switch (item7.kind) {
                                     case Weapon(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Active(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Talisman(id):
-                                    enumParam = id;
+                                    text = id;
                                     case BagItem(id):
-                                    enumParam = id;
+                                    text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                                     case Consumable(id):
-                                    enumParam = id;
+                                    text = id;
                                     case PreciousLoot(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Meta(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Perk(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Skin(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Head(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Aspect(id):
-                                    enumParam = id;
+                                    text = id;
                                     case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text = id;
                                 }
-                                item7._itemData = dataItem4.byId.get(enumParam);
+                                item7._itemData = dataItem4.byId.get(text);
                             }
                             itemData3 = (item7._itemData);
                         }
@@ -475,33 +475,33 @@ class GroundSaw extends en.Active {
                                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 switch (item8.kind) {
                                     case Weapon(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Active(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Talisman(id):
-                                    enumParam = id;
+                                    text = id;
                                     case BagItem(id):
-                                    enumParam = id;
+                                    text = id;
                             case __D_Passive:
-                                enumParam = null;
+                                text = null;
                                     case Consumable(id):
-                                    enumParam = id;
+                                    text = id;
                                     case PreciousLoot(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Meta(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Perk(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Skin(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Head(id):
-                                    enumParam = id;
+                                    text = id;
                                     case Aspect(id):
-                                    enumParam = id;
+                                    text = id;
                                     case BossRushStatueUnlock(id):
-                                    enumParam = id;
+                                    text = id;
                                 }
-                                item8._itemData = dataItem5.byId.get(enumParam);
+                                item8._itemData = dataItem5.byId.get(text);
                             }
                             itemData4 = (item8._itemData);
                         }

@@ -42,7 +42,7 @@ class Explosive extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var text: String;
         var itemData: Data.Item;
         var commonProps: Data.Item_commonProps;
         var itemData2: Data.Item;
@@ -63,33 +63,33 @@ class Explosive extends en.gr.GrenadeSkill {
             var kind2: tool.InventItemKind = item3.kind;
             switch (kind2) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item3._itemData = dataItem.byId.get(enumParam);
+            item3._itemData = dataItem.byId.get(text);
         }
         th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
         var entitys: Array<Entity> = ([] : Array<Entity>);
@@ -106,33 +106,33 @@ class Explosive extends en.gr.GrenadeSkill {
                 var kind3: tool.InventItemKind = item5.kind;
                 switch (kind3) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item5._itemData = dataItem2.byId.get(enumParam);
+                item5._itemData = dataItem2.byId.get(text);
             }
             itemData = (item5._itemData);
             var ratio: Float = super.getIntensityFromDist(e, cast(item5._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float));
@@ -142,33 +142,33 @@ class Explosive extends en.gr.GrenadeSkill {
                 var kind4: tool.InventItemKind = item6.kind;
                 switch (kind4) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item6._itemData = dataItem3.byId.get(enumParam);
+                item6._itemData = dataItem3.byId.get(text);
             }
             itemData2 = (item6._itemData);
             var propsPower: Dynamic = item6._itemData.props.power;
@@ -214,8 +214,8 @@ class Explosive extends en.gr.GrenadeSkill {
                                 }
                             }
                     case TClass(String):
-                        enumParam = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
-                        propsPower3 = cast(Std.parseInt("0x" + enumParam), Int);
+                        text = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
+                        propsPower3 = cast(Std.parseInt("0x" + text), Int);
                     default:
                         propsPower3 = 0.0;
                 }
@@ -227,33 +227,33 @@ class Explosive extends en.gr.GrenadeSkill {
                 var kind5: tool.InventItemKind = item4.kind;
                 switch (kind5) {
                     case Weapon(id):
-                        enumParam = id;
+                        text = id;
                     case Active(id):
-                        enumParam = id;
+                        text = id;
                     case Talisman(id):
-                        enumParam = id;
+                        text = id;
                     case BagItem(id):
-                        enumParam = id;
+                        text = id;
                     case __D_Passive:
-                        enumParam = null;
+                        text = null;
                     case Consumable(id):
-                        enumParam = id;
+                        text = id;
                     case PreciousLoot(id):
-                        enumParam = id;
+                        text = id;
                     case Meta(id):
-                        enumParam = id;
+                        text = id;
                     case Perk(id):
-                        enumParam = id;
+                        text = id;
                     case Skin(id):
-                        enumParam = id;
+                        text = id;
                     case Head(id):
-                        enumParam = id;
+                        text = id;
                     case Aspect(id):
-                        enumParam = id;
+                        text = id;
                     case BossRushStatueUnlock(id):
-                        enumParam = id;
+                        text = id;
                 }
-                item4._itemData = dataItem4.byId.get(enumParam);
+                item4._itemData = dataItem4.byId.get(text);
             }
             itemData3 = (item4._itemData);
             atk.breachBonus = cast(item4._itemData.props.bonus, Float);
@@ -268,33 +268,33 @@ class Explosive extends en.gr.GrenadeSkill {
             var kind6: tool.InventItemKind = item7.kind;
             switch (kind6) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item7._itemData = dataItem5.byId.get(enumParam);
+            item7._itemData = dataItem5.byId.get(text);
         }
         var maxRangeCase: Float = cast(item7._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float);
         var item8: tool.InventItem = this.item;
@@ -303,33 +303,33 @@ class Explosive extends en.gr.GrenadeSkill {
             var kind7: tool.InventItemKind = item8.kind;
             switch (kind7) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item8._itemData = dataItem6.byId.get(enumParam);
+            item8._itemData = dataItem6.byId.get(text);
         }
         var propsPower2: Dynamic = item8._itemData.props.power;
         var valueRnd2: libs.Rand = null;
@@ -374,8 +374,8 @@ class Explosive extends en.gr.GrenadeSkill {
                             }
                         }
                 case TClass(String):
-                    enumParam = (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999);
-                    propsPower4 = cast(Std.parseInt("0x" + enumParam), Int);
+                    text = (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999);
+                    propsPower4 = cast(Std.parseInt("0x" + text), Int);
                 default:
                     propsPower4 = 0.0;
             }
@@ -428,33 +428,33 @@ class Explosive extends en.gr.GrenadeSkill {
             var kind8: tool.InventItemKind = item9.kind;
             switch (kind8) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item9._itemData = dataItem7.byId.get(enumParam);
+            item9._itemData = dataItem7.byId.get(text);
         }
         FlashLight.create(level2, xPx, centerY, 7625956, cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
@@ -466,33 +466,33 @@ class Explosive extends en.gr.GrenadeSkill {
             var kind9: tool.InventItemKind = item10.kind;
             switch (kind9) {
                 case Weapon(id):
-                    enumParam = id;
+                    text = id;
                 case Active(id):
-                    enumParam = id;
+                    text = id;
                 case Talisman(id):
-                    enumParam = id;
+                    text = id;
                 case BagItem(id):
-                    enumParam = id;
+                    text = id;
                 case __D_Passive:
-                    enumParam = null;
+                    text = null;
                 case Consumable(id):
-                    enumParam = id;
+                    text = id;
                 case PreciousLoot(id):
-                    enumParam = id;
+                    text = id;
                 case Meta(id):
-                    enumParam = id;
+                    text = id;
                 case Perk(id):
-                    enumParam = id;
+                    text = id;
                 case Skin(id):
-                    enumParam = id;
+                    text = id;
                 case Head(id):
-                    enumParam = id;
+                    text = id;
                 case Aspect(id):
-                    enumParam = id;
+                    text = id;
                 case BossRushStatueUnlock(id):
-                    enumParam = id;
+                    text = id;
             }
-            item10._itemData = dataItem8.byId.get(enumParam);
+            item10._itemData = dataItem8.byId.get(text);
         }
         fx2.deflagration(xPx2, centerY2, cast(item10._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
