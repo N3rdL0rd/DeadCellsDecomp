@@ -1015,12 +1015,12 @@ class AmazonManager extends Entity {
                     return;
                 }
                 this.cd.setF("waitForNextAmazonAttack", (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.setF("tickAmazonSwitch", fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                 this.activeAmazon[this.fightAmazonIndex].amazon.tpAwayFromHeroBool = false;
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(-1746927616);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1048576000);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(-1744830464);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.unset("deactivated");
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.unset("behindDoor");
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.unset("noChaseTpAway");
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.unset("outOfBossRoomWait");
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                 this.activeAmazon[this.fightAmazonIndex].amazon.tpInsideBossRoom(0.1);
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
@@ -1038,7 +1038,7 @@ class AmazonManager extends Entity {
             if (this.activeAmazon.length > 0) {
                 if (!this.activeAmazon[0].amazon.insideRoom() || !this.activeAmazon[0].amazon.hasFight) {
                     this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
-                    this.activeAmazon[0].amazon.cd._unsetK(1042284544);
+                    this.activeAmazon[0].amazon.cd.unset("deactivated");
                     this.activeAmazon[0].amazon.hasFight = true;
                     if (!this.activeAmazon[0].amazon.insideRoom()) {
                         this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
@@ -1058,8 +1058,8 @@ class AmazonManager extends Entity {
             }
             if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.has("waitForNextAmazonAttack")) {
                 this.cd.setF("waitForNextAmazonAttack", (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
-                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.setF("tickAmazonSwitch", (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd.unset("deactivated");
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length) ? 0 : this.fightAmazonIndex + 1;
             }
@@ -1071,8 +1071,8 @@ class AmazonManager extends Entity {
             }
         } else {
             if (this.activeAmazon.length > 0 && !this.activeAmazon[0].amazon.cd.fastCheck.exists(-1700790272)) {
-                this.activeAmazon[0].amazon.cd._setF(-1700790272, this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps, false);
-                this.activeAmazon[0].amazon.cd._unsetK(1042284544);
+                this.activeAmazon[0].amazon.cd.setF("attackSwitch", this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps, false);
+                this.activeAmazon[0].amazon.cd.unset("deactivated");
                 return;
             }
         }

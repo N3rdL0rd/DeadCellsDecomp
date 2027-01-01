@@ -465,9 +465,7 @@ class Decoy extends en.Mob {
         }
         var flag3: Bool;
         if (inRange) {
-            var cd2: tool.Cooldown = this.cd;
-            var n: Int = -1874853888 | (e.__uid & 2097151);
-            flag3 = !cd2._hasSetF(n, 0.6 * this.cd.baseFps, false);
+            flag3 = !this.cd.hasSetF("bump" + e.__uid, 0.6 * this.cd.baseFps, false);
         } else {
             flag3 = false;
         }

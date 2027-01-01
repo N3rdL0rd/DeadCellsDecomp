@@ -886,9 +886,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
         if (flag) {
             this.hero.stopClimbing();
-            var heroCd3: tool.Cooldown = this.hero.cd;
-            var n: Int = 1256194048 | (this.hero.dir & 2097151);
-            heroCd3._setF(n, 0.1 * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("wallGrabLock" + this.hero.dir, 0.1 * this.hero.cd.baseFps, false);
             var heroCd4: tool.Cooldown = this.hero.cd;
             heroCd4.setF("climbLock", this.hero.cd.baseFps, false);
         }

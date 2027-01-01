@@ -51,7 +51,7 @@ class GotoClockTower extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.cd.has("fadeOut")) {
-            this.hero.set_sprAlpha(this.cd._getRatio(libs.Cooldown.getKey("fadeOut")));
+            this.hero.set_sprAlpha(this.cd.getRatio("fadeOut"));
         }
     }
 }

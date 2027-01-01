@@ -132,9 +132,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (this.cd.has("ignore" + e.__uid) || this.cd.has("justSplitted")) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var n: Int = 956301312 | (e.__uid & 2097151);
-        cd2._setF(n, this.hitFrequency * this.cd.baseFps, false);
+        this.cd.setF("ignore" + e.__uid, this.hitFrequency * this.cd.baseFps, false);
         var baseAtk: tool.atk.AttackData = this.baseAtk;
         var atk: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk.source, baseAtk.baseDmg, baseAtk.sourceTier);
         atk.carrier = baseAtk.carrier;

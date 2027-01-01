@@ -1214,11 +1214,9 @@ class Bomber extends en.Mob {
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var e1Cd: tool.Cooldown = e2.cd;
                         var uid: Int = this.__uid;
-                        var n: Int = -1539309568 | (this.__uid & 2097151);
                         var e1Cd2: tool.Cooldown = e2.cd;
-                        e1Cd._setF(n, e2.cd.baseFps, false);
+                        e2.cd.setF("bomberDiveHit" + this.__uid, e2.cd.baseFps, false);
                     }
                 }
             }

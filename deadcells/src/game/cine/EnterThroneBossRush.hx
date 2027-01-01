@@ -128,7 +128,7 @@ class EnterThroneBossRush extends GameCinematic {
         super.update();
         if (this.cd.has("jumping")) {
             var value: Float = 0.67 * this.boss.dir;
-            var value2: Float = 0.6 + 0.4 * this.cd._getRatio(libs.Cooldown.getKey("jumping"));
+            var value2: Float = 0.6 + 0.4 * this.cd.getRatio("jumping");
             this.boss.dx = value * value2;
         }
     }

@@ -287,9 +287,8 @@ class TentacleWhip extends tool.Weapon {
         }
         if (super.get_cycle() == 2) {
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var n: Int = 1327497216 | (this.item.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd3._setF(n, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
+            ownerCd3.setF("tentacleWhipPunching" + this.item.permanentId, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
         } else {
             return false;
         }
@@ -731,9 +730,7 @@ class TentacleWhip extends tool.Weapon {
         this.owner.spr.get_anim().stopWithStateAnims();
         this.owner.cd.unset("tentacleWhipPulling" + this.item.permanentId);
         if (super.get_cycle() != 2) {
-            var ownerCd2: tool.Cooldown = this.owner.cd;
-            var n: Int = 1455423488 | (this.item.permanentId & 2097151);
-            ownerCd2._setF(n, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("canPunch" + this.item.permanentId, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
         }
     }
 
@@ -783,9 +780,7 @@ class TentacleWhip extends tool.Weapon {
                 anim.stack[anim.stack.length - 1].playDuration = 60.0 * t;
             }
         }
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var n2: Int = 1241513984 | (this.item.permanentId & 2097151);
-        ownerCd._setF(n2, t * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("tentacleWhipPulling" + this.item.permanentId, t * this.owner.cd.baseFps, false);
         if (canChainWithCrit) {
             super.setCritFeedback(t + cast(super.get_curSkillInf().props.duration, Float));
         }

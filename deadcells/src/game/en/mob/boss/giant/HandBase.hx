@@ -702,9 +702,7 @@ class HandBase extends en.Mob {
             }
             var flag2: Bool;
             if (flag) {
-                var e1Cd: tool.Cooldown = e.cd;
-                var n: Int = -1614807040 | (this.__uid & 2097151);
-                flag2 = !e1Cd._hasSetF(n, e.cd.baseFps, false);
+                flag2 = !e.cd.hasSetF("giantSwipe" + this.__uid, e.cd.baseFps, false);
             } else {
                 flag2 = false;
             }
@@ -759,9 +757,7 @@ class HandBase extends en.Mob {
             }
             var flag2: Bool;
             if (flag) {
-                var e1Cd: tool.Cooldown = e.cd;
-                var n: Int = -1612709888 | (this.__uid & 2097151);
-                flag2 = !e1Cd._hasSetF(n, e.cd.baseFps, false);
+                flag2 = !e.cd.hasSetF("giantStomp" + this.__uid, e.cd.baseFps, false);
             } else {
                 flag2 = false;
             }

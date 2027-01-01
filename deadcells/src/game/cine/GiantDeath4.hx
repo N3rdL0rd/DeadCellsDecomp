@@ -239,7 +239,7 @@ class GiantDeath4 extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("chargeExplosion")) {
-            var r: Float = (1.0 - this.cd._getRatio(libs.Cooldown.getKey("chargeExplosion")));
+            var r: Float = (1.0 - this.cd.getRatio("chargeExplosion"));
             this.boss.fxChargeBulletGrid(this.boss.__uid, this.boss.spr.x, this.boss.spr.y, 128.0, r, 16737860);
         }
     }

@@ -722,17 +722,13 @@ class Dash extends Power {
             }
             if (flag && (!this.isBack && !e2.cd.has("dashedThrough" + this.item.permanentId) || this.isBack && !e2.cd.has("backDashedThrough" + this.item.permanentId))) {
                 if (this.isBack) {
-                    var e1Cd2: tool.Cooldown = e2.cd;
                     var item3: tool.InventItem = this.item;
-                    var n2: Int = -1941962752 | (this.item.permanentId & 2097151);
                     var e1Cd: tool.Cooldown = e2.cd;
-                    e1Cd2._setF(n2, e2.cd.baseFps, false);
+                    e2.cd.setF("backDashedThrough" + this.item.permanentId, e2.cd.baseFps, false);
                 } else {
-                    var e1Cd3: tool.Cooldown = e2.cd;
                     var item4: tool.InventItem = this.item;
-                    var n3: Int = -1944059904 | (this.item.permanentId & 2097151);
                     var e1Cd4: tool.Cooldown = e2.cd;
-                    e1Cd3._setF(n3, e2.cd.baseFps, false);
+                    e2.cd.setF("dashedThrough" + this.item.permanentId, e2.cd.baseFps, false);
                 }
                 e2.cancelVelocities();
                 var owner6: Entity = this.owner;

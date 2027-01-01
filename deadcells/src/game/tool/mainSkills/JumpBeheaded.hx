@@ -217,9 +217,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         if (wasClimbingWall) {
             this.hero.cd.unset("wallGrabLock" + -this.hero.dir);
-            var heroCd6: tool.Cooldown = this.hero.cd;
-            var n5: Int = 1256194048 | (this.hero.dir & 2097151);
-            heroCd6._setF(n5, 0.7 * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("wallGrabLock" + this.hero.dir, 0.7 * this.hero.cd.baseFps, false);
             this.hero.bump(-this.hero.dir * 0.6, -0.2 * this.hero.cd.getRatio("wallClimbMomentum"), null);
             var hero6: en.Hero = (this : JumpBeheaded).hero;
             hero6.dir = (this : JumpBeheaded).hero.dir * -1;

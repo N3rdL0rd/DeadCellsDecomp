@@ -20,7 +20,7 @@ class GreedShield extends tool.weap.BaseShield {
                 e.bump(-sourceAtk.dirSourceToTarget() * 0.3, -0.2, null);
             }
             if (sourceAtk.source != null && !sourceAtk.hasTag(18) && (sourceAtk.source == null || sourceAtk.carrier != null || sourceAtk.hasTag(14) || sourceAtk.hasTag(29)) && sourceAtk.carrier != null && !this.owner.cd.has("greedShield" + sourceAtk.source.__uid)) {
-                this.owner.cd._setF((1495269376 | (sourceAtk.source.__uid & 2097151)), 10.0 * this.owner.cd.baseFps, false);
+                this.owner.cd.setF("greedShield" + sourceAtk.source.__uid, 10.0 * this.owner.cd.baseFps, false);
                 iid = "GreedArrow";
                 var e: en.loot.PreciousItem = new en.loot.PreciousItem(this.owner._level, (((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cx), ((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cy, tool.InventItem.fromItem(iid, this.owner._level.map.lootLevel));
                 e.init();

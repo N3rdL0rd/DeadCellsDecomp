@@ -520,7 +520,7 @@ class QueenArena extends BiomeDisp {
         var ratioLightUp: Float;
         if (this.cd.has("flamesLighted")) {
             if (this.cd.has("flamesLightUp")) {
-                ratioLightUp = (1.0 - this.cd._getRatio(libs.Cooldown.getKey("flamesLightUp")));
+                ratioLightUp = (1.0 - this.cd.getRatio("flamesLightUp"));
             } else {
                 ratioLightUp = 1.0 + this.paddingAfter;
             }

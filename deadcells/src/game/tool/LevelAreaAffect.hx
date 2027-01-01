@@ -268,9 +268,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var cellIdx: Int = this.cx + this.cy * this.level.map.wid;
             levelFastAoeAccess2[cellIdx] = this;
         }
-        var levelCd: Pkg_libs_Cooldown = this.level.cd;
-        var n3: Int = 0 | (this.cx + this.cy * this.level.map.wid & 4194303);
-        levelCd._setF(n3, 0.1 * this.level.cd.baseFps, true, null);
+        this.level.cd.setF("propag" + (this.cx + this.cy * this.level.map.wid), 0.1 * this.level.cd.baseFps, true, null);
     }
 
     public function applyAnotherAffect(aoeDurationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
@@ -433,27 +431,19 @@ class LevelAreaAffect implements hxbit.Serializable {
                     }
                 } else {
                     e.setAffectS(this.a, this.aDurationS, this.aValue, null);
-                    var eCd2: tool.Cooldown = e.cd;
-                    var n2: Int = 348127232 | (this.a & 2097151);
-                    eCd2._setF(n2, 0.7 * e.cd.baseFps, false);
+                    e.cd.setF("aoeApply" + this.a, 0.7 * e.cd.baseFps, false);
                 }
             case 89, 90, 93, 94, 137:
                 e.setAffectS(this.a, this.aDurationS, this.aValue, null);
-                var eCd3: tool.Cooldown = e.cd;
-                var n3: Int = 348127232 | (this.a & 2097151);
-                eCd3._setF(n3, 0.7 * e.cd.baseFps, false);
+                e.cd.setF("aoeApply" + this.a, 0.7 * e.cd.baseFps, false);
             case 92:
                 e.setAffectS(15, 0.4);
-                var eCd4: tool.Cooldown = e.cd;
-                var n4: Int = 348127232 | (this.a & 2097151);
-                eCd4._setF(n4, 0.2 * e.cd.baseFps, false);
+                e.cd.setF("aoeApply" + this.a, 0.2 * e.cd.baseFps, false);
             case 119:
                 e.setAffectS(this.a, this.aDurationS, this.aValue, null);
                 e.setAffectS(89, this.aDurationS, this.aValue, null);
                 e.setAffectS(90, this.aDurationS, this.aValue, null);
-                var eCd5: tool.Cooldown = e.cd;
-                var n5: Int = 348127232 | (this.a & 2097151);
-                eCd5._setF(n5, 1.4 * e.cd.baseFps, false);
+                e.cd.setF("aoeApply" + this.a, 1.4 * e.cd.baseFps, false);
         }
     }
 

@@ -510,9 +510,7 @@ class TimeKeeperBot extends en.Mob {
                     flag8 = value19 < value20 + this.dir * 5;
                 }
                 if (flag8) {
-                    var e1Cd: tool.Cooldown = e2.cd;
-                    var n: Int = 1772093440 | (this.__uid & 2097151);
-                    e1Cd._setF(n, 0.5 * e2.cd.baseFps, false);
+                    e2.cd.setF("recentContactBy" + this.__uid, 0.5 * e2.cd.baseFps, false);
                     e2.cancelVelocities();
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);

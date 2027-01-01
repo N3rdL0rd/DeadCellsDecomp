@@ -280,9 +280,7 @@ class AxeStatue extends en.Mob {
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
             inf.bump((inf == null ? this.dir : ((this.cx + this.xr) * 24.0 > (inf.cx + inf.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.bump, Float), 0.0, null);
-            var infCd: tool.Cooldown = inf.cd;
-            var n57: Int = 1923088384 | (this.__uid & 2097151);
-            infCd._setF(n57, 0.5 * inf.cd.baseFps, false);
+            inf.cd.setF("slashHit" + this.__uid, 0.5 * inf.cd.baseFps, false);
         }
         return;
     };

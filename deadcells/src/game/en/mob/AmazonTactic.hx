@@ -1110,9 +1110,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
             a.onHit = function(inf: Entity, atk: Entity) {
-                var atkCd: tool.Cooldown = atk.cd;
-                var n3: Int = 1690304512 | (this.__uid & 2097151);
-                atkCd._setF(n3, atk.cd.baseFps, false);
+                atk.cd.setF("arrowHit" + this.__uid, atk.cd.baseFps, false);
             };
             var arrowCount: Int = 3;
             var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;

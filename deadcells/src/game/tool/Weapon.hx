@@ -697,11 +697,10 @@ class Weapon {
         }
         if (this.canComboNextSkillEarly()) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var n: Int = 387973120 | (this.item.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(n, cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("earlyComboWeaponLock" + this.item.permanentId, cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            ownerCd3._setF((390070272 | (this.item.permanentId & 2097151)), this.owner.cd.baseFps, false);
+            ownerCd3.setF("earlyComboWeapon" + this.item.permanentId, this.owner.cd.baseFps, false);
         }
         this.setCycleLossCD();
         this.incrementCycle();

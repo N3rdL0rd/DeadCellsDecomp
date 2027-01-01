@@ -616,15 +616,13 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         }
         if (newItem.hasTag("AutoTransformInto")) {
             var heroCd4: tool.Cooldown = this.hero.cd;
-            var n: Int = 251658240 | (newItem.permanentId & 2097151);
             var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd4._setF(n, cast(newItem.getItemData().commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
+            heroCd4.setF("autoTransformItem" + newItem.permanentId, cast(newItem.getItemData().commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
             var s: OldSkill = this.getOldSkill(newItem);
             if (s != null) {
                 var heroCd5: tool.Cooldown = this.hero.cd;
-                var n2: Int = 253755392 | (newItem.permanentId & 2097151);
                 var heroCd6: tool.Cooldown = this.hero.cd;
-                heroCd5._setF(n2, s.framesToSec(s.coolDownF) * heroCd6.baseFps, false);
+                heroCd5.setF("cooldownBeforeTransform" + newItem.permanentId, s.framesToSec(s.coolDownF) * heroCd6.baseFps, false);
                 s.resetCoolDown();
             }
         }

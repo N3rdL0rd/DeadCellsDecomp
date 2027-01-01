@@ -3423,7 +3423,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 var exists3:Bool = e.level.cd.has("aoeLight" + (e.cx + e.cy * e.level.map.wid));
                                 if (!exists3) {
                                     var levelCd4: Cooldown = e.level.cd;
-                                    {var key:Int=759169024 | ((e.cx+e.cy*e.level.map.wid)&4194303);var cd3=e.level.cd;levelCd4._setF(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
+                                    {var cd3=e.level.cd;levelCd4.setF("aoeLight" + (e.cx+e.cy*e.level.map.wid), (0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
                                     var e4Level15: pr.Level = e.level;
                                     FlashLight.create(e4Level15, (e.cx+0.5)*24.0, (e.cy+0.5)*24.0 - Math.random()*20.0, e.prevAffect==94?7809494:14823709, 70.0+Math.random()*30.0,1.5+Math.random()*0.5,0.6+Math.random()*0.4,null);
                                 }

@@ -352,9 +352,7 @@ class Comboter extends en.Mob {
                 var e: Entity = e.next();
                 var value19: Float = (e.cx + e.xr) * 24.0 - inf;
                 if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && y >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0 && y - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0) <= 72.0 && !e.cd.has("slash2Hit" + this.__uid)) {
-                    var e1Cd: tool.Cooldown = e.cd;
-                    var n58: Int = -2084569088 | (this.__uid & 2097151);
-                    e1Cd._setF(n58, 0.5 * e.cd.baseFps, false);
+                    e.cd.setF("slash2Hit" + this.__uid, 0.5 * e.cd.baseFps, false);
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (a.isSuccess()) {
                         e.setAffectS(8, cast(inf2.props.duration, Float), true);
@@ -438,8 +436,7 @@ class Comboter extends en.Mob {
                     dir2 = ((inf.cx + inf.xr) * 24.0 < rpPosX ? -1 : 1);
                 }
                 inf.bump(dir2 * 0.2, 0.3, null);
-                var infCd: tool.Cooldown = inf.cd;
-                infCd._setF(((-2084569088 | (this.__uid & 2097151)) : Int), 0.5 * inf.cd.baseFps, false);
+                inf.cd.setF("slash2Hit" + this.__uid, 0.5 * inf.cd.baseFps, false);
             }
             return;
         };

@@ -265,9 +265,8 @@ class GoldNugget extends en.Interactive {
             var exists: Bool = this.cd.has("oreShine" + i);
             if (!exists) {
                 var cd2: tool.Cooldown = this.cd;
-                var n9: Int = 868220928 | (i & 2097151);
                 var cdScale: tool.Cooldown = this.cd;
-                cd2._setF(n9, (0.3 + Math.random() * 0.3) * cdScale.baseFps, false);
+                cd2.setF("oreShine" + i, (0.3 + Math.random() * 0.3) * cdScale.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);
             }
             i++;

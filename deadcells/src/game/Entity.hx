@@ -5154,9 +5154,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var affInfA: Int = affInf.a;
                 switch (affInfA) {
                     case 88:
-                        if(!this.cd.hasSetF("fireFx", 0.06*this.cd.baseFps, false))this._level.fx.fireAffect(this,this.affects[94].length>0);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(285212672|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(88)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Fire);tool.atk.AttackUtils.hit(atk,this);if(this.affects[94].length>0)this.oilExplosion();}
+                        if(!this.cd.hasSetF("fireFx", 0.06*this.cd.baseFps, false))this._level.fx.fireAffect(this,this.affects[94].length>0);var dps=affInf.val;var tick=0.4;if(!this.cd.hasSetF("fireHitTick" + affInf.uniqId, tick * this.cd.baseFps, false)&&this.getAffectResist(88)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Fire);tool.atk.AttackUtils.hit(atk,this);if(this.affects[94].length>0)this.oilExplosion();}
                     case 89:
-                        var dps=affInf.val;var tick=0.2;if(!this.cd._hasSetF(278921216|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
+                        var dps=affInf.val;var tick=0.2;if(!this.cd.hasSetF("bleedHitTick" + affInf.uniqId, tick * this.cd.baseFps, false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
                     case 90:
                         var dps=affInf.val;
                         var tick=0.2;
@@ -5169,10 +5169,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             dps = 0.0;
                             var cd=this.cd;var cd2=this.cd;var affix: Data.Affix=Data.affix.byId.get("PoisonHeal");if(!cd.hasSetF("poisonHeal", cast(affix.props.coolDown,Float)*cd2.baseFps, false)){var affix2: Data.Affix=Data.affix.byId.get("PoisonHeal");var power=affix2.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
                         }
-                        var should=dps>0.0&&!this.cd._hasSetF(276824064|(affInf.uniqId&2097151),tick*this.cd.baseFps,false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
+                        var should=dps>0.0&&!this.cd.hasSetF("poisonHitTick" + affInf.uniqId, tick * this.cd.baseFps, false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
                     case 91:
                         if(!this.cd.hasSetF("shockFx", 0.06*this.cd.baseFps, false))this._level.fx.shockAffect(this);var dps=affInf.val;var tick=0.3;var range:Float=cast Const.value0("ShockAffectRange");var targets=0;var maxTargets=99999;var canSuperConduct=false;
-                        if(!this.cd._hasSetF(289406976|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(91)<1.0){
+                        if(!this.cd.hasSetF("shockHitTick" + affInf.uniqId, tick * this.cd.baseFps, false)&&this.getAffectResist(91)<1.0){
                             if(this._level.game.hero.inventory.hasItem("ASP_Superconductor")&&!this.cd.has("noSuperConductor")&&!this.cd.has("noSuperConductorOnFirstTick")){
                                 canSuperConduct=true;this.cd.setF("noSuperConductor", (cast Const.value0("ShockAffectDuration"))*this.cd.baseFps, false);
                             }
@@ -5197,11 +5197,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 this._level.fx.lightningBoltWhip(midX,midY,(e.cx+e.xr)*24.,(e.cy+e.yr)*24.-e.hei*0.5,Math.random()*2.5,8158428,16770905,true);
                             }}
                     case 93:
-                        if(!this.cd.hasSetF("electricityFx", 0.06*this.cd.baseFps, false))this._level.fx.electricityAffect(this);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(297795584|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
+                        if(!this.cd.hasSetF("electricityFx", 0.06*this.cd.baseFps, false))this._level.fx.electricityAffect(this);var dps=affInf.val;var tick=0.4;if(!this.cd.hasSetF("electricityHitTick" + affInf.uniqId, tick * this.cd.baseFps, false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
                     case 102:
-                        var inf: Data.Item=Data.item.byId.get("RootBomb");var dps=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
+                        var inf: Data.Item=Data.item.byId.get("RootBomb");var dps=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd.hasSetF("rootBombTick" + affInf.uniqId, cast(tick,Float) * this.cd.baseFps, false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
                     case 130:
-                        var dps=affInf.val;var tick=0.05;if(!this.cd._hasSetF(281018368|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
+                        var dps=affInf.val;var tick=0.05;if(!this.cd.hasSetF("superBleedHitTick" + affInf.uniqId, tick * this.cd.baseFps, false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
                 }
             }
         }

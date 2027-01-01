@@ -180,12 +180,10 @@ class SkulBone extends tool.Weapon {
                 }
                 if (super.canComboNextSkillEarly()) {
                     var ownerCd: tool.Cooldown = this.owner.cd;
-                    var n: Int = 387973120 | (this.item.permanentId & 2097151);
                     var ownerCd2: tool.Cooldown = this.owner.cd;
-                    ownerCd._setF(n, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
+                    ownerCd.setF("earlyComboWeaponLock" + this.item.permanentId, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
                     var ownerCd3: tool.Cooldown = this.owner.cd;
-                    var n2: Int = 390070272 | (this.item.permanentId & 2097151);
-                    ownerCd3._setF(n2, this.owner.cd.baseFps, false);
+                    ownerCd3.setF("earlyComboWeapon" + this.item.permanentId, this.owner.cd.baseFps, false);
                 }
                 super.setCycleLossCD();
                 super.incrementCycle();

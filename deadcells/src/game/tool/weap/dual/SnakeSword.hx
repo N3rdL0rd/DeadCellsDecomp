@@ -406,9 +406,7 @@ class SnakeSwordBase extends tool.Weapon {
     }
 
     public function swapWeapon(): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var n: Int = 1310720000 | (super.get_cycle() & 2097151);
-        ownerCd._setF(n, 99999.0 * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("snakeSwordCycle" + super.get_cycle(), 99999.0 * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
         ownerCd2.setF("snakeSwordCritTime", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         this.owner.transformInventoryItem(this.item, this.item.altItem);

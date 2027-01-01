@@ -2310,9 +2310,7 @@ private class Anchor {
         }
             var flag2: Bool;
         if (tooFar) {
-            var bCd: tool.Cooldown = this.b.cd;
-            var n17: Int = -1658847232 | (Type.enumIndex(this.pos) & 2097151);
-            flag2 = !bCd._hasSetF(n17, 0.03 * this.b.cd.baseFps, false);
+            flag2 = !this.b.cd.hasSetF("fxAnchor" + (Type.enumIndex(this.pos)), 0.03 * this.b.cd.baseFps, false);
         } else {
             flag2 = false;
         }

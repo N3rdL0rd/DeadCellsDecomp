@@ -1408,9 +1408,7 @@ class ParryBlade extends tool.Weapon {
     }
 
     public function activateCrits(): Void {
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var n: Int = 1453326336 | (this.item.permanentId & 2097151);
-        ownerCd._setF(n, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        this.owner.cd.setF("parryBladeCrit" + this.item.permanentId, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         super.setCritFeedback(this.itemInf.props.duration);
     }
 }

@@ -155,7 +155,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             this.hero.dy = -0.3;
         }
         if (this.cd.has("fadeOut")) {
-            this.hero.set_sprAlpha(this.cd._getRatio(libs.Cooldown.getKey("fadeOut")));
+            this.hero.set_sprAlpha(this.cd.getRatio("fadeOut"));
         }
     }
 }

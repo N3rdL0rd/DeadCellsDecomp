@@ -112,9 +112,7 @@ class Boomerang extends Entity {
         if (this.cd.has("ignore" + e.__uid) || !e._targetable || !super.isOpponent(e)) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var n: Int = -1681915904 | (e.__uid & 2097151);
-        if (!cd2._hasSetF(n, cast(this.inf.props.tick, Float) * this.cd.baseFps, false) && this.onTouchTarget(e)) {
+        if (!this.cd.hasSetF("hitLimit" + e.__uid, cast(this.inf.props.tick, Float) * this.cd.baseFps, false) && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("blood", 99999.0 * this.cd.baseFps, false);
             this.updateSkin();

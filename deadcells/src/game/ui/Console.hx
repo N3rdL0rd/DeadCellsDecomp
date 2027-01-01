@@ -459,14 +459,12 @@ class Console extends h2d.Console {
                 var name: String = "testCooldown" + i;
                 var me: pr.Game = pr.Game.ME;
                 var hero2: en.Hero = me.hero;
-                var heroCd: tool.Cooldown = hero2.cd;
-                var n5: Int = -1639972864 | (i & 2097151);
                 var me2: pr.Game = pr.Game.ME;
                 var hero3: en.Hero = me2.hero;
                 var heroCd2: tool.Cooldown = hero3.cd;
                 var baseFps: Float;
                 baseFps = heroCd2.baseFps;
-                heroCd._setF(n5, s * baseFps, false);
+                hero2.cd.setF("testCooldown" + i, s * baseFps, false);
             }
         });
         super.addAlias("testCd", "testCooldown");

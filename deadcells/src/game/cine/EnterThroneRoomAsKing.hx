@@ -211,11 +211,11 @@ class EnterThroneRoomAsKing extends GameCinematic {
             }
         }
         if (this.cd.has("heroRolling")) {
-            var value: Float = 0.25 + 0.75 * this.cd._getRatio(libs.Cooldown.getKey("heroRolling"));
+            var value: Float = 0.25 + 0.75 * this.cd.getRatio("heroRolling");
             this.hero.dx = -2.3 * value;
         }
         if (this.cd.has("heroSliding")) {
-            var value2: Float = 0.3 + 0.7 * this.cd._getRatio(libs.Cooldown.getKey("heroSliding"));
+            var value2: Float = 0.3 + 0.7 * this.cd.getRatio("heroSliding");
             this.hero.dx = -0.5 * value2;
         }
         if (this.cd.has("comingBack")) {

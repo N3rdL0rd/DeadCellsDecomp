@@ -792,9 +792,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 pr.Game.ME.hero.setAffectS(8, 0.5);
                 pr.Game.ME.hero.cancelVelocities();
                 pr.Game.ME.hero.bump(0.0, bump, null);
-                var heroCd: tool.Cooldown = pr.Game.ME.hero.cd;
-                var n2: Int = 1962934272 | (this.__uid & 2097151);
-                heroCd._setF(n2, 0.5 * pr.Game.ME.hero.cd.baseFps, false);
+                pr.Game.ME.hero.cd.setF("carnivorousPlantBump" + this.__uid, 0.5 * pr.Game.ME.hero.cd.baseFps, false);
                 pr.Game.ME.hero.setAffectS(45, 0.25);
             }
         }

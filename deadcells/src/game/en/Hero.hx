@@ -8341,9 +8341,7 @@ class Hero extends Entity {
     }
 
     public function _setPerkCooldownS(item: tool.InventItem, s: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var n: Int = 239075328 | (item.permanentId & 2097151);
-        cd2._setF(n, s * this.cd.baseFps, false);
+        this.cd.setF("perkCooldown" + item.permanentId, s * this.cd.baseFps, false);
     }
 
     public function setPerkCooldownS(item: tool.InventItem, perkKind: String, s: Float): Void {
@@ -8394,9 +8392,7 @@ class Hero extends Entity {
 
     public function removeLevelPerkCd(sub: Bool): Void {
         if (this.hasPerkCooldownFor(null, "P_Disengage") && !sub) {
-            var cd2: tool.Cooldown = this.cd;
-            var n: Int = 239075328 | (this.inventory.findItemKindOrTransformed("P_Disengage", null).permanentId & 2097151);
-            cd2._unsetK(n);
+            this.cd.unset("perkCooldown" + (this.inventory.findItemKindOrTransformed("P_Disengage", null).permanentId));
             this.hudUpdatePerkStock();
         }
     }
@@ -8829,9 +8825,7 @@ class Hero extends Entity {
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("tail");
         super.removeAllAffects(45);
-        var cd3: tool.Cooldown = this.cd;
-        var n: Int = 1256194048 | (this.dir & 2097151);
-        cd3._setF(n, 0.3 * this.cd.baseFps, false);
+        this.cd.setF("wallGrabLock" + this.dir, 0.3 * this.cd.baseFps, false);
         if (!this.cd.has("climbSound") && this.edgeClimbSounds.length > 0) {
             this._level.lAudio.playEvent(this.edgeClimbSounds[Std.random(this.edgeClimbSounds.length)], 0.25, null, null);
             var cd4: tool.Cooldown = this.cd;
@@ -11510,9 +11504,7 @@ class Hero extends Entity {
             flag33 = false;
         }
         if (flag33) {
-            var cd9: tool.Cooldown = this.cd;
-            var newKey1158 = 1256194048 | (this.dir & 2097151);
-            cd9._setF(newKey1158,0.4 * this.cd.baseFps,false);
+            this.cd.setF("wallGrabLock" + this.dir, 0.4 * this.cd.baseFps, false);
             this.stopClimbing();
         }
         if (this.collisionMode == CollisionMode.WallGrab && this.cd.has("fatalFalling")) {
@@ -11522,9 +11514,7 @@ class Hero extends Entity {
         if (this.collisionMode == CollisionMode.WallGrab) {
             if (!this.cd.has("wallMaintain")) {
                 this.stopClimbing();
-                var cd10: tool.Cooldown = this.cd;
-                var newKey1189 = 1256194048 | (this.dir & 2097151);
-                cd10._setF(newKey1189,0.65 * this.cd.baseFps,false);
+                this.cd.setF("wallGrabLock" + this.dir, 0.65 * this.cd.baseFps, false);
             } else {
                 if (!this.cd.has("wallGravity")) {
                     this.dy += 0.07 + Math.random() * 0.039999999999999994;

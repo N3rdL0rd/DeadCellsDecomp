@@ -595,7 +595,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.cm.signal("onGround");
         }
         if (this.cd.has("chargeCell")) {
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("chargeCell"))), cast(Text.COLORS.get("CE"), Int));
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd.getRatio("chargeCell")), cast(Text.COLORS.get("CE"), Int));
         }
         var cd3: Cooldown = this.cd;
         var rand: Float = (1.0 + Math.random()) * cd3.baseFps;

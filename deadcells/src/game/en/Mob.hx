@@ -2795,9 +2795,8 @@ class Mob extends Entity {
                 o.score = Math.min(o.score + v, max);
                 try {
                     var cd2: tool.Cooldown = this.cd;
-                    var key: Int = 106954752 | (source.__uid & 2097151);
                     var cdFps: tool.Cooldown = this.cd;
-                    cd2._setF(key, this.threatDecreaseDelayLastIncrement * (!this.move.canGoto(source.cx, source.cy) ? 0.3 : 1.0) * cdFps.baseFps, false);
+                    cd2.setF("threatAdded" + source.__uid, this.threatDecreaseDelayLastIncrement * (!this.move.canGoto(source.cx, source.cy) ? 0.3 : 1.0) * cdFps.baseFps, false);
                 } catch (err:Dynamic) {
                     hl.Api.rethrow('addThreat fatal error: cd=${Std.string(this.cd == null)} source=${Std.string(source == null)} destroyed=${Std.string(this.destroyed)} source.id=' + (source == null ? null : (source.__uid : Null<Int>)) + " v=" + v + " max=" + max);
                 }
@@ -6193,11 +6192,11 @@ class Mob extends Entity {
                 btTarget.cx = cast(x2, Int);
                 btTarget.cy = walkY2;
                 var inf: Data.Mob_skill = this.getEliteSkillInfos("aggressiveTeleport");
-                this._level.game.cd._setF(83886080 | (this.btTarget.cx + -2 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                this._level.game.cd._setF(83886080 | (this.btTarget.cx + -1 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                this._level.game.cd._setF(83886080 | (this.btTarget.cx + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                this._level.game.cd._setF(83886080 | (this.btTarget.cx + 1 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                this._level.game.cd._setF(83886080 | (this.btTarget.cx + 2 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + -2 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + -1 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + 1 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + 2 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                 for (e in this._level.getEntities(en.Mob)) {
                     var flag4: Bool;
                     if (!this.cd.has("malaiseSpawnedMob") && e != this && e.life > 0 && !e.destroyed && e.aTarget == null && this._level.game.infection.mobTpWithNeighbourRange.isActive) {
@@ -6436,11 +6435,11 @@ class Mob extends Entity {
                 btTarget.cy = walkY2;
                 var inf: Data.Mob_skill = this.getEliteSkillInfos("necromancedTeleport");
                 if (inf != null) {
-                    this._level.game.cd._setF(83886080 | (this.btTarget.cx + -2 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                    this._level.game.cd._setF(83886080 | (this.btTarget.cx + -1 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                    this._level.game.cd._setF(83886080 | (this.btTarget.cx + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                    this._level.game.cd._setF(83886080 | (this.btTarget.cx + 1 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                    this._level.game.cd._setF(83886080 | (this.btTarget.cx + 2 + this.btTarget.cy * this.getLevelMap().wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                    this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + -2 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                    this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + -1 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                    this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                    this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + 1 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
+                    this._level.game.cd.setF("aggrTeleportAreaLock" + (this.btTarget.cx + 2 + this.btTarget.cy * this.getLevelMap().wid), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                     for (e in this._level.getEntities(en.Mob)) {
                         if (e != this && e.life > 0 && !e.destroyed && e._team == this._team && e.canUseAggressiveTeleport()) {
                             var ctlRate = e.cd;

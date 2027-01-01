@@ -38,7 +38,7 @@ class Revealed extends GameCinematic {
             this.closeAllSays();
             this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true);
             270 >> this.doHeroJump();
-            300 >> (this).cd._setF(591396864, 99999.0 * (this).cd.baseFps, true, null);
+            300 >> (this).cd.setF("waitForFall", 99999.0 * (this).cd.baseFps, true, null);
             end("startFall");
             this.cd.setS("waitForGround", 99999.0, true, null);
             200 >> this.hero.spr.get_anim().stopWithStateAnims();

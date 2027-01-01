@@ -131,9 +131,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var timeLeft: Float = frames / this.hero.cd.baseFps;
                 var flag2: Bool;
                 if (timeLeft > 0.0) {
-                    var heroCd: tool.Cooldown = this.hero.cd;
-                    var n: Int = -1862270976 | (item.permanentId & 2097151);
-                    flag2 = !heroCd._hasSetF(n, 0.01 * this.hero.cd.baseFps, false);
+                    flag2 = !this.hero.cd.hasSetF("fxBackDashDir" + item.permanentId, 0.01 * this.hero.cd.baseFps, false);
                 } else {
                     flag2 = false;
                 }

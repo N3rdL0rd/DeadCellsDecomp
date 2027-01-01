@@ -1612,9 +1612,9 @@ class MiniMap extends Process {
                     if (!cd2.has("heroSonar")) {
                         cd2.setF("heroSonar", cdBaseFps, true, null);
                     }
-                    setScaleX(this.heroSonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("heroSonar")));
-                    setScaleY(this.heroSonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("heroSonar")));
-                    this.heroSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("heroSonar"));
+                    setScaleX(this.heroSonar, 1.0 - this.cd.getRatio("heroSonar"));
+                    setScaleY(this.heroSonar, 1.0 - this.cd.getRatio("heroSonar"));
+                    this.heroSonar.alpha = this.cd.getRatio("heroSonar");
                     var heroGlow2: HSprite = this.heroGlow;
                     heroGlow2.scaleX = 0.25;
                     heroGlow2.scaleY = 0.25;
@@ -1709,10 +1709,10 @@ class MiniMap extends Process {
                 cd7.setF("tpSonar", cdBaseFps2, true, null);
             }
             for (tpSonar in this.tpSonars) {
-                setScaleX(tpSonar.sonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("tpSonar")));
-                setScaleY(tpSonar.sonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("tpSonar")));
+                setScaleX(tpSonar.sonar, 1.0 - this.cd.getRatio("tpSonar"));
+                setScaleY(tpSonar.sonar, 1.0 - this.cd.getRatio("tpSonar"));
                 var tpSonarSonar: HSprite = tpSonar.sonar;
-                tpSonarSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("tpSonar"));
+                tpSonarSonar.alpha = this.cd.getRatio("tpSonar");
                 var tpSonarGlow: HSprite = tpSonar.glow;
                 tpSonarGlow.scaleX = 0.25;
                 tpSonarGlow.scaleY = 0.25;

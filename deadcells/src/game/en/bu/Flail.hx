@@ -83,9 +83,8 @@ class Flail extends Entity {
             var ad: tool.atk.AttackData;
             if (Std.is(e, en.Mob)) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = -1600126976 | (e.__uid & 2097151);
                 var checkedCd470 = this.cd;
-                if (!cd2._hasSetF(n, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false)) {
+                if (!cd2.hasSetF("tick_" + e.__uid, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false)) {
                     var owner3: en.mob.OrbLauncher = this.owner;
                     var value2: Float = Const.rollRange([80.0]);
                     var owner2: en.mob.OrbLauncher = this.owner;
@@ -128,9 +127,8 @@ class Flail extends Entity {
                     var flag3: Bool;
                     if (!Std.is(e, en.Hero)) {
                         var cd3: tool.Cooldown = this.cd;
-                        var n2: Int = -1600126976 | (e.__uid & 2097151);
                         var checkedCd5660 = this.cd;
-                        flag3 = !cd3._hasSetF(n2, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps, false);
+                        flag3 = !cd3.hasSetF("tick_" + e.__uid, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps, false);
                     } else {
                         flag3 = false;
                     }

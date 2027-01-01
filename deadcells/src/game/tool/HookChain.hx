@@ -384,7 +384,7 @@ class HookChain extends Process {
         }
         var lastGrapX: Float = this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio;
         if (this.cd.has("extending")) {
-            this.ratio = (1.0 - this.cd._getRatio(libs.Cooldown.getKey("extending")));
+            this.ratio = (1.0 - this.cd.getRatio("extending"));
         } else {
             if (!this.cd.has("maintaining")) {
                 this.ratio *= 0.8;

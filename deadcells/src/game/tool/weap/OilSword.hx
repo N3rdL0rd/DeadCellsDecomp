@@ -80,9 +80,7 @@ class OilSword extends tool.Weapon {
                 this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_fire, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
             }
             if (e.affects[88].length > 0) {
-                var ownerCd: tool.Cooldown = this.owner.cd;
-                var n: Int = 1329594368 | (this.item.permanentId & 2097151);
-                ownerCd._setF(n, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+                this.owner.cd.setF("hotOilSword" + this.item.permanentId, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
                 super.setCritFeedback(this.itemInf.props.duration);
             }
         }

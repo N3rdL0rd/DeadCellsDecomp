@@ -238,9 +238,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             }
             inf = Data.item.byId.get("P_HealOnParry");
             var flag: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
-                var cd3: tool.Cooldown = this.parent.cd;
-                var n: Int = -1776287744 | (target.__uid & 2097151);
-                cd3._hasSetF(n, cast(inf.props.duration, Float) * this.parent.cd.baseFps, false);
+                this.parent.cd.hasSetF("shieldHeal" + target.__uid, cast(inf.props.duration, Float) * this.parent.cd.baseFps, false);
             });
             if (flag) {
                 var propsPrct: Null<Float> = inf.props.prct;

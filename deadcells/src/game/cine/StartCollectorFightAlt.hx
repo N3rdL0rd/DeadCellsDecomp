@@ -128,7 +128,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     300 >> hero.spr.get_anim().play("travolta", null, null);
                     600 >> @:step {
                         var cdInst: tool.Cooldown.ToolCdInst;
-                        ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+                        ((this).boss.cd).setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
                     };
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
@@ -220,7 +220,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     this.boss.spr.get_anim().play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     300 >> hero.spr.get_anim().play("travolta", null, null);
-                    600 >> ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+                    600 >> ((this).boss.cd).setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
                     this.cd.unset("collectorElectric");

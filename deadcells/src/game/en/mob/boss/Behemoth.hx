@@ -688,9 +688,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 ratio = 1.0;
             }
             e.dx += cachedCoef * ratio;
-            var eCd: tool.Cooldown = e.cd;
-            var n2: Int = 1709178880 | (this.__uid & 2097151);
-            eCd._setF(n2, 0.1 * e.cd.baseFps, false);
+            e.cd.setF("repeled" + this.__uid, 0.1 * e.cd.baseFps, false);
         }
         super.onTouch(e);
         if (e._targetable

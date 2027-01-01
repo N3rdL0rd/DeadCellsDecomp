@@ -363,16 +363,16 @@ class DoubleHero extends GameCinematic {
             var offX: Int = 20;
             var hero2: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, (hero2.cx + hero2.xr) * 24.0 - offX, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 100.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("charge"))), 16777215);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, (hero2.cx + hero2.xr) * 24.0 - offX, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
             var king2: en.KingSkin = this.king;
             var king3: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(1, (king2.cx + king2.xr) * 24.0 + offX, (king3.cy + king3.yr) * 24.0 - king3.hei * 0.5, 100.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("charge"))), 16777215);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(1, (king2.cx + king2.xr) * 24.0 + offX, (king3.cy + king3.yr) * 24.0 - king3.hei * 0.5, 100.0, (1.0 - this.cd.getRatio("charge")), 16777215);
             var hero4: en.Hero = this.hero;
             var hero5: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((hero4.cx + hero4.xr) * 24.0 - offX, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, 50.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("charge"))), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot((hero4.cx + hero4.xr) * 24.0 - offX, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
             var king4: en.KingSkin = this.king;
             var king5: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("charge"))), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, (1.0 - this.cd.getRatio("charge")), 16711680, null);
             var cd2: Cooldown = this.cd;
             var value: Float = 0.1 * this.cd.baseFps;
             var flag: Bool;
@@ -403,8 +403,7 @@ class DoubleHero extends GameCinematic {
         if (this.cd.has("dash")) {
             pr.Game.ME.curLevel.fx.tailLineDots(this.hero, 16711680, 1.0, 2.0, cast 1);
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
-            var cd3: Cooldown = this.cd;
-            if (cd3._hasSetF(843055104, 0.06 * this.cd.baseFps)) {
+            if (this.cd.hasSetF("onion", 0.06 * this.cd.baseFps)) {
                 tool.OnionSkin.fromEntity(this.hero, null, 16711680, 0.15);
                 tool.OnionSkin.fromEntity(this.king, null, 16711680, 0.15);
             }
