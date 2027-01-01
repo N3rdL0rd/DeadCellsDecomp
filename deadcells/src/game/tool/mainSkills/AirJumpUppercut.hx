@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.GamePad;
@@ -22,10 +23,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         super.passiveFixedUpdate();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && !this.hero._level.game.isScoring() && this.hero._level.game.user.tutorial.tryToStart("RichterUppercut")) {
             var tutoTip: LightTip = this.hero.createTutoTip();
-            tutoTip.addControl(0);
+            tutoTip.addControl(GameAction.JUMP);
             tutoTip.addText("+", null);
-            tutoTip.addControl(10);
-            tutoTip.addControl(0);
+            tutoTip.addControl(GameAction.UP);
+            tutoTip.addControl(GameAction.JUMP);
             tutoTip.addText(Lang.t._("DLCP_UPPERCUT_RUNE_NAME"), null);
         }
     }
@@ -70,7 +71,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController.getMovementSticks(true);
             var leftDeadZone: Null<Float> = heroController.leftDeadZone;
-            var axisValue: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone, scale);
+            var axisValue: Float = heroController.axisValue(GameAction.DOWN, GameAction.UP, movementSticks, leftDeadZone, scale);
             return axisValue > 0.0;
         }
         return false;
@@ -87,7 +88,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = heroController.getMovementSticks(null);
         var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
-        var axisValue: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
+        var axisValue: Float = heroController.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, leftDeadZone2, scale);
         if (axisValue < 0.0) {
             var hero4: en.Hero = this.hero;
             hero4.dir = -1;
@@ -96,7 +97,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController2.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
-            var axisValue2: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, scale);
+            var axisValue2: Float = heroController2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, leftDeadZone3, scale);
             if (axisValue2 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 hero5.dir = 1;

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
@@ -105,7 +106,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var axisValue: Float;
-        axisValue = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
+        axisValue = heroController.axisValue(GameAction.LEFT, GameAction.RIGHT, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
         var isNeutral: Bool = axisValue == 0.0;
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = ((isNeutral ? 0.0 : this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float)));

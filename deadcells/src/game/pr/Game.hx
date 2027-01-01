@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package pr;
 
+import tool.GameAction;
 import achievements.EAchievement;
 import cine.AfterZDoor;
 import level.GameplayMod;
@@ -2695,7 +2696,7 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             flag = false;
         }
-        if (flag && this.controller.isPressed(8)) {
+        if (flag && this.controller.isPressed(GameAction.MENU)) {
             if (Std.is(this.hero, en.hero.Richter)) {
                 new RichterPause();
             } else {
@@ -2725,7 +2726,7 @@ class Game extends Process implements hxbit.Serializable {
             flag3 = false;
         }
         var isPressed: Bool;
-        isPressed = flag3 && this.controller.isPressed(9);
+        isPressed = flag3 && this.controller.isPressed(GameAction.MAP);
         if (isPressed && !this.hero.lockMap) {
             this.hud.fullscreenMap(true, false);
         }

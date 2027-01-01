@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package cine.coll;
 
+import tool.GameAction;
 import cine.KeyframesCinematic;
 import libs.Process;
 import libs.RandDeck;
@@ -231,7 +232,7 @@ class SmashCinem extends KeyframesCinematic {
         this.endCb();
     });
             } else {
-                if ((!this.cd.has("lock") ? pr.Game.ME.controller.isPressed(14) : false) && this.waitForActionFrame.length > 0) {
+                if ((!this.cd.has("lock") ? pr.Game.ME.controller.isPressed(GameAction.VALIDATE) : false) && this.waitForActionFrame.length > 0) {
                     this.kfs[this.cur].pause = false;
                     this.kfs[this.cur].currentFrame = cast(this.waitForActionFrame.shift(), Int) + 1;
                     this.delayer.cancelById("newText");

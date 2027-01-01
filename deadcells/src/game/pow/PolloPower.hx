@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package pow;
 
+import tool.GameAction;
 import level.LevelAudio.Event;
 import level.LevelMap;
 import libs.heaps.GamePad;
@@ -308,14 +309,14 @@ class PolloPower extends Entity {
         var isDown: Bool;
         if (this.pHero.controller.parent.mode & tool.Controller.ENABLE_KEY != 0) {
             var pHeroController: tool.Controller.ControllerAccess = this.pHero.controller;
-            isDown = pHeroController.isDown(12);
+            isDown = pHeroController.isDown(GameAction.DOWN);
         } else {
             var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = pHeroController2.getMovementSticks(true);
             var leftDeadZone: Null<Float> = pHeroController2.leftDeadZone;
             var rtInputAction: Int = 12;
-            var axisValue: Float = pHeroController2.axisValue(12, 10, movementSticks, leftDeadZone, scale);
+            var axisValue: Float = pHeroController2.axisValue(GameAction.DOWN, GameAction.UP, movementSticks, leftDeadZone, scale);
             isDown = axisValue < 0.0;
         }
         var flag2: Bool = (isDown) && ((this._level != null) && ((this.getLevelMap()) != null)) && ((this.getLevelMap()).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this.getLevelMap()).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap2: LevelMap = this.getLevelMap(); var cx3: Int = this.cx; var cy: Int = this.cy; cx3 >= 0 && cx3 < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx3 + cy * levelMap2.wid] & 512 != 0; }));

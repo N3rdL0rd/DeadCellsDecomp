@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en.inter;
 
+import tool.GameAction;
 import level.LevelTypes.Marker;
 import ui.LightTip;
 import libs.data.GetText;
@@ -68,54 +69,54 @@ class FlaskGoggles extends en.Interactive {
         super.postUpdate();
         if (this.isActivated) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller2.isPressed(16);
+            var isPressed: Bool = controller2.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 this.leaveGoggles();
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller3.getMovementSticks(null);
-            var axisValue: Float = controller3.axisValue(11, 13, movementSticks, controller3.leftDeadZone, scale);
+            var axisValue: Float = controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller3.leftDeadZone, scale);
             var axisValue2: Float = Math.abs(axisValue);
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var scale2: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = controller4.getCameraSticks(null);
-            var axisValue3: Float = controller4.axisValue(30, 32, cameraSticks, controller4.rightDeadZone, scale2);
+            var axisValue3: Float = controller4.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks, controller4.rightDeadZone, scale2);
             var finalTx: Float;
             if (Math.abs(axisValue3) < axisValue2) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks2: Array<Int> = controller5.getMovementSticks(null);
-                var axisValue4: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, scale);
+                var axisValue4: Float = controller5.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller5.leftDeadZone, scale);
                 finalTx = axisValue4;
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller8.getCameraSticks(null);
-                var axisValue5: Float = controller8.axisValue(30, 32, cameraSticks2, controller8.rightDeadZone, scale);
+                var axisValue5: Float = controller8.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks2, controller8.rightDeadZone, scale);
                 finalTx = axisValue5;
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var scale3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks3: Array<Int> = controller9.getMovementSticks(true);
-            var axisValue6: Float = controller9.axisValue(12, 10, movementSticks3, controller9.leftDeadZone, scale3);
+            var axisValue6: Float = controller9.axisValue(GameAction.DOWN, GameAction.UP, movementSticks3, controller9.leftDeadZone, scale3);
             var axisValue7: Float = Math.abs(axisValue6);
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var scale4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller6.getCameraSticks(true);
-            var axisValue8: Float = controller6.axisValue(31, 29, cameraSticks3, controller6.rightDeadZone, scale4);
+            var axisValue8: Float = controller6.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks3, controller6.rightDeadZone, scale4);
             var finalTy: Float;
             if (Math.abs(axisValue8) < axisValue7) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks4: Array<Int> = controller7.getMovementSticks(true);
-                var axisValue9: Float = controller7.axisValue(12, 10, movementSticks4, controller7.leftDeadZone, scale);
+                var axisValue9: Float = controller7.axisValue(GameAction.DOWN, GameAction.UP, movementSticks4, controller7.leftDeadZone, scale);
                 finalTy = axisValue9;
             } else {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks4: Array<Int> = controller10.getCameraSticks(true);
-                var axisValue10: Float = controller10.axisValue(31, 29, cameraSticks4, controller10.rightDeadZone, scale);
+                var axisValue10: Float = controller10.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks4, controller10.rightDeadZone, scale);
                 finalTy = axisValue10;
             }
             finalTx *= this.camSpeed;

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
@@ -38,7 +39,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var controller = this.hero.controller;
                 var value = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks = controller.getMovementSticks(null);
-                var value2: Float = controller.axisValue(11, 13, movementSticks, controller.leftDeadZone, value);flag = value2 < 0.0;
+                var value2: Float = controller.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller.leftDeadZone, value);flag = value2 < 0.0;
             } else {
                 flag = false;
             }
@@ -64,7 +65,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     var controller2 = this.hero.controller;
                     var value4 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2 = controller2.getMovementSticks(null);
-                    var value5: Float = controller2.axisValue(11, 13, movementSticks2, controller2.leftDeadZone, value4);flag3 = value5 > 0.0;
+                    var value5: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller2.leftDeadZone, value4);flag3 = value5 > 0.0;
                 } else {
                     flag3 = false;
                 }
@@ -154,7 +155,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
                 var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 heroController.getMovementSticks(true);
-                var value: Float = heroController.digitalAxis(12, 10, n);
+                var value: Float = heroController.digitalAxis(GameAction.DOWN, GameAction.UP, n);
                 flag = value > 0.0;
             } else {
                 flag = true;

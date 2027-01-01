@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import ui.CustomGame as Pkg_libs_Cooldown_CustomGame;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
@@ -1668,7 +1669,7 @@ class CustomGame extends Process {
         cgw.onUpdate = () -> {
         var statusIconPivot: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir: Bool = controller2.isPressedDir(11);
+        var isPressedDir: Bool = controller2.isPressedDir(GameAction.LEFT);
         if (isPressedDir) {
             if (!cgw.isEnable) {
                 cgw.set_isEnable(true);
@@ -1685,7 +1686,7 @@ class CustomGame extends Process {
             var indexOf2: Int = this.widgets.indexOf(cgw, null);
             this.select(indexOf2);
         }
-        var isPressedDir2: Bool = this.controller.isPressedDir(13);
+        var isPressedDir2: Bool = this.controller.isPressedDir(GameAction.RIGHT);
         if (isPressedDir2) {
             if (!cgw.isEnable) {
                 cgw.set_isEnable(true);
@@ -2007,10 +2008,10 @@ class CustomGame extends Process {
         var isPressedDir: Bool;
         if (v < max) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller2.isDownDir(13);
+            var isDownDir: Bool = controller2.isDownDir(GameAction.RIGHT);
             isPressedDir = isDownDir && !this.cd.has("moveLockH");
         } else {
-            isPressedDir = this.controller.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(GameAction.RIGHT);
         }
         if (isPressedDir) {
             v = v + step;
@@ -2024,10 +2025,10 @@ class CustomGame extends Process {
         var isPressedDir2: Bool;
         if (v > min) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir2: Bool = controller5.isDownDir(11);
+            var isDownDir2: Bool = controller5.isDownDir(GameAction.LEFT);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLockH");
         } else {
-            isPressedDir2 = this.controller.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(GameAction.LEFT);
         }
         if (isPressedDir2) {
             v = v - step;
@@ -2039,11 +2040,11 @@ class CustomGame extends Process {
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir3: Bool = controller7.isDownDir(13);
+        var isDownDir3: Bool = controller7.isDownDir(GameAction.RIGHT);
         var flag: Bool;
         if (!isDownDir3) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir4: Bool = controller3.isDownDir(11);
+            var isDownDir4: Bool = controller3.isDownDir(GameAction.LEFT);
             flag = !isDownDir4;
         } else {
             flag = false;
@@ -2092,7 +2093,7 @@ class CustomGame extends Process {
                 ii.addAffix("QualityUp");
             }
         }
-        (new Skill(2, wrapper)).useItem(ii);
+        (new Skill(GameAction.MAIN_WEAPON, wrapper)).useItem(ii);
         var ii2: tool.InventItem = (this.cgData.forcedRightWeapon != null ? tool.InventItem.fromItem(this.cgData.forcedRightWeapon.id, null) : null);
         if (ii2 != null) {
             var i: Int = 0;
@@ -2102,7 +2103,7 @@ class CustomGame extends Process {
                 ii2.addAffix("QualityUp");
             }
         }
-        (new Skill(3, wrapper)).useItem(ii2);
+        (new Skill(GameAction.SIDE_WEAPON, wrapper)).useItem(ii2);
         var ii3: tool.InventItem = (this.cgData.forcedLeftSkill != null ? tool.InventItem.fromItem(this.cgData.forcedLeftSkill.id, null) : null);
         if (ii3 != null) {
             var i: Int = 0;
@@ -2112,7 +2113,7 @@ class CustomGame extends Process {
                 ii3.addAffix("QualityUp");
             }
         }
-        (new Skill(5, wrapper)).useItem(ii3);
+        (new Skill(GameAction.LEFT_SKILL, wrapper)).useItem(ii3);
         var ii4: tool.InventItem = (this.cgData.forcedRightSkill != null ? tool.InventItem.fromItem(this.cgData.forcedRightSkill.id, null) : null);
         if (ii4 != null) {
             var i: Int = 0;
@@ -2122,7 +2123,7 @@ class CustomGame extends Process {
                 ii4.addAffix("QualityUp");
             }
         }
-        (new Skill(4, wrapper)).useItem(ii4);
+        (new Skill(GameAction.RIGHT_SKILL, wrapper)).useItem(ii4);
         wrapper.reflow();
         wrapper.onValidate = () -> {
             new CustomItemChooser(this);
@@ -2458,12 +2459,12 @@ class CustomGame extends Process {
         }
         if (!this.waitingForSeed) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller2.isPressed(20);
+            var isPressed: Bool = controller2.isPressed(GameAction.UI_SWAP);
             var isPressedDir: Bool;
-            isPressedDir = isPressed || this.controller.isPressedDir(11);
-            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
+            isPressedDir = isPressed || this.controller.isPressedDir(GameAction.LEFT);
+            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir2) {
-                var isPressedDir3: Bool = this.controller.isPressedDir(11);
+                var isPressedDir3: Bool = this.controller.isPressedDir(GameAction.LEFT);
                 curNum = isPressedDir3 ? nums.length - 1 : 0;
                 this.waitingForSeed = !this.waitingForSeed;
                 var visible: Bool = sel.visible = true;
@@ -2500,12 +2501,12 @@ class CustomGame extends Process {
                     }
                 }
             }
-            var isPressedDir4: Bool = this.controller.isPressedDir(11);
+            var isPressedDir4: Bool = this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir4) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum--;
             }
-            var isPressedDir5: Bool = this.controller.isPressedDir(13);
+            var isPressedDir5: Bool = this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir5) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum++;
@@ -2518,7 +2519,7 @@ class CustomGame extends Process {
             if (curNum5 < 0) {
                 curNum = nums.length - 1;
             }
-            var isPressedDir6: Bool = this.controller.isPressedDir(10);
+            var isPressedDir6: Bool = this.controller.isPressedDir(GameAction.UP);
             var n3: Null<Int>;
             if (isPressedDir6) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -2529,7 +2530,7 @@ class CustomGame extends Process {
                 var string3: String = Std.string(n);
                 nums[curNum6].text = string3;
             }
-            var isPressedDir7: Bool = this.controller.isPressedDir(12);
+            var isPressedDir7: Bool = this.controller.isPressedDir(GameAction.DOWN);
             if (isPressedDir7) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 n = Std.parseInt(nums[curNum].text);
@@ -2539,7 +2540,7 @@ class CustomGame extends Process {
                 var string4: String = Std.string(n);
                 nums[curNum7].text = string4;
             }
-            var isPressed2: Bool = this.controller.isPressed(16);
+            var isPressed2: Bool = this.controller.isPressed(GameAction.CANCEL);
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, 0.5);
                 this.waitingForSeed = !this.waitingForSeed;
@@ -3051,10 +3052,10 @@ class CustomGame extends Process {
             var isPressedDir: Bool;
             if (this.curWidgetId < this.widgets.length - 1) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir: Bool = controller6.isDownDir(12);
+                var isDownDir: Bool = controller6.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                isPressedDir = this.controller.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -3068,10 +3069,10 @@ class CustomGame extends Process {
             var isPressedDir2: Bool;
             if (this.curWidgetId > 0) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir2: Bool = controller8.isDownDir(10);
+                var isDownDir2: Bool = controller8.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                isPressedDir2 = this.controller.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -3083,11 +3084,11 @@ class CustomGame extends Process {
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir3: Bool = controller10.isDownDir(12);
+            var isDownDir3: Bool = controller10.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller2.isDownDir(10);
+                var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -3096,7 +3097,7 @@ class CustomGame extends Process {
                 this.cd.unset("fast");
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller11.isPressed(14);
+            var isPressed: Bool = controller11.isPressed(GameAction.VALIDATE);
             if (isPressed) {
                 if (this.curPage == CGPage.CGMain || this.curPage == CGPage.CGPresets || this.curPage == CGPage.CGItems) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
@@ -3106,7 +3107,7 @@ class CustomGame extends Process {
                 this.widgets[this.curWidgetId].onValidate();
             } else {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2: Bool = controller3.isPressed(23);
+                var isPressed2: Bool = controller3.isPressed(GameAction.UI_NEXT);
                 if (isPressed2 && this.curPage != CGPage.CGMain) {
                     var enumIndex: Int;
                     enumIndex = Type.enumIndex(this.curPage);
@@ -3145,7 +3146,7 @@ class CustomGame extends Process {
                     this.onResize();
                 } else {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed3: Bool = controller4.isPressed(22);
+                    var isPressed3: Bool = controller4.isPressed(GameAction.UI_PREV);
                     if (isPressed3 && this.curPage != CGPage.CGMain) {
                         var enumIndex2: Int = Type.enumIndex(this.curPage);
                         var cgBindings2: CGPage;
@@ -3183,7 +3184,7 @@ class CustomGame extends Process {
                         this.onResize();
                     } else {
                         var controller5: tool.Controller.ControllerAccess = this.controller;
-                        var isPressed4: Bool = controller5.isPressed(16);
+                        var isPressed4: Bool = controller5.isPressed(GameAction.CANCEL);
                         if (isPressed4) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                             var enumIndex3: Int = Type.enumIndex(this.curPage);

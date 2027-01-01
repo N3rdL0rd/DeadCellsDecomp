@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import level.ItemGen;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
@@ -1052,12 +1053,12 @@ class ForgeUnderground extends Process {
                 if (!this.currentIsLast()) {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction1100: Int = 12;
-                    var isDownDir: Bool = controller5.isDownDir(12);
+                    var isDownDir: Bool = controller5.isDownDir(GameAction.DOWN);
                     isPressedDir = isDownDir && !this.cd.has("moveLock");
                 } else {
                     var controller6: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction3499: Int = 12;
-                    isPressedDir = controller6.isPressedDir(12);
+                    isPressedDir = controller6.isPressedDir(GameAction.DOWN);
                 }
                 if (isPressedDir) {
                     if (!Math.isNaN(this.cBaseX)) {
@@ -1095,12 +1096,12 @@ class ForgeUnderground extends Process {
                 if (!this.currentIsFirst()) {
                     var controller7: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction7953: Int = 10;
-                    var isDownDir2: Bool = controller7.isDownDir(10);
+                    var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                     isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
                 } else {
                     var controller8: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction10357: Int = 10;
-                    isPressedDir2 = controller8.isPressedDir(10);
+                    isPressedDir2 = controller8.isPressedDir(GameAction.UP);
                 }
                 if (isPressedDir2) {
                     if (!Math.isNaN(this.cBaseX)) {
@@ -1136,12 +1137,12 @@ class ForgeUnderground extends Process {
                 }
                 var controller9: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction14677: Int = 12;
-                var isDownDir3: Bool = controller9.isDownDir(12);
+                var isDownDir3: Bool = controller9.isDownDir(GameAction.DOWN);
                 var flag2: Bool;
                 if (!isDownDir3) {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction16953: Int = 10;
-                    var isDownDir4: Bool = controller2.isDownDir(10);
+                    var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                     flag2 = !isDownDir4;
                 } else {
                     flag2 = false;
@@ -1163,7 +1164,7 @@ class ForgeUnderground extends Process {
                 if (this.choices[this.currentIdx] != null) {
                     var controller10: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction20196: Int = 14;
-                    isPressed = controller10.isPressed(14);
+                    isPressed = controller10.isPressed(GameAction.VALIDATE);
                 } else {
                     isPressed = false;
                 }
@@ -1172,14 +1173,14 @@ class ForgeUnderground extends Process {
                 }
                 var controller11: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction22545: Int = 27;
-                var isDown: Bool = controller11.isDown(27);
+                var isDown: Bool = controller11.isDown(GameAction.MAP_DOWN);
                 var flag3: Bool;
                 if (!isDown) {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
                     var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
-                    var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
+                    var axisValue: Float = controller3.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks, rightDeadZone2, scale);
                     flag3 = axisValue < 0.0;
                 } else {
                     flag3 = true;
@@ -1202,14 +1203,14 @@ class ForgeUnderground extends Process {
                 }
                 var controller12: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction33382: Int = 26;
-                var isDown2: Bool = controller12.isDown(26);
+                var isDown2: Bool = controller12.isDown(GameAction.MAP_UP);
                 var flag4: Bool;
                 if (!isDown2) {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
                     var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
                     var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
-                    var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
+                    var axisValue2: Float = controller4.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, rightDeadZone3, scale);
                     flag4 = axisValue2 > 0.0;
                 } else {
                     flag4 = true;
@@ -1233,7 +1234,7 @@ class ForgeUnderground extends Process {
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction44229: Int = 16;
-            var isPressed2: Bool = controller13.isPressed(16);
+            var isPressed2: Bool = controller13.isPressed(GameAction.CANCEL);
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 

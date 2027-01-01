@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en;
 
+import tool.GameAction;
 import achievements.EAchievement;
 import cine.HeroDeathContinue;
 import cine.TierItemFound;
@@ -7221,7 +7222,7 @@ class Hero extends Entity {
         var flag5: Bool;
         if (flag4) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDown: Bool = controller2.isDown(6);
+            var isDown: Bool = controller2.isDown(GameAction.ACTIVATE);
             flag5 = !isDown || this.focused == null;
         } else {
             flag5 = false;
@@ -7242,7 +7243,7 @@ class Hero extends Entity {
             cd2.unset("longPressAnim");
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
-        var isDown2: Bool = controller7.isDown(6);
+        var isDown2: Bool = controller7.isDown(GameAction.ACTIVATE);
         if (!isDown2) {
             this.needReleaseActivate = false;
             if (this.cd.has("longPress") && this.focused != null) {
@@ -7336,7 +7337,7 @@ class Hero extends Entity {
                             fx2.longPress(focused, 0.0, held5, 15641617);
                         }
                         var controller8: tool.Controller.ControllerAccess = this.controller;
-                        var value5 = !controller8.isInputLocked() && controller8.parent.framePresses[6] == 2 || this.controller.isPressed(35);
+                        var value5 = !controller8.isInputLocked() && controller8.parent.framePresses[6] == 2 || this.controller.isPressed(GameAction.LONG_ACTIVATE);
                         if (value5) {
                             var cd6: tool.Cooldown = this.cd;
                             cd6.setF("longPressed", 99999.0 * this.cd.baseFps, false);
@@ -7345,7 +7346,7 @@ class Hero extends Entity {
                     } else {
                         if (Main.ME.options.longActivateBind == 1) {
                             var controller9: tool.Controller.ControllerAccess = this.controller;
-                            var isPressed: Bool = controller9.isPressed(35);
+                            var isPressed: Bool = controller9.isPressed(GameAction.LONG_ACTIVATE);
                             if (isPressed) {
                                 this.activateFocus(true);
                             }
@@ -7359,7 +7360,7 @@ class Hero extends Entity {
                     }
                 } else {
                     var controller11: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed2: Bool = controller11.isPressed(6);
+                    var isPressed2: Bool = controller11.isPressed(GameAction.ACTIVATE);
                     if (isPressed2) {
                         this.activateFocus(false);
                     }
@@ -8952,7 +8953,7 @@ class Hero extends Entity {
                 controller2 = this.controller;
                 var n32: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                var value3: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, n32);
+                var value3: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller2.leftDeadZone, n32);
                 if (value3 < 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
@@ -8966,7 +8967,7 @@ class Hero extends Entity {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n33: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                    var speed=controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n33);
+                    var speed=controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller3.leftDeadZone, n33);
                     {var speed=speed;                this.frameWalkSpd = (speed < 0.0 ? -speed : speed);}
                     var frameWalkSpd = this.frameWalkSpd;
                     if (frameWalkSpd < 0.7) {
@@ -8977,7 +8978,7 @@ class Hero extends Entity {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n34: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
-                var value5=controller6.axisValue(11, 13, movementSticks3, controller6.leftDeadZone, n34);
+                var value5=controller6.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks3, controller6.leftDeadZone, n34);
                 if (value5 > 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != 1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
@@ -8991,7 +8992,7 @@ class Hero extends Entity {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
                     var n35: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
-                    var speed = controller4.axisValue(11, 13, movementSticks4, controller4.leftDeadZone, n35);
+                    var speed = controller4.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks4, controller4.leftDeadZone, n35);
                     {var speed=speed;                this.frameWalkSpd = (speed < 0.0 ? -speed : speed);}
                     var frameWalkSpd2 = this.frameWalkSpd;
                     if (frameWalkSpd2 < 0.7) {
@@ -9003,13 +9004,13 @@ class Hero extends Entity {
         var controller7: tool.Controller.ControllerAccess = this.controller;
         var n36: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks5: Array<Int> = controller7.getMovementSticks(null);
-        var value6: Float = controller7.axisValue(11, 13, movementSticks5, controller7.leftDeadZone, n36);
+        var value6: Float = controller7.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks5, controller7.leftDeadZone, n36);
         var flag4: Bool;
         if (!(value6 < 0.0)) {
             var controller8: tool.Controller.ControllerAccess = this.controller;
             var n37: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks6: Array<Int> = controller8.getMovementSticks(null);
-            var value7: Float = controller8.axisValue(11, 13, movementSticks6, controller8.leftDeadZone, n37);
+            var value7: Float = controller8.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks6, controller8.leftDeadZone, n37);
             flag4 = !(value7 > 0.0);
         } else {
             flag4 = false;
@@ -9038,7 +9039,7 @@ class Hero extends Entity {
                 var controller9: tool.Controller.ControllerAccess = this.controller;
                 var n38: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller9.getMovementSticks(true);
-                var frameWalkSpd2=controller9.digitalAxis(12, 10, n38);
+                var frameWalkSpd2=controller9.digitalAxis(GameAction.DOWN, GameAction.UP, n38);
                 flag6 = frameWalkSpd2 < 0.0;
             } else {
                 flag6 = false;
@@ -9072,7 +9073,7 @@ class Hero extends Entity {
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var n39: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller10.getMovementSticks(true);
-            var value8=controller10.digitalAxis(12, 10, n39);
+            var value8=controller10.digitalAxis(GameAction.DOWN, GameAction.UP, n39);
             flag10 = value8 > 0.0;
         } else {
             flag10 = false;
@@ -9082,7 +9083,7 @@ class Hero extends Entity {
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var n41: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks7: Array<Int> = controller11.getMovementSticks(null);
-            var speed2: Float = controller11.axisValue(11, 13, movementSticks7, controller11.leftDeadZone, n41);
+            var speed2: Float = controller11.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks7, controller11.leftDeadZone, n41);
             var speed=speed2;        inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
         } else {
             inRange = false;
@@ -9116,12 +9117,12 @@ class Hero extends Entity {
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var n43: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller12.getMovementSticks(true);
-            var value10:Float=controller12.digitalAxis(12, 10, n43);
+            var value10:Float=controller12.digitalAxis(GameAction.DOWN, GameAction.UP, n43);
             if(!(value10>0.0)){
                 var controller13: tool.Controller.ControllerAccess = this.controller;
                 var n44: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller13.getMovementSticks(true);
-                var value11=controller13.digitalAxis(12, 10, n44);
+                var value11=controller13.digitalAxis(GameAction.DOWN, GameAction.UP, n44);
                 flag16 = value11 < 0.0;
             } else {
                 flag16 = true;
@@ -9133,13 +9134,13 @@ class Hero extends Entity {
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var n45: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller14.getMovementSticks(true);
-            var value10:Float=controller14.digitalAxis(12, 10, n45);
+            var value10:Float=controller14.digitalAxis(GameAction.DOWN, GameAction.UP, n45);
             var inRange: Bool;
             if (value10 > 0.0) {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
                 var n46: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks8: Array<Int> = controller15.getMovementSticks(null);
-                var speed2:Float= controller15.axisValue(11, 13, movementSticks8, controller15.leftDeadZone, n46);
+                var speed2:Float= controller15.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks8, controller15.leftDeadZone, n46);
                 var speed=speed2;            inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
             } else {
                 inRange = false;
@@ -9317,13 +9318,13 @@ class Hero extends Entity {
                 var controller16: tool.Controller.ControllerAccess = this.controller;
                 var n68: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller16.getMovementSticks(true);
-                var value16=controller16.digitalAxis(12, 10, n68);
+                var value16=controller16.digitalAxis(GameAction.DOWN, GameAction.UP, n68);
                 var inRange: Bool;
                 if (value16 < 0.0) {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var n69: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks9: Array<Int> = controller5.getMovementSticks(null);
-                    var speed2: Float = controller5.axisValue(11, 13, movementSticks9, controller5.leftDeadZone, n69);
+                    var speed2: Float = controller5.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks9, controller5.leftDeadZone, n69);
                     var speed=speed2;                inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
                 } else {
                     inRange = false;
@@ -9486,7 +9487,7 @@ class Hero extends Entity {
                 var controller17: tool.Controller.ControllerAccess = this.controller;
                 var n83: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller17.getMovementSticks(true);
-                var value18=controller17.digitalAxis(12, 10, n83);
+                var value18=controller17.digitalAxis(GameAction.DOWN, GameAction.UP, n83);
                 flag38 = value18 > 0.0;
             }else flag38=false;
             if (flag38) {
@@ -9523,14 +9524,14 @@ class Hero extends Entity {
             var controller18: tool.Controller.ControllerAccess = this.controller;
             var n86: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller18.getMovementSticks(true);
-            var value10:Float=controller18.digitalAxis(12, 10, n86);
+            var value10:Float=controller18.digitalAxis(GameAction.DOWN, GameAction.UP, n86);
             if (value10 > 0.0) {
                 this.climbPushDir = -1;
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
             var n87: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller19.getMovementSticks(true);
-            var value19=controller19.digitalAxis(12, 10, n87);
+            var value19=controller19.digitalAxis(GameAction.DOWN, GameAction.UP, n87);
             if (value19 < 0.0) {
                 this.climbPushDir = 1;
             }
@@ -9546,7 +9547,7 @@ class Hero extends Entity {
             var controller20: tool.Controller.ControllerAccess = this.controller;
             var n88: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller20.getMovementSticks(true);
-            var value20=controller20.digitalAxis(12, 10, n88);
+            var value20=controller20.digitalAxis(GameAction.DOWN, GameAction.UP, n88);
             flag42 = value20 < 0.0;
         } else {
             flag42 = false;
@@ -9556,7 +9557,7 @@ class Hero extends Entity {
             var controller21: tool.Controller.ControllerAccess = this.controller;
             var n89: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks10: Array<Int> = controller21.getMovementSticks(null);
-            var speed2: Float = controller21.axisValue(11, 13, movementSticks10, controller21.leftDeadZone, n89);
+            var speed2: Float = controller21.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks10, controller21.leftDeadZone, n89);
             var speed=speed2;        inRange2 = (speed < 0.0 ? -speed : speed) <= 0.67;
         } else {
             inRange2 = false;
@@ -9646,14 +9647,14 @@ class Hero extends Entity {
             var controller22: tool.Controller.ControllerAccess = this.controller;
             var n94: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks11: Array<Int> = controller22.getMovementSticks(null);
-            var value22: Float = controller22.axisValue(11, 13, movementSticks11, controller22.leftDeadZone, n94);
+            var value22: Float = controller22.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks11, controller22.leftDeadZone, n94);
             if (value22 < 0.0) {
                 this.dir = -1;
             }
             var controller23: tool.Controller.ControllerAccess = this.controller;
             var n95: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks12: Array<Int> = controller23.getMovementSticks(null);
-            var value23: Float = controller23.axisValue(11, 13, movementSticks12, controller23.leftDeadZone, n95);
+            var value23: Float = controller23.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks12, controller23.leftDeadZone, n95);
             if (value23 > 0.0) {
                 this.dir = 1;
             }
@@ -9688,7 +9689,7 @@ class Hero extends Entity {
                 var controller24: tool.Controller.ControllerAccess = this.controller;
                 var n98: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller24.getMovementSticks(true);
-                var value24=controller24.digitalAxis(12, 10, n98);
+                var value24=controller24.digitalAxis(GameAction.DOWN, GameAction.UP, n98);
                 flag51 = value24 > 0.0 || this.dy < 0.0 || this.bdy < 0.0 || this.climbPushDir < 0;
             } else {
                 flag51 = false;
@@ -9727,7 +9728,7 @@ class Hero extends Entity {
                 var controller25: tool.Controller.ControllerAccess = this.controller;
                 var n101: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller25.getMovementSticks(true);
-                var value25=controller25.digitalAxis(12, 10, n101);
+                var value25=controller25.digitalAxis(GameAction.DOWN, GameAction.UP, n101);
                 flag55 = value25 < 0.0 || this.dy > 0.0 || this.bdy > 0.0 || this.climbPushDir > 0;
             } else {
                 flag55 = false;
@@ -10838,7 +10839,7 @@ class Hero extends Entity {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                var value7: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, invert);
+                var value7: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller2.leftDeadZone, invert);
                 flag4 = value7 < 0.0;
             } else {
                 flag4 = false;
@@ -10850,7 +10851,7 @@ class Hero extends Entity {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller5.getMovementSticks(null);
-                    var value8: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, invert);
+                    var value8: Float = controller5.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller5.leftDeadZone, invert);
                     flag6 = value8 > 0.0;
                 } else {
                     flag6 = false;
@@ -11023,7 +11024,7 @@ class Hero extends Entity {
                     var controller6: tool.Controller.ControllerAccess = this.controller;
                     var n46: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks3=                controller6.getMovementSticks(true);
-                    var verticalAxis: Float = controller6.digitalAxis(12, 10, n46);
+                    var verticalAxis: Float = controller6.digitalAxis(GameAction.DOWN, GameAction.UP, n46);
                     var flag21: Bool;
                     if (!(verticalAxis < 0.0) && this.dy + this.bdy < 0.25 && super.distToCeilCase(true) > 4.0) {
                         var levelMap12: LevelMap = this.getLevelMap();
@@ -11681,12 +11682,12 @@ class Hero extends Entity {
         var controller7: tool.Controller.ControllerAccess = this.controller;
         n32 = (Main.ME.options.invertCameraMovements ? -1 : 1);
         var cameraSticks: Array<Int> = controller7.getCameraSticks(null);
-        var value16: Float = controller7.axisValue(30, 32, cameraSticks, controller7.rightDeadZone, n32);
+        var value16: Float = controller7.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks, controller7.rightDeadZone, n32);
         tx += value16;
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var n64: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
         var cameraSticks2: Array<Int> = controller3.getCameraSticks(true);
-        var value17: Float = controller3.axisValue(31, 29, cameraSticks2, controller3.rightDeadZone, n64);
+        var value17: Float = controller3.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, controller3.rightDeadZone, n64);
         ty += value17;
         var d = tx * tx + ty * ty;
         if (d >= 0.01) {
@@ -11723,7 +11724,7 @@ class Hero extends Entity {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks4=        controller4.getMovementSticks(true);
-            var value18: Float = controller4.digitalAxis(12, 10, invert);
+            var value18: Float = controller4.digitalAxis(GameAction.DOWN, GameAction.UP, invert);
             flag57 = value18 > 0.0;
         } else {
             flag57 = false;

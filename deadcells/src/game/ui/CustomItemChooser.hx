@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import ui.CustomGame;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
@@ -110,7 +111,7 @@ class CustomItemChooser extends Process {
         this.root.addChildAt(this.itemDesc, 1);
         this.equipmentFlow = new h2d.Flow(null);
         this.root.addChildAt(this.equipmentFlow, 1);
-        this.lWeapon = new Skill(2, this.equipmentFlow);
+        this.lWeapon = new Skill(GameAction.MAIN_WEAPON, this.equipmentFlow);
         var i: Int;
         if (cg.cgData.forcedLeftWeapon != null) {
             var ii = tool.InventItem.fromItem(cg.cgData.forcedLeftWeapon.id, null);
@@ -947,7 +948,7 @@ class CustomItemChooser extends Process {
                 }
             }
         };
-        this.rWeapon = new Skill(3, this.equipmentFlow);
+        this.rWeapon = new Skill(GameAction.SIDE_WEAPON, this.equipmentFlow);
         if (cg.cgData.forcedRightWeapon != null) {
             var ii = tool.InventItem.fromItem(cg.cgData.forcedRightWeapon.id, null);
             var i = 0;
@@ -1784,7 +1785,7 @@ class CustomItemChooser extends Process {
             }
         };
         this.equipmentFlow.addSpacing(Std.int(this.pixelScale * 20.0));
-        this.lSkill = new Skill(5, this.equipmentFlow);
+        this.lSkill = new Skill(GameAction.LEFT_SKILL, this.equipmentFlow);
         if (cg.cgData.forcedLeftSkill != null) {
             var ii = tool.InventItem.fromItem(cg.cgData.forcedLeftSkill.id, null);
             var i = 0;
@@ -2628,7 +2629,7 @@ class CustomItemChooser extends Process {
                 }
             }
         };
-        this.rSkill = new Skill(4, this.equipmentFlow);
+        this.rSkill = new Skill(GameAction.RIGHT_SKILL, this.equipmentFlow);
         if (cg.cgData.forcedRightSkill != null) {
             var ii = tool.InventItem.fromItem(cg.cgData.forcedRightSkill.id, null);
             var i = 0;
@@ -4650,22 +4651,22 @@ class CustomItemChooser extends Process {
         super.update();
         if (this.curSkillSelected == null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir: Bool = controller2.isPressedDir(13);
+            var isPressedDir: Bool = controller2.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 this.selectItem(1, 0);
             } else {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var isPressedDir2: Bool = controller3.isPressedDir(11);
+                var isPressedDir2: Bool = controller3.isPressedDir(GameAction.LEFT);
                 if (isPressedDir2) {
                     this.selectItem(-1, 0);
                 } else {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
-                    var isPressedDir3: Bool = controller4.isPressedDir(10);
+                    var isPressedDir3: Bool = controller4.isPressedDir(GameAction.UP);
                     if (isPressedDir3) {
                         this.selectItem(0, -1);
                     } else {
                         var controller5: tool.Controller.ControllerAccess = this.controller;
-                        var isPressedDir4: Bool = controller5.isPressedDir(12);
+                        var isPressedDir4: Bool = controller5.isPressedDir(GameAction.DOWN);
                         if (isPressedDir4) {
                             this.selectItem(0, 1);
                         }
@@ -4673,7 +4674,7 @@ class CustomItemChooser extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller9.isPressed(14);
+            var isPressed: Bool = controller9.isPressed(GameAction.VALIDATE);
             if (isPressed) {
                 var userItemMeta: tool.ItemMetaManager = this.cg.user.itemMeta;
                 var kindId3:String;
@@ -5325,7 +5326,7 @@ class CustomItemChooser extends Process {
                 }
             } else {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2: Bool = controller10.isPressed(21);
+                var isPressed2: Bool = controller10.isPressed(GameAction.UI_SWAP_ALT);
                 if (isPressed2) {
                     this.curForgeLevel++;
                     if (this.curForgeLevel > 3) {
@@ -5335,7 +5336,7 @@ class CustomItemChooser extends Process {
                     this.onResize();
                 } else {
                     var controller11: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed3: Bool = controller11.isPressed(20);
+                    var isPressed3: Bool = controller11.isPressed(GameAction.UI_SWAP);
                     if (isPressed3) {
                         this.lWeapon.useItem(null);
                         this.rWeapon.useItem(null);
@@ -5362,7 +5363,7 @@ class CustomItemChooser extends Process {
                         }
                     } else {
                         var controller6: tool.Controller.ControllerAccess = this.controller;
-                        var isPressed4: Bool = controller6.isPressed(23);
+                        var isPressed4: Bool = controller6.isPressed(GameAction.UI_NEXT);
                         if (isPressed4) {
                             var indexOf2: Int = this.arItemGroups.indexOf(this.curGroup, null);
                             this.curGroup = this.arItemGroups[(indexOf2 < this.arItemGroups.length - 1 ? indexOf2 + 1 : 0)];
@@ -5372,7 +5373,7 @@ class CustomItemChooser extends Process {
                             this.onResize();
                         } else {
                             var controller7: tool.Controller.ControllerAccess = this.controller;
-                            var isPressed5: Bool = controller7.isPressed(22);
+                            var isPressed5: Bool = controller7.isPressed(GameAction.UI_PREV);
                             if (isPressed5) {
                                 var indexOf3: Int = this.arItemGroups.indexOf(this.curGroup, null);
                                 this.curGroup = this.arItemGroups[indexOf3 > 0 ? indexOf3 - 1 : this.arItemGroups.length - 1];
@@ -5382,7 +5383,7 @@ class CustomItemChooser extends Process {
                                 this.onResize();
                             } else {
                                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                                var isPressed6: Bool = controller8.isPressed(16);
+                                var isPressed6: Bool = controller8.isPressed(GameAction.CANCEL);
                                 if (isPressed6) {
                                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                                     this.destroyed = true;
@@ -5394,13 +5395,13 @@ class CustomItemChooser extends Process {
             }
         } else {
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir5: Bool = controller12.isPressedDir(13);
-            var isPressedDir6: Bool = isPressedDir5 || this.controller.isPressedDir(11);
+            var isPressedDir5: Bool = controller12.isPressedDir(GameAction.RIGHT);
+            var isPressedDir6: Bool = isPressedDir5 || this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir6) {
                 this.selectSkill();
             }
             var controller14: tool.Controller.ControllerAccess = this.controller;
-            var isPressed7: Bool = controller14.isPressed(14);
+            var isPressed7: Bool = controller14.isPressed(GameAction.VALIDATE);
             if (isPressed7) {
                 var userItemMeta2: tool.ItemMetaManager = this.cg.user.itemMeta;
                 var kindId3:String;
@@ -6052,7 +6053,7 @@ class CustomItemChooser extends Process {
                 }
             } else {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
-                var isPressed8: Bool = controller15.isPressed(20);
+                var isPressed8: Bool = controller15.isPressed(GameAction.UI_SWAP);
                 if (isPressed8) {
                     var curSkillSelectedIi7: tool.InventItem = this.curSkillSelected.ii;
                     this.curSkillSelected.useItem(null);
@@ -6219,7 +6220,7 @@ class CustomItemChooser extends Process {
                     }
                 } else {
                     var controller16: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed9: Bool = controller16.isPressed(16);
+                    var isPressed9: Bool = controller16.isPressed(GameAction.CANCEL);
                     if (isPressed9) {
                         this.curSkillSelected = null;
                         if (this.curSkillSelected == null) {

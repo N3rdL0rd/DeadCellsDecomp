@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en.hero;
 
+import tool.GameAction;
 import level.LevelMap;
 import libs.RandDeck;
 import libs.heaps.GamePad;
@@ -163,12 +164,12 @@ class Beheaded extends en.Hero {
                         var controller2=this.controller;
                         var value3=Main.ME.options.invertPlayerMovements?-1:1;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                        var value4: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, value3);var flag6: Bool;
+                        var value4: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller2.leftDeadZone, value3);var flag6: Bool;
                         if (!(value4 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                            var value5: Float = controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n11);flag6 = value5 > 0.0;
+                            var value5: Float = controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller3.leftDeadZone, n11);flag6 = value5 > 0.0;
                         } else {
                             flag6 = true;
                         }

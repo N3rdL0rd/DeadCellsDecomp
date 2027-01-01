@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en;
 
+import tool.GameAction;
 import level.LevelAudio;
 import level.LevelAudio.Event;
 import level.LevelMap;
@@ -561,9 +562,9 @@ class Homunculus extends Entity {
     }
 
     public function isUsingAirJumpInputs(): Bool {
-        if (!this.controller.isPressed(0)) {
+        if (!this.controller.isPressed(GameAction.JUMP)) {
             if (Main.ME.options.holdToJump) {
-                return this.controller.isDown(0);
+                return this.controller.isDown(GameAction.JUMP);
             }
             return false;
         }
@@ -589,7 +590,7 @@ class Homunculus extends Entity {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
                 var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller5.getMovementSticks(null);
-                var value2=controller5.axisValue(11, 13, movementSticks, controller5.leftDeadZone, n);
+                var value2=controller5.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller5.leftDeadZone, n);
                 if (value2 < 0.0) {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
@@ -598,14 +599,14 @@ class Homunculus extends Entity {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                    var axis3 = controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n2);
+                    var axis3 = controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller3.leftDeadZone, n2);
                     var axis=axis3;var axis2 = (axis < 0.0 ? -axis : axis);
                     this.frameWalkSpd = axis2;
                 }
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
-                {var value3 = controller6.axisValue(11, 13, movementSticks3, controller6.leftDeadZone, n3);
+                {var value3 = controller6.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks3, controller6.leftDeadZone, n3);
                     if (value3 > 0.0) {
                         if (this.dir != 1 && this.dx != 0.0) {
                             this.accelFactor = 0.0;
@@ -614,7 +615,7 @@ class Homunculus extends Entity {
                         var controller4: tool.Controller.ControllerAccess = this.controller;
                         var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
-                        var axis2=controller4.axisValue(11, 13, movementSticks4, controller4.leftDeadZone, n4);
+                        var axis2=controller4.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks4, controller4.leftDeadZone, n4);
                         var axis=axis2;                this.frameWalkSpd = (axis < 0.0 ? -axis : axis);
                     }
                 }}
@@ -623,13 +624,13 @@ class Homunculus extends Entity {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var n5: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks5: Array<Int> = controller7.getMovementSticks(true);
-                var value5: Float = controller7.axisValue(12, 10, movementSticks5, controller7.leftDeadZone, n5);
+                var value5: Float = controller7.axisValue(GameAction.DOWN, GameAction.UP, movementSticks5, controller7.leftDeadZone, n5);
                 flag2 = value5 < 0.0;
             } else {
                 flag2 = false;
             }
             var isPressed: Bool;
-            isPressed = flag2 && this.controller.isPressed(0);
+            isPressed = flag2 && this.controller.isPressed(GameAction.JUMP);
             var hasColl: Bool;
             if (isPressed) {
                 var levelMap2: LevelMap = this.getLevelMap();
@@ -690,7 +691,7 @@ class Homunculus extends Entity {
                         var controller9: tool.Controller.ControllerAccess = this.controller;
                         var n8: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks6: Array<Int> = controller9.getMovementSticks(true);
-                        var value6: Float = controller9.axisValue(12, 10, movementSticks6, controller9.leftDeadZone, n8);
+                        var value6: Float = controller9.axisValue(GameAction.DOWN, GameAction.UP, movementSticks6, controller9.leftDeadZone, n8);
                         if (value6 < 0.0) {
                             super.bump(0.0, 0.5, null);
                             var viewport2: Viewport = this._level.viewport;
@@ -727,7 +728,7 @@ class Homunculus extends Entity {
                     var controller10: tool.Controller.ControllerAccess = this.controller;
                     var n9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks7: Array<Int> = controller10.getMovementSticks(true);
-                    var value7: Float = controller10.axisValue(12, 10, movementSticks7, controller10.leftDeadZone, n9);
+                    var value7: Float = controller10.axisValue(GameAction.DOWN, GameAction.UP, movementSticks7, controller10.leftDeadZone, n9);
                     flag10 = value7 >= 0.0;
                 } else {
                     flag10 = false;
@@ -750,12 +751,12 @@ class Homunculus extends Entity {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
                 var n10: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks8: Array<Int> = controller11.getMovementSticks(true);
-                var value8: Float = controller11.axisValue(12, 10, movementSticks8, controller11.leftDeadZone, n10);
+                var value8: Float = controller11.axisValue(GameAction.DOWN, GameAction.UP, movementSticks8, controller11.leftDeadZone, n10);
                 flag13 = value8 < 0.0;
             } else {
                 flag13 = false;
             }
-            var isPressed2: Bool = flag13 && this.controller.isPressed(0);
+            var isPressed2: Bool = flag13 && this.controller.isPressed(GameAction.JUMP);
             if (isPressed2) {
                 this.cd.setF("dive", 99999.*this.cd.baseFps, false);
                 super.bump(0.0, 0.8, null);
@@ -772,8 +773,8 @@ class Homunculus extends Entity {
             var isPressed3: Bool;
             if (noColl && this.item != null) {
                 var controller13: tool.Controller.ControllerAccess = this.controller;
-                var isPressed4: Bool = controller13.isPressed(16);
-                isPressed3 = isPressed4 || this.controller.isPressed(1);
+                var isPressed4: Bool = controller13.isPressed(GameAction.CANCEL);
+                isPressed3 = isPressed4 || this.controller.isPressed(GameAction.DODGE);
             } else {
                 isPressed3 = false;
             }
@@ -789,7 +790,7 @@ class Homunculus extends Entity {
                     var controller15: tool.Controller.ControllerAccess = this.controller;
                     var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks9: Array<Int> = controller15.getMovementSticks(true);
-                    var value9=controller15.axisValue(12, 10, movementSticks9, controller15.leftDeadZone, n11);
+                    var value9=controller15.axisValue(GameAction.DOWN, GameAction.UP, movementSticks9, controller15.leftDeadZone, n11);
                     flag17 = value9 > 0.0;
                 } else {
                     flag17 = true;
@@ -801,7 +802,7 @@ class Homunculus extends Entity {
                 var controller16: tool.Controller.ControllerAccess = this.controller;
                 var n12: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks10: Array<Int> = controller16.getMovementSticks(null);
-                var value10=controller16.axisValue(11, 13, movementSticks10, controller16.leftDeadZone, n12);
+                var value10=controller16.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks10, controller16.leftDeadZone, n12);
                 var hasColl2: Bool;
                 if (value10 < 0.0) {
                     var levelMap6: LevelMap = this.getLevelMap();
@@ -829,7 +830,7 @@ class Homunculus extends Entity {
                     var controller17: tool.Controller.ControllerAccess = this.controller;
                     var n15: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks11: Array<Int> = controller17.getMovementSticks(null);
-                    var value11 = controller17.axisValue(11, 13, movementSticks11, controller17.leftDeadZone, n15);
+                    var value11 = controller17.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks11, controller17.leftDeadZone, n15);
                     var hasColl3: Bool;
                     if (value11 > 0.0) {
                         var levelMap8: LevelMap = this.getLevelMap();
@@ -861,7 +862,7 @@ class Homunculus extends Entity {
                 var controller18: tool.Controller.ControllerAccess = this.controller;
                 var n18: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks12: Array<Int> = controller18.getMovementSticks(true);
-                var value12=controller18.axisValue(12, 10, movementSticks12, controller18.leftDeadZone, n18);
+                var value12=controller18.axisValue(GameAction.DOWN, GameAction.UP, movementSticks12, controller18.leftDeadZone, n18);
                 flag23 = value12 != 0.0;
             } else {
                 flag23 = false;
@@ -912,7 +913,7 @@ class Homunculus extends Entity {
                 var controller19: tool.Controller.ControllerAccess = this.controller;
                 var n22: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks13: Array<Int> = controller19.getMovementSticks(true);
-                var value13=controller19.axisValue(12, 10, movementSticks13, controller19.leftDeadZone, n22);
+                var value13=controller19.axisValue(GameAction.DOWN, GameAction.UP, movementSticks13, controller19.leftDeadZone, n22);
                 flag27 = value13 < -0.6;
             } else {
                 flag27 = false;
@@ -991,7 +992,7 @@ class Homunculus extends Entity {
                 var controller20: tool.Controller.ControllerAccess = this.controller;
                 var n27: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks14: Array<Int> = controller20.getMovementSticks(true);
-                var value14=controller20.axisValue(12, 10, movementSticks14, controller20.leftDeadZone, n27);
+                var value14=controller20.axisValue(GameAction.DOWN, GameAction.UP, movementSticks14, controller20.leftDeadZone, n27);
                 flag32 = value14 > 0.0;
             } else {
                 flag32 = false;
@@ -1046,12 +1047,12 @@ class Homunculus extends Entity {
                     var controller21: tool.Controller.ControllerAccess = this.controller;
                     var n33: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks15: Array<Int> = controller21.getMovementSticks(true);
-                    var value15=controller21.axisValue(12, 10, movementSticks15, controller21.leftDeadZone, n33);
+                    var value15=controller21.axisValue(GameAction.DOWN, GameAction.UP, movementSticks15, controller21.leftDeadZone, n33);
                     if (value15 > 0.0) {
                         var controller22: tool.Controller.ControllerAccess = this.controller;
                         var n34: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks16: Array<Int> = controller22.getMovementSticks(true);
-                        var speed2 = controller22.axisValue(12, 10, movementSticks16, controller22.leftDeadZone, n34);
+                        var speed2 = controller22.axisValue(GameAction.DOWN, GameAction.UP, movementSticks16, controller22.leftDeadZone, n34);
                         var speed=speed2;                    this.frameClimbSpeed = -(speed < 0.0 ? -speed : speed);
                     } else {
                         var flag35: Bool;
@@ -1059,7 +1060,7 @@ class Homunculus extends Entity {
                             var controller23: tool.Controller.ControllerAccess = this.controller;
                             var n35: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks17: Array<Int> = controller23.getMovementSticks(null);
-                            var value11 = controller23.axisValue(11, 13, movementSticks17, controller23.leftDeadZone, n35);
+                            var value11 = controller23.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks17, controller23.leftDeadZone, n35);
                             flag35 = value11 > 0.0;
                         } else {
                             flag35 = false;
@@ -1070,7 +1071,7 @@ class Homunculus extends Entity {
                                 var controller24: tool.Controller.ControllerAccess = this.controller;
                                 var n36: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                                 var movementSticks18: Array<Int> = controller24.getMovementSticks(null);
-                                var value11 = controller24.axisValue(11, 13, movementSticks18, controller24.leftDeadZone, n36);
+                                var value11 = controller24.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks18, controller24.leftDeadZone, n36);
                                 flag36 = value11 < 0.0;
                             } else {
                                 flag36 = false;
@@ -1082,7 +1083,7 @@ class Homunculus extends Entity {
                             var controller25: tool.Controller.ControllerAccess = this.controller;
                             var n37: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks19: Array<Int> = controller25.getMovementSticks(null);
-                            var value11 = controller25.axisValue(11, 13, movementSticks19, controller25.leftDeadZone, n37);
+                            var value11 = controller25.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks19, controller25.leftDeadZone, n37);
                             var value16: Float = value11 * 0.33;
                             this.frameClimbSpeed = -(value16 < 0.0 ? -value16 : value16);
                         }
@@ -1091,7 +1092,7 @@ class Homunculus extends Entity {
                 var controller26: tool.Controller.ControllerAccess = this.controller;
                 var n38: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks20: Array<Int> = controller26.getMovementSticks(true);
-                var value17=controller26.axisValue(12, 10, movementSticks20, controller26.leftDeadZone, n38);
+                var value17=controller26.axisValue(GameAction.DOWN, GameAction.UP, movementSticks20, controller26.leftDeadZone, n38);
                 var hasColl: Bool;
                 if (value17 < 0.0) {
                     var levelMap20: LevelMap = this.getLevelMap();
@@ -1116,7 +1117,7 @@ class Homunculus extends Entity {
                     var controller27: tool.Controller.ControllerAccess = this.controller;
                     var n42: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks21: Array<Int> = controller27.getMovementSticks(true);
-                    var speed2 = controller27.axisValue(12, 10, movementSticks21, controller27.leftDeadZone, n42);
+                    var speed2 = controller27.axisValue(GameAction.DOWN, GameAction.UP, movementSticks21, controller27.leftDeadZone, n42);
                     var speed=speed2;                this.frameClimbSpeed = (speed < 0.0 ? -speed : speed);
                 }
             }
@@ -1126,7 +1127,7 @@ class Homunculus extends Entity {
             } else {
                 flag38 = false;
             }
-            var isPressed5: Bool = flag38 && !this.cd.has("comingBack") && this.focused != null && this.controller.isPressed(6);
+            var isPressed5: Bool = flag38 && !this.cd.has("comingBack") && this.focused != null && this.controller.isPressed(GameAction.ACTIVATE);
             if (isPressed5) {
                 super.cancelVelocities();
                 this.focused.onActivateHomunculus(this);
@@ -1828,7 +1829,7 @@ class Homunculus extends Entity {
                 && !this._level.game.hasCinematic()
                 && !this.cd.has("ctrlLock")
                 && !this.cd.has("firstLock")
-                && this.controller.isDown(0);
+                && this.controller.isDown(GameAction.JUMP);
             if (jumpKeyDown && this.jumpExtra > 0) {
                 this.jumpExtra--;
                 this.dy -= Const.value0("HomJumpExtra");
@@ -1957,7 +1958,7 @@ class Homunculus extends Entity {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
                 var n7: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller5.getMovementSticks(null);
-                var value6: Float = controller5.axisValue(11, 13, movementSticks, controller5.leftDeadZone, n7);
+                var value6: Float = controller5.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller5.leftDeadZone, n7);
                 var tileTest: Bool;
                 if (value6 < 0.0) {
                     var levelMap9: LevelMap = this.getLevelMap();
@@ -1971,7 +1972,7 @@ class Homunculus extends Entity {
                     var controller3 = this.controller;
                     var n9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                    if (((controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n9)) : Float) > 0.0) {
+                    if (((controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller3.leftDeadZone, n9)) : Float) > 0.0) {
                         var levelMap10: LevelMap = this.getLevelMap();
                         var rightCx: Int = this.cx + 1;
                         var cy4: Int = this.cy;
@@ -2082,7 +2083,7 @@ class Homunculus extends Entity {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n18: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
-                var value7: Float = controller6.axisValue(11, 13, movementSticks3, controller6.leftDeadZone, n18);
+                var value7: Float = controller6.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks3, controller6.leftDeadZone, n18);
                 var flag21: Bool;
                 if (value7 > 0.0 && this.dir == 1 && this.xr >= 0.55 && this.yr >= 0.6) {
                     var levelMap17: LevelMap = this.getLevelMap();
@@ -2106,7 +2107,7 @@ class Homunculus extends Entity {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var n20: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks4: Array<Int> = controller7.getMovementSticks(null);
-                var value8: Float = controller7.axisValue(11, 13, movementSticks4, controller7.leftDeadZone, n20);
+                var value8: Float = controller7.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks4, controller7.leftDeadZone, n20);
                 var flag22: Bool;
                 if (value8 < 0.0 && this.dir == -1 && this.xr <= 0.45 && this.yr >= 0.6) {
                     var levelMap18: LevelMap = this.getLevelMap();

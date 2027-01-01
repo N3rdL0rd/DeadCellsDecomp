@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.GameplayMod;
 import level.LevelMap;
 
@@ -96,11 +97,11 @@ class AirJump extends tool.HeroMainSkill {
         if (!super.isEnabled()) {
             return false;
         }
-        if (this.hero.controller.isPressed(0)) {
+        if (this.hero.controller.isPressed(GameAction.JUMP)) {
             return true;
         }
         if (Main.ME.options.holdToJump) {
-            return this.hero.controller.isDown(0);
+            return this.hero.controller.isDown(GameAction.JUMP);
         }
         return false;
     }

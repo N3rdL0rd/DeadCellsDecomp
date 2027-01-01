@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
@@ -47,9 +48,9 @@ class JumpDown extends tool.HeroMainSkill {
             }
             if (flag2 && this.hero._level.game.user.tutorial.tryToStart("jumpDown")) {
                 var e: LightTip = this.hero.createTutoTip();
-                e.addControl(12);
+                e.addControl(GameAction.DOWN);
                 e.addText("+", null);
-                e.addControl(0);
+                e.addControl(GameAction.JUMP);
                 e.addText(Lang.t._("Descendre"), null);
             } else {
                 var flag3: Bool;
@@ -93,26 +94,13 @@ class JumpDown extends tool.HeroMainSkill {
         switch (optionsJumpDownBind) {
             case 0:
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed: Bool = heroController.isPressed(0);
+                var isPressed: Bool = heroController.isPressed(GameAction.JUMP);
                 var flag: Bool;
                 if (isPressed) {
                     var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
                     var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController2.getMovementSticks(true);
-                    var ctlBackvar136 = 12;
-                    var ctlForwardvar136 = 10;
-                    var leftDeadZone2: Null<Float> = heroController2.leftDeadZone;
-                    var value: Float;
-                    if (heroController2.isInputLocked()) {
-                        value = 0.0;
-                    } else if (heroController2.parent.isHeld(ctlBackvar136)) {
-                        value = -1.0 * n;
-                    } else if (heroController2.parent.isHeld(ctlForwardvar136)) {
-                        value = 1.0 * n;
-                    } else {
-                        value = 0.0;
-                    }
-                    flag = value < 0.0;
+                    var value: Float = heroController2.digitalAxis(GameAction.DOWN, GameAction.UP, n);flag = value < 0.0;
                 } else {
                     flag = false;
                 }
@@ -124,20 +112,7 @@ class JumpDown extends tool.HeroMainSkill {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
-                    var ctlBackvar295 = 12;
-                    var ctlForwardvar295 = 10;
-                    var leftDeadZone3: Null<Float> = heroController3.leftDeadZone;
-                    var value2: Float;
-                    if (heroController3.isInputLocked()) {
-                        value2 = 0.0;
-                    } else if (heroController3.parent.isHeld(ctlBackvar295)) {
-                        value2 = -1.0 * n2;
-                    } else if (heroController3.parent.isHeld(ctlForwardvar295)) {
-                        value2 = 1.0 * n2;
-                    } else {
-                        value2 = 0.0;
-                    }
-                    if (value2 < 0.0) {
+                    var value2: Float = heroController3.digitalAxis(GameAction.DOWN, GameAction.UP, n2);if (value2 < 0.0) {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
@@ -155,7 +130,7 @@ class JumpDown extends tool.HeroMainSkill {
                 }
             case 2:
                 var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed2: Bool = heroController4.isPressed(12);
+                var isPressed2: Bool = heroController4.isPressed(GameAction.DOWN);
                 if (isPressed2) {
                     if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
@@ -164,7 +139,7 @@ class JumpDown extends tool.HeroMainSkill {
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed3: Bool = heroController5.isPressed(37);
+                var isPressed3: Bool = heroController5.isPressed(GameAction.JUMP_DOWN);
                 if (isPressed3) {
                     return true;
                 }

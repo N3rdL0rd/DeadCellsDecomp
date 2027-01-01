@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -273,7 +274,7 @@ class DebugPopUp extends Window {
         }
         if (this.focus != null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller2.isDownDir(10);
+            var isDownDir: Bool = controller2.isDownDir(GameAction.UP);
             if (isDownDir && !this.cd.has("moveLock")) {
                 this.setFocus(this.getPreviousInteractive(this.focus));
                 var cdRecv1 = this.cd;
@@ -282,7 +283,7 @@ class DebugPopUp extends Window {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir2: Bool = controller3.isDownDir(12);
+            var isDownDir2: Bool = controller3.isDownDir(GameAction.DOWN);
             if (isDownDir2 && !this.cd.has("moveLock")) {
                 this.setFocus(this.getNextInteractive(this.focus));
                 var cdRecv2 = this.cd;
@@ -291,11 +292,11 @@ class DebugPopUp extends Window {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir3: Bool = controller4.isDownDir(12);
+            var isDownDir3: Bool = controller4.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller5.isDownDir(10);
+                var isDownDir4: Bool = controller5.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -304,37 +305,37 @@ class DebugPopUp extends Window {
                 this.cd.unset("fast");
             }
             var controller14: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller14.isPressed(22);
+            var isPressed: Bool = controller14.isPressed(GameAction.UI_PREV);
             if (isPressed) {
                 this.onPrev();
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var isPressed2: Bool = controller6.isPressed(23);
+            var isPressed2: Bool = controller6.isPressed(GameAction.UI_NEXT);
             if (isPressed2) {
                 this.onNext();
             }
             var controller7: tool.Controller.ControllerAccess = this.controller;
-            var isPressed3: Bool = controller7.isPressed(20);
+            var isPressed3: Bool = controller7.isPressed(GameAction.UI_SWAP);
             if (isPressed3) {
                 this.onSwap();
             }
             var controller8: tool.Controller.ControllerAccess = this.controller;
-            var isPressed4: Bool = controller8.isPressed(21);
+            var isPressed4: Bool = controller8.isPressed(GameAction.UI_SWAP_ALT);
             if (isPressed4) {
                 this.onSwapAlt();
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var isPressed5: Bool = controller9.isPressed(21);
+            var isPressed5: Bool = controller9.isPressed(GameAction.UI_SWAP_ALT);
             if (isPressed5) {
                 this.onSwapAlt();
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isPressed6: Bool = controller10.isPressed(9);
+            var isPressed6: Bool = controller10.isPressed(GameAction.MAP);
             if (isPressed6) {
                 this.onMap();
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir: Bool = controller11.isPressedDir(13);
+            var isPressedDir: Bool = controller11.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 this.setFocus(this.getRightInteractive(this.focus));
                 var cdRecv3 = this.cd;
@@ -343,7 +344,7 @@ class DebugPopUp extends Window {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir2: Bool = controller12.isPressedDir(11);
+            var isPressedDir2: Bool = controller12.isPressedDir(GameAction.LEFT);
             if (isPressedDir2) {
                 this.setFocus(this.getLeftInteractive(this.focus));
                 var cdRecv4 = this.cd;
@@ -352,12 +353,12 @@ class DebugPopUp extends Window {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
-            var isPressed7: Bool = controller13.isPressed(14);
+            var isPressed7: Bool = controller13.isPressed(GameAction.VALIDATE);
             if (isPressed7 && this.focus != null) {
                 this.focus.onActivate();
             }
         }
-        var isPressed8: Bool = this.cancelable && this.controller.isPressed(16);
+        var isPressed8: Bool = this.cancelable && this.controller.isPressed(GameAction.CANCEL);
         if (isPressed8) {
             this.close();
             this.onCancel();

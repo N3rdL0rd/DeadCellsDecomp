@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui.sel;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -271,10 +272,10 @@ class LineSelector extends Process {
         var isPressedDir: Bool;
         if (this.curId < this.getItemNumber() - 1) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller2.isDownDir(13);
+            var isDownDir: Bool = controller2.isDownDir(GameAction.RIGHT);
             isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
-            isPressedDir = this.controller.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(GameAction.RIGHT);
         }
         if (isPressedDir) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -288,10 +289,10 @@ class LineSelector extends Process {
         var isPressedDir2: Bool;
         if (this.curId > 0) {
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir2: Bool = controller6.isDownDir(11);
+            var isDownDir2: Bool = controller6.isDownDir(GameAction.LEFT);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
-            isPressedDir2 = this.controller.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(GameAction.LEFT);
         }
         if (isPressedDir2) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -303,11 +304,11 @@ class LineSelector extends Process {
             this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir3: Bool = controller8.isDownDir(11);
+        var isDownDir3: Bool = controller8.isDownDir(GameAction.LEFT);
         var flag: Bool;
         if (!isDownDir3) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir4: Bool = controller3.isDownDir(13);
+            var isDownDir4: Bool = controller3.isDownDir(GameAction.RIGHT);
             flag = !isDownDir4;
         } else {
             flag = false;
@@ -316,12 +317,12 @@ class LineSelector extends Process {
             this.cd.unset("fast");
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
-        var isPressed: Bool = controller9.isPressed(14);
+        var isPressed: Bool = controller9.isPressed(GameAction.VALIDATE);
         if (isPressed) {
             this.validate();
         } else {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressed2: Bool = controller4.isPressed(16);
+            var isPressed2: Bool = controller4.isPressed(GameAction.CANCEL);
             if (isPressed2 && this.canCancel) {
                 this.close();
             }

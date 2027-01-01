@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui.pause;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -487,7 +488,7 @@ class DefaultPause extends Pause {
         this.root.addChildAt(this.flowMiddleWea, 2);
         var hSprite4: HSprite = Assets.ui.h_get("arrow", 0, 0, 0, this.flowMiddleWea);
         this.arrowTopWea = hSprite4;
-        this.ciSwapWea = ControlIcon.action(20, cast 0, cast 0, this.flowMiddleWea);
+        this.ciSwapWea = ControlIcon.action(GameAction.UI_SWAP, cast 0, cast 0, this.flowMiddleWea);
         this.ciSwapWea.onSync = this.onResize;
         var hSprite5: HSprite = Assets.ui.h_get("arrowReverse", 0, 0, 0, this.flowMiddleWea);
         this.arrowBotWea = hSprite5;
@@ -497,7 +498,7 @@ class DefaultPause extends Pause {
         this.root.addChildAt(this.flowMiddleSki, 2);
         var hSprite2: HSprite = Assets.ui.h_get("arrow", 0, 0, 0, this.flowMiddleSki);
         this.arrowTopSki = hSprite2;
-        this.ciSwapSki = ControlIcon.action(21, cast 0, cast 0, this.flowMiddleSki);
+        this.ciSwapSki = ControlIcon.action(GameAction.UI_SWAP_ALT, cast 0, cast 0, this.flowMiddleSki);
         this.ciSwapSki.onSync = this.onResize;
         var hSprite3: HSprite = Assets.ui.h_get("arrowReverse", 0, 0, 0, this.flowMiddleSki);
         this.arrowBotSki = hSprite3;
@@ -2901,8 +2902,8 @@ class DefaultPause extends Pause {
         }
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(13)) : Bool)
-                && !this.cd.has("moveLock") : this.controller.isPressedDir(13);
+            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(GameAction.RIGHT)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 {
                     var curOptionId: Int = this.curOptionId + 1;
@@ -2937,8 +2938,8 @@ class DefaultPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(11)) : Bool)
-                && !this.cd.has("moveLock") : this.controller.isPressedDir(11);
+            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(GameAction.LEFT)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir2) {
                 {
                     var curOptionId2: Int = this.curOptionId - 1;
@@ -2974,20 +2975,20 @@ class DefaultPause extends Pause {
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller16.isDownDir(12);
-            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(10)) : Bool);
+            var isDownDir: Bool = controller16.isDownDir(GameAction.DOWN);
+            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(GameAction.UP)) : Bool);
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
             var controller17: tool.Controller.ControllerAccess = this.controller;
-            var isDown: Bool = controller17.isDown(27);
-            var isDown2: Bool = isDown || this.controller.isDown(12);
+            var isDown: Bool = controller17.isDown(GameAction.MAP_DOWN);
+            var isDown2: Bool = isDown || this.controller.isDown(GameAction.DOWN);
             var flag2: Bool;
             if (!isDown2) {
                 var controller18: tool.Controller.ControllerAccess = this.controller;
                 var n5: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller18.getCameraSticks(true);
-                flag2 = controller18.axisValue(31, 29, cameraSticks, controller18.rightDeadZone, n5) < 0.0;
+                flag2 = controller18.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks, controller18.rightDeadZone, n5) < 0.0;
             } else {
                 flag2 = true;
             }
@@ -3069,14 +3070,14 @@ class DefaultPause extends Pause {
                 }
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
-            var isDown3: Bool = controller19.isDown(26);
-            var isDown4: Bool = isDown3 || this.controller.isDown(10);
+            var isDown3: Bool = controller19.isDown(GameAction.MAP_UP);
+            var isDown4: Bool = isDown3 || this.controller.isDown(GameAction.UP);
             var flag3: Bool;
             if (!isDown4) {
                 var controller20: tool.Controller.ControllerAccess = this.controller;
                 var n6: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller20.getCameraSticks(true);
-                flag3 = controller20.axisValue(31, 29, cameraSticks2, controller20.rightDeadZone, n6) > 0.0;
+                flag3 = controller20.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, controller20.rightDeadZone, n6) > 0.0;
             } else {
                 flag3 = true;
             }
@@ -3158,18 +3159,18 @@ class DefaultPause extends Pause {
                 }
             }
             var controller21: tool.Controller.ControllerAccess = this.controller;
-            if (((controller21.isDown(34)) : Bool)) {
+            if (((controller21.isDown(GameAction.UI_SWAP_BP)) : Bool)) {
                 this.startSwapBackpack();
             }
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller5.isPressed(26);
+            var isPressed: Bool = controller5.isPressed(GameAction.MAP_UP);
             var flag4: Bool;
             var flag5: Bool;
             if (!isPressed) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks3: Array<Int> = controller6.getCameraSticks(true);
-                if (controller6.axisValue(31, 29, cameraSticks3, controller6.rightDeadZone, n7) >= 0.5) {
+                if (controller6.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks3, controller6.rightDeadZone, n7) >= 0.5) {
                     var lastDy2: Float = this.lastDy;
                     flag5 = (lastDy2 < 0.0 ? -lastDy2 : lastDy2) <= 0.3;
                 } else {
@@ -3189,13 +3190,13 @@ class DefaultPause extends Pause {
                 }
             } else {
                 var controller22: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2 = controller22.isPressed(27);
+                var isPressed2 = controller22.isPressed(GameAction.MAP_DOWN);
                 var flag6: Bool;
                 if (!isPressed2) {
                     var controller7: tool.Controller.ControllerAccess = this.controller;
                     var n8: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks4: Array<Int> = controller7.getCameraSticks(true);
-                    var value5 = controller7.axisValue(31, 29, cameraSticks4, controller7.rightDeadZone, n8);
+                    var value5 = controller7.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks4, controller7.rightDeadZone, n8);
                     if (value5 <= -0.5) {
                         var lastDy3: Float = this.lastDy;
                         flag6 = (lastDy3 < 0.0 ? -lastDy3 : lastDy3) <= 0.3;
@@ -3221,9 +3222,9 @@ class DefaultPause extends Pause {
             var controller23: tool.Controller.ControllerAccess = this.controller;
             var n9: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks5: Array<Int> = controller23.getCameraSticks(true);
-            this.lastDy = controller23.axisValue(31, 29, cameraSticks5, controller23.rightDeadZone, n9);
+            this.lastDy = controller23.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks5, controller23.rightDeadZone, n9);
             var controller24: tool.Controller.ControllerAccess = this.controller;
-            var isPressed3 = controller24.isPressed(14);
+            var isPressed3 = controller24.isPressed(GameAction.VALIDATE);
             if (isPressed3) {
                 if (!this.locked) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
@@ -3231,7 +3232,7 @@ class DefaultPause extends Pause {
                 }
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isPressed4 = controller8.isPressed(20);
+                var isPressed4 = controller8.isPressed(GameAction.UI_SWAP);
                 if (isPressed4) {
                     if (pr.Game.ME.hero.inventory.nbWeapons >= 2) {
                         var cd7: Cooldown = this.cd;
@@ -3249,7 +3250,7 @@ class DefaultPause extends Pause {
                     }
                 } else {
                     var controller9: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed5 = controller9.isPressed(21);
+                    var isPressed5 = controller9.isPressed(GameAction.UI_SWAP_ALT);
                     if (isPressed5) {
                         var cd8: Cooldown = this.cd;
                         cd8.setF("lock", 0.3 * this.cd.baseFps, true, null);
@@ -3265,8 +3266,8 @@ class DefaultPause extends Pause {
                         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_active, null);
                     } else {
                         var controller10: tool.Controller.ControllerAccess = this.controller;
-                        var isPressed6: Bool = controller10.isPressed(16);
-                        var isPressed7: Bool = isPressed6 || this.controller.isPressed(8);
+                        var isPressed6: Bool = controller10.isPressed(GameAction.CANCEL);
+                        var isPressed7: Bool = isPressed6 || this.controller.isPressed(GameAction.MENU);
                         if (isPressed7) {
                             this.shouldClose = true;
                         }

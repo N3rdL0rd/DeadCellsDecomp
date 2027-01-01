@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package pr;
 
+import tool.GameAction;
 import libs.GitVersion;
 import libs.Process;
 import libs.data.GetText;
@@ -1342,10 +1343,10 @@ class TitleScreen extends Pkg_ui_Process {
         if (!this.newsSelected) {
             if (this.curMenu < this.menuItems.length - 1) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir: Bool = controller2.isDownDir(12);
+                var isDownDir: Bool = controller2.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                isPressedDir = this.controller.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(GameAction.DOWN);
             }
         } else {
             isPressedDir = false;
@@ -1361,10 +1362,10 @@ class TitleScreen extends Pkg_ui_Process {
         if (!this.newsSelected) {
             if (this.curMenu > 0) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir2: Bool = controller7.isDownDir(10);
+                var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                isPressedDir2 = this.controller.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(GameAction.UP);
             }
         } else {
             isPressedDir2 = false;
@@ -1377,17 +1378,17 @@ class TitleScreen extends Pkg_ui_Process {
             this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
-        var isPressedDir3: Bool = controller9.isPressedDir(11);
-        var isPressedDir4: Bool = isPressedDir3 || this.controller.isPressedDir(13);
+        var isPressedDir3: Bool = controller9.isPressedDir(GameAction.LEFT);
+        var isPressedDir4: Bool = isPressedDir3 || this.controller.isPressedDir(GameAction.RIGHT);
         if (isPressedDir4) {
             this.selectNews(!this.newsSelected);
         }
         var controller10: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir3: Bool = controller10.isDownDir(12);
+        var isDownDir3: Bool = controller10.isDownDir(GameAction.DOWN);
         var flag: Bool;
         if (!isDownDir3) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir4: Bool = controller4.isDownDir(10);
+            var isDownDir4: Bool = controller4.isDownDir(GameAction.UP);
             flag = !isDownDir4;
         } else {
             flag = false;
@@ -1396,7 +1397,7 @@ class TitleScreen extends Pkg_ui_Process {
             this.cd.unset("fast");
         }
         var controller11: tool.Controller.ControllerAccess = this.controller;
-        var isPressed: Bool = controller11.isPressed(16);
+        var isPressed: Bool = controller11.isPressed(GameAction.CANCEL);
         if (isPressed && this.fControlLabel.visible) {
             var rtPaired21997Obj = Audio.ME;
             rtPaired21997Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
@@ -1415,7 +1416,7 @@ class TitleScreen extends Pkg_ui_Process {
             this.mainMenu();
         } else {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var isPressed2: Bool = controller5.isPressed(14);
+            var isPressed2: Bool = controller5.isPressed(GameAction.VALIDATE);
             if (isPressed2 && this.menuItems.length != 0) {
                 if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
                     var rtPaired24817Obj = Audio.ME;

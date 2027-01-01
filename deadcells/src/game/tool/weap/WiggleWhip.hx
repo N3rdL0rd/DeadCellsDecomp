@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
+import tool.GameAction;
 import level.LevelAudio.Event;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
@@ -125,13 +126,13 @@ class WiggleWhip extends tool.Weapon {
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = ownerController.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
-            var axisValue: Float = ownerController.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
+            var axisValue: Float = ownerController.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, leftDeadZone2, scale);
             var lx: Float = axisValue;
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
             var scale2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = ownerController2.getMovementSticks(true);
             var leftDeadZone3: Null<Float> = ownerController2.leftDeadZone;
-            var axisValue2: Float = ownerController2.axisValue(12, 10, movementSticks2, leftDeadZone3, scale2);
+            var axisValue2: Float = ownerController2.axisValue(GameAction.DOWN, GameAction.UP, movementSticks2, leftDeadZone3, scale2);
             var ly: Float = -axisValue2;
             var intensity: Float = lx * lx + ly * ly;
             var angle: Float = Math.atan2(ly, lx);

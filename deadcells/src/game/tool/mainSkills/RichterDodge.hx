@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.data.GetText;
@@ -74,14 +75,14 @@ class RichterDodge extends tool.mainSkills.Dodge {
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-        var axisValue: Float = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
+        var axisValue: Float = heroController.axisValue(GameAction.LEFT, GameAction.RIGHT, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
         if (axisValue < 0.0) {
             var hero5: en.Hero = this.hero;
             hero5.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-            var axisValue2: Float = heroController2.axisValue(11, 13, heroController2.getMovementSticks(null), heroController2.leftDeadZone, scale);
+            var axisValue2: Float = heroController2.axisValue(GameAction.LEFT, GameAction.RIGHT, heroController2.getMovementSticks(null), heroController2.leftDeadZone, scale);
             if (axisValue2 > 0.0) {
                 var hero6: en.Hero = this.hero;
                 hero6.dir = 1;

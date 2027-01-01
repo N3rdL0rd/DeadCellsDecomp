@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
@@ -145,9 +146,9 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
     public override function startDoubleJumpTutorial(): Void {
         if (Main.ME.options.controlTuto && this.hero._level.game.user.tutorial.tryToStart("doubleJump")) {
             var e: LightTip = this.hero.createTutoTip();
-            e.addControl(0);
+            e.addControl(GameAction.JUMP);
             e.addText("+", null);
-            e.addControl(0);
+            e.addControl(GameAction.JUMP);
             e.addText(Lang.t._("Double saut"), null);
         }
     }

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package pr;
 
+import tool.GameAction;
 import haxe.macro.Expr;
 #if macro
 import haxe.macro.Context;
@@ -3686,11 +3687,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var boost:Int=1;var offsetX:Float=0.0;var offsetY:Float=0.0;            var controller3: tool.Controller.ControllerAccess = this.controller;
                 var n50: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(null);
-                var offsetX1: Float = controller3.axisValue(30, 32, cameraSticks, controller3.rightDeadZone, n50);
+                var offsetX1: Float = controller3.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks, controller3.rightDeadZone, n50);
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 var n51: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller2.getCameraSticks(true);
-                var offsetY1: Float = controller2.axisValue(31, 29, cameraSticks2, controller2.rightDeadZone, n51);
+                var offsetY1: Float = controller2.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, controller2.rightDeadZone, n51);
                 var input1540=this.controller;            if (!input1540.isInputLocked() && input1540.parent.gc != null && input1540.parent.gc.isPressed(13) && this.game.hero != null && this.game.hero._level == this) {
                     this.game.hero.setPosCase(Std.int(this.viewport.tx / 24.0), Std.int(this.viewport.ty / 24.0), null, null);
                 }

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui.pause;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -617,8 +618,8 @@ class RichterPause extends Pause {
         super.update();
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(13)) : Bool)
-                && !this.cd.has("moveLock") : this.controller.isPressedDir(13);
+            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(GameAction.RIGHT)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 {
                     var curOptionId: Int = this.curOptionId + 1;
@@ -653,8 +654,8 @@ class RichterPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(11)) : Bool)
-                && !this.cd.has("moveLock") : this.controller.isPressedDir(11);
+            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(GameAction.LEFT)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir2) {
                 {
                     var curOptionId2: Int = this.curOptionId - 1;
@@ -690,19 +691,19 @@ class RichterPause extends Pause {
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller11.isDownDir(12);
-            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(10)) : Bool);
+            var isDownDir: Bool = controller11.isDownDir(GameAction.DOWN);
+            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(GameAction.UP)) : Bool);
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var isDown: Bool = controller12.isDown(27);
+            var isDown: Bool = controller12.isDown(GameAction.MAP_DOWN);
             var flag2: Bool;
             if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
                 var n5: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
-                flag2 = controller3.axisValue(31, 29, cameraSticks, controller3.rightDeadZone, n5) < 0.0;
+                flag2 = controller3.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks, controller3.rightDeadZone, n5) < 0.0;
             } else {
                 flag2 = true;
             }
@@ -739,13 +740,13 @@ class RichterPause extends Pause {
                 }
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
-            var isDown2: Bool = controller13.isDown(26);
+            var isDown2: Bool = controller13.isDown(GameAction.MAP_UP);
             var flag3: Bool;
             if (!isDown2) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
                 var n6: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
-                flag3 = controller4.axisValue(31, 29, cameraSticks2, controller4.rightDeadZone, n6) > 0.0;
+                flag3 = controller4.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, controller4.rightDeadZone, n6) > 0.0;
             } else {
                 flag3 = true;
             }
@@ -784,15 +785,15 @@ class RichterPause extends Pause {
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller14.getCameraSticks(true);
-            this.lastDy = controller14.axisValue(31, 29, cameraSticks3, controller14.rightDeadZone, n7);
+            this.lastDy = controller14.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks3, controller14.rightDeadZone, n7);
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            if (((controller5.isPressed(14)) : Bool)) {
+            if (((controller5.isPressed(GameAction.VALIDATE)) : Bool)) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 this.options[this.curOptionId].cb();
             } else {
                 var isPressed: Bool;
-                isPressed = this.shouldClose || this.controller.isPressed(16);
-                var isPressed2: Bool = isPressed || this.controller.isPressed(8);
+                isPressed = this.shouldClose || this.controller.isPressed(GameAction.CANCEL);
+                var isPressed2: Bool = isPressed || this.controller.isPressed(GameAction.MENU);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };

@@ -265,13 +265,13 @@ class Controller {
 
     public function defaultInputsForDir(act: Int): Array<Int> {
         switch (act) {
-            case 10:
+            case GameAction.UP:
                 return [12, 21];
-            case 11:
+            case GameAction.LEFT:
                 return [14, 17];
-            case 12:
+            case GameAction.DOWN:
                 return [13, 20];
-            case 13:
+            case GameAction.RIGHT:
                 return [15, 18];
             default:
                 return ([] : Array<Int>);

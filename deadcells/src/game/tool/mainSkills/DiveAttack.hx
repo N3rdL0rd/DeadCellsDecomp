@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import achievements.EAchievement;
 import level.LevelAudio.Event;
 import level.LevelMap;
@@ -46,13 +47,13 @@ class DiveAttack extends tool.HeroMainSkill {
         switch (optionsDiveAttackBind) {
             case 0:
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed: Bool = heroController.isPressed(0);
+                var isPressed: Bool = heroController.isPressed(GameAction.JUMP);
                 var flag: Bool;
                 if (isPressed) {
                     var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
                     var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController2.getMovementSticks(true);
-                    var value: Float = heroController2.digitalAxis(12, 10, n);flag = value < 0.0;
+                    var value: Float = heroController2.digitalAxis(GameAction.DOWN, GameAction.UP, n);flag = value < 0.0;
                 } else {
                     flag = false;
                 }
@@ -64,7 +65,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
-                    var value2: Float = heroController3.digitalAxis(12, 10, n2);if (value2 < 0.0) {
+                    var value2: Float = heroController3.digitalAxis(GameAction.DOWN, GameAction.UP, n2);if (value2 < 0.0) {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
@@ -83,7 +84,7 @@ class DiveAttack extends tool.HeroMainSkill {
                 }
             case 2:
                 var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed2: Bool = heroController4.isPressed(12);
+                var isPressed2: Bool = heroController4.isPressed(GameAction.DOWN);
                 if (isPressed2) {
                     if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
@@ -92,7 +93,7 @@ class DiveAttack extends tool.HeroMainSkill {
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
-                var isPressed3: Bool = heroController5.isPressed(36);
+                var isPressed3: Bool = heroController5.isPressed(GameAction.DIVE_ATTACK);
                 if (isPressed3) {
                     return true;
                 }

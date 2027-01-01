@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.heaps.HParticle;
@@ -629,10 +630,10 @@ class ForgeLegendary extends Process {
             var isPressedDir: Bool;
             if (this.currentIdx < this.choices.length - 1) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir: Bool = controller5.isDownDir(12);
+                var isDownDir: Bool = controller5.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                isPressedDir = this.controller.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -650,10 +651,10 @@ class ForgeLegendary extends Process {
             var isPressedDir2: Bool;
             if (this.currentIdx > 0) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir2: Bool = controller7.isDownDir(10);
+                var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                isPressedDir2 = this.controller.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -669,11 +670,11 @@ class ForgeLegendary extends Process {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir3: Bool = controller9.isDownDir(12);
+            var isDownDir3: Bool = controller9.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller2.isDownDir(10);
+                var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -682,19 +683,19 @@ class ForgeLegendary extends Process {
                 this.cd.unset("fast");
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isDown: Bool = controller10.isDown(14);
+            var isDown: Bool = controller10.isDown(GameAction.VALIDATE);
             if (isDown || this.isPush) {
                 this.onValidate();
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isDown2: Bool = controller3.isDown(14);
+            var isDown2: Bool = controller3.isDown(GameAction.VALIDATE);
             if (!isDown2 && !this.isPush) {
                 this.cd.unset("selectLock");
                 this.cd.unset("sFast");
                 this.invests = 0;
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller4.isPressed(16);
+            var isPressed: Bool = controller4.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en.hero;
 
+import tool.GameAction;
 import cine.RichterDeath;
 import level.LevelMap;
 import ui.HUD;
@@ -154,12 +155,12 @@ class Richter extends en.Hero {
                         var controller2=this.controller;
                         var value2=Main.ME.options.invertPlayerMovements?-1:1;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                        var value3: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, value2);var flag5: Bool;
+                        var value3: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller2.leftDeadZone, value2);var flag5: Bool;
                         if (!(value3 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                            var value4: Float = controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n11);flag5 = value4 > 0.0;
+                            var value4: Float = controller3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller3.leftDeadZone, n11);flag5 = value4 > 0.0;
                         } else {
                             flag5 = true;
                         }

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import level.LevelDisp;
 import level.Room;
 import libs.Process as Pkg_libs_Process;
@@ -148,19 +149,19 @@ class DebugHud extends Pkg_libs_Process {
             var joystick: h2d.Text = this.joystick;
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = hc.getMovementSticks(null);
-            var axisValue = hc.axisValue(11,13,movementSticks,hc.leftDeadZone,scale);
+            var axisValue = hc.axisValue(GameAction.LEFT, GameAction.RIGHT,movementSticks,hc.leftDeadZone,scale);
             var str: String = "lx: " + axisValue + ", ly: ";
             var scale2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = hc.getMovementSticks(true);
-            var axisValue2 = hc.axisValue(12,10,movementSticks2,hc.leftDeadZone,scale2);
+            var axisValue2 = hc.axisValue(GameAction.DOWN, GameAction.UP,movementSticks2,hc.leftDeadZone,scale2);
             var str2: String = str + axisValue2 + "\nrx: ";
             var scale3: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = hc.getCameraSticks(null);
-            var axisValue3 = hc.axisValue(30,32,cameraSticks,hc.rightDeadZone,scale3);
+            var axisValue3 = hc.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT,cameraSticks,hc.rightDeadZone,scale3);
             var str3: String = str2 + axisValue3 + ", ry: ";
             var scale4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks2: Array<Int> = hc.getCameraSticks(true);
-            joystick.text = str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, scale4)) : Float);
+            joystick.text = str3 + ((hc.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, hc.rightDeadZone, scale4)) : Float);
         } else {
             this.joystick.text = "-";
         }

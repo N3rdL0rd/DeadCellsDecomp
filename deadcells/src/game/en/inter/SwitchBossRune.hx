@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package en.inter;
 
+import tool.GameAction;
 import libs.Process;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
@@ -68,9 +69,9 @@ class ToolTipBossRune extends Pkg_ui_Process {
         super.onResize();
         this.root.removeChildren();
         var user: User = pr.Game.ME.user;
-        this.iconLeft = ControlIcon.action(11, 0.5, 0.5, null);
+        this.iconLeft = ControlIcon.action(GameAction.LEFT, 0.5, 0.5, null);
         this.root.addChild(this.iconLeft);
-        this.iconRight = ControlIcon.action(13, 0.5, 0.5, null);
+        this.iconRight = ControlIcon.action(GameAction.RIGHT, 0.5, 0.5, null);
         this.root.addChild(this.iconRight);
         this.root.addChildAt(this.fControlLabel, 1);
         this.updateDetails(null);
@@ -638,10 +639,10 @@ class SwitchBossRune extends en.Interactive {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-            var value: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, n);var isDownDir: Bool;
-            isDownDir = value >= 0.9 || this.controller.isDownDir(13);
+            var value: Float = controller2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, controller2.leftDeadZone, n);var isDownDir: Bool;
+            isDownDir = value >= 0.9 || this.controller.isDownDir(GameAction.RIGHT);
             var isDown: Bool;
-            isDown = isDownDir || this.controller.isDown(23);
+            isDown = isDownDir || this.controller.isDown(GameAction.UI_NEXT);
             if (isDown && !this.needToDropStick && this.getUser().br_numActivated() < this.getUser().br_numGot()) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.bosscells_select, 0.5);
                 var user: User = this.getUser();
@@ -655,8 +656,8 @@ class SwitchBossRune extends en.Interactive {
                 var controller = this.controller;
                 var value2 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks4 = controller.getMovementSticks(null);
-                var value3: Float = controller.axisValue(11, 13, movementSticks4, controller.leftDeadZone, value2);var isDownDir2: Bool = value3 <= -0.9 || this.controller.isDownDir(11);
-                var isDown2: Bool = isDownDir2 || this.controller.isDown(22);
+                var value3: Float = controller.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks4, controller.leftDeadZone, value2);var isDownDir2: Bool = value3 <= -0.9 || this.controller.isDownDir(GameAction.LEFT);
+                var isDown2: Bool = isDownDir2 || this.controller.isDown(GameAction.UI_PREV);
                 if (isDown2 && !this.needToDropStick) {
                     var user2: User = this.getUser();
                     var br_numActivated = user2.br_numActivated();
@@ -675,19 +676,19 @@ class SwitchBossRune extends en.Interactive {
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = controller6.getMovementSticks(null);
-            var value4: Float = controller6.axisValue(11, 13, movementSticks2, controller6.leftDeadZone, n2);var flag: Bool;
+            var value4: Float = controller6.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, controller6.leftDeadZone, n2);var flag: Bool;
             if (value4 <= 0.9) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller7.getMovementSticks(null);
-                var value5: Float = controller7.axisValue(11, 13, movementSticks3, controller7.leftDeadZone, n3);flag = value5 >= -0.9;
+                var value5: Float = controller7.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks3, controller7.leftDeadZone, n3);flag = value5 >= -0.9;
             } else {
                 flag = false;
             }
             var notIsDownDir: Bool;
             if (flag) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir3: Bool = controller8.isDownDir(11);
+                var isDownDir3: Bool = controller8.isDownDir(GameAction.LEFT);
                 notIsDownDir = !isDownDir3;
             } else {
                 notIsDownDir = false;
@@ -695,7 +696,7 @@ class SwitchBossRune extends en.Interactive {
             var flag3: Bool;
             if (notIsDownDir) {
                 var controller9: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller9.isDownDir(13);
+                var isDownDir4: Bool = controller9.isDownDir(GameAction.RIGHT);
                 flag3 = !isDownDir4;
             } else {
                 flag3 = false;
@@ -703,7 +704,7 @@ class SwitchBossRune extends en.Interactive {
             var notIsDown: Bool;
             if (flag3) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var isDown3: Bool = controller10.isDown(23);
+                var isDown3: Bool = controller10.isDown(GameAction.UI_NEXT);
                 notIsDown = !isDown3;
             } else {
                 notIsDown = false;
@@ -711,7 +712,7 @@ class SwitchBossRune extends en.Interactive {
             var flag5: Bool;
             if (notIsDown) {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
-                var isDown4: Bool = controller11.isDown(22);
+                var isDown4: Bool = controller11.isDown(GameAction.UI_PREV);
                 flag5 = !isDown4;
             } else {
                 flag5 = false;
@@ -720,12 +721,12 @@ class SwitchBossRune extends en.Interactive {
                 this.needToDropStick = false;
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var isDown5: Bool = controller12.isDown(14);
+            var isDown5: Bool = controller12.isDown(GameAction.VALIDATE);
             if (isDown5) {
                 this.close();
             } else {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var isDown6: Bool = controller4.isDown(16);
+                var isDown6: Bool = controller4.isDown(GameAction.CANCEL);
                 if (isDown6) {
                     if (this._level.game.user.br_numActivated() != this.previousBossRuneActivated) {
                         this._level.game.user.br_setActivated(this.previousBossRuneActivated);

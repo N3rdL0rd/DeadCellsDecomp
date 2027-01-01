@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui.hud;
 
+import tool.GameAction;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.LevelTypes.SpotFlags;
@@ -1225,28 +1226,28 @@ class MiniMap extends Process {
         var flag18: Bool;
         var n: Int;
         var tEase: TType;
-        if (this.controller.isDown(24)) {
+        if (this.controller.isDown(GameAction.MAP_LEFT)) {
             this.worldMapVpX -= 20.0;
         }
-        if (this.controller.isDown(25)) {
+        if (this.controller.isDown(GameAction.MAP_RIGHT)) {
             this.worldMapVpX += 20.0;
         }
-        if (this.controller.isDown(26)) {
+        if (this.controller.isDown(GameAction.MAP_UP)) {
             this.worldMapVpY -= 20.0;
         }
-        if (this.controller.isDown(27)) {
+        if (this.controller.isDown(GameAction.MAP_DOWN)) {
             this.worldMapVpY += 20.0;
         }
         this.clampWorldMapVp();
         if (this.worldMapVpX == this.prevWorldMapVpX && this.worldMapVpY == this.prevWorldMapVpY) {
             var isPressed: Bool;
-            isPressed = this.controller.isPressed(14);
+            isPressed = this.controller.isPressed(GameAction.VALIDATE);
             if (isPressed) {
                 this.worldMapStruct.onValidate();
             }
             var hasMoved: Bool = false;
             var isDownDir: Bool;
-            isDownDir = this.controller.isDownDir(11);
+            isDownDir = this.controller.isDownDir(GameAction.LEFT);
             var flag8: Bool;
             if (isDownDir) {
                 var hasSetF: Bool;
@@ -1259,7 +1260,7 @@ class MiniMap extends Process {
                 this.worldMapStruct.changeSelection(Direction.Left);
                 hasMoved = true;
             }
-            var isDownDir2: Bool = this.controller.isDownDir(13);
+            var isDownDir2: Bool = this.controller.isDownDir(GameAction.RIGHT);
             var flag11: Bool;
             if (isDownDir2) {
                 var hasSetF2: Bool = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
@@ -1271,7 +1272,7 @@ class MiniMap extends Process {
                 this.worldMapStruct.changeSelection(Direction.Right);
                 hasMoved = true;
             }
-            var isDownDir3: Bool = this.controller.isDownDir(10);
+            var isDownDir3: Bool = this.controller.isDownDir(GameAction.UP);
             var flag14: Bool;
             if (isDownDir3) {
                 var hasSetF3: Bool = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
@@ -1283,7 +1284,7 @@ class MiniMap extends Process {
                 this.worldMapStruct.changeSelection(Direction.Up);
                 hasMoved = true;
             }
-            var isDownDir4: Bool = this.controller.isDownDir(12);
+            var isDownDir4: Bool = this.controller.isDownDir(GameAction.DOWN);
             var flag17: Bool;
             if (isDownDir4) {
                 var hasSetF4: Bool = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
@@ -1302,7 +1303,7 @@ class MiniMap extends Process {
                 this.clampWorldMapVp();
             }
             var isDown: Bool;
-            isDown = this.controller.isDown(19);
+            isDown = this.controller.isDown(GameAction.MAP_FOCUS);
             if (isDown) {
                 this.worldMapStruct.curSelect.column = this.worldMapStruct.baseSelect.column;
                 this.worldMapStruct.curSelect.row = this.worldMapStruct.baseSelect.row;
@@ -1332,22 +1333,22 @@ class MiniMap extends Process {
             if (this.target.origin != null) {
                 if (!this.cd.has("swap")) {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
-                    var isPressedDir: Bool = controller2.isPressedDir(11);
+                    var isPressedDir: Bool = controller2.isPressedDir(GameAction.LEFT);
                     if (isPressedDir) {
                         this.swapTarget(3.14);
                     } else {
                         var controller3: tool.Controller.ControllerAccess = this.controller;
-                        var isPressedDir2: Bool = controller3.isPressedDir(13);
+                        var isPressedDir2: Bool = controller3.isPressedDir(GameAction.RIGHT);
                         if (isPressedDir2) {
                             this.swapTarget(0.0);
                         } else {
                             var controller4: tool.Controller.ControllerAccess = this.controller;
-                            var isPressedDir3: Bool = controller4.isPressedDir(10);
+                            var isPressedDir3: Bool = controller4.isPressedDir(GameAction.UP);
                             if (isPressedDir3) {
                                 this.swapTarget(-1.57);
                             } else {
                                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                                var isPressedDir4: Bool = controller5.isPressedDir(12);
+                                var isPressedDir4: Bool = controller5.isPressedDir(GameAction.DOWN);
                                 if (isPressedDir4) {
                                     this.swapTarget(1.57);
                                 }
@@ -1356,7 +1357,7 @@ class MiniMap extends Process {
                     }
                 }
                 var isPressed: Bool;
-                isPressed = this.target.current != null && this.controller.isPressed(14);
+                isPressed = this.target.current != null && this.controller.isPressed(GameAction.VALIDATE);
                 if (isPressed) {
                     var c: Entity = this.target.current;
                     var cb: ((Entity) -> Void) = this.target.onChoose;
@@ -1369,12 +1370,12 @@ class MiniMap extends Process {
             }
             if (!this.showWorldMap) {
                 var controller12: tool.Controller.ControllerAccess = this.controller;
-                var isDown: Bool = controller12.isDown(17);
+                var isDown: Bool = controller12.isDown(GameAction.MAP_ZOOM_IN);
                 if (isDown) {
                     this.baseScale *= 1.1;
                 }
                 var controller13: tool.Controller.ControllerAccess = this.controller;
-                var isDown2: Bool = controller13.isDown(18);
+                var isDown2: Bool = controller13.isDown(GameAction.MAP_ZOOM_OUT);
                 if (isDown2) {
                     this.baseScale *= 0.9;
                 }
@@ -1385,7 +1386,7 @@ class MiniMap extends Process {
                 minScale = this.minScale;
                 this.baseScale = (baseScale < minScale ? minScale : (baseScale > 3.5 ? 3.5 : baseScale));
                 var controller14: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2: Bool = controller14.isPressed(19);
+                var isPressed2: Bool = controller14.isPressed(GameAction.MAP_FOCUS);
                 if (isPressed2 && this.target.origin == null) {
                     if (this.target.current != null) {
                         this.followEntity = this.target.current;
@@ -1399,13 +1400,13 @@ class MiniMap extends Process {
                     var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks: Array<Int> = controller15.getCameraSticks(null);
                     var rightDeadZone2: Null<Float> = controller15.rightDeadZone;
-                    var axisValue: Float = controller15.axisValue(30, 32, cameraSticks, rightDeadZone2, scale);
+                    var axisValue: Float = controller15.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks, rightDeadZone2, scale);
                     var rx: Float = axisValue;
                     var controller6: tool.Controller.ControllerAccess = this.controller;
                     var scale2: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks2: Array<Int> = controller6.getCameraSticks(true);
                     var rightDeadZone3: Null<Float> = controller6.rightDeadZone;
-                    var axisValue2: Float = controller6.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale2);
+                    var axisValue2: Float = controller6.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, rightDeadZone3, scale2);
                     var ry: Float = axisValue2;
                     var lx: Float = 0.0;
                     var ly: Float = 0.0;
@@ -1414,20 +1415,20 @@ class MiniMap extends Process {
                         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks: Array<Int> = controller7.getMovementSticks(null);
                         var leftDeadZone2: Null<Float> = controller7.leftDeadZone;
-                        var axisValue3: Float = controller7.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
+                        var axisValue3: Float = controller7.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, leftDeadZone2, scale);
                         lx = axisValue3;
                         var controller8: tool.Controller.ControllerAccess = this.controller;
                         var scale2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks2: Array<Int> = controller8.getMovementSticks(true);
                         var leftDeadZone3: Null<Float> = controller8.leftDeadZone;
-                        var ly2: Float = controller8.axisValue(12, 10, movementSticks2, leftDeadZone3, scale2);
+                        var ly2: Float = controller8.axisValue(GameAction.DOWN, GameAction.UP, movementSticks2, leftDeadZone3, scale2);
                         ly = ly2;
                     }
                     var isPressed3: Bool = !(!(0.5 < Math.abs(rx)) && !(0.5 < Math.abs(ry)) && !(0.5 < Math.abs(lx)) && !(0.5 < Math.abs(ly)))
-                        || this.controller.isPressed(24);
-                    var isPressed4: Bool = isPressed3 || this.controller.isPressed(25);
-                    var isPressed5: Bool = isPressed4 || this.controller.isPressed(27);
-                    var isPressed6: Bool = isPressed5 || this.controller.isPressed(26);
+                        || this.controller.isPressed(GameAction.MAP_LEFT);
+                    var isPressed4: Bool = isPressed3 || this.controller.isPressed(GameAction.MAP_RIGHT);
+                    var isPressed5: Bool = isPressed4 || this.controller.isPressed(GameAction.MAP_DOWN);
+                    var isPressed6: Bool = isPressed5 || this.controller.isPressed(GameAction.MAP_UP);
                     if (isPressed6) {
                         this.followEntity = null;
                     }
@@ -1438,7 +1439,7 @@ class MiniMap extends Process {
                     var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks3: Array<Int> = controller20.getCameraSticks(null);
                     var rightDeadZone4: Null<Float> = controller20.rightDeadZone;
-                    var axisValue5: Float = controller20.axisValue(30, 32, cameraSticks3, rightDeadZone4, scale);
+                    var axisValue5: Float = controller20.axisValue(GameAction.CAM_LEFT, GameAction.CAM_RIGHT, cameraSticks3, rightDeadZone4, scale);
                     var value: Float = vpX2 + axisValue5 * (25.0 / (this.baseScale * this.pixelScale)) * this.tmod;
                     var value2: Float;
                     if (this.target.origin == null) {
@@ -1446,7 +1447,7 @@ class MiniMap extends Process {
                         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks3: Array<Int> = controller21.getMovementSticks(null);
                         var leftDeadZone4: Null<Float> = controller21.leftDeadZone;
-                        var axisValue6: Float = controller21.axisValue(11, 13, movementSticks3, leftDeadZone4, scale);
+                        var axisValue6: Float = controller21.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks3, leftDeadZone4, scale);
                         value2 = axisValue6 * (25.0 / (this.baseScale * this.pixelScale)) * this.tmod;
                     } else {
                         value2 = 0.0;
@@ -1457,7 +1458,7 @@ class MiniMap extends Process {
                     var scale2: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks4: Array<Int> = controller22.getCameraSticks(true);
                     var rightDeadZone5: Null<Float> = controller22.rightDeadZone;
-                    var axisValue7: Float = controller22.axisValue(31, 29, cameraSticks4, rightDeadZone5, scale2);
+                    var axisValue7: Float = controller22.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks4, rightDeadZone5, scale2);
                     var value3: Float = vpY2 - axisValue7 * (25.0 / (this.baseScale * this.pixelScale)) * this.tmod;
                     var value4: Float;
                     if (this.target.origin == null) {
@@ -1465,29 +1466,29 @@ class MiniMap extends Process {
                         var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int> = controller23.getMovementSticks(true);
                         var leftDeadZone5: Null<Float> = controller23.leftDeadZone;
-                        var axisValue8: Float = controller23.axisValue(12, 10, movementSticks4, leftDeadZone5, scale);
+                        var axisValue8: Float = controller23.axisValue(GameAction.DOWN, GameAction.UP, movementSticks4, leftDeadZone5, scale);
                         value4 = axisValue8 * (25.0 / (this.baseScale * this.pixelScale)) * this.tmod;
                     } else {
                         value4 = 0.0;
                     }
                     this.vpY = value3 - value4;
                     var controller24: tool.Controller.ControllerAccess = this.controller;
-                    var isDown3: Bool = controller24.isDown(24);
+                    var isDown3: Bool = controller24.isDown(GameAction.MAP_LEFT);
                     if (isDown3) {
                         this.vpX -= 10.0 / (this.baseScale * this.pixelScale) * this.tmod;
                     }
                     var controller25: tool.Controller.ControllerAccess = this.controller;
-                    var isDown4: Bool = controller25.isDown(25);
+                    var isDown4: Bool = controller25.isDown(GameAction.MAP_RIGHT);
                     if (isDown4) {
                         this.vpX += 10.0 / (this.baseScale * this.pixelScale) * this.tmod;
                     }
                     var controller9: tool.Controller.ControllerAccess = this.controller;
-                    var isDown5: Bool = controller9.isDown(27);
+                    var isDown5: Bool = controller9.isDown(GameAction.MAP_DOWN);
                     if (isDown5) {
                         this.vpY += 10.0 / (this.baseScale * this.pixelScale) * this.tmod;
                     }
                     var controller10: tool.Controller.ControllerAccess = this.controller;
-                    var isDown6: Bool = controller10.isDown(26);
+                    var isDown6: Bool = controller10.isDown(GameAction.MAP_UP);
                     if (isDown6) {
                         this.vpY -= 10.0 / (this.baseScale * this.pixelScale) * this.tmod;
                     }
@@ -1496,7 +1497,7 @@ class MiniMap extends Process {
                 this.handleWorldMapMovements();
             }
             var controller26: tool.Controller.ControllerAccess = this.controller;
-            var isPressed7: Bool = controller26.isPressed(33);
+            var isPressed7: Bool = controller26.isPressed(GameAction.MAP_SWITCH);
             if (isPressed7 && this.target.origin == null) {
                 this.showWorldMap = !this.showWorldMap;
                 this.updateTitles();
@@ -1504,8 +1505,8 @@ class MiniMap extends Process {
                 this.setSize(this.innerWid, this.innerHei, this.baseScale);
             }
             var controller27: tool.Controller.ControllerAccess = this.controller;
-            var isPressed8: Bool = controller27.isPressed(9);
-            var isPressed9: Bool = isPressed8 || this.controller.isPressed(16);
+            var isPressed8: Bool = controller27.isPressed(GameAction.MAP);
+            var isPressed9: Bool = isPressed8 || this.controller.isPressed(GameAction.CANCEL);
             if (isPressed9) {
                 HUD.ME.fullscreenMap(false, true);
             }

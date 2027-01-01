@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui.sel;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
@@ -569,22 +570,22 @@ class GridSelector extends Process {
             return false;
         }
         this.hasMoved = false;
-        this.controlMoveCheck(13, 1, 0, true);
-        this.controlMoveCheck(11, -1, 0, true);
-        this.controlMoveCheck(10, 0, -1);
-        this.controlMoveCheck(12, 0, 1);
+        this.controlMoveCheck(GameAction.RIGHT, 1, 0, true);
+        this.controlMoveCheck(GameAction.LEFT, -1, 0, true);
+        this.controlMoveCheck(GameAction.UP, 0, -1);
+        this.controlMoveCheck(GameAction.DOWN, 0, 1);
         if (!this.hasMoved) {
             this.cd.unset("fast");
         }
         var isPressed: Bool;
-        isPressed = this.controller != null && this.controller.isPressed(14);
+        isPressed = this.controller != null && this.controller.isPressed(GameAction.VALIDATE);
         if (isPressed) {
             this.onValidate();
         }
         var isPressed2: Bool;
         if (this.controller != null) {
             var rtInputAction: Int = 16;
-            isPressed2 = this.controller.isPressed(16);
+            isPressed2 = this.controller.isPressed(GameAction.CANCEL);
         } else {
             isPressed2 = false;
         }

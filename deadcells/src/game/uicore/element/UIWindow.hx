@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package uicore.element;
 
+import tool.GameAction;
 import uicore.InteractiveComponent.ActionStatus;
 
 class UIWindow extends uicore.UIElement {
@@ -47,7 +48,7 @@ class UIWindow extends uicore.UIElement {
 
     public override function bindDefaultActions(): Void {
         this.canHaveMouseInputs = true;
-        super.registerUnhandledActionCb(16, (actionStatus) -> this.close(), true);
+        super.registerUnhandledActionCb(GameAction.CANCEL, (actionStatus) -> this.close(), true);
     }
 
     public function close(): Void {

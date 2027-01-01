@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.hero;
 
+import tool.GameAction;
 import level.LevelMap;
 import ui.HUD;
 import libs.heaps.GamePad;
@@ -698,7 +699,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController2.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
-            var axisValue: Float = heroController2.axisValue(11, 13, movementSticks, leftDeadZone3, scale);
+            var axisValue: Float = heroController2.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, leftDeadZone3, scale);
             var flag4: Bool;
             if (axisValue < 0.0 && this.hero.dir == 1) {
                 flag4 = true;
@@ -707,7 +708,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks2: Array<Int> = heroController3.getMovementSticks(null);
                 var leftDeadZone4: Null<Float> = heroController3.leftDeadZone;
-                var axisValue2: Float = heroController3.axisValue(11, 13, movementSticks2, leftDeadZone4, scale);
+                var axisValue2: Float = heroController3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, leftDeadZone4, scale);
                 flag4 = axisValue2 > 0.0 && this.hero.dir == -1;
             }
             if (flag4 && w.allowTurnDuringCharge()) {

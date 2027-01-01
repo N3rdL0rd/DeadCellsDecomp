@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -2926,10 +2927,10 @@ class AspectSelect extends Process {
             var isPressedDir: Bool;
             if (this.curAspectId < this.aspects.length - 1) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir: Bool = controller4.isDownDir(12);
+                var isDownDir: Bool = controller4.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                isPressedDir = this.controller.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -2946,10 +2947,10 @@ class AspectSelect extends Process {
             var isPressedDir2: Bool;
             if (this.curAspectId > 0) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir2: Bool = controller6.isDownDir(10);
+                var isDownDir2: Bool = controller6.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                isPressedDir2 = this.controller.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -2964,11 +2965,11 @@ class AspectSelect extends Process {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller8: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir3: Bool = controller8.isDownDir(12);
+            var isDownDir3: Bool = controller8.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller2.isDownDir(10);
+                var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -2977,12 +2978,12 @@ class AspectSelect extends Process {
                 this.cd.unset("fast");
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller9.isPressed(14);
+            var isPressed: Bool = controller9.isPressed(GameAction.VALIDATE);
             if (isPressed) {
                 this.onValidate();
             } else {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2: Bool = controller3.isPressed(16);
+                var isPressed2: Bool = controller3.isPressed(GameAction.CANCEL);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     if (Std.is(this.source, en.inter.npc.AspectMaster)) {

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import level.ItemGen;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
@@ -1110,7 +1111,7 @@ class CollectorPanel extends Process {
         this.fxPool.update(this.tmod * 0.5, null);
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller4.isPressed(16);
+            var isPressed: Bool = controller4.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 this.close();
                 return;
@@ -1135,10 +1136,10 @@ class CollectorPanel extends Process {
                 }
                 var isPressedDir: Bool;
                 if (!flag) {
-                    var isDownDir: Bool = this.controller.isDownDir(10);
+                    var isDownDir: Bool = this.controller.isDownDir(GameAction.UP);
                     isPressedDir = isDownDir && !this.cd.has("moveLock");
                 } else {
-                    isPressedDir = this.controller.isPressedDir(10);
+                    isPressedDir = this.controller.isPressedDir(GameAction.UP);
                 }
                 if (isPressedDir) {
                     var isNaN: Bool;
@@ -1186,10 +1187,10 @@ class CollectorPanel extends Process {
                 }
                 var isPressedDir2: Bool;
                 if (!flag2) {
-                    var isDownDir2: Bool = this.controller.isDownDir(12);
+                    var isDownDir2: Bool = this.controller.isDownDir(GameAction.DOWN);
                     isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
                 } else {
-                    isPressedDir2 = this.controller.isPressedDir(12);
+                    isPressedDir2 = this.controller.isPressedDir(GameAction.DOWN);
                 }
                 if (isPressedDir2) {
                     var isNaN2: Bool = Math.isNaN(this.cpBaseX);
@@ -1217,10 +1218,10 @@ class CollectorPanel extends Process {
                     cooldownOwner.setF("moveLock", (this.cd.has("moveFast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cooldownRate.baseFps, true, null);
                     this.cd.setS("moveFast", Const.value0("MenuAutoFireDelay"), true, null);
                 } else {
-                    var isDownDir3: Bool = this.controller.isDownDir(10);
+                    var isDownDir3: Bool = this.controller.isDownDir(GameAction.UP);
                     var flag3: Bool;
                     if (!isDownDir3) {
-                        var isDownDir4: Bool = this.controller.isDownDir(12);
+                        var isDownDir4: Bool = this.controller.isDownDir(GameAction.DOWN);
                         flag3 = !isDownDir4;
                     } else {
                         flag3 = false;
@@ -1229,10 +1230,10 @@ class CollectorPanel extends Process {
                         this.cd.unset("moveFast");
                     }
                 }
-                var isPressed2: Bool = this.controller.isPressed(14);
+                var isPressed2: Bool = this.controller.isPressed(GameAction.VALIDATE);
                 var flag4: Bool;
                 if (!isPressed2) {
-                    var isDown: Bool = this.controller.isDown(14);
+                    var isDown: Bool = this.controller.isDown(GameAction.VALIDATE);
                     flag4 = isDown && this.cd.has("investFast");
                 } else {
                     flag4 = true;
@@ -1260,7 +1261,7 @@ class CollectorPanel extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressed3: Bool = controller11.isPressed(21);
+            var isPressed3: Bool = controller11.isPressed(GameAction.UI_SWAP_ALT);
             if (isPressed3) {
                 this.filterEntries = !this.filterEntries;
                 this.metaList.filterEntries(this.filterEntries, null);

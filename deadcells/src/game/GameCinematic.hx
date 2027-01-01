@@ -1,3 +1,5 @@
+import tool.GameAction;
+
 // This file has been completely decompiled.
 import level.LevelMap;
 import libs.Cooldown;
@@ -403,7 +405,7 @@ class GameCinematic extends Process {
                     this.skipTip.alpha = 0.4;
                     Main.ME.root.addChildAt(this.skipTip, Const.ROOT_DP_MAX);
                 }
-                var isDown: Bool = pr.Game.ME.controller.isDown(16);
+                var isDown: Bool = pr.Game.ME.controller.isDown(GameAction.CANCEL);
                 if (isDown) {
                     this.skipFrames += this.tmod;
                     var t: Float = 48.0;
@@ -420,15 +422,15 @@ class GameCinematic extends Process {
             }
             if (Answering.CURRENT != null) {
                 var answer: Answering = Answering.CURRENT;
-                var isPressed: Bool = pr.Game.ME.controller.isPressed(11);
+                var isPressed: Bool = pr.Game.ME.controller.isPressed(GameAction.LEFT);
                 if (isPressed) {
                     answer.selectYes();
                 } else {
-                    var isPressed2: Bool = pr.Game.ME.controller.isPressed(13);
+                    var isPressed2: Bool = pr.Game.ME.controller.isPressed(GameAction.RIGHT);
                     if (isPressed2) {
                         answer.selectNo();
                     } else {
-                        var isPressed3: Bool = pr.Game.ME.controller.isPressed(14);
+                        var isPressed3: Bool = pr.Game.ME.controller.isPressed(GameAction.VALIDATE);
                         if (isPressed3 && answer.hasSelection()) {
                             this.cm.signal("next");
                             answer.validate();
@@ -438,8 +440,8 @@ class GameCinematic extends Process {
             } else {
                 var isPressed4: Bool;
                 if (!this.cd.has("skipBlock")) {
-                    var isPressed5: Bool = pr.Game.ME.controller.isPressed(14);
-                    isPressed4 = isPressed5 || pr.Game.ME.controller.isPressed(16);
+                    var isPressed5: Bool = pr.Game.ME.controller.isPressed(GameAction.VALIDATE);
+                    isPressed4 = isPressed5 || pr.Game.ME.controller.isPressed(GameAction.CANCEL);
                 } else {
                     isPressed4 = false;
                 }

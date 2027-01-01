@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package tool.mainSkills;
 
+import tool.GameAction;
 import level.LevelMap;
 import libs.heaps.GamePad;
 
@@ -119,14 +120,14 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController.getMovementSticks(true);
-            var value: Float = heroController.digitalAxis(12, 10, n);
+            var value: Float = heroController.digitalAxis(GameAction.DOWN, GameAction.UP, n);
             if (value > 0.0) {
                 this.hero.cd.setF("climbLock", 0.25 * this.hero.cd.baseFps, false);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController2.getMovementSticks(true);
-            var value2: Float = heroController2.digitalAxis(12, 10, n2);
+            var value2: Float = heroController2.digitalAxis(GameAction.DOWN, GameAction.UP, n2);
             if (value2 < 0.0) {
                 this.hero.dy = 0.5;
                 this.hero.cd.setF("climbLock", 0.35 * this.hero.cd.baseFps, false);
@@ -134,7 +135,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
             var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController3.getMovementSticks(null);
-            var value3: Float = heroController3.axisValue(11, 13, movementSticks, heroController3.leftDeadZone, n3);if (value3 < 0.0) {
+            var value3: Float = heroController3.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks, heroController3.leftDeadZone, n3);if (value3 < 0.0) {
                 var hero4: en.Hero = this.hero;
                 hero4.dx -= 0.3;
                 this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);
@@ -142,7 +143,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
             var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController4.getMovementSticks(null);
-            var value4: Float = heroController4.axisValue(11, 13, movementSticks2, heroController4.leftDeadZone, n4);if (value4 > 0.0) {
+            var value4: Float = heroController4.axisValue(GameAction.LEFT, GameAction.RIGHT, movementSticks2, heroController4.leftDeadZone, n4);if (value4 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 hero5.dx += 0.3;
                 this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);

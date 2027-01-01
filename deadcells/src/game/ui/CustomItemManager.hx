@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import ui.CustomGame;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
@@ -580,44 +581,44 @@ class CustomItemManager extends Process {
         var flag34: Bool;
         super.update();
         var isPressedDir: Bool;
-        isPressedDir = this.controller.isPressedDir(13);
+        isPressedDir = this.controller.isPressedDir(GameAction.RIGHT);
         if (isPressedDir) {
             this.selectItem(1, 0);
         }
-        var isPressedDir2: Bool = this.controller.isPressedDir(11);
+        var isPressedDir2: Bool = this.controller.isPressedDir(GameAction.LEFT);
         if (isPressedDir2) {
             this.selectItem(-1, 0);
         }
-        var isPressedDir3: Bool = this.controller.isPressedDir(10);
+        var isPressedDir3: Bool = this.controller.isPressedDir(GameAction.UP);
         if (isPressedDir3) {
             this.selectItem(0, -1);
         }
-        var isPressedDir4: Bool = this.controller.isPressedDir(12);
+        var isPressedDir4: Bool = this.controller.isPressedDir(GameAction.DOWN);
         if (isPressedDir4) {
             this.selectItem(0, 1);
         }
-        var isPressed3: Bool = this.controller.isPressed(14);
+        var isPressed3: Bool = this.controller.isPressed(GameAction.VALIDATE);
         if (isPressed3) {
             this.onValidate();
         }
-        var isPressed4: Bool = this.controller.isPressed(20);
+        var isPressed4: Bool = this.controller.isPressed(GameAction.UI_SWAP);
         if (isPressed4) {
             this.toggleAll();
         }
-        var isPressed5: Bool = this.controller.isPressed(21);
+        var isPressed5: Bool = this.controller.isPressed(GameAction.UI_SWAP_ALT);
         if (isPressed5) {
             this.defaultAll();
         }
         if (this.group != null) {
             var isPressed: Bool;
-            isPressed = this.controller.isPressed(22);
+            isPressed = this.controller.isPressed(GameAction.UI_PREV);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                 this.destroyed = true;
                 this.cg.openPrevGroup(cast(this.group, Int));
             } else {
                 controller10 = this.controller;
-                var isPressed2: Bool = controller10.isPressed(23);
+                var isPressed2: Bool = controller10.isPressed(GameAction.UI_NEXT);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.destroyed = true;
@@ -625,7 +626,7 @@ class CustomItemManager extends Process {
                 }
             }
         }
-        var isPressed6: Bool = this.controller.isPressed(16);
+        var isPressed6: Bool = this.controller.isPressed(GameAction.CANCEL);
         if (isPressed6) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.destroyed = true;
