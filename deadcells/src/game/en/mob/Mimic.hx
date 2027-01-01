@@ -177,28 +177,7 @@ class Mimic extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleLoadJump", cast 1, null, null);
         if (this.hidden) {
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 1.0;
-            var smoothSprite = null;
-            var parentSprite: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "mimic_hidden", 0, parentSprite);
-            if (parentSprite != null) {
-                parentSprite.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (smoothSprite != null) {
-                hSprite.smooth = smoothSprite;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get("mimic_hidden", 0.5, 1.0);
             this.hideSpr = hSprite;
             this._level.lDisp.applyLayerConf(this.hideSpr, "MainBackProps");
             this._level.scroller.addChildAt(this.hideSpr, Const.DP_ROOM_MAIN_BACK);

@@ -130,20 +130,7 @@ class LevelCard {
                     n2 = 0;
                 }
                 var nameBg: HSprite;
-                var zzSmooth2: Null<Bool> = null;
-                nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", n2);
-                var zzParent2: h2d.Object = null;
-                if (zzParent2 != null) {
-                    zzParent2.addChild(nameBg);
-                }
-                var nameBgPivot: SpritePivot = nameBg.pivot;
-                nameBgPivot.centerFactorX = cast(centerFactorX, Float);
-                nameBgPivot.centerFactorY = cast(centerFactorY, Float);
-                nameBgPivot.usingFactor = true;
-                nameBgPivot.isUndefined = false;
-                if (zzSmooth2 != null) {
-                    nameBg.smooth = zzSmooth2;
-                }
+                nameBg = Assets.ui.h_get("worldMapFrameRamp", n2, centerFactorX, centerFactorY);
                 LevelCard.scaleFrame(nameBg, width, height);
                 nameBg.x = width * 0.5;
                 nameBg.y = height * 0.5;

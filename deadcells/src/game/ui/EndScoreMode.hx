@@ -227,32 +227,7 @@ class EndScoreMode extends Process {
     }
 
     public function addSpacerLine(): Void {
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = cast 0;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", n);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(line);
-        }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = cast(centerFactorX, Float);
-        linePivot.centerFactorY = cast(centerFactorY, Float);
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            line.smooth = zzSmooth;
-        }
+        var line: HSprite = Assets.ui.h_get("walterWhite", 0, 0, 0);
         var v02: Null<Float> = Data.gui.byId.get("co_alphaLine").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_alphaLine";

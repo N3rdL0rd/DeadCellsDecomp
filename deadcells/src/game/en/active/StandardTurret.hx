@@ -49,62 +49,12 @@ class StandardTurret extends en.active.Turret {
         }
         itemData;
         }).props.count) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var rtSpriteSmooth62: Null<Bool> = null;
-            var rtSpriteParent62: h2d.Object = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var e: HSprite = new HSprite(Assets.gameElements, "flyingSaw", n);
-            if (rtSpriteParent62 != null) {
-                rtSpriteParent62.addChild(e);
-            }
-            var ePivot: SpritePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX, Float);
-            ePivot.centerFactorY = cast(centerFactorY, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth62 != null) {
-                e.smooth = rtSpriteSmooth62;
-            }
+            var e: HSprite = Assets.gameElements.h_get("flyingSaw", 0, 0.5, 0.5);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             this.saws.push(e);
         }
         super.initSprite(Assets.gameElements, "sawThrower", 0.5, cast 1, null, null, null, null);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var rtSpriteSmooth90: Null<Bool> = null;
-        var rtSpriteParent90: h2d.Object = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "sawThrowerBow", n2);
-        if (rtSpriteParent90 != null) {
-            rtSpriteParent90.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX2, Float);
-        pivot.centerFactorY = cast(centerFactorY2, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSpriteSmooth90 != null) {
-            hSprite.smooth = rtSpriteSmooth90;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("sawThrowerBow", 0, 0.5, 0.5);
         this.bow = hSprite;
         this._level.scroller.addChildAt(this.bow, Const.DP_ROOM_MAIN);
     }

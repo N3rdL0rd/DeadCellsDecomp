@@ -271,43 +271,11 @@ class LoreManager implements hxbit.Serializable {
         var sprite: HSprite;
         if (flag2) {
             var frame3: Null<Int> = frame;
-            var rpSmooth: Null<Bool> = null;
-            var rpParent: h2d.Object = null;
-            if (frame == null) {
-                frame3 = 0;
-            }
-            sprite = new HSprite(atlas, "" + spriteName + "_noblood", frame3);
-            if (rpParent != null) {
-                rpParent.addChild(sprite);
-            }
-            var pivot2: SpritePivot = sprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rpSmooth != null) {
-                sprite.smooth = rpSmooth;
-            }
+            sprite = atlas.h_get("" + spriteName + "_noblood", frame3);
             e = sprite;
         } else {
             var frame4: Null<Int> = frame;
-            var rpSmooth: Null<Bool> = null;
-            var rpParent: h2d.Object = null;
-            if (frame == null) {
-                frame4 = 0;
-            }
-            sprite = new HSprite(atlas, spriteName, frame4);
-            if (rpParent != null) {
-                rpParent.addChild(sprite);
-            }
-            var pivot3: SpritePivot = sprite.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rpSmooth != null) {
-                sprite.smooth = rpSmooth;
-            }
+            sprite = atlas.h_get(spriteName, frame4);
             e = sprite;
         }
         this.sprites.push(e);

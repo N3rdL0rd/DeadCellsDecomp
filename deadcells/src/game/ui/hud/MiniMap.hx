@@ -140,32 +140,7 @@ class MiniMap extends Process {
         this.target.highlight.set_width(24);
         this.target.highlight.set_height(24);
         this.target.line.set_visible(this.target.highlight.set_visible(false));
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowRed", n);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxGlowRed", 0, 0.5, 0.5);
         this.heroGlow = hSprite;
         this.heroGlow.blendMode = h2d.BlendMode.Add;
         var v02: Null<Float> = Data.gui.byId.get("mm_alphaRedGlow").v0;
@@ -174,32 +149,7 @@ class MiniMap extends Process {
         }
         this.heroGlow.alpha = cast(v02, Float);
         this.map.addChildAt(this.heroGlow, 3);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "mapCircleHero", n2);
-        var zzParent1: h2d.Object = null;
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("mapCircleHero", 0, 0.5, 0.5);
         this.heroSonar = hSprite2;
         this.heroSonar.blendMode = h2d.BlendMode.Add;
         this.map.addChildAt(this.heroSonar, 3);
@@ -263,20 +213,7 @@ class MiniMap extends Process {
         this.subText.onResize();
     };
         this.root.addChildAt(this.fTitle, 10);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.line = hSprite;
         this.line.alpha = 0.2;
         this.root.addChildAt(this.line, 10);

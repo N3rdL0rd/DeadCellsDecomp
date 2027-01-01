@@ -20,20 +20,7 @@ class EnemyGrenadeSub extends en.Grenade {
         super.initGfx();
         this.spr.set(null, "ennemyGrenade");
         this.sprScaleX = this.sprScaleY = 0.7;
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0, __dcNp);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("ennemyGrenadeGlow");
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN_FX);
         var glowPivot: SpritePivot = this.glow.pivot;

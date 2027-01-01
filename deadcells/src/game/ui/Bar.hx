@@ -40,132 +40,22 @@ class Bar extends h2d.Object {
         bgColor.z = (color & 255) / shared255_0;
         bgColor.w = (color >>> 24) / shared255_0;
         this.bg.alpha = 0.5;
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, idPrimary + "StartEnd", n2);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get(idPrimary + "StartEnd", 0, 1);
         this.primaryLeft = hSprite;
         this.wrapperBar.addChild(this.primaryLeft);
-        var n3: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, idPrimary + "StartEnd", n3);
-        var zzParent1: h2d.Object = null;
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get(idPrimary + "StartEnd", 0, 0);
         this.primaryRight = hSprite2;
         this.wrapperBar.addChild(this.primaryRight);
-        var hSprite3: HSprite = new HSprite(Assets.ui, idPrimary + "Full", 0);
-        var zzParent2: h2d.Object = null;
-        if (zzParent2 != null) {
-            zzParent2.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get(idPrimary + "Full");
         this.primary = hSprite3;
         this.wrapperBar.addChild(this.primary);
-        var n4: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 1;
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "lifeBossStartEnd", n4);
-        var zzParent3: h2d.Object = null;
-        if (zzParent3 != null) {
-            zzParent3.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX3, Float);
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("lifeBossStartEnd", 0, 1);
         this.secondaryLeft = hSprite4;
         this.wrapperBar.addChild(this.secondaryLeft);
-        var n5: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 0;
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "lifeBossStartEnd", n5);
-        var zzParent4: h2d.Object = null;
-        if (zzParent4 != null) {
-            zzParent4.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX4, Float);
-        pivot6.centerFactorY = 0.0;
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
-        if (zzSmooth4 != null) {
-            hSprite5.smooth = zzSmooth4;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("lifeBossStartEnd", 0, 0);
         this.secondaryRight = hSprite5;
         this.wrapperBar.addChild(this.secondaryRight);
-        var hSprite6: HSprite = new HSprite(Assets.ui, "lifeFullBoss", 0);
-        var zzParent5: h2d.Object = null;
-        if (zzParent5 != null) {
-            zzParent5.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = 0.0;
-        pivot7.centerFactorY = 0.0;
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        var zzSmooth5: Null<Bool> = null;
-        if (zzSmooth5 != null) {
-            hSprite6.smooth = zzSmooth5;
-        }
+        var hSprite6: HSprite = Assets.ui.h_get("lifeFullBoss");
         this.secondary = hSprite6;
         this.wrapperBar.addChild(this.secondary);
         this.text = new Text(this.wrapperBar, null, null);

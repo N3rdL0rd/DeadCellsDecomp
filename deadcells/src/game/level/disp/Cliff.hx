@@ -858,22 +858,7 @@ class Cliff extends DynamicBiomeDisp {
         var currentGroup: LibGroup = (tileName == null ? levelSlib.currentGroup : levelSlib.groups.get(tileName));
         var pick: Int->Int = (randFn == null ? Std.random : randFn);
         var pick2: Null<Int> = pick(currentGroup.frames.length);
-        var smooth: Null<Bool> = null;
-        if (pick2 == null) {
-            pick2 = 0;
-        }
-        var spriteFabric: HSprite = new HSprite(levelSlib, tileName, pick2, null);
-        if (parent != null) {
-            parent.addChild(spriteFabric);
-        }
-        var spriteFabricPivot: SpritePivot = spriteFabric.pivot;
-        spriteFabricPivot.centerFactorX = 0.0;
-        spriteFabricPivot.centerFactorY = 0.0;
-        spriteFabricPivot.usingFactor = true;
-        spriteFabricPivot.isUndefined = false;
-        if (smooth != null) {
-            spriteFabric.smooth = smooth;
-        }
+        var spriteFabric: HSprite = levelSlib.h_get(tileName, pick2, parent);
         this.level.scroller.addChildAt(spriteFabric, Const.DP_ROOM_MAIN_BACK);
         super.applyLayerConf(spriteFabric, "MainProps");
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);

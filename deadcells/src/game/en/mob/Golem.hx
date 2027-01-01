@@ -130,28 +130,7 @@ class Golem extends en.Mob {
         this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "Idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "Idle", "stunIdle", null, null, null);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var smoothSprite = null;
-        var parentSprite: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxGolemPunch", 0, null);
-        if (parentSprite != null) {
-            parentSprite.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smoothSprite != null) {
-            hSprite.smooth = smoothSprite;
-        }
+        var hSprite: HSprite = Assets.fxEnemy.h_get("fxGolemPunch", 0.5, 0.5);
         this.fxPunch = hSprite;
         this.fxPunch.get_anim().play("fxGolemPunch", null, null).loop(null);
         this.fxPunch.alpha = 0.0;

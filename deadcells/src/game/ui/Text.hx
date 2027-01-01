@@ -162,20 +162,7 @@ class Text extends h2d.HtmlText {
         if (Assets.ui == null) {
             return;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.background = hSprite;
         this.background.colorize(0);
         this.background.set_visible(false);

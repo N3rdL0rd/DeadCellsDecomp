@@ -139,20 +139,7 @@ class BossSelector extends GridSelector {
 
     public function addOrderListSection(lastSection: h2d.Flow): FlowBox {
         if (lastSection != null) {
-            var arrow: HSprite = new HSprite(Assets.ui, "listArrowROff", 0, null);
-            var zzParent: h2d.Object = null;
-            if (zzParent != null) {
-                zzParent.addChild(arrow);
-            }
-            var arrowPivot: SpritePivot = arrow.pivot;
-            arrowPivot.centerFactorX = 0.0;
-            arrowPivot.centerFactorY = 0.0;
-            arrowPivot.usingFactor = true;
-            arrowPivot.isUndefined = false;
-            var zzSmooth: Null<Bool> = null;
-            if (zzSmooth != null) {
-                arrow.smooth = zzSmooth;
-            }
+            var arrow: HSprite = Assets.ui.h_get("listArrowROff");
             var scaleX: Float = 0.3 * this.get_pixelScale();
             arrow.scaleX = scaleX;
             arrow.scaleY = scaleX;
@@ -266,20 +253,7 @@ class BossSelector extends GridSelector {
 
     public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var layer: h2d.Layers = new h2d.Layers(p);
-        var bgBorder: HSprite = new HSprite(Assets.ui, "iconBRCustomFrame", 0, null);
-        var zzParent3: h2d.Object = null;
-        if (zzParent3 != null) {
-            zzParent3.addChild(bgBorder);
-        }
-        var bgBorderPivot: SpritePivot = bgBorder.pivot;
-        bgBorderPivot.centerFactorX = 0.0;
-        bgBorderPivot.centerFactorY = 0.0;
-        bgBorderPivot.usingFactor = true;
-        bgBorderPivot.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
-        if (zzSmooth3 != null) {
-            bgBorder.smooth = zzSmooth3;
-        }
+        var bgBorder: HSprite = Assets.ui.h_get("iconBRCustomFrame");
         bgBorder.name = "bgBorder";
         layer.addChildAt(bgBorder, 2);
         var sectionIndex: Int = this.getSectionIndex(i);
@@ -287,20 +261,7 @@ class BossSelector extends GridSelector {
             var boss: HSprite = this.getBossSpr(i);
             layer.addChildAt(boss, 1);
         }
-        var bg: HSprite = new HSprite(Assets.ui, "iconBRCustomBack", 0, null);
-        var zzParent4: h2d.Object = null;
-        if (zzParent4 != null) {
-            zzParent4.addChild(bg);
-        }
-        var bgPivot: SpritePivot = bg.pivot;
-        bgPivot.centerFactorX = 0.0;
-        bgPivot.centerFactorY = 0.0;
-        bgPivot.usingFactor = true;
-        bgPivot.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
-        if (zzSmooth4 != null) {
-            bg.smooth = zzSmooth4;
-        }
+        var bg: HSprite = Assets.ui.h_get("iconBRCustomBack");
         bg.name = "bg";
         layer.addChildAt(bg, 0);
         this.updateBackground(bg, bgBorder, cast(this.getSelectedState(i), Int), false);
@@ -312,20 +273,7 @@ class BossSelector extends GridSelector {
         var boss: HSprite = this.getBossSpr(cast(i, Int));
         boss.colorize(0);
         layer.addChildAt(boss, 1);
-        var lock: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(lock);
-        }
-        var lockPivot: SpritePivot = lock.pivot;
-        lockPivot.centerFactorX = 0.0;
-        lockPivot.centerFactorY = 0.0;
-        lockPivot.usingFactor = true;
-        lockPivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            lock.smooth = zzSmooth;
-        }
+        var lock: HSprite = Assets.ui.h_get("locked");
         layer.addChildAt(lock, 2);
         return layer;
     }

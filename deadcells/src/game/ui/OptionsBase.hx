@@ -117,20 +117,7 @@ class OptionsBase extends Process {
         this.title = Assets.makeMedievalText(null, null, null, null);
         this.root.addChildAt(this.title, 0);
         this.initControlLabel();
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("selectLeftRight");
         this.selection = hSprite;
         this.selection.alpha = 0.0;
         this.root.addChildAt(this.selection, 1);
@@ -1740,27 +1727,7 @@ class OptionsBase extends Process {
             st.onResize();
         }
         var flowState: h2d.Flow = new h2d.Flow(ow);
-        var centerFactorX: Null<Float> = 1.0;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth8: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var arrowL: HSprite = new HSprite(Assets.ui, "listArrowLOff", 0, null);
-        if (flowState != null) {
-            flowState.addChild(arrowL);
-        }
-        var arrowLPivot: SpritePivot = arrowL.pivot;
-        arrowLPivot.centerFactorX = cast(centerFactorX, Float);
-        arrowLPivot.centerFactorY = cast(centerFactorY, Float);
-        arrowLPivot.usingFactor = true;
-        arrowLPivot.isUndefined = false;
-        if (zzSmooth8 != null) {
-            arrowL.smooth = zzSmooth8;
-        }
+        var arrowL: HSprite = Assets.ui.h_get("listArrowLOff", 1.0, 0.5, flowState);
         var pixelScale: Float = this.get_pixelScale();
         arrowL.scaleX = pixelScale;
         arrowL.scaleY = pixelScale;

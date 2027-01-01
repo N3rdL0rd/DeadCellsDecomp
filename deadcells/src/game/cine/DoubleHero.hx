@@ -459,32 +459,7 @@ class DoubleHero extends GameCinematic {
         Main.ME.tw.createMs(this.whiteFlash.alpha, 0.0, 200.0);
         this.blackMask.alpha = 1.0;
         var logoLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
-        var frame: Null<Int> = 0;
-        var xr: Null<Float> = 0.5;
-        var yr: Null<Float> = 0.5;
-        var smooth: Null<Bool> = null;
-        var parent: h2d.Object = null;
-        if (yr == null) {
-            yr = 0.0;
-        }
-        if (xr == null) {
-            xr = 0.0;
-        }
-        if (frame == null) {
-            frame = 0;
-        }
-        var logoSpr: HSprite = new HSprite(logoLib, "logo", frame, null);
-        if (parent != null) {
-            parent.addChild(logoSpr);
-        }
-        var logoPivot: SpritePivot = logoSpr.pivot;
-        logoPivot.centerFactorX = cast(xr, Float);
-        logoPivot.centerFactorY = cast(yr, Float);
-        logoPivot.usingFactor = true;
-        logoPivot.isUndefined = false;
-        if (smooth != null) {
-            logoSpr.smooth = smooth;
-        }
+        var logoSpr: HSprite = logoLib.h_get("logo", 0, 0.5, 0.5);
         this.logo = logoSpr;
         this.logo.smooth = true;
         this.root.addChildAt(this.logo, 1);

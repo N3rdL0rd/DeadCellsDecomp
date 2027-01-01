@@ -335,32 +335,7 @@ class WorldMap {
             showBossIcon = false;
         }
         if (showFlame) {
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            var zzSmooth1: Null<Bool> = null;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", n);
-            var zzParent1: h2d.Object = null;
-            if (zzParent1 != null) {
-                zzParent1.addChild(beheadedFlame);
-            }
-            var beheadedFlamePivot: SpritePivot = beheadedFlame.pivot;
-            beheadedFlamePivot.centerFactorX = cast(centerFactorX, Float);
-            beheadedFlamePivot.centerFactorY = cast(centerFactorY, Float);
-            beheadedFlamePivot.usingFactor = true;
-            beheadedFlamePivot.isUndefined = false;
-            if (zzSmooth1 != null) {
-                beheadedFlame.smooth = zzSmooth1;
-            }
+            var beheadedFlame: HSprite = Assets.ui.h_get("worldMapBeheaded", 0, 0.5, 0.5);
             var loop: AnimManager = beheadedFlame.get_anim().play("worldMapBeheaded", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.16;
@@ -376,32 +351,7 @@ class WorldMap {
             levelCard.addChild(beheadedFlame);
         }
         if (showBossIcon) {
-            var n2: Null<Int> = 0;
-            var centerFactorX2: Null<Float> = 0.5;
-            var centerFactorY2: Null<Float> = 0.5;
-            var zzSmooth2: Null<Bool> = null;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", n2);
-            var zzParent2: h2d.Object = null;
-            if (zzParent2 != null) {
-                zzParent2.addChild(bossIcon);
-            }
-            var bossIconPivot: SpritePivot = bossIcon.pivot;
-            bossIconPivot.centerFactorX = cast(centerFactorX2, Float);
-            bossIconPivot.centerFactorY = cast(centerFactorY2, Float);
-            bossIconPivot.usingFactor = true;
-            bossIconPivot.isUndefined = false;
-            if (zzSmooth2 != null) {
-                bossIcon.smooth = zzSmooth2;
-            }
+            var bossIcon: HSprite = Assets.ui.h_get("worldMapBoss", 0, 0.5, 0.5);
             var scaleX2: Float = 3.0 * this.scale;
             bossIcon.scaleX = scaleX2;
             bossIcon.scaleY = scaleX2;
@@ -441,20 +391,7 @@ class WorldMap {
     }
 
     public function drawLine(x1: Float, y1: Float, x2: Float, y2: Float, container: h2d.Object, color: Int, alpha: Float): Void {
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(line);
-        }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            line.smooth = zzSmooth;
-        }
+        var line: HSprite = Assets.ui.h_get("walterWhite");
         line.x = x1;
         line.y = y1;
         var scaleX: Float = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
@@ -554,32 +491,7 @@ class WorldMap {
             if (this.isLevelVisible(levelId) && (bankIsCurrent || curLevelName == levelId)) {
                 var to: h2d.Object = this.container.getObjectByName(levelId);
                 this.drawConnection(bank, to, this.lineContainer, 5419220, 1.0);
-                var n: Null<Int> = 0;
-                var centerFactorX: Null<Float> = 0.5;
-                var centerFactorY: Null<Float> = 0.5;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (n == null) {
-                    n = 0;
-                }
-                var frame: HSprite = new HSprite(Assets.ui, "worldMapFrameHighlight", n);
-                var zzParent: h2d.Object = null;
-                if (zzParent != null) {
-                    zzParent.addChild(frame);
-                }
-                var framePivot: SpritePivot = frame.pivot;
-                framePivot.centerFactorX = cast(centerFactorX, Float);
-                framePivot.centerFactorY = cast(centerFactorY, Float);
-                framePivot.usingFactor = true;
-                framePivot.isUndefined = false;
-                var zzSmooth: Null<Bool> = null;
-                if (zzSmooth != null) {
-                    frame.smooth = zzSmooth;
-                }
+                var frame: HSprite = Assets.ui.h_get("worldMapFrameHighlight", 0, 0.5, 0.5);
                 if (bankIsCurrent) {
                     var x: Float;
                     x = to.x + this.get_bannerWidth() * 0.5;
@@ -641,32 +553,7 @@ class WorldMap {
             from = this.container.getObjectByName(link.from);
             to = this.container.getObjectByName(link.to);
             this.drawConnection(from, to, this.lineContainer, 5419220, 1.0);
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = 0.5;
-            var centerFactorY: Null<Float> = 0.5;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var frame: HSprite = new HSprite(Assets.ui, "worldMapFrameHighlight", n);
-            var zzParent5: h2d.Object = null;
-            if (zzParent5 != null) {
-                zzParent5.addChild(frame);
-            }
-            var framePivot: SpritePivot = frame.pivot;
-            framePivot.centerFactorX = cast(centerFactorX, Float);
-            framePivot.centerFactorY = cast(centerFactorY, Float);
-            framePivot.usingFactor = true;
-            framePivot.isUndefined = false;
-            var zzSmooth5: Null<Bool> = null;
-            if (zzSmooth5 != null) {
-                frame.smooth = zzSmooth5;
-            }
+            var frame: HSprite = Assets.ui.h_get("worldMapFrameHighlight", 0, 0.5, 0.5);
             if (link.from == curLevelName) {
                 var x: Float;
                 x = to.x + this.get_bannerWidth() * 0.5;
@@ -684,32 +571,7 @@ class WorldMap {
             this.specialFrameContainer.addChild(frame);
         }
         this.drawSpecialConnections(curLevelName);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", n2);
-        var zzParent6: h2d.Object = null;
-        if (zzParent6 != null) {
-            zzParent6.addChild(frame1);
-        }
-        var frame1Pivot: SpritePivot = frame1.pivot;
-        frame1Pivot.centerFactorX = cast(centerFactorX2, Float);
-        frame1Pivot.centerFactorY = cast(centerFactorY2, Float);
-        frame1Pivot.usingFactor = true;
-        frame1Pivot.isUndefined = false;
-        var zzSmooth6: Null<Bool> = null;
-        if (zzSmooth6 != null) {
-            frame1.smooth = zzSmooth6;
-        }
+        var frame1: HSprite = Assets.ui.h_get("worldMapFrameSelect", 0, 0.5, 0.5);
         var loop: AnimManager = frame1.get_anim().play("worldMapFrameSelect", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = 0.05;

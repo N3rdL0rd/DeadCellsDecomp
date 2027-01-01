@@ -1754,19 +1754,7 @@ class CustomGame extends Process {
 
     public function createToggleWidget(str: String, subStr: String, isEnable: Bool, onUpdateValue: ((Bool) -> Void)): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
-        var zzSmooth: Null<Bool> = null;
-        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
-        if (cgw != null) {
-            cgw.addChild(bmp);
-        }
-        var bmpPivot: SpritePivot = bmp.pivot;
-        bmpPivot.centerFactorX = 0.0;
-        bmpPivot.centerFactorY = 0.0;
-        bmpPivot.usingFactor = true;
-        bmpPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            bmp.smooth = zzSmooth;
-        }
+        var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         {
             var pixelScale: Float = this.get_pixelScale();
             bmp.scaleX = pixelScale;
@@ -1882,19 +1870,7 @@ class CustomGame extends Process {
     public function createSliderWidget(str: String, subStr: String, isEnable: Bool, value: Int, min: Int, max: Int, step: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
         var v: Int = value;
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
-        var zzSmooth10: Null<Bool> = null;
-        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
-        if (cgw != null) {
-            cgw.addChild(bmp);
-        }
-        var bmpPivot: SpritePivot = bmp.pivot;
-        bmpPivot.centerFactorX = 0.0;
-        bmpPivot.centerFactorY = 0.0;
-        bmpPivot.usingFactor = true;
-        bmpPivot.isUndefined = false;
-        if (zzSmooth10 != null) {
-            bmp.smooth = zzSmooth10;
-        }
+        var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -2811,20 +2787,7 @@ class CustomGame extends Process {
     }
 
     public function flash(): Void {
-        var fl: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent: h2d.Object = null;
-        if (zzParent != null) {
-            zzParent.addChild(fl);
-        }
-        var flPivot: SpritePivot = fl.pivot;
-        flPivot.centerFactorX = 0.0;
-        flPivot.centerFactorY = 0.0;
-        flPivot.usingFactor = true;
-        flPivot.isUndefined = false;
-        var zzSmooth: Null<Bool> = null;
-        if (zzSmooth != null) {
-            fl.smooth = zzSmooth;
-        }
+        var fl: HSprite = Assets.ui.h_get("walterWhite");
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fl.scaleX = customStageWidth;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());

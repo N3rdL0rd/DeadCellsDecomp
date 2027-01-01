@@ -24,20 +24,7 @@ class BG extends h2d.Layers {
         this.process = process;
         this.exceptionDeMerde = false;
         var biome: Data.Biome = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (pr.Game.ME.curLevel.map.biome) : null);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.bgBlack = hSprite;
         var bgBlackColor: h3d.Vector = this.bgBlack.color;
         var value: Null<Float> = 1.0;
@@ -76,60 +63,10 @@ class BG extends h2d.Layers {
         }
         this.bgColor.alpha = alphaBlue2;
         super.addChildAt(this.bgColor, 0);
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 1;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "logoDeadCells", n2);
-        var zzParent1: h2d.Object = null;
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX, Float);
-        pivot3.centerFactorY = cast(centerFactorY, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("logoDeadCells", 0, 1, 1);
         this.logo = hSprite2;
         super.addChildAt(this.logo, 0);
-        var n3: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 0;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "gradientTop", n3);
-        var zzParent2: h2d.Object = null;
-        if (zzParent2 != null) {
-            zzParent2.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX2, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
+        var hSprite3: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.botGradient = hSprite3;
         var botGradient: HSprite = this.botGradient;
         botGradient.rotation = -Math.PI / 2.0;
@@ -137,37 +74,11 @@ class BG extends h2d.Layers {
         this.botGradient.alpha = ((biome != null ? biome.uiProps.alphaGradientBot : 0.2));
         super.addChildAt(this.botGradient, 0);
         if (lines) {
-            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            var zzParent3: h2d.Object = null;
-            if (zzParent3 != null) {
-                zzParent3.addChild(hSprite4);
-            }
-            var pivot5: SpritePivot = hSprite4.pivot;
-            pivot5.centerFactorX = 0.0;
-            pivot5.centerFactorY = 0.0;
-            pivot5.usingFactor = true;
-            pivot5.isUndefined = false;
-            var zzSmooth3: Null<Bool> = null;
-            if (zzSmooth3 != null) {
-                hSprite4.smooth = zzSmooth3;
-            }
+            var hSprite4: HSprite = Assets.ui.h_get("walterWhite");
             this.topLine = hSprite4;
             this.topLine.alpha = 0.2;
             super.addChildAt(this.topLine, 0);
-            var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            var zzParent4: h2d.Object = null;
-            if (zzParent4 != null) {
-                zzParent4.addChild(hSprite5);
-            }
-            var pivot6: SpritePivot = hSprite5.pivot;
-            pivot6.centerFactorX = 0.0;
-            pivot6.centerFactorY = 0.0;
-            pivot6.usingFactor = true;
-            pivot6.isUndefined = false;
-            var zzSmooth4: Null<Bool> = null;
-            if (zzSmooth4 != null) {
-                hSprite5.smooth = zzSmooth4;
-            }
+            var hSprite5: HSprite = Assets.ui.h_get("walterWhite");
             this.botLine = hSprite5;
             this.botLine.alpha = 0.2;
             super.addChildAt(this.botLine, 0);

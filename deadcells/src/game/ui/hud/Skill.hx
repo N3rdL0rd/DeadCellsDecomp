@@ -302,39 +302,13 @@ class Skill extends h2d.Layers {
         if (ctrlBg) {
             this.mainBg = UIBox.drawBoxHud(0.0, 0.0, 0, 0, null);
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull", 0, null);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("skillSlotFull");
         this.iconBg = hSprite;
         this.buffFlow = new h2d.Flow(null);
         this.iconBgShader = new RGBReplace(0, 0, null);
         (cast this.iconBg.addShader(this.iconBgShader) : RGBReplace);
         this.setIconBgColors(null, null);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary", 0, null);
-        var zzParent1: h2d.Object = null;
-        if (zzParent1 != null) {
-            zzParent1.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("skillSlotLegendary");
         this.iconFg = hSprite2;
         this.iconFg.set_visible(false);
         if (ctrlBg) {
@@ -556,20 +530,7 @@ class Skill extends h2d.Layers {
             return;
         }
         if (this.maxAmmoBox == null) {
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            var zzParent: h2d.Object = null;
-            if (zzParent != null) {
-                zzParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            var zzSmooth: Null<Bool> = null;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite");
             this.maxAmmoBox = hSprite;
             this.maxAmmoBox.alpha = 0.85;
             this.maxAmmoBox.colorize(0);
@@ -1300,32 +1261,7 @@ class Skill extends h2d.Layers {
         if (this.boxHL == null) {
             this.boxHL = UIBox.drawBoxOutline(0.0, 0.0, 0, 0, 16777215, null);
             super.addChildAt(this.boxHL, Skill.DP_HL);
-            var n: Null<Int> = 0;
-            var centerFactorX: Null<Float> = cast 0;
-            var centerFactorY: Null<Float> = cast 0;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
-            }
-            if (n == null) {
-                n = 0;
-            }
-            var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop", n);
-            var zzParent: h2d.Object = null;
-            if (zzParent != null) {
-                zzParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = cast(centerFactorX, Float);
-            pivot.centerFactorY = cast(centerFactorY, Float);
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            var zzSmooth: Null<Bool> = null;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
             this.gbHL = hSprite;
             super.addChildAt(this.gbHL, Skill.DP_BG);
             var gbHL2: HSprite = this.gbHL;

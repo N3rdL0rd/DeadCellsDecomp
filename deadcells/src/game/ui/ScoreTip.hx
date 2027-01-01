@@ -52,20 +52,7 @@ class ScoreTip extends Process {
                     default: "dailyRunBonus20";
                 };
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, t, 0);
-            var zzParent: h2d.Object = null;
-            if (zzParent != null) {
-                zzParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            var zzSmooth: Null<Bool> = null;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.gameElements.h_get(t);
             this.hs = hSprite;
             var hs2: HSprite = this.hs;
             var pixelScale: Float = this.get_pixelScale();

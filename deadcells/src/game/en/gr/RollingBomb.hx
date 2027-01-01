@@ -80,28 +80,7 @@ class RollingBomb extends en.Grenade {
         sprPivot.centerFactorY = 0.5;
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var smooth: Null<Bool> = null;
-        var object: h2d.Object = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, this.isFromHero ? "cannonballAllyLight" : "cannonballLight", 0, object);
-        if (object != null) {
-            object.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = centerFactorX;
-        pivot.centerFactorY = centerFactorY;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smooth != null) {
-            hSprite.smooth = smooth;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get(this.isFromHero ? "cannonballAllyLight" : "cannonballLight", 0.5, 0.5);
         this.reflectLight = hSprite;
         this._level.scroller.addChildAt(this.reflectLight, Const.DP_FOREGROUND);
         super.set_easeSpritePos(true);

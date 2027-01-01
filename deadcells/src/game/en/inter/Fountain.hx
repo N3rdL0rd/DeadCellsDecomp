@@ -71,31 +71,7 @@ class Fountain extends en.Interactive {
         } else {
             prevFrameCount = 0;
         }
-        var centerFactorX: Null<Float> = 0.238;
-        var centerFactorY: Null<Float> = 1.0;
-        var rtSpriteSmooth: Null<Bool> = null;
-        var rtSpriteParent: h2d.Object = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (prevFrameCount == null) {
-            prevFrameCount = 0;
-        }
-        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", prevFrameCount);
-        if (rtSpriteParent != null) {
-            rtSpriteParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSpriteSmooth != null) {
-            hSprite.smooth = rtSpriteSmooth;
-        }
+        var hSprite: HSprite = assetsFx2.h_get("fxAlambic", prevFrameCount, 0.238, 1.0);
         this.liquidFX = hSprite;
         this._level.scroller.addChildAt(this.liquidFX, Const.DP_ROOM_BACK);
         var liquidFX2: HSprite = this.liquidFX;

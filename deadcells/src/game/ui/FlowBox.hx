@@ -58,20 +58,7 @@ class FlowBox extends h2d.Flow {
     public static function createBoxValidation(p: h2d.Object, padH: Float = 0.0, padV: Float = 0.0, withBlackBG: Bool = false, logo: Null<Bool> = false): FlowBox {
         var fb: FlowBox = new FlowBox(p);
         if (withBlackBG) {
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            var zzParent: h2d.Object = null;
-            if (zzParent != null) {
-                zzParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            var zzSmooth: Null<Bool> = null;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("walterWhite");
             fb.blackBG = hSprite;
             fb.blackBG.colorize(0);
             fb.addChild(fb.blackBG);

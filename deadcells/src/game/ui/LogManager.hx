@@ -824,28 +824,7 @@ class LogManager extends Process {
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
         var zzSmooth5: Null<Bool> = null;
-        var zzSmooth4: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", n, null);
-        if (fb != null) {
-            fb.addChild(box);
-        }
-        var boxPivot: SpritePivot = box.pivot;
-        boxPivot.centerFactorX = cast(centerFactorX, Float);
-        boxPivot.centerFactorY = cast(centerFactorY, Float);
-        boxPivot.usingFactor = true;
-        boxPivot.isUndefined = false;
-        if (zzSmooth4 != null) {
-            box.smooth = zzSmooth4;
-        }
+        var box: HSprite = Assets.ui.h_get("boxEventBig", n, centerFactorX, centerFactorY, fb);
         fb.getProperties(box).set_isAbsolute(true);
         var bmp: h2d.Bitmap = new h2d.Bitmap(icon, fb);
         var outline: HSprite = new HSprite(Assets.ui, "boxAchievement", 0, null);
