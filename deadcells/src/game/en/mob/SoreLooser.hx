@@ -164,7 +164,7 @@ class SoreLooser extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast this._level.entitiesByClass.get(8735) : Array<en.mob.SoreLooser>)) {
+        for (item in this._level.getEntities(en.mob.SoreLooser)) {
             result.push(item);
         }
         return result;

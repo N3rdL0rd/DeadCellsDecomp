@@ -139,7 +139,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
     }
 
     public function destroyShop(): Void {
-        for (shopBooth in (cast this.parent._level.entitiesByClass.get(65409) : Array<en.inter.ShopBooth>)) {
+        for (shopBooth in this.parent._level.getEntities(en.inter.ShopBooth)) {
             var roomAt: Room;
             if (shopBooth._level == null) {
                 roomAt = null;
@@ -161,7 +161,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 this.parent._level.fx.shockwave((shopBooth.cx + shopBooth.xr) * 24.0, (shopBooth.cy + shopBooth.yr) * 24.0 - shopBooth.hei * 0.5, 24.0);
             }
         }
-        for (shopReroll in (cast this.parent._level.entitiesByClass.get(32699) : Array<en.inter.ShopReroll>)) {
+        for (shopReroll in this.parent._level.getEntities(en.inter.ShopReroll)) {
             var roomAt3: Room;
             if (shopReroll._level == null) {
                 roomAt3 = null;
@@ -183,7 +183,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 this.parent._level.fx.shockwave((shopReroll.cx + shopReroll.xr) * 24.0, (shopReroll.cy + shopReroll.yr) * 24.0 - shopReroll.hei * 0.5, 24.0);
             }
         }
-        for (shopCategory in (cast this.parent._level.entitiesByClass.get(26073) : Array<en.inter.ShopCategory>)) {
+        for (shopCategory in this.parent._level.getEntities(en.inter.ShopCategory)) {
             var roomAt5: Room;
             if (shopCategory._level == null) {
                 roomAt5 = null;
@@ -205,7 +205,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 this.parent._level.fx.shockwave((shopCategory.cx + shopCategory.xr) * 24.0, (shopCategory.cy + shopCategory.yr) * 24.0 - shopCategory.hei * 0.5, 24.0);
             }
         }
-        for (shopCategory in (cast this.parent._level.entitiesByClass.get(56343) : Array<en.inter.OldShopCategory>)) {
+        for (shopCategory in this.parent._level.getEntities(en.inter.OldShopCategory)) {
             var roomAt7: Room;
             if (shopCategory._level == null) {
                 roomAt7 = null;

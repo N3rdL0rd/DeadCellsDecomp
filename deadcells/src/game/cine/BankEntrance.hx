@@ -8,9 +8,9 @@ class BankEntrance extends GameCinematic {
 
     public function new(hero: en.Hero, hasBanker: Bool, goldenSkin: Bool = false) {
         super();
-        this.walkTo = (cast pr.Game.ME.curLevel.entitiesByClass.get(37380) : Array<en.inter.npc.Banker>)[0];
+        this.walkTo = pr.Game.ME.curLevel.getEntities(en.inter.npc.Banker)[0];
         if (this.walkTo == null) {
-            this.walkTo = (cast pr.Game.ME.curLevel.entitiesByClass.get(35093) : Array<en.inter.BankDoorSign>)[0];
+            this.walkTo = pr.Game.ME.curLevel.getEntities(en.inter.BankDoorSign)[0];
         }
         if (this.walkTo == null) {
             this.destroyed = true;

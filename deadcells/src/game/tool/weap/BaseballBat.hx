@@ -1146,7 +1146,7 @@ class BaseballBat extends tool.Weapon {
                     Splatter.explosion(e);
                 }
                 this.owner._level.fx.radiusExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.legRadius, 4849664, 0.9);
-                for (mob in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+                for (mob in this.owner._level.getEntities(en.Mob)) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
                     var dist: Float;

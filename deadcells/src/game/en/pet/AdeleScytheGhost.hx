@@ -163,9 +163,9 @@ class AdeleScytheGhost extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         cd2.setF("lifeSpan", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
-        var length: Int = (cast this._level.entitiesByClass.get(62401) : Array<en.pet.AdeleScytheGhost>).length;
+        var length: Int = this._level.getEntities(en.pet.AdeleScytheGhost).length;
         if (length > 6) {
-            for (g in (cast this._level.entitiesByClass.get(62401) : Array<en.pet.AdeleScytheGhost>)) {
+            for (g in this._level.getEntities(en.pet.AdeleScytheGhost)) {
                 if (g != this && !g.destroyed && !this.cd.has("charging")) {
                     g.explode();
                     break;

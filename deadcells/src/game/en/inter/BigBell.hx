@@ -84,7 +84,7 @@ class BigBell extends en.Interactive {
         this._level.fx.bellSoundWave((this.cx + 0.5) * 24.0, (this.cy + 0.5) * 24.0, this.fxRadius, this.fxSpeed);
         if (fromHit) {
             var nextBellId: Int = 99;
-            var bells: Array<en.inter.BigBell> = cast this._level.entitiesByClass.get(55333);
+            var bells: Array<en.inter.BigBell> = this._level.getEntities(en.inter.BigBell);
             var e: en.inter.BigBell = null;
             for (e2 in bells) {
                 e = e2;

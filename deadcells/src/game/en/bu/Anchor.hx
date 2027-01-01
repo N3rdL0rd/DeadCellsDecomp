@@ -71,7 +71,7 @@ class Anchor extends en.Bullet {
     public override function onTouchGround(): Void {
         this.onBlock = (byEnt) -> {};
         var any: Bool = false;
-        for (e in (cast this._level.entitiesByClass.get(22099) : Array<en.inter.BreakableOneWay>)) {
+        for (e in this._level.getEntities(en.inter.BreakableOneWay)) {
             if (e.cy == this.cy + 1 && e.cx <= this.cx && e.cx + e.cwid >= this.cx) {
                 any = true;
                 e.kill();

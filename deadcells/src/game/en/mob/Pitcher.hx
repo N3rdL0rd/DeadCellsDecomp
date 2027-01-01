@@ -107,7 +107,7 @@ class Pitcher extends en.Mob {
 
     public function getSpikedSatyrNearby(pt: tool.CPoint): en.mob.SpikedSatyr {
         var satyrs: Array<en.mob.SpikedSatyr> = ([] : Array<en.mob.SpikedSatyr>);
-        for (item in (cast this._level.entitiesByClass.get(8361) : Array<en.mob.SpikedSatyr>)) {
+        for (item in this._level.getEntities(en.mob.SpikedSatyr)) {
             var flag: Bool;
             if (item.life > 0) {
                 var targetCellX: Float;
@@ -161,7 +161,7 @@ class Pitcher extends en.Mob {
         var hasPlant: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
         var levelMap: LevelMap;
         var plants: Array<en.ltrap.CarnivorousPlant> = ([] : Array<en.ltrap.CarnivorousPlant>);
-        for (item in (cast this._level.entitiesByClass.get(4550) : Array<en.ltrap.CarnivorousPlant>)) {
+        for (item in this._level.getEntities(en.ltrap.CarnivorousPlant)) {
             if (item.cx == pt.cx && item.cy >= pt.cy) {
                 var cy2: Int = item.cy;
                 if (this._level == null) {
@@ -203,7 +203,7 @@ class Pitcher extends en.Mob {
     };
         var hasSpikerZone: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
         var pt2: tool.CPoint = new tool.CPoint(pt.cx, (this._level == null ? null : this._level.map).getGroundY(pt.cx, pt.cy));
-        for (spiker in (cast this._level.entitiesByClass.get(43653) : Array<en.mob.Spiker>)) {
+        for (spiker in this._level.getEntities(en.mob.Spiker)) {
             if (spiker.willSpikeAtPoint(pt2)) {
                 return true;
             }
@@ -474,7 +474,7 @@ class Pitcher extends en.Mob {
         if (value9) {
             return false;
         }
-        for (hardy in (cast this._level.entitiesByClass.get(55332) : Array<en.mob.ThrowableMushroom>)) {
+        for (hardy in this._level.getEntities(en.mob.ThrowableMushroom)) {
             if (hardy.get_pf() == this.get_pf()) {
                 return true;
             }
@@ -484,7 +484,7 @@ class Pitcher extends en.Mob {
         this.grabHardyAtk.dynOnChargeStart = function() {
         var flag: Bool;
         var targetX: Float;
-        var dHardy = new tool.DecisionHelper<en.mob.ThrowableMushroom>((cast this._level.entitiesByClass.get(55332) : Array<en.mob.ThrowableMushroom>));
+        var dHardy = new tool.DecisionHelper<en.mob.ThrowableMushroom>(this._level.getEntities(en.mob.ThrowableMushroom));
         for (i in 0...dHardy.elementsCount) {
             if (!dHardy.all[i].out) {
                 var item2: en.mob.ThrowableMushroom = dHardy.all[i].item;
@@ -503,7 +503,7 @@ class Pitcher extends en.Mob {
         }
         for (i3 in 0...dHardy.elementsCount) {
             if (!dHardy.all[i3].out && (function(hardy: en.mob.ThrowableMushroom): Bool {
-        for (otherLaurel in (cast this._level.entitiesByClass.get(33887) : Array<en.mob.Pitcher>)) {
+        for (otherLaurel in this._level.getEntities(en.mob.Pitcher)) {
             if (otherLaurel != this && otherLaurel.tHardy == hardy) {
                 return true;
             }

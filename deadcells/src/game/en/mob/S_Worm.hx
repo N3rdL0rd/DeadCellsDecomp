@@ -194,7 +194,7 @@ class S_Worm extends en.Mob {
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        for (e in (cast this._level.entitiesByClass.get(29468) : Array<en.mob.S_Worm>)) {
+        for (e in this._level.getEntities(en.mob.S_Worm)) {
             if (e != this) {
                 if (e == null) {
                     dist = 99999.0;

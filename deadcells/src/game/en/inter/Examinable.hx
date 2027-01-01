@@ -516,7 +516,7 @@ class Examinable extends en.Interactive {
     }
 
     public function closeAllTexts(): Void {
-        for (e in (cast this._level.entitiesByClass.get(6498) : Array<en.inter.Examinable>)) {
+        for (e in this._level.getEntities(en.inter.Examinable)) {
             e.closeSay();
         }
     }
@@ -563,7 +563,7 @@ class Examinable extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.has("autoUse")) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var level2: pr.Level;
                 level2 = this._level;
                 var flag: Bool;

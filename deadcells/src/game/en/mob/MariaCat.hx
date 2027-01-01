@@ -47,7 +47,7 @@ class MariaCat extends en.Mob {
     public override function init(): Void {
         super.init();
         this.lastJumpPos = new tool.CPoint(0, 0);
-        for (m in (cast this._level.entitiesByClass.get(19054) : Array<en.inter.npc.Maria>)) {
+        for (m in this._level.getEntities(en.inter.npc.Maria)) {
             this.maria = m;
         }
         this.positionDecisionHelper = new tool.DecisionHelper((cast new hl.types.ArrayObj() : Array<Dynamic>));
@@ -227,7 +227,7 @@ class MariaCat extends en.Mob {
             });
         }
         if (this.maria == null) {
-            for (m in (cast this._level.entitiesByClass.get(19054) : Array<en.inter.npc.Maria>)) {
+            for (m in this._level.getEntities(en.inter.npc.Maria)) {
                 this.maria = m;
             }
         }

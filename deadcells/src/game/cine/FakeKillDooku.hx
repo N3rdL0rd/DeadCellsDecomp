@@ -364,7 +364,7 @@ class FakeKillDooku extends GameCinematic {
         spawnTheBeast.init();
         var spawnCine: Pkg_cine_FakeKillDooku_SpawnTheBeast = spawnTheBeast;
         if (manager != null) {
-            for (e in (cast hero._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in hero._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
             var skipCine: Bool = false;

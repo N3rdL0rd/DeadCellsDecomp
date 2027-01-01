@@ -1328,7 +1328,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.teleJump.chooseDestination = this.getSpotPosition;
         this.teleJump.listAlikes = function(): Array<Entity> {
             var result: Array<Entity> = ([] : Array<Entity>);
-            for (item in (cast this._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)) {
+            for (item in this._level.getEntities(en.mob.AmazonTactic)) {
                 result.push(item);
             }
             return result;
@@ -2447,7 +2447,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 hasMarker = true;
             }
         if (hasMarker) {
-            var arPulley: Array<en.ltrap.Pulley> = cast this._level.entitiesByClass.get(29422);
+            var arPulley: Array<en.ltrap.Pulley> = this._level.getEntities(en.ltrap.Pulley);
             var selectedClosePulley: en.ltrap.Pulley = null;
             var selectedClosePulleyMinDist: Float = 0.0;
             var selectedHighPulley: en.ltrap.Pulley = null;
@@ -2570,7 +2570,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 hasMarker2 = true;
             }
         if (hasMarker2) {
-            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast this._level.entitiesByClass.get(51275);
+            var arBarrel: Array<en.inter.ExplosiveBarrel> = this._level.getEntities(en.inter.ExplosiveBarrel);
             var selectedCloseBarrel: en.inter.ExplosiveBarrel = null;
             var selectedCloseBarrelMinDist: Float = 0.0;
             var selectedHighBarrel: en.inter.ExplosiveBarrel = null;

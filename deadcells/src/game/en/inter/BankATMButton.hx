@@ -65,7 +65,7 @@ class BankATMButton extends en.Interactive {
             }
             if (flag) {
                 var banker: en.inter.npc.Banker;
-                banker = (cast this._level.entitiesByClass.get(37380) : Array<en.inter.npc.Banker>)[0];
+                banker = this._level.getEntities(en.inter.npc.Banker)[0];
                 if (banker != null) {
                     new BankAtm(by, banker, this);
                     return;
@@ -188,7 +188,7 @@ class BankATMButton extends en.Interactive {
     }
 
     public function reduceUseLeft(): Void {
-        for (atm in (cast this._level.entitiesByClass.get(1036) : Array<en.inter.BankATMButton>)) {
+        for (atm in this._level.getEntities(en.inter.BankATMButton)) {
             atm.useLeft--;
         }
     }

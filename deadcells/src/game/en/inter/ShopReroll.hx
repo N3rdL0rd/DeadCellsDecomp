@@ -524,7 +524,7 @@ class ShopReroll extends en.Interactive {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
         var e: en.inter.ShopBooth;
         var e: en.inter.ShopBooth;
-        for (e2 in (cast this._level.entitiesByClass.get(65409) : Array<en.inter.ShopBooth>)) {
+        for (e2 in this._level.getEntities(en.inter.ShopBooth)) {
             e = e2;
             var n3: Int;
             if (e._level == null) {

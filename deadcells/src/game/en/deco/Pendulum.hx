@@ -160,7 +160,7 @@ class Pendulum extends en.Deco {
             this.initTingle(dir, true);
         }
         if (!this.isTingling) {
-            for (e in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in this._level.getEntities(en.Bullet)) {
                 var distSq: Float;
                 if (e == null) {
                     distSq = 99999.0;

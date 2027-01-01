@@ -1517,7 +1517,7 @@ class Enforcer extends en.Mob {
     }
 
     public function isArrowIncoming(): Bool {
-        for (b in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (b in this._level.getEntities(en.Bullet)) {
             var dir: Int;
             dir = this.dir;
             var dir3: Int = (b == null ? this.dir : ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -1548,7 +1548,7 @@ class Enforcer extends en.Mob {
     }
 
     public function isBarrelIncoming(): Bool {
-        for (b in (cast this._level.entitiesByClass.get(51275) : Array<en.inter.ExplosiveBarrel>)) {
+        for (b in this._level.getEntities(en.inter.ExplosiveBarrel)) {
             var dir: Int;
             dir = this.dir;
             var dir3: Int = (b == null ? this.dir : ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));

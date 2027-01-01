@@ -286,7 +286,7 @@ class LavaGiant extends en.LevelTrap {
         super.cancelVelocities();
         super.fixedUpdate();
         if (!this.isOutOfGame) {
-            for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+            for (e in this._level.getEntities(Entity)) {
                 if (e != this && e.life > 0 && !e.destroyed && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower))) {
                     var overflowHei: Float;
                     overflowHei = this.overflowTarget * this.overflowCoeff;

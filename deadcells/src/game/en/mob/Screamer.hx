@@ -290,7 +290,7 @@ class Screamer extends en.Mob {
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_shout, this, null, null, null);
             this._level.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
             var n7: Int = 0;
-            for (n in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (n in this._level.getEntities(en.Mob)) {
                 if (n.life > 0 && !n.destroyed && n.get_pf() == this.get_pf()) {
                     n7++;
                 }

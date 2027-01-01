@@ -429,7 +429,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     };
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast this._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)) {
+        for (item in this._level.getEntities(en.mob.AmazonSurvival)) {
             result.push(item);
         }
         return result;

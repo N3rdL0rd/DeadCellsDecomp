@@ -450,7 +450,7 @@ class Lava extends en.LevelTrap {
         super.cancelVelocities();
         super.fixedUpdate();
         if (!this.isOutOfGame) {
-            for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+            for (e in this._level.getEntities(Entity)) {
                 if (e != this && e.life > 0 && !e.destroyed) {
                     if (e.affects[73].length > 0 || e.cx < this.cx || e.cx >= this.cx + this.cwid || e.cy < this.cy || e.cy >= this.cy + this.chei) {
                         continue;
@@ -463,7 +463,7 @@ class Lava extends en.LevelTrap {
                         a.addTag(7);
                         a.addTag(9);
                         if (e2.cd.has("imAChickenNow")) {
-                            pollo = (cast this._level.entitiesByClass.get(40423) : Array<pow.PolloPower>)[0];
+                            pollo = this._level.getEntities(pow.PolloPower)[0];
                             if (pollo != null) {
                                 tool.atk.AttackUtils.hit(a, pollo);
                             }

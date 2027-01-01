@@ -158,7 +158,7 @@ class Tombstone extends tool.Weapon {
 
     public function checkMobStatus(): Void {
         var targetedMobs: Array<en.Mob> = ([] : Array<en.Mob>);
-        for (tombstone in (cast this.owner._level.entitiesByClass.get(16736) : Array<en.TombstoneEntity>)) {
+        for (tombstone in this.owner._level.getEntities(en.TombstoneEntity)) {
             tombstone.addTargetedMobs(targetedMobs);
         }
         var owner: en.Hero = this.owner;

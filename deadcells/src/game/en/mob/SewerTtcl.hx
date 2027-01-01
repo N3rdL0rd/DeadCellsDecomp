@@ -290,7 +290,7 @@ class SewerTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var sewerTtcls: Array<en.mob.SewerTtcl> = cast this._level.entitiesByClass.get(42996);
+        var sewerTtcls: Array<en.mob.SewerTtcl> = this._level.getEntities(en.mob.SewerTtcl);
         for (ttcl in sewerTtcls) {
             if (ttcl.isSweepingAttk) {
                 return false;

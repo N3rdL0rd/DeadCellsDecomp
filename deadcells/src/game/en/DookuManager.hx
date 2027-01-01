@@ -72,7 +72,7 @@ class DookuManager extends Entity {
     }
 
     public override function postCreate(): Void {
-        this.dookuBeast = (cast this._level.entitiesByClass.get(34100) : Array<en.mob.boss.DookuBeast>)[0];
+        this.dookuBeast = this._level.getEntities(en.mob.boss.DookuBeast)[0];
     }
 
     public override function postDeserialize(): Void {

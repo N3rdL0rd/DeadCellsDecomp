@@ -746,7 +746,7 @@ class ClusterGrenader extends en.Mob {
                 }
             }
         }
-        for (e2 in (cast this._level.entitiesByClass.get(22099) : Array<en.inter.BreakableOneWay>)) {
+        for (e2 in this._level.getEntities(en.inter.BreakableOneWay)) {
             var dist: Float;
             if (e2 == null) {
                 dist = 99999.0;

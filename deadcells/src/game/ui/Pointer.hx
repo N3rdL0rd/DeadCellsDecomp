@@ -119,11 +119,11 @@ class Pointer extends Process {
     }
 
     public function getPlayerEntity(): Entity {
-        if ((cast this.e._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0) {
-            return (cast this.e._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+        if (this.e._level.getEntities(en.Homunculus).length > 0) {
+            return this.e._level.getEntities(en.Homunculus)[0];
         }
-        if ((cast this.e._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0) {
-            return (cast this.e._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+        if (this.e._level.getEntities(en.Homunculus).length > 0) {
+            return this.e._level.getEntities(en.Homunculus)[0];
         }
         return this.e._level.game.hero;
     }

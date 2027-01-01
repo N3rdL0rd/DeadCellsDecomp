@@ -50,7 +50,7 @@ class DookuBFireBall extends en.Bullet {
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
-        for (e in (cast this._level.entitiesByClass.get(35390) : Array<en.inter.FloatingPlatform>)) {
+        for (e in this._level.getEntities(en.inter.FloatingPlatform)) {
             if (e.cy + e.offsetY == this.cy && this.cx >= e.cx + e.offsetX && e.cx + e.offsetX + e.cwid >= this.cx) {
                 e.addForce(this.speed);
             }

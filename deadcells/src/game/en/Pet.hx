@@ -13,7 +13,7 @@ class Pet extends Entity {
         if (e.life <= 0 || e.destroyed) {
             return null;
         }
-        var pets: Array<en.Pet> = cast e._level.entitiesByClass.get(48197);
+        var pets: Array<en.Pet> = e._level.getEntities(en.Pet);
         for (se in pets) {
             if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
                 return se;
@@ -53,7 +53,7 @@ class Pet extends Entity {
         this.petIdx = 0;
         var i2: Int = 0;
         var e: en.Pet = null;
-        for (e2 in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
+        for (e2 in this._level.getEntities(en.Pet)) {
             e = e2;
             if (e.life > 0 && !e.destroyed) {
                 var i1_2: Int;
@@ -62,7 +62,7 @@ class Pet extends Entity {
                 e.petIdx = i1_2;
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
+        for (e in this._level.getEntities(en.Pet)) {
             if (e != this && e.life > 0 && !e.destroyed && e.parent == this.parent && e.item.permanentId == this.item.permanentId) {
                 e.destroy();
             }
@@ -77,7 +77,7 @@ class Pet extends Entity {
     public override function init(): Void {
         super.init();
         this.delayer.addS(null, function() {
-        if ((cast this._level.entitiesByClass.get(48197) : Array<en.Pet>).length + (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>).length >= 2) {
+        if (this._level.getEntities(en.Pet).length + this._level.getEntities(en.pet.PetMob).length >= 2) {
             Achievements.setAchievement(EAchievement.FEAT_TWO_PETS);
         }
     }, 0.5);

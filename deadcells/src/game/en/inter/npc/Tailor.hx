@@ -67,9 +67,9 @@ class Tailor extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var hero: en.Hero = by;
-        var skinner: Skinner = (cast this._level.entitiesByClass.get(29558) : Array<en.inter.Skinner>)[0];
+        var skinner: Skinner = this._level.getEntities(en.inter.Skinner)[0];
         if (this.progress == 0) {
-            for (fe in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+            for (fe in this._level.getEntities(en.FocusEntity)) {
                 var roomAt=fe._level==null?null:(fe._level==null?null:fe._level.map).getRoomAt(fe.cx,fe.cy);var roomAt2=skinner._level==null?null:(skinner._level==null?null:skinner._level.map).getRoomAt(skinner.cx,skinner.cy);
                 if (roomAt == roomAt2) {
                     fe.isActive = false;
@@ -199,8 +199,8 @@ class Tailor extends en.inter.Npc {
         var str: String;
         var user: User;
         var user2: User;
-        var skinner: Skinner = (cast this._level.entitiesByClass.get(29558) : Array<en.inter.Skinner>)[0];
-        for (fe in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+        var skinner: Skinner = this._level.getEntities(en.inter.Skinner)[0];
+        for (fe in this._level.getEntities(en.FocusEntity)) {
             var roomAt2: Room;
             if (fe._level == null) {
                 roomAt2 = null;

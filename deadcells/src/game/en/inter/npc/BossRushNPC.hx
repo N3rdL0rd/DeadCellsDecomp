@@ -74,7 +74,7 @@ class BossRushNPC extends en.inter.Npc {
 
     public override function canBeActivated(by: en.Hero): Bool {
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
-            var chestL: Array<en.inter.BossRushChest> = cast this._level.entitiesByClass.get(28006);
+            var chestL: Array<en.inter.BossRushChest> = this._level.getEntities(en.inter.BossRushChest);
             if (chestL.length > 0 && !chestL[0].isOpen) {
                 return false;
             }

@@ -13,7 +13,7 @@ class BackBlink extends Power {
         var e: en.Mob;
         var kindId: String;
         var distance: Float;
-        for (e2 in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e2 in this.owner._level.getEntities(en.Mob)) {
             e = e2;
             var owner3: Entity;
             owner3 = this.owner;

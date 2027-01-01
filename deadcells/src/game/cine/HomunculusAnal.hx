@@ -590,7 +590,7 @@ class HomunculusAnal extends GameCinematic {
         if (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.numBossCells != -1) {
             return;
         }
-        var switchBR: en.inter.SwitchBossRune = (cast pr.Game.ME.curLevel.entitiesByClass.get(11020) : Array<en.inter.SwitchBossRune>)[0];
+        var switchBR: en.inter.SwitchBossRune = pr.Game.ME.curLevel.getEntities(en.inter.SwitchBossRune)[0];
         switchBR.hasBossRune = true;
     }
 

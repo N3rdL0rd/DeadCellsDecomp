@@ -134,7 +134,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var levelMap2: LevelMap;
         if (this.cd.has("explode")) {
             pts = ([] : Array<{ var x: Int; var y: Int; }>);
-            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (e in this._level.getEntities(en.Mob)) {
                 if (e._team != this.parent._team && e.get_pf() != null) {
                     if (e == null) {
                         dist = 99999.0;
@@ -187,7 +187,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     result = 0.0;
                 } else {
                     var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-                    for (item in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+                    for (item in this._level.getEntities(en.Mob)) {
                         if (item.get_pf() == platformGrid) {
                             mobs.push(item);
                         }
@@ -1296,7 +1296,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public function triggerSacrifice(): Void {
         var kindId: String;
         var flag: Bool;
-        for (e in (cast this._level.entitiesByClass.get(38784) : Array<en.inter.npc.TickPriest>)) {
+        for (e in this._level.getEntities(en.inter.npc.TickPriest)) {
             e.reactToSacrifice();
         }
         var hero: en.Hero = (cast this.parent : en.Hero);

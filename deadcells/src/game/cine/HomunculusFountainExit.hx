@@ -14,11 +14,11 @@ class HomunculusFountainExit extends GameCinematic {
 
     public function new() {
         super();
-        var fountain: en.inter.HomonFountain = (cast pr.Game.ME.curLevel.entitiesByClass.get(37908) : Array<en.inter.HomonFountain>)[0];
+        var fountain: en.inter.HomonFountain = pr.Game.ME.curLevel.getEntities(en.inter.HomonFountain)[0];
         if (fountain == null) {
             throw "Fountain not found!";
         }
-        this.hom = (cast pr.Game.ME.curLevel.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+        this.hom = pr.Game.ME.curLevel.getEntities(en.Homunculus)[0];
         if (this.hom == null) {
             throw "Homunculus not found!";
         }

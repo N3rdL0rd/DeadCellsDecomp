@@ -43,7 +43,7 @@ class AxeStatue extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        for (zDoor in (cast this._level.entitiesByClass.get(48490) : Array<en.inter.zdoor.TumulusAntichamberZDoor>)) {
+        for (zDoor in this._level.getEntities(en.inter.zdoor.TumulusAntichamberZDoor)) {
             var roomAt: Room;
             if (this._level == null) {
                 roomAt = null;

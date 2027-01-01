@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 package pr;
 
+import haxe.macro.Expr;
+#if macro
+import haxe.macro.Context;
+import haxe.macro.TypeTools;
+#else
 import cine.EnterDeathArena;
 import cine.HomunculusAnal;
 import cine.UnlockBRDoor;
@@ -94,8 +99,11 @@ import shader.NormalMap;
 import steam.Api;
 import ui.Process as Pkg_ui_Process;
 import ui.hud.MiniMap;
+#end
 
-@entitiesByClassUsed(40423, 26113, 63942, 35936, 43084, 62401, 40893, 6950, 14796, 6565, 40219, 17578, 40487, 53828, 50208, 65130, 34100, 35699, 24919, 31357, 13045, 28900, 40139, 17725, 55332, 36422, 43653, 8361, 13170, 8735, 8914, 15555, 42996, 60101, 53100, 29468, 43454, 59993, 39194, 23316, 33887, 11511, 47958, 35982, 16616, 13726, 64573, 46303, 31246, 62075, 35335, 57687, 12691, 47246, 7928, 44161, 25270, 34558, 14634, 33982, 36676, 18300, 12619, 34212, 41524, 20797, 52880, 17814, 38651, 31269, 56619, 38199, 4391, 22462, 16132, 19444, 29422, 5471, 4550, 58390, 60887, 60619, 48490, 59846, 50608, 63310, 38784, 21542, 8961, 24790, 40569, 47065, 19054, 54831, 40602, 37380, 51661, 60421, 32011, 29730, 20446, 24519, 44218, 64804, 13827, 19859, 12534, 63440, 64105, 30847, 28307, 9227, 54511, 3929, 35915, 35400, 34542, 5789, 33156, 18328, 51492, 7136, 56485, 1386, 11020, 46206, 29558, 32699, 26073, 65409, 55878, 48324, 3848, 23651, 63211, 4310, 35861, 45184, 43511, 31900, 56343, 151, 52764, 43886, 14369, 46930, 21201, 56468, 37908, 60264, 56837, 9440, 47407, 35390, 776, 51275, 6498, 53571, 63654, 30924, 24137, 47871, 9101, 53044, 27191, 53248, 22099, 32866, 28006, 55333, 35093, 1036, 10295, 51765, 27854, 21430, 42100, 44356, 63924, 31092, 54953, 36249, 33199, 8566, 23410, 12895, 23388, 37167, 14325, 3370, 940, 39940, 41031, 44837, 58953, 56728, 584, 16736, 39158, 52045, 6106, 48197, 25094, 11059, 32068, 37352, 35645, 41441, 47977, 17969, 60929, 45246, 27931, 8781, 40955, 15413, 23126, 19478, 51893, 36999, 31366, 62480, 1428, 26020, 30318, 38538) class Level extends Process implements hxbit.Serializable {
+@entitiesByClassUsed(40423, 26113, 63942, 35936, 43084, 62401, 40893, 6950, 14796, 6565, 40219, 17578, 40487, 53828, 50208, 65130, 34100, 35699, 24919, 31357, 13045, 28900, 40139, 17725, 55332, 36422, 43653, 8361, 13170, 8735, 8914, 15555, 42996, 60101, 53100, 29468, 43454, 59993, 39194, 23316, 33887, 11511, 47958, 35982, 16616, 13726, 64573, 46303, 31246, 62075, 35335, 57687, 12691, 47246, 7928, 44161, 25270, 34558, 14634, 33982, 36676, 18300, 12619, 34212, 41524, 20797, 52880, 17814, 38651, 31269, 56619, 38199, 4391, 22462, 16132, 19444, 29422, 5471, 4550, 58390, 60887, 60619, 48490, 59846, 50608, 63310, 38784, 21542, 8961, 24790, 40569, 47065, 19054, 54831, 40602, 37380, 51661, 60421, 32011, 29730, 20446, 24519, 44218, 64804, 13827, 19859, 12534, 63440, 64105, 30847, 28307, 9227, 54511, 3929, 35915, 35400, 34542, 5789, 33156, 18328, 51492, 7136, 56485, 1386, 11020, 46206, 29558, 32699, 26073, 65409, 55878, 48324, 3848, 23651, 63211, 4310, 35861, 45184, 43511, 31900, 56343, 151, 52764, 43886, 14369, 46930, 21201, 56468, 37908, 60264, 56837, 9440, 47407, 35390, 776, 51275, 6498, 53571, 63654, 30924, 24137, 47871, 9101, 53044, 27191, 53248, 22099, 32866, 28006, 55333, 35093, 1036, 10295, 51765, 27854, 21430, 42100, 44356, 63924, 31092, 54953, 36249, 33199, 8566, 23410, 12895, 23388, 37167, 14325, 3370, 940, 39940, 41031, 44837, 58953, 56728, 584, 16736, 39158, 52045, 6106, 48197, 25094, 11059, 32068, 37352, 35645, 41441, 47977, 17969, 60929, 45246, 27931, 8781, 40955, 15413, 23126, 19478, 51893, 36999, 31366, 62480, 1428, 26020, 30318, 38538)
+class Level #if !macro extends Process implements hxbit.Serializable #end {
+#if !macro
     public static var ENTITIES_CLIDS: Array<Int>;
     public static var cirColBufferMaxCount: Int = 1024;
 
@@ -281,7 +289,7 @@ import ui.hud.MiniMap;
                         }
                         return result;
                     });
-                    for (e in (cast this.entitiesByClass.get(55333) : Array<en.inter.BigBell>)) {
+                    for (e in this.getEntities(en.inter.BigBell)) {
                         dh.score(function(element3) {
                             var target: tool.CPoint = null;
                             var eCx: Null<Float> = (e.cx : Float);
@@ -490,12 +498,12 @@ import ui.hud.MiniMap;
         this.attachMoneyDoors();
         this.createLoreManagers();
         this.attachDeadCultistsInTumulus();
-        for (c in (cast this.entitiesByClass.get(5789) : Array<en.inter.TreasureChest>)) {
+        for (c in this.getEntities(en.inter.TreasureChest)) {
             if (!c.hasContent()) {
                 c.destroy();
             }
         }
-        for (c in (cast this.entitiesByClass.get(9101) : Array<en.inter.CursedChest>)) {
+        for (c in this.getEntities(en.inter.CursedChest)) {
             if (!c.hasContent()) {
                 c.destroy();
             }
@@ -657,7 +665,7 @@ import ui.hud.MiniMap;
                 if (pf.occupations != null && pf.occupations.exists(pf.left + posX - pf.left)) {
                     continue;
                 }
-                for (inter in (cast this.entitiesByClass.get(47977) : Array<en.Interactive>)) {
+                for (inter in this.getEntities(en.Interactive)) {
                     var value: Float;
                     value = (pf.left + posX) * 24;
                     var walkY: Float;
@@ -1423,7 +1431,7 @@ import ui.hud.MiniMap;
 
     public function initRender(): Void {
         this.lDisp.render();
-        var flasks: Array<en.deco.CellFlask> = cast this.entitiesByClass.get(8566);
+        var flasks: Array<en.deco.CellFlask> = this.getEntities(en.deco.CellFlask);
         flasks.sort((a, b) -> b.cy - a.cy);
         for (f in flasks) {
             f.ySort();
@@ -2001,7 +2009,7 @@ import ui.hud.MiniMap;
 
     public function afterBossRushEnd(failed: Bool): Void {
         if (!failed) {
-            var npc: en.inter.npc.BossRushNPC = (cast this.entitiesByClass.get(40602) : Array<en.inter.npc.BossRushNPC>)[0];
+            var npc: en.inter.npc.BossRushNPC = this.getEntities(en.inter.npc.BossRushNPC)[0];
             if (npc != null) {
                 this.game.hero.setPosPixel((npc.cx + npc.xr) * 24.0 - 96.0, (npc.cy + npc.yr) * 24.0 - npc.hei * 0.5);
                 this.viewport.jumpToTarget();
@@ -2131,7 +2139,7 @@ import ui.hud.MiniMap;
                 }
                 @:bypassAccessor boss.dir = -1;
                 var cm: en.inter.CureMachine;
-                cm = (cast this.entitiesByClass.get(53044) : Array<en.inter.CureMachine>)[0];
+                cm = this.getEntities(en.inter.CureMachine)[0];
                 this.boss.setPosCase(cm.cx - 8, cm.cy, null, null);
             }
         }
@@ -2333,7 +2341,7 @@ import ui.hud.MiniMap;
                                 if (alt != null) {
                                     (new en.inter.ItemDrop(this, cx, cy, alt, true, false)).init();
                                     var n2: Int = 0;
-                                    var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this.entitiesByClass.get(60264);
+                                    var hiddenTriggers: Array<en.inter.HiddenTrigger> = this.getEntities(en.inter.HiddenTrigger);
                                     while (true) {
                                         if (n2 >= hiddenTriggers.length) {
                                             break;
@@ -2365,7 +2373,7 @@ import ui.hud.MiniMap;
                                         this.game.user.story.counters.set(marker.customId,1);
                                         var lockedDoors: Array<en.inter.door.LockedDoor> = ([] : Array<en.inter.door.LockedDoor>);
                                         var n4: Int = 0;
-                                        var lockedDoors2: Array<en.inter.door.LockedDoor> = cast this.entitiesByClass.get(13827);
+                                        var lockedDoors2: Array<en.inter.door.LockedDoor> = this.getEntities(en.inter.door.LockedDoor);
                                         while (true) {
                                             if (n4 >= lockedDoors2.length) {
                                                 break;
@@ -2389,7 +2397,7 @@ import ui.hud.MiniMap;
                                     }}}}
                     case Chest(items, trapped):
                         var n6: Int = 0;
-                        var treasureChests: Array<en.inter.TreasureChest> = cast this.entitiesByClass.get(5789);
+                        var treasureChests: Array<en.inter.TreasureChest> = this.getEntities(en.inter.TreasureChest);
                         while (true) {
                             if (n6 >= treasureChests.length) {
                                 break;
@@ -2445,7 +2453,7 @@ import ui.hud.MiniMap;
                             }
                         }
                         var n11: Int = 0;
-                        var cursedChests: Array<en.inter.CursedChest> = cast this.entitiesByClass.get(9101);
+                        var cursedChests: Array<en.inter.CursedChest> = this.getEntities(en.inter.CursedChest);
                         while (true) {
                             if (n11 >= cursedChests.length) {
                                 break;
@@ -2486,7 +2494,7 @@ import ui.hud.MiniMap;
                             }
                         }
                         var n14: Int = 0;
-                        var twitchChests: Array<en.inter.TwitchChest> = cast this.entitiesByClass.get(34542);
+                        var twitchChests: Array<en.inter.TwitchChest> = this.getEntities(en.inter.TwitchChest);
                         while (true) {
                             if (n14 >= twitchChests.length) {
                                 break;
@@ -2536,7 +2544,7 @@ import ui.hud.MiniMap;
                         }
                     case Cells(n):
                         var n17: Int = 0;
-                        var cellShrines: Array<en.inter.CellShrine> = cast this.entitiesByClass.get(27191);
+                        var cellShrines: Array<en.inter.CellShrine> = this.getEntities(en.inter.CellShrine);
                         while (true) {
                             if (n17 >= cellShrines.length) {
                                 break;
@@ -3008,7 +3016,7 @@ import ui.hud.MiniMap;
     }
 
     public function closePortal(map: LevelMap): Void {
-        for (e in (cast this.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
+        for (e in this.getEntities(en.inter.Portal)) {
             if (e.destMap == map) {
                 e.close();
                 break;
@@ -3082,7 +3090,7 @@ import ui.hud.MiniMap;
             }
         }
         this.reparsePlatformPointsNeeded = ([] : Array<tool.CPoint>);
-        for (e in (cast this.entitiesByClass.get(38538) : Array<Entity>)) {
+        for (e in this.getEntities(Entity)) {
             e.onPlatformParse();
         }
     }
@@ -5501,7 +5509,7 @@ import ui.hud.MiniMap;
                                         var trainingDookuBeast: Bool = this.game.isTraining() && this.game.training.curBossKind == "DookuBeast";
                                         if(bossRushDookuBeast||trainingDookuBeast){
                                             this.delayer.addF(null, function() {
-                                                for (dookuManager in (cast this.entitiesByClass.get(23126) : Array<en.DookuManager>)) {
+                                                for (dookuManager in this.getEntities(en.DookuManager)) {
                                                     var cdTime:Float=0.0;        
                                                     dookuManager.cd.setF("dookuNextPhaseInstant", cdTime, false);}
                                             }, 1.0);
@@ -5944,7 +5952,7 @@ import ui.hud.MiniMap;
 
     public function adjustLavaBounds(): Void {
         var list: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = ([] : Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>);
-        for (item in (cast this.entitiesByClass.get(5471) : Array<en.ltrap.Lava>)) {
+        for (item in this.getEntities(en.ltrap.Lava)) {
             list.push({ e: item, rect: new tool.CRect(item.cx, item.cy, item.cwid, item.chei) });
         }
         var lavaRects: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = list;
@@ -6270,4 +6278,21 @@ import ui.hud.MiniMap;
                 return null;
         }
     }
+#end
+
+    /** The entities of one class, from `entitiesByClass`. **/
+    public macro function getEntities(ethis:Expr, cl:Expr):Expr {
+        var name = switch (Context.typeExpr(cl).expr) {
+            case TTypeExpr(TClassDecl(ref)): ref.toString();
+            default: Context.error("Expected an entity class", cl.pos);
+        }
+        // The class id hxbit gives the class, which keys the map.
+        var hash = 1;
+        for (i in 0...name.length)
+            hash = hash * 223 + StringTools.fastCodeAt(name, i);
+        var clid = 1 + (hash & 0x3FFFFFFF) % 65423;
+        var type = TypeTools.toComplexType(Context.getType(name));
+        return macro (cast $ethis.entitiesByClass.get($v{clid}) : Array<$type>);
+    }
 }
+

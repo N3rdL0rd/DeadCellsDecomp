@@ -35,9 +35,9 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
         this.hero = pr.Game.ME.hero;
         this.previousSkin = pr.Game.ME.user.heroSkin;
-        var throne: en.inter.Throne = (cast pr.Game.ME.curLevel.entitiesByClass.get(7136) : Array<en.inter.Throne>)[0];
+        var throne: en.inter.Throne = pr.Game.ME.curLevel.getEntities(en.inter.Throne)[0];
         throne.setEndingRTCState();
-        for (hotk in (cast pr.Game.ME.curLevel.entitiesByClass.get(50208) : Array<en.mob.boss.KingsHand>)) {
+        for (hotk in pr.Game.ME.curLevel.getEntities(en.mob.boss.KingsHand)) {
             hotk.destroy();
         }
         var kingSkin: en.KingSkin = new en.KingSkin(pr.Game.ME.curLevel, throne.cx, throne.cy);

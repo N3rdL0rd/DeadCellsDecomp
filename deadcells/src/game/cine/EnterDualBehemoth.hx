@@ -25,12 +25,12 @@ class EnterDualBehemoth extends GameCinematic {
         if (this.boss != null) {
             this.secondBoss = this.boss.bossRushModifiers.bossRushClone;
         }
-        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
+        var forceFields: Array<en.inter.ForceField> = hero._level.getEntities(en.inter.ForceField);
         hero.mainSkillsManager.cancelMainSkills(tool.mainSkills.Dodge);
         hero.cancelVelocities();
         hero.resetTpItems();
         if (this.boss != null && this.secondBoss != null) {
-            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in this.boss._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
@@ -253,7 +253,7 @@ class EnterDualBehemoth extends GameCinematic {
     }
 
     public function triggerEliteScoring(): Void {
-        for (es in (cast pr.Game.ME.curLevel.entitiesByClass.get(53571) : Array<en.inter.EliteShrine>)) {
+        for (es in pr.Game.ME.curLevel.getEntities(en.inter.EliteShrine)) {
             if (!es.used) {
                 es.trigger(pr.Game.ME.hero);
             }

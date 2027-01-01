@@ -1454,7 +1454,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function moveHauntedArmorsToAlcoves(): Void {
-        var hauntedArmors: Array<en.mob.HauntedArmor> = cast this.level.entitiesByClass.get(62075);
+        var hauntedArmors: Array<en.mob.HauntedArmor> = this.level.getEntities(en.mob.HauntedArmor);
         for (e in hauntedArmors) {
             var closestX: Float;
             closestX = (e.cx + e.xr) * 24.0;

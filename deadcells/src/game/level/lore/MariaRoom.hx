@@ -30,7 +30,7 @@ class MariaRoom extends LoreManager {
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
         if (id == "unlockCat") {
-            for (c in (cast this.level.entitiesByClass.get(64573) : Array<en.mob.MariaCat>)) {
+            for (c in this.level.getEntities(en.mob.MariaCat)) {
                 c.destroy();
             }
             var cat: HSprite = super.getSprite("maria_chair");
@@ -52,7 +52,7 @@ class MariaRoom extends LoreManager {
             h.onEquipedItemsChange(true);
             this.level.lAudio.playEvent(hxd.Res.sfx.inter.pick_active, null, null, null);
             h.activeSkillsManager.onActiveSkill(0, 0.0);
-            for (catEntity in (cast this.level.entitiesByClass.get(39194) : Array<en.mob.S_Cat>)) {
+            for (catEntity in this.level.getEntities(en.mob.S_Cat)) {
                 var catEntityCd: tool.Cooldown;
                 catEntityCd = catEntity.cd;
                 catEntityCd.setF("tpToHero", 0.5 * catEntity.cd.baseFps, false);

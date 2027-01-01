@@ -19,13 +19,13 @@ class EnterRoomDeathBoss extends GameCinematic {
         super();
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
-        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
-        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
+        var bossDoors: Array<en.inter.door.BossDoor> = hero._level.getEntities(en.inter.door.BossDoor);
+        var forceFields: Array<en.inter.ForceField> = hero._level.getEntities(en.inter.ForceField);
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
         if (boss != null) {
-            for (e in (cast boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in boss._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
             var fxDeath: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
@@ -273,7 +273,7 @@ class EnterRoomDeathBoss extends GameCinematic {
     }
 
     public function triggerEliteScoring(): Void {
-        for (es in (cast pr.Game.ME.curLevel.entitiesByClass.get(53571) : Array<en.inter.EliteShrine>)) {
+        for (es in pr.Game.ME.curLevel.getEntities(en.inter.EliteShrine)) {
             if (!es.used) {
                 es.trigger(pr.Game.ME.hero);
             }

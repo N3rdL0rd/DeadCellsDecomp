@@ -55,9 +55,9 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
     public function updateState(): Void {
         var flag: Bool;
         if (!this.isOpened) {
-            var length: Int = (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>).length;
+            var length: Int = this.lvl.getEntities(en.inter.button.ATSwitch).length;
             var atSwitches: Array<en.inter.button.ATSwitch> = ([] : Array<en.inter.button.ATSwitch>);
-            for (entitiesByCla in (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>)) {
+            for (entitiesByCla in this.lvl.getEntities(en.inter.button.ATSwitch)) {
                 if (entitiesByCla.isActivated()) {
                     atSwitches.push(entitiesByCla);
                 }
@@ -82,10 +82,10 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                 5500;
                 Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
             });
-            for (atd in (cast this.lvl.entitiesByClass.get(9227) : Array<en.inter.door.ATDoor>)) {
+            for (atd in this.lvl.getEntities(en.inter.door.ATDoor)) {
                 atd.toggle();
             }
-            for (atst in (cast this.lvl.entitiesByClass.get(51765) : Array<en.inter.ATStatue>)) {
+            for (atst in this.lvl.getEntities(en.inter.ATStatue)) {
                 if (atst.lMob.outOfStoneInstantly) {
                     atst.isReleased = true;
                     var atstCd: tool.Cooldown;

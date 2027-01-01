@@ -329,7 +329,7 @@ class BankEntrance extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = 99999.0;
-        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e in this._level.getEntities(en.Hero)) {
             var dist: Float;
             if (e == null) {
                 dist = 99999.0;

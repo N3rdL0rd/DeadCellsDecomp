@@ -244,7 +244,7 @@ class Demon extends en.Mob {
         var distSq: Float;
         var flag: Bool;
         var value3: Float;
-        for (e in (cast this._level.entitiesByClass.get(47246) : Array<en.mob.Demon>)) {
+        for (e in this._level.getEntities(en.mob.Demon)) {
             if (e != this && e.life > 0 && !e.destroyed) {
                 if (e == null) {
                     dist = 99999.0;
@@ -350,7 +350,7 @@ class Demon extends en.Mob {
         var distSq: Float;
         var flag: Bool;
         var value12: Float;
-        for (e in (cast this._level.entitiesByClass.get(47246) : Array<en.mob.Demon>)) {
+        for (e in this._level.getEntities(en.mob.Demon)) {
             if (e != this && e.life > 0 && !e.destroyed) {
                 if (e == null) {
                     dist = 99999.0;

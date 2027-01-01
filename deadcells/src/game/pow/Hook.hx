@@ -250,7 +250,7 @@ class Hook extends Power {
 
     public function listOfHookableEntities(): Array<en.Mob> {
         var self = this;
-        return [for (mob in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>))
+        return [for (mob in this.owner._level.getEntities(en.Mob))
             if (mob._team != (cast self.owner : en.Hero)._team) mob];
     }
 

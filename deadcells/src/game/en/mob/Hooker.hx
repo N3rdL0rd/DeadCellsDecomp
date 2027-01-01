@@ -284,7 +284,7 @@ class Hooker extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.diffLayer >= 1) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;

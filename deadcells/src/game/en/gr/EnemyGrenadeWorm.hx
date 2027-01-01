@@ -30,7 +30,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var existings: Int = 0;
         var e: en.mob.S_HeroWorm;
         var e: en.mob.S_HeroWorm = null;
-        for (e2 in (cast this._level.entitiesByClass.get(43454) : Array<en.mob.S_HeroWorm>)) {
+        for (e2 in this._level.getEntities(en.mob.S_HeroWorm)) {
             e = e2;
             if (e.parent == hero && e.cd.has("countered") && e.life > 0 && !e.destroyed) {
                 existings++;
@@ -38,7 +38,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         }
         var limit: Int = (item.getKindId() == "ParryShield" ? 6 : 3);
         while (limit - 3 < existings) {
-            for (e in (cast this._level.entitiesByClass.get(43454) : Array<en.mob.S_HeroWorm>)) {
+            for (e in this._level.getEntities(en.mob.S_HeroWorm)) {
                 if (e.parent == hero && e.cd.has("countered") && e.life > 0 && !e.destroyed) {
                     e.depop();
                     existings--;

@@ -88,7 +88,7 @@ class Decoy extends en.Mob {
         var item3: tool.InventItem = this.item;
         owner.setAffectS(48, cast(item3.getItemData().props.duration, Float));
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_dummy_pop, null, null, null);
-        for (e in (cast this._level.entitiesByClass.get(7928) : Array<en.mob.Decoy>)) {
+        for (e in this._level.getEntities(en.mob.Decoy)) {
             if (e != this) {
                 e.destroy();
             }

@@ -202,7 +202,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var isNeutral: Bool = axisValue == 0.0;
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = ((isNeutral ? 0.0 : this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float)));
-        for (e in (cast this.hero._level.entitiesByClass.get(63654) : Array<en.inter.Elevator>)) {
+        for (e in this.hero._level.getEntities(en.inter.Elevator)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
                 var hero4: en.Hero;
                 hero4 = this.hero;

@@ -153,11 +153,11 @@ class HeroDeathRespawn extends GameCinematic {
                 var entrance: en.inter.TrainingDoor;
                 switch (rTemplate) {
                     case "TrainingBossCorridor", "TrainingDojoBig", "TrainingDojoClassic", "TrainingDojoDoor", "TrainingDojoDuel", "TrainingDojoLong", "TrainingDojoTransition":
-                        zdoor = (cast this.hero._level.entitiesByClass.get(3929) : Array<en.inter.ZDoor>)[0];
+                        zdoor = this.hero._level.getEntities(en.inter.ZDoor)[0];
                         this.respawnCx = zdoor.cx;
                         this.respawnCy = zdoor.cy;
                     case "TrainingArmory", "TrainingEntrance":
-                        entrance = (cast this.hero._level.entitiesByClass.get(18328) : Array<en.inter.TrainingDoor>)[0];
+                        entrance = this.hero._level.getEntities(en.inter.TrainingDoor)[0];
                         this.respawnCx = entrance.cx;
                         this.respawnCy = entrance.cy;
                 }

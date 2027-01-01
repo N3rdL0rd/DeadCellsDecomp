@@ -355,7 +355,7 @@ class Stomper extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (levelMap3 in (cast this._level.entitiesByClass.get(36422) : Array<en.mob.Stomper>)) {
+        for (levelMap3 in this._level.getEntities(en.mob.Stomper)) {
             result.push(levelMap3);
         }
         return result;

@@ -1093,7 +1093,7 @@ class Hero extends Entity {
         super.onReload();
         super.set_sprAlpha(1.0);
         this.inventory.onReload();
-        var caltrops: Array<en.Caltrop> = cast this._level.entitiesByClass.get(62480);
+        var caltrops: Array<en.Caltrop> = this._level.getEntities(en.Caltrop);
         if (caltrops.length > 0) {
             var fn: ((Dynamic, Dynamic) -> Int) = ((c1: en.Caltrop, c2: en.Caltrop) -> c2.birth - c1.birth);
             caltrops.sort(fn);
@@ -1669,7 +1669,7 @@ class Hero extends Entity {
         if (on) {
             this.hasRepelling = false;
             this._level.game.hero.setAffectS(5, 99999.0);
-            for (mob in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (mob in this._level.getEntities(en.Mob)) {
                 mob.setAffectS(9, 99999.0);
             }
         } else {
@@ -1678,7 +1678,7 @@ class Hero extends Entity {
             this.hasRepelling = true;
             this._level.game.hero.removeAllAffects(5);
             this._level.game.hero.setAffectS(5, 0.3);
-            for (mob in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (mob in this._level.getEntities(en.Mob)) {
                 mob.removeAllAffects(9);
                 mob.setAffectS(9, 1.0);
             }
@@ -1699,7 +1699,7 @@ class Hero extends Entity {
             this.clearPets();
             this.disposeGfx();
             var bullets: Array<en.Bullet> = ([] : Array<en.Bullet>);
-            for (item in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (item in this._level.getEntities(en.Bullet)) {
                 if (item.parent == this) {
                     bullets.push(item);
                 }
@@ -1707,7 +1707,7 @@ class Hero extends Entity {
             for (b in bullets) {
                 b.destroy();
             }
-            for (a in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+            for (a in this._level.getEntities(en.loot.Ammo)) {
                 a.destroy();
             }
             var cc: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
@@ -1739,10 +1739,10 @@ class Hero extends Entity {
     }
 
     public function clearPets(): Void {
-        for (pet in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
+        for (pet in this._level.getEntities(en.Pet)) {
             pet.depop();
         }
-        for (pet in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
+        for (pet in this._level.getEntities(en.pet.PetMob)) {
             pet.depop();
         }
     }
@@ -3369,10 +3369,10 @@ class Hero extends Entity {
                             }
                             var kindId: String;
                             if (enumParam2 == "BankFloor1Keycard") {
-                                (cast this._level.entitiesByClass.get(28307) : Array<en.inter.door.BankNpcDoor>)[0].openAndUnlock();
+                                this._level.getEntities(en.inter.door.BankNpcDoor)[0].openAndUnlock();
                             }
                             var n2: Int = 0;
-                            var cardLockedDoors: Array<en.inter.door.CardLockedDoor> = cast this._level.entitiesByClass.get(63440);
+                            var cardLockedDoors: Array<en.inter.door.CardLockedDoor> = this._level.getEntities(en.inter.door.CardLockedDoor);
                             while (true) {
                                 if (n2 >= cardLockedDoors.length) {
                                     break;
@@ -3550,7 +3550,7 @@ class Hero extends Entity {
                                 this.hudUpdateKeyStock();
                                 var item = tool.InventItem.fromItem("TridentMapQuarter", null);
                                 var n3: Int = 0;
-                                var mobs: Array<en.Mob> = cast this._level.entitiesByClass.get(32068);
+                                var mobs: Array<en.Mob> = this._level.getEntities(en.Mob);
                                 while (true) {
                                     if (n3 >= mobs.length) {
                                         break;
@@ -4569,7 +4569,7 @@ class Hero extends Entity {
                     var kindId: String;
                     if (str == "LadderKey") {
                         var n7: Int = 0;
-                        var vineLadders: Array<en.inter.VineLadder> = cast this._level.entitiesByClass.get(35400);
+                        var vineLadders: Array<en.inter.VineLadder> = this._level.getEntities(en.inter.VineLadder);
                         while (true) {
                             if (n7 >= vineLadders.length) {
                                 break;
@@ -4622,7 +4622,7 @@ class Hero extends Entity {
                                 rt.minimapTracking();
                             }
                             var n9: Int = 0;
-                            var sewerCreatures: Array<en.inter.npc.SewerCreature> = cast this._level.entitiesByClass.get(24790);
+                            var sewerCreatures: Array<en.inter.npc.SewerCreature> = this._level.getEntities(en.inter.npc.SewerCreature);
                             while (true) {
                                 if (n9 >= sewerCreatures.length) {
                                     break;
@@ -4698,7 +4698,7 @@ class Hero extends Entity {
                                 var kindId2: String;
                                 if (kindId == "BreakableGroundKey") {
                                     var n10: Int = 0;
-                                    var breakableGrounds: Array<en.inter.BreakableGround> = cast this._level.entitiesByClass.get(32866);
+                                    var breakableGrounds: Array<en.inter.BreakableGround> = this._level.getEntities(en.inter.BreakableGround);
                                     while (true) {
                                         if (n10 >= breakableGrounds.length) {
                                             break;
@@ -5104,7 +5104,7 @@ class Hero extends Entity {
         var noDamageDuringBossBattle: Bool = cast(this.noDamageDuringBossBattle, Bool);
         if (noDamageDuringBossBattle) {
             this.noDamageDuringBossBattle = false;
-            for (boss in (cast this._level.entitiesByClass.get(44161) : Array<en.mob.Boss>)) {
+            for (boss in this._level.getEntities(en.mob.Boss)) {
                 boss.removeFlawlessLoots();
             }
         }
@@ -6926,7 +6926,7 @@ class Hero extends Entity {
 
     public function breakBreakableGround(x: Int, y: Int): Void {
         var any: Bool = false;
-        for (e in (cast this._level.entitiesByClass.get(32866) : Array<en.inter.BreakableGround>)) {
+        for (e in this._level.getEntities(en.inter.BreakableGround)) {
             if (e.cy == y + 1 && x >= e.cx && e.cx + e.cwid >= x) {
                 var user: User = (this._level == null ? null : this._level.game.user);
                 if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
@@ -6944,7 +6944,7 @@ class Hero extends Entity {
 
     public function pushFloatingPlatform(x: Int, y: Int, force: Float): Void {
         var fp: en.inter.FloatingPlatform = null;
-        for (e in (cast this._level.entitiesByClass.get(35390) : Array<en.inter.FloatingPlatform>)) {
+        for (e in this._level.getEntities(en.inter.FloatingPlatform)) {
             if (e.cy + e.offsetY == y + 1 && x >= e.cx + e.offsetX && e.cx + e.offsetX + e.cwid >= x) {
                 fp = e;
             }
@@ -7070,7 +7070,7 @@ class Hero extends Entity {
     }
 
     public function getBestRespawnPointAfterFatalFall(debug: Bool): tool.CPoint {
-        var floatingPlatforms: Array<en.inter.DookuBreakableFloor> = cast this._level.entitiesByClass.get(24137);
+        var floatingPlatforms: Array<en.inter.DookuBreakableFloor> = this._level.getEntities(en.inter.DookuBreakableFloor);
         if (floatingPlatforms.length > 0) {
             var canBeRespawnedOn: Bool = false;
             for (pf in floatingPlatforms) {
@@ -7745,7 +7745,7 @@ class Hero extends Entity {
     }
 
     public function tryToShieldRepelGrenades(): Void {
-        for (e in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (e in this._level.getEntities(en.Grenade)) {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
                 var flag: Bool;
                 if (e._level != null) {
@@ -7807,7 +7807,7 @@ class Hero extends Entity {
     public function tryToKickGrenades(a: tool.Area, item: tool.InventItem, repel: Float, tier: Int, shield: tool.weap.BaseShield, onRepel: (Void -> Void)): Void {
         var flag: Bool;
         var hasRepelled: Bool = false;
-        for (e in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (e in this._level.getEntities(en.Grenade)) {
             if (e.parent != null && e.life > 0 && !e.destroyed && !Std.is(e.parent, en.Hero)) {
                 var flag2: Bool;
                 if (e.life > 0 && !e.destroyed) {
@@ -9050,7 +9050,7 @@ class Hero extends Entity {
             this.setAffectS(114, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps * cast(inf.props.coolDown, Float), super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         if (i.hasAffix("AmmoBackOnUse")) {
-            for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+            for (ammo in this._level.getEntities(en.loot.Ammo)) {
                 ammo.fallFromEntity(false);
             }
         }
@@ -14472,12 +14472,12 @@ class Hero extends Entity {
         if (this._level == null) {
             return;
         }
-        for (e in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
+        for (e in this._level.getEntities(en.Pet)) {
             if (e.life > 0 && !e.destroyed) {
                 e.onHeroTeleport();
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
+        for (e in this._level.getEntities(en.pet.PetMob)) {
             if (e.life > 0 && !e.destroyed) {
                 e.onHeroTeleport();
             }
@@ -15559,7 +15559,7 @@ class Hero extends Entity {
             atk.addTag(14);
             atk.breachBonus = -1.0;
             atk.dmgType = DamageType.Bleed;
-            for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+            for (ammo in this._level.getEntities(en.loot.Ammo)) {
                 if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                     tool.atk.AttackUtils.hit(atk, ammo.snappedEnt);
                     var atkDmgMultiplier: Float = atk.dmgMultiplier;

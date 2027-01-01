@@ -273,7 +273,7 @@ class KunaiMaster extends en.Mob {
             loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         this._level.fx.chargeStarFree(this.get_shootX() - this.dir * 24, this.get_shootY(), inf.charge, 16580608);
-        for (e in (cast this._level.entitiesByClass.get(46303) : Array<en.mob.KunaiMaster>)) {
+        for (e in this._level.getEntities(en.mob.KunaiMaster)) {
             if (e.life > 0 && !e.destroyed && e != this) {
                 e.cd.setF("alliesShootLock", cast(inf.props.lock, Float) * e.cd.baseFps, false);
             }

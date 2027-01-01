@@ -89,7 +89,7 @@ class CeilTurret extends en.active.Turret {
                 dh.all[i3].out = true;
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(56728) : Array<en.active.CeilTurret>)) {
+        for (e in this._level.getEntities(en.active.CeilTurret)) {
             if (e != this && e.target != null) {
                 for (i4 in 0...dh.elementsCount) {
                     var flag5: Bool;

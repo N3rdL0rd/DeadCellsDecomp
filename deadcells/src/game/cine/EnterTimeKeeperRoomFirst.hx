@@ -19,10 +19,10 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss = (cast this.hero._level.boss : en.mob.boss.TimeKeeper);
         this.hero.cancelVelocities();
         this.hero.resetTpItems();
-        for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (e in this.boss._level.getEntities(en.Bullet)) {
             e.destroy();
         }
-        var bossDoors: Array<en.inter.door.BossDoor> = cast this.hero._level.entitiesByClass.get(30847);
+        var bossDoors: Array<en.inter.door.BossDoor> = this.hero._level.getEntities(en.inter.door.BossDoor);
         var topClockDisp: TopClockTower = (cast this.boss._level.lDisp : TopClockTower);
         var timeToFly: Float = 0.0;
         var portal: Array<en.inter.Portal> = ([] : Array<en.inter.Portal>);

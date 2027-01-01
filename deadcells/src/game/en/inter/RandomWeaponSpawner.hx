@@ -108,7 +108,7 @@ class RandomWeaponSpawner extends Entity {
                 }
             }
         }
-        for (item in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+        for (item in this._level.getEntities(en.inter.ItemDrop)) {
             ii = item.item;
             if (!this.allowSameItemKind && Type.enumEq(ii.kind, i.kind) || ii.isSame(i)) {
                 return false;

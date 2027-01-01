@@ -905,7 +905,7 @@ class LoreManager implements hxbit.Serializable {
                     }
                 }
             }
-            for (e in (cast this.level.entitiesByClass.get(6498) : Array<en.inter.Examinable>)) {
+            for (e in this.level.getEntities(en.inter.Examinable)) {
                 var roomAt: Room;
                 if (e._level == null) {
                     roomAt = null;
@@ -1346,7 +1346,7 @@ class LoreManager implements hxbit.Serializable {
                     bp = new en.loot.Blueprint(this.level, e.cx + e.dir, e.cy, "SoulKnight");
                     bp.init();
                 }
-                var soulKnightBugs: Array<en.inter.npc.SoulKnightBug> = cast this.level.entitiesByClass.get(8961);
+                var soulKnightBugs: Array<en.inter.npc.SoulKnightBug> = this.level.getEntities(en.inter.npc.SoulKnightBug);
                 for (e in soulKnightBugs) {
                     e.onBlueprintsDropped();
                 }
@@ -1408,7 +1408,7 @@ class LoreManager implements hxbit.Serializable {
             case "hldActivateEvent":
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.1, 0.0, null);
-                var hldAltars: Array<en.deco.HLDAltar> = cast this.level.entitiesByClass.get(36249);
+                var hldAltars: Array<en.deco.HLDAltar> = this.level.getEntities(en.deco.HLDAltar);
                 for (altar in hldAltars) {
                     altar.playSound = false;
                     altar.startPulse(1.0, 1.0, 0.0, hxd.Res.sfx.cine.rtc_collector_potion_loop, 15.0, 1.8);
@@ -1434,7 +1434,7 @@ class LoreManager implements hxbit.Serializable {
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "HardLightSword", e.cx, e.cy - 1);
             case "hldPrepareEvent":
                 this.get_fx().surprise(h, null);
-                var hldAltars2: Array<en.deco.HLDAltar> = cast this.level.entitiesByClass.get(36249);
+                var hldAltars2: Array<en.deco.HLDAltar> = this.level.getEntities(en.deco.HLDAltar);
                 for (altar in hldAltars2) {
                     altar.startPulse(0.58325, 0.0, 0.0, hxd.Res.sfx.enm.enm_shielder_loop1, 0.25, 2.5);
                 }
@@ -1483,7 +1483,7 @@ class LoreManager implements hxbit.Serializable {
         this.get_viewport().shakeS(0.2, 0.4, 1.0);
         this.get_fx().stoneHit((h.cx + h.xr) * 24.0 + h.dir * 30, h.get_headY() + 5.0, -h.dir, 14606046);
         this.get_fx().stoneExplosion((h.cx + h.xr) * 24.0 + h.dir * 30, h.get_headY() + 5.0, 24.0, 16777215, null, null);
-        for (bonePile in (cast this.level.entitiesByClass.get(54953) : Array<en.deco.SkulBonePile>)) {
+        for (bonePile in this.level.getEntities(en.deco.SkulBonePile)) {
             bonePile.crumble();
         }
         this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
@@ -1514,7 +1514,7 @@ class LoreManager implements hxbit.Serializable {
                 this.level.lAudio.playEventAt(hxd.Res.sfx.inter.loreroom_terraria_sword, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast 1, null, null);
             case "terrariaDropItem":
                 var n2: Int = 0;
-                var terrariaSoulsEaterCorpses: Array<en.deco.TerrariaSoulsEaterCorpse> = cast this.level.entitiesByClass.get(31092);
+                var terrariaSoulsEaterCorpses: Array<en.deco.TerrariaSoulsEaterCorpse> = this.level.getEntities(en.deco.TerrariaSoulsEaterCorpse);
                 while (true) {
                     if (n2 >= terrariaSoulsEaterCorpses.length) {
                         break;
@@ -1590,7 +1590,7 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function getExaminable(custId: String): en.inter.Examinable {
-        for (e in (cast this.level.entitiesByClass.get(6498) : Array<en.inter.Examinable>)) {
+        for (e in this.level.getEntities(en.inter.Examinable)) {
             var roomAt: Room;
             if (e._level == null) {
                 roomAt = null;

@@ -36,7 +36,7 @@ class Dodge extends tool.HeroMainSkill {
         if (this.canUse() && this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
             if (!this.hero._level.game.hasCinematic()) {
                 if (this.hero.affects[8].length <= 0) {
-                    if (this.hero.affects[23].length <= 0 && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length == 0) {
+                    if (this.hero.affects[23].length <= 0 && this.hero._level.getEntities(en.Homunculus).length == 0) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
                         cd2.setF("anticipateDodge", 0.3 * this.cd.baseFps, false);
@@ -834,7 +834,7 @@ class Dodge extends tool.HeroMainSkill {
     }
 
     public function onOwnerDamaged(attack: tool.atk.AttackData): Void {
-        for (e in (cast this.hero._level.entitiesByClass.get(25094) : Array<en.PerfectDodgeCollision>)) {
+        for (e in this.hero._level.getEntities(en.PerfectDodgeCollision)) {
             e.canceled = true;
         }
     }

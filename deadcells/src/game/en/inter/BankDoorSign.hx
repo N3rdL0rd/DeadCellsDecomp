@@ -20,7 +20,7 @@ class BankDoorSign extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var door = (cast this._level.entitiesByClass.get(28307) : Array<en.inter.door.BankNpcDoor>)[0];
+        var door = this._level.getEntities(en.inter.door.BankNpcDoor)[0];
         var direction = if (door == null) this.dir else {
             var x = (this.cx + this.xr) * 24.0;
             (door.cx + door.xr) * 24.0 < x ? -1 : 1;

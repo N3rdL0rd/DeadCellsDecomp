@@ -1064,7 +1064,7 @@ class Lighthouse extends DynamicBiomeDisp {
             this.placeHoleInRect(r, 5, 6, ["sideBrisure"]);
         }
         super.decorateLevel();
-        this.manager = (cast this.level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
+        this.manager = this.level.getEntities(en.AmazonManager)[0];
         if (this.manager != null && !pr.Game.ME.isBossRush()) {
             var bind: (Void -> Void) = this.setSmogGradientBossFightMode.bind(true);
             this.manager.onBossFightCinematicStarted = bind;

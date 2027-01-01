@@ -228,7 +228,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         var dy2: Float;
         this.repelSkill.playHitSfx(null, null);
         this._level.fx.playWeaponFx(this, "fxShovelC", cast(this.repelSkillInf.chargeAnimSpd, Float) * this.repelSkill.getCastSpeed(), null, null, null);
-        for (g in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (g in this._level.getEntities(en.Grenade)) {
             if (this.isOpponent(g.parent)) {
                 arg0RepelArea = this.repelArea;
                 if (g.life <= 0 || g.destroyed) {
@@ -452,7 +452,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
             this.spr.get_anim().stopWithStateAnims();
         }
         if (!super.aiLocked() && !(0.0 < this.repelSkill.coolDownF)) {
-            for (g in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+            for (g in this._level.getEntities(en.Grenade)) {
                 var flag2: Bool;
                 if (super.isOpponent(g.parent)) {
                     var repelArea: tool.Area;

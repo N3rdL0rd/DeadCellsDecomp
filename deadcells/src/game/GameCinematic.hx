@@ -54,13 +54,13 @@ class GameCinematic extends Process {
         }
         this.cm = new Cinematic(60);
         if (pr.Game.ME.curLevel != null) {
-            for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (e in pr.Game.ME.curLevel.getEntities(en.Mob)) {
                 if (Std.is(e, en.pet.PetMob)) {
                     continue;
                 }
                 e.interruptSkills();
             }
-            for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in pr.Game.ME.curLevel.getEntities(en.Bullet)) {
                 if (e.destroyOnCinematic) {
                     e.destroy();
                 }
@@ -85,7 +85,7 @@ class GameCinematic extends Process {
     }
 
     public function closeAllSays(): Void {
-        for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(38538) : Array<Entity>)) {
+        for (e in pr.Game.ME.curLevel.getEntities(Entity)) {
             e.closeSay();
         }
     }

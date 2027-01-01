@@ -11,18 +11,18 @@ class AfterCredits extends GameCinematic {
 
     public function new() {
         super();
-        var pile: en.inter.RockPile = (cast pr.Game.ME.curLevel.entitiesByClass.get(3848) : Array<en.inter.RockPile>)[0];
+        var pile: en.inter.RockPile = pr.Game.ME.curLevel.getEntities(en.inter.RockPile)[0];
         if (pile == null) {
             throw "Pile not found!";
         }
-        this.hom = (cast pr.Game.ME.curLevel.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+        this.hom = pr.Game.ME.curLevel.getEntities(en.Homunculus)[0];
         if (this.hom == null) {
             throw "Homunculus not found!";
         }
         this.hom.hasMoveSounds = true;
         this.hom.visible = false;
         this.hom.setPosCase(pile.cx, pile.cy, 0.5, cast 1);
-        var throne: en.inter.Throne = (cast pr.Game.ME.curLevel.entitiesByClass.get(7136) : Array<en.inter.Throne>)[0];
+        var throne: en.inter.Throne = pr.Game.ME.curLevel.getEntities(en.inter.Throne)[0];
         if (throne == null) {
             throw "Throne not found!";
         }

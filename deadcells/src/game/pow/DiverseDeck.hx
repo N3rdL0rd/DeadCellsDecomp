@@ -77,7 +77,7 @@ class DiverseDeckBase extends PassivePower {
     }
 
     public function getBestClosestTarget(): en.Mob {
-        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this.owner._level.getEntities(en.Mob) : Array<en.Mob>));
         dh.remove(function(element1) {
             var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
@@ -530,7 +530,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
 
     public override function doActive(): Void {
         var totalDamage: Float = 0.0;
-        for (mob in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (mob in this.owner._level.getEntities(en.Mob)) {
             var owner: en.Hero;
             owner = (cast this.owner : en.Hero);
             var dist: Float;

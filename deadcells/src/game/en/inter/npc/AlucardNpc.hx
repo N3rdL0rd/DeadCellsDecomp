@@ -34,7 +34,7 @@ class AlucardNpc extends en.inter.Npc {
         this.radius = 24.0;
         this.hei = 72.0;
         if (this.progress == 0) {
-            for (elev in (cast this._level.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
+            for (elev in this._level.getEntities(en.inter.elevator.PurpleElevator)) {
                 elev.activated = false;
             }
         }
@@ -586,7 +586,7 @@ class AlucardNpc extends en.inter.Npc {
             pCd.setF("lock", 0.5 * p.cd.baseFps, true, null);
         }
         if (this.progress == 1) {
-            for (elev in (cast this._level.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
+            for (elev in this._level.getEntities(en.inter.elevator.PurpleElevator)) {
                 elev.activated = true;
             }
         }

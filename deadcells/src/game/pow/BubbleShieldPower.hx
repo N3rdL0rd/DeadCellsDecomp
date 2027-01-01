@@ -750,7 +750,7 @@ class BubbleShieldPower extends Power {
             }
             e.bumpAwayFrom(owner9, itemData6.props.bump, null);
         }
-        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (e in this.owner._level.getEntities(en.Grenade)) {
             var visible: Bool;
             if (e.life > 0 && !e.destroyed) {
                 if (e.life <= 0 || e.destroyed) {
@@ -988,7 +988,7 @@ class BubbleShieldPower extends Power {
                 this.parriedSomething = true;
             }
         }
-        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (e in this.owner._level.getEntities(en.Bullet)) {
             var visible: Bool;
             if (e.life > 0 && !e.destroyed) {
                 if (e.life <= 0 || e.destroyed) {

@@ -336,7 +336,7 @@ class ZDoor extends en.Interactive {
             var arrow4: HSprite = this.arrow;
             arrow4.rotation = 1.57;
             var close: Bool = false;
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;
@@ -814,7 +814,7 @@ class ZDoor extends en.Interactive {
         this.enter(by);
         if (this._level.game.isTraining() && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo")) {
             by.fullHeal();
-            for (mob in (cast by._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (mob in by._level.getEntities(en.Mob)) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }

@@ -44,7 +44,7 @@ class BridgeLever extends en.Interactive {
             return;
         }
         var bridges: Array<en.inter.PurpleBridge> = ([] : Array<en.inter.PurpleBridge>);
-        for (item in (cast this._level.entitiesByClass.get(4310) : Array<en.inter.PurpleBridge>)) {
+        for (item in this._level.getEntities(en.inter.PurpleBridge)) {
             var cellToRoom2: Int;
             if (item._level == null) {
                 cellToRoom2 = -1;
@@ -92,7 +92,7 @@ class BridgeLever extends en.Interactive {
         this.bridge = bridges[0];
         if (!this.bridge.isBridgeUp) {
             this.spr.set(null, "End");
-            for (entitiesByCla in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+            for (entitiesByCla in this._level.getEntities(en.FocusEntity)) {
                 var roomAt: Room;
                 if (entitiesByCla._level == null) {
                     roomAt = null;
@@ -201,7 +201,7 @@ class BridgeLever extends en.Interactive {
         var levelMap: LevelMap;
         var roomAt2: Room;
         var levelMap2: LevelMap;
-        for (this3 in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+        for (this3 in this._level.getEntities(en.FocusEntity)) {
             if (this3._level == null) {
                 roomAt = null;
             } else {

@@ -210,7 +210,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function setReady(): Void {
         super.setReady();
-        for (focus in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+        for (focus in this._level.getEntities(en.FocusEntity)) {
             focus.isActive = true;
         }
         var lDispCd: Cooldown = this._level.lDisp.cd;
@@ -239,7 +239,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         nativeArray[3] = langT4._("Fight for real now! || Queen shield fury announce 4");
         this.shieldTaunts = cast hl.types.ArrayObj.alloc(nativeArray);
         if (!super.isReady()) {
-            for (focus in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+            for (focus in this._level.getEntities(en.FocusEntity)) {
                 focus.isActive = false;
             }
         }
@@ -2748,7 +2748,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var distX:Float=Math.abs((bullet.cx+bullet.xr)*24.0-(this.cx+this.xr)*24.0);bullet.setPosPixel((this.cx+this.xr)*24.0+this.dir*distX,(bullet.cy+bullet.yr)*24.0-bullet.hei*0.5);bullet.dx=-bullet.dx;
                     }
                 }
-                for(bullet in (cast this._level.entitiesByClass.get(1428):Array<en.Bullet>)){
+                for(bullet in this._level.getEntities(en.Bullet)){
                     if (bullet.parent.isOpponent(this) && this.repelBulletSkill.getTouchingAreaFor(bullet) != null) {
                         var indexOf3: Int = capturedBullets.indexOf(bullet, null);
                         if (indexOf3 == -1 && !this.isIgnoredBullet(bullet)) {
@@ -6236,7 +6236,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function getIncomingEnemyBullets(): Array<en.Bullet> {
         var q = this;
         var result: Array<en.Bullet> = ([] : Array<en.Bullet>);
-        for (item in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (item in this._level.getEntities(en.Bullet)) {
             if (item.parent == q.nemesisTarget && !q.isIgnoredBullet(item)) {
                 var dir: Int = (q == null ? item.dir : (((q.cx + q.xr) * 24.0 < (item.cx + item.xr) * 24.0) ? -1 : 1));
                 if (dir == item.dir && !item.atk.hasTag(12)) {
@@ -6292,7 +6292,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return true;
         }
         if (this.attackReceivedMemory.grenade > 1) {
-            for (grenade in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+            for (grenade in this._level.getEntities(en.Grenade)) {
                 if (!grenade.isMinorGrenade) {
                     var grenadeDx: Float = grenade.dx;
                     flag = (grenadeDx > 0.0 ? 1 : (grenadeDx < 0.0 ? -1 : 0)) == ((grenade.cx + grenade.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
@@ -6327,14 +6327,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag = true;
         }
         if (flag) {
-            var pets: Array<en.Pet> = cast this._level.entitiesByClass.get(48197);
+            var pets: Array<en.Pet> = this._level.getEntities(en.Pet);
             var pet: en.Pet;
             if (pets.length > 0) {
                 pet = pets[0];
                 this.focusedPet = pet;
                 return this.killPetSkill;
             }
-            var petMobs: Array<en.pet.PetMob> = cast this._level.entitiesByClass.get(35936);
+            var petMobs: Array<en.pet.PetMob> = this._level.getEntities(en.pet.PetMob);
             if (petMobs.length > 0) {
                 var pet: en.pet.PetMob;
                 pet = petMobs[0];
@@ -6344,7 +6344,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.destroyTurretAttack.isReady()) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("destroyTurret");
-            for (turret in (cast this._level.entitiesByClass.get(30318) : Array<en.Active>)) {
+            for (turret in this._level.getEntities(en.Active)) {
                 var nemesisTarget4: Entity;
                 nemesisTarget4 = this.nemesisTarget;
                 var dir: Int = (turret == null ? this.dir : ((turret.cx + turret.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -6674,7 +6674,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function dispose(): Void {
         super.dispose();
-        for (cfw in (cast this._level.entitiesByClass.get(15413) : Array<en.FireWall>)) {
+        for (cfw in this._level.getEntities(en.FireWall)) {
             cfw.destroy();
         }
     }
@@ -7850,10 +7850,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Boot.ME.slowMo(1.5, 0.35, true, null);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
-            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
+            for (e in this._level.getEntities(en.inter.ForceField)) {
                 e.open();
             }
-            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in this._level.getEntities(en.inter.door.BossDoor)) {
                 e.openAndUnlock();
             }
             if (!this._level.game.isTraining() && !this._level.game.isBossRush()) {

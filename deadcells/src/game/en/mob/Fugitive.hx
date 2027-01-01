@@ -40,7 +40,7 @@ class Fugitive extends en.Mob {
         if (this.friend != null) {
             return;
         }
-        for (other in (cast this._level.entitiesByClass.get(57687) : Array<en.mob.Fugitive>)) {
+        for (other in this._level.getEntities(en.mob.Fugitive)) {
             if (other != this && other.cx == this.cx && other.cy == this.cy) {
                 this.friend = other;
                 other.friend = this;

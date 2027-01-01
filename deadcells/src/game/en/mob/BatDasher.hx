@@ -300,7 +300,7 @@ class BatDasher extends en.mob.Bat {
         var aTarget: Entity = this.aTarget;
         var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.side = -dir;
-        for (e in (cast this._level.entitiesByClass.get(34212) : Array<en.mob.BatDasher>)) {
+        for (e in this._level.getEntities(en.mob.BatDasher)) {
             if (e != this && !e.awake) {
                 e.lockAiS(2.0 + Math.random());
             }

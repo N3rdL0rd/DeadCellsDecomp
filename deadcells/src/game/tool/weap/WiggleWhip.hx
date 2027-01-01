@@ -367,7 +367,7 @@ class WiggleWhip extends tool.Weapon {
             this.isPlayingWiggleSound = false;
             return;
         }
-        for (e in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e in this.owner._level.getEntities(en.Mob)) {
             var result: { var crit: Bool; var touch: Bool; };
             result = this.tryToHit(e);
             if (result.touch) {
@@ -388,7 +388,7 @@ class WiggleWhip extends tool.Weapon {
                 eCd.setF("WiggleChainHit", tick, false);
             }
         }
-        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (e in this.owner._level.getEntities(en.Bullet)) {
             var touch2: Bool;
             touch2 = this.tryToHit(e).touch;
             if (touch2) {
@@ -399,7 +399,7 @@ class WiggleWhip extends tool.Weapon {
                 }
             }
         }
-        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (e in this.owner._level.getEntities(en.Grenade)) {
             if (this.tryToHit(e).touch) {
                 e.block(this.owner);
             }

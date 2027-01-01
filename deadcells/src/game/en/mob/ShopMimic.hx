@@ -1139,7 +1139,7 @@ class ShopMimic extends en.Mob {
         this.hookInf = super.getOldSkillInfos("hook");
         var targetGetterFunction: (Void -> Array<Entity>) = function(): Array<Entity> {
             var ret: Array<Entity> = ([] : Array<Entity>);
-            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (h in this._level.getEntities(en.Hero)) {
                 ret.push(h);
             }
             return ret;
@@ -1257,7 +1257,7 @@ class ShopMimic extends en.Mob {
         this.teleJumpInf = super.getOldSkillInfos("teleportJump");
         this.teleJump.listAlikes = function(): Array<Entity> {
             var result: Array<Entity> = ([] : Array<Entity>);
-            for (item in (cast this._level.entitiesByClass.get(8914) : Array<en.mob.ShopMimic>)) {
+            for (item in this._level.getEntities(en.mob.ShopMimic)) {
                 result.push(item);
             }
             return result;

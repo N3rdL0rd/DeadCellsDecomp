@@ -24,7 +24,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss = (cast this.hero._level.boss : en.mob.boss.KingsHand);
         this.hero.cancelVelocities();
         this.hero.resetTpItems();
-        for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (e in this.boss._level.getEntities(en.Bullet)) {
             e.destroy();
         }
         this.forceFields = (cast this.hero._level.entitiesByClass.get(47407));

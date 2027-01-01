@@ -21,14 +21,14 @@ class StartCollectorFight extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        this.boss = (cast pr.Game.ME.curLevel.entitiesByClass.get(24919) : Array<en.mob.boss.Collector>)[0];
+        this.boss = pr.Game.ME.curLevel.getEntities(en.mob.boss.Collector)[0];
         var tw3: Tweenie = this.tw;
         tw3.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
         hero.cancelVelocities();
         hero.resetTpItems();
         if (this.boss != null) {
-            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in this.boss._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
@@ -113,7 +113,7 @@ class StartCollectorFight extends GameCinematic {
         }
         arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
         }
-        for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
             entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
@@ -253,7 +253,7 @@ class StartCollectorFight extends GameCinematic {
         }
         arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
         }
-        for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
             entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);

@@ -62,7 +62,7 @@ class ArmoryButton extends en.Interactive {
         if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) {
             return;
         }
-        for (item in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+        for (item in this._level.getEntities(en.inter.ItemDrop)) {
             if ((item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
                 var dx: Float;
                 dx = item.cx + item.xr - (this.cx + this.xr);
@@ -88,7 +88,7 @@ class ArmoryButton extends en.Interactive {
                 }
             }
         }
-        for (btn in (cast this._level.entitiesByClass.get(10295) : Array<en.inter.ArmoryButton>)) {
+        for (btn in this._level.getEntities(en.inter.ArmoryButton)) {
             if ((btn._level == null ? null : (btn._level == null ? null : btn._level.map).getRoomAt(btn.cx, btn.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) && btn != this) {
                 btn.deactivate();
             }

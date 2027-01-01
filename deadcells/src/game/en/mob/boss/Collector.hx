@@ -558,7 +558,7 @@ class Collector extends en.mob.Boss {
             roomAt4 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
         }
         this.battleZone = roomAt4.getMarker("CustomSpot", "battleZone" + this.phase);
-        (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = false;
+        this._level.getEntities(en.FocusEntity)[0].isActive = false;
         super.removeAllAffects(28);
         this.spr.get_anim().stopWithStateAnims();
         switch (this.phase) {
@@ -569,7 +569,7 @@ class Collector extends en.mob.Boss {
                 }
             case 2:
                 this.stepPhase2++;
-                (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = true;
+                this._level.getEntities(en.FocusEntity)[0].isActive = true;
                 this.cd.setS("spawnMob", (2.0), false);
                 this.cd.setF("disableCameraTracking", this.cd.baseFps, false);
                 super.lockAiS(99999.0);
@@ -1755,10 +1755,10 @@ class Collector extends en.mob.Boss {
         var roomAt11: Room;
         var levelMap21: LevelMap;
         var fireWall4: en.FireWall;
-        for (flag in (cast this._level.entitiesByClass.get(40219) : Array<en.mob.boss.collector.CollectorSpikeBall>)) {
+        for (flag in this._level.getEntities(en.mob.boss.collector.CollectorSpikeBall)) {
             flag.destroy();
         }
-        for (entitiesByCla in (cast this._level.entitiesByClass.get(15413) : Array<en.FireWall>)) {
+        for (entitiesByCla in this._level.getEntities(en.FireWall)) {
             entitiesByCla.destroy();
         }
         this._level.game.hero.resetTpItems();
@@ -1834,7 +1834,7 @@ class Collector extends en.mob.Boss {
                 roomAt4 = levelMap13.getRoomAt(this.cx, this.cy);
             }
             this.setPosCase(x, roomAt4.y + marker2.cy, null, null);
-            for (flag7 in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+            for (flag7 in this._level.getEntities(en.inter.ItemDrop)) {
                 flag7.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
             }
             this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
@@ -1860,7 +1860,7 @@ class Collector extends en.mob.Boss {
             }
             }, 0.25);
         }
-        (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = false;
+        this._level.getEntities(en.FocusEntity)[0].isActive = false;
         this.removeAllAffects(28);
         this.spr.get_anim().stopWithStateAnims();
         switch (this.phase) {
@@ -1872,7 +1872,7 @@ class Collector extends en.mob.Boss {
                 }
             case 2:
                 this.stepPhase2++;
-                (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = true;
+                this._level.getEntities(en.FocusEntity)[0].isActive = true;
                 var rtClock = this.cd;
                 rtClock.setF("spawnMob", 2.0 * this.cd.baseFps, false);
                 var arg0Cd3: tool.Cooldown = this.cd;
@@ -2597,7 +2597,7 @@ class Collector extends en.mob.Boss {
         this.tw.createMs(csb.sprAlpha, 0>1.0, 200.0);
         this._level.fx.collectorPortalEnd(this.ringPortal.x, this.ringPortal.y, 8450041);
         this.ringPortal.set_visible(false);
-        var numSB: Int = (cast this._level.entitiesByClass.get(40219) : Array<en.mob.boss.collector.CollectorSpikeBall>).length;
+        var numSB: Int = this._level.getEntities(en.mob.boss.collector.CollectorSpikeBall).length;
         if (numSB != 3 && numSB != this.stepPhase1 - 1) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("popSpikeBall", 0.5 * this.cd.baseFps, false);
@@ -2623,7 +2623,7 @@ class Collector extends en.mob.Boss {
         this.spr.get_anim().play("idleLaserLoad", null, null);
         this.laserBeamSkill.startCooldown(null);
         this.offsetCamY = -75;
-        for (ts in (cast this._level.entitiesByClass.get(38199) : Array<en.ltrap.TriggeredSpikes>)) {
+        for (ts in this._level.getEntities(en.ltrap.TriggeredSpikes)) {
             ts.goOut(false);
         }
     }
@@ -2716,7 +2716,7 @@ class Collector extends en.mob.Boss {
                 }
             }
         }
-        for (ts in (cast this._level.entitiesByClass.get(38199) : Array<en.ltrap.TriggeredSpikes>)) {
+        for (ts in this._level.getEntities(en.ltrap.TriggeredSpikes)) {
             ts.goIn(interrupt);
         }
     }
@@ -3216,7 +3216,7 @@ class Collector extends en.mob.Boss {
                 user = levelMap.getRoomAt(this.cx, this.cy);
             }
             var lSpot = user.getMarker("CustomSpot", "spawnMobLeft");
-            for (cad in (cast this._level.entitiesByClass.get(33199) : Array<en.deco.CollectorAddDoor>)) {
+            for (cad in this._level.getEntities(en.deco.CollectorAddDoor)) {
                 var cadCx: Int;
                 cadCx = cad.cx;
                 var roomAt: Room;
@@ -3265,7 +3265,7 @@ class Collector extends en.mob.Boss {
                 roomAt3 = levelMap5.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt3.getMarker("CustomSpot", "spawnMobMiddle");
-            for (cad in (cast this._level.entitiesByClass.get(33199) : Array<en.deco.CollectorAddDoor>)) {
+            for (cad in this._level.getEntities(en.deco.CollectorAddDoor)) {
                 var cx3: Int;
                 cx3 = cad.cx;
                 var roomAt4: Room;
@@ -3314,7 +3314,7 @@ class Collector extends en.mob.Boss {
                 roomAt6 = levelMap8.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt6.getMarker("CustomSpot", "spawnMobRight");
-            for (cad in (cast this._level.entitiesByClass.get(33199) : Array<en.deco.CollectorAddDoor>)) {
+            for (cad in this._level.getEntities(en.deco.CollectorAddDoor)) {
                 var cx4: Int;
                 cx4 = cad.cx;
                 var roomAt7: Room;
@@ -3362,7 +3362,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function mobsAreDead(): Bool {
-        for (m in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (m in this._level.getEntities(en.Mob)) {
             if (m != this && m._team == this._team) {
                 return false;
             }
@@ -3619,10 +3619,10 @@ class Collector extends en.mob.Boss {
 
     public override function dispose(): Void {
         super.dispose();
-        for (csb in (cast this._level.entitiesByClass.get(40219) : Array<en.mob.boss.collector.CollectorSpikeBall>)) {
+        for (csb in this._level.getEntities(en.mob.boss.collector.CollectorSpikeBall)) {
             csb.destroy();
         }
-        for (cfw in (cast this._level.entitiesByClass.get(15413) : Array<en.FireWall>)) {
+        for (cfw in this._level.getEntities(en.FireWall)) {
             cfw.destroy();
         }
         for (e in this.orgues) {

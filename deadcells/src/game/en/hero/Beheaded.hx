@@ -263,7 +263,7 @@ class Beheaded extends en.Hero {
             var n12: Int;
             var n12: Int;
             flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            return flag && (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0;
+            return flag && this._level.getEntities(en.Homunculus).length > 0;
         });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
@@ -449,7 +449,7 @@ class Beheaded extends en.Hero {
         debuffedFlyingSwords.splice(0, debuffedFlyingSwords.length);
         if (this.inventory.hasItem("NotFlyingSword")) {
             var debuffedFlyingSwords3: Array<en.pet.FlyingSword> = ([] : Array<en.pet.FlyingSword>);
-            for (item in (cast this._level.entitiesByClass.get(43084) : Array<en.pet.FlyingSword>)) {
+            for (item in this._level.getEntities(en.pet.FlyingSword)) {
                 if (item.parent == this && item.life > 0 && !item.destroyed && item.cd != null && item.cd.has("buffed")) {
                     debuffedFlyingSwords3.push(item);
                 }

@@ -335,7 +335,7 @@ class Imp extends en.Mob {
 
     public override function onDie(): Void {
         super.onDie();
-        for (imp in (cast this._level.entitiesByClass.get(31246) : Array<en.mob.Imp>)) {
+        for (imp in this._level.getEntities(en.mob.Imp)) {
             if (imp != this && imp.life > 0 && !imp.destroyed) {
                 return;
             }

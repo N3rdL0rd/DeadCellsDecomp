@@ -84,7 +84,7 @@ class SubTeleporter extends en.Interactive {
                 return { pt: new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy), isTeleporter: false };
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(46206) : Array<en.inter.SubTeleporter>)) {
+        for (e in this._level.getEntities(en.inter.SubTeleporter)) {
             if (e._level == null) {
                 cellToRoom4 = -1;
             } else {
@@ -165,7 +165,7 @@ class SubTeleporter extends en.Interactive {
             }
             return dist >= 10.0 ? 3.0 : -5.0;
         });
-        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e in this._level.getEntities(en.Mob)) {
             if (e._level == null) {
                 cellToRoom5 = -1;
             } else {
@@ -202,7 +202,7 @@ class SubTeleporter extends en.Interactive {
                 });
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(41441) : Array<en.LevelTrap>)) {
+        for (e in this._level.getEntities(en.LevelTrap)) {
             if (e._level == null) {
                 cellToRoom6 = -1;
             } else {
@@ -238,7 +238,7 @@ class SubTeleporter extends en.Interactive {
         var to: { var isTeleporter: Bool; var pt: tool.CPoint; };
         if (this.tpId == "MI_BankChallenge" && this._level.map.id == "Bank") {
             to = this.getTarget(true);
-            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (cast this._level.entitiesByClass.get(37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
+            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> this._level.getEntities(en.MIChallengeRoom)[0].endChallenge(true));
             return;
         }
         to = this.getTarget();
@@ -251,7 +251,7 @@ class SubTeleporter extends en.Interactive {
         var cTo: { var isTeleporter: Bool; var pt: tool.CPoint; } = to;
         new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {
             if (!cTo.isTeleporter) {
-                for (e in (cast cThis._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+                for (e in cThis._level.getEntities(en.Mob)) {
                     var dist: Float;
                     if (e == null) {
                         dist = 99999.0;

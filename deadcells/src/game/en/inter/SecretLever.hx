@@ -219,7 +219,7 @@ class SecretLever extends en.Interactive {
         if (!this.isUsed && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
             this.int = 0.0;
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var distSq: Float;
                 if (e == null) {
                     distSq = 99999.0;

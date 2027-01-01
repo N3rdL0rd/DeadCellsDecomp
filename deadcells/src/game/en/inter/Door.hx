@@ -872,7 +872,7 @@ class Door extends en.Interactive {
         }
         this.doorExplosionFx();
         var inRange: Bool;
-        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e in this._level.getEntities(en.Mob)) {
             var dir2: Int;
             if (e == null) {
                 dir2 = this.dir;
@@ -1473,7 +1473,7 @@ class Door extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this._closed && !this.broken && this._breakable) {
-            for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
+            for (e in this._level.getEntities(en.Homunculus)) {
                 var inRange: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
                     if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
@@ -1490,7 +1490,7 @@ class Door extends en.Interactive {
                     tool.atk.AttackUtils.createFromHeroAndHit(e, 1, Std.int((e.brutalityTier + e.survivalTier + e.tacticTier) / 3.0), this);
                 }
             }
-            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (h in this._level.getEntities(en.Hero)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
@@ -1527,7 +1527,7 @@ class Door extends en.Interactive {
         }
         if (!this._closed && !this.broken && !this.cd.has("keepOpen")) {
             var heroIsNear: Bool = false;
-            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (h in this._level.getEntities(en.Hero)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy + 2 >= h.cy && Math.abs(h.cx - this.cx) < 4.0) {
                     heroIsNear = true;
                     break;

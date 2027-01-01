@@ -257,7 +257,7 @@ class S_ZombieFly extends en.Mob {
         super.fixedUpdate();
         var flyRadius: Int = 24;
         var d: Float;
-        for (e in (cast this._level.entitiesByClass.get(53100) : Array<en.mob.S_ZombieFly>)) {
+        for (e in this._level.getEntities(en.mob.S_ZombieFly)) {
             var flag: Bool;
             if (e != this && !e.destroyed) {
                 var distSq: Float;

@@ -25,12 +25,12 @@ class EnterLighthouse extends GameCinematic {
     public function new(hero: en.Hero) {
         this.nbWidthCase = 2;
         super();
-        this.manager = (cast hero._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
+        this.manager = hero._level.getEntities(en.AmazonManager)[0];
         var game: pr.Game = pr.Game.ME;
-        this.servanteSurvival = (cast hero._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
-        this.servanteTactic = (cast hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
-        this.servanteBrutal = (cast hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
-        var lustre: en.inter.Lustre = (cast hero._level.entitiesByClass.get(14369) : Array<en.inter.Lustre>)[0];
+        this.servanteSurvival = hero._level.getEntities(en.mob.AmazonSurvival)[0];
+        this.servanteTactic = hero._level.getEntities(en.mob.AmazonTactic)[0];
+        this.servanteBrutal = hero._level.getEntities(en.mob.AmazonBrutal)[0];
+        var lustre: en.inter.Lustre = hero._level.getEntities(en.inter.Lustre)[0];
         var rooms: Array<Room> = ([] : Array<Room>);
         for (room in pr.Game.ME.curLevel.map.rooms) {
             if (room.name == "startLighthouse") {
@@ -68,7 +68,7 @@ class EnterLighthouse extends GameCinematic {
             hero._level.viewport.tweenZoom(1.0, 500.0);
             pr.Game.ME.curLevel.viewport.track(lustre, false);
             450;
-            for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in pr.Game.ME.curLevel.getEntities(en.inter.door.BossDoor)) {
                 e.shine = false;
                 e.closeAndLock(null);
             }

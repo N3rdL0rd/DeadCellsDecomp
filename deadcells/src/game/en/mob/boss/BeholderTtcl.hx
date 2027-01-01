@@ -319,7 +319,7 @@ class BeholderTtcl extends en.Mob {
 
                 this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                 var sweepInf = super.getOldSkillInfos("sweep");
-                for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                for (entitiesByCla in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                     entitiesByCla.sweepAtk.startCooldown(sweepInf.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                 }
             }
@@ -594,7 +594,7 @@ class BeholderTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var beholderTtcls: Array<en.mob.boss.BeholderTtcl> = cast this._level.entitiesByClass.get(31357);
+        var beholderTtcls: Array<en.mob.boss.BeholderTtcl> = this._level.getEntities(en.mob.boss.BeholderTtcl);
         for (ttcl in beholderTtcls) {
             if (ttcl.isSweepingAttk) {
                 return false;
@@ -715,7 +715,7 @@ class BeholderTtcl extends en.Mob {
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
-                    for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                    for (entitiesByCla in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
@@ -781,7 +781,7 @@ class BeholderTtcl extends en.Mob {
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     var oldSkillInfos2: Rows.MobSkillRow;
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
-                    for (entitiesByCla2 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                    for (entitiesByCla2 in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla2.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }

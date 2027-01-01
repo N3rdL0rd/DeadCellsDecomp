@@ -229,7 +229,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             super.hitHero(e, from);
             return;
         }
-        var challengeRoom: en.MIChallengeRoom = (cast this._level.entitiesByClass.get(37352) : Array<en.MIChallengeRoom>)[0];
+        var challengeRoom: en.MIChallengeRoom = this._level.getEntities(en.MIChallengeRoom)[0];
         if (challengeRoom != null) {
             challengeRoom.endChallenge();
         }

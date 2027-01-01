@@ -167,7 +167,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(63, 99999.0);
         this.looped = false;
         this.currentPhaseStep = 1;
-        for (e in (cast this._level.entitiesByClass.get(56619) : Array<en.ltrap.UnstablePF>)) {
+        for (e in this._level.getEntities(en.ltrap.UnstablePF)) {
             var cellToRoom2: Int;
             if (e._level == null) {
                 cellToRoom2 = -1;
@@ -1763,7 +1763,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3.setF("isAngryLoopEnd", 2.75 * this.cd.baseFps, false);
-                for (mush in (cast this._level.entitiesByClass.get(6950) : Array<en.mob.boss.gardener.Mushroom>)) {
+                for (mush in this._level.getEntities(en.mob.boss.gardener.Mushroom)) {
                     if (mush.gardenerBoss == null) {
                         mush.gardenerBoss = this;
                     }
@@ -2358,8 +2358,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initMushroom(posX: Int): Void {
-        var isLastSeed: Bool = (cast this._level.entitiesByClass.get(14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
-        var hasSpiker: Bool = (cast this._level.entitiesByClass.get(43653) : Array<en.mob.Spiker>).length > 0;
+        var isLastSeed: Bool = this._level.getEntities(en.mob.boss.gardener.GardenerSeed).length == 1;
+        var hasSpiker: Bool = this._level.getEntities(en.mob.Spiker).length > 0;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd.hasSetS("spawnSpiker", 15.0, false)) {
             var level2: pr.Level = this._level;
             var levelMap: LevelMap;
@@ -3993,10 +3993,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
-            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
+            for (e in this._level.getEntities(en.inter.ForceField)) {
                 e.open();
             }
-            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in this._level.getEntities(en.inter.door.BossDoor)) {
                 e.openAndUnlock();
             }
             this.giveAchievements();

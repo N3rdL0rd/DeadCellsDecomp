@@ -312,7 +312,7 @@ class EnterRoomQueenBoss extends GameCinematic {
     }
 
     public function triggerEliteScoring(): Void {
-        for (es in (cast pr.Game.ME.curLevel.entitiesByClass.get(53571) : Array<en.inter.EliteShrine>)) {
+        for (es in pr.Game.ME.curLevel.getEntities(en.inter.EliteShrine)) {
             if (!es.used) {
                 es.trigger(pr.Game.ME.hero);
             }

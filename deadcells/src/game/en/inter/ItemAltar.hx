@@ -315,7 +315,7 @@ class ItemAltar extends en.Interactive {
 
     public function getHighestSellValue(): Int {
         var highest: Int = (this.item.canBeSold(null) ? this.item.getSellValue(null) : 0);
-        for (is in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
+        for (is in this._level.getEntities(en.inter.ItemAltar)) {
             var cellToRoom2: Int;
             if (this._level == null) {
                 cellToRoom2 = -1;
@@ -973,7 +973,7 @@ class ItemAltar extends en.Interactive {
             if (!this.item.hasTag("TierUpgrade")) {
                 this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 33023);
             }
-            for (is in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
+            for (is in this._level.getEntities(en.inter.ItemAltar)) {
                 var cellToRoom2: Int;
                 if (this._level == null) {
                     cellToRoom2 = -1;
@@ -1011,7 +1011,7 @@ class ItemAltar extends en.Interactive {
         super.preUpdate();
         if (!this.linked) {
             var itemAltars: Array<en.inter.ItemAltar> = ([] : Array<en.inter.ItemAltar>);
-            for (item in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
+            for (item in this._level.getEntities(en.inter.ItemAltar)) {
                 var cellToRoom2: Int;
                 if (rtSelf._level == null) {
                     cellToRoom2 = -1;

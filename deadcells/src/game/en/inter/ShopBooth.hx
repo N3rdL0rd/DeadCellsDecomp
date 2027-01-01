@@ -590,7 +590,7 @@ class ShopBooth extends en.Interactive {
 
     public function checkForMimic(): Void {
         if (!Main.ME.options.assistMode.lockMimicSpawn) {
-            for (e in (cast this._level.entitiesByClass.get(6106) : Array<en.ShopMimicManager>)) {
+            for (e in this._level.getEntities(en.ShopMimicManager)) {
                 var roomAt: Room;
                 if (e._level == null) {
                     roomAt = null;

@@ -44,8 +44,8 @@ class Homunculus extends Entity {
         } else {
             flag2 = false;
         }
-        if (flag2 && (cast homuncSkill.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0) {
-            var h: en.Homunculus = (cast homuncSkill.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+        if (flag2 && homuncSkill.hero._level.getEntities(en.Homunculus).length > 0) {
+            var h: en.Homunculus = homuncSkill.hero._level.getEntities(en.Homunculus)[0];
             if (h != null && h.life > 0 && !h.destroyed && h.cx == cx && h.cy == cy && h.attachedToHero) {
                 h.comeBack();
             }
@@ -449,7 +449,7 @@ class Homunculus extends Entity {
         if (this._level.game.hero != null) {
             this._level.fx.dirtExplosion(this._level.game.hero.get_headX(), this._level.game.hero.get_headY(), 24.0, this.color, 4026967);
         }
-        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e in this._level.getEntities(en.Hero)) {
             e.setHeadMode(this.sourceSkill != null && this.sourceSkill.isEnabled() && this.sourceSkill.canUse() ? tool.HeadMode.Fire(4115065, 3188596) : tool.HeadMode.Electric(15279135, 15279135), 0.2, null);
         }
     }
@@ -700,7 +700,7 @@ class Homunculus extends Entity {
 
     public override function preUpdate(): Void {
         super.preUpdate();
-        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e in this._level.getEntities(en.Hero)) {
             e.setHeadMode(tool.HeadMode.None, 0.2, null);
         }
         this.frameWalkSpd = 0.0;
@@ -1336,7 +1336,7 @@ class Homunculus extends Entity {
         var all: Array<en.Interactive> = ([] : Array<en.Interactive>);
         var e: en.Interactive;
         var e: en.Interactive;
-        for (e2 in (cast this._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
+        for (e2 in this._level.getEntities(en.Interactive)) {
             e = e2;
             var inRange: Bool;
             if (e.visible && e.canBeActivatedByHomunculus(this)) {
@@ -2833,12 +2833,12 @@ class Homunculus extends Entity {
             super.kill();
         }
         if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd.hasSetS("itemChk", 0.1, false)) {
-            for (e in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+            for (e in this._level.getEntities(en.inter.ItemDrop)) {
                 if (this.tryToGrabItem(e)) {
                     break;
                 }
             }
-            for (e in (cast this._level.entitiesByClass.get(60887) : Array<en.loot.Blueprint>)) {
+            for (e in this._level.getEntities(en.loot.Blueprint)) {
                 if (this.tryToGrabItem(e)) {
                     break;
                 }
@@ -2867,7 +2867,7 @@ class Homunculus extends Entity {
         }
         var value19: Int;
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetS("victimChk", 0.03, false) && !this.cd.has("comingBack")) {
-            var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper((cast this._level.entitiesByClass.get(32068) : Array<en.Mob>));
+            var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper(this._level.getEntities(en.Mob));
             for (i in 0...dh.elementsCount) {
                 var flag27: Bool;
                 if (!dh.all[i].out) {
@@ -3452,13 +3452,13 @@ class Homunculus extends Entity {
             return true;
         };
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetS("miscEntChk", 0.03, false) && !this.cd.has("comingBack")) {
-            for (e in (cast this._level.entitiesByClass.get(41031) : Array<en.active.Turret>)) {
+            for (e in this._level.getEntities(en.active.Turret)) {
                 if(!e.canBeGrabbedByHomunculus()||super.isOpponent(e))continue;if(tryGrabStuff(e)){
                     break;
                 }
             }
             if (this.grabbed == null) {
-                for (e in (cast this._level.entitiesByClass.get(51275) : Array<en.inter.ExplosiveBarrel>)) {
+                for (e in this._level.getEntities(en.inter.ExplosiveBarrel)) {
                     if(!e.canBeGrabbedByHomunculus())continue;if(tryGrabStuff(e)){
                         e.setActivatedByHero(true);
                         e.activate();

@@ -18,13 +18,13 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.tpSpellSound = hxd.Res.sfx.weapon.weapon_throwingspear_tp;
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Brutal Boss Fight", cast { fileName: "src/cine/StartAmazonBrutalBossFight.hx", lineNumber: 16, className: "cine.StartAmazonBrutalBossFight", methodName: "new" });
-        this.manager = (cast hero._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
+        this.manager = hero._level.getEntities(en.AmazonManager)[0];
         var game: pr.Game = pr.Game.ME;
-        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
-        this.servante = (cast hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
-        this.servanteSurvival = (cast hero._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
-        this.servanteTactic = (cast hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
-        this.servanteBrutal = (cast hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
+        var bossDoors: Array<en.inter.door.BossDoor> = hero._level.getEntities(en.inter.door.BossDoor);
+        this.servante = hero._level.getEntities(en.mob.AmazonBrutal)[0];
+        this.servanteSurvival = hero._level.getEntities(en.mob.AmazonSurvival)[0];
+        this.servanteTactic = hero._level.getEntities(en.mob.AmazonTactic)[0];
+        this.servanteBrutal = hero._level.getEntities(en.mob.AmazonBrutal)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
         var spot: Marker = hero.getRoom().getMarker("CustomSpot", "bossSpot");
@@ -120,7 +120,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             @:bypassAccessor servante7.dir = dir;
             this.manager.inFightAmazon = 0;
             this.servante.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
-            for (e in (cast this.servante._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in this.servante._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
         } else {

@@ -772,7 +772,7 @@ class CellShrine extends en.Interactive {
         HUD.ME.minimap.stopTracking(this);
         super.removeAllLights(false);
         if (this._level.slm != null) {
-            for (entitiesByCla in (cast this._level.slm.lvl.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
+            for (entitiesByCla in this._level.slm.lvl.getEntities(en.inter.Portal)) {
                 var roomAt: Room;
                 if (entitiesByCla._level == null) {
                     roomAt = null;

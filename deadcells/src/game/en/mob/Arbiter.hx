@@ -201,7 +201,7 @@ class Arbiter extends en.Mob {
         baseDir = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
         shootId = 0;
         atk.playChargeSfx(null, null);
-        for (e in (cast this._level.entitiesByClass.get(41524) : Array<en.mob.Arbiter>)) {
+        for (e in this._level.getEntities(en.mob.Arbiter)) {
             if (e != this && e.life > 0 && !e.destroyed) {
                 if (e == null) {
                     dist = 99999.0;

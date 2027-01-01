@@ -398,7 +398,7 @@ class LightningWall extends en.LevelTrap {
             cd2.setF("charging", (cast 0) * this.cd.baseFps, false);
         }
         if (this.cd.has("active") && !this.isOutOfGame) {
-            for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+            for (e in this._level.getEntities(Entity)) {
                 if (e != this && e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.has("lWallHit")) {
                     if (e.affects[73].length > 0) {
                         continue;

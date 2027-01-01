@@ -198,7 +198,7 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public function setDoor(wantOpen: Bool): Void {
-        for (e in (cast this._level.entitiesByClass.get(64804) : Array<en.inter.door.TriggeredDoor>)) {
+        for (e in this._level.getEntities(en.inter.door.TriggeredDoor)) {
             var roomAt: Room;
             if (e._level == null) {
                 roomAt = null;

@@ -332,7 +332,7 @@ class FlyingSword extends en.Pet {
         this.onMoveTargetReached();
         var petKiller: Bool = false;
         if (this._level.map.infos.group == 1) {
-            for (pet in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+            for (pet in this._level.getEntities(Entity)) {
                 if (!Std.is(pet, en.Pet) && !Std.is(pet, en.pet.PetMob) || Std.is(pet, en.pet.FlyingSword)) {
                     continue;
                 }

@@ -887,7 +887,7 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public function callFromLevel(triggerCy: Int): Void {
         var targetDoors: en.inter.door.ElevatorDoor = null;
-        for (t in (cast this._level.entitiesByClass.get(12534) : Array<en.inter.door.ElevatorDoor>)) {
+        for (t in this._level.getEntities(en.inter.door.ElevatorDoor)) {
             if (t.cy == triggerCy) {
                 targetDoors = t;
             }
@@ -1562,7 +1562,7 @@ class MultiFloorElevator extends en.inter.Elevator {
     public function initDoors(): Void {
         var self = this;
         var elevatorDoors: Array<en.inter.door.ElevatorDoor> = ([] : Array<en.inter.door.ElevatorDoor>);
-        for (item in (cast this._level.entitiesByClass.get(12534) : Array<en.inter.door.ElevatorDoor>)) {
+        for (item in this._level.getEntities(en.inter.door.ElevatorDoor)) {
             var cellToRoom2: Int;
             if (item._level == null) {
                 cellToRoom2 = -1;

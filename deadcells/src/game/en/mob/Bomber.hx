@@ -1281,7 +1281,7 @@ class Bomber extends en.Mob {
             var spotFlags: Float;
             var value20: Float;
             var value21: Float;
-            for (e in (cast this._level.entitiesByClass.get(33982) : Array<en.mob.Bomber>)) {
+            for (e in this._level.getEntities(en.mob.Bomber)) {
                 var flag7: Bool;
                 if (e != this && e.life > 0 && !e.destroyed) {
                     if (e == null) {

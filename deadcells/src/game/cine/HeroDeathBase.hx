@@ -69,7 +69,7 @@ class HeroDeathBase extends GameCinematic {
                 this.attacker = null;
             }
         }
-        var dooku: Array<en.mob.boss.Dooku> = cast pr.Game.ME.curLevel.entitiesByClass.get(35699);
+        var dooku: Array<en.mob.boss.Dooku> = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku);
         if (dooku.length > 0) {
             dooku[0].deathTaunt();
         }

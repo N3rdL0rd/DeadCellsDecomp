@@ -197,7 +197,7 @@ class BatVolley extends Power {
             e.holdWhile(() -> !b.destroyed, true, 0.2, null);
         }
         this.leftToThrow--;
-        var dooku: Array<en.mob.boss.Dooku> = cast this.owner._level.entitiesByClass.get(35699);
+        var dooku: Array<en.mob.boss.Dooku> = this.owner._level.getEntities(en.mob.boss.Dooku);
         if (dooku.length > 0) {
             dooku[0].onHeroUseSkill(this.item.getKindId());
         }

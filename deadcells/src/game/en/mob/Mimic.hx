@@ -34,7 +34,7 @@ class Mimic extends en.Mob {
         this.radius = 16.32;
         this.shouldExplode = false;
         super.hide(0.5);
-        for (barrel in (cast this._level.entitiesByClass.get(51275) : Array<en.inter.ExplosiveBarrel>)) {
+        for (barrel in this._level.getEntities(en.inter.ExplosiveBarrel)) {
             if (barrel.cy != this.cy || this.cx < barrel.cx - 1 || barrel.cx + 1 < this.cx) {
                 continue;
             }
@@ -659,7 +659,7 @@ class Mimic extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast this._level.entitiesByClass.get(16616) : Array<en.mob.Mimic>)) {
+        for (item in this._level.getEntities(en.mob.Mimic)) {
             result.push(item);
         }
         return result;

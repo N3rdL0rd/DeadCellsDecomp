@@ -105,7 +105,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var dy3: Float = (this : JumpBeheaded).hero.dy - cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.speed2, Float);
             (this : JumpBeheaded).hero.dy = dy3;
         }
-        for (e in (cast this.hero._level.entitiesByClass.get(63654) : Array<en.inter.Elevator>)) {
+        for (e in this.hero._level.getEntities(en.inter.Elevator)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
                 var hero3: en.Hero = this.hero;
                 var dy2: Float = hero3.dy;

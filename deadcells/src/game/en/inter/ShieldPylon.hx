@@ -13,7 +13,7 @@ class ShieldPylon extends en.Interactive {
             return 0;
         }
         var n: Int = 0;
-        var shieldPylons: Array<en.inter.ShieldPylon> = cast e._level.entitiesByClass.get(55878);
+        var shieldPylons: Array<en.inter.ShieldPylon> = e._level.getEntities(en.inter.ShieldPylon);
         for (se in shieldPylons) {
             if (se.life > 0 && !se.destroyed && se.parent == e) {
                 n++;

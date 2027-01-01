@@ -34,7 +34,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
             } else {
                 this.permaClose();
             }
-            for (otherDoor in (cast this._level.entitiesByClass.get(50608) : Array<en.inter.zdoor.CliffEnigmaZDoor>)) {
+            for (otherDoor in this._level.getEntities(en.inter.zdoor.CliffEnigmaZDoor)) {
                 if (otherDoor != this) {
                     otherDoor.correctFound = this.correctFound;
                     otherDoor.permaClose();

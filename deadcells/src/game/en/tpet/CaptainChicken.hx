@@ -11,7 +11,7 @@ class CaptainChicken extends en.TwitchPet {
     public static function getCurrent(): en.tpet.CaptainChicken {
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             if (pr.Game.ME.curLevel.entitiesByClass != null) {
-                for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(26113) : Array<en.tpet.CaptainChicken>)) {
+                for (e in pr.Game.ME.curLevel.getEntities(en.tpet.CaptainChicken)) {
                     if (e.life > 0 && !e.destroyed) {
                         return e;
                     }

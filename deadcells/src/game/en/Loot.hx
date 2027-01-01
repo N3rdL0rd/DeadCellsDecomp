@@ -361,7 +361,7 @@ class Loot extends Entity {
         var pickFlag0: Bool = false;
         var pickFlag1: Bool = false;
         var pickLimit: Null<Int> = null;
-        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (h in this._level.getEntities(en.Hero)) {
             var distSq: Float;
             if (h == null) {
                 distSq = 99999.0;
@@ -1080,7 +1080,7 @@ class Loot extends Entity {
                 break;
             }
         }
-        for (m in (cast this._level.entitiesByClass.get(40139) : Array<en.mob.U28_VacuumCleaner>)) {
+        for (m in this._level.getEntities(en.mob.U28_VacuumCleaner)) {
             var distSq: Float;
             if (m == null) {
                 distSq = 99999.0;
@@ -1810,7 +1810,7 @@ class Loot extends Entity {
             var mobStealing: en.Mob = null;
             var mobDistance: Float = -1.0;
             var maxVacuumDist: Float = cast((cast Data.mob.byId.get("U28_VacuumCleaner") : Rows.MobRow).props.range, Float);
-            for (m in (cast this._level.entitiesByClass.get(40139) : Array<en.mob.U28_VacuumCleaner>)) {
+            for (m in this._level.getEntities(en.mob.U28_VacuumCleaner)) {
                 if (m == null) {
                     dist = 99999.0;
                 } else {
@@ -1833,7 +1833,7 @@ class Loot extends Entity {
                 return;
             }
         }
-        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (h in this._level.getEntities(en.Hero)) {
             if (this.canBePickedUpBy(h)) {
                 this.allocateTo(h);
                 return;

@@ -13,10 +13,10 @@ class EncounterAlucard extends GameCinematic {
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
-        for (elev in (cast pr.Game.ME.curLevel.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
+        for (elev in pr.Game.ME.curLevel.getEntities(en.inter.elevator.PurpleElevator)) {
             elevator = elev;
         }
-        for (alu in (cast pr.Game.ME.curLevel.entitiesByClass.get(60421) : Array<en.inter.npc.AlucardNpc>)) {
+        for (alu in pr.Game.ME.curLevel.getEntities(en.inter.npc.AlucardNpc)) {
             npc = alu;
         }
         this.cm.create({

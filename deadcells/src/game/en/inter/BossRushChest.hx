@@ -417,7 +417,7 @@ class BossRushChest extends en.Interactive {
         if (!this.isOpen) {
             new BRChestOpening(by, this);
             if (this._level.slm != null) {
-                for (entitiesByCla in (cast this._level.slm.lvl.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
+                for (entitiesByCla in this._level.slm.lvl.getEntities(en.inter.Portal)) {
                     var roomAt: Room;
                     if (entitiesByCla._level == null) {
                         roomAt = null;
@@ -526,7 +526,7 @@ class BossRushChest extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = 99999.0;
-        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e in this._level.getEntities(en.Hero)) {
             var dist: Float;
             if (e == null) {
                 dist = 99999.0;

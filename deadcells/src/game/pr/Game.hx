@@ -691,7 +691,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
         } else {
-            var boss: en.mob.Boss = (cast this.curLevel.entitiesByClass.get(44161) : Array<en.mob.Boss>)[0];
+            var boss: en.mob.Boss = this.curLevel.getEntities(en.mob.Boss)[0];
             var hero: en.Hero;
             var flag: Bool;
             if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
@@ -1333,7 +1333,7 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function launchChickenVote(): Void {
-        for (e in (cast this.curLevel.entitiesByClass.get(26113) : Array<en.tpet.CaptainChicken>)) {
+        for (e in this.curLevel.getEntities(en.tpet.CaptainChicken)) {
             if (e.life > 0 && !e.destroyed) {
                 e.depop();
             }
@@ -1393,7 +1393,7 @@ class Game extends Process implements hxbit.Serializable {
             var lvl: pr.Level;
             lvl = new pr.Level(this, map, refLevel, true, (null : cine.LevelTransition));
             var tc: en.inter.TreasureChest;
-            tc = (cast lvl.entitiesByClass.get(5789) : Array<en.inter.TreasureChest>)[0];
+            tc = lvl.getEntities(en.inter.TreasureChest)[0];
             tc.addContent(item);
             var i: Int;
             i = 0;
@@ -1985,7 +1985,7 @@ class Game extends Process implements hxbit.Serializable {
         RoomTemplate.ALL = null;
         Data.room = null;
         if (this.hasGameplayMod(GameplayMod.BloodThirst)) {
-            for (e in (cast this.curLevel.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this.curLevel.getEntities(en.Hero)) {
                 var e1Cd2: tool.Cooldown = e.cd;
                 var e1Cd: tool.Cooldown = e1Cd2;
                 var frames: Float = ((Math.ffloor(10.0 * e.cd.baseFps * 1000.0)) : Float) / 1000.0;
@@ -2450,8 +2450,8 @@ class Game extends Process implements hxbit.Serializable {
             return savedStates;
         }
         var levelPets: Array<Entity> = ([] : Array<Entity>);
-        var allPets: Array<en.Pet> = cast this.hero._level.entitiesByClass.get(48197);
-        var allMobPets: Array<en.pet.PetMob> = cast this.hero._level.entitiesByClass.get(35936);
+        var allPets: Array<en.Pet> = this.hero._level.getEntities(en.Pet);
+        var allMobPets: Array<en.pet.PetMob> = this.hero._level.getEntities(en.pet.PetMob);
         for (pet in allPets) {
             levelPets.push(pet);
         }
@@ -2556,7 +2556,7 @@ class Game extends Process implements hxbit.Serializable {
             var heroX: Int = this.curLevel.lastHeroCX;
             var heroY: Int = this.curLevel.lastHeroCY;
             if (linkId != null) {
-                for (d in (cast this.curLevel.entitiesByClass.get(3929) : Array<en.inter.ZDoor>)) {
+                for (d in this.curLevel.getEntities(en.inter.ZDoor)) {
                     if (d.linkId == linkId) {
                         heroX = d.cx;
                         heroY = d.cy;
@@ -3185,7 +3185,7 @@ class Game extends Process implements hxbit.Serializable {
             this.lastChickenUpdate = newChickenUsername;
             this.twitchServerSocket.sendMessage("chickenUpdate", haxe.format.JsonPrinter.print({ id: this.lastChickenUpdate }, null, null));
         }
-        var boss: en.mob.Boss = (cast this.curLevel.entitiesByClass.get(44161) : Array<en.mob.Boss>)[0];
+        var boss: en.mob.Boss = this.curLevel.getEntities(en.mob.Boss)[0];
         var flag: Bool;
         if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
             var hero: en.Hero = this.hero;
@@ -3299,7 +3299,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             ui.Console.ME.updateUIVisibility();
         }
-        var homunculusEnts: Array<en.Homunculus> = cast this.curLevel.entitiesByClass.get(17969);
+        var homunculusEnts: Array<en.Homunculus> = this.curLevel.getEntities(en.Homunculus);
         var flag: Bool;
         if (this.hero != null && this.hero.awake) {
             if (this.hero.controlsLocked(true)) {

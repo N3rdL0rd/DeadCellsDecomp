@@ -248,7 +248,7 @@ class Starfury extends tool.Weapon {
         var self = this;
         var chosenEnemies: Array<Entity> = ([] : Array<Entity>);
         var possibleEntities: Array<Entity> = ([] : Array<Entity>);
-        for (e in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e in this.owner._level.getEntities(en.Mob)) {
             var flag: Bool;
             if (e.life > 0 && e.canBeDetected() && e._targetable) {
                 var owner2: en.Hero = this.owner;

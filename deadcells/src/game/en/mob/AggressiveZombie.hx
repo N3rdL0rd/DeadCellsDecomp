@@ -2502,7 +2502,7 @@ class AggressiveZombie extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        for (trap in (cast this._level.entitiesByClass.get(41441) : Array<en.LevelTrap>)) {
+        for (trap in this._level.getEntities(en.LevelTrap)) {
             if ((Std.is(trap, en.ltrap.Spikes) || Std.is(trap, en.ltrap.AutoRetractableSpikes) || Std.is(trap, en.ltrap.RetractableSpikes) || Std.is(trap, en.ltrap.TriggeredSpikes) || Std.is(trap, en.ltrap.RetractableSpikesChallenge)) && trap.cx == this.cx && trap.cy == this.cy) {
                 trap.onTouch(this);
             }

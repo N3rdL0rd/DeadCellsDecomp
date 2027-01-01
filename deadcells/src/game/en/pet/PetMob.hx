@@ -13,7 +13,7 @@ class PetMob extends en.Mob {
         if (e.life <= 0 || e.destroyed) {
             return null;
         }
-        var petMobs: Array<en.pet.PetMob> = cast e._level.entitiesByClass.get(35936);
+        var petMobs: Array<en.pet.PetMob> = e._level.getEntities(en.pet.PetMob);
         for (se in petMobs) {
             if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
                 return se;
@@ -27,7 +27,7 @@ class PetMob extends en.Mob {
             return null;
         }
         var array: Array<en.pet.PetMob> = ([] : Array<en.pet.PetMob>);
-        var petMobs: Array<en.pet.PetMob> = cast e._level.entitiesByClass.get(35936);
+        var petMobs: Array<en.pet.PetMob> = e._level.getEntities(en.pet.PetMob);
         for (se in petMobs) {
             if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
                 array.push(se);
@@ -53,7 +53,7 @@ class PetMob extends en.Mob {
         this.item = item;
         this.maxDuplicates = maxDuplicates;
         var duplicates: Int = 0;
-        for (e in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
+        for (e in this._level.getEntities(en.pet.PetMob)) {
             if (e != this && e.life > 0 && !e.destroyed && e.parent == parent && e.item.permanentId == item.permanentId) {
                 duplicates++;
                 if (maxDuplicates >= duplicates) {
@@ -102,7 +102,7 @@ class PetMob extends en.Mob {
     public override function init(): Void {
         super.init();
         this.delayer.addS(null, function() {
-        if ((cast this._level.entitiesByClass.get(48197) : Array<en.Pet>).length + (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>).length >= 2) {
+        if (this._level.getEntities(en.Pet).length + this._level.getEntities(en.pet.PetMob).length >= 2) {
             Achievements.setAchievement(EAchievement.FEAT_TWO_PETS);
         }
     }, 0.5);

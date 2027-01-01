@@ -1397,7 +1397,7 @@ class Defender extends en.Mob {
             flag20 = false;
         }
         if (flag20) {
-            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (e in this._level.getEntities(en.Mob)) {
                 var flag22: Bool;
                 if (e.life > 0 && !e.destroyed && e != this) {
                     var dist: Float;

@@ -1341,7 +1341,7 @@ class DiveAttack extends tool.HeroMainSkill {
         }
         this.hero.lockControlsS(d);
         this.hero.onInvisibilityBreakingAction();
-        for (s in (cast this.hero._level.entitiesByClass.get(22462) : Array<en.ltrap.Spikes>)) {
+        for (s in this.hero._level.getEntities(en.ltrap.Spikes)) {
             var hero63: en.Hero = this.hero;
             var heroRadius: Float = hero63.radius;
             var sRadius: Float = s.radius;

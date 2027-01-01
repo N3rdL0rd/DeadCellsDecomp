@@ -63,7 +63,7 @@ class ParryBlade extends tool.Weapon {
     }
 
     public override function doAreaEffect(area: tool.Area): Void {
-        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
+        for (e in this.owner._level.getEntities(en.Grenade)) {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
                 var flag: Bool;
                 if (e.life > 0 && !e.destroyed) {
@@ -780,7 +780,7 @@ class ParryBlade extends tool.Weapon {
             }
         }
         super.doAreaEffect(area);
-        for (b in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+        for (b in this.owner._level.getEntities(en.Bullet)) {
             var flag9: Bool;
             if (!b.noCounterBullet) {
                 if (b.life > 0 && !b.destroyed) {
@@ -1460,7 +1460,7 @@ class ParryBlade extends tool.Weapon {
                 this.activateCrits();
             }
         }
-        for (f in (cast this.owner._level.entitiesByClass.get(940) : Array<en.bu.Flail>)) {
+        for (f in this.owner._level.getEntities(en.bu.Flail)) {
             var flag16: Bool;
             if (f.life > 0 && !f.destroyed) {
                 if (f.useRectHitbox) {

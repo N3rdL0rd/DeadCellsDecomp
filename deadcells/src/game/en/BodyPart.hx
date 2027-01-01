@@ -846,7 +846,7 @@ class BodyPart extends Entity {
             }
         }
         if (!this.cd.has("push")) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var xPx: Float;
                 xPx = (this.cx + this.xr) * 24.0;
                 var yPx: Float;

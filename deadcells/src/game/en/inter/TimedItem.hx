@@ -1004,7 +1004,7 @@ class TimedItem extends en.Interactive {
             flag = true;
         }
         if (flag && this.item != null && this.frozenTime == null) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;

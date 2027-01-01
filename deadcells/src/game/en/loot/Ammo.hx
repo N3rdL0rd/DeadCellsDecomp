@@ -21,7 +21,7 @@ class Ammo extends en.Loot {
             return false;
         }
         var any: Bool = false;
-        for (b in (cast e._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+        for (b in e._level.getEntities(en.loot.Ammo)) {
             if (b.snappedEnt != null) {
                 bSnappedEnt = b.snappedEnt;
                 flag = bSnappedEnt.life > 0 && !bSnappedEnt.destroyed;
@@ -44,7 +44,7 @@ class Ammo extends en.Loot {
 
     public static function countOnEntity(e: Entity): Int {
         var n: Int = 0;
-        for (b in (cast pr.Game.ME.curLevel.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+        for (b in pr.Game.ME.curLevel.getEntities(en.loot.Ammo)) {
             if (b.snappedEnt == e) {
                 n++;
             }
@@ -523,7 +523,7 @@ class Ammo extends en.Loot {
         if (flag) {
             this.fallFromEntity(null);
         }
-        var homunculusEnts: Array<en.Homunculus> = cast this._level.entitiesByClass.get(17969);
+        var homunculusEnts: Array<en.Homunculus> = this._level.getEntities(en.Homunculus);
         if (this.allowManualRecovery) {
             var e: Entity = null;
             if (this.snappedEnt != null) {

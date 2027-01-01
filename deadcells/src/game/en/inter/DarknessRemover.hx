@@ -186,7 +186,7 @@ class DarknessRemover extends en.Interactive {
         if (!this.depleted) {
             super.removeAllLights(true);
             var close: Bool = false;
-            for (e in (cast this._level.entitiesByClass.get(47871) : Array<en.inter.DarknessRemover>)) {
+            for (e in this._level.getEntities(en.inter.DarknessRemover)) {
                 var inRange: Bool;
                 if (e != this) {
                     var eCellX: Float;
@@ -478,7 +478,7 @@ class DarknessRemover extends en.Interactive {
         }
         @:bypassAccessor this.dir = 1;
         if (!this.active && !this.depleted && !this.cd.has("autoTurn")) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;
@@ -951,7 +951,7 @@ class DarknessRemover extends en.Interactive {
             }
         }
         if (this.active) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;

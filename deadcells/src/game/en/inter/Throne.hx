@@ -42,8 +42,8 @@ class Throne extends en.Interactive {
 
     public function inBossBattle(): Bool {
         var kingsHand: en.mob.boss.KingsHand;
-        if (!this._level.game.hasCinematic() && (cast this._level.entitiesByClass.get(50208) : Array<en.mob.boss.KingsHand>).length > 0) {
-            kingsHand = (cast this._level.entitiesByClass.get(50208) : Array<en.mob.boss.KingsHand>)[0];
+        if (!this._level.game.hasCinematic() && this._level.getEntities(en.mob.boss.KingsHand).length > 0) {
+            kingsHand = this._level.getEntities(en.mob.boss.KingsHand)[0];
         } else {
             return false;
         }
@@ -135,7 +135,7 @@ class Throne extends en.Interactive {
         this._level.viewport.shakeS(0.5, 0.5, 4.0);
         super.setGlitch(false);
         super.removeAllAffects(28);
-        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e in this._level.getEntities(en.Hero)) {
             e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();

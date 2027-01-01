@@ -135,7 +135,7 @@ class Ninja extends en.Mob {
     public override function onAttackTargetChange(old: Entity): Void {
         super.onAttackTargetChange(old);
         if (this.aTarget != null) {
-            for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
+            for (e in this._level.getEntities(en.mob.Ninja)) {
                 if (e != this && e.get_pf() == super.get_pf() && e.aTarget == null) {
                     e.addThreat(this.aTarget, 100.0);
                 }
@@ -202,7 +202,7 @@ class Ninja extends en.Mob {
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("crawl");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnChargeStart = function() {
-        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
+        for (e in this._level.getEntities(en.mob.Ninja)) {
             e.cd.setS("crawlLock", 1.2, false);
         }
     };
@@ -283,7 +283,7 @@ class Ninja extends en.Mob {
         var distSq: Float;
         var inRange: Bool;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
+        for (e in this._level.getEntities(en.mob.Ninja)) {
             if (e != this) {
                 if (e == null) {
                     dist = 99999.0;
@@ -520,7 +520,7 @@ class Ninja extends en.Mob {
                         if (this.cd.has("wantToFlee")) {
                             super.getOldSkill("crawl").prepare(null);
                         } else {
-                            for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
+                            for (e in this._level.getEntities(en.mob.Ninja)) {
                                 var inRange: Bool;
                                 if (e != this) {
                                     var dist: Float;
@@ -638,7 +638,7 @@ class Ninja extends en.Mob {
                         flag9 = false;
                     }
                     if (flag9) {
-                        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
+                        for (e in this._level.getEntities(en.mob.Ninja)) {
                             var inRange: Bool;
                             if (e != this) {
                                 var dist: Float;

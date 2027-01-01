@@ -400,7 +400,7 @@ class BreakableGround extends en.Interactive {
         }
         var hasRune: Bool = user.itemMeta.hasPermanentItem("BreakableGroundKey");
         var e: en.Hero;
-        for (e2 in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+        for (e2 in this._level.getEntities(en.Hero)) {
             e = e2;
             var flag: Bool;
             if (e._level != null) {
@@ -486,7 +486,7 @@ class BreakableGround extends en.Interactive {
         if (!this.cd.has("refusal") && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
             this.int = 0.0;
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var distSq: Float;
                 if (e == null) {
                     distSq = 99999.0;

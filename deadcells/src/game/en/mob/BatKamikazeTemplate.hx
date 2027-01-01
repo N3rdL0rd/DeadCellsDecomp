@@ -753,7 +753,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
 
     public override function wakeUp(): Void {
     super.wakeUp();
-    for (e in (cast this._level.entitiesByClass.get(12619) : Array<en.mob.BatKamikazeTemplate>)) {
+    for (e in this._level.getEntities(en.mob.BatKamikazeTemplate)) {
         var inRange: Bool;
         if (e != this && !e.awake) {
             var dist: Float;
@@ -802,7 +802,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             this.dy *= 0.5;
         }
         if (!this.awake && !this.cd.hasSetF("deinterlaceBat", 0.1 * this.cd.baseFps, false)) {
-            for (e in (cast this._level.entitiesByClass.get(12619) : Array<en.mob.BatKamikazeTemplate>)) {
+            for (e in this._level.getEntities(en.mob.BatKamikazeTemplate)) {
                 var flag: Bool;
                 if (e != this && e.life > 0 && !e.destroyed && !e.awake) {
                     var dist: Float;

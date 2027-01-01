@@ -61,7 +61,7 @@ class Merchant extends en.Interactive {
             (new en.inter.DarknessRemover(this._level, this.cx - this.dir * 3, this.cy, cast 12, perma)).init();
         }
         var shouldAddPan: Bool = true;
-        for (other in (cast this._level.entitiesByClass.get(43886) : Array<en.inter.Merchant>)) {
+        for (other in this._level.getEntities(en.inter.Merchant)) {
             if (other != this && other.panFire != null) {
                 shouldAddPan = false;
             }

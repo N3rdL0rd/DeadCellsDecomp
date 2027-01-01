@@ -283,7 +283,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 kindId = id;
         }
         if (kindId == "Decoy") {
-            var decoyMobs: Array<en.mob.Decoy> = cast this.hero._level.entitiesByClass.get(7928);
+            var decoyMobs: Array<en.mob.Decoy> = this.hero._level.getEntities(en.mob.Decoy);
             if (decoyMobs.length > 0) {
                 for (e in decoyMobs) {
                     e.kill();
@@ -294,7 +294,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         if (decoyExplosion) {
             return;
         }
-        for (otherGrenade in (cast this.hero._level.entitiesByClass.get(27854) : Array<en.gr.GrenadeSkill>)) {
+        for (otherGrenade in this.hero._level.getEntities(en.gr.GrenadeSkill)) {
             var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[id];
             var entityCount: Int = activeSkill.countEntities();
             var maxUses: Int = activeSkill.maxUses;

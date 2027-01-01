@@ -191,7 +191,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
     }
 
     public function closeAllSays(): Void {
-        for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+        for (e in this._level.getEntities(Entity)) {
             e.closeSay();
         }
     }

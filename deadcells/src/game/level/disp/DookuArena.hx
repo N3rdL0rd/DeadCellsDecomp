@@ -232,14 +232,14 @@ class DookuArena extends DynamicBiomeDisp {
     public override function render(): Void {
         super.render();
         Boot.tryRender();
-        var manager: Array<en.DookuManager> = cast this.level.entitiesByClass.get(23126);
+        var manager: Array<en.DookuManager> = this.level.getEntities(en.DookuManager);
         if (manager.length > 0) {
             this.startPhase(manager[0].phase);
         } else {
             this.startPhase(this.phase);
         }
         Boot.tryRender();
-        var dookuArr: Array<en.mob.boss.Dooku> = cast this.level.entitiesByClass.get(35699);
+        var dookuArr: Array<en.mob.boss.Dooku> = this.level.getEntities(en.mob.boss.Dooku);
         if (this.phase == 0 && dookuArr.length > 0 && !dookuArr[0].started) {
             var fakeDooku: en.FakeDooku = new en.FakeDooku(this.level, 0, 0);
             fakeDooku.init();

@@ -530,7 +530,7 @@ class SewerCreature extends en.inter.Npc {
         this._level.viewport.track(this.h, null);
         this.talkDone = true;
         gc.destroyed = true;
-        for (sc in (cast this._level.entitiesByClass.get(24790) : Array<en.inter.npc.SewerCreature>)) {
+        for (sc in this._level.getEntities(en.inter.npc.SewerCreature)) {
             if (sc != this) {
                 sc.updateProgress();
             }

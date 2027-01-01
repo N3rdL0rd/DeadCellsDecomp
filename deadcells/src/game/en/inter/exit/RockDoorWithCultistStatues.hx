@@ -30,7 +30,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         super.init();
         if (this.cultistStatues == null) {
             this.cultistStatues = ([] : Array<CultistStatue>);
-            for (statue in (cast this._level.entitiesByClass.get(19478) : Array<CultistStatue>)) {
+            for (statue in this._level.getEntities(CultistStatue)) {
                 if (statue != null) {
                     this.cultistStatues.push(statue);
                 }

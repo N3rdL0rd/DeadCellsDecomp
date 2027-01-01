@@ -396,7 +396,7 @@ class Indulgence extends Power {
     }
 
     public function getTarget(): en.Mob {
-        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this.owner._level.getEntities(en.Mob) : Array<en.Mob>));
         dh.remove(function(item) {
             var flag: Bool;
             if (item.life > 0 && !item.destroyed && item._targetable && this.owner.isOpponent(item)) {

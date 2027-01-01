@@ -16,7 +16,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         super();
         var game: pr.Game = pr.Game.ME;
         this.hero = _hero;
-        this.servante = (cast this.hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
+        this.servante = this.hero._level.getEntities(en.mob.AmazonTactic)[0];
         var langT: GetText = Lang.t;
         var name: String = langT.get(this.servante.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);

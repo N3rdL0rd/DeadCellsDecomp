@@ -56,7 +56,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("introWait", 99999.0 * this.cd.baseFps, false);
-        for (e in (cast this._level.entitiesByClass.get(56619) : Array<en.ltrap.UnstablePF>)) {
+        for (e in this._level.getEntities(en.ltrap.UnstablePF)) {
             var cellToRoom2: Int;
             if (e._level == null) {
                 cellToRoom2 = -1;
@@ -904,7 +904,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         var inf12: Rows.MobSkillRow = super.getOldSkillInfos("castMegaBomb");
         var atk11: tool.skill.OldMobSkill = super.createOldMobSkill(inf12);
-        atk11.canUse = () -> !this.bossRushModifiers.hasShockers || (cast this._level.entitiesByClass.get(15555) : Array<en.mob.Shocker>).length > 1;
+        atk11.canUse = () -> !this.bossRushModifiers.hasShockers || this._level.getEntities(en.mob.Shocker).length > 1;
         atk11.dynNeedFacing = () -> false;
         atk11.dynOnChargeStart = () -> {
             var loop: AnimManager = this.spr.get_anim().play(inf12.chargeAnim, null, null).loop(null);
@@ -1767,7 +1767,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setSideFloorState(true);
         this.setSpikesState(false);
         if (!this._level.game.isTraining()) {
-            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
+            for (e in this._level.getEntities(en.inter.ForceField)) {
                 var cellToRoom2: Int;
                 if (this._level == null) {
                     cellToRoom2 = -1;
@@ -1796,7 +1796,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     e.open();
                 }
             }
-            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in this._level.getEntities(en.inter.door.BossDoor)) {
                 var cellToRoom: Int;
                 if (this._level == null) {
                     cellToRoom = -1;
@@ -1827,7 +1827,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e in this._level.getEntities(en.Mob)) {
             var cellToRoom: Int;
             if (this._level == null) {
                 cellToRoom = -1;
@@ -1856,16 +1856,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e.kill();
             }
         }
-        for (e in (cast this._level.entitiesByClass.get(46930) : Array<en.inter.KingsHandBomb>)) {
+        for (e in this._level.getEntities(en.inter.KingsHandBomb)) {
             e.kill();
         }
-        for (e in (cast this._level.entitiesByClass.get(44356) : Array<en.gr.EnemyGrenade>)) {
+        for (e in this._level.getEntities(en.gr.EnemyGrenade)) {
             e.kill();
         }
-        for (e in (cast this._level.entitiesByClass.get(63924) : Array<en.gr.BossGrenade>)) {
+        for (e in this._level.getEntities(en.gr.BossGrenade)) {
             e.kill();
         }
-        for (e in (cast this._level.entitiesByClass.get(42100) : Array<en.gr.EnemyGrenadeSub>)) {
+        for (e in this._level.getEntities(en.gr.EnemyGrenadeSub)) {
             e.kill();
         }
     }
@@ -1901,7 +1901,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setTopFloorState(walkable: Bool): Void {
-        for (e in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
+        for (e in this._level.getEntities(en.ltrap.TriggeredPF)) {
             var cellToRoom2: Int;
             if (this._level == null) {
                 cellToRoom2 = -1;
@@ -1937,7 +1937,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setSideFloorState(walkable: Bool): Void {
-        for (e in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
+        for (e in this._level.getEntities(en.ltrap.TriggeredPF)) {
             var cellToRoom2: Int;
             if (this._level == null) {
                 cellToRoom2 = -1;
@@ -1973,7 +1973,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setSpikesState(out: Bool): Void {
-        for (e in (cast this._level.entitiesByClass.get(38199) : Array<en.ltrap.TriggeredSpikes>)) {
+        for (e in this._level.getEntities(en.ltrap.TriggeredSpikes)) {
             var cellToRoom2: Int;
             if (this._level == null) {
                 cellToRoom2 = -1;
@@ -2249,7 +2249,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag4 = false;
         }
         if (flag4) {
-            for (e in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
+            for (e in this._level.getEntities(en.Bullet)) {
                 var flag5: Bool;
                 if (e.life > 0 && !e.destroyed && e._team == this._level.teamHero) {
                     var dir: Int;
@@ -2756,7 +2756,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case 10:
                 var n: Int = 0;
                 var n19: Int = 0;
-                var mobs: Array<en.Mob> = cast this._level.entitiesByClass.get(32068);
+                var mobs: Array<en.Mob> = this._level.getEntities(en.Mob);
                 while (n19 < mobs.length) {
                     var e: en.Mob = mobs[n19];
                     n19++;

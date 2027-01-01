@@ -63,7 +63,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         } else {
             this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
         }
-        var plants: Array<en.ltrap.CarnivorousPlant> = cast this.hero._level.entitiesByClass.get(4550);
+        var plants: Array<en.ltrap.CarnivorousPlant> = this.hero._level.getEntities(en.ltrap.CarnivorousPlant);
         for (plant in plants) {
             var flag: Bool;
             if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {

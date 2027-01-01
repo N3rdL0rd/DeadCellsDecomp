@@ -330,7 +330,7 @@ class AnchorGuy extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast this._level.entitiesByClass.get(20797) : Array<en.mob.AnchorGuy>)) {
+        for (item in this._level.getEntities(en.mob.AnchorGuy)) {
             result.push(item);
         }
         return result;

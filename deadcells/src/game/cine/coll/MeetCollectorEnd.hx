@@ -26,9 +26,9 @@ class MeetCollectorEnd extends GameCinematic {
     public function new(onEnd: (Void -> Void)) {
         super();
         this.hero = pr.Game.ME.hero;
-        this.collector = (cast pr.Game.ME.curLevel.entitiesByClass.get(54831) : Array<en.inter.npc.Collector>)[0];
-        this.cureMachine = (cast pr.Game.ME.curLevel.entitiesByClass.get(53044) : Array<en.inter.CureMachine>)[0];
-        this.boss = (cast pr.Game.ME.curLevel.entitiesByClass.get(24919) : Array<en.mob.boss.Collector>)[0];
+        this.collector = pr.Game.ME.curLevel.getEntities(en.inter.npc.Collector)[0];
+        this.cureMachine = pr.Game.ME.curLevel.getEntities(en.inter.CureMachine)[0];
+        this.boss = pr.Game.ME.curLevel.getEntities(en.mob.boss.Collector)[0];
         pr.Game.ME.user.story.counters.set("collectorMet", 1);
         if (this.boss == null) {
             throw "there is no boss collector";

@@ -759,7 +759,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         verticalTarget -= 30.0;
                                     }
                                     if (this.tracked.cd.has("onElevator")) {
-                                        for (e in (cast this.level.entitiesByClass.get(63654) : Array<en.inter.Elevator>)) {
+                                        for (e in this.level.getEntities(en.inter.Elevator)) {
                                             if (e.isSnapping(this.tracked)) {
                                                 var q: Float;
                                                 if (e.dy < 0.0) {

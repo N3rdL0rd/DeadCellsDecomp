@@ -285,7 +285,7 @@ class Necromant extends en.Mob {
             atk2.interrupt();
             return;
         }
-        for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
+        for (e in this._level.getEntities(Entity)) {
             var flag: Bool;
             if (!Std.is(e, en.Mob) && !Std.is(e, en.Pet)) {
                 var flag2: Bool;
@@ -362,28 +362,28 @@ class Necromant extends en.Mob {
     public function getReviveTarget(): Entity {
         var all: Array<Entity> = ([] : Array<Entity>);
         var necromancySpots: Array<en.NecromancySpot> = ([] : Array<en.NecromancySpot>);
-        for (item in (cast this._level.entitiesByClass.get(11059) : Array<en.NecromancySpot>)) {
+        for (item in this._level.getEntities(en.NecromancySpot)) {
             if (item.canStartNecromancy()) {
                 necromancySpots.push(item);
             }
         }
         all = cast all.concat(cast necromancySpots);
         var bootlegSwordsmans: Array<en.mob.BootlegSwordsman> = ([] : Array<en.mob.BootlegSwordsman>);
-        for (item2 in (cast this._level.entitiesByClass.get(25270) : Array<en.mob.BootlegSwordsman>)) {
+        for (item2 in this._level.getEntities(en.mob.BootlegSwordsman)) {
             if (item2.canStartNecromancy()) {
                 bootlegSwordsmans.push(item2);
             }
         }
         all = cast all.concat(cast bootlegSwordsmans);
         var bootlegBowmans: Array<en.mob.BootlegBowman> = ([] : Array<en.mob.BootlegBowman>);
-        for (item3 in (cast this._level.entitiesByClass.get(14634) : Array<en.mob.BootlegBowman>)) {
+        for (item3 in this._level.getEntities(en.mob.BootlegBowman)) {
             if (item3.canStartNecromancy()) {
                 bootlegBowmans.push(item3);
             }
         }
         all = cast all.concat(cast bootlegBowmans);
         var bootlegShovelmans: Array<en.mob.BootlegShovelman> = ([] : Array<en.mob.BootlegShovelman>);
-        for (item4 in (cast this._level.entitiesByClass.get(34558) : Array<en.mob.BootlegShovelman>)) {
+        for (item4 in this._level.getEntities(en.mob.BootlegShovelman)) {
             if (item4.canStartNecromancy()) {
                 bootlegShovelmans.push(item4);
             }

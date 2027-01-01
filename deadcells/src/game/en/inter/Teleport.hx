@@ -323,7 +323,7 @@ class Teleport extends en.Interactive {
                 targets.push(t);
             }
         }
-        for (t in (cast this._level.entitiesByClass.get(20446) : Array<en.inter.exit.BgDoor>)) {
+        for (t in this._level.getEntities(en.inter.exit.BgDoor)) {
             if (t.shouldServeAsTp) {
                 targets.push(t);
             }
@@ -379,7 +379,7 @@ class Teleport extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.opened) {
-            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
+            for (e in this._level.getEntities(en.Hero)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx: Int;
                 eCx = e.cx;

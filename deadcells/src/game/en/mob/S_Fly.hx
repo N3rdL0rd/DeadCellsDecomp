@@ -692,7 +692,7 @@ class S_Fly extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var flyRadius: Int = 24;
-        for (e in (cast this._level.entitiesByClass.get(59993) : Array<en.mob.S_Fly>)) {
+        for (e in this._level.getEntities(en.mob.S_Fly)) {
             var flag: Bool;
             if (e != this && !e.destroyed) {
                 var distSq: Float;

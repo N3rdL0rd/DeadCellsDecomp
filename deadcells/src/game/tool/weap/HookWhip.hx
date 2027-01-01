@@ -34,7 +34,7 @@ class HookWhip extends tool.Weapon {
     public override function prepare(attackSpeed: Float): Void {
         super.prepare(attackSpeed);
         if (this.item.hasAffix("Retiarus") && !this.owner.cd.has("retiarusCaltrops")) {
-            for (e in (cast this.owner._level.entitiesByClass.get(31366) : Array<en.CaltropRetiarus>)) {
+            for (e in this.owner._level.getEntities(en.CaltropRetiarus)) {
                 e.destroy();
             }
             var inf: Rows.AffixRow = Data.affix.byId.get("Retiarus");

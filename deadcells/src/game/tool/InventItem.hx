@@ -954,7 +954,7 @@ class InventItem implements hxbit.Serializable {
             return;
         }
         var n: Int = this.getMaxAmmo();
-        var ammos: Array<en.loot.Ammo> = cast level.entitiesByClass.get(60619);
+        var ammos: Array<en.loot.Ammo> = level.getEntities(en.loot.Ammo);
         for (e in ammos) {
             if (e.item == this) {
                 n--;

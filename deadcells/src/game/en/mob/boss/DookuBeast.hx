@@ -163,7 +163,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function init(): Void {
         if (this.manager == null) {
-            this.manager = (cast this._level.entitiesByClass.get(23126) : Array<en.DookuManager>)[0];
+            this.manager = this._level.getEntities(en.DookuManager)[0];
         }
         this.rseed = new Rand(this._level.map.seed);
         this.currentBossCells = this._level.game.user.br_numActivated();
@@ -186,7 +186,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dookuHeadOffset = Std.int(cast 0);
         this.dookuHandOffset = Std.int(cast 72);
         this.floatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
-        for (pf in (cast this._level.entitiesByClass.get(24137) : Array<en.inter.DookuBreakableFloor>)) {
+        for (pf in this._level.getEntities(en.inter.DookuBreakableFloor)) {
             this.floatingPlatforms.push(pf);
         }
         this.skyBallYSpawnPos = (this.floatingPlatforms[1].get_floorY() - 30) * 24;
@@ -435,7 +435,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     this.phasefloatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
                     var i: Int = 0;
-                    var dookuBreakableFloors: Array<en.inter.DookuBreakableFloor> = cast this._level.entitiesByClass.get(24137);
+                    var dookuBreakableFloors: Array<en.inter.DookuBreakableFloor> = this._level.getEntities(en.inter.DookuBreakableFloor);
                         while (i < dookuBreakableFloors.length) {
                         var pf: en.inter.DookuBreakableFloor = dookuBreakableFloors[i];
                         i++;
@@ -585,7 +585,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         gc.cm.create({
             this._level.viewport.shakeReversedS(2.0, 2.0, 3.5);
-            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (e in this._level.getEntities(en.Mob)) {
                 if (e != this) {
                     e.kill();
                 }
@@ -1220,7 +1220,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cameraTrackingDisabled = true;
                 this.cleanDOT();
                 this.removeAllAffects(94);
-                for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+                for (ammo in this._level.getEntities(en.loot.Ammo)) {
                     if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                         ammo.fallFromEntity(true);
                     }
@@ -2224,7 +2224,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.hasEntityTouchChecks = false;
             this.cleanDOT();
             this.removeAllAffects(94);
-            for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+            for (ammo in this._level.getEntities(en.loot.Ammo)) {
                 if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                     ammo.fallFromEntity(true);
                 }
@@ -3858,7 +3858,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 return downcast4.framesToSec(downcast4.coolDownF);
             case SpawnMobs:
                 var n2: Int = 0;
-                var mobs: Array<en.Mob> = cast this._level.entitiesByClass.get(32068);
+                var mobs: Array<en.Mob> = this._level.getEntities(en.Mob);
                 while (true) {
                     if (n2 >= mobs.length) {
                         break;

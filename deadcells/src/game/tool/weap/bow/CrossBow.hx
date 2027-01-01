@@ -287,7 +287,7 @@ class CrossBowOffHand extends tool.Weapon {
             if (!hasSetF) {
                 crossBowWeapon.setCritFeedback(null);
             }
-            for (ammo in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+            for (ammo in this.owner._level.getEntities(en.loot.Ammo)) {
                 if (ammo.item == crossBowWeapon.item) {
                     ammo.fallFromEntity(true);
                 }

@@ -50,7 +50,7 @@ class EnterDookuBossRoom {
         this.h = hero;
         var game: pr.Game = pr.Game.ME;
         this.boss = this.h._level.boss;
-        var bossDoors: Array<en.inter.door.BossDoor> = cast this.h._level.entitiesByClass.get(30847);
+        var bossDoors: Array<en.inter.door.BossDoor> = this.h._level.getEntities(en.inter.door.BossDoor);
         this.boss.visible = false;
         this.boss.spr.set_visible(false);
         this.boss.setAffectS(21, 99999.0);
@@ -66,7 +66,7 @@ class EnterDookuBossRoom {
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.middleM = roomAt.getMarker("CustomSpot", "middle", false);
-        var manager: en.DookuManager = (cast this.h._level.entitiesByClass.get(23126) : Array<en.DookuManager>)[0];
+        var manager: en.DookuManager = this.h._level.getEntities(en.DookuManager)[0];
         this.fakeDooku = manager.fakeDooku;
         this.h.cancelMainSkills(null);
         this.h.cancelVelocities();
@@ -171,10 +171,10 @@ class EnterDookuBossRoom {
         this.h.spr.get_anim().stopWithStateAnims();
         this.h.closeSay();
         this.boss.closeSay();
-        for (richter in (cast this.boss._level.entitiesByClass.get(40569) : Array<en.inter.npc.RichterNpc>)) {
+        for (richter in this.boss._level.getEntities(en.inter.npc.RichterNpc)) {
             richter.destroy();
         }
-        for (alucard in (cast this.boss._level.entitiesByClass.get(60421) : Array<en.inter.npc.AlucardNpc>)) {
+        for (alucard in this.boss._level.getEntities(en.inter.npc.AlucardNpc)) {
             alucard.destroy();
         }
         var boss4: en.mob.Boss = this.boss;
@@ -224,7 +224,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -364,7 +364,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -529,7 +529,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -705,7 +705,7 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 this.heroWalkUntil(h, (boss.getRoom().x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
@@ -830,7 +830,7 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -979,7 +979,7 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1134,7 +1134,7 @@ class EDBR_Hector extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1296,7 +1296,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1431,7 +1431,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1595,7 +1595,7 @@ class EDBR_Simon extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1733,7 +1733,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
@@ -1869,7 +1869,7 @@ class EDBR_Trevor extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = pr.Game.ME.curLevel.getEntities(en.mob.boss.Dooku)[0];
         if (boss != null) {
             this.cm.create({
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);

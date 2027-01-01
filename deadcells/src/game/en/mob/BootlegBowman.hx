@@ -195,7 +195,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast this._level.entitiesByClass.get(14634) : Array<en.mob.BootlegBowman>)) {
+        for (item in this._level.getEntities(en.mob.BootlegBowman)) {
             result.push(item);
         }
         return result;

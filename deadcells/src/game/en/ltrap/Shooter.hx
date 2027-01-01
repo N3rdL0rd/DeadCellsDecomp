@@ -98,7 +98,7 @@ class Shooter extends en.LevelTrap {
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.shootAng, 0.5)).init();
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        for (e in (cast this._level.entitiesByClass.get(16132) : Array<en.ltrap.Shooter>)) {
+        for (e in this._level.getEntities(en.ltrap.Shooter)) {
             if (e.cy == this.cy && (e.cx == this.cx - 1 || e.cx == this.cx + 1)) {
                 e.trigger();
             }

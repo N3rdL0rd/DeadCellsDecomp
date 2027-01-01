@@ -23,7 +23,7 @@ class LegendaryAltar extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
         super(lvl, x, y);
-        for (z in (cast lvl.entitiesByClass.get(3929) : Array<en.inter.ZDoor>)) {
+        for (z in lvl.getEntities(en.inter.ZDoor)) {
             if (z.get_pf() == super.get_pf() && z.cx + 1 >= this.cx && this.cx >= z.cx - 1) {
                 var wantedDir: Int;
                 wantedDir = (z.cx < this.cx ? 1 : -1);
@@ -762,7 +762,7 @@ class LegendaryAltar extends en.Interactive {
         if (!this.item.hasTag("TierUpgrade")) {
             this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 16760576);
         }
-        for (is in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
+        for (is in this._level.getEntities(en.inter.ItemAltar)) {
             var cellToRoom2: Int;
             if (this._level == null) {
                 cellToRoom2 = -1;
@@ -843,7 +843,7 @@ class LegendaryAltar extends en.Interactive {
             this.locked = false;
             var d2: Float = cast 14;
             d2 *= d2;
-            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+            for (e in this._level.getEntities(en.Mob)) {
                 var flag2: Bool;
                 if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob) && !e.elite && e._team == this._level.teamMob && !e.hidden) {
                     var distSq: Float;

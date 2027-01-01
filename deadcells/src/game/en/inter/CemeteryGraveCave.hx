@@ -121,7 +121,7 @@ class CemeteryGraveCave extends en.Interactive {
     public function openDoor(by: Entity): Void {
         var checkedSelf = this;
         var targets: Array<en.inter.door.TriggeredDoor> = ([] : Array<en.inter.door.TriggeredDoor>);
-        for (item in (cast this._level.entitiesByClass.get(64804) : Array<en.inter.door.TriggeredDoor>)) {
+        for (item in this._level.getEntities(en.inter.door.TriggeredDoor)) {
             var cellToRoom2: Int;
             if (item._level == null) {
                 cellToRoom2 = -1;

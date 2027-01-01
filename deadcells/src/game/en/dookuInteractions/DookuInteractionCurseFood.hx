@@ -30,7 +30,7 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
 
     public override function canTrigger(): Bool {
         var possibleFoods: Array<en.inter.ItemDrop> = ([] : Array<en.inter.ItemDrop>);
-        for (item in (cast this.parent._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+        for (item in this.parent._level.getEntities(en.inter.ItemDrop)) {
             if (item.item.isHealing() && item.isOnScreen && !item.item.hasAffix("InfectedFood")) {
                 possibleFoods.push(item);
             }

@@ -74,7 +74,7 @@ class AncientTemple extends BiomeDisp {
     public override function render(): Void {
         super.render();
         this.renderBackground();
-        for (e in (cast this.level.entitiesByClass.get(20446) : Array<en.inter.exit.BgDoor>)) {
+        for (e in this.level.getEntities(en.inter.exit.BgDoor)) {
             if (e.destColor == null) {
                 (cast e.spr.addShader(this.glowShader) : GlowKey);
             }

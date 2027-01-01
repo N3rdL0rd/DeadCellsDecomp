@@ -343,7 +343,7 @@ class AssistMode extends OptionsBase {
         if (pr.Game.ME == null || pr.Game.ME.curLevel == null) {
             return;
         }
-        var mobs: Array<en.Mob> = cast pr.Game.ME.curLevel.entitiesByClass.get(32068);
+        var mobs: Array<en.Mob> = pr.Game.ME.curLevel.getEntities(en.Mob);
         for (mob in mobs) {
             mob.reloadLife();
         }

@@ -817,7 +817,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         var owner5: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
         this.owner._level.fx.hitLines((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0 - e.hei * 0.5) + ((e == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * e.radius), ((e == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))), cast(super.get_curSkillInf().glowColor, Int), null);
-        for (e2 in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+        for (e2 in this.owner._level.getEntities(en.Mob)) {
             var flag: Bool;
             if (e != e2) {
                 var owner6: en.Hero;

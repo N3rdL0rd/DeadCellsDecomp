@@ -923,7 +923,7 @@ class Harpy extends en.Mob {
                     element1;
                     return Std.random(51) * (Std.random(2) * 2 - 1);
                 });
-                for (e in (cast this._level.entitiesByClass.get(35335) : Array<en.mob.Harpy>)) {
+                for (e in this._level.getEntities(en.mob.Harpy)) {
                     if (e != this && !e.destroyed && !e.isOutOfGame) {
                         h.score(function(element2) {
                             element2;
@@ -1211,7 +1211,7 @@ class Harpy extends en.Mob {
             super.removeAllAffects(46);
         }
         var flyRadius: Int = 24;
-        for (e in (cast this._level.entitiesByClass.get(35335) : Array<en.mob.Harpy>)) {
+        for (e in this._level.getEntities(en.mob.Harpy)) {
             var flag7: Bool;
             if (e != this && !e.destroyed) {
                 var distSq: Float;

@@ -19,7 +19,7 @@ class GodAxeWeapon extends tool.Weapon {
             return;
         }
         var recalled: Bool = false;
-        var ammos: Array<en.loot.Ammo> = cast this.owner._level.entitiesByClass.get(60619);
+        var ammos: Array<en.loot.Ammo> = this.owner._level.getEntities(en.loot.Ammo);
         for (e in ammos) {
             if (e.life > 0 && !e.destroyed && e.item == this.item && !e.magneting && e._team == pr.Game.ME.hero._team) {
                 e.fallFromEntity(null);
