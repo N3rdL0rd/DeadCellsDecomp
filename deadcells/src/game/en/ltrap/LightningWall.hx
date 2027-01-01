@@ -132,8 +132,6 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
         var ang: Float = switch (this.rot) {
@@ -146,7 +144,7 @@ class LightningWall extends en.LevelTrap {
         super.initSprite(assetsGameElements, group, xr, 0.5, Const.DP_FOREGROUND, null, null, null);
         var spr: HSprite = this.spr;
         spr.rotation = ang;
-        var hSprite: HSprite = Assets.gameElements.h_get((invert ? "trapWall_Left" : "trapWall_Right"), 0, (invert ? 1.0 : 0.0), 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get((invert ? "trapWall_Left" : "trapWall_Right"), 0, (invert ? 1.0 : 0.0), 0.5);
         this.endBall = hSprite;
         this.endBall.rotation = ang;
         this._level.scroller.addChildAt(this.endBall, this.curLayer);

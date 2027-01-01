@@ -130,15 +130,13 @@ class DoubleHero extends GameCinematic {
             @:step {
                 var plays: Null<Int> = 1;
                 var flag: Null<Bool> = true;
-                var __dcNs: Null<Bool> = null;
-                var __dcNp: Null<h2d.Object> = null;
                 if (flag == null) {
                     flag = false;
                 }
                 if (plays == null) {
                     plays = 99999;
                 }
-                var hSprite: HSprite = Assets.fx.h_get("spit", __dcNs, __dcNp);
+                var hSprite: HSprite = Assets.fx.h_get("spit");
                 hSprite.anim.play("spit", plays, null);
                 if (cast(flag, Bool)) {
                     hSprite.anim.killAfterPlay();

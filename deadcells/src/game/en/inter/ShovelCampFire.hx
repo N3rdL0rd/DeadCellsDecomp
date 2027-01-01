@@ -58,13 +58,11 @@ class ShovelCampFire extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
         super.initSprite(friendAtlas, "SKR_firecampStone", 0.5, cast 1, Const.DP_ROOM_MAIN, true, null, null);
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
-        var hSprite: HSprite = fxLevelFire.h_get("fxLHFireSmall", __dcNs, __dcNp);
+        var hSprite: HSprite = fxLevelFire.h_get("fxLHFireSmall");
         this.fire = hSprite;
         this._level.scroller.addChildAt(this.fire, Const.DP_ROOM_MAIN_FX);
         var fire: HSprite = this.fire;

@@ -76,13 +76,11 @@ class CellShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.initCellIcons();
         super.initSprite(Assets.gameElements, "steleCell", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.glows = ([] : Array<HSprite>);
-        var e: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
+        var e: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;
@@ -90,7 +88,7 @@ class CellShrine extends en.Interactive {
         e.x = this.getFootX();
         e.y = this.getFootY() - 23.0;
         this.glows.push(e);
-        var e1: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
+        var e1: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
         e1.blendMode = h2d.BlendMode.Add;
         e1.alpha = 0.2;
@@ -98,7 +96,7 @@ class CellShrine extends en.Interactive {
         e1.x = this.getFootX();
         e1.y = this.getFootY() - 23.0;
         this.glows.push(e1);
-        var e11: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
+        var e11: HSprite = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e11, Const.DP_ROOM_MAIN);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.2;
@@ -106,7 +104,7 @@ class CellShrine extends en.Interactive {
         e11.x = this.getFootX();
         e11.y = this.getFootY() - 23.0;
         this.glows.push(e11);
-        e = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1, __dcNs, __dcNp);
+        e = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;

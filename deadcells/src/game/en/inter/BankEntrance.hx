@@ -55,10 +55,8 @@ class BankEntrance extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = Assets.common.h_get("chestBasicRockBack", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.common.h_get("chestBasicRockBack", 0, 0.5, 1);
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
         this.rockBack.blendMode = h2d.BlendMode.None;
@@ -66,14 +64,14 @@ class BankEntrance extends en.Interactive {
         (cast this.rockBack.addShader(new NormalMap(this.rockBack.lib.getNormalMapFromSprite(this.rockBack))) : NormalMap);
         super.initSprite(Assets.gameElements, "U28Bank/chestBankClosed", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
-        var hSprite2: HSprite = Assets.gameElements.h_get("chestBankOpenTop", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("chestBankOpenTop", 0, 0.5, 1);
         this.chestOpenTop = hSprite2;
         this._level.scroller.addChildAt(this.chestOpenTop, Const.DP_ROOM_BACK);
         var chestOpenTop: HSprite = this.chestOpenTop;
         chestOpenTop.x = (this.cx + 1) * 24;
         chestOpenTop.y = (this.cy + 1) * 24;
         this.chestOpenTop.alpha = 0.0;
-        var hSprite3: HSprite = Assets.common.h_get("chestBasicRockFront", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite3: HSprite = Assets.common.h_get("chestBasicRockFront", 0, 0.5, 1);
         this.rockFront = hSprite3;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
         this.rockFront.blendMode = h2d.BlendMode.None;
@@ -85,10 +83,10 @@ class BankEntrance extends en.Interactive {
         var rockFront: HSprite = this.rockFront;
         rockFront.x = this.getFootX();
         rockFront.y = this.getFootY();
-        var hSprite4: HSprite = Assets.gameElements.h_get("U28Bank/chestBankRune", 0, 0.715, 0.6, __dcNs, __dcNp);
+        var hSprite4: HSprite = Assets.gameElements.h_get("U28Bank/chestBankRune", 0, 0.715, 0.6);
         this.rune = hSprite4;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
-        var hSprite5: HSprite = Assets.gameElements.h_get("U28Bank/chestBankRuneGlow", 0, 0.71, 0.6, __dcNs, __dcNp);
+        var hSprite5: HSprite = Assets.gameElements.h_get("U28Bank/chestBankRuneGlow", 0, 0.71, 0.6);
         this.runeGlow = hSprite5;
         this.runeGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);

@@ -79,15 +79,13 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/gollum.atlas"), null, 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.anim.registerStateAnim("gollumIdle", 0, 0.2, null);
         this.spr.anim.registerStateAnim("gollumOff", 99, 0.2, () -> !this.isPresent);
         this.spr.anim.registerTransition("idle", "gollumGrabStart", "gollumGrab", null, null, null);
         var lib: SpriteLib = Assets.lib.get("atlas/gollum.atlas");
-        var hSprite: HSprite = lib.h_get("gollumWall", 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = lib.h_get("gollumWall", 0.5, 1);
         this.wall = hSprite;
         this.wall.blendMode = h2d.BlendMode.None;
         this._level.scroller.addChildAt(this.wall, Const.DP_ROOM_BACK);

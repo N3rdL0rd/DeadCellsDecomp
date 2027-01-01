@@ -19,11 +19,10 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function init(level: pr.Level, parent: h2d.Object, fromUI: Bool = false): Void {
-        var __dcNs: Null<Bool> = null;
         super.init(level, parent, fromUI);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
-            var hSprite: HSprite = Assets.gameElements.h_get("glasses", 0, 0.5, 0.5, __dcNs, parent);
+            var hSprite: HSprite = Assets.gameElements.h_get("glasses", 0, 0.5, 0.5, null, parent);
             this.deal = hSprite;
             if (parent == null) {
                 level.scroller.addChildAt(this.deal, Const.DP_ROOM_MAIN_HERO);
@@ -32,11 +31,10 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function initHead(level: pr.Level, layer: Int): Void {
-        var __dcNs: Null<Bool> = null;
         super.initHead(level, layer);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
-            var hSprite: HSprite = Assets.gameElements.h_get("glasses", 0, 0.5, 0.5, __dcNs, this.parent);
+            var hSprite: HSprite = Assets.gameElements.h_get("glasses", 0, 0.5, 0.5, null, this.parent);
             this.deal = hSprite;
             if (this.parent == null) {
                 level.scroller.addChildAt(this.deal, Const.DP_ROOM_MAIN_HERO);

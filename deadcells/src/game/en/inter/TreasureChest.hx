@@ -83,10 +83,8 @@ class TreasureChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = Assets.common.h_get("chestBasicRockBack", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.common.h_get("chestBasicRockBack", 0, 0.5, 1);
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
         this.rockBack.blendMode = h2d.BlendMode.None;
@@ -94,7 +92,7 @@ class TreasureChest extends en.Interactive {
         (cast this.rockBack.addShader(new NormalMap(this.rockBack.lib.getNormalMapFromSprite(this.rockBack))) : NormalMap);
         super.initSprite(Assets.common, "chestBasicClosed", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
-        var hSprite2: HSprite = Assets.common.h_get("chestBasicRockFront", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.common.h_get("chestBasicRockFront", 0, 0.5, 1);
         this.rockFront = hSprite2;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
         this.rockFront.blendMode = h2d.BlendMode.None;
@@ -106,10 +104,10 @@ class TreasureChest extends en.Interactive {
         var rockFront: HSprite = this.rockFront;
         rockFront.x = this.getFootX();
         rockFront.y = this.getFootY();
-        var hSprite3: HSprite = Assets.common.h_get("chestBasicRune", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite3: HSprite = Assets.common.h_get("chestBasicRune", 0, 0.5, 0.5);
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
-        var hSprite4: HSprite = Assets.common.h_get("chestBasicRuneGlow", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite4: HSprite = Assets.common.h_get("chestBasicRuneGlow", 0, 0.5, 0.5);
         this.runeGlow = hSprite4;
         this.runeGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);

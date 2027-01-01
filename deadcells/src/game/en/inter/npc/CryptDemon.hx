@@ -58,23 +58,14 @@ class CryptDemon extends en.inter.Npc {
         this.spr.anim.onEnterFrame = function(f: Int) {
             this.rimLight.set(null, this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight", f);
         };
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var flame: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonWillo", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(flame);
-        }
-        flame.setCenterRatio(0.0, 0.0);
-        if (__dcNs != null) {
-            flame.smooth = __dcNs;
-        }
+        var flame: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonWillo");
         flame.anim.play("cryptDemonWillo", 99999, null);
         this.flame = flame;
         this._level.scroller.addChildAt(this.flame, Const.DP_ROOM_MAIN);
         this.flame.anim.genSpeed = spd * 2.0;
         this.flame.setCenterRatio(0.5, 1.0);
         this.flame.blendMode = h2d.BlendMode.Add;
-        var rimLight: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonRimLight", __dcNs, __dcNp);
+        var rimLight: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonRimLight");
         this.rimLight = rimLight;
         this._level.scroller.addChildAt(this.rimLight, Const.DP_ROOM_MAIN);
         this.rimLight.setCenterRatio(0.5, 1.0);

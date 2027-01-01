@@ -21,13 +21,11 @@ class GiantEscape extends GameCinematic {
     public var rng: Rand;
 
     public function new(h: en.Hero) {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         this.hero = h;
         this.rng = new Rand(0);
         this.diveZone = new h2d.col.Bounds();
-        var hSprite: HSprite = this.hero._level.slib.h_get("rightHeadSide", 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = this.hero._level.slib.h_get("rightHeadSide", 0.5, 0.5);
         this.head = hSprite;
         var hero4: en.Hero = this.hero;
         var roomAt: Room;

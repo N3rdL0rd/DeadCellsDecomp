@@ -38,14 +38,12 @@ class Mirror extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.libMonsters = Assets.lib.get("atlas/monsters.atlas");
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
         super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
-        var hSprite: HSprite = Assets.gameElements.h_get("miroir_off", 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("miroir_off", 0.5, 1);
         this.mirrorOff = hSprite;
         this._level.scroller.addChildAt(this.mirrorOff, this.curLayer - 1);
         this.root = new h2d.Object(null);

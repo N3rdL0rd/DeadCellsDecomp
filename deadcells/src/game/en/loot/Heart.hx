@@ -33,14 +33,13 @@ class Heart extends en.Loot {
     }
 
     public override function initGfx(): Void {
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "RichterHeart", null, null, null, null, null, null);
         var sprScaleY: Float = (this.big ? 1.25 : 0.75);
         this.sprScaleY = sprScaleY;
         this.sprScaleX = sprScaleY;
         super.setDepth(Const.DP_FOREGROUND);
-        var hSprite: HSprite = Assets.fx.h_get("forbidden", __dcNs, this.spr);
+        var hSprite: HSprite = Assets.fx.h_get("forbidden", null, this.spr);
         this.forbiddenFx = hSprite;
         this.forbiddenFx.setCenterRatio(0.5, 0.5);
         var forbiddenFx: HSprite = this.forbiddenFx;

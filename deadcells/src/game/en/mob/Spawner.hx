@@ -39,30 +39,28 @@ class Spawner extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "spawnerCenter", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         super.disableBar();
         this.spr.anim.registerStateAnim("spawnerCenter", 0, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
-        var hSprite: HSprite = Assets.gameElements.h_get("meatPile", __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("meatPile");
         this.meat = hSprite;
         this._level.scroller.addChildAt(this.meat, Const.DP_ROOM_BACK);
         this.meat.setCenterRatio(0.5, 1.0);
-        var hSprite2: HSprite = Assets.gameElements.h_get("meatPipe", __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("meatPipe");
         this.pipe = hSprite2;
         this._level.scroller.addChildAt(this.pipe, Const.DP_ROOM_BACK);
         this.pipe.setCenterRatio(0.35, 1.0);
-        var hSprite3: HSprite = Assets.gameElements.h_get("spawnerGauge", __dcNs, __dcNp);
+        var hSprite3: HSprite = Assets.gameElements.h_get("spawnerGauge");
         this.bar = hSprite3;
         this._level.scroller.addChildAt(this.bar, Const.DP_ROOM_BACK);
         this.bar.setCenterRatio(0.5, 1.0);
-        var hSprite4: HSprite = Assets.gameElements.h_get("spawnerGaugeBottom", __dcNs, __dcNp);
+        var hSprite4: HSprite = Assets.gameElements.h_get("spawnerGaugeBottom");
         this.barBottom = hSprite4;
         this._level.scroller.addChildAt(this.barBottom, Const.DP_ROOM_BACK);
         this.barBottom.setCenterRatio(0.5, 0.0);
-        var hSprite5: HSprite = Assets.gameElements.h_get("spawnerGaugeTop", __dcNs, __dcNp);
+        var hSprite5: HSprite = Assets.gameElements.h_get("spawnerGaugeTop");
         this.barTop = hSprite5;
         this._level.scroller.addChildAt(this.barTop, Const.DP_ROOM_BACK);
         this.barTop.setCenterRatio(0.5, 0.0);

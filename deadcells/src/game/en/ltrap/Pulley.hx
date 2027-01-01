@@ -339,8 +339,6 @@ class Pulley extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 1.25, Const.DP_FOREGROUND, null, null, null);
         this.chainLeft = new en.ltrap.Pulley.PulleyChain();
@@ -355,9 +353,9 @@ class Pulley extends en.LevelTrap {
         this.chainRight.getStartY = () -> this.get_chainRightStartPointY();
         this.chainRight.getEndX = () -> this.chainRightEndPointX;
         this.chainRight.getEndY = () -> this.chainRightEndPointY;
-        var hSprite: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5);
         this.gearLeft = hSprite;
-        var hSprite2: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5);
         this.gearRight = hSprite2;
         var room: Room = this._level.map.getRoomAt(this.cx, this.cy);
         var markersOfType: Array<Marker> = this._level.map.getRoomAt(this.cx, this.cy).getMarkersOfType("BgWall");
@@ -372,10 +370,10 @@ class Pulley extends en.LevelTrap {
         }
         if (flag) {
             if (this.directionPlacement < 0) {
-                var hSprite3: HSprite = Assets.gameElements.h_get("pulleyInteriorLeft", 0, 0.5, 0.5, __dcNs, __dcNp);
+                var hSprite3: HSprite = Assets.gameElements.h_get("pulleyInteriorLeft", 0, 0.5, 0.5);
                 this.wood = hSprite3;
             } else {
-                var hSprite4: HSprite = Assets.gameElements.h_get("pulleyInteriorRight", 0, 0.5, 0.5, __dcNs, __dcNp);
+                var hSprite4: HSprite = Assets.gameElements.h_get("pulleyInteriorRight", 0, 0.5, 0.5);
                 this.wood = hSprite4;
             }
         }

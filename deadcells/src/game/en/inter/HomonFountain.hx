@@ -28,15 +28,13 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(this._level.slib, "fountain", 0.5, 1.0, Const.DP_ROOM_FRONT, null, null, null);
-        var hSprite: HSprite = this._level.slib.h_get("fountain_add", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = this._level.slib.h_get("fountain_add", 0, 0.5, 1);
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_FRONT);
-        var hSprite2: HSprite = this._level.slib.h_get("fountainFlowers", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite2: HSprite = this._level.slib.h_get("fountainFlowers", 0, 0.5, 1);
         this.flowers = hSprite2;
         this.flowers.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.flowers, Const.DP_ROOM_FRONT);

@@ -27,13 +27,11 @@ class Cannon extends en.active.Turret {
     @:generated public static var __eclids: Array<Int> = [49183, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "CannonSocle", 0.5, cast 1, null, null, null, null);
-        var hSprite: HSprite = Assets.gameElements.h_get("CannonBody", 0, 0.35, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("CannonBody", 0, 0.35, 0.5);
         this.rightCannon = hSprite;
-        var hSprite2: HSprite = Assets.gameElements.h_get("CannonBody", 0, 0.35, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("CannonBody", 0, 0.35, 0.5);
         this.leftCannon = hSprite2;
         this._level.scroller.addChildAt(this.rightCannon, Const.DP_ROOM_MAIN_BACK);
         this._level.scroller.addChildAt(this.leftCannon, Const.DP_ROOM_MAIN_BACK);

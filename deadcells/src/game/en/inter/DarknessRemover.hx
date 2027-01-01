@@ -54,8 +54,6 @@ class DarknessRemover extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
@@ -66,31 +64,31 @@ class DarknessRemover extends en.Interactive {
         this.deferred = new DarknessRemoverLight(null);
         this._level.scroller.addChildAt(this.deferred, Const.DP_FOREGROUND);
         this.holes = ([] : Array<DarknessHole>);
-        var s: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
+        var s: HSprite = Assets.fx.h_get("fxDarknessHalo", null, this.deferred);
         s.setCenterRatio(0.5, 0.5);
         var rotation: Float = Math.random() * 6.28;
         s.rotation = rotation;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: 0.004 + Math.random() * 0.001, scale: 1.0 });
-        var s2: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
+        var s2: HSprite = Assets.fx.h_get("fxDarknessHalo", null, this.deferred);
         s2.setCenterRatio(0.5, 0.5);
         var rotation2: Float = Math.random() * 6.28;
         s2.rotation = rotation2;
         s2.alpha = 0.6;
         this.holes.push(cast { s: s2, dr: (0.004 + Math.random() * 0.001) * 2.0, scale: 0.85 });
-        var s3: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
+        var s3: HSprite = Assets.fx.h_get("fxDarknessHalo", null, this.deferred);
         s3.setCenterRatio(0.5, 0.5);
         var rotation3: Float = Math.random() * 6.28;
         s3.rotation = rotation3;
         s3.alpha = 0.6;
         this.holes.push(cast { s: s3, dr: (0.004 + Math.random() * 0.001) * 3.0, scale: 0.7 });
-        s = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
+        s = Assets.fx.h_get("fxDarknessHalo", null, this.deferred);
         s.setCenterRatio(0.5, 0.5);
         var rotation4: Float = Math.random() * 6.28;
         s.rotation = rotation4;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: (0.004 + Math.random() * 0.001) * 4.0, scale: 0.55 });
-        var hSprite: HSprite = Assets.gameElements.h_get((this.permanent ? "steleCurseBigSpec" : "steleCurseSmallSpec"), 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get((this.permanent ? "steleCurseBigSpec" : "steleCurseSmallSpec"), 0, 0.5, 1);
         this.specular = hSprite;
         this._level.scroller.addChildAt(this.specular, Const.DP_ROOM_BACK);
         this.initLight();

@@ -111,10 +111,8 @@ class BigBell extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = this._level.slib.h_get("trackBall", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = this._level.slib.h_get("trackBall", 0, 0.5, 0.5);
         this.ball = hSprite;
         this._level.scroller.addChildAt(this.ball, Const.DP_ROOM_BACK);
         this.ball.blendMode = h2d.BlendMode.None;

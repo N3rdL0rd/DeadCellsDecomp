@@ -30,7 +30,6 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var __dcNs: Null<Bool> = null;
         var tname: String;
         var tname2: Null<Float>;
         var centerFactorY: Null<Float>;
@@ -55,7 +54,7 @@ class UnstableGround extends en.LevelTrap {
                     }
                 }
             }
-            spr = Assets.gameElements.h_get(tname, 0.5, 0.0, __dcNs, this.spr);
+            spr = Assets.gameElements.h_get(tname, 0.5, 0.0, null, this.spr);
             spr.x = i * 24;
         }
         this.sprOffsetY = 0.0;

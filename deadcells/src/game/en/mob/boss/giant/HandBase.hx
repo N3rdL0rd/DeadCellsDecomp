@@ -131,8 +131,6 @@ class HandBase extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.time = 0.0;
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), (this.right ? "rightHandClosed" : "leftHandClosed"), 0.5, 0.5, null, null, null, null);
@@ -140,12 +138,12 @@ class HandBase extends en.Mob {
             this.sprScaleX = -1.0;
         }
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var hSprite: HSprite = lib.h_get((this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = lib.h_get((this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0.5, 0.5);
         this.overFx = hSprite;
         var colorsData: Array<GlowKeyParams> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var hSprite2: HSprite = lib2.h_get((this.right ? "rightHandGlow" : "leftHandGlow"), 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = lib2.h_get((this.right ? "rightHandGlow" : "leftHandGlow"), 0.5, 0.5);
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);
         var t: h3d.mat.Texture = hxd.Res.textures.impulseH.toTexture();

@@ -41,27 +41,9 @@ class ScoringDoor extends en.Interactive {
     }
 
     public function drawDoor(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "dailyRunDoorGlow", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        hSprite.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
-        this.glowDoor = hSprite;
+        this.glowDoor = Assets.common.h_get("dailyRunDoorGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(this.glowDoor, this.curLayer);
-        var hSprite2: HSprite = Assets.common.h_get("dailyRunDoorBack", 0, 0, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.common.h_get("dailyRunDoorBack", 0, 0);
         this.bg = hSprite2;
         super.setGlowColor(296110, null, null, this.bg);
         this._level.scroller.addChildAt(this.bg, this.curLayer - 1);
@@ -69,13 +51,13 @@ class ScoringDoor extends en.Interactive {
         bg2.scaleX = 4.5;
         var bg3: HSprite = this.bg;
         bg3.scaleY = 4.6;
-        var hSprite3: HSprite = Assets.common.h_get("dailyRunDoorLeft", 0, 0, 1, __dcNs, __dcNp);
+        var hSprite3: HSprite = Assets.common.h_get("dailyRunDoorLeft", 0, 0, 1);
         this.leftDoor = hSprite3;
         this._level.scroller.addChildAt(this.leftDoor, this.curLayer - 1);
-        var hSprite4: HSprite = Assets.common.h_get("dailyRunDoorRight", 0, 1, 1, __dcNs, __dcNp);
+        var hSprite4: HSprite = Assets.common.h_get("dailyRunDoorRight", 0, 1, 1);
         this.rightDoor = hSprite4;
         this._level.scroller.addChildAt(this.rightDoor, this.curLayer - 1);
-        var hSprite5: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0, __dcNs, __dcNp);
+        var hSprite5: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0);
         this.leftTriangle = hSprite5;
         var leftTriangle2: HSprite = this.leftTriangle;
         leftTriangle2.scaleX = 2.0;
@@ -83,7 +65,7 @@ class ScoringDoor extends en.Interactive {
         leftTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.leftTriangle);
         this.rightDoor.addChild(this.leftTriangle);
-        var hSprite6: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0, __dcNs, __dcNp);
+        var hSprite6: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0);
         this.rightTriangle = hSprite6;
         var rightTriangle2: HSprite = this.rightTriangle;
         rightTriangle2.scaleX = -2.0;
@@ -91,13 +73,13 @@ class ScoringDoor extends en.Interactive {
         rightTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.rightTriangle);
         this.leftDoor.addChild(this.rightTriangle);
-        var hSprite7: HSprite = Assets.common.h_get("dailyRunDoorClock", 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite7: HSprite = Assets.common.h_get("dailyRunDoorClock", 0.5, 0.5);
         this.circleClock = hSprite7;
         this._level.scroller.addChildAt(this.circleClock, this.curLayer - 1);
-        var hSprite8: HSprite = Assets.common.h_get("dailyRunDoorHandSmall", 0.5, 1, __dcNs, __dcNp);
+        var hSprite8: HSprite = Assets.common.h_get("dailyRunDoorHandSmall", 0.5, 1);
         this.minutesClock = hSprite8;
         this._level.scroller.addChildAt(this.minutesClock, this.curLayer - 1);
-        var hSprite9: HSprite = Assets.common.h_get("dailyRunDoorHandBig", 0.5, 1, __dcNs, __dcNp);
+        var hSprite9: HSprite = Assets.common.h_get("dailyRunDoorHandBig", 0.5, 1);
         this.hourClock = hSprite9;
         this._level.scroller.addChildAt(this.hourClock, this.curLayer - 1);
     }

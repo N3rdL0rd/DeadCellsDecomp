@@ -12,10 +12,8 @@ import level.LevelAudio.Event;
 
 class DeathCustomChain extends tool.Chain {
     public function new() {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super(Assets.gameElements, "RottingCorps", false, null, 1);
-        var hSprite: HSprite = Assets.gameElements.h_get("RottingCorps", __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("RottingCorps");
         var iPoint: h2d.col.IPoint;
         if (!hSprite.destroyed && hSprite.lib != null && hSprite.groupName != null && hSprite.frameData != null) {
             var frameData: FrameData = hSprite.frameData;

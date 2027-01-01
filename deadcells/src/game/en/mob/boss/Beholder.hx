@@ -2117,12 +2117,10 @@ private class Anchor {
     public var dy: Float;
 
     public function new(b: en.mob.boss.Beholder, pos: Direction) {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         this.b = b;
         this.pos = pos;
         var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var hSprite: HSprite = lib.h_get("chainAnchor", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = lib.h_get("chainAnchor", 0, 0.5, 0.5);
         this.spr = hSprite;
         this.spr.anim.play("chainAnchor", null, null).loop(null);
         b._level.scroller.addChildAt(this.spr, Const.DP_FOREGROUND);

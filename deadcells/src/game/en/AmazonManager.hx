@@ -154,10 +154,8 @@ class AmazonManager extends Entity {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = this._level.slib.h_get("afterImage_amazon", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = this._level.slib.h_get("afterImage_amazon", 0, 0.5, 0.5);
         this.afterImageAmazon = hSprite;
         this.afterImageAmazon.alpha = 0.0;
         this._level.scroller.addChildAt(this.afterImageAmazon, Const.DP_FOREGROUND_FX);

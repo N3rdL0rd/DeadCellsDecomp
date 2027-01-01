@@ -89,8 +89,6 @@ class CursedChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(9);
         var langT: GetText = Lang.t;
@@ -120,13 +118,13 @@ class CursedChest extends en.Interactive {
         var langT12: GetText = Lang.t;
         nativeArray2[2] = langT12._("DLCP_CURSEDCHEST_REACT_CAT_3");
         this.catReacts = cast hl.types.ArrayObj.alloc(nativeArray2);
-        var hSprite: HSprite = Assets.common.h_get("chestRockBack", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.common.h_get("chestRockBack", 0, 0.5, 1);
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
         this.rockBack.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.rockBack, "MainBackWalls");
         (cast this.rockBack.addShader(new NormalMap(this.rockBack.lib.getNormalMapFromSprite(this.rockBack))) : NormalMap);
-        var hSprite2: HSprite = Assets.common.h_get("chestChainLeft", 0, 0, 1, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.common.h_get("chestChainLeft", 0, 0, 1);
         this.chainLeft = hSprite2;
         this._level.scroller.addChildAt(this.chainLeft, Const.DP_ROOM_BACK);
         var chainLeft: HSprite = this.chainLeft;
@@ -134,26 +132,26 @@ class CursedChest extends en.Interactive {
         chainLeft.y = this.getFootY();
         super.initSprite(Assets.common, "chestBot", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
-        var hSprite3: HSprite = Assets.common.h_get("chestTop", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite3: HSprite = Assets.common.h_get("chestTop", 0, 0.5, 1);
         this.top = hSprite3;
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK);
-        var hSprite4: HSprite = Assets.common.h_get("chestChainRight", 0, 1, 1, __dcNs, __dcNp);
+        var hSprite4: HSprite = Assets.common.h_get("chestChainRight", 0, 1, 1);
         this.chainRight = hSprite4;
         this._level.scroller.addChildAt(this.chainRight, Const.DP_ROOM_BACK);
         var chainRight: HSprite = this.chainRight;
         chainRight.x = this.getFootX() + 80.0;
         chainRight.y = this.getFootY();
-        var hSprite5: HSprite = Assets.common.h_get("chestHeadBot", 0, 0.5, 0, __dcNs, __dcNp);
+        var hSprite5: HSprite = Assets.common.h_get("chestHeadBot", 0, 0.5, 0);
         this.headBot = hSprite5;
         this._level.scroller.addChildAt(this.headBot, Const.DP_ROOM_BACK);
-        var hSprite6: HSprite = Assets.common.h_get("chestHeadTop", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite6: HSprite = Assets.common.h_get("chestHeadTop", 0, 0.5, 1);
         this.headTop = hSprite6;
         this._level.scroller.addChildAt(this.headTop, Const.DP_ROOM_BACK);
-        var hSprite7: HSprite = Assets.common.h_get("chestHeadSurprised", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite7: HSprite = Assets.common.h_get("chestHeadSurprised", 0, 0.5, 0.5);
         this.headSurprise = hSprite7;
         this._level.scroller.addChildAt(this.headSurprise, Const.DP_ROOM_BACK);
         this.headSurprise.visible = false;
-        var hSprite8: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite8: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5);
         this.eye0 = hSprite8;
         this.eye0.colorAdd = new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098);
         var eye02: HSprite = this.eye0;
@@ -162,7 +160,7 @@ class CursedChest extends en.Interactive {
         eye02.x = headX;
         eye02.y = headY;
         this._level.scroller.addChildAt(this.eye0, Const.DP_ROOM_BACK);
-        var hSprite9: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite9: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5);
         this.eye1 = hSprite9;
         this.eye1.colorAdd = new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098);
         var eye12: HSprite = this.eye1;
@@ -171,7 +169,7 @@ class CursedChest extends en.Interactive {
         eye12.x = headX2;
         eye12.y = headY2;
         this._level.scroller.addChildAt(this.eye1, Const.DP_ROOM_BACK);
-        var hSprite10: HSprite = Assets.common.h_get("chestRockFront", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite10: HSprite = Assets.common.h_get("chestRockFront", 0, 0.5, 1);
         this.rockFront = hSprite10;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
         this.rockFront.blendMode = h2d.BlendMode.None;

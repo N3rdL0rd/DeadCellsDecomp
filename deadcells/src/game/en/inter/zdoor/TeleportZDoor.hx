@@ -37,7 +37,6 @@ class TeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, this.backLayer, true, 0.85, Assets.gameElements.getNormalMapFromGroup("empty"));
         this.arrow = null;
@@ -49,7 +48,7 @@ class TeleportZDoor extends en.inter.ZDoor {
         } else {
             bgLib = Assets.common;
         }
-        var hSprite2: HSprite = bgLib.h_get((this.isExit ? "PortalBackOut" : "PortalBackIn"), 0.5, 0.5, __dcNs, cont);
+        var hSprite2: HSprite = bgLib.h_get((this.isExit ? "PortalBackOut" : "PortalBackIn"), 0.5, 0.5, null, cont);
         this.bg = hSprite2;
         var assetsFx4: SpriteLib = Assets.fx;
         if (assetsFx4.pages.length > 1) {
@@ -64,16 +63,16 @@ class TeleportZDoor extends en.inter.ZDoor {
         cont.x = wid >> 1;
         cont.y = hei >> 1;
         this.root.addChild(cont);
-        var hSprite3: HSprite = Assets.fx.h_get((this.isExit ? "portalExitRing" : "portalEnterRing"), 0.5, 0.5, __dcNs, cont);
+        var hSprite3: HSprite = Assets.fx.h_get((this.isExit ? "portalExitRing" : "portalEnterRing"), 0.5, 0.5, null, cont);
         this.ring = hSprite3;
-        var hSprite: HSprite = Assets.fx.h_get((this.isExit ? "portalExitAdd" : "portalEnterAdd"), 0.5, 0.5, __dcNs, cont);
+        var hSprite: HSprite = Assets.fx.h_get((this.isExit ? "portalExitAdd" : "portalEnterAdd"), 0.5, 0.5, null, cont);
         this.add = hSprite;
         this.add.blendMode = h2d.BlendMode.Add;
-        var hSprite4: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, __dcNs, cont);
+        var hSprite4: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, null, cont);
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
         (cast this.displace1.addShader(new RedirectToDisplace()) : RedirectToDisplace);
-        var hSprite5: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, __dcNs, cont);
+        var hSprite5: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, null, cont);
         this.displace2 = hSprite5;
         this.displace2.smooth = true;
         (cast this.displace2.addShader(new RedirectToDisplace()) : RedirectToDisplace);

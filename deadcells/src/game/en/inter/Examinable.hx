@@ -45,10 +45,8 @@ class Examinable extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = Assets.gameElements.h_get("magnifier", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("magnifier", 0, 0.5, 0.5);
         this.icon = hSprite;
         this._level.scroller.addChildAt(this.icon, Const.DP_CTX_UI);
     }

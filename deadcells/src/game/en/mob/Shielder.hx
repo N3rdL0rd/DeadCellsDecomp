@@ -38,12 +38,10 @@ class Shielder extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
         this.spr.anim.registerStateAnim("shielder", 0, null, null);
-        var hSprite: HSprite = Assets.gameElements.h_get("shielderAdd", 0.5, 0.95, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("shielderAdd", 0.5, 0.95);
         this.addHS = hSprite;
         this.addHS.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.addHS, this.curLayer);

@@ -32,9 +32,8 @@ class ImpAltar extends en.Interactive {
     }
 
     public function activateLight(): Void {
-        var __dcNs: Null<Bool> = null;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-        var lightSpr: HSprite = loreAtlas.h_get("RoR_impAltar_light", __dcNs, this.spr);
+        var lightSpr: HSprite = loreAtlas.h_get("RoR_impAltar_light", null, this.spr);
         lightSpr.setCenterRatio(0.5, 1.0);
         lightSpr.x = (this.spr != null ? this.spr.x : this.getFootX());
         lightSpr.y = (this.spr != null ? this.spr.y : this.getFootY());

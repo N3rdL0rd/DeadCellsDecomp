@@ -63,24 +63,23 @@ class BreakableGroundTriggered extends en.Interactive {
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
         var midY: Int = (this.cy + (this.chei >> 1)) * 24;
         this.lightSegment.setValues(this.cx * 24 + 0.1, midY, (this.cx + this.cwid) * 24 - 0.1, midY);
-        var __dcNs: Null<Bool> = null;
         for (y in 0...this.chei) {
             for (x in 0...this.cwid) {
                 var upper: Bool = y == 0;
                 var lower: Bool = y == this.chei - 1;
-                var b: HSprite = this._level.slib.h_get("dirt", __dcNs, this.root);
+                var b: HSprite = this._level.slib.h_get("dirt", null, this.root);
                 b.x = x * 24;
                 b.y = y * 24;
                 b.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
                 this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var e: HSprite = this._level.slib.h_get("ground", 0.0, 1.0, __dcNs, b);
+                    var e: HSprite = this._level.slib.h_get("ground", 0.0, 1.0, null, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var e: HSprite = this._level.slib.h_get("ceiling", 0.0, -1.0, __dcNs, b);
+                    var e: HSprite = this._level.slib.h_get("ceiling", 0.0, -1.0, null, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }

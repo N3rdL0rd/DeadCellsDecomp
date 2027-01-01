@@ -204,15 +204,13 @@ class ItemAltar extends en.Interactive {
     }
 
     public function drawLink(a: en.inter.ItemAltar, b: en.inter.ItemAltar): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         a.linked = true;
         b.linked = true;
-        var hSprite: HSprite = Assets.gameElements.h_get("steleWeaponLink", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("steleWeaponLink", 0, 0.5, 0.5);
         a.link = hSprite;
         a.link.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(a.link, a.curLayer);
-        var hSprite2: HSprite = Assets.gameElements.h_get("steleWeaponLinkGlow", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("steleWeaponLinkGlow", 0, 0.5, 0.5);
         a.linkGlow = hSprite2;
         this._level.scroller.addChildAt(a.linkGlow, a.curLayer);
         super.setGlowColor(Const.color("ScoreColorDark"), null, null, a.linkGlow);

@@ -21,19 +21,17 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.removeAllLights(true);
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var hSprite: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 0.5, 1);
         this.hsDarkDoor = hSprite;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDarkDoor, this.curLayer);
-        var hSprite2: HSprite = this._level.slib.h_get("smallDoorMetaFront", 0, 0.5, 1, __dcNs, __dcNp);
+        var hSprite2: HSprite = this._level.slib.h_get("smallDoorMetaFront", 0, 0.5, 1);
         this.hsFront = hSprite2;
         this.hsFront.blendMode = h2d.BlendMode.None;
         (cast this.hsFront.addShader(new DefLighted(0.85)) : DefLighted);

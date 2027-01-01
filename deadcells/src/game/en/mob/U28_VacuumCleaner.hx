@@ -783,15 +783,7 @@ class U28_VacuumCleaner extends en.Mob {
             var n2: Int = Std.int(spawnPosX / 24.0);
             var hasCollBit: Bool = (n2 >= 0 && n2 < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[n2 + tcy * levelMap.wid] & 1 != 0 : true);
             if (hasCollBit && this.fxGoldGorger != null) {
-                var fxGoldGorger: SpriteLib;
-                fxGoldGorger = this.fxGoldGorger;
-                var __dcRandom: ((Int) -> Int) = null;
-                var __dcNp: Null<h2d.Object> = null;
-                var frame: Int = 0;
-                if (frame < 0 || !fxGoldGorger.groups.exists("goldGorgerOrgue") || (fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
-                    throw "Unknown group " + "goldGorgerOrgue";
-                }
-                var e: HSprite = fxGoldGorger.h_get("goldGorgerOrgue", (__dcRandom == null ? Std.random : __dcRandom)((fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length), __dcNp);
+                var e: HSprite = this.fxGoldGorger.h_getRandom("goldGorgerOrgue");
                 e.setCenterRatio(0.5, 0.95);
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
                 e.x = spawnPosX;

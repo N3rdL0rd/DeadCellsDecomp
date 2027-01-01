@@ -25,7 +25,6 @@ class GiantDeath4 extends GameCinematic {
     public var bossGlobalFx: HSprite;
 
     public function new(hero: en.Hero) {
-        var __dcNs: Null<Bool> = null;
         super();
         this.hero = hero;
         var boss3: en.mob.Boss = hero._level.boss;
@@ -34,16 +33,16 @@ class GiantDeath4 extends GameCinematic {
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var hSprite: HSprite = lib.h_get("explosionHead", __dcNs, this.boss.spr);
+        var hSprite: HSprite = lib.h_get("explosionHead", null, this.boss.spr);
         this.bossHeadFx = hSprite;
         this.bossHeadFx.blendMode = h2d.BlendMode.Add;
         this.bossHeadFx.setCenterRatio(this.boss.spr.pivot.centerFactorX, this.boss.spr.pivot.centerFactorY);
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var hSprite2: HSprite = lib2.h_get("explosionMouth", __dcNs, this.boss.jaws);
+        var hSprite2: HSprite = lib2.h_get("explosionMouth", null, this.boss.jaws);
         this.bossJawsFx = hSprite2;
         this.bossJawsFx.blendMode = h2d.BlendMode.Add;
         this.bossJawsFx.setCenterRatio(this.boss.jaws.pivot.centerFactorX, this.boss.jaws.pivot.centerFactorY);
-        var hSprite3: HSprite = Assets.fx.h_get("fxGlowWhite", __dcNs, this.boss.spr);
+        var hSprite3: HSprite = Assets.fx.h_get("fxGlowWhite", null, this.boss.spr);
         this.bossGlobalFx = hSprite3;
         this.bossGlobalFx.setCenterRatio(0.5, 0.5);
         this.bossGlobalFx.blendMode = h2d.BlendMode.Add;

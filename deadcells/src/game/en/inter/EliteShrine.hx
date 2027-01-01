@@ -40,12 +40,11 @@ class EliteShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.common, "EliteTombstone", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        var hSprite: HSprite = Assets.common.h_get("EliteTombstoneLight", 0, 0.5, 1.0, __dcNs, this.spr);
+        var hSprite: HSprite = Assets.common.h_get("EliteTombstoneLight", 0, 0.5, 1.0, null, this.spr);
         this.sprAdd = hSprite;
-        var hSprite2: HSprite = Assets.fx.h_get("fxGlowRed", 0, 0.5, 0.5, __dcNs, this.spr);
+        var hSprite2: HSprite = Assets.fx.h_get("fxGlowRed", 0, 0.5, 0.5, null, this.spr);
         this.glowAdd = hSprite2;
         var glowAdd2: HSprite = this.glowAdd;
         glowAdd2.scaleX = 2.0;

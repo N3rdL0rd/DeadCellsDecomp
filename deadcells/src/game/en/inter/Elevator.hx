@@ -261,16 +261,15 @@ class Elevator extends en.Interactive {
     }
 
     public function renderPlatform(): Void {
-        var __dcNs: Null<Bool> = null;
         var off: Float = this.cWid * 0.5 * 24.0;
-        var left: HSprite = Assets.common.h_get("elevatorSide", 0, 0, 0.5, __dcNs, this.spr);
+        var left: HSprite = Assets.common.h_get("elevatorSide", 0, 0, 0.5, null, this.spr);
         left.x = -off;
         var n2: Int = this.cWid - 2;
         for (i in 0...n2) {
-            var e: HSprite = Assets.common.h_get("elevatorMid", 0, 0, 0.5, __dcNs, this.spr);
+            var e: HSprite = Assets.common.h_get("elevatorMid", 0, 0, 0.5, null, this.spr);
             e.x = (i + 1) * 24 - off;
         }
-        var right: HSprite = Assets.common.h_get("elevatorSide", 0, 1, 0.5, __dcNs, this.spr);
+        var right: HSprite = Assets.common.h_get("elevatorSide", 0, 1, 0.5, null, this.spr);
         right.scaleX = -1.0;
         right.x = (this.cWid - 1) * 24 - off;
     }

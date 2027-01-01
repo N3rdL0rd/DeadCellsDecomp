@@ -33,14 +33,12 @@ class SecretLever extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = Assets.gameElements.h_get("portalRune", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("portalRune", 0, 0.5, 0.5);
         this.rune = hSprite;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
         this.rune.blendMode = h2d.BlendMode.Add;
-        var hSprite2: HSprite = Assets.common.h_get("wallSecret", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.common.h_get("wallSecret", 0, 0.5, 0.5);
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
         var outlineDummy: HSprite = this.outlineDummy;

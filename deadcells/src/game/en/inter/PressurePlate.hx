@@ -22,10 +22,8 @@ class PressurePlate extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var hSprite: HSprite = Assets.gameElements.h_get("pressurePlateBottom", 0, 0.5, 0, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("pressurePlateBottom", 0, 0.5, 0);
         this.cogs = hSprite;
         this._level.scroller.addChildAt(this.cogs, Const.DP_FOREGROUND);
         this.cogs.alpha = 0.7;

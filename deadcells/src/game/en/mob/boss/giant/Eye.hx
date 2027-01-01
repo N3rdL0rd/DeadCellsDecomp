@@ -100,13 +100,11 @@ class Eye extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
         this.spr.anim.play("eyePulse", 99999, null);
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var hSprite: HSprite = lib.h_get("eyeNerve", 0, 0.5, 0.0, __dcNs, __dcNp);
+        var hSprite: HSprite = lib.h_get("eyeNerve", 0, 0.5, 0.0);
         this.nerve = hSprite;
         this.updateScale();
     }

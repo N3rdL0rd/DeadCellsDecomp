@@ -70,10 +70,8 @@ class AlucardCoffin extends Entity {
     }
 
     public function flash(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         var atlas: SpriteLib = this._level.lDisp.level.slib;
-        var hSprite: HSprite = atlas.h_get("ukood_coffin_glow", __dcNs, __dcNp);
+        var hSprite: HSprite = atlas.h_get("ukood_coffin_glow");
         this.glow = hSprite;
         this.glow.setCenterRatio(0.5, 1.0);
         this.glow.blendMode = h2d.BlendMode.Add;

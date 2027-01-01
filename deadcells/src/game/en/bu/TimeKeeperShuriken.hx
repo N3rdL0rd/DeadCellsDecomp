@@ -24,11 +24,9 @@ class TimeKeeperShuriken extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shuriken", 0.5, 0.5, null, null, null, null);
-        var hSprite: HSprite = Assets.fx.h_get("fxGlowYellow", 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.fx.h_get("fxGlowYellow", 0.5, 0.5);
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
         this.glow.alpha = 0.1;

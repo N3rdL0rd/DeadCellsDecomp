@@ -26,7 +26,6 @@ class HLDAltar extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
         super.initSprite(friendAtlas, "hyperLightDrifterRoom", 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
@@ -41,7 +40,7 @@ class HLDAltar extends en.Deco {
                 }
             }
         }
-        var hSprite: HSprite = friendAtlas.h_get("hyperLightDrifterRoomLight", 0, 0.5, 1.0, __dcNs, this.spr);
+        var hSprite: HSprite = friendAtlas.h_get("hyperLightDrifterRoomLight", 0, 0.5, 1.0, null, this.spr);
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_BACK_FX);
         this.glow.blendMode = h2d.BlendMode.Add;

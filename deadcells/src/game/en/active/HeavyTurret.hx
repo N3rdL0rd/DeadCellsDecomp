@@ -31,13 +31,11 @@ class HeavyTurret extends en.active.Turret {
     @:generated public static var __eclids: Array<Int> = [45164, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "horizontalTurret", 0.5, 0.5, null, null, null, null);
-        var hSprite: HSprite = Assets.gameElements.h_get("turretBow", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite: HSprite = Assets.gameElements.h_get("turretBow", 0, 0.5, 0.5);
         this.bow0 = hSprite;
-        var hSprite2: HSprite = Assets.gameElements.h_get("turretBow", 0, 0.5, 0.5, __dcNs, __dcNp);
+        var hSprite2: HSprite = Assets.gameElements.h_get("turretBow", 0, 0.5, 0.5);
         this.bow1 = hSprite2;
         this._level.scroller.addChildAt(this.bow0, Const.DP_ROOM_MAIN);
         this._level.scroller.addChildAt(this.bow1, Const.DP_ROOM_MAIN);

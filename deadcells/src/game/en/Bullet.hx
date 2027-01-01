@@ -583,44 +583,14 @@ class Bullet extends Entity {
         if (this.spr == null) {
             return;
         }
-        var frame: Null<Int> = this.spr.frame;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (frame == null) {
-            frame = 0;
-        }
-        var hSprite: HSprite = new HSprite(this.spr.lib, this.spr.groupName, frame);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
-        var s: HSprite = hSprite;
+        var s: HSprite = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
         this._level.scroller.addChildAt(s, Const.DP_FOREGROUND);
         s.x = this.spr.x;
         s.y = this.spr.y;
         s.scaleX = this.spr.scaleX;
         s.scaleY = this.spr.scaleY;
         var centerFactorX2: Float = 0.8 + Math.random() * 0.09999999999999998;
-        pivot = s.pivot;
-        pivot.centerFactorX = centerFactorX2;
-        pivot.centerFactorY = 0.5;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
+        s.setCenterRatio(centerFactorX2, 0.5);
         var sColor: h3d.Vector = s.color;
         var sprColor: h3d.Vector = this.spr.color;
         var w2: Float = sprColor.w;
