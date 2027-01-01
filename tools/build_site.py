@@ -72,6 +72,24 @@ def aggregate_by_class(results: dict) -> dict:
     }
 
 
+def render_unmatched(unmatched: list) -> str:
+    """The functions that are not yet equivalent, by name; nothing when all are."""
+    if not unmatched:
+        return ""
+    items = "\n".join(
+        f"    <li><code>{html.escape(name)}</code> {r['status']}, opcode score {r['score']:.1%}</li>"
+        for name, r in unmatched
+    )
+    return (
+        '<section aria-labelledby="unmatched-heading">\n'
+        '  <div class="section-head">\n'
+        '    <h2 id="unmatched-heading">Not yet equivalent</h2>\n'
+        "  </div>\n"
+        f"  <ul>\n{items}\n  </ul>\n"
+        "</section>\n"
+    )
+
+
 def scan_decompiled_files() -> tuple[int, int]:
     """(files marked fully decompiled, total game .hx files)."""
     files = [f for f in SRC.rglob("*.hx") if f.name != "import.hx"]
@@ -379,6 +397,7 @@ PAGE = """<!doctype html>
   __HISTORY_CHART__
 </section>
 
+__UNMATCHED__
 <section id="classes" aria-labelledby="classes-heading">
   <div class="section-head">
     <h2 id="classes-heading">Class match</h2>
@@ -547,6 +566,12 @@ def build(
         for cls, data in sorted(classes.items(), key=lambda kv: (kv[1]["score"], kv[0]))
     )
 
+    unmatched = sorted(
+        (name, r) for name, r in results.items() if r["status"] not in ("matched", "equivalent")
+    )
+    for name, r in unmatched:
+        print(f"not equivalent: {name} ({r['status']}, opcode score {r['score']:.1%})")
+
     commit, dirty = git_commit()
     timestamp = history[-1]["timestamp"] if history else ""
     dirty_text = " (working tree dirty)" if dirty else ""
@@ -579,6 +604,7 @@ def build(
         "__CLASS_COUNT__": f"{len(classes):,}",
         "__HISTORY_CHART__": history_svg,
         "__ROWS__": rows,
+        "__UNMATCHED__": render_unmatched(unmatched),
     }
     for key, value in replacements.items():
         page = page.replace(key, value)
