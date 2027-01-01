@@ -1170,16 +1170,7 @@ class Hero extends Entity {
             e = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.setCenterRatio(0.5, 0.5);
-            var eColor: h3d.Vector = e.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            eColor.x = (color >> 16 & 255) / 255.0;
-            eColor.y = (color >> 8 & 255) / 255.0;
-            eColor.z = (color & 255) / 255.0;
-            eColor.w = (color >>> 24) / 255.0;
+            e.colorize(0, 1.0);
             e.set_visible(false);
             this.trail[i] = e;
         }
@@ -12142,52 +12133,20 @@ class Hero extends Entity {
                 var game2: pr.Game = this._level.game;
                 if (ui.Console.ME.flags.exists("noVignette")) {
                     var outlineColor2: h3d.Vector = game2.outlineColor;
-                    var value20: Null<Float> = cast 0;
-                    if (value20 == null) {
-                        value20 = 1.0;
-                    }
-                    var n67: Int = Std.int(cast(value20, Float) * 255.0) << 24 | 0;
-                    outlineColor2.x = (n67 >> 16 & 255) / 255.0;
-                    outlineColor2.y = (n67 >> 8 & 255) / 255.0;
-                    outlineColor2.z = (n67 & 255) / 255.0;
-                    outlineColor2.w = (n67 >>> 24) / 255.0;
+                    outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
                 } else {
                     var outlineColor3: h3d.Vector = game2.outlineColor;
-                    var value21: Null<Float> = cast 0;
-                    if (value21 == null) {
-                        value21 = 1.0;
-                    }
-                    var n68: Int = Std.int(cast(value21, Float) * 255.0) << 24 | 16711680;
-                    outlineColor3.x = (n68 >> 16 & 255) / 255.0;
-                    outlineColor3.y = (n68 >> 8 & 255) / 255.0;
-                    outlineColor3.z = (n68 & 255) / 255.0;
-                    outlineColor3.w = (n68 >>> 24) / 255.0;
+                    outlineColor3.setColor(libs.misc.Color.addAlphaF(16711680, 0));
                 }
             } else {
                 var game3: pr.Game = this._level.game;
                 var value22: Float = (this.cd.has("lifeFeedback") ? 0.0 : (this.cd.has("damnedVigor") ? 0.7 : (super.getLifeRatio() <= 0.2 ? 0.3 : (super.getLifeRatio() <= 0.33 ? 0.2 : 0.0))));
                 if (ui.Console.ME.flags.exists("noVignette")) {
                     var outlineColor4: h3d.Vector = game3.outlineColor;
-                    var value23: Null<Float> = cast 0;
-                    if (value23 == null) {
-                        value23 = 1.0;
-                    }
-                    var n69: Int = Std.int(cast(value23, Float) * 255.0) << 24 | 0;
-                    outlineColor4.x = (n69 >> 16 & 255) / 255.0;
-                    outlineColor4.y = (n69 >> 8 & 255) / 255.0;
-                    outlineColor4.z = (n69 & 255) / 255.0;
-                    outlineColor4.w = (n69 >>> 24) / 255.0;
+                    outlineColor4.setColor(libs.misc.Color.addAlphaF(0, 0));
                 } else {
                     var outlineColor5: h3d.Vector = game3.outlineColor;
-                    var value24: Null<Float> = value22;
-                    if (value24 == null) {
-                        value24 = 1.0;
-                    }
-                    var n70: Int = Std.int(cast(value24, Float) * 255.0) << 24 | 16711680;
-                    outlineColor5.x = (n70 >> 16 & 255) / 255.0;
-                    outlineColor5.y = (n70 >> 8 & 255) / 255.0;
-                    outlineColor5.z = (n70 & 255) / 255.0;
-                    outlineColor5.w = (n70 >>> 24) / 255.0;
+                    outlineColor5.setColor(libs.misc.Color.addAlphaF(16711680, value22));
                 }
             }
         }

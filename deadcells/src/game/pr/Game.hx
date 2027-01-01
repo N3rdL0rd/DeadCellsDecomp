@@ -355,26 +355,10 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (ui.Console.ME.flags.exists("noVignette")) {
             var outlineColor2: h3d.Vector = this.outlineColor;
-            var value: Null<Float> = cast 0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (color >> 16 & 255) / 255.0;
-            outlineColor2.y = (color >> 8 & 255) / 255.0;
-            outlineColor2.z = (color & 255) / 255.0;
-            outlineColor2.w = (color >>> 24) / 255.0;
+            outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
         } else {
             var outlineColor3: h3d.Vector = this.outlineColor;
-            var value2: Null<Float> = cast 0;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(n, Int);
-            outlineColor3.x = (color >> 16 & 255) / 255.0;
-            outlineColor3.y = (color >> 8 & 255) / 255.0;
-            outlineColor3.z = (color & 255) / 255.0;
-            outlineColor3.w = (color >>> 24) / 255.0;
+            outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0));
         }
         var t: h2d.Tile = hxd.Res.darknessScreenEffect.toTile();
         t.dx = -Std.int(0.5 * t.width);

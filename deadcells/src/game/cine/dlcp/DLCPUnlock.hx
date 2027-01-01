@@ -28,26 +28,10 @@ class DLCPUnlock extends GameCinematic {
         }
         if (ui.Console.ME.flags.exists("noVignette")) {
             var outlineColor2: h3d.Vector = me.outlineColor;
-            var value: Null<Float> = cast 0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (color >> 16 & 255) / 255.0;
-            outlineColor2.y = (color >> 8 & 255) / 255.0;
-            outlineColor2.z = (color & 255) / 255.0;
-            outlineColor2.w = (color >>> 24) / 255.0;
+            outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
         } else {
             var outlineColor3: h3d.Vector = me.outlineColor;
-            var value3: Null<Float> = 0.45;
-            if (value3 == null) {
-                value3 = 1.0;
-            }
-            var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | cast(n, Int);
-            outlineColor3.x = (color >> 16 & 255) / 255.0;
-            outlineColor3.y = (color >> 8 & 255) / 255.0;
-            outlineColor3.z = (color & 255) / 255.0;
-            outlineColor3.w = (color >>> 24) / 255.0;
+            outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0.45));
         }
         }, 0, null);
         this.cm.__add(function() {
@@ -92,26 +76,10 @@ class DLCPUnlock extends GameCinematic {
         }
         if (ui.Console.ME.flags.exists("noVignette")) {
             var outlineColor2: h3d.Vector = me.outlineColor;
-            var value: Null<Float> = cast 0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (color >> 16 & 255) / 255.0;
-            outlineColor2.y = (color >> 8 & 255) / 255.0;
-            outlineColor2.z = (color & 255) / 255.0;
-            outlineColor2.w = (color >>> 24) / 255.0;
+            outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
         } else {
             var outlineColor3: h3d.Vector = me.outlineColor;
-            var value5: Null<Float> = cast 0;
-            if (value5 == null) {
-                value5 = 1.0;
-            }
-            var color: Int = Std.int(cast(value5, Float) * 255.0) << 24 | cast(n, Int);
-            outlineColor3.x = (color >> 16 & 255) / 255.0;
-            outlineColor3.y = (color >> 8 & 255) / 255.0;
-            outlineColor3.z = (color & 255) / 255.0;
-            outlineColor3.w = (color >>> 24) / 255.0;
+            outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0));
         }
         }, 0, null);
         this.cm.__add(function() {

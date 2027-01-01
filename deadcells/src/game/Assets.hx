@@ -1332,16 +1332,7 @@ class Assets {
                 if (value == null) {
                     value = 1.0;
                 }
-                var sprColor: h3d.Vector = spr.color;
-                var value2: Null<Float> = value;
-                if (value == null) {
-                    value2 = 1.0;
-                }
-                var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 3509645;
-                sprColor.x = (color >> 16 & 255) / 255.0;
-                sprColor.y = (color >> 8 & 255) / 255.0;
-                sprColor.z = (color & 255) / 255.0;
-                sprColor.w = (color >>> 24) / 255.0;
+                spr.colorize(3509645, value);
                 var value3: Null<Float> = 0.7;
                 var value4: Null<Float> = null;
                 if (value3 == null) {
@@ -1377,16 +1368,7 @@ class Assets {
                 if (value8 == null) {
                     value8 = 1.0;
                 }
-                var sprColor2: h3d.Vector = spr.color;
-                var value9: Null<Float> = value8;
-                if (value8 == null) {
-                    value9 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 11577190;
-                sprColor2.x = (color2 >> 16 & 255) / 255.0;
-                sprColor2.y = (color2 >> 8 & 255) / 255.0;
-                sprColor2.z = (color2 & 255) / 255.0;
-                sprColor2.w = (color2 >>> 24) / 255.0;
+                spr.colorize(11577190, value8);
                 var value10: Null<Float> = 0.7;
                 var value11: Null<Float> = null;
                 if (value10 == null) {

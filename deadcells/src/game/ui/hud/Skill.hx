@@ -421,15 +421,7 @@ class Skill extends h2d.Layers {
             }
             r = this.getAmmoRatio();
             var color2: h3d.Vector = this.ammoIcons[0].color;
-            var value: Null<Float> = 0.2;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
-            color2.x = (color >> 16 & 255) / 255.0;
-            color2.y = (color >> 8 & 255) / 255.0;
-            color2.z = (color & 255) / 255.0;
-            color2.w = (color >>> 24) / 255.0;
+            color2.setColor(libs.misc.Color.addAlphaF(16711680, 0.2));
             var ammoIcon: h2d.Bitmap = this.ammoIcons[0];
             ammoIcon.scaleY = -1.0;
             var color3: h3d.Vector = this.ammoIcons[1].color;

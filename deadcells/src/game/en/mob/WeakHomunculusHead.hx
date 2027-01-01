@@ -94,16 +94,7 @@ class WeakHomunculusHead extends Entity {
             var e1: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var body2: en.mob.BootlegHomunculus = this.body;
             var flesh: Int = cast(body2.infos.flesh2, Int);
-            var e1Color: h3d.Vector = e1.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var n3: Int = Std.int(cast(value, Float) * 255.0) << 24 | flesh;
-            e1Color.x = (n3 >> 16 & 255) / 255.0;
-            e1Color.y = (n3 >> 8 & 255) / 255.0;
-            e1Color.z = (n3 & 255) / 255.0;
-            e1Color.w = (n3 >>> 24) / 255.0;
+            e1.colorize(flesh, 1.0);
             this._level.scroller.addChildAt(e1, layer);
             this.backParts[i] = e1;
         }
@@ -116,16 +107,7 @@ class WeakHomunculusHead extends Entity {
             } else {
                 flesh2 = this.color;
             }
-            var e11Color: h3d.Vector = e11.color;
-            var value2: Null<Float> = 1.0;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            var n5: Int = Std.int(cast(value2, Float) * 255.0) << 24 | flesh2;
-            e11Color.x = (n5 >> 16 & 255) / 255.0;
-            e11Color.y = (n5 >> 8 & 255) / 255.0;
-            e11Color.z = (n5 & 255) / 255.0;
-            e11Color.w = (n5 >>> 24) / 255.0;
+            e11.colorize(flesh2, 1.0);
             this._level.scroller.addChildAt(e11, layer);
             this.parts[i] = e11;
         }

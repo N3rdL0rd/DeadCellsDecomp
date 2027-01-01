@@ -2848,15 +2848,7 @@ class DefaultPause extends Pause {
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
             color2 = this.selection.color;
-            var value11: Null<Float> = 1.0;
-            if (value11 == null) {
-                value11 = 1.0;
-            }
-            var color: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 16777215;
-            color2.x = (color >> 16 & 255) / 255.0;
-            color2.y = (color >> 8 & 255) / 255.0;
-            color2.z = (color & 255) / 255.0;
-            color2.w = (color >>> 24) / 255.0;
+            color2.setColor(libs.misc.Color.addAlphaF(16777215, 1.0));
         }
         var selection3: HSprite = this.selection;
         selection3.posChanged = true;

@@ -5505,26 +5505,10 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     }
                     if (ui.Console.ME.flags.exists("noVignette")) {
                         var outlineColor2: h3d.Vector = game.outlineColor;
-                        var value2: Null<Float> = cast 0;
-                        if (value2 == null) {
-                            value2 = 1.0;
-                        }
-                        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 0;
-                        outlineColor2.x = (color >> 16 & 255) / 255.0;
-                        outlineColor2.y = (color >> 8 & 255) / 255.0;
-                        outlineColor2.z = (color & 255) / 255.0;
-                        outlineColor2.w = (color >>> 24) / 255.0;
+                        outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
                     } else {
                         var outlineColor3: h3d.Vector = game.outlineColor;
-                        var value3: Null<Float> = 0.85;
-                        if (value3 == null) {
-                            value3 = 1.0;
-                        }
-                        var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | cast(n3, Int);
-                        outlineColor3.x = (color >> 16 & 255) / 255.0;
-                        outlineColor3.y = (color >> 8 & 255) / 255.0;
-                        outlineColor3.z = (color & 255) / 255.0;
-                        outlineColor3.w = (color >>> 24) / 255.0;
+                        outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n3, Int), 0.85));
                     }
                     var hom: en.Homunculus = new en.Homunculus(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null), true, false, null);
                     hom.init();

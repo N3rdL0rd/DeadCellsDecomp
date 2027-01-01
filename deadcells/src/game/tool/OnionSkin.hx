@@ -190,16 +190,7 @@ class OnionSkin extends h2d.Bitmap {
                 o.set_colorMatrix(null);
                 o.blendMode = h2d.BlendMode.Add;
                 o.maxAlpha = 1.0;
-                var oColor2: h3d.Vector = o.color;
-                var alpha2: Null<Float> = alpha;
-                if (alpha2 == null) {
-                    alpha2 = 1.0;
-                }
-                var color: Int = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
-                oColor2.x = (color >> 16 & 255) / 255.0;
-                oColor2.y = (color >> 8 & 255) / 255.0;
-                oColor2.z = (color & 255) / 255.0;
-                oColor2.w = (color >>> 24) / 255.0;
+                o.color.setColor(libs.misc.Color.addAlphaF(cast(c, Int), alpha));
             }
         }
         return o;

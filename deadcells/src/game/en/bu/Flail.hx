@@ -44,16 +44,7 @@ class Flail extends Entity {
         if (value == null) {
             value = 1.0;
         }
-        var glowColor: h3d.Vector = this.glow.color;
-        var value2: Null<Float> = value;
-        if (value == null) {
-            value2 = 1.0;
-        }
-        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | n;
-        glowColor.x = (color >> 16 & 255) / 255.0;
-        glowColor.y = (color >> 8 & 255) / 255.0;
-        glowColor.z = (color & 255) / 255.0;
-        glowColor.w = (color >>> 24) / 255.0;
+        this.glow.colorize(n, value);
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.glow, this.curLayer);
         this.tLight = super.createConfLight((this._team == this._level.teamHero ? "OrbLauncherOrbBlue" : "OrbLauncherOrbOrange"));

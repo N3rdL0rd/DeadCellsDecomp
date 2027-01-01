@@ -166,16 +166,7 @@ class Homunculus extends Entity {
         for (i in 0...this.parts.length) {
             var e11: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var color: Int = (i % 3 == 0 ? Const.color("HomunculusColor2") : this.color);
-            var e11Color: h3d.Vector = e11.color;
-            var value2: Null<Float> = 1.0;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            var n5: Int = Std.int(cast(value2, Float) * 255.0) << 24 | color;
-            e11Color.x = (n5 >> 16 & 255) / 255.0;
-            e11Color.y = (n5 >> 8 & 255) / 255.0;
-            e11Color.z = (n5 & 255) / 255.0;
-            e11Color.w = (n5 >>> 24) / 255.0;
+            e11.colorize(color, 1.0);
             this._level.scroller.addChildAt(e11, layer);
             this.parts[i] = e11;
         }

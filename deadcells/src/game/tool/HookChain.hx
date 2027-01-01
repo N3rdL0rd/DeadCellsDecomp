@@ -130,16 +130,7 @@ class HookChain extends Process {
 
     public function colorize(c: Int): Void {
         for (e in this.parts) {
-            var eColor: h3d.Vector = e.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | c;
-            eColor.x = (color >> 16 & 255) / 255.0;
-            eColor.y = (color >> 8 & 255) / 255.0;
-            eColor.z = (color & 255) / 255.0;
-            eColor.w = (color >>> 24) / 255.0;
+            e.color.setColor(libs.misc.Color.addAlphaF(c, 1.0));
         }
         this.grappling.colorize(c);
     }

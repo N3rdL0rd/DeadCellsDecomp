@@ -4341,40 +4341,13 @@ class NewItemDesc extends h2d.Layers {
             spr.colorize(colLegend);
         } else {
             if (this.ii.hasAffix("Colorless")) {
-                var sprColor2: h3d.Vector = spr.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | colorless;
-                sprColor2.x = (color >> 16 & 255) / 255.0;
-                sprColor2.y = (color >> 8 & 255) / 255.0;
-                sprColor2.z = (color & 255) / 255.0;
-                sprColor2.w = (color >>> 24) / 255.0;
+                spr.colorize(colorless, 1.0);
             } else {
                 if (this.mainTier != null) {
                     var tierColor: Int = Main.ME.options.getTierColor(this.mainTier);
-                    var sprColor3: h3d.Vector = spr.color;
-                    var value3: Null<Float> = 1.0;
-                    if (value3 == null) {
-                        value3 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | tierColor;
-                    sprColor3.x = (color >> 16 & 255) / 255.0;
-                    sprColor3.y = (color >> 8 & 255) / 255.0;
-                    sprColor3.z = (color & 255) / 255.0;
-                    sprColor3.w = (color >>> 24) / 255.0;
+                    spr.colorize(tierColor, 1.0);
                 } else {
-                    var sprColor4: h3d.Vector = spr.color;
-                    var value4: Null<Float> = 1.0;
-                    if (value4 == null) {
-                        value4 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value4, Float) * 255.0) << 24 | defCol;
-                    sprColor4.x = (color >> 16 & 255) / 255.0;
-                    sprColor4.y = (color >> 8 & 255) / 255.0;
-                    sprColor4.z = (color & 255) / 255.0;
-                    sprColor4.w = (color >>> 24) / 255.0;
+                    spr.colorize(defCol, 1.0);
                 }
             }
         }

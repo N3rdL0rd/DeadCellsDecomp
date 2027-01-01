@@ -375,16 +375,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 if (value6 == null) {
                     value6 = 1.0;
                 }
-                var activeButtonGlowColor: h3d.Vector = this.activeButtonGlow.color;
-                var value18: Null<Float> = value6;
-                if (value6 == null) {
-                    value18 = 1.0;
-                }
-                var color: Int = Std.int(cast(value18, Float) * 255.0) << 24 | 15232317;
-                activeButtonGlowColor.x = (color >> 16 & 255) / 255.0;
-                activeButtonGlowColor.y = (color >> 8 & 255) / 255.0;
-                activeButtonGlowColor.z = (color & 255) / 255.0;
-                activeButtonGlowColor.w = (color >>> 24) / 255.0;
+                this.activeButtonGlow.colorize(15232317, value6);
             } else {
                 return;
             }
@@ -597,16 +588,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                     if (value35 == null) {
                         value35 = 1.0;
                     }
-                    var activeButtonGlowColor2: h3d.Vector = this.activeButtonGlow.color;
-                    var value36: Null<Float> = value35;
-                    if (value35 == null) {
-                        value36 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value36, Float) * 255.0) << 24 | 3652155;
-                    activeButtonGlowColor2.x = (color >> 16 & 255) / 255.0;
-                    activeButtonGlowColor2.y = (color >> 8 & 255) / 255.0;
-                    activeButtonGlowColor2.z = (color & 255) / 255.0;
-                    activeButtonGlowColor2.w = (color >>> 24) / 255.0;
+                    this.activeButtonGlow.colorize(3652155, value35);
                     this.currentFloor++;
                 } else {
                     return;

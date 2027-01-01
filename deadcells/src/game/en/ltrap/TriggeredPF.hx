@@ -52,16 +52,7 @@ class TriggeredPF extends en.LevelTrap {
         if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             super.initSprite(Assets.gameElements, this.tIdle, 0.5, cast 0, Const.DP_ROOM_MAIN, null, null, null);
             if (doColorize) {
-                var sprColor: h3d.Vector = this.spr.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 14712863;
-                sprColor.x = (color >> 16 & 255) / 255.0;
-                sprColor.y = (color >> 8 & 255) / 255.0;
-                sprColor.z = (color & 255) / 255.0;
-                sprColor.w = (color >>> 24) / 255.0;
+                this.spr.colorize(14712863, 1.0);
             }
         } else {
             var tname: String = "unstablePlatformAlt";

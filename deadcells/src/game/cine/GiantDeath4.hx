@@ -53,16 +53,7 @@ class GiantDeath4 extends GameCinematic {
         if (value == null) {
             value = 1.0;
         }
-        var bossGlobalFxColor: h3d.Vector = this.bossGlobalFx.color;
-        var value3: Null<Float> = value;
-        if (value == null) {
-            value3 = 1.0;
-        }
-        var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 15554833;
-        bossGlobalFxColor.x = (color >> 16 & 255) / 255.0;
-        bossGlobalFxColor.y = (color >> 8 & 255) / 255.0;
-        bossGlobalFxColor.z = (color & 255) / 255.0;
-        bossGlobalFxColor.w = (color >>> 24) / 255.0;
+        this.bossGlobalFx.colorize(15554833, value);
         this.bossHeadFx.alpha = this.bossJawsFx.alpha = this.bossGlobalFx.alpha = 0.0;
         this.cm.create({
             HUD.ME.hideBossBar();
