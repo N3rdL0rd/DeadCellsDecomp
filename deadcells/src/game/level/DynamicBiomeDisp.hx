@@ -461,7 +461,7 @@ class DynamicBiomeDisp extends BiomeDisp {
         scrollerFogColor.y = (n >> 8 & 255) / 255.0;
         scrollerFogColor.z = (n & 255) / 255.0;
         scrollerFogColor.w = (n >>> 24) / 255.0;
-        var fogColor__2: h3d.Vector = RecoveredField.read(this.level.scroller.lightCombine.shader, (null : CombineLight)).fogColor;
+        var fogColor__2: h3d.Vector = this.level.scroller.lightCombine.shader.fogColor;
         var scrollerFogColor2: h3d.Vector = this.level.scroller.fogColor;
         fogColor__2.x = scrollerFogColor2.x;
         fogColor__2.y = scrollerFogColor2.y;

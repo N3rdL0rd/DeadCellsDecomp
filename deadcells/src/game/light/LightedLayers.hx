@@ -423,10 +423,10 @@ class LightedLayers extends h2d.Layers {
             this.saveRenderTarget(depth, "depth");
         }
         if (this.lightningPos != null) {
-            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).mask = depth;
-            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).effectIntensity = this.lightningAmount;
-            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).shadowIntensity = this.lightningShadowIntensity;
-            var lightPos__2: h3d.Vector = RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).lightPos;
+            this.lightningMaskFx.shader.mask = depth;
+            this.lightningMaskFx.shader.effectIntensity = this.lightningAmount;
+            this.lightningMaskFx.shader.shadowIntensity = this.lightningShadowIntensity;
+            var lightPos__2: h3d.Vector = this.lightningMaskFx.shader.lightPos;
             lightPos__2.set(this.lightningPos.x, this.lightningPos.y);
             var newOutput: h3d.mat.Texture = if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
@@ -441,7 +441,7 @@ class LightedLayers extends h2d.Layers {
             }
             newOutput.depthBuffer = this.depthBuffer;
             colorSillu.filter = h3d.mat.Data.Filter.Nearest;
-            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).texture = colorSillu;
+            this.lightningMaskFx.shader.texture = colorSillu;
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.lightningMaskFx.render();
@@ -513,7 +513,7 @@ class LightedLayers extends h2d.Layers {
         splatters.filter = h3d.mat.Data.Filter.Nearest;
         this.ctx.pushTarget(output, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
-        var s: CombineLight = RecoveredField.read(this.lightCombine.shader,(null:CombineLight));
+        var s: CombineLight = this.lightCombine.shader;
         s.colorTex = colorSillu;
         s.depthTex = lightData;
         s.lightTex = lightAccu;
@@ -593,15 +593,15 @@ class LightedLayers extends h2d.Layers {
             }
             newOutput.depthBuffer = this.depthBuffer;
             output.filter = h3d.mat.Data.Filter.Nearest;
-            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).srcTex = output;
-            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).bplTex = t;
-            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).time = this.level.game.ftime / hxd.Timer.wantedFPS;
-            var viewport__2: h3d.Vector = RecoveredField.read(this.darknessFx.shader,(null:Darkness)).viewport;
+            this.darknessFx.shader.srcTex = output;
+            this.darknessFx.shader.bplTex = t;
+            this.darknessFx.shader.time = this.level.game.ftime / hxd.Timer.wantedFPS;
+            var viewport__2: h3d.Vector = this.darknessFx.shader.viewport;
             viewport__2.x = xmin;
             viewport__2.y = ymin;
             viewport__2.z = width;
             viewport__2.w = height;
-            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).depthTex = lightData;
+            this.darknessFx.shader.depthTex = lightData;
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.darknessFx.render();
@@ -808,7 +808,7 @@ class LightedLayers extends h2d.Layers {
                     this.saveRenderTarget(tmp1, "scatter_source");
                 }
                 var scatterFx2: h3d.pass.ScreenFx<Scatter> = this.scatterFx;
-                var shader: Scatter = RecoveredField.read(scatterFx2.shader,(null:Scatter));
+                var shader: Scatter = scatterFx2.shader;
                 shader.texture = tmp1;
                 var s1Exposure: Float = s2.exposure;
                 shader.exposure = s1Exposure;
@@ -845,8 +845,8 @@ class LightedLayers extends h2d.Layers {
             }}
         this.releaseRenderTarget(lscatocc);
         displace.filter = h3d.mat.Data.Filter.Nearest;
-        RecoveredField.read(this.displaceFx.shader,(null:Displacement)).normalMap = displace;
-        var displacement__2: h3d.Vector = RecoveredField.read(this.displaceFx.shader,(null:Displacement)).displacement;
+        this.displaceFx.shader.normalMap = displace;
+        var displacement__2: h3d.Vector = this.displaceFx.shader.displacement;
         displacement__2.set(6.0 / width, 6.0 / height);
         var newOutput =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
@@ -861,7 +861,7 @@ class LightedLayers extends h2d.Layers {
         }
         newOutput.depthBuffer = this.depthBuffer;
         output.filter = h3d.mat.Data.Filter.Nearest;
-        RecoveredField.read(this.displaceFx.shader,(null:Displacement)).texture = output;
+        this.displaceFx.shader.texture = output;
         this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.displaceFx.render();
@@ -872,7 +872,7 @@ class LightedLayers extends h2d.Layers {
         this.releaseRenderTarget(output);
         output = newOutput;
         this.releaseRenderTarget(displace);
-        var s2: PostProcessing = RecoveredField.read(this.postProcessing.shader,(null:PostProcessing));
+        var s2: PostProcessing = this.postProcessing.shader;
         s2.enableChromaticAberration = this.chromaticAberration > 1e-05;
         s2.enableDesaturation = this.desatAmount > 1e-05;
         s2.enableGlitch = this.glitchAmount > 1e-05;
