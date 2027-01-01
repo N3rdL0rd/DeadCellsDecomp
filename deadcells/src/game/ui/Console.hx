@@ -285,13 +285,7 @@ class Console extends h2d.Console {
                 } else {
                     flag = true;
                 }
-                var flag2: Bool;
-                if (!flag) {
-                    flag2 = i.getItemData().group == Data.Item_group.Talisman;
-                } else {
-                    flag2 = true;
-                }
-                if (flag2) {
+                if (flag || i.getItemData().group == Data.Item_group.Talisman) {
                     i.clearAffixes();
                 }
             }
@@ -461,24 +455,15 @@ class Console extends h2d.Console {
         });
         super.addCommand("testCooldown", "Test x numbers of cooldowns at the same time", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt }, { name: "t", t: h2d.Console.ConsoleArg.AFloat }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: Int, t: Float): Void {
             for (i in 0...n) {
-                var s: Float;
-                s = t + i * 0.1;
-                var name: String;
-                name = "testCooldown" + i;
-                var me: pr.Game;
-                me = pr.Game.ME;
-                var hero2: en.Hero;
-                hero2 = me.hero;
-                var heroCd: tool.Cooldown;
-                heroCd = hero2.cd;
-                var n5: Int;
-                n5 = -1639972864 | (i & 2097151);
-                var me2: pr.Game;
-                me2 = pr.Game.ME;
-                var hero3: en.Hero;
-                hero3 = me2.hero;
-                var heroCd2: tool.Cooldown;
-                heroCd2 = hero3.cd;
+                var s: Float = t + i * 0.1;
+                var name: String = "testCooldown" + i;
+                var me: pr.Game = pr.Game.ME;
+                var hero2: en.Hero = me.hero;
+                var heroCd: tool.Cooldown = hero2.cd;
+                var n5: Int = -1639972864 | (i & 2097151);
+                var me2: pr.Game = pr.Game.ME;
+                var hero3: en.Hero = me2.hero;
+                var heroCd2: tool.Cooldown = hero3.cd;
                 var baseFps: Float;
                 baseFps = heroCd2.baseFps;
                 heroCd._setF(n5, s * baseFps, false);

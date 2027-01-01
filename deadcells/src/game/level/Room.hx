@@ -206,8 +206,7 @@ class Room implements hxbit.Serializable {
                 if (cond(e)) {
                     return l;
                 }
-                var eParent: Room;
-                eParent = e.parent;
+                var eParent: Room = e.parent;
                 if (eParent != null && gstack.indexOf(eParent, null) < 0) {
                     gstack.push(eParent);
                     nstack.push(eParent);

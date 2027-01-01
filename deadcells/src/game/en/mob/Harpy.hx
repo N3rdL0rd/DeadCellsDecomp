@@ -52,11 +52,10 @@ class Harpy extends en.Mob {
         var arg0Yr: Float;
         var loader: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (!flag) {
             return this.isUnconscious();
         }
@@ -70,11 +69,10 @@ class Harpy extends en.Mob {
         var arg0Yr: Float;
         var loader: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var cx: LevelMap;
         var cx2: Int;
         var cy2: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -312,19 +310,17 @@ class Harpy extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
         }
-        var hasColl: Bool;
         if (dist < (cast 15) * 0.7) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap;
                 if (this._level == null) {
@@ -332,10 +328,8 @@ class Harpy extends en.Mob {
                 } else {
                     levelMap = this._level.map;
                 }
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
             } else {
                 hasColl = false;
@@ -398,16 +392,13 @@ class Harpy extends en.Mob {
                 } else {
                     levelMap4 = (this : Entity)._level.map;
                 }
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag3 = true;
@@ -457,16 +448,13 @@ class Harpy extends en.Mob {
                     } else {
                         levelMap7 = (this : Entity)._level.map;
                     }
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -490,12 +478,10 @@ class Harpy extends en.Mob {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -553,17 +539,14 @@ class Harpy extends en.Mob {
                         } else {
                             levelMap10 = entity._level.map;
                         }
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -572,8 +555,7 @@ class Harpy extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -626,17 +608,14 @@ class Harpy extends en.Mob {
                         } else {
                             levelMap13 = entity._level.map;
                         }
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -645,8 +624,7 @@ class Harpy extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -705,8 +683,7 @@ class Harpy extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -719,8 +696,7 @@ class Harpy extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -734,10 +710,10 @@ class Harpy extends en.Mob {
     }
 
     public override function onAttackTargetChange(old: Entity): Void {
-        var flag: Bool;
         super.onAttackTargetChange(old);
         if (this.aTarget != null) {
             for (e in this._team.asMobs) {
+                var flag: Bool;
                 if (e != this && e.aTarget == null && e.type == this.type) {
                     var distSq: Float;
                     if (e == null) {
@@ -907,7 +883,7 @@ class Harpy extends en.Mob {
                             flag6 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
-                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag6 = true; } else { flag6 = false; }
+                            flag6 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                         }
                         flag5 = !flag6;
                     } else {
@@ -1001,27 +977,15 @@ class Harpy extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 inRange = distSq <= (this.radius + e.radius) * (this.radius + e.radius);
             }
-            var flag2: Bool;
-            if (inRange) {
-                var cd2: tool.Cooldown = this.cd;
-                var flag3: Bool = cd2.hasSetF("chargeHit" + e.__uid, 0.35 * this.cd.baseFps, false);
-                flag2 = !flag3;
-            } else {
-                flag2 = false;
-            }
-            if (flag2) {
+            if (inRange && !this.cd.hasSetF("chargeHit" + e.__uid, 0.35 * this.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e);
                 var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
                 p.userData = this;
@@ -1051,10 +1015,8 @@ class Harpy extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
@@ -1065,10 +1027,8 @@ class Harpy extends en.Mob {
                         } else {
                             levelMap3 = this._level.map;
                         }
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var cy2: Int;
-                        cy2 = this.cy;
+                        var cx3: Int = this.cx;
+                        var cy2: Int = this.cy;
                         flag = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
@@ -1103,10 +1063,8 @@ class Harpy extends en.Mob {
                 } else {
                     levelMap5 = this._level.map;
                 }
-                var cx5: Int;
-                cx5 = this.cx;
-                var aboveCy: Int;
-                aboveCy = this.cy - 1;
+                var cx5: Int = this.cx;
+                var aboveCy: Int = this.cy - 1;
                 flag2 = !(cx5 < 0 || cx5 >= levelMap5.wid || aboveCy < 0 || aboveCy >= levelMap5.hei || levelMap5.collisions[cx5 + aboveCy * levelMap5.wid] & 1 != 0);
             } else {
                 flag2 = false;
@@ -1130,10 +1088,8 @@ class Harpy extends en.Mob {
                     } else {
                         levelMap7 = this._level.map;
                     }
-                    var cx6: Int;
-                    cx6 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx6: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     if ((cx6 >= 0 && cx6 < levelMap7.wid && belowCy >= 0 && belowCy < levelMap7.hei ? levelMap7.collisions[cx6 + belowCy * levelMap7.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag3 = true;
                     } else {
@@ -1144,10 +1100,8 @@ class Harpy extends en.Mob {
                             } else {
                                 levelMap8 = this._level.map;
                             }
-                            var cx7: Int;
-                            cx7 = this.cx;
-                            var cy4: Int;
-                            cy4 = this.cy;
+                            var cx7: Int = this.cx;
+                            var cy4: Int = this.cy;
                             flag3 = cx7 >= 0 && cx7 < levelMap8.wid && cy4 >= 0 && cy4 < levelMap8.hei && levelMap8.collisions[cx7 + cy4 * levelMap8.wid] & 512 != 0;
                         } else {
                             flag3 = false;
@@ -1217,12 +1171,9 @@ class Harpy extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - value2 * this.hei - (e.cy + e.yr - value2 * e.hei);
+                    var value2: Float = 0.020833333333333332;
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - value2 * this.hei - (e.cy + e.yr - value2 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 flag7 = distSq <= 36.0;
@@ -1234,23 +1185,16 @@ class Harpy extends en.Mob {
                 if (e == null) {
                     d = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     d = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
-                var r: Int;
-                r = flyRadius * 2;
+                var r: Int = flyRadius * 2;
                 if (r * r >= d) {
-                    var a: Float;
-                    a = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                    var base: Float;
-                    base = 0.04 * (r - Math.sqrt(d)) / 24.0;
+                    var a: Float = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var base: Float = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;
                 }
@@ -1269,8 +1213,7 @@ class Harpy extends en.Mob {
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();
             } else {
-                var s: Float;
-                s = this.chargeSpeed;
+                var s: Float = this.chargeSpeed;
                 if (this.affects[133].length > 0) {
                     s *= super.get_slowFactor();
                 }

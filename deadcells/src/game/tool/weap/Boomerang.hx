@@ -6,18 +6,9 @@ class Boomerang extends tool.Weapon {
         super(o, i);
         var item: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();

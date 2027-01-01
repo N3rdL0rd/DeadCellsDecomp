@@ -52,7 +52,6 @@ class OilBomb extends en.gr.GrenadeSkill {
         var str: String;
         var value: Float;
         var propsPower5: Float;
-        var flag: Bool;
         var dist: Float;
         var distSq: Float;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
@@ -298,8 +297,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            flag = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
-            if (flag) {
+            if (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         dist = 99999.0;

@@ -123,8 +123,8 @@ class FireBall extends tool.Weapon {
                 var cy2: Int = cy;
                 var n2: Int = x;
                 var lam: Int = y;
-        var sightA: Bool;
         var sightAMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightA: Bool;
         if (sightAMap == null) {
             sightA = true;
         } else {
@@ -149,11 +149,7 @@ class FireBall extends tool.Weapon {
                         sightA = false;
                     } else {
                         var sightAF: SpotFlags = sightAS.fastSpots[sightAI];
-                        if (sightAF != null && (sightABit > 31 ? sightAF.high : sightAF.low) & 1 << sightABit != 0) {
-                            sightA = true;
-                        } else {
-                            sightA = false;
-                        }
+                        sightA = sightAF != null && (sightABit > 31 ? sightAF.high : sightAF.low) & 1 << sightABit != 0;
                     }
                 } else {
                     sightA = false;
@@ -164,8 +160,8 @@ class FireBall extends tool.Weapon {
         }
         var sightBad: Bool;
         if (sightA) {
-        var sightB: Bool;
         var sightBMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightB: Bool;
         if (sightBMap == null) {
             sightB = true;
         } else {
@@ -190,11 +186,7 @@ class FireBall extends tool.Weapon {
                         sightB = false;
                     } else {
                         var sightBF: SpotFlags = sightBS.fastSpots[sightBI];
-                        if (sightBF != null && (sightBBit > 31 ? sightBF.high : sightBF.low) & 1 << sightBBit != 0) {
-                            sightB = true;
-                        } else {
-                            sightB = false;
-                        }
+                        sightB = sightBF != null && (sightBBit > 31 ? sightBF.high : sightBF.low) & 1 << sightBBit != 0;
                     }
                 } else {
                     sightB = false;
@@ -241,8 +233,8 @@ class FireBall extends tool.Weapon {
             var clear: Bool = true;
             if (steep) {
                 for (i in cx2...n2 + 1) {
-        var sightP: Bool;
         var sightPMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightP: Bool;
         if (sightPMap == null) {
             sightP = true;
         } else {
@@ -267,11 +259,7 @@ class FireBall extends tool.Weapon {
                         sightP = false;
                     } else {
                         var sightPF: SpotFlags = sightPS.fastSpots[sightPI];
-                        if (sightPF != null && (sightPBit > 31 ? sightPF.high : sightPF.low) & 1 << sightPBit != 0) {
-                            sightP = true;
-                        } else {
-                            sightP = false;
-                        }
+                        sightP = sightPF != null && (sightPBit > 31 ? sightPF.high : sightPF.low) & 1 << sightPBit != 0;
                     }
                 } else {
                     sightP = false;
@@ -292,8 +280,8 @@ class FireBall extends tool.Weapon {
                 }
             } else {
                 for (i in cx2...n2 + 1) {
-        var sightQ: Bool;
         var sightQMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
+        var sightQ: Bool;
         if (sightQMap == null) {
             sightQ = true;
         } else {
@@ -318,11 +306,7 @@ class FireBall extends tool.Weapon {
                         sightQ = false;
                     } else {
                         var sightQF: SpotFlags = sightQS.fastSpots[sightQI];
-                        if (sightQF != null && (sightQBit > 31 ? sightQF.high : sightQF.low) & 1 << sightQBit != 0) {
-                            sightQ = true;
-                        } else {
-                            sightQ = false;
-                        }
+                        sightQ = sightQF != null && (sightQBit > 31 ? sightQF.high : sightQF.low) & 1 << sightQBit != 0;
                     }
                 } else {
                     sightQ = false;
@@ -350,8 +334,7 @@ class FireBall extends tool.Weapon {
             });
         } else {
             if (victim != null) {
-                var dotDmg: Float;
-                dotDmg = this.owner.getDoTValue(this.item, cycleInf.props.dps, victim, this);
+                var dotDmg: Float = this.owner.getDoTValue(this.item, cycleInf.props.dps, victim, this);
                 victim.setAffectS(88, cast(cycleInf.props.duration, Float), dotDmg, null);
             }
         }

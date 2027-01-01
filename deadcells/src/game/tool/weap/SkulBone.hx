@@ -36,8 +36,7 @@ class SkulBone extends tool.Weapon {
         this.owner.spr.get_anim().stopWithStateAnims();
         return this.set_cycle(0);
     };
-            var fn2: (Void -> Void);
-            fn2 = fn;
+            var fn2: (Void -> Void) = fn;
             s.dynOnChargeComplete = fn2;
             s.dynOnAttackAnim = function(): Void {
             };
@@ -49,8 +48,7 @@ class SkulBone extends tool.Weapon {
         this.stopCritFeedback();
         return this.set_cycle(0);
     };
-            var fn4: ((Float) -> Void);
-            fn4 = fn3;
+            var fn4: ((Float) -> Void) = fn3;
             s.dynOnInterrupt = fn4;
             this.whirlwindDelayBetweenAttacks = (chainInf.charge - cast(chainInf.props.duration, Float)) / ((cast(chainInf.props.count, Int) : Int) - 1);
         }
@@ -128,18 +126,15 @@ class SkulBone extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -156,8 +151,7 @@ class SkulBone extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -189,17 +183,12 @@ class SkulBone extends tool.Weapon {
                     super.playHitSfx(null, null);
                 }
                 if (super.canComboNextSkillEarly()) {
-                    var ownerCd: tool.Cooldown;
-                    ownerCd = this.owner.cd;
-                    var n: Int;
-                    n = 387973120 | (this.item.permanentId & 2097151);
-                    var ownerCd2: tool.Cooldown;
-                    ownerCd2 = this.owner.cd;
+                    var ownerCd: tool.Cooldown = this.owner.cd;
+                    var n: Int = 387973120 | (this.item.permanentId & 2097151);
+                    var ownerCd2: tool.Cooldown = this.owner.cd;
                     ownerCd._setF(n, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
-                    var ownerCd3: tool.Cooldown;
-                    ownerCd3 = this.owner.cd;
-                    var n2: Int;
-                    n2 = 390070272 | (this.item.permanentId & 2097151);
+                    var ownerCd3: tool.Cooldown = this.owner.cd;
+                    var n2: Int = 390070272 | (this.item.permanentId & 2097151);
                     ownerCd3._setF(n2, this.owner.cd.baseFps, false);
                 }
                 super.setCycleLossCD();

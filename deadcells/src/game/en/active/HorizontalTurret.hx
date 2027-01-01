@@ -159,8 +159,8 @@ class HorizontalTurret extends en.active.Turret {
             itemData = (item.getItemData());
         }
         delayer.addS(null, () -> {
-        var flag: Bool;
         var life: Int = this.life;
+        var flag: Bool;
         if (life > 0 && !this.destroyed) {
             var parent: Entity = this.parent;
             flag = !(parent.life > 0 && !parent.destroyed);

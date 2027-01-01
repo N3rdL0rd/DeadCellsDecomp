@@ -67,8 +67,7 @@ class SpeedrunData implements hxbit.Serializable {
         for (l in this.bestTimePerLevel) {
             if (id == l.id) {
                 this.saveLevelDelta(id, pr.Game.ME.data.gameTimeS - this.previousLevelTime - l.t);
-                var lT: Float;
-                lT = l.t;
+                var lT: Float = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS - this.previousLevelTime;
                 }
@@ -84,8 +83,7 @@ class SpeedrunData implements hxbit.Serializable {
     public function saveTimePerLevel(id: String): Void {
         for (l in this.runTimePerLevel) {
             if (id == l.id) {
-                var lT: Float;
-                lT = l.t;
+                var lT: Float = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS - this.previousLevelTime;
                 }
@@ -99,8 +97,7 @@ class SpeedrunData implements hxbit.Serializable {
         for (l in this.bestAnchoredTimePerLevel) {
             if (id == l.id) {
                 this.saveAnchoredDelta(id, pr.Game.ME.data.gameTimeS - l.t);
-                var lT: Float;
-                lT = l.t;
+                var lT: Float = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS;
                 }
@@ -181,8 +178,7 @@ class SpeedrunData implements hxbit.Serializable {
         if (pr.Game.ME != null && pr.Game.ME.data != null) {
             var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
             for (item in pr.Game.ME.data.gameTimePerLevel) {
-                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataLevel = Data.level;
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataLevel.byId;
                 if ((cast dataLevel.byId.get(item.id) : Data.Level).group == Data.Level_group.MainLevels) {
@@ -190,8 +186,7 @@ class SpeedrunData implements hxbit.Serializable {
                 }
             }
             for (l in list) {
-                var v: Null<Float>;
-                v = this.getLevelBestTime(l.id);
+                var v: Null<Float> = this.getLevelBestTime(l.id);
                 if (v != null) {
                     sum += cast(v, Float);
                 }

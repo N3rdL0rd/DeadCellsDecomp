@@ -14,21 +14,16 @@ class Lava extends en.LevelTrap {
         for (l in lavas) {
             var flag: Bool;
             if (l.rect != ref && l.rect.cy < ref.cy) {
-                var lRect: tool.CRect;
-                lRect = l.rect;
+                var lRect: tool.CRect = l.rect;
                 flag = ref.cx >= lRect.cx - (ref.wid - 1) && ref.cx <= lRect.cx + lRect.wid - 1 && ref.cy >= lRect.cy - (ref.hei - 1) && ref.cy <= lRect.cy + lRect.hei - 1;
             } else {
                 flag = false;
             }
             if (flag) {
-                var old: Int;
-                old = l.rect.cy;
-                var room: Room;
-                room = map.getRoomAt(l.rect.cx + 1, l.rect.cy);
-                var n: Int;
-                n = room.y + room.hei - 4;
-                var refCy: Int;
-                refCy = ref.cy;
+                var old: Int = l.rect.cy;
+                var room: Room = map.getRoomAt(l.rect.cx + 1, l.rect.cy);
+                var n: Int = room.y + room.hei - 4;
+                var refCy: Int = ref.cy;
                 l.rect.cy = n < refCy ? n : refCy;
                 l.rect.hei = l.rect.hei - (l.rect.cy - old);
                 en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
@@ -109,8 +104,7 @@ class Lava extends en.LevelTrap {
         this.chei = h;
         var n: Int = this.cx + this.cwid;
         for (x in this.cx...n) {
-            var n2: Int;
-            n2 = this.cy + this.chei;
+            var n2: Int = this.cy + this.chei;
             for (y in this.cy...n2) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 levelMap.addSpot(23, x, y);
@@ -308,10 +302,8 @@ class Lava extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
                 if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
@@ -353,15 +345,7 @@ class Lava extends en.LevelTrap {
             } else {
                 hasColl = false;
             }
-            var flag: Bool;
-            if (hasColl) {
-                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                var x4: Int = element1.x;
-                var y3: Int = element1.y;
-                flag = !(levelMap3.hasColl(x4, y3));
-            } else {
-                flag = false;
-            }
+            var flag: Bool = hasColl && !((this._level == null ? null : this._level.map).hasColl(element1.x, element1.y));
             var result: Bool;
             if (flag) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
@@ -372,7 +356,7 @@ class Lava extends en.LevelTrap {
                 } else {
                     var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                     var spotK: Int = 27;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { notResult = true; } else { notResult = false; }
+                    notResult = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 result = !notResult;
             } else {

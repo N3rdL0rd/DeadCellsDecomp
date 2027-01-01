@@ -30,55 +30,38 @@ class CastleAlchemy extends Castle {
     public override function decorateRoom(r: Room): Void {
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "LandmarkAlchemy" && this.landmarksActivated) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var rX: Int;
-                rX = r.x;
-                var rY: Int;
-                rY = r.y;
-                var rWid: Int;
-                rWid = r.wid;
+                var lmap2: LevelMap = this.lmap;
+                var rX: Int = r.x;
+                var rY: Int = r.y;
+                var rWid: Int = r.wid;
                 for (i in 0...r.hei) {
                     for (i2 in 0...rWid) {
-                        var n: Int;
-                        n = rX + i2;
-                        var n2: Int;
-                        n2 = rY + i;
+                        var n: Int = rX + i2;
+                        var n2: Int = rY + i;
                         lmap2.decoGrid[n + n2 * lmap2.wid] = (lmap2.decoGrid[n + n2 * lmap2.wid] : Int) | 32;
                     }
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var n3: Int;
-                n3 = r.x + m.cx;
-                var n4: Int;
-                n4 = r.y + m.cy;
-                var mWidth: Int;
-                mWidth = m.width;
+                var lmap3: LevelMap = this.lmap;
+                var n3: Int = r.x + m.cx;
+                var n4: Int = r.y + m.cy;
+                var mWidth: Int = m.width;
                 for (i3 in 0...m.height) {
                     for (i4 in 0...mWidth) {
-                        var idx: Int;
-                        idx = n3 + i4 + (n4 + i3) * lmap3.wid;
+                        var idx: Int = n3 + i4 + (n4 + i3) * lmap3.wid;
                         var decoGrid: Array<Int>;
                         decoGrid = lmap3.decoGrid;
                         var flag: Int = 32;
                         decoGrid[idx] = (decoGrid[idx] : Int) & ~flag;
                     }
                 }
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
-                var n6: Int;
-                n6 = r.x + m.cx;
-                var n7: Int;
-                n7 = r.y + m.cy;
-                var mWidth2: Int;
-                mWidth2 = m.width;
+                var lmap4: LevelMap = this.lmap;
+                var n6: Int = r.x + m.cx;
+                var n7: Int = r.y + m.cy;
+                var mWidth2: Int = m.width;
                 for (i5 in 0...m.height) {
                     for (i6 in 0...mWidth2) {
-                        var n8: Int;
-                        n8 = n6 + i6;
-                        var n9: Int;
-                        n9 = n7 + i5;
+                        var n8: Int = n6 + i6;
+                        var n9: Int = n7 + i5;
                         lmap4.decoGrid[n8 + n9 * lmap4.wid] = (lmap4.decoGrid[n8 + n9 * lmap4.wid] : Int) | 18;
                     }
                 }
@@ -92,11 +75,9 @@ class CastleAlchemy extends Castle {
                     }
                 } else {
                     if (m.customId == "RockStampR" && this.landmarksActivated) {
-                        var n10: Int;
-                        n10 = m.cx + m.width;
+                        var n10: Int = m.cx + m.width;
                         for (x in m.cx...n10) {
-                            var n11: Int;
-                            n11 = m.cy + m.height;
+                            var n11: Int = m.cy + m.height;
                             for (y in m.cy...n11) {
                                 this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
                             }
@@ -154,8 +135,7 @@ class CastleAlchemy extends Castle {
                 var array: Array<HSprite> = ([] : Array<HSprite>);
                 var count2: Int = count;
                 for (j in 0...count) {
-                    var smoke: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; };
-                    smoke = this.addShelvesScroller(Std.int(roomX + j * tile.width), Std.int(roomY - tile.height), 0, name, roomX, roomWidth);
+                    var smoke: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } = this.addShelvesScroller(Std.int(roomX + j * tile.width), Std.int(roomY - tile.height), 0, name, roomX, roomWidth);
                     array.push(smoke.sprite);
                 }
                 this.smokes.push( { speed: smokeSpeeds[i], width: tile.width, sprites: cast array, roomX: roomX, roomWidth: roomWidth, shelf: shelf });
@@ -252,20 +232,14 @@ class CastleAlchemy extends Castle {
         for (e in this.shelvesScroll) {
             var maxDelta: Float;
             if (e.maxDelta != 0.0) {
-                var viewportHalfWidth: Float;
-                viewportHalfWidth = vp.wid * 0.5;
-                var viewportCenterX: Float;
-                viewportCenterX = vp.x;
-                var roomHalfWidth: Float;
-                roomHalfWidth = e.roomWidth * 0.5;
-                var roomCenterX: Float;
-                roomCenterX = e.roomX + roomHalfWidth;
+                var viewportHalfWidth: Float = vp.wid * 0.5;
+                var viewportCenterX: Float = vp.x;
+                var roomHalfWidth: Float = e.roomWidth * 0.5;
+                var roomCenterX: Float = e.roomX + roomHalfWidth;
                 maxDelta = roomHalfWidth + viewportHalfWidth;
                 delta = viewportCenterX - roomCenterX;
-                var lastPos: Float;
-                lastPos = e.sprite.x;
-                var e1Sprite: HSprite;
-                e1Sprite = e.sprite;
+                var lastPos: Float = e.sprite.x;
+                var e1Sprite: HSprite = e.sprite;
                 e1Sprite.x = e.xmin + delta / maxDelta * e.maxDelta * 0.5;
                 e1Sprite.y = e.ymin;
                 e.delta = lastPos - e.sprite.x;
@@ -286,8 +260,7 @@ class CastleAlchemy extends Castle {
             }
             for (sprite in (cast smoke.sprites : Array<HSprite>)) {
                 if (sprite.x + width < roomX) {
-                    var maxX: Float;
-                    maxX = 0.0;
+                    var maxX: Float = 0.0;
                     for (s in (cast smoke.sprites : Array<HSprite>)) {
                         if (s != sprite && maxX < s.x + width) {
                             maxX = s.x + width;
@@ -297,8 +270,7 @@ class CastleAlchemy extends Castle {
                     sprite.y = sprite.y;
                 } else {
                     if (roomX + roomWidth < sprite.x) {
-                        var minX: Float;
-                        minX = 2147483647.0;
+                        var minX: Float = 2147483647.0;
                         for (s in (cast smoke.sprites : Array<HSprite>)) {
                             if (s != sprite && s.x < minX) {
                                 minX = s.x;
@@ -312,32 +284,22 @@ class CastleAlchemy extends Castle {
         }
         vp = this.level.viewport;
         for (gr in this.godRays) {
-            var levelViewport: Viewport;
-            levelViewport = this.level.viewport;
-            var roomX: Float;
-            roomX = (gr.room.x : Int) * 24;
-            var roomY: Float;
-            roomY = (gr.room.y : Int) * 24;
+            var levelViewport: Viewport = this.level.viewport;
+            var roomX: Float = (gr.room.x : Int) * 24;
+            var roomY: Float = (gr.room.y : Int) * 24;
             var wid: Int;
             wid = levelViewport.wid;
             gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
-                var grRoom: Room;
-                grRoom = gr.room;
-                var xmid: Float;
-                xmid = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
-                var grRoom2: Room;
-                grRoom2 = gr.room;
-                var ymid: Float;
-                ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
+                var grRoom: Room = gr.room;
+                var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
+                var grRoom2: Room = gr.room;
+                var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var cosVal: Float;
-                    cosVal = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
-                    var dx: Float;
-                    dx = (vp.x - xmid) * (1.0 - e.z);
-                    var dy: Float;
-                    dy = (vp.y - ymid) * (1.0 - e.z);
+                    var dx: Float = (vp.x - xmid) * (1.0 - e.z);
+                    var dy: Float = (vp.y - ymid) * (1.0 - e.z);
                     e.be.x = e.x + dx;
                     e.be.y = e.y + dy;
                 }
@@ -390,16 +352,12 @@ class CastleAlchemy extends Castle {
                 var y0: Int = zone.ymin;
                 for (i in 0...tHeight) {
                     for (i2 in 0...tWidth) {
-                        var n: Int;
-                        n = y0 + i;
-                        var idx: Int;
-                        idx = posX + i2 + n * lmap.wid;
+                        var n: Int = y0 + i;
+                        var idx: Int = posX + i2 + n * lmap.wid;
                         var decoGrid: Array<Int>;
                         decoGrid = lmap.decoGrid;
-                        var n3: Int;
-                        n3 = 1 << Type.enumIndex(wallUsed);
-                        var varrmw: Int;
-                        varrmw = decoGrid[idx];
+                        var n3: Int = 1 << Type.enumIndex(wallUsed);
+                        var varrmw: Int = decoGrid[idx];
                         decoGrid[idx] = varrmw | n3;
                     }
                 }
@@ -420,8 +378,7 @@ class CastleAlchemy extends Castle {
                         }
                     }
                     fx._animManager.play(group, 99999, null);
-                    var fxPivot2: SpritePivot;
-                    fxPivot2 = fx.pivot;
+                    var fxPivot2: SpritePivot = fx.pivot;
                     fxPivot2.centerFactorX = 0.0;
                     fxPivot2.centerFactorY = 1.0;
                     fxPivot2.usingFactor = true;
@@ -438,8 +395,7 @@ class CastleAlchemy extends Castle {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var animManager: AnimManager;
-                    animManager = fx._animManager;
+                    var animManager: AnimManager = fx._animManager;
                     if (!animManager.destroyed && animManager.stack.length > 0) {
                         var stack: Array<AnimInstance>;
                         stack = cast animManager.stack;
@@ -458,8 +414,7 @@ class CastleAlchemy extends Castle {
                     posX += tWidth;
                 }
                 if (posX + 0.5 < zone.xmax) {
-                    var lightX: Float;
-                    lightX = (posX + 0.5) * 24.0;
+                    var lightX: Float = (posX + 0.5) * 24.0;
                     super.addTorch(lightX, lightY, this.torchBack);
                     posX++;
                 }

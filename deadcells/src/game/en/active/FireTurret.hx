@@ -65,8 +65,7 @@ class FireTurret extends en.active.Turret {
             reset = team.opponentMobsIterator.reset(team);
         }
         while (reset.team.opposingTeams != null && reset.teamIdx < reset.team.opposingTeams.length && reset.team.opposingTeams[reset.teamIdx] != null && reset.memberIdx < reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
-            var e: en.Mob;
-            e = reset.next();
+            var e: en.Mob = reset.next();
             var exists: Bool;
             exists = this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy));
             var flag: Bool;
@@ -77,52 +76,32 @@ class FireTurret extends en.active.Turret {
                 var flag3: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
-                    if (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei) {
-                        flag3 = levelMap.collisions[eCx + eCy * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag3 = true;
-                    }
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
+                    flag3 = !(eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei)
+                        || levelMap.collisions[eCx + eCy * levelMap.wid] & 1 != 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
-                    var leftECx: Int;
-                    leftECx = e.cx - 1;
+                    var leftECx: Int = e.cx - 1;
                     flag = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var cx2: Float;
-                    cx2 = this.cx;
-                    var n3: Int;
-                    n3 = Std.int((cx2 + this.xr) * 24.0 / 24.0);
-                    var cy4: Float;
-                    cy4 = this.cy;
-                    var value: Float;
-                    value = (cy4 + this.yr) * 24.0;
-                    var y: Int;
-                    y = Std.int((value - this.hei * 0.5) / 24.0);
-                    var eCx4: Float;
-                    eCx4 = e.cx;
-                    var n5: Int;
-                    n5 = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
-                    var eCy4: Float;
-                    eCy4 = e.cy;
-                    var value2: Float;
-                    value2 = (eCy4 + e.yr) * 24.0;
-                    var y2: Int;
-                    y2 = Std.int((value2 - e.hei * 0.5) / 24.0);
+                    var cx2: Float = this.cx;
+                    var n3: Int = Std.int((cx2 + this.xr) * 24.0 / 24.0);
+                    var cy4: Float = this.cy;
+                    var value: Float = (cy4 + this.yr) * 24.0;
+                    var y: Int = Std.int((value - this.hei * 0.5) / 24.0);
+                    var eCx4: Float = e.cx;
+                    var n5: Int = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
+                    var eCy4: Float = e.cy;
+                    var value2: Float = (eCy4 + e.yr) * 24.0;
+                    var y2: Int = Std.int((value2 - e.hei * 0.5) / 24.0);
                     if (n != null) {
-                        var n7: Int;
-                        n7 = n3;
-                        var n8: Int;
-                        n8 = y;
-                        var n9: Int;
-                        n9 = n5;
-                        var n10: Int;
-                        n10 = y2;
+                        var n7: Int = n3;
+                        var n8: Int = y;
+                        var n9: Int = n5;
+                        var n10: Int = y2;
                         var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
@@ -156,16 +135,13 @@ class FireTurret extends en.active.Turret {
                         var flag5: Bool;
                         if (!flag4) {
                             var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var n11: Int;
-                            n11 = cast(n, Int);
-                            var cellIdx: Int;
-                            cellIdx = n3 + y * levelMap4.wid;
+                            var n11: Int = cast(n, Int);
+                            var cellIdx: Int = n3 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag5 = true; } else { flag5 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag5 = fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -205,16 +181,13 @@ class FireTurret extends en.active.Turret {
                             var flag8: Bool;
                             if (!flag7) {
                                 var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                var n13: Int;
-                                n13 = cast(n, Int);
-                                var cellIdx: Int;
-                                cellIdx = n5 + y2 * levelMap7.wid;
+                                var n13: Int = cast(n, Int);
+                                var cellIdx: Int = n5 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag8 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag8 = true; } else { flag8 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag8 = fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0;
                                 }
                             } else {
                                 flag8 = true;
@@ -226,16 +199,11 @@ class FireTurret extends en.active.Turret {
                         if (flag6) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n5 - n3;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag9: Bool;
-                            flag9 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n5 - n3;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag9: Bool = absDy > absDiff;
                             if (flag9) {
                                 n7 = y;
                                 n8 = n3;
@@ -243,30 +211,22 @@ class FireTurret extends en.active.Turret {
                                 n10 = n5;
                             }
                             if (n9 < n7) {
-                                var n19: Int;
-                                n19 = n7;
+                                var n19: Int = n7;
                                 n7 = n9;
                                 n9 = n19;
-                                var n20: Int;
-                                n20 = n8;
+                                var n20: Int = n8;
                                 n8 = n10;
                                 n10 = n20;
                             }
-                            var diff2: Int;
-                            diff2 = n9 - n7;
-                            var diff3: Int;
-                            diff3 = n10 - n8;
+                            var diff2: Int = n9 - n7;
+                            var diff3: Int = n10 - n8;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n25: Int;
-                            n25 = Math.floor(diff2 / 2.0);
-                            var n26: Int;
-                            n26 = n8;
-                            var n27: Int;
-                            n27 = (n8 < n10 ? 1 : -1);
-                            var flag10: Bool;
-                            flag10 = true;
+                            var n25: Int = Math.floor(diff2 / 2.0);
+                            var n26: Int = n8;
+                            var n27: Int = (n8 < n10 ? 1 : -1);
+                            var flag10: Bool = true;
                             if (flag9) {
                                 for (i in n7...(n9 + 1)) {
                                     var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
@@ -302,16 +262,14 @@ class FireTurret extends en.active.Turret {
                                     var flag12: Bool;
                                     if (!flag11) {
                                         var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                        var n28: Int;
-                                        n28 = cast(n, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = n26 + i * levelMap10.wid;
+                                        var n28: Int = cast(n, Int);
+                                        var cellIdx: Int = n26 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag12 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag12 = true; } else { flag12 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag12 = fastSpot3 != null
+                                                && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -320,8 +278,7 @@ class FireTurret extends en.active.Turret {
                                         flag10 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n25 - absDiff3;
+                                    var diff: Int = n25 - absDiff3;
                                     n25 = diff;
                                     if (diff < 0) {
                                         n26 += n27;
@@ -363,16 +320,14 @@ class FireTurret extends en.active.Turret {
                                     var flag14: Bool;
                                     if (!flag13) {
                                         var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                        var n31: Int;
-                                        n31 = cast(n, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n26 * levelMap13.wid;
+                                        var n31: Int = cast(n, Int);
+                                        var cellIdx: Int = i2 + n26 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag14 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0) { flag14 = true; } else { flag14 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag14 = fastSpot4 != null
+                                                && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -381,8 +336,7 @@ class FireTurret extends en.active.Turret {
                                         flag10 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n25 - absDiff3;
+                                    var diff: Int = n25 - absDiff3;
                                     n25 = diff;
                                     if (diff < 0) {
                                         n26 += n27;
@@ -393,28 +347,19 @@ class FireTurret extends en.active.Turret {
                             flag = flag10;
                         }
                     } else {
-                        var n34: Int;
-                        n34 = n3;
-                        var n35: Int;
-                        n35 = y;
-                        var n36: Int;
-                        n36 = n5;
-                        var n37: Int;
-                        n37 = y2;
+                        var n34: Int = n3;
+                        var n35: Int = y;
+                        var n36: Int = n5;
+                        var n37: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(n3, y) && isPositionEmptyWithoutOneWay(n5, y2))) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n5 - n3;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag15: Bool;
-                            flag15 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n5 - n3;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag15: Bool = absDy > absDiff;
                             if (flag15) {
                                 n34 = y;
                                 n35 = n3;
@@ -422,38 +367,29 @@ class FireTurret extends en.active.Turret {
                                 n37 = n5;
                             }
                             if (n36 < n34) {
-                                var n42: Int;
-                                n42 = n34;
+                                var n42: Int = n34;
                                 n34 = n36;
                                 n36 = n42;
-                                var n43: Int;
-                                n43 = n35;
+                                var n43: Int = n35;
                                 n35 = n37;
                                 n37 = n43;
                             }
-                            var diff2: Int;
-                            diff2 = n36 - n34;
-                            var diff3: Int;
-                            diff3 = n37 - n35;
+                            var diff2: Int = n36 - n34;
+                            var diff3: Int = n37 - n35;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n48: Int;
-                            n48 = Math.floor(diff2 / 2.0);
-                            var n49: Int;
-                            n49 = n35;
-                            var n50: Int;
-                            n50 = (n35 < n37 ? 1 : -1);
-                            var flag16: Bool;
-                            flag16 = true;
+                            var n48: Int = Math.floor(diff2 / 2.0);
+                            var n49: Int = n35;
+                            var n50: Int = (n35 < n37 ? 1 : -1);
+                            var flag16: Bool = true;
                             if (flag15) {
                                 for (i3 in n34...(n36 + 1)) {
                                     if (!isPositionEmptyWithoutOneWay(n49, i3)) {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff3;
+                                    var diff: Int = n48 - absDiff3;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;
@@ -466,8 +402,7 @@ class FireTurret extends en.active.Turret {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff3;
+                                    var diff: Int = n48 - absDiff3;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;
@@ -526,8 +461,7 @@ class FireTurret extends en.active.Turret {
         super.postUpdate();
         if (this.cd.has("firing")) {
             if (this.spr.groupName == "turretFlame") {
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                                 spr2.set(null, "turretFlameOn");
             }
             var spr3: HSprite = this.spr;
@@ -535,8 +469,7 @@ class FireTurret extends en.active.Turret {
             spr3.x = x;
         } else {
             if (this.spr.groupName == "turretFlameOn") {
-                var spr4: HSprite;
-                spr4 = this.spr;
+                var spr4: HSprite = this.spr;
                                 spr4.set(null, "turretFlame");
             }
         }

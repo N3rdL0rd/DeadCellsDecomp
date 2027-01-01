@@ -165,25 +165,20 @@ class BossRushData implements hxbit.Serializable {
         var rtIterator57Index: Int = 0;
         while (rtIterator57Index < rtIterator57Rows.length) {
             var brData = rtIterator57Rows[rtIterator57Index++];
-            var count: Int;
-            count = 0;
+            var count: Int = 0;
             var length: Int = (isShort ? 1 : brData.longModeLength);
             var rtIterator345Rows = brData.bosses;
             var rtIterator345Index: Int = 0;
             while (rtIterator345Index < rtIterator345Rows.length) {
                 var stage = rtIterator345Rows[rtIterator345Index++];
-                var dlc2: String;
-                dlc2 = stage.boss.dlcId.toString();
+                var dlc2: String = stage.boss.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (dlc2 != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -211,17 +206,13 @@ class BossRushData implements hxbit.Serializable {
                 }
                 var installMaskCacheDirty2: Bool;
                 if (installMaskCacheDirty) {
-                    var dlc3: String;
-                    dlc3 = stage.level.dlcId.toString();
+                    var dlc3: String = stage.level.dlcId.toString();
                     if (dlc3 != null) {
-                        var enumFromCdbId2: tool.DLCId;
-                        enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
+                        var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                         installMaskCacheDirty2 = tool.DLC.installMaskCacheDirty;
                         if (installMaskCacheDirty2) {
-                            var installMask2: Int;
-                            installMask2 = 0;
-                            var n2: Int;
-                            n2 = 1;
+                            var installMask2: Int = 0;
+                            var n2: Int = 1;
                             for (allEnum2 in Type.allEnums(tool.DLCId)) {
                                 if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
                                     installMask2 = installMask2 | n2;

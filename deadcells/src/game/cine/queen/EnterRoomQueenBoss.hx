@@ -165,8 +165,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
     }, 0, null);
-                var queen5: en.mob.boss.Queen;
-                queen5 = this.queen;
+                var queen5: en.mob.boss.Queen = this.queen;
                 if (queen5.infos.props.combatMusic != null) {
                     this.cm.__add(function() {
         var me2: Audio = Audio.ME;
@@ -221,8 +220,7 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 }
             } else {
-                var queen7: en.mob.boss.Queen;
-                queen7 = this.queen;
+                var queen7: en.mob.boss.Queen = this.queen;
                 if (queen7.infos.props.combatMusic != null) {
                     this.cm.__add(function() {
         var me2: Audio = Audio.ME;

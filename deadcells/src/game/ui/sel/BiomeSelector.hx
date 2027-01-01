@@ -106,19 +106,8 @@ class BiomeSelector extends GridSelector {
                 var zzShiftGameplay: Null<Int> = null;
                 var zzShiftMeta: Null<Int> = null;
                 var zzShiftVisual: Null<Int> = null;
-                if (zzShiftLoot != null) {
-                    hasFlag = level_FlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
-                } else {
-                    if (zzShiftGameplay != null) {
-                        hasFlag = level_FlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
-                    } else {
-                        if (zzShiftMeta != null) {
-                            hasFlag = level_FlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
-                        } else {
-                            hasFlag = zzShiftVisual == null || level_FlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
-                        }
-                    }
-                }
+                hasFlag = zzShiftLoot != null ? level_FlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? level_FlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? level_FlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null
+                    || level_FlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
             }
             flag = !hasFlag;
         } else {

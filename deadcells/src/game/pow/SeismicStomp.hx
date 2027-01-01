@@ -56,8 +56,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             bX = oDir * cast(itemData.props.speed2, Float);
@@ -85,12 +84,9 @@ class SeismicStomp extends Power {
             o.bump(bX, bY, true);
             this.owner._level.lAudio.playEvent(hxd.Res.sfx.hero.jump2, 0.75, null, null);
             if (inAir) {
-                var owner4: Entity;
-                owner4 = this.owner;
-                var owner3: Entity;
-                owner3 = this.owner;
-                var p: HParticle;
-                p = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
+                var owner4: Entity = this.owner;
+                var owner3: Entity = this.owner;
+                var p: HParticle = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
                 var colorWeight: Float = 1.0;
                 var value: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 16; } : UInt);
                 var value2: Float = value + (({ var rgb2: UInt = 16776960; rgb2 >>> 16; } : UInt) - value) * colorWeight;
@@ -102,8 +98,7 @@ class SeismicStomp extends Power {
                 var value6: Float = value5 + (({ var rgb2: UInt = 16776960; rgb2 & 255; } : UInt) - value5) * colorWeight;
                 p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
                 p.a = 0.4;
-                var pT: h2d.Tile;
-                pT = p.t;
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.5 * pT.width);
                 pT.dy = -Std.int(0.7 * pT.height);
                 p.animXr = 0.5;
@@ -115,8 +110,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData3 = null;
             } else {
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 itemData3 = (item5.getItemData());
             }
             cd3.setF("PreparingSeismicStomp", cast(itemData3.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps, false);
@@ -124,8 +118,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData4 = null;
             } else {
-                var item6: tool.InventItem;
-                item6 = this.item;
+                var item6: tool.InventItem = this.item;
                 itemData4 = (item6.getItemData());
             }
             o.setAffectS(13, cast(itemData4.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) + 0.5);
@@ -211,8 +204,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             var tie: Float = cast(itemData.props.height, Float) * 24.0;
@@ -223,8 +215,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 itemData2 = (item4.getItemData());
             }
             owner2.disableRepellingForS(cast(itemData2.props.duration2, Float), null);
@@ -233,8 +224,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData3 = null;
             } else {
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 itemData3 = (item5.getItemData());
             }
             owner3.setAffectS(11, cast(itemData3.props.duration2, Float));
@@ -243,8 +233,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData4 = null;
             } else {
-                var item6: tool.InventItem;
-                item6 = this.item;
+                var item6: tool.InventItem = this.item;
                 itemData4 = (item6.getItemData());
             }
             owner4.setAffectS(12, cast(itemData4.props.duration2, Float));
@@ -254,8 +243,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData5 = null;
             } else {
-                var item7: tool.InventItem;
-                item7 = this.item;
+                var item7: tool.InventItem = this.item;
                 itemData5 = (item7.getItemData());
             }
             owner6.bump(prevBdx, cast(itemData5.props.power2, Float), null);
@@ -272,8 +260,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData6 = null;
             } else {
-                var item8: tool.InventItem;
-                item8 = this.item;
+                var item8: tool.InventItem = this.item;
                 itemData6 = (item8.getItemData());
             }
             var frames: Float = cast(itemData6.props.tick, Float) * cd5.baseFps;
@@ -293,8 +280,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData7 = null;
             } else {
-                var item9: tool.InventItem;
-                item9 = this.item;
+                var item9: tool.InventItem = this.item;
                 itemData7 = (item9.getItemData());
             }
             this.stompHit(itemData7, this.stompLeft, this.stompY, -1);
@@ -302,8 +288,7 @@ class SeismicStomp extends Power {
             if (this.item == null) {
                 itemData8 = null;
             } else {
-                var item10: tool.InventItem;
-                item10 = this.item;
+                var item10: tool.InventItem = this.item;
                 itemData8 = (item10.getItemData());
             }
             this.stompHit(itemData8, this.stompRight, this.stompY, 1);
@@ -315,43 +300,33 @@ class SeismicStomp extends Power {
                 if (this.item == null) {
                     itemData9 = null;
                 } else {
-                    var item11: tool.InventItem;
-                    item11 = this.item;
+                    var item11: tool.InventItem = this.item;
                     itemData9 = (item11.getItemData());
                 }
                 rtBatchstompLeft.stompLeft = stompLeft2 - cast(itemData9.props.speed, Float);
-                var stompLeft3: Float;
-                stompLeft3 = this.stompLeft;
-                var stompStart2: Float;
-                stompStart2 = this.stompStart;
+                var stompLeft3: Float = this.stompLeft;
+                var stompStart2: Float = this.stompStart;
                 var itemData10: Data.Item;
                 if (this.item == null) {
                     itemData10 = null;
                 } else {
-                    var item12: tool.InventItem;
-                    item12 = this.item;
+                    var item12: tool.InventItem = this.item;
                     itemData10 = (item12.getItemData());
                 }
                 var flag3: Bool;
                 if (!(stompStart2 - cast(itemData10.props.distance, Float) >= stompLeft3)) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var stompLeft4: Int;
-                    stompLeft4 = Std.int(this.stompLeft);
-                    var stompY2: Int;
-                    stompY2 = this.stompY;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var stompLeft4: Int = Std.int(this.stompLeft);
+                    var stompY2: Int = this.stompY;
                     flag3 = levelMap.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
                 } else {
                     flag3 = true;
                 }
                 var flag4: Bool;
                 if (!flag3) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var stompLeft5: Int;
-                    stompLeft5 = Std.int(this.stompLeft);
-                    var belowStompY: Int;
-                    belowStompY = this.stompY + 1;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var stompLeft5: Int = Std.int(this.stompLeft);
+                    var belowStompY: Int = this.stompY + 1;
                     flag4 = !(levelMap.hasColl(stompLeft5, belowStompY));
                 } else {
                     flag4 = true;
@@ -368,43 +343,33 @@ class SeismicStomp extends Power {
                 if (this.item == null) {
                     itemData11 = null;
                 } else {
-                    var item13: tool.InventItem;
-                    item13 = this.item;
+                    var item13: tool.InventItem = this.item;
                     itemData11 = (item13.getItemData());
                 }
                 rtBatchstompRight.stompRight = stompRight2 + cast(itemData11.props.speed, Float);
-                var stompRight3: Float;
-                stompRight3 = this.stompRight;
-                var stompStart3: Float;
-                stompStart3 = this.stompStart;
+                var stompRight3: Float = this.stompRight;
+                var stompStart3: Float = this.stompStart;
                 var itemData12: Data.Item;
                 if (this.item == null) {
                     itemData12 = null;
                 } else {
-                    var item14: tool.InventItem;
-                    item14 = this.item;
+                    var item14: tool.InventItem = this.item;
                     itemData12 = (item14.getItemData());
                 }
                 var flag5: Bool;
                 if (!(stompRight3 >= stompStart3 + cast(itemData12.props.distance, Float))) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var stompRight4: Int;
-                    stompRight4 = Std.int(this.stompRight);
-                    var stompY3: Int;
-                    stompY3 = this.stompY;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var stompRight4: Int = Std.int(this.stompRight);
+                    var stompY3: Int = this.stompY;
                     flag5 = levelMap.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
                 } else {
                     flag5 = true;
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var stompRight5: Int;
-                    stompRight5 = Std.int(this.stompRight);
-                    var belowStompY: Int;
-                    belowStompY = this.stompY + 1;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var stompRight5: Int = Std.int(this.stompRight);
+                    var belowStompY: Int = this.stompY + 1;
                     flag6 = !(levelMap.hasColl(stompRight5, belowStompY));
                 } else {
                     flag6 = true;
@@ -428,37 +393,20 @@ class SeismicStomp extends Power {
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (null != null) {
-                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            flag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag = false;
         }
         if (flag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == caseX && entity.cy == caseY) {
-                    var owner2: en.Hero;
-                    owner2 = (cast this.owner : en.Hero);
+                    var owner2: en.Hero = (cast this.owner : en.Hero);
                     var itemData: Data.Item;
                     if (this.item == null) {
                         itemData = null;
                     } else {
-                        var item3: tool.InventItem;
-                        item3 = this.item;
+                        var item3: tool.InventItem = this.item;
                         itemData = (item3.getItemData());
                     }
                     tool.atk.AttackUtils.createFromHeroAndHit(owner2, itemData.props.power, null, entity);
@@ -467,14 +415,12 @@ class SeismicStomp extends Power {
                     }
                     for (nearEntity in this.owner._level.listCurrentQuadElements) {
                         if (nearEntity.cx == caseX && nearEntity.cy == caseY - 1 || nearEntity.cx == caseX && nearEntity.cy == caseY - 2) {
-                            var owner3: en.Hero;
-                            owner3 = (cast this.owner : en.Hero);
+                            var owner3: en.Hero = (cast this.owner : en.Hero);
                             var itemData2: Data.Item;
                             if (this.item == null) {
                                 itemData2 = null;
                             } else {
-                                var item4: tool.InventItem;
-                                item4 = this.item;
+                                var item4: tool.InventItem = this.item;
                                 itemData2 = (item4.getItemData());
                             }
                             tool.atk.AttackUtils.createFromHeroAndHit(owner3, itemData2.props.power, null, nearEntity);
@@ -505,18 +451,14 @@ class SeismicStomp extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && e2.cy >= scy - 1 && scy >= e2.cy) {
                 var value2: Float = (e2.cx + e2.xr) * 24.0 - scx * 24.0;
                 var flag: Bool;
                 if ((value2 < 0.0 ? -value2 : value2) <= 48.0) {
-                    var e1Cd: tool.Cooldown;
-                    e1Cd = e2.cd;
-                    var n: Int;
-                    n = 1386217472 | (this.item.permanentId & 2097151);
-                    var frames: Float;
-                    frames = cast(inf.props.effectCD, Float) * e2.cd.baseFps;
+                    var e1Cd: tool.Cooldown = e2.cd;
+                    var n: Int = 1386217472 | (this.item.permanentId & 2097151);
+                    var frames: Float = cast(inf.props.effectCD, Float) * e2.cd.baseFps;
                     var flag2: Bool;
                     if (e1Cd.fastCheck.exists(n)) {
                         flag2 = true;
@@ -530,15 +472,13 @@ class SeismicStomp extends Power {
                     flag = false;
                 }
                 if (flag) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHeroItem((cast this.owner : en.Hero), this.item, inf.props.power);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem((cast this.owner : en.Hero), this.item, inf.props.power);
                     a.addTag(7);
                     a.addTag(9);
                     a.addTag(14);
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var owner3: Entity;
-                        owner3 = this.owner;
+                        var owner3: Entity = this.owner;
                         var dir2: Int = (e2 == null ? owner3.dir : ((e2.cx + e2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                         e2.bump(dir2 * cast(inf.props.bump, Float), 0.3, null);
                     }
@@ -549,23 +489,8 @@ class SeismicStomp extends Power {
         if (this.owner._level != null) {
             var n2: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (n2 != null) {
-                flag3 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag3 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        flag3 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            flag3 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            flag3 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag3 = n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag3 = false;
         }
@@ -598,15 +523,15 @@ class SeismicStomp extends Power {
     }
 
     public override function postUpdate(): Void {
-        var flag: Bool;
         var value: Float;
         var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var flag2: Bool;
         super.postUpdate();
+        var flag2: Bool;
         if (this.cd.has("SeismicDiveAttack")) {
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = 0.001 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.has("fxOnionSkinFalling")) {
                 flag = true;
             } else {

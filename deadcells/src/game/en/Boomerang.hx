@@ -118,8 +118,7 @@ class Boomerang extends Entity {
         }
         var cd2: tool.Cooldown = this.cd;
         var n: Int = -1681915904 | (e.__uid & 2097151);
-        var flag: Bool = cd2._hasSetF(n, cast(this.inf.props.tick, Float) * this.cd.baseFps, false);
-        if (!flag && this.onTouchTarget(e)) {
+        if (!cd2._hasSetF(n, cast(this.inf.props.tick, Float) * this.cd.baseFps, false) && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("blood", 99999.0 * this.cd.baseFps, false);
             this.updateSkin();
@@ -140,21 +139,19 @@ class Boomerang extends Entity {
     }
 
     public function retrieve(): Void {
-        var flag: Bool;
-        var parentAlive: Bool;
-        var flag3: Bool;
-        var hasAmmo: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = 99999.0 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.has("retrieved")) {
             flag = true;
         } else {
             cd2.setF("retrieved", frames, false);
             flag = false;
         }
+        var parentAlive: Bool;
         if (!flag && this.parent != null) {
             var parent: Entity = this.parent;
             parentAlive = parent.life > 0 && !parent.destroyed;
@@ -164,16 +161,9 @@ class Boomerang extends Entity {
         if (parentAlive) {
             var item: tool.InventItem = this.item;
             var nextAmmo: Int = item.ammo + 1;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag3 = false;
-            } else {
-                flag3 = item.getKindId() != null;
-            }
-            if (flag3) {
-                hasAmmo = item.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && item.getKindId() != null
+                && item.getItemData().commonProps.ammo != null;
             if (hasAmmo) {
                 maxAmmo = item.getMaxAmmo();
                 if (nextAmmo < 0) {
@@ -348,10 +338,8 @@ this.ang += ({
                 if (parent5 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (parent5.cx + parent5.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
+                    var dx: Float = this.cx + this.xr - (parent5.cx + parent5.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

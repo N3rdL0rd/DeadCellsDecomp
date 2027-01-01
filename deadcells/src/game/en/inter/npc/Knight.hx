@@ -62,8 +62,7 @@ class Knight extends en.inter.Npc {
             e.addActivate(Lang.t._("Examiner"), null, null);
             var user: User = (this._level == null ? null : this._level.game.user);
             if (!user.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
-                var e: en.inter.ItemDrop;
-                e = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
+                var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
                 e.init();
                 e.dx = this.dir * 0.15;
                 e.dy = -0.2;
@@ -428,8 +427,6 @@ class Knight extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var inRange: Bool;
-        var flag2: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
@@ -438,10 +435,10 @@ class Knight extends en.inter.Npc {
         var levelMap6: LevelMap;
         var n2: Int;
         var n3: Int;
-        var flag4: Bool;
         var dir: Int;
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
+        var inRange: Bool;
         if (!this.gotKilled()) {
             var dist: Float;
             var distSq: Float;
@@ -462,6 +459,7 @@ class Knight extends en.inter.Npc {
         } else {
             inRange = false;
         }
+        var flag2: Bool;
         if (inRange) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -533,7 +531,7 @@ class Knight extends en.inter.Npc {
                             flag6 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag6 = true; } else { flag6 = false; }
+                            flag6 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag6 = true;
@@ -586,7 +584,8 @@ class Knight extends en.inter.Npc {
                                 flag9 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap6.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                flag9 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag9 = true;
@@ -661,7 +660,8 @@ class Knight extends en.inter.Npc {
                                         flag3 = false;
                                     } else {
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag3 = true; } else { flag3 = false; }
+                                        flag3 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag3 = true;
@@ -712,7 +712,8 @@ class Knight extends en.inter.Npc {
                                         flag14 = false;
                                     } else {
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -798,6 +799,7 @@ class Knight extends en.inter.Npc {
         } else {
             flag2 = false;
         }
+        var flag4: Bool;
         if (flag2) {
             if (h._level != null && (h._level == null ? null : h._level.map) != null) {
                 var groundMap: LevelMap = (h._level == null ? null : h._level.map);

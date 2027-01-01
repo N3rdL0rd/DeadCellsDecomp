@@ -95,7 +95,6 @@ class ShopStall extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var updateFlicker: Bool;
         var l: tool.EntityLight;
         var offset: Int;
         var intensity: Float;
@@ -103,6 +102,7 @@ class ShopStall extends en.Deco {
         var intensity3: Float;
         super.postUpdate();
         var enumIndex: Int = Type.enumIndex(this.type);
+        var updateFlicker: Bool;
         switch (enumIndex) {
             case 1:
                 updateFlicker = false;

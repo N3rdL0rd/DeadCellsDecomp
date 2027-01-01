@@ -499,8 +499,7 @@ class ForgeLegendary extends Process {
             var addsPerFrame: Int = this.getAddsPerFrame();
             while (n < addsPerFrame) {
                 n++;
-                var cb2: Bool;
-                cb2 = this.choices[this.currentIdx].cb();
+                var cb2: Bool = this.choices[this.currentIdx].cb();
                 if (!cb2) {
                     if (!this.cd.has("nopeEffect")) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
@@ -511,10 +510,8 @@ class ForgeLegendary extends Process {
                             return x;
                         });
                     }
-                    var cd3: Cooldown;
-                    cd3 = this.cd;
-                    var value: Float;
-                    value = 0.1 * this.cd.baseFps;
+                    var cd3: Cooldown = this.cd;
+                    var value: Float = 0.1 * this.cd.baseFps;
                     var flag: Bool;
                     if (cd3.has("investErrorSfx")) {
                         flag = true;
@@ -637,20 +634,16 @@ class ForgeLegendary extends Process {
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
             if (this.currentIdx < this.choices.length - 1) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
+                var controller5: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir: Bool = controller5.isDownDir(12);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
-                isPressedDir = controller6.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(12);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     this.cd.unset("nopeEffect");
-                    var flowBox: FlowBox;
-                    flowBox = this.choices[this.currentIdx].f;
+                    var flowBox: FlowBox = this.choices[this.currentIdx].f;
                     flowBox.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -662,20 +655,16 @@ class ForgeLegendary extends Process {
             }
             var isPressedDir2: Bool;
             if (this.currentIdx > 0) {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
+                var controller7: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir2: Bool = controller7.isDownDir(10);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                isPressedDir2 = controller8.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(10);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     this.cd.unset("nopeEffect");
-                    var flowBox: FlowBox;
-                    flowBox = this.choices[this.currentIdx].f;
+                    var flowBox: FlowBox = this.choices[this.currentIdx].f;
                     flowBox.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -689,8 +678,7 @@ class ForgeLegendary extends Process {
             var isDownDir3: Bool = controller9.isDownDir(12);
             var flag: Bool;
             if (!isDownDir3) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir4: Bool = controller2.isDownDir(10);
                 flag = !isDownDir4;
             } else {

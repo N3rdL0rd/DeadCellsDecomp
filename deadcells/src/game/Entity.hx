@@ -848,8 +848,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         } else {
             if (this.glitchShader == null) {
-                var noiseTex: h3d.mat.Texture;
-                noiseTex = hxd.Res.rgbNoise.toTexture();
+                var noiseTex: h3d.mat.Texture = hxd.Res.rgbNoise.toTexture();
                 noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 var spr: HSprite;
@@ -860,42 +859,34 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     frameData = spr.frameData;
                     spr.rawTile.setPosition(frameData.x, frameData.y);
                     spr.rawTile.setSize(frameData.wid, frameData.hei);
-                    var realX2: Float;
-                    realX2 = frameData.realX;
-                    var realY2: Float;
-                    realY2 = frameData.realY;
+                    var realX2: Float = frameData.realX;
+                    var realY2: Float = frameData.realY;
                     var realWid: Float;
                     realWid = frameData.realWid;
                     var realHei: Float;
                     realHei = frameData.realHei;
                     iPoint = new h2d.col.IPoint();
-                    var pivot1: SpritePivot;
-                    pivot1 = spr.pivot;
+                    var pivot1: SpritePivot = spr.pivot;
                     if (!pivot1.isUndefined && !pivot1.usingFactor) {
                         iPoint.x = -Std.int(spr.pivot.coordX + realX2);
                         iPoint.y = -Std.int(spr.pivot.coordY + realY2);
                     } else {
-                        var pivot2: SpritePivot;
-                        pivot2 = spr.pivot;
+                        var pivot2: SpritePivot = spr.pivot;
                         if (!pivot2.isUndefined && pivot2.usingFactor) {
                             iPoint.x = -Std.int(realWid * spr.pivot.centerFactorX + realX2);
                             iPoint.y = -Std.int(realHei * spr.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = spr.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = spr.rawTile.height;
+                    var rawTileWidth: Float = spr.rawTile.width;
+                    var rawTileHeight: Float = spr.rawTile.height;
                     iPoint = new h2d.col.IPoint();
-                    var pivot3: SpritePivot;
-                    pivot3 = spr.pivot;
+                    var pivot3: SpritePivot = spr.pivot;
                     if (!pivot3.isUndefined && !pivot3.usingFactor) {
                         iPoint.x = -Std.int(spr.pivot.coordX);
                         iPoint.y = -Std.int(spr.pivot.coordY);
                     } else {
-                        var pivot4: SpritePivot;
-                        pivot4 = spr.pivot;
+                        var pivot4: SpritePivot = spr.pivot;
                         if (!pivot4.isUndefined && pivot4.usingFactor) {
                             iPoint.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
                             iPoint.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
@@ -922,13 +913,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.intengibleShader = null;
         } else {
             if (this.intengibleShader == null) {
-                var noiseTex: h3d.mat.Texture;
-                noiseTex = hxd.Res.shaderBlackWhitex1000.toTexture();
+                var noiseTex: h3d.mat.Texture = hxd.Res.shaderBlackWhitex1000.toTexture();
                 noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 if (forS != null) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     var value: Float;
                     cd2.setF("stopIntengible", cast(forS, Float) * this.cd.baseFps, false);
                 }
@@ -1151,8 +1140,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var ikey: Int = i;
             var key: Int = ikey;
             i++;
-            var val: Float;
-            val = this.diminishingReturnsTimers[ikey];
+            var val: Float = this.diminishingReturnsTimers[ikey];
             if (val > 0.0) {
                 var newVal: Float = val - tmod;
                 this.diminishingReturnsTimers[ikey] = newVal;
@@ -1211,23 +1199,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
             var levelMap3: LevelMap;
-            var flag2: Bool;
-            flag2 = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap3 = (self._level == null ? null : self._level.map); cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && (levelMap3.collisions[cx + cy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; }))); }));
+            var flag2: Bool = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0))
+                || (ignoreOneWay && ({ levelMap3 = (self._level == null ? null : self._level.map); cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && (levelMap3.collisions[cx + cy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; }))); }));
             if (!flag2) {
                 if (ignoreSpotType != null) {
                     var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
-                    var ignoreSpotType2: Int;
-                    ignoreSpotType2 = cast(ignoreSpotType, Int);
-                    var cellIdx: Int;
-                    cellIdx = cx + cy * levelMap4.wid;
+                    var ignoreSpotType2: Int = cast(ignoreSpotType, Int);
+                    var cellIdx: Int = cx + cy * levelMap4.wid;
                     if (cellIdx >= levelMap4.fastSpots.length) {
                         flag = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap4.fastSpots[cellIdx];
-                        var flag3: Bool;
-                        if (fastSpot != null && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0) { flag3 = true; } else { flag3 = false; }
-                        flag = flag3;
+                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                        flag = fastSpot != null
+                            && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0;
                     }
                 } else {
                     flag = false;
@@ -1245,23 +1229,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
                 var levelMap7: LevelMap;
-                var flag6: Bool;
-                flag6 = (tx >= 0 && tx < levelMap6.wid && ty >= 0 && ty < levelMap6.hei) && (!(levelMap6.hasColl(tx, ty) && levelMap6.collisions[tx + ty * levelMap6.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap7 = (self._level == null ? null : self._level.map); tx >= 0 && tx < levelMap7.wid && ty >= 0 && ty < levelMap7.hei && (levelMap7.collisions[tx + ty * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < levelMap7.wid && probeY >= 0 && probeY < levelMap7.hei && levelMap7.collisions[tx + probeY * levelMap7.wid] & 512 != 0; }))); }));
+                var flag6: Bool = (tx >= 0 && tx < levelMap6.wid && ty >= 0 && ty < levelMap6.hei) && (!(levelMap6.hasColl(tx, ty) && levelMap6.collisions[tx + ty * levelMap6.wid] & 4 == 0))
+                    || (ignoreOneWay && ({ levelMap7 = (self._level == null ? null : self._level.map); tx >= 0 && tx < levelMap7.wid && ty >= 0 && ty < levelMap7.hei && (levelMap7.collisions[tx + ty * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < levelMap7.wid && probeY >= 0 && probeY < levelMap7.hei && levelMap7.collisions[tx + probeY * levelMap7.wid] & 512 != 0; }))); }));
                 if (!flag6) {
                     if (ignoreSpotType != null) {
                         var levelMap8: LevelMap = (self._level == null ? null : self._level.map);
-                        var ignoreSpotType3: Int;
-                        ignoreSpotType3 = cast(ignoreSpotType, Int);
-                        var cellIdx: Int;
-                        cellIdx = tx + ty * levelMap8.wid;
+                        var ignoreSpotType3: Int = cast(ignoreSpotType, Int);
+                        var cellIdx: Int = tx + ty * levelMap8.wid;
                         if (cellIdx >= levelMap8.fastSpots.length) {
                             flag5 = false;
                         } else {
-                            var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap8.fastSpots[cellIdx];
-                            var flag7: Bool;
-                            if (fastSpot2 != null && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0) { flag7 = true; } else { flag7 = false; }
-                            flag5 = flag7;
+                            var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
+                            flag5 = fastSpot2 != null
+                                && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0;
                         }
                     } else {
                         flag5 = false;
@@ -1314,23 +1294,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 } else {
                     var levelMap10: LevelMap = (self._level == null ? null : self._level.map);
                     var levelMap11: LevelMap;
-                    var flag10: Bool;
-                    flag10 = (cy3 >= 0 && cy3 < levelMap10.wid && i >= 0 && i < levelMap10.hei) && (!(levelMap10.hasColl(cy3, i) && levelMap10.collisions[cy3 + i * levelMap10.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap11 = (self._level == null ? null : self._level.map); cy3 >= 0 && cy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei && (levelMap11.collisions[cy3 + i * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(cy3, i + 1)) || ({ var probeY: Int = i - 1; cy3 >= 0 && cy3 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[cy3 + probeY * levelMap11.wid] & 512 != 0; }))); }));
+                    var flag10: Bool = (cy3 >= 0 && cy3 < levelMap10.wid && i >= 0 && i < levelMap10.hei) && (!(levelMap10.hasColl(cy3, i) && levelMap10.collisions[cy3 + i * levelMap10.wid] & 4 == 0))
+                        || (ignoreOneWay && ({ levelMap11 = (self._level == null ? null : self._level.map); cy3 >= 0 && cy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei && (levelMap11.collisions[cy3 + i * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(cy3, i + 1)) || ({ var probeY: Int = i - 1; cy3 >= 0 && cy3 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[cy3 + probeY * levelMap11.wid] & 512 != 0; }))); }));
                     if (!flag10) {
                         if (ignoreSpotType != null) {
                             var levelMap12: LevelMap = (self._level == null ? null : self._level.map);
-                            var ignoreSpotType4: Int;
-                            ignoreSpotType4 = cast(ignoreSpotType, Int);
-                            var cellIdx: Int;
-                            cellIdx = cy3 + i * levelMap12.wid;
+                            var ignoreSpotType4: Int = cast(ignoreSpotType, Int);
+                            var cellIdx: Int = cy3 + i * levelMap12.wid;
                             if (cellIdx >= levelMap12.fastSpots.length) {
                                 flag9 = false;
                             } else {
-                                var fastSpot3: SpotFlags;
-                                fastSpot3 = levelMap12.fastSpots[cellIdx];
-                                var flag11: Bool;
-                                if (fastSpot3 != null && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0) { flag11 = true; } else { flag11 = false; }
-                                flag9 = flag11;
+                                var fastSpot3: SpotFlags = levelMap12.fastSpots[cellIdx];
+                                flag9 = fastSpot3 != null
+                                    && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0;
                             }
                         } else {
                             flag9 = false;
@@ -1343,8 +1319,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     result = false;
                     break;
                 }
-                var diff: Int;
-                diff = n11 - absDiff4;
+                var diff: Int = n11 - absDiff4;
                 n11 = diff;
                 if (diff < 0) {
                     cy3 += n12;
@@ -1360,23 +1335,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 } else {
                     var levelMap14: LevelMap = (self._level == null ? null : self._level.map);
                     var levelMap15: LevelMap;
-                    var flag13: Bool;
-                    flag13 = (i2 >= 0 && i2 < levelMap14.wid && cy3 >= 0 && cy3 < levelMap14.hei) && (!(levelMap14.hasColl(i2, cy3) && levelMap14.collisions[i2 + cy3 * levelMap14.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap15 = (self._level == null ? null : self._level.map); i2 >= 0 && i2 < levelMap15.wid && cy3 >= 0 && cy3 < levelMap15.hei && (levelMap15.collisions[i2 + cy3 * levelMap15.wid] & 8 != 0 && (!(levelMap15.hasColl(i2, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; i2 >= 0 && i2 < levelMap15.wid && probeY >= 0 && probeY < levelMap15.hei && levelMap15.collisions[i2 + probeY * levelMap15.wid] & 512 != 0; }))); }));
+                    var flag13: Bool = (i2 >= 0 && i2 < levelMap14.wid && cy3 >= 0 && cy3 < levelMap14.hei) && (!(levelMap14.hasColl(i2, cy3) && levelMap14.collisions[i2 + cy3 * levelMap14.wid] & 4 == 0))
+                        || (ignoreOneWay && ({ levelMap15 = (self._level == null ? null : self._level.map); i2 >= 0 && i2 < levelMap15.wid && cy3 >= 0 && cy3 < levelMap15.hei && (levelMap15.collisions[i2 + cy3 * levelMap15.wid] & 8 != 0 && (!(levelMap15.hasColl(i2, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; i2 >= 0 && i2 < levelMap15.wid && probeY >= 0 && probeY < levelMap15.hei && levelMap15.collisions[i2 + probeY * levelMap15.wid] & 512 != 0; }))); }));
                     if (!flag13) {
                         if (ignoreSpotType != null) {
                             var levelMap16: LevelMap = (self._level == null ? null : self._level.map);
-                            var ignoreSpotType5: Int;
-                            ignoreSpotType5 = cast(ignoreSpotType, Int);
-                            var cellIdx: Int;
-                            cellIdx = i2 + cy3 * levelMap16.wid;
+                            var ignoreSpotType5: Int = cast(ignoreSpotType, Int);
+                            var cellIdx: Int = i2 + cy3 * levelMap16.wid;
                             if (cellIdx >= levelMap16.fastSpots.length) {
                                 flag12 = false;
                             } else {
-                                var fastSpot4: SpotFlags;
-                                fastSpot4 = levelMap16.fastSpots[cellIdx];
-                                var flag14: Bool;
-                                if (fastSpot4 != null && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0) { flag14 = true; } else { flag14 = false; }
-                                flag12 = flag14;
+                                var fastSpot4: SpotFlags = levelMap16.fastSpots[cellIdx];
+                                flag12 = fastSpot4 != null
+                                    && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0;
                             }
                         } else {
                             flag12 = false;
@@ -1389,8 +1360,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     result = false;
                     break;
                 }
-                var diff: Int;
-                diff = n11 - absDiff4;
+                var diff: Int = n11 - absDiff4;
                 n11 = diff;
                 if (diff < 0) {
                     cy3 += n12;
@@ -2045,8 +2015,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var flag: Bool;
         if (this.lifeBar == null && !Std.is(this, en.Hero)) {
             if (Std.is(this, en.Mob)) {
-                var mob: en.Mob;
-                mob = (cast this : en.Mob);
+                var mob: en.Mob = (cast this : en.Mob);
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
@@ -2073,10 +2042,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag2 = false;
             }
             if (!flag2 && !a.hasTag(28)) {
-                var value3: Null<Float>;
-                value3 = 0.08;
-                var value4: Null<Float>;
-                value4 = 0.12;
+                var value3: Null<Float> = 0.08;
+                var value4: Null<Float> = 0.12;
                 if (value4 == null) {
                     value4 = 0.1;
                 }
@@ -2243,8 +2210,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.removeAllLights(true);
         if (this.spriteClones != null) {
             for (e in this.spriteClones) {
-                var eE: HSprite;
-                eE = e.e;
+                var eE: HSprite = e.e;
                 if (eE != null && eE.parent != null) {
                     eE.parent.removeChild(eE);
                 }
@@ -2539,13 +2505,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.setAffectS(90, sec, val, ignoreResist);
             return;
         }
-        var flag: Bool = x == 93 && !this.cd.hasSetS("elecStun", 7.0, false);
-        if (flag) {
+        if (x == 93 && !this.cd.hasSetS("elecStun", 7.0, false)) {
             this.setAffectS(8, 2.0 + Math.random() * 2.0);
         }
         if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
-            var inf: Data.Affix;
-            inf = Data.affix.byId.get("BleedPoison");
+            var inf: Data.Affix = Data.affix.byId.get("BleedPoison");
             this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
         }
         if (x == 28) {
@@ -2628,8 +2592,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var dmgUps: Int = 0;
         for (i in 0...Entity.maxAffects) {
             var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[i];
-            var count: Int;
-            count = aff.length;
+            var count: Int = aff.length;
             if (count > 0) {
                 var iconName: String;
                 switch (aff[0].a) {
@@ -2708,10 +2671,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 for (affInf in aff) {
                     if (iconName != null) {
-                        var assetsGameElements: SpriteLib;
-                        assetsGameElements = Assets.gameElements;
-                        var sbUi2: HSpriteBatch;
-                        sbUi2 = this._level.sbUi;
+                        var assetsGameElements: SpriteLib = Assets.gameElements;
+                        var sbUi2: HSpriteBatch = this._level.sbUi;
                         var hSpriteBE: HSpriteBE = assetsGameElements.hbe_get(sbUi2, iconName);
                         if (hSpriteBE._animManager == null) {
                             hSpriteBE._animManager = new AnimManager(hSpriteBE);
@@ -2723,8 +2684,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         }
                         hSpriteBE._animManager.play(iconName, 99999, null);
-                        var s: StatusIcon;
-                        s = new StatusIcon(hSpriteBE);
+                        var s: StatusIcon = new StatusIcon(hSpriteBE);
                         s.needToBlink = () -> this.statusNeedsToBlink(affInf, null);
                         this.icons.push(s);
                     }
@@ -2755,15 +2715,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         for (k in this.customStatuses) {
-            var assetsGameElements3: SpriteLib;
-            assetsGameElements3 = Assets.gameElements;
-            var sbUi4: HSpriteBatch;
-            sbUi4 = this._level.sbUi;
+            var assetsGameElements3: SpriteLib = Assets.gameElements;
+            var sbUi4: HSpriteBatch = this._level.sbUi;
             var tile: h2d.Tile;
             tile = sbUi4.tile;
             var hSpriteBE2: HSpriteBE = assetsGameElements3.hbe_get(sbUi4, k);
-            var s: StatusIcon;
-            s = new StatusIcon(hSpriteBE2);
+            var s: StatusIcon = new StatusIcon(hSpriteBE2);
             s.needToBlink = () -> this.statusNeedsToBlink(null, k);
             this.icons.push(s);
         }
@@ -2832,76 +2789,54 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             e = this.spr.lib.h_get(this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, this.curLayer);
             e.pivot.copyFrom(this.spr.pivot);
-            var value: Null<Float>;
-            value = cast 1;
-            var value2: Null<Float>;
-            value2 = null;
+            var value: Null<Float> = cast 1;
+            var value2: Null<Float> = null;
             if (value == null) {
                 value = 1.0;
             }
             if (null == null) {
                 value2 = 1.0 - cast(value, Float);
             }
-            var value3: Float;
-            value3 = cast(value, Float) * (cast 133) / 255.0;
-            var value4: Float;
-            value4 = cast(value, Float) * (cast 122) / 255.0;
-            var value5: Float;
-            value5 = cast(value, Float) * (cast 197) / 255.0;
-            var bytes: hl.Bytes;
-            bytes = new hl.Bytes(128);
+            var value3: Float = cast(value, Float) * (cast 133) / 255.0;
+            var value4: Float = cast(value, Float) * (cast 122) / 255.0;
+            var value5: Float = cast(value, Float) * (cast 197) / 255.0;
+            var bytes: hl.Bytes = new hl.Bytes(128);
             var input = 0 << 3;
             bytes.setF64(input, cast(value2, Float) + value3);
-            var n: Int;
-            n = 0 + 1;
+            var n: Int = 0 + 1;
             bytes.setF64(n << 3, value4);
-            var n2: Int;
-            n2 = n + 1;
+            var n2: Int = n + 1;
             bytes.setF64(n2 << 3, value5);
-            var n3: Int;
-            n3 = n2 + 1;
+            var n3: Int = n2 + 1;
             bytes.setF64(n3 << 3, 0.0);
-            var n4: Int;
-            n4 = n3 + 1;
+            var n4: Int = n3 + 1;
             bytes.setF64(n4 << 3, value3);
-            var n5: Int;
-            n5 = n4 + 1;
+            var n5: Int = n4 + 1;
             bytes.setF64(n5 << 3, cast(value2, Float) + value4);
-            var n6: Int;
-            n6 = n5 + 1;
+            var n6: Int = n5 + 1;
             bytes.setF64(n6 << 3, value5);
-            var n7: Int;
-            n7 = n6 + 1;
+            var n7: Int = n6 + 1;
             bytes.setF64(n7 << 3, 0.0);
-            var n8: Int;
-            n8 = n7 + 1;
+            var n8: Int = n7 + 1;
             bytes.setF64(n8 << 3, value3);
-            var n9: Int;
-            n9 = n8 + 1;
+            var n9: Int = n8 + 1;
             bytes.setF64(n9 << 3, value4);
-            var n10: Int;
-            n10 = n9 + 1;
+            var n10: Int = n9 + 1;
             bytes.setF64(n10 << 3, cast(value2, Float) + value5);
-            var n11: Int;
-            n11 = n10 + 1;
+            var n11: Int = n10 + 1;
             bytes.setF64(n11 << 3, 0.0);
-            var n12: Int;
-            n12 = n11 + 1;
+            var n12: Int = n11 + 1;
             bytes.setF64(n12 << 3, 0.0);
-            var n13: Int;
-            n13 = n12 + 1;
+            var n13: Int = n12 + 1;
             bytes.setF64(n13 << 3, 0.0);
-            var n14: Int;
-            n14 = n13 + 1;
+            var n14: Int = n13 + 1;
             bytes.setF64(n14 << 3, 0.0);
             bytes.setF64(n14 + 1 << 3, 1.0);
             e.set_colorMatrix(h3d.Matrix.L(cast hl.types.ArrayBase.allocF64(bytes, 16)));
             e.blendMode = h2d.BlendMode.Add;
             e.alpha = 0.3;
-            var value6: Float;
-            value6 = Math.random() * 0.04;
-            var randSign: Float;
-            randSign = Std.random(2) * 2 - 1;
+            var value6: Float = Math.random() * 0.04;
+            var randSign: Float = Std.random(2) * 2 - 1;
             e.rotation = value6 * randSign;
             e.set_visible(this.affects[23].length > 0);
             this.iceClones[i] = { e: e, offX: (i % 2 == 0 ? -2.0 : 1.0), offY: (((i + 1) : Int) % 2 == 0 ? -2.0 : 1.0), scaleBonus: 0.07, notActualClone: false, followHead: false };
@@ -2930,10 +2865,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this._level.scroller.addChildAt(e, this.curLayer);
             this._level.scroller.under(e);
             e.pivot.copyFrom(this.spr.pivot);
-            var value: Null<Float>;
-            value = 1;
-            var value2: Null<Float>;
-            value2 = null;
+            var value: Null<Float> = 1;
+            var value2: Null<Float> = null;
             if (value == null) {
                 value = 1.0;
             }
@@ -2951,14 +2884,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             e.blendMode = h2d.BlendMode.Add;
             e.alpha = 0.1;
             e.set_visible(this.affects[79].length > 0);
-            var value6: Float;
-            value6 = i / 4.0;
+            var value6: Float = i / 4.0;
             var distPixel: Int;
             if (value6 >= 0.0) {
                 distPixel = Std.int(value6);
             } else {
-                var value7: Int;
-                value7 = Std.int(value6);
+                var value7: Int = Std.int(value6);
                 distPixel = (value6 == value7 ? value7 : value7 - 1);
             }
             var necromancyClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
@@ -3017,8 +2948,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (i == 0) {
                 this._level.scroller.addChildAt(e, this.curLayer);
                 this._level.scroller.over(e);
-                var colorMapShader: ColorMap;
-                colorMapShader = (cast this.spr.getShader(ColorMap) : ColorMap);
+                var colorMapShader: ColorMap = (cast this.spr.getShader(ColorMap) : ColorMap);
                 if (colorMapShader != null) {
                     (cast e.addShader(colorMapShader) : ColorMap);
                 }
@@ -3032,22 +2962,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 this._level.scroller.addChildAt(e, this.curLayer);
                 this._level.scroller.under(e);
-                var value: Null<Float>;
-                value = cast 1;
-                var value2: Null<Float>;
-                value2 = null;
+                var value: Null<Float> = cast 1;
+                var value2: Null<Float> = null;
                 if (value == null) {
                     value = 1.0;
                 }
                 if (null == null) {
                     value2 = 1.0 - cast(value, Float);
                 }
-                var value3: Float;
-                value3 = cast(value, Float) * (cast 132) / 255.0;
-                var value4: Float;
-                value4 = cast(value, Float) * (cast 133) / 255.0;
-                var value5: Float;
-                value5 = cast(value, Float) * (cast 168) / 255.0;
+                var value3: Float = cast(value, Float) * (cast 132) / 255.0;
+                var value4: Float = cast(value, Float) * (cast 133) / 255.0;
+                var value5: Float = cast(value, Float) * (cast 168) / 255.0;
                 e.set_colorMatrix(h3d.Matrix.L([cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0]));
                 e.alpha = 0.15;
                 e.blendMode = h2d.BlendMode.Add;
@@ -3085,8 +3010,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var r: Int = 5;
         Bresenham.iterateDisc(this.cx, this.cy, r, (x2, y) -> {
         var levelMap: LevelMap;
-        var flag2: Bool;
         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        var flag2: Bool;
         if (levelMap2.hasColl(x2, y + 1)) {
             if (this._level == null) {
                 levelMap = null;
@@ -3197,12 +3122,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var life: Float = this.life;
             if (lifeBar3.lastV != life) {
                 lifeBar3.lastPause = 12.0;
-                var lastMaxScaleX: Float;
-                lastMaxScaleX = lifeBar3.lastMax.scaleX;
-                var barScaleX: Float;
-                barScaleX = lifeBar3.bar.scaleX;
-                var lastMax2: HSpriteBE;
-                lastMax2 = lifeBar3.lastMax;
+                var lastMaxScaleX: Float = lifeBar3.lastMax.scaleX;
+                var barScaleX: Float = lifeBar3.bar.scaleX;
+                var lastMax2: HSpriteBE = lifeBar3.lastMax;
                 lastMax2.scaleX = ((barScaleX < lastMaxScaleX ? lastMaxScaleX : barScaleX));
             }
             lifeBar3.lastV = life;
@@ -3234,60 +3156,46 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 n++;
             }
             if (this.lifeBarAbove) {
-                var lifeBar5: LifeBar;
-                lifeBar5 = this.lifeBar;
+                var lifeBar5: LifeBar = this.lifeBar;
                 var y: Float = Std.int(this.spr.y - this.hei - 10.0);
                 lifeBar5.y = y;
-                var outline3: HSpriteBE;
-                outline3 = lifeBar5.outline;
+                var outline3: HSpriteBE = lifeBar5.outline;
                 outline3.x = lifeBar5.x;
                 outline3.y = lifeBar5.y;
-                var bg3: HSpriteBE;
-                bg3 = lifeBar5.bg;
+                var bg3: HSpriteBE = lifeBar5.bg;
                 bg3.x = lifeBar5.x + lifeBar5.padding;
                 bg3.y = lifeBar5.y + lifeBar5.padding;
-                var bar3: HSpriteBE;
-                bar3 = lifeBar5.bar;
+                var bar3: HSpriteBE = lifeBar5.bar;
                 bar3.x = lifeBar5.x + lifeBar5.padding;
                 bar3.y = lifeBar5.y + lifeBar5.padding;
-                var lastMax4: HSpriteBE;
-                lastMax4 = lifeBar5.lastMax;
+                var lastMax4: HSpriteBE = lifeBar5.lastMax;
                 lastMax4.x = lifeBar5.bar.x;
                 lastMax4.y = lifeBar5.bar.y;
-                var value3: Float;
-                value3 = (lifeBar5.wid - lifeBar5.padding * 2) / (lifeBar5.lines.length + 1);
-                var n2: Int;
-                n2 = 1;
+                var value3: Float = (lifeBar5.wid - lifeBar5.padding * 2) / (lifeBar5.lines.length + 1);
+                var n2: Int = 1;
                 for (line3 in lifeBar5.lines) {
                     line3.x = lifeBar5.x + lifeBar5.padding + value3 * n2;
                     line3.y = lifeBar5.y;
                     n2++;
                 }
             } else {
-                var lifeBar6: LifeBar;
-                lifeBar6 = this.lifeBar;
+                var lifeBar6: LifeBar = this.lifeBar;
                 var y2: Float = Std.int(this.spr.y + 2.0);
                 lifeBar6.y = y2;
-                var outline4: HSpriteBE;
-                outline4 = lifeBar6.outline;
+                var outline4: HSpriteBE = lifeBar6.outline;
                 outline4.x = lifeBar6.x;
                 outline4.y = lifeBar6.y;
-                var bg4: HSpriteBE;
-                bg4 = lifeBar6.bg;
+                var bg4: HSpriteBE = lifeBar6.bg;
                 bg4.x = lifeBar6.x + lifeBar6.padding;
                 bg4.y = lifeBar6.y + lifeBar6.padding;
-                var bar4: HSpriteBE;
-                bar4 = lifeBar6.bar;
+                var bar4: HSpriteBE = lifeBar6.bar;
                 bar4.x = lifeBar6.x + lifeBar6.padding;
                 bar4.y = lifeBar6.y + lifeBar6.padding;
-                var lastMax5: HSpriteBE;
-                lastMax5 = lifeBar6.lastMax;
+                var lastMax5: HSpriteBE = lifeBar6.lastMax;
                 lastMax5.x = lifeBar6.bar.x;
                 lastMax5.y = lifeBar6.bar.y;
-                var value4: Float;
-                value4 = (lifeBar6.wid - lifeBar6.padding * 2) / (lifeBar6.lines.length + 1);
-                var n3: Int;
-                n3 = 1;
+                var value4: Float = (lifeBar6.wid - lifeBar6.padding * 2) / (lifeBar6.lines.length + 1);
+                var n3: Int = 1;
                 for (line4 in lifeBar6.lines) {
                     line4.x = lifeBar6.x + lifeBar6.padding + value4 * n3;
                     line4.y = lifeBar6.y;
@@ -3376,9 +3284,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function spriteUpdate(): Void {
-        var flag: Bool;
         var value: Float;
-        var flag2: Bool;
         var value2: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
         var iPoint: h2d.col.IPoint;
@@ -3429,6 +3335,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             spr10.x += this.recoilX;
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = 0.1 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.has("recoilDecay")) {
                 flag = true;
             } else {
@@ -3444,6 +3351,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             spr11.scaleY = this.sprScaleY + this.hitDistort * 0.1;
             var cd3: tool.Cooldown = this.cd;
             var frames: Float = 0.1 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd3.has("distortDecay")) {
                 flag2 = true;
             } else {
@@ -3561,35 +3469,25 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             while (i < spriteClones.length) {
                 var length: Int;
                 length = spriteClones.length;
-                var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-                c = spriteClones[i];
+                var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = spriteClones[i];
                 i++;
                 if (!c.notActualClone) {
                     c.e.pivot.copyFrom(this.spr.pivot);
                     c.e.set(null, this.spr.groupName, this.spr.frame);
                 }
-                var cE2: HSprite;
-                cE2 = c.e;
-                var sprScaleX2: Float;
-                sprScaleX2 = this.spr.scaleX;
-                var sprScaleX: Float;
-                sprScaleX = this.spr.scaleX;
+                var cE2: HSprite = c.e;
+                var sprScaleX2: Float = this.spr.scaleX;
+                var sprScaleX: Float = this.spr.scaleX;
                 cE2.scaleX = (sprScaleX2 > 0.0 ? 1 : (sprScaleX2 < 0.0 ? -1 : 0)) * ((sprScaleX < 0.0 ? -sprScaleX : sprScaleX) + c.scaleBonus);
-                var cE3: HSprite;
-                cE3 = c.e;
-                var sprScaleY: Float;
-                sprScaleY = this.spr.scaleY;
-                var sprScaleY2: Float;
-                sprScaleY2 = this.spr.scaleY;
+                var cE3: HSprite = c.e;
+                var sprScaleY: Float = this.spr.scaleY;
+                var sprScaleY2: Float = this.spr.scaleY;
                 cE3.scaleY = (sprScaleY > 0.0 ? 1 : (sprScaleY < 0.0 ? -1 : 0)) * ((sprScaleY2 < 0.0 ? -sprScaleY2 : sprScaleY2) + c.scaleBonus);
                 if (c.followHead) {
-                    var cE4: HSprite;
-                    cE4 = c.e;
+                    var cE4: HSprite = c.e;
                     cE4.x = this.spr.x + c.offX;
-                    var cE5: HSprite;
-                    cE5 = c.e;
-                    var sprY: Float;
-                    sprY = this.spr.y;
+                    var cE5: HSprite = c.e;
+                    var sprY: Float = this.spr.y;
                     var spr: HSprite;
                     spr = this.spr;
                     var iPoint: h2d.col.IPoint;
@@ -3598,10 +3496,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         frameData = spr.frameData;
                         spr.rawTile.setPosition(frameData.x, frameData.y);
                         spr.rawTile.setSize(frameData.wid, frameData.hei);
-                        var realX2: Float;
-                        realX2 = frameData.realX;
-                        var realY2: Float;
-                        realY2 = frameData.realY;
+                        var realX2: Float = frameData.realX;
+                        var realY2: Float = frameData.realY;
                         var realWid: Float;
                         realWid = frameData.realWid;
                         var realHei: Float;
@@ -3617,10 +3513,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         }
                     } else {
-                        var rawTileWidth: Float;
-                        rawTileWidth = spr.rawTile.width;
-                        var rawTileHeight: Float;
-                        rawTileHeight = spr.rawTile.height;
+                        var rawTileWidth: Float = spr.rawTile.width;
+                        var rawTileHeight: Float = spr.rawTile.height;
                         iPoint = new h2d.col.IPoint();
                         if (spr.pivot.isUsingCoord()) {
                             iPoint.x = -Std.int(spr.pivot.coordX);
@@ -3636,11 +3530,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     spr.rawTile.dy = iPoint.y;
                     cE5.y = sprY - spr.rawTile.height + c.offY;
                 } else {
-                    var cE6: HSprite;
-                    cE6 = c.e;
+                    var cE6: HSprite = c.e;
                     cE6.x = this.spr.x + c.offX;
-                    var cE7: HSprite;
-                    cE7 = c.e;
+                    var cE7: HSprite = c.e;
                     cE7.y = this.spr.y + c.offY;
                 }
             }
@@ -3717,10 +3609,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var success: Bool = true;
         for (caseCoord in line) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var caseCoordX: Int;
-            caseCoordX = caseCoord.x;
-            var caseCoordY: Int;
-            caseCoordY = caseCoord.y;
+            var caseCoordX: Int = caseCoord.x;
+            var caseCoordY: Int = caseCoord.y;
             if (levelMap.hasColl(caseCoordX, caseCoordY)) {
                 if (!ignoreColl) {
                     success = false;
@@ -3755,7 +3645,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function onStep(): Void {
         var levelMap: LevelMap;
-        var flag: Bool;
         var n: Int;
         if (this._level == null) {
             levelMap = null;
@@ -3763,12 +3652,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             levelMap = this._level.map;
         }
         var cellIdx: Int = this.cx + this.cy * levelMap.wid;
+        var flag: Bool;
         if (cellIdx >= levelMap.fastSpots.length) {
             flag = false;
         } else {
             var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
             var spotK: Int = 12;
-            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+            flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
         }
         if (flag && !this.cd.has("fatalFalling")) {
             this.onFatalFallStart();
@@ -3901,16 +3791,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this._level.viewport != null) {
                 viewport = this._level.viewport;
                 onScreenPadding = this.onScreenPadding;
-                var dx: Float;
-                dx = (this.cx + this.xr) * 24.0 - viewport.x;
+                var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
                 absDx = (dx < 0.0 ? -dx : dx);
             } else {
                 return false;
             }
             var absDy: Float;
             if ((viewport.wid >> 1) + onScreenPadding >= absDx) {
-                var dy: Float;
-                dy = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
                 absDy = (dy < 0.0 ? -dy : dy);
             } else {
                 return false;
@@ -3966,8 +3854,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (against.get_pf() == null) {
                 value = 0.0;
             } else {
-                var value2: Float;
-                value2 = against.cx + against.xr - against.get_pf().left;
+                var value2: Float = against.cx + against.xr - against.get_pf().left;
                 value = (value2 < 0.0 ? -value2 : value2);
             }
             flag = value <= 3.5;
@@ -3984,12 +3871,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (against.get_pf() == null) {
                 value3 = 0.0;
             } else {
-                var againstCellX: Float;
-                againstCellX = against.cx + against.xr;
-                var pf: Platform;
-                pf = against.get_pf();
-                var value5: Float;
-                value5 = againstCellX - (pf.left + pf.wid - 1 + 1);
+                var againstCellX: Float = against.cx + against.xr;
+                var pf: Platform = against.get_pf();
+                var value5: Float = againstCellX - (pf.left + pf.wid - 1 + 1);
                 value3 = (value5 < 0.0 ? -value5 : value5);
             }
             flag2 = value3 <= 3.5;
@@ -4006,12 +3890,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (against.get_pf() == null) {
                 value6 = 0.0;
             } else {
-                var againstCellX: Float;
-                againstCellX = against.cx + against.xr;
-                var pf2: Platform;
-                pf2 = against.get_pf();
-                var value8: Float;
-                value8 = againstCellX - (pf2.left + pf2.wid - 1 + 1);
+                var againstCellX: Float = against.cx + against.xr;
+                var pf2: Platform = against.get_pf();
+                var value8: Float = againstCellX - (pf2.left + pf2.wid - 1 + 1);
                 value6 = (value8 < 0.0 ? -value8 : value8);
             }
             flag3 = value6 <= 3.5;
@@ -4028,8 +3909,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (against.get_pf() == null) {
                 value9 = 0.0;
             } else {
-                var value10: Float;
-                value10 = against.cx + against.xr - against.get_pf().left;
+                var value10: Float = against.cx + against.xr - against.get_pf().left;
                 value9 = (value10 < 0.0 ? -value10 : value10);
             }
             flag4 = value9 <= 3.5;
@@ -4172,7 +4052,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     tr0_var40 = false;
                                 } else {
                                     fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -4225,7 +4106,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         tr0_var45 = false;
                                     } else {
                                         fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot2 != null
+                                            && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -4312,7 +4194,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 tr0_var60 = false;
                                             } else {
                                                 fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot3 != null
+                                                    && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -4376,7 +4259,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 tr0_var581 = false;
                                             } else {
                                                 fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot4 != null
+                                                    && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -4467,8 +4351,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             if (tr0_var361_2) {
-                var inf: Data.Item;
-                inf = Data.item.byId.get("P_DeployedDmg");
+                var inf: Data.Item = Data.item.byId.get("P_DeployedDmg");
                 this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float));
             }
         }
@@ -4664,7 +4547,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         } else {
                             flag2 = false;
-                        }if(flag2){bump=(this._level==null?null:this._level.map).hasColl(this.cx-1,this.cy-1);}else bump=true;}else bump=false;
+                        }bump = !flag2 || (this._level==null?null:this._level.map).hasColl(this.cx-1,this.cy-1);}else bump=false;
                     if(bump){this.onTouchWall(-1);this.xr=0.45;accu=0.0;}
                     var edge:Bool;if(this.xr>0.55){var m=this._level==null?null:this._level.map;var x=this.cx+1;var y=this.cy;
                         var oneway=if(x>=0&&x<m.wid&&y>=0&&y<m.hei){if(m.collisions[x+y*m.wid]&8!=0){if(m.hasColl(x,y+1)){var ay=y-1;x>=0&&x<m.wid&&ay>=0&&ay<m.hei&&m.collisions[x+ay*m.wid]&512!=0;}else true;}else false;}else false;edge=!oneway;}else edge=false;
@@ -4725,7 +4608,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         } else {
                             flag2 = false;
-                        }if(flag2){bump=(this._level==null?null:this._level.map).hasColl(this.cx+1,this.cy-1);}else bump=true;}else bump=false;
+                        }bump = !flag2 || (this._level==null?null:this._level.map).hasColl(this.cx+1,this.cy-1);}else bump=false;
                     if(bump){this.onTouchWall(1);this.xr=0.55;accu=0.0;}
                 }
                 {    var tileTest: Bool;
@@ -4859,13 +4742,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var mdir = (accu > 0.0 ? 1 : -1);
         accu *= mdir;
         var hasColl: Bool;
-        if (this.ignoreGround != null) {
-            var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-            var cx16: Int = this.cx;
-            hasColl = levelMap10.hasColl(cx16, ((this.cy + 1) : Int));
-        } else {
-            hasColl = false;
-        }
+        hasColl = this.ignoreGround != null
+            && (this._level == null ? null : this._level.map).hasColl(this.cx, ((this.cy + 1) : Int));
         var flag12: Bool;
         if (hasColl) {
             var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
@@ -4897,12 +4775,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var mval=accu>=this.maxStep?this.maxStep:accu;
             this.yr+=mdir*mval;accu-=mval;var grYr2=(this._level==null?null:this._level.map).getGroundYr(this.cx,this.cy,this.xr,this.yr);
             switch(this.collisionMode){case Normal,All,IgnoreOneWay,IgnoreWalls:
-                var hasColl2: Bool;
-                if (this.yr < grYr2) {
-                    hasColl2=(this._level==null?null:this._level.map).hasColl(this.cx,this.cy-1);
-                } else {
-                    hasColl2 = false;
-                }
+                var hasColl2: Bool = this.yr < grYr2 && (this._level==null?null:this._level.map).hasColl(this.cx,this.cy-1);
                 var flag14: Bool;
                 if (hasColl2) {
                     var m=this._level==null?null:this._level.map;var x=this.cx;var y=this.cy-1;
@@ -4916,12 +4789,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         this.yr = grYr2;
                     }
                 }
-                var hasColl3: Bool;
-                if (this.hei >= 38.400000000000006 && this.yr < 1.0) {
-                    hasColl3=(this._level==null?null:this._level.map).hasColl(this.cx,this.cy-2);
-                } else {
-                    hasColl3 = false;
-                }
+                var hasColl3: Bool = this.hei >= 38.400000000000006
+                    && this.yr < 1.0
+                    && (this._level==null?null:this._level.map).hasColl(this.cx,this.cy-2);
                 var flag15: Bool;
                 if (hasColl3) {
                     var m=this._level==null?null:this._level.map;var x=this.cx;var y=this.cy-2;
@@ -4964,8 +4834,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var cx26: Int = this.cx;
                         var cy29: Int = this.cy;
                         var aboveCy: Int = cy29 - 1;
-                        var tileTest: Bool;
-                        tileTest= cx26>=0&&cx26<levelMap14.wid&&aboveCy>=0&&aboveCy<levelMap14.hei&&levelMap14.collisions[cx26+aboveCy*levelMap14.wid]&512!=0;
+                        var tileTest: Bool = cx26>=0
+                            &&cx26<levelMap14.wid
+                            &&aboveCy>=0
+                            &&aboveCy<levelMap14.hei
+                            &&levelMap14.collisions[cx26+aboveCy*levelMap14.wid]&512!=0;
                         flag16 = tileTest;
                     } else {
                         flag16 = true;
@@ -5010,13 +4883,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this.onLand(this.getCurFallHeight());this.fallStartY=(this.cy+this.yr)*24.;
                 }
                 case None: case Ladder,Pully,WallGrab:
-                    var hasColl5:Bool;if(this.yr>grYr2)hasColl5=(this._level==null?null:this._level.map).hasColl(this.cx,this.cy+1);else hasColl5=false;
+                    var hasColl5: Bool = this.yr>grYr2 && (this._level==null?null:this._level.map).hasColl(this.cx,this.cy+1);
                     var flag22:Bool;if(hasColl5){var value3=(this._level==null?null:this._level.map);var spotK2=0;var wid=this.cx+(this.cy+1)*value3.wid;                    var flag23: Bool;
                         if (wid >= value3.fastSpots.length) {
                             flag23 = false;
                         } else {
                             var fastSpot: SpotFlags = value3.fastSpots[wid];
-                            if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { flag23 = true; } else { flag23 = false; }
+                            flag23 = fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0;
                         }
                         flag22 = !flag23;
                     } else {
@@ -5061,14 +4934,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             flag25 = true;
         }
-        var hasColl6: Bool;
-        if (flag25 && grYr2 < this.yr) {
-            var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
-            var cx32: Int = this.cx;
-            hasColl6 = levelMap19.hasColl(cx32, ((this.cy + 1) : Int));
-        } else {
-            hasColl6 = false;
-        }
+        var hasColl6: Bool = flag25
+            && grYr2 < this.yr
+            && (this._level == null ? null : this._level.map).hasColl(this.cx, ((this.cy + 1) : Int));
         var flag27: Bool;
         if (hasColl6) {
             var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
@@ -5078,15 +4946,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             flag27 = false;
         }
-        var noColl: Bool;
-        if (flag27) {
-            var levelMap21: LevelMap = (this._level == null ? null : this._level.map);
-            var cx34: Int = this.cx;
-            var cy36: Int = this.cy;
-            noColl = !(levelMap21.hasColl(cx34, cy36));
-        } else {
-            noColl = false;
-        }
+        var noColl: Bool = flag27 && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
         var flag29: Bool;
         if (noColl) {
             var levelMap22: LevelMap = (this._level == null ? null : this._level.map);
@@ -5341,7 +5201,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag11 = false;
             } else {
                 var fastSpot: SpotFlags = levelMap6.fastSpots[cellIdx];
-                if (fastSpot != null && (spotK3 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK3 != 0) { flag11 = true; } else { flag11 = false; }
+                flag11 = fastSpot != null && (spotK3 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK3 != 0;
             }
             flag10 = !flag11;
         } else {
@@ -5385,7 +5245,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag14 = false;
             } else {
                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                if (fastSpot2 != null && (spotK4 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK4 != 0) { flag14 = true; } else { flag14 = false; }
+                flag14 = fastSpot2 != null && (spotK4 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK4 != 0;
             }
             if (flag14) {
                 var levelMap8: LevelMap;
@@ -5412,7 +5272,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         flag5 = false;
                     } else {
                         var fastSpot3: SpotFlags = levelMap9.fastSpots[cellIdx];
-                        if (fastSpot3 != null && (spotK5 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK5 != 0) { flag5 = true; } else { flag5 = false; }
+                        flag5 = fastSpot3 != null && (spotK5 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK5 != 0;
                     }
                     if (flag5) {
                         var cd32: tool.Cooldown = this.cd;

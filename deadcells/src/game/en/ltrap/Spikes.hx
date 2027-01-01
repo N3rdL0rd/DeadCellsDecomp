@@ -243,7 +243,6 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function onTouch(e: Entity): Void {
-        var insensitiveSpike: Bool;
         var dmg: Float;
         var cd: Float;
         var a: tool.atk.AttackData;
@@ -272,6 +271,7 @@ class Spikes extends en.LevelTrap {
         if (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) && !Std.is(e, en.inter.ExplosiveBarrel) && !Std.is(e, pow.PolloPower)) {
             return;
         }
+        var insensitiveSpike: Bool;
         if (Std.is(e, en.Mob)) {
             var mob: en.Mob = (cast e : en.Mob);
             if (mob._infos == null) {

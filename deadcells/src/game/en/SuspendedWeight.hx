@@ -91,12 +91,9 @@ class SuspendedWeight extends Entity {
         if (this.canHit) {
             var flag: Bool;
             if (this.alreadyHitEntities != null) {
-                var uid: Int;
-                uid = e.__uid;
-                var n: Int;
-                n = -1;
-                var n2: Int;
-                n2 = -1;
+                var uid: Int = e.__uid;
+                var n: Int = -1;
+                var n2: Int = -1;
                 for (alreadyHitEntity in this.alreadyHitEntities) {
                     n2++;
                     if (alreadyHitEntity == uid) {
@@ -113,16 +110,14 @@ class SuspendedWeight extends Entity {
             }
             var a: tool.atk.AttackData;
             if (e._team == this._level.teamMob && Std.is(e, en.Mob)) {
-                var values: Array<Float>;
-                values = [30.0];
+                var values: Array<Float> = [30.0];
                 var rand: libs.Rand = null;
                 var value: Float;
                 if (values.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         value = values[0];
                     } else {
-                        var value2: Float;
-                        value2 = values[0];
+                        var value2: Float = values[0];
                         var value3: Float;
                         if (rand == null) {
                             value3 = 0.9 + Math.random() * 0.20000000000000007;
@@ -132,23 +127,18 @@ class SuspendedWeight extends Entity {
                             rand.seed = seed;
                             value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var value4: Float;
-                        value4 = value2 * value3;
+                        var value4: Float = value2 * value3;
                         var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
                         value = value5;
                     }
                 } else {
                     if (rand == null) {
-                        var value6: Float;
-                        value6 = values[0];
-                        var value7: Float;
-                        value7 = values[1];
+                        var value6: Float = values[0];
+                        var value7: Float = values[1];
                         value = value6 + Math.random() * (value7 - value6);
                     } else {
-                        var value8: Float;
-                        value8 = values[0];
-                        var seed2: Float;
-                        seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                        var value8: Float = values[0];
+                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
                         rand.seed = seed2;
                         value = value8 + (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0) * (values[1] - value8);
                     }
@@ -159,42 +149,34 @@ class SuspendedWeight extends Entity {
                 }
             } else {
                 if (this.source != null && Std.is(this.source, en.Mob) && Std.is(e, en.Hero)) {
-                    var values2: Array<Float>;
-                    values2 = [10.0];
+                    var values2: Array<Float> = [10.0];
                     var rand: libs.Rand = null;
                     var value9: Float;
                     if (values2.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             value9 = values2[0];
                         } else {
-                            var value10: Float;
-                            value10 = values2[0];
+                            var value10: Float = values2[0];
                             var value11: Float;
                             if (rand == null) {
                                 value11 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var seed3: Float;
-                                seed3 = (rand.seed * 16807.0) % 2147483647.0;
+                                var seed3: Float = (rand.seed * 16807.0) % 2147483647.0;
                                 rand.seed = seed3;
                                 value11 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var value12: Float;
-                            value12 = value10 * value11;
+                            var value12: Float = value10 * value11;
                             var value13: Float = (Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) : value12);
                             value9 = value13;
                         }
                     } else {
                         if (rand == null) {
-                            var value14: Float;
-                            value14 = values2[0];
-                            var value15: Float;
-                            value15 = values2[1];
+                            var value14: Float = values2[0];
+                            var value15: Float = values2[1];
                             value9 = value14 + Math.random() * (value15 - value14);
                         } else {
-                            var value16: Float;
-                            value16 = values2[0];
-                            var seed4: Float;
-                            seed4 = (rand.seed * 16807.0) % 2147483647.0;
+                            var value16: Float = values2[0];
+                            var seed4: Float = (rand.seed * 16807.0) % 2147483647.0;
                             rand.seed = seed4;
                             value9 = value16 + (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0) * (values2[1] - value16);
                         }
@@ -203,42 +185,34 @@ class SuspendedWeight extends Entity {
                 }
             }
             if (Std.is(e, en.inter.BreakableTile)) {
-                var values3: Array<Float>;
-                values3 = [30.0];
+                var values3: Array<Float> = [30.0];
                 var rand: libs.Rand = null;
                 var value17: Float;
                 if (values3.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         value17 = values3[0];
                     } else {
-                        var value18: Float;
-                        value18 = values3[0];
+                        var value18: Float = values3[0];
                         var value19: Float;
                         if (rand == null) {
                             value19 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
-                            var seed5: Float;
-                            seed5 = (rand.seed * 16807.0) % 2147483647.0;
+                            var seed5: Float = (rand.seed * 16807.0) % 2147483647.0;
                             rand.seed = seed5;
                             value19 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var value20: Float;
-                        value20 = value18 * value19;
+                        var value20: Float = value18 * value19;
                         var value21: Float = (Type.typeof(values3[0]) == Type.ValueType.TInt ? Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) : value20);
                         value17 = value21;
                     }
                 } else {
                     if (rand == null) {
-                        var value22: Float;
-                        value22 = values3[0];
-                        var value23: Float;
-                        value23 = values3[1];
+                        var value22: Float = values3[0];
+                        var value23: Float = values3[1];
                         value17 = value22 + Math.random() * (value23 - value22);
                     } else {
-                        var value24: Float;
-                        value24 = values3[0];
-                        var seed6: Float;
-                        seed6 = (rand.seed * 16807.0) % 2147483647.0;
+                        var value24: Float = values3[0];
+                        var seed6: Float = (rand.seed * 16807.0) % 2147483647.0;
                         rand.seed = seed6;
                         value17 = value24 + (((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0) * (values3[1] - value24);
                     }

@@ -42,9 +42,8 @@ class Necromant extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -97,6 +96,7 @@ class Necromant extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -111,8 +111,8 @@ class Necromant extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -335,10 +335,8 @@ class Necromant extends en.Mob {
             if (aTarget2 == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist3 = Math.sqrt(distSq);
@@ -508,12 +506,9 @@ class Necromant extends en.Mob {
             }
             var flag2: Bool;
             if (flag && this.isInDangerFrom(this.aTarget) && super.get_pf() != null) {
-                var cx3: Int;
-                cx3 = this.cx;
-                var pf: Platform;
-                pf = super.get_pf();
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
+                var cx3: Int = this.cx;
+                var pf: Platform = super.get_pf();
+                var aTarget2: Entity = this.aTarget;
                 flag2 = cx3 != (-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1);
             } else {
                 flag2 = false;
@@ -521,10 +516,8 @@ class Necromant extends en.Mob {
             if (flag2) {
                 var move: tool.AutoMove;
                 move = this.move;
-                var pf2: Platform;
-                pf2 = super.get_pf();
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+                var pf2: Platform = super.get_pf();
+                var aTarget3: Entity = this.aTarget;
                 move.goto((-(aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), this.cy);
                 this.isFleeing = true;
             } else {

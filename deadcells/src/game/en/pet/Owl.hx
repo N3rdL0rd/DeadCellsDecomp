@@ -1348,28 +1348,19 @@ class Owl extends en.Pet {
         var omitted: Null<Int> = null;
         var itemData: Data.Item;
         var props: Data.Item_props;
-        var flag: Bool;
-        var flag2: Bool;
         var levelMap: LevelMap;
-        var flag3: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
-        var flag5: Bool;
         var levelMap4: LevelMap;
-        var flag6: Bool;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag8: Bool;
         var levelMap7: LevelMap;
         var cellIdx: Int;
-        var flag9: Bool;
         var fastSpot: SpotFlags;
-        var flag10: Bool;
         var diff: Int;
         var diff2: Int;
         var n6: Int;
         var absDiff: Int;
-        var flag11: Bool;
         var n8: Int;
         var n9: Int;
         var diff3: Int;
@@ -1378,23 +1369,18 @@ class Owl extends en.Pet {
         var n13: Int;
         var n14: Int;
         var n15: Int;
-        var flag12: Bool;
         var levelMap8: LevelMap;
         var levelMap9: LevelMap;
-        var flag14: Bool;
         var levelMap10: LevelMap;
         var omitted2: Int;
         var cellIdx2: Int;
-        var flag15: Bool;
         var fastSpot2: SpotFlags;
         var diff5: Int;
         var levelMap11: LevelMap;
         var levelMap12: LevelMap;
-        var flag17: Bool;
         var levelMap13: LevelMap;
         var omitted3: Int;
         var cellIdx3: Int;
-        var flag18: Bool;
         var fastSpot3: SpotFlags;
         var diff6: Int;
         var n25: Int;
@@ -1406,7 +1392,6 @@ class Owl extends en.Pet {
         var diff8: Int;
         var absDiff3: Int;
         var absDiff4: Int;
-        var flag19: Bool;
         var n33: Int;
         var n34: Int;
         var diff9: Int;
@@ -1415,14 +1400,12 @@ class Owl extends en.Pet {
         var n38: Int;
         var n39: Int;
         var n40: Int;
-        var flag20: Bool;
         var diff11: Int;
         var diff12: Int;
         var e1Cd4: tool.Cooldown;
         var e1Cd2: tool.Cooldown;
         var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-        var flag21: Bool;
         var e1Cd5: tool.Cooldown;
         var uid: Int;
         var n45: Int;
@@ -1439,11 +1422,11 @@ class Owl extends en.Pet {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var flag: Bool;
             if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob) && e.canBeHitBy(this.parent)) {
                 if (e.affects[28].length <= 0) {
                     if (e.affects[76].length <= 0) {
-                        var parent3: Entity;
-                        parent3 = this.parent;
+                        var parent3: Entity = this.parent;
                         var dist: Float;
                         if (e == null) {
                             dist = 99999.0;
@@ -1452,14 +1435,10 @@ class Owl extends en.Pet {
                             if (e == null) {
                                 distSq = 99999.0;
                             } else {
-                                var e1Xr: Float;
-                                e1Xr = e.xr;
-                                var dx: Float;
-                                dx = (parent3.cx + parent3.xr) - (e.cx + e.xr);
-                                var parentCenterY: Float;
-                                parentCenterY = (parent3.cy + parent3.yr) - 0.020833333333333332 * parent3.hei;
-                                var eCenterY: Float;
-                                eCenterY = (e.cy + e.yr) - 0.020833333333333332 * e.hei;
+                                var e1Xr: Float = e.xr;
+                                var dx: Float = (parent3.cx + parent3.xr) - (e.cx + e.xr);
+                                var parentCenterY: Float = (parent3.cy + parent3.yr) - 0.020833333333333332 * parent3.hei;
+                                var eCenterY: Float = (e.cy + e.yr) - 0.020833333333333332 * e.hei;
                                 distSq = dx * dx + (parentCenterY - eCenterY) * (parentCenterY - eCenterY);
                             }
                             dist = Math.sqrt(distSq);
@@ -1483,8 +1462,10 @@ class Owl extends en.Pet {
             } else {
                 flag = false;
             }
+            var flag3: Bool;
             if (flag) {
                 var parent4: Entity = this.parent;
+                var flag2: Bool;
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
@@ -1495,11 +1476,8 @@ class Owl extends en.Pet {
                     }
                     var e1Cx3: Int = e.cx;
                     var e1Cy3: Int = e.cy;
-                    if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
-                        flag2 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag2 = true;
-                    }
+                    flag2 = !(e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei)
+                        || levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                 }
                 if (flag2) {
                     flag3 = parent4.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || parent4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
@@ -1518,6 +1496,7 @@ class Owl extends en.Pet {
                         } else {
                             levelMap2 = parent4._level.map;
                         }
+                        var flag5: Bool;
                         if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || (parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei ? levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                             if (probeFlag) {
                                 if (parent4._level == null) {
@@ -1545,6 +1524,7 @@ class Owl extends en.Pet {
                         } else {
                             flag5 = true;
                         }
+                        var flag6: Bool;
                         if (!flag5) {
                             if (parent4._level == null) {
                                 levelMap4 = null;
@@ -1557,17 +1537,20 @@ class Owl extends en.Pet {
                                 flag6 = false;
                             } else {
                                 var fastSpot4: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot4 != null && (omitted4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << omitted4 != 0) { flag6 = true; } else { flag6 = false; }
+                                flag6 = fastSpot4 != null
+                                    && (omitted4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << omitted4 != 0;
                             }
                         } else {
                             flag6 = true;
                         }
+                        var flag10: Bool;
                         if (flag6) {
                             if (parent4._level == null) {
                                 levelMap5 = null;
                             } else {
                                 levelMap5 = parent4._level.map;
                             }
+                            var flag8: Bool;
                             if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (probeFlag) {
                                     if (parent4._level == null) {
@@ -1595,6 +1578,7 @@ class Owl extends en.Pet {
                             } else {
                                 flag8 = true;
                             }
+                            var flag9: Bool;
                             if (!flag8) {
                                 if (parent4._level == null) {
                                     levelMap7 = null;
@@ -1607,7 +1591,8 @@ class Owl extends en.Pet {
                                     flag9 = false;
                                 } else {
                                     fastSpot = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot != null && (omitted5 > 31 ? fastSpot.high : fastSpot.low) & 1 << omitted5 != 0) { flag9 = true; } else { flag9 = false; }
+                                    flag9 = fastSpot != null
+                                        && (omitted5 > 31 ? fastSpot.high : fastSpot.low) & 1 << omitted5 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -1627,7 +1612,7 @@ class Owl extends en.Pet {
                                 n6 = diff;
                             }
                             absDiff = (diff2 < 0 ? -diff2 : diff2);
-                            flag11 = n6 > absDiff;
+                            var flag11: Bool = n6 > absDiff;
                             if (flag11) {
                                 n50 = parentCenterCy;
                                 n51 = parentCx;
@@ -1648,7 +1633,7 @@ class Owl extends en.Pet {
                             n13 = Math.floor(diff3 / 2.0);
                             n14 = n51;
                             n15 = (n51 < n17 ? 1 : -1);
-                            flag12 = true;
+                            var flag12: Bool = true;
                             if (flag11) {
                                 for (i in n50...(n52 + 1)) {
                                     if (parent4._level == null) {
@@ -1656,6 +1641,7 @@ class Owl extends en.Pet {
                                     } else {
                                         levelMap8 = parent4._level.map;
                                     }
+                                    var flag14: Bool;
                                     if (!(n14 >= 0 && n14 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n14 >= 0 && n14 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n14 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n14 + i * levelMap8.wid] & 4 == 0) {
                                         if (probeFlag) {
                                             if (parent4._level == null) {
@@ -1683,6 +1669,7 @@ class Owl extends en.Pet {
                                     } else {
                                         flag14 = true;
                                     }
+                                    var flag15: Bool;
                                     if (!flag14) {
                                         if (parent4._level == null) {
                                             levelMap10 = null;
@@ -1695,7 +1682,8 @@ class Owl extends en.Pet {
                                             flag15 = false;
                                         } else {
                                             fastSpot2 = levelMap10.fastSpots[cellIdx2];
-                                            if (fastSpot2 != null && (omitted2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << omitted2 != 0) { flag15 = true; } else { flag15 = false; }
+                                            flag15 = fastSpot2 != null
+                                                && (omitted2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << omitted2 != 0;
                                         }
                                     } else {
                                         flag15 = true;
@@ -1718,6 +1706,7 @@ class Owl extends en.Pet {
                                     } else {
                                         levelMap11 = parent4._level.map;
                                     }
+                                    var flag17: Bool;
                                     if (!(i2 >= 0 && i2 < levelMap11.wid && n14 >= 0 && n14 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n14 >= 0 && n14 < levelMap11.hei ? levelMap11.collisions[i2 + n14 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n14 * levelMap11.wid] & 4 == 0) {
                                         if (probeFlag) {
                                             if (parent4._level == null) {
@@ -1745,6 +1734,7 @@ class Owl extends en.Pet {
                                     } else {
                                         flag17 = true;
                                     }
+                                    var flag18: Bool;
                                     if (!flag17) {
                                         if (parent4._level == null) {
                                             levelMap13 = null;
@@ -1757,7 +1747,8 @@ class Owl extends en.Pet {
                                             flag18 = false;
                                         } else {
                                             fastSpot3 = levelMap13.fastSpots[cellIdx3];
-                                            if (fastSpot3 != null && (omitted3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << omitted3 != 0) { flag18 = true; } else { flag18 = false; }
+                                            flag18 = fastSpot3 != null
+                                                && (omitted3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << omitted3 != 0;
                                         }
                                     } else {
                                         flag18 = true;
@@ -1793,7 +1784,7 @@ class Owl extends en.Pet {
                             diff8 = eCx - parentCx;
                             absDiff3 = (diff7 < 0 ? -diff7 : diff7);
                             absDiff4 = (diff8 < 0 ? -diff8 : diff8);
-                            flag19 = absDiff3 > absDiff4;
+                            var flag19: Bool = absDiff3 > absDiff4;
                             if (flag19) {
                                 n25 = parentCenterCy;
                                 n26 = parentCx;
@@ -1814,7 +1805,7 @@ class Owl extends en.Pet {
                             n38 = Math.floor(diff9 / 2.0);
                             n39 = n26;
                             n40 = (n26 < n28 ? 1 : -1);
-                            flag20 = true;
+                            var flag20: Bool = true;
                             if (flag19) {
                                 for (i3 in n25...(n27 + 1)) {
                                     if (!isPositionEmptyWithoutOneWay(n39, i3)) {
@@ -1858,6 +1849,7 @@ class Owl extends en.Pet {
                     e1Cd2 = e.cd;
                     frames = 0.8 * e.cd.baseFps;
                     fastCheck = e1Cd4.fastCheck;
+                    var flag21: Bool;
                     if (e1Cd4.has("owlTarget")) {
                         flag21 = true;
                     } else {
@@ -2028,7 +2020,8 @@ class Owl extends en.Pet {
                                 tr0_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -2084,7 +2077,8 @@ class Owl extends en.Pet {
                                     tr0_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot != null
+                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -2175,7 +2169,8 @@ class Owl extends en.Pet {
                                             tr0_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot != null
+                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -2242,7 +2237,8 @@ class Owl extends en.Pet {
                                             tr0_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot != null
+                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -2621,7 +2617,8 @@ class Owl extends en.Pet {
                                 tr1_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                tr1_var40 = fastSpot != null
+                                    && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                             }
                         } else {
                             tr1_var40 = true;
@@ -2677,7 +2674,8 @@ class Owl extends en.Pet {
                                     tr1_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    tr1_var45 = fastSpot != null
+                                        && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -2768,7 +2766,8 @@ class Owl extends en.Pet {
                                             tr1_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            tr1_var60 = fastSpot != null
+                                                && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -2835,7 +2834,8 @@ class Owl extends en.Pet {
                                             tr1_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            tr1_var581 = fastSpot != null
+                                                && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                         }
                                     } else {
                                         tr1_var581 = true;

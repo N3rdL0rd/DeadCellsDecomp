@@ -64,10 +64,8 @@ class DamageAura extends Power {
         super.onEnd();
         if (this.parts != null) {
             for (e in this.parts) {
-                var level2: pr.Level;
-                level2 = this.owner._level;
-                var fx2: Fx;
-                fx2 = level2.fx;
+                var level2: pr.Level = this.owner._level;
+                var fx2: Fx = level2.fx;
                 level2.fx.smallIceExplosion(e.x, e.y, 8560063);
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
@@ -97,7 +95,6 @@ class DamageAura extends Power {
     }
 
     public override function postUpdate(): Void {
-        var flag: Bool;
         var itemData: Data.Item;
         var itemData2: Data.Item;
         super.postUpdate();
@@ -106,6 +103,7 @@ class DamageAura extends Power {
         }
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.has("fx")) {
             flag = true;
         } else {
@@ -184,8 +182,7 @@ class DamageAura extends Power {
         }
         var enumParam: String;
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var owner5: Entity = this.owner;
             var e1CanBeHitBy: Bool = e2.canBeHitBy(this.owner);
             var flag: Bool;
@@ -195,46 +192,26 @@ class DamageAura extends Power {
                 if (e2 == null) {
                     dist = 99999.0;
                 } else {
-                    var cx2: Int;
-                    cx2 = owner4.cx;
-                    var cx3: Float;
-                    cx3 = owner4.cx;
-                    var xr2: Float;
-                    xr2 = owner4.xr;
-                    var value2: Float;
-                    value2 = (cx3 + owner4.xr) * 24.0;
-                    var cy2: Int;
-                    cy2 = owner4.cy;
-                    var cy3: Float;
-                    cy3 = owner4.cy;
-                    var yr2: Float;
-                    yr2 = owner4.yr;
-                    var value3: Float;
-                    value3 = (cy3 + owner4.yr) * 24.0;
-                    var hei2: Float;
-                    hei2 = owner4.hei;
-                    var value4: Float;
-                    value4 = value3 - owner4.hei * 0.5;
-                    var e1Cx: Int;
-                    e1Cx = e2.cx;
-                    var e1Cx2: Float;
-                    e1Cx2 = e2.cx;
-                    var e1Xr: Float;
-                    e1Xr = e2.xr;
-                    var value5: Float;
-                    value5 = (e1Cx2 + e2.xr) * 24.0;
-                    var e1Cy2: Int;
-                    e1Cy2 = e2.cy;
-                    var e1Cy3: Float;
-                    e1Cy3 = e2.cy;
-                    var e1Yr: Float;
-                    e1Yr = e2.yr;
-                    var value6: Float;
-                    value6 = (e1Cy3 + e2.yr) * 24.0;
-                    var e1Hei: Float;
-                    e1Hei = e2.hei;
-                    var value7: Float;
-                    value7 = e2.hei * 0.5;
+                    var cx2: Int = owner4.cx;
+                    var cx3: Float = owner4.cx;
+                    var xr2: Float = owner4.xr;
+                    var value2: Float = (cx3 + owner4.xr) * 24.0;
+                    var cy2: Int = owner4.cy;
+                    var cy3: Float = owner4.cy;
+                    var yr2: Float = owner4.yr;
+                    var value3: Float = (cy3 + owner4.yr) * 24.0;
+                    var hei2: Float = owner4.hei;
+                    var value4: Float = value3 - owner4.hei * 0.5;
+                    var e1Cx: Int = e2.cx;
+                    var e1Cx2: Float = e2.cx;
+                    var e1Xr: Float = e2.xr;
+                    var value5: Float = (e1Cx2 + e2.xr) * 24.0;
+                    var e1Cy2: Int = e2.cy;
+                    var e1Cy3: Float = e2.cy;
+                    var e1Yr: Float = e2.yr;
+                    var value6: Float = (e1Cy3 + e2.yr) * 24.0;
+                    var e1Hei: Float = e2.hei;
+                    var value7: Float = e2.hei * 0.5;
                     dist = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - (value6 - value7)) * (value4 - (value6 - value7)));
                 }
                 var e1Radius: Float = e2.radius;
@@ -338,7 +315,8 @@ class DamageAura extends Power {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -391,7 +369,8 @@ class DamageAura extends Power {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -478,7 +457,8 @@ class DamageAura extends Power {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -542,7 +522,8 @@ class DamageAura extends Power {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -638,14 +619,11 @@ class DamageAura extends Power {
                 if (this.item == null) {
                     itemData = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         enumParam = item4.getKindId();
-                        var byId2: haxe.ds.StringMap<Dynamic>;
-                        byId2 = dataItem.byId;
+                        var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
                         item4._itemData = dataItem.byId.get(enumParam);
                     }
                     itemData = (item4._itemData);
@@ -665,8 +643,7 @@ class DamageAura extends Power {
                         case TBool:
                             propsDps3 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var trR0_var15: Array<Float>;
-                            trR0_var15 = propsDps;
+                            var trR0_var15: Array<Float> = propsDps;
                             if (trR0_var15.length == 1) {
                                 if (trR0_var3 || Cdb.NO_RANDOM) {
                                     propsDps3 = trR0_var15[0];
@@ -710,14 +687,11 @@ class DamageAura extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item5: tool.InventItem;
-                    item5 = this.item;
+                    var item5: tool.InventItem = this.item;
                     if (item5._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem2 = Data.item;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         enumParam = item5.getKindId();
-                        var byId3: haxe.ds.StringMap<Dynamic>;
-                        byId3 = dataItem2.byId;
+                        var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                         item5._itemData = dataItem2.byId.get(enumParam);
                     }
                     itemData2 = (item5._itemData);
@@ -734,14 +708,11 @@ class DamageAura extends Power {
                 if (this.item == null) {
                     itemData3 = null;
                 } else {
-                    var item6: tool.InventItem;
-                    item6 = this.item;
+                    var item6: tool.InventItem = this.item;
                     if (item6._itemData == null) {
-                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem3 = Data.item;
+                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         enumParam = item6.getKindId();
-                        var byId4: haxe.ds.StringMap<Dynamic>;
-                        byId4 = dataItem3.byId;
+                        var byId4: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                         item6._itemData = dataItem3.byId.get(enumParam);
                     }
                     itemData3 = (item6._itemData);
@@ -756,103 +727,59 @@ class DamageAura extends Power {
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (null != null) {
-                flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            flag2 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag2 = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag2 = false;
         }
         if (flag2) {
             for (entity in this.owner._level.listCurrentQuadElements) {
-                var owner3: Entity;
-                owner3 = this.owner;
+                var owner3: Entity = this.owner;
                 var dist: Float;
                 if (entity == null) {
                     dist = 99999.0;
                 } else {
-                    var cx6: Int;
-                    cx6 = owner3.cx;
-                    var cx7: Float;
-                    cx7 = owner3.cx;
-                    var xr4: Float;
-                    xr4 = owner3.xr;
-                    var value9: Float;
-                    value9 = (cx7 + owner3.xr) * 24.0;
-                    var cy6: Int;
-                    cy6 = owner3.cy;
-                    var cy7: Float;
-                    cy7 = owner3.cy;
-                    var yr4: Float;
-                    yr4 = owner3.yr;
-                    var value10: Float;
-                    value10 = (cy7 + owner3.yr) * 24.0;
-                    var hei4: Float;
-                    hei4 = owner3.hei;
-                    var value11: Float;
-                    value11 = value10 - owner3.hei * 0.5;
-                    var entityCx: Int;
-                    entityCx = entity.cx;
-                    var entityCx2: Float;
-                    entityCx2 = entity.cx;
-                    var entityXr: Float;
-                    entityXr = entity.xr;
-                    var value12: Float;
-                    value12 = (entityCx2 + entity.xr) * 24.0;
-                    var entityCy: Int;
-                    entityCy = entity.cy;
-                    var entityCy2: Float;
-                    entityCy2 = entity.cy;
-                    var entityYr: Float;
-                    entityYr = entity.yr;
-                    var value13: Float;
-                    value13 = (entityCy2 + entity.yr) * 24.0;
-                    var entityHei: Float;
-                    entityHei = entity.hei;
-                    var value14: Float;
-                    value14 = entity.hei * 0.5;
+                    var cx6: Int = owner3.cx;
+                    var cx7: Float = owner3.cx;
+                    var xr4: Float = owner3.xr;
+                    var value9: Float = (cx7 + owner3.xr) * 24.0;
+                    var cy6: Int = owner3.cy;
+                    var cy7: Float = owner3.cy;
+                    var yr4: Float = owner3.yr;
+                    var value10: Float = (cy7 + owner3.yr) * 24.0;
+                    var hei4: Float = owner3.hei;
+                    var value11: Float = value10 - owner3.hei * 0.5;
+                    var entityCx: Int = entity.cx;
+                    var entityCx2: Float = entity.cx;
+                    var entityXr: Float = entity.xr;
+                    var value12: Float = (entityCx2 + entity.xr) * 24.0;
+                    var entityCy: Int = entity.cy;
+                    var entityCy2: Float = entity.cy;
+                    var entityYr: Float = entity.yr;
+                    var value13: Float = (entityCy2 + entity.yr) * 24.0;
+                    var entityHei: Float = entity.hei;
+                    var value14: Float = entity.hei * 0.5;
                     dist = Math.sqrt((value9 - value12) * (value9 - value12) + (value11 - (value13 - value14)) * (value11 - (value13 - value14)));
                 }
-                var entityRadius: Float;
-                entityRadius = entity.radius;
+                var entityRadius: Float = entity.radius;
                 if (this.range + entity.radius * 0.8 >= dist) {
-                    var owner9: Entity;
-                    owner9 = this.owner;
-                    var owner6: en.Hero;
-                    owner6 = (cast this.owner : en.Hero);
+                    var owner9: Entity = this.owner;
+                    var owner6: en.Hero = (cast this.owner : en.Hero);
                     var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
-                        var item7: tool.InventItem;
-                        item7 = this.item;
+                        var item7: tool.InventItem = this.item;
                         if (item7._itemData == null) {
-                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem4 = Data.item;
+                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             enumParam = item7.getKindId();
-                            var byId5: haxe.ds.StringMap<Dynamic>;
-                            byId5 = dataItem4.byId;
+                            var byId5: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                             item7._itemData = dataItem4.byId.get(enumParam);
                         }
                         itemData4 = (item7._itemData);
                     }
-                    var props5: Data.Item_props;
-                    props5 = itemData4.props;
-                    var propsDps2: Dynamic;
-                    propsDps2 = itemData4.props.dps;
+                    var props5: Data.Item_props = itemData4.props;
+                    var propsDps2: Dynamic = itemData4.props.dps;
                     var propsDps4: Float;
                     var trR1_var2: libs.Rand = null;
                     var trR1_var3: Bool = false;
@@ -866,8 +793,7 @@ class DamageAura extends Power {
                             case TBool:
                                 propsDps4 = (cast(propsDps2, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var trR1_var15: Array<Float>;
-                                trR1_var15 = propsDps2;
+                                var trR1_var15: Array<Float> = propsDps2;
                                 if (trR1_var15.length == 1) {
                                     if (trR1_var3 || Cdb.NO_RANDOM) {
                                         propsDps4 = trR1_var15[0];
@@ -911,20 +837,16 @@ class DamageAura extends Power {
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
-                        var item8: tool.InventItem;
-                        item8 = this.item;
+                        var item8: tool.InventItem = this.item;
                         if (item8._itemData == null) {
-                            var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem5 = Data.item;
+                            var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             enumParam = item8.getKindId();
-                            var byId6: haxe.ds.StringMap<Dynamic>;
-                            byId6 = dataItem5.byId;
+                            var byId6: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                             item8._itemData = dataItem5.byId.get(enumParam);
                         }
                         itemData5 = (item8._itemData);
                     }
-                    var props6: Data.Item_props;
-                    props6 = itemData5.props;
+                    var props6: Data.Item_props = itemData5.props;
                     tool.atk.AttackUtils.createFromHeroAndHit(owner6, propsDps4 * cast(itemData5.props.tick, Float), null, entity);
                 }
             }

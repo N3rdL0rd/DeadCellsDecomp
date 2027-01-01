@@ -382,8 +382,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             this.birds.push({ e: this.makeBird("bat", 7538696), x: cast 382, y: cast 200, ox: -50.0 + Math.random() * 80.0, oy: -30.0 + Math.random() * 75.0 });
         }
         for (i in 0...grassCount) {
-            var titleLib2: SpriteLib;
-            titleLib2 = this.titleLib;
+            var titleLib2: SpriteLib = this.titleLib;
             var sb_frontGrass: HSpriteBatch;
             sb_frontGrass = this.sb_frontGrass;
             var rnd: (Int) -> Int = null;
@@ -391,11 +390,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             if (fr < 0 || !titleLib2.groups.exists("DLCP_titleFrontGrass") || (titleLib2.groups.get("DLCP_titleFrontGrass") : LibGroup).frames.length <= fr) {
                 throw "Unknown group " + "DLCP_titleFrontGrass";
             }
-            var rnd2: ((Int) -> Int);
-            rnd2 = (rnd == null ? Std.random : rnd);
+            var rnd2: ((Int) -> Int) = (rnd == null ? Std.random : rnd);
             var e: HSpriteBE = titleLib2.hbe_get(sb_frontGrass, "DLCP_titleFrontGrass", rnd2((titleLib2.groups.get("DLCP_titleFrontGrass") : LibGroup).frames.length));
-            var pivot3: SpritePivot;
-            pivot3 = e.pivot;
+            var pivot3: SpritePivot = e.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.5;
             pivot3.usingFactor = true;
@@ -975,201 +972,126 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         topClouds.y = 0.0;
         var i: Int = 0;
         for (b in this.birds) {
-            var off: Int;
-            off = i * 2;
-            var bE: HSprite;
-            bE = b.e;
-            var bOx: Float;
-            bOx = b.ox;
-            var value: Float;
-            value = b.x + b.ox;
-            var ftime2: Float;
-            ftime2 = this.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(off + this.ftime * 0.016);
+            var off: Int = i * 2;
+            var bE: HSprite = b.e;
+            var bOx: Float = b.ox;
+            var value: Float = b.x + b.ox;
+            var ftime2: Float = this.ftime;
+            var cosVal: Float = Math.cos(off + this.ftime * 0.016);
             bE.x = value + 8.0 * cosVal;
-            var bE2: HSprite;
-            bE2 = b.e;
-            var bOy: Float;
-            bOy = b.oy;
-            var value3: Float;
-            value3 = b.y + b.oy;
-            var ftime3: Float;
-            ftime3 = this.ftime;
-            var sinVal: Float;
-            sinVal = Math.sin(off + this.ftime * 0.009);
+            var bE2: HSprite = b.e;
+            var bOy: Float = b.oy;
+            var value3: Float = b.y + b.oy;
+            var ftime3: Float = this.ftime;
+            var sinVal: Float = Math.sin(off + this.ftime * 0.009);
             bE2.y = value3 + (2 + i) * sinVal;
             i++;
         }
         for (l in this.windInfluenceObj) {
-            var pow: Float;
-            pow = l.r;
-            var lE: HSprite;
-            lE = l.e;
-            var lRotPow: Float;
-            lRotPow = l.rotPow;
-            var value5: Float;
-            value5 = l.rotPow * pow;
-            var ftime4: Float;
-            ftime4 = this.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(this.ftime * 0.04);
-            var ftime5: Float;
-            ftime5 = this.ftime;
-            var sinVal: Float;
-            sinVal = Math.sin(this.ftime * 0.01);
+            var pow: Float = l.r;
+            var lE: HSprite = l.e;
+            var lRotPow: Float = l.rotPow;
+            var value5: Float = l.rotPow * pow;
+            var ftime4: Float = this.ftime;
+            var cosVal: Float = Math.cos(this.ftime * 0.04);
+            var ftime5: Float = this.ftime;
+            var sinVal: Float = Math.sin(this.ftime * 0.01);
             lE.rotation = value5 * (0.06 * cosVal + 0.1 * sinVal);
-            var lE2: HSprite;
-            lE2 = l.e;
-            var lSXPow: Float;
-            lSXPow = l.sXPow;
-            var value8: Float;
-            value8 = l.sXPow * pow;
-            var ftime6: Float;
-            ftime6 = this.ftime;
-            var cosVal2: Float;
-            cosVal2 = Math.cos(this.ftime * 0.1);
+            var lE2: HSprite = l.e;
+            var lSXPow: Float = l.sXPow;
+            var value8: Float = l.sXPow * pow;
+            var ftime6: Float = this.ftime;
+            var cosVal2: Float = Math.cos(this.ftime * 0.1);
             lE2.scaleX = 1.0 + value8 * cosVal2;
-            var lE3: HSprite;
-            lE3 = l.e;
-            var lSYPow: Float;
-            lSYPow = l.sYPow;
-            var value10: Float;
-            value10 = l.sYPow * pow;
-            var ftime7: Float;
-            ftime7 = this.ftime;
-            var sinVal2: Float;
-            sinVal2 = Math.sin(this.ftime * 0.12);
+            var lE3: HSprite = l.e;
+            var lSYPow: Float = l.sYPow;
+            var value10: Float = l.sYPow * pow;
+            var ftime7: Float = this.ftime;
+            var sinVal2: Float = Math.sin(this.ftime * 0.12);
             lE3.scaleY = 1.0 + value10 * sinVal2;
         }
         var i = 0;
         for (e in this.grass) {
-            var value12: Float;
-            value12 = 6.28 * i;
+            var value12: Float = 6.28 * i;
             var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
             grass = cast this.grass;
-            var off: Float;
-            off = value12 / this.grass.length;
-            var eR: Float;
-            eR = e.r;
-            var eDr: Float;
-            eDr = e.dr;
-            var ftime8: Float;
-            ftime8 = this.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(off + this.ftime * 0.04);
-            var value15: Float;
-            value15 = eR + eDr * cosVal;
-            var ftime9: Float;
-            ftime9 = this.ftime;
-            var sinVal: Float;
-            sinVal = Math.sin(off + this.ftime * 0.01);
-            var eE: HSpriteBE;
-            eE = e.e;
+            var off: Float = value12 / this.grass.length;
+            var eR: Float = e.r;
+            var eDr: Float = e.dr;
+            var ftime8: Float = this.ftime;
+            var cosVal: Float = Math.cos(off + this.ftime * 0.04);
+            var value15: Float = eR + eDr * cosVal;
+            var ftime9: Float = this.ftime;
+            var sinVal: Float = Math.sin(off + this.ftime * 0.01);
+            var eE: HSpriteBE = e.e;
             eE.rotation = value15 + 0.1 * sinVal;
-            var eS: Float;
-            eS = e.s;
-            var value17: Float;
-            value17 = i * 0.3 + off;
-            var ftime10: Float;
-            ftime10 = this.ftime;
-            var cosVal2: Float;
-            cosVal2 = Math.cos(value17 + this.ftime * 0.1);
-            var eE2: HSpriteBE;
-            eE2 = e.e;
+            var eS: Float = e.s;
+            var value17: Float = i * 0.3 + off;
+            var ftime10: Float = this.ftime;
+            var cosVal2: Float = Math.cos(value17 + this.ftime * 0.1);
+            var eE2: HSpriteBE = e.e;
             eE2.scaleX = eS * (1.0 + 0.03 * cosVal2);
-            var eS2: Float;
-            eS2 = e.s;
-            var value19: Float;
-            value19 = i * 0.3 + off;
-            var ftime11: Float;
-            ftime11 = this.ftime;
-            var sinVal2: Float;
-            sinVal2 = Math.sin(value19 + this.ftime * 0.12);
+            var eS2: Float = e.s;
+            var value19: Float = i * 0.3 + off;
+            var ftime11: Float = this.ftime;
+            var sinVal2: Float = Math.sin(value19 + this.ftime * 0.12);
             e.e.scaleY = (eS2 < 0.0 ? -eS2 : eS2) * (1.0 + 0.015 * sinVal2);
-            var eOx: Float;
-            eOx = e.ox;
-            var ftime12: Float;
-            ftime12 = this.ftime;
-            var cosVal3: Float;
-            cosVal3 = Math.cos(off + this.ftime * 0.1 + i * 0.2);
-            var eE3: HSpriteBE;
-            eE3 = e.e;
+            var eOx: Float = e.ox;
+            var ftime12: Float = this.ftime;
+            var cosVal3: Float = Math.cos(off + this.ftime * 0.1 + i * 0.2);
+            var eE3: HSpriteBE = e.e;
             eE3.x = eOx + 0.66 * cosVal3;
-            var bg14: HSprite;
-            bg14 = this.bg;
+            var bg14: HSprite = this.bg;
             var iPoint13: h2d.col.IPoint;
             if (!bg14.destroyed && bg14.lib != null && bg14.groupName != null && bg14.frameData != null) {
-                var frameData14: FrameData;
-                frameData14 = bg14.frameData;
-                var y2: Int;
-                y2 = frameData14.y;
+                var frameData14: FrameData = bg14.frameData;
+                var y2: Int = frameData14.y;
                 bg14.rawTile.setPosition(frameData14.x, frameData14.y);
                 var hei: Int;
                 hei = frameData14.hei;
                 bg14.rawTile.setSize(frameData14.wid, frameData14.hei);
-                var realX14: Int;
-                realX14 = frameData14.realX;
-                var realX15: Float;
-                realX15 = frameData14.realX;
-                var realY14: Int;
-                realY14 = frameData14.realY;
-                var realY15: Float;
-                realY15 = frameData14.realY;
-                var realWid14: Int;
-                realWid14 = frameData14.realWid;
-                var realWid15: Float;
-                realWid15 = frameData14.realWid;
-                var realHei15: Int;
-                realHei15 = frameData14.realHei;
-                var realHei3: Float;
-                realHei3 = frameData14.realHei;
+                var realX14: Int = frameData14.realX;
+                var realX15: Float = frameData14.realX;
+                var realY14: Int = frameData14.realY;
+                var realY15: Float = frameData14.realY;
+                var realWid14: Int = frameData14.realWid;
+                var realWid15: Float = frameData14.realWid;
+                var realHei15: Int = frameData14.realHei;
+                var realHei3: Float = frameData14.realHei;
                 iPoint13 = new h2d.col.IPoint();
                 var rpPivot49 = bg14.pivot;
                 if (!rpPivot49.isUndefined && !rpPivot49.usingFactor) {
-                    var pivot2: SpritePivot;
-                    pivot2 = bg14.pivot;
+                    var pivot2: SpritePivot = bg14.pivot;
                     iPoint13.x = -Std.int(bg14.pivot.coordX + realX15);
-                    var pivot3: SpritePivot;
-                    pivot3 = bg14.pivot;
+                    var pivot3: SpritePivot = bg14.pivot;
                     iPoint13.y = -Std.int(bg14.pivot.coordY + realY15);
                 } else {
                     var rpPivot50 = bg14.pivot;
                     if (!rpPivot50.isUndefined && rpPivot50.usingFactor) {
-                        var pivot4: SpritePivot;
-                        pivot4 = bg14.pivot;
+                        var pivot4: SpritePivot = bg14.pivot;
                         iPoint13.x = -Std.int(realWid15 * bg14.pivot.centerFactorX + realX15);
-                        var pivot5: SpritePivot;
-                        pivot5 = bg14.pivot;
+                        var pivot5: SpritePivot = bg14.pivot;
                         iPoint13.y = -Std.int(realHei3 * bg14.pivot.centerFactorY + realY15);
                     }
                 }
             } else {
-                var rawTile2: h2d.Tile;
-                rawTile2 = bg14.rawTile;
-                var rawTileWidth13: Float;
-                rawTileWidth13 = bg14.rawTile.width;
-                var rawTile3: h2d.Tile;
-                rawTile3 = bg14.rawTile;
-                var rawTileHeight13: Float;
-                rawTileHeight13 = bg14.rawTile.height;
+                var rawTile2: h2d.Tile = bg14.rawTile;
+                var rawTileWidth13: Float = bg14.rawTile.width;
+                var rawTile3: h2d.Tile = bg14.rawTile;
+                var rawTileHeight13: Float = bg14.rawTile.height;
                 iPoint13 = new h2d.col.IPoint();
                 var rpPivot51 = bg14.pivot;
                 if (!rpPivot51.isUndefined && !rpPivot51.usingFactor) {
-                    var pivot6: SpritePivot;
-                    pivot6 = bg14.pivot;
+                    var pivot6: SpritePivot = bg14.pivot;
                     iPoint13.x = -Std.int(bg14.pivot.coordX);
-                    var pivot7: SpritePivot;
-                    pivot7 = bg14.pivot;
+                    var pivot7: SpritePivot = bg14.pivot;
                     iPoint13.y = -Std.int(bg14.pivot.coordY);
                 } else {
                     var rpPivot52 = bg14.pivot;
                     if (!rpPivot52.isUndefined && rpPivot52.usingFactor) {
-                        var pivot8: SpritePivot;
-                        pivot8 = bg14.pivot;
+                        var pivot8: SpritePivot = bg14.pivot;
                         iPoint13.x = -Std.int(rawTileWidth13 * bg14.pivot.centerFactorX);
-                        var pivot9: SpritePivot;
-                        pivot9 = bg14.pivot;
+                        var pivot9: SpritePivot = bg14.pivot;
                         iPoint13.y = -Std.int(rawTileHeight13 * bg14.pivot.centerFactorY);
                     }
                 }
@@ -1871,18 +1793,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var bg2: HSprite = this.bg;
             var iPoint: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = bg2.frameData;
+                var frameData2: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
                 bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 var rtDustPivot = bg2.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1896,10 +1813,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = bg2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = bg2.rawTile.height;
+                var rawTileWidth: Float = bg2.rawTile.width;
+                var rawTileHeight: Float = bg2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var rtDustPivot = bg2.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1921,18 +1836,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var bg3: HSprite = this.bg;
             var iPoint2: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = bg3.frameData;
+                var frameData3: FrameData = bg3.frameData;
                 bg3.rawTile.setPosition(frameData3.x, frameData3.y);
                 bg3.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 var rtDustPivot = bg3.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1946,10 +1856,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = bg3.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = bg3.rawTile.height;
+                var rawTileWidth2: Float = bg3.rawTile.width;
+                var rawTileHeight2: Float = bg3.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var rtDustPivot = bg3.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1994,18 +1902,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var bg4: HSprite = this.bg;
             var iPoint3: h2d.col.IPoint;
             if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = bg4.frameData;
+                var frameData4: FrameData = bg4.frameData;
                 bg4.rawTile.setPosition(frameData4.x, frameData4.y);
                 bg4.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
                 iPoint3 = new h2d.col.IPoint();
                 var rtDustPivot = bg4.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -2019,10 +1922,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = bg4.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = bg4.rawTile.height;
+                var rawTileWidth3: Float = bg4.rawTile.width;
+                var rawTileHeight3: Float = bg4.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
                 var rtDustPivot = bg4.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -2044,18 +1945,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var bg5: HSprite = this.bg;
             var iPoint4: h2d.col.IPoint;
             if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
-                var frameData5: FrameData;
-                frameData5 = bg5.frameData;
+                var frameData5: FrameData = bg5.frameData;
                 bg5.rawTile.setPosition(frameData5.x, frameData5.y);
                 bg5.rawTile.setSize(frameData5.wid, frameData5.hei);
-                var realX5: Float;
-                realX5 = frameData5.realX;
-                var realY5: Float;
-                realY5 = frameData5.realY;
-                var realWid5: Float;
-                realWid5 = frameData5.realWid;
-                var realHei5: Float;
-                realHei5 = frameData5.realHei;
+                var realX5: Float = frameData5.realX;
+                var realY5: Float = frameData5.realY;
+                var realWid5: Float = frameData5.realWid;
+                var realHei5: Float = frameData5.realHei;
                 iPoint4 = new h2d.col.IPoint();
                 var rtDustPivot = bg5.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -2069,10 +1965,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth4: Float;
-                rawTileWidth4 = bg5.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = bg5.rawTile.height;
+                var rawTileWidth4: Float = bg5.rawTile.width;
+                var rawTileHeight4: Float = bg5.rawTile.height;
                 iPoint4 = new h2d.col.IPoint();
                 var rtDustPivot = bg5.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {

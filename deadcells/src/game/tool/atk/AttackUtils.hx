@@ -43,8 +43,7 @@ class AttackUtils {
                 case TBool:
                     baseDmg2 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var baseDmg3: Array<Float>;
-                    baseDmg3 = baseDmg;
+                    var baseDmg3: Array<Float> = baseDmg;
                     if (baseDmg3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             baseDmg2 = baseDmg3[0];
@@ -250,8 +249,7 @@ class AttackUtils {
                 case TBool:
                     dmg = (cast(atkBaseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var atkBaseDmg2: Array<Float>;
-                    atkBaseDmg2 = atkBaseDmg;
+                    var atkBaseDmg2: Array<Float> = atkBaseDmg;
                     if (atkBaseDmg2.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             dmg = atkBaseDmg2[0];
@@ -360,8 +358,7 @@ class AttackUtils {
                 atkSource.onHit(atk, target);
             }
             if (atk.onHit != null) {
-                var atkOnHit: ((Entity, Entity) -> Void);
-                atkOnHit = atk.onHit;
+                var atkOnHit: ((Entity, Entity) -> Void) = atk.onHit;
                 var carrier: Entity = (atk.carrier != null ? atk.carrier : atk.source);
                 atkOnHit(carrier, target);
             }

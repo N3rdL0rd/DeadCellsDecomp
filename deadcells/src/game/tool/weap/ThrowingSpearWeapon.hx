@@ -10,18 +10,9 @@ class ThrowingSpearWeapon extends tool.Weapon {
         super(o, i);
         var item: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
@@ -77,8 +68,7 @@ class ThrowingSpearWeapon extends tool.Weapon {
             if (!(levelMap.hasColl(tcx, tcy - 1))) {
                 tcy--;
             } else {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
+                var levelMap: LevelMap = this.owner._level.map;
                 var rtProbeX = tcx - dirToAmmo;
                 if (!((rtProbeX >= 0 && rtProbeX < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[rtProbeX + tcy * levelMap.wid] & 1 != 0 : true))) {
                     tcx -= dirToAmmo;
@@ -196,18 +186,9 @@ class ThrowingSpearWeapon extends tool.Weapon {
         }
         var item: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();

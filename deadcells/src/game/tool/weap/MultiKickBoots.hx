@@ -29,12 +29,10 @@ class MultiKickBoots extends tool.Weapon {
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -66,8 +64,7 @@ class MultiKickBoots extends tool.Weapon {
             if (area.relativeTo == null) {
                 value6 = area.x;
             } else {
-                var relativeTo2: Entity;
-                relativeTo2 = area.relativeTo;
+                var relativeTo2: Entity = area.relativeTo;
                 value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
             }
             var area2: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
@@ -76,12 +73,10 @@ class MultiKickBoots extends tool.Weapon {
                 value7 = area2.y;
             } else {
                 if (area2.relativeTo.affects[0].length > 0) {
-                    var relativeTo3: Entity;
-                    relativeTo3 = area2.relativeTo;
+                    var relativeTo3: Entity = area2.relativeTo;
                     value7 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                 } else {
-                    var relativeTo4: Entity;
-                    relativeTo4 = area2.relativeTo;
+                    var relativeTo4: Entity = area2.relativeTo;
                     value7 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + area2.y;
                 }
             }
@@ -90,8 +85,7 @@ class MultiKickBoots extends tool.Weapon {
             if (owner4._team == null) {
                 e = null;
             } else {
-                var team2: tool.Team;
-                team2 = owner4._team;
+                var team2: tool.Team = owner4._team;
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
@@ -99,13 +93,10 @@ class MultiKickBoots extends tool.Weapon {
                 if (super.canHit(e2, null)) {
                     e2.setAffectS(17, 3.0);
                     e2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
-                    var owner5: en.Hero;
-                    owner5 = this.owner;
-                    var bump2: Float;
-                    bump2 = cast(bump, Float);
+                    var owner5: en.Hero = this.owner;
+                    var bump2: Float = cast(bump, Float);
                     var dir: Int = (e2 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
-                    var value8: Float;
-                    value8 = bump2 * dir * e2.getDiminishingFactor(42, 5, 40, null);
+                    var value8: Float = bump2 * dir * e2.getDiminishingFactor(42, 5, 40, null);
                     e2.bump(value8, 0.0, null);
                 }
             }

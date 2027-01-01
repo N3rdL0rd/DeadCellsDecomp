@@ -40,11 +40,10 @@ class AxeThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -81,6 +80,7 @@ class AxeThrower extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -96,10 +96,10 @@ class AxeThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;

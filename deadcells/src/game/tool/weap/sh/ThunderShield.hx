@@ -47,8 +47,7 @@ class ThunderShield extends tool.weap.BaseShield {
             super.setCritFeedback(this.itemInf.props.duration);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_electricshield_loop, 0.75, null, null).holdWhile(this.isBuffed, true, 0.15, null);
             if (sourceAtk != null && sourceAtk.source != null) {
-                var dotDmg: Float;
-                dotDmg = this.owner.getDoTValue(this.item, this.itemInf.props.dps, sourceAtk.source, this);
+                var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, sourceAtk.source, this);
                 sourceAtk.source.setAffectS(91, cast(this.itemInf.props.duration, Float), dotDmg, null);
             }
         }
@@ -146,7 +145,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                 tr0_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -202,7 +202,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                     tr0_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot != null
+                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -293,7 +294,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                             tr0_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot != null
+                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -360,7 +362,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                             tr0_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot != null
+                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -472,17 +475,8 @@ class ThunderShield extends tool.weap.BaseShield {
             } else {
                 inRange = false;
             }
-            var flag3: Bool;
-            if (inRange) {
-                if (!discharge) {
-                    flag3 = !e.cd.hasSetF("thunderShieldZap", cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false);
-                } else {
-                    flag3 = true;
-                }
-            } else {
-                flag3 = false;
-            }
-            if (flag3) {
+            if (inRange
+                && (discharge || !e.cd.hasSetF("thunderShieldZap", cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false))) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var propsDps: Dynamic = this.itemInf.props.dps;
                 var propsDps2: Float;
@@ -498,8 +492,7 @@ class ThunderShield extends tool.weap.BaseShield {
                         case TBool:
                             propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsDps3: Array<Float>;
-                            propsDps3 = propsDps;
+                            var propsDps3: Array<Float> = propsDps;
                             if (propsDps3.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     propsDps2 = propsDps3[0];
@@ -540,12 +533,10 @@ class ThunderShield extends tool.weap.BaseShield {
                 }
                 var prct: Null<Float>;
                 if (discharge) {
-                    var itemInf4: Data.Item;
-                    itemInf4 = this.itemInf;
+                    var itemInf4: Data.Item = this.itemInf;
                     prct = itemInf4.props.prct;
                 } else {
-                    var itemInf5: Data.Item;
-                    itemInf5 = this.itemInf;
+                    var itemInf5: Data.Item = this.itemInf;
                     prct = itemInf5.props.tick;
                 }
                 var damage: Float = propsDps2 * cast(prct, Float);
@@ -607,28 +598,17 @@ class ThunderShield extends tool.weap.BaseShield {
         }
         if (flag && this.owner.cd.has("recentThunderParry")) {
             if (!this.owner.cd.hasSetF("thunderShieldZapZone", 0.02 * this.owner.cd.baseFps, false)) {
-                var p: Float;
-                p = Math.random() * 2.0 * Math.PI;
-                var x: Float;
-                x = 28.799999999999997 * Math.cos(p);
-                var y: Float;
-                y = 28.799999999999997 * Math.sin(p);
-                var fx2: Fx;
-                fx2 = this.owner._level.fx;
-                var owner6: en.Hero;
-                owner6 = this.owner;
-                var ownerCellX: Float;
-                ownerCellX = owner6.cx + owner6.xr;
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var fy: Float;
-                fy = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + Math.random() * 24.0 * (Std.random(2) * 2 - 1);
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var tx: Float;
-                tx = (owner3.cx + owner3.xr) * 24.0 + x + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var p: Float = Math.random() * 2.0 * Math.PI;
+                var x: Float = 28.799999999999997 * Math.cos(p);
+                var y: Float = 28.799999999999997 * Math.sin(p);
+                var fx2: Fx = this.owner._level.fx;
+                var owner6: en.Hero = this.owner;
+                var ownerCellX: Float = owner6.cx + owner6.xr;
+                var owner2: en.Hero = this.owner;
+                var fy: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + Math.random() * 24.0 * (Std.random(2) * 2 - 1);
+                var owner3: en.Hero = this.owner;
+                var tx: Float = (owner3.cx + owner3.xr) * 24.0 + x + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var owner4: en.Hero = this.owner;
                 fx2.shieldLightningBolt(ownerCellX * 24.0, fy, tx, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 + y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), 0.0, 7569860, 4478114, false);
             }
         }
@@ -669,13 +649,11 @@ class ThunderShield extends tool.weap.BaseShield {
             if (owner4._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner4._team;
+                var team: tool.Team = owner4._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag: Bool;
                 if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner)) {
                     var hitArea: tool.Area;
@@ -687,68 +665,42 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (hitArea.relativeTo == null) {
                                     value = hitArea.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = hitArea.relativeTo;
-                                    var cx2: Int;
-                                    cx2 = relativeTo3.cx;
-                                    var cx3: Float;
-                                    cx3 = relativeTo3.cx;
-                                    var xr2: Float;
-                                    xr2 = relativeTo3.xr;
-                                    var value2: Float;
-                                    value2 = (cx3 + relativeTo3.xr) * 24.0;
-                                    var relativeTo2: Entity;
-                                    relativeTo2 = hitArea.relativeTo;
+                                    var relativeTo3: Entity = hitArea.relativeTo;
+                                    var cx2: Int = relativeTo3.cx;
+                                    var cx3: Float = relativeTo3.cx;
+                                    var xr2: Float = relativeTo3.xr;
+                                    var value2: Float = (cx3 + relativeTo3.xr) * 24.0;
+                                    var relativeTo2: Entity = hitArea.relativeTo;
                                     value = value2 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx: Int;
-                                e1Cx = e2.cx;
-                                var e1Cx2: Float;
-                                e1Cx2 = e2.cx;
-                                var e1Xr: Float;
-                                e1Xr = e2.xr;
-                                var value3: Float;
-                                value3 = (e1Cx2 + e2.xr) * 24.0;
-                                var e1Radius: Float;
-                                e1Radius = e2.radius;
-                                var diff: Float;
-                                diff = value3 - e2.radius;
-                                var widPx2: Float;
-                                widPx2 = hitArea.widPx;
+                                var e1Cx: Int = e2.cx;
+                                var e1Cx2: Float = e2.cx;
+                                var e1Xr: Float = e2.xr;
+                                var value3: Float = (e1Cx2 + e2.xr) * 24.0;
+                                var e1Radius: Float = e2.radius;
+                                var diff: Float = value3 - e2.radius;
+                                var widPx2: Float = hitArea.widPx;
                                 var flag2: Bool;
                                 if (value >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value5: Float;
                                     if (hitArea.relativeTo == null) {
                                         value5 = hitArea.x;
                                     } else {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = hitArea.relativeTo;
-                                        var cx4: Int;
-                                        cx4 = relativeTo4.cx;
-                                        var cx5: Float;
-                                        cx5 = relativeTo4.cx;
-                                        var xr3: Float;
-                                        xr3 = relativeTo4.xr;
-                                        var value6: Float;
-                                        value6 = (cx5 + relativeTo4.xr) * 24.0;
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = hitArea.relativeTo;
+                                        var relativeTo4: Entity = hitArea.relativeTo;
+                                        var cx4: Int = relativeTo4.cx;
+                                        var cx5: Float = relativeTo4.cx;
+                                        var xr3: Float = relativeTo4.xr;
+                                        var value6: Float = (cx5 + relativeTo4.xr) * 24.0;
+                                        var relativeTo5: Entity = hitArea.relativeTo;
                                         value5 = value6 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    var e1Cx3: Int;
-                                    e1Cx3 = e2.cx;
-                                    var e1Cx4: Float;
-                                    e1Cx4 = e2.cx;
-                                    var e1Xr2: Float;
-                                    e1Xr2 = e2.xr;
-                                    var value7: Float;
-                                    value7 = (e1Cx4 + e2.xr) * 24.0;
-                                    var e1Radius2: Float;
-                                    e1Radius2 = e2.radius;
-                                    var value8: Float;
-                                    value8 = value7 + e2.radius;
-                                    var widPx3: Float;
-                                    widPx3 = hitArea.widPx;
+                                    var e1Cx3: Int = e2.cx;
+                                    var e1Cx4: Float = e2.cx;
+                                    var e1Xr2: Float = e2.xr;
+                                    var value7: Float = (e1Cx4 + e2.xr) * 24.0;
+                                    var e1Radius2: Float = e2.radius;
+                                    var value8: Float = value7 + e2.radius;
+                                    var widPx3: Float = hitArea.widPx;
                                     flag2 = value5 < value8 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
@@ -759,56 +711,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value9 = hitArea.y;
                                     } else {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = hitArea.relativeTo;
+                                        var relativeTo6: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo7: Entity;
-                                            relativeTo7 = hitArea.relativeTo;
-                                            var cy2: Int;
-                                            cy2 = relativeTo7.cy;
-                                            var cy3: Float;
-                                            cy3 = relativeTo7.cy;
-                                            var yr2: Float;
-                                            yr2 = relativeTo7.yr;
-                                            var value10: Float;
-                                            value10 = (cy3 + relativeTo7.yr) * 24.0;
-                                            var relativeTo8: Entity;
-                                            relativeTo8 = hitArea.relativeTo;
+                                            var relativeTo7: Entity = hitArea.relativeTo;
+                                            var cy2: Int = relativeTo7.cy;
+                                            var cy3: Float = relativeTo7.cy;
+                                            var yr2: Float = relativeTo7.yr;
+                                            var value10: Float = (cy3 + relativeTo7.yr) * 24.0;
+                                            var relativeTo8: Entity = hitArea.relativeTo;
                                             value9 = value10 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo9: Entity;
-                                            relativeTo9 = hitArea.relativeTo;
-                                            var cy4: Int;
-                                            cy4 = relativeTo9.cy;
-                                            var cy5: Float;
-                                            cy5 = relativeTo9.cy;
-                                            var yr3: Float;
-                                            yr3 = relativeTo9.yr;
-                                            var value11: Float;
-                                            value11 = (cy5 + relativeTo9.yr) * 24.0;
-                                            var hei2: Float;
-                                            hei2 = relativeTo9.hei;
+                                            var relativeTo9: Entity = hitArea.relativeTo;
+                                            var cy4: Int = relativeTo9.cy;
+                                            var cy5: Float = relativeTo9.cy;
+                                            var yr3: Float = relativeTo9.yr;
+                                            var value11: Float = (cy5 + relativeTo9.yr) * 24.0;
+                                            var hei2: Float = relativeTo9.hei;
                                             value9 = value11 - relativeTo9.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy: Int;
-                                    e1Cy = e2.cy;
-                                    var e1Cy2: Float;
-                                    e1Cy2 = e2.cy;
-                                    var e1Yr: Float;
-                                    e1Yr = e2.yr;
-                                    var value12: Float;
-                                    value12 = (e1Cy2 + e2.yr) * 24.0;
-                                    var e1Hei: Float;
-                                    e1Hei = e2.hei;
-                                    var value13: Float;
-                                    value13 = value12 - e2.hei * 0.5;
-                                    var e1Hei2: Float;
-                                    e1Hei2 = e2.hei;
-                                    var value14: Float;
-                                    value14 = value13 - e2.hei * 0.5;
-                                    var widPx4: Float;
-                                    widPx4 = hitArea.widPx;
+                                    var e1Cy: Int = e2.cy;
+                                    var e1Cy2: Float = e2.cy;
+                                    var e1Yr: Float = e2.yr;
+                                    var value12: Float = (e1Cy2 + e2.yr) * 24.0;
+                                    var e1Hei: Float = e2.hei;
+                                    var value13: Float = value12 - e2.hei * 0.5;
+                                    var e1Hei2: Float = e2.hei;
+                                    var value14: Float = value13 - e2.hei * 0.5;
+                                    var widPx4: Float = hitArea.widPx;
                                     flag3 = value9 >= value14 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
@@ -818,56 +748,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value15 = hitArea.y;
                                     } else {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = hitArea.relativeTo;
+                                        var relativeTo10: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo11: Entity;
-                                            relativeTo11 = hitArea.relativeTo;
-                                            var cy6: Int;
-                                            cy6 = relativeTo11.cy;
-                                            var cy7: Float;
-                                            cy7 = relativeTo11.cy;
-                                            var yr4: Float;
-                                            yr4 = relativeTo11.yr;
-                                            var value16: Float;
-                                            value16 = (cy7 + relativeTo11.yr) * 24.0;
-                                            var relativeTo12: Entity;
-                                            relativeTo12 = hitArea.relativeTo;
+                                            var relativeTo11: Entity = hitArea.relativeTo;
+                                            var cy6: Int = relativeTo11.cy;
+                                            var cy7: Float = relativeTo11.cy;
+                                            var yr4: Float = relativeTo11.yr;
+                                            var value16: Float = (cy7 + relativeTo11.yr) * 24.0;
+                                            var relativeTo12: Entity = hitArea.relativeTo;
                                             value15 = value16 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo13: Entity;
-                                            relativeTo13 = hitArea.relativeTo;
-                                            var cy8: Int;
-                                            cy8 = relativeTo13.cy;
-                                            var cy9: Float;
-                                            cy9 = relativeTo13.cy;
-                                            var yr5: Float;
-                                            yr5 = relativeTo13.yr;
-                                            var value17: Float;
-                                            value17 = (cy9 + relativeTo13.yr) * 24.0;
-                                            var hei3: Float;
-                                            hei3 = relativeTo13.hei;
+                                            var relativeTo13: Entity = hitArea.relativeTo;
+                                            var cy8: Int = relativeTo13.cy;
+                                            var cy9: Float = relativeTo13.cy;
+                                            var yr5: Float = relativeTo13.yr;
+                                            var value17: Float = (cy9 + relativeTo13.yr) * 24.0;
+                                            var hei3: Float = relativeTo13.hei;
                                             value15 = value17 - relativeTo13.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy3: Int;
-                                    e1Cy3 = e2.cy;
-                                    var e1Cy4: Float;
-                                    e1Cy4 = e2.cy;
-                                    var e1Yr2: Float;
-                                    e1Yr2 = e2.yr;
-                                    var value18: Float;
-                                    value18 = (e1Cy4 + e2.yr) * 24.0;
-                                    var e1Hei3: Float;
-                                    e1Hei3 = e2.hei;
-                                    var value19: Float;
-                                    value19 = value18 - e2.hei * 0.5;
-                                    var e1Hei4: Float;
-                                    e1Hei4 = e2.hei;
-                                    var value20: Float;
-                                    value20 = value19 + e2.hei * 0.5;
-                                    var widPx5: Float;
-                                    widPx5 = hitArea.widPx;
+                                    var e1Cy3: Int = e2.cy;
+                                    var e1Cy4: Float = e2.cy;
+                                    var e1Yr2: Float = e2.yr;
+                                    var value18: Float = (e1Cy4 + e2.yr) * 24.0;
+                                    var e1Hei3: Float = e2.hei;
+                                    var value19: Float = value18 - e2.hei * 0.5;
+                                    var e1Hei4: Float = e2.hei;
+                                    var value20: Float = value19 + e2.hei * 0.5;
+                                    var widPx5: Float = hitArea.widPx;
                                     flag = value15 < value20 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
@@ -877,68 +785,42 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (hitArea.relativeTo == null) {
                                     value21 = hitArea.x;
                                 } else {
-                                    var relativeTo14: Entity;
-                                    relativeTo14 = hitArea.relativeTo;
-                                    var cx6: Int;
-                                    cx6 = relativeTo14.cx;
-                                    var cx7: Float;
-                                    cx7 = relativeTo14.cx;
-                                    var xr4: Float;
-                                    xr4 = relativeTo14.xr;
-                                    var value22: Float;
-                                    value22 = (cx7 + relativeTo14.xr) * 24.0;
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = hitArea.relativeTo;
+                                    var relativeTo14: Entity = hitArea.relativeTo;
+                                    var cx6: Int = relativeTo14.cx;
+                                    var cx7: Float = relativeTo14.cx;
+                                    var xr4: Float = relativeTo14.xr;
+                                    var value22: Float = (cx7 + relativeTo14.xr) * 24.0;
+                                    var relativeTo15: Entity = hitArea.relativeTo;
                                     value21 = value22 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx5: Int;
-                                e1Cx5 = e2.cx;
-                                var e1Cx6: Float;
-                                e1Cx6 = e2.cx;
-                                var e1Xr3: Float;
-                                e1Xr3 = e2.xr;
-                                var value23: Float;
-                                value23 = (e1Cx6 + e2.xr) * 24.0;
-                                var e1Radius3: Float;
-                                e1Radius3 = e2.radius;
-                                var diff: Float;
-                                diff = value23 - e2.radius;
-                                var widPx6: Float;
-                                widPx6 = hitArea.widPx;
+                                var e1Cx5: Int = e2.cx;
+                                var e1Cx6: Float = e2.cx;
+                                var e1Xr3: Float = e2.xr;
+                                var value23: Float = (e1Cx6 + e2.xr) * 24.0;
+                                var e1Radius3: Float = e2.radius;
+                                var diff: Float = value23 - e2.radius;
+                                var widPx6: Float = hitArea.widPx;
                                 var flag4: Bool;
                                 if (value21 >= diff - hitArea.widPx * 0.5) {
                                     var value25: Float;
                                     if (hitArea.relativeTo == null) {
                                         value25 = hitArea.x;
                                     } else {
-                                        var relativeTo16: Entity;
-                                        relativeTo16 = hitArea.relativeTo;
-                                        var cx8: Int;
-                                        cx8 = relativeTo16.cx;
-                                        var cx9: Float;
-                                        cx9 = relativeTo16.cx;
-                                        var xr5: Float;
-                                        xr5 = relativeTo16.xr;
-                                        var value26: Float;
-                                        value26 = (cx9 + relativeTo16.xr) * 24.0;
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = hitArea.relativeTo;
+                                        var relativeTo16: Entity = hitArea.relativeTo;
+                                        var cx8: Int = relativeTo16.cx;
+                                        var cx9: Float = relativeTo16.cx;
+                                        var xr5: Float = relativeTo16.xr;
+                                        var value26: Float = (cx9 + relativeTo16.xr) * 24.0;
+                                        var relativeTo17: Entity = hitArea.relativeTo;
                                         value25 = value26 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    var e1Cx7: Int;
-                                    e1Cx7 = e2.cx;
-                                    var e1Cx8: Float;
-                                    e1Cx8 = e2.cx;
-                                    var e1Xr4: Float;
-                                    e1Xr4 = e2.xr;
-                                    var value27: Float;
-                                    value27 = (e1Cx8 + e2.xr) * 24.0;
-                                    var e1Radius4: Float;
-                                    e1Radius4 = e2.radius;
-                                    var value28: Float;
-                                    value28 = value27 + e2.radius;
-                                    var widPx7: Float;
-                                    widPx7 = hitArea.widPx;
+                                    var e1Cx7: Int = e2.cx;
+                                    var e1Cx8: Float = e2.cx;
+                                    var e1Xr4: Float = e2.xr;
+                                    var value27: Float = (e1Cx8 + e2.xr) * 24.0;
+                                    var e1Radius4: Float = e2.radius;
+                                    var value28: Float = value27 + e2.radius;
+                                    var widPx7: Float = hitArea.widPx;
                                     flag4 = value25 < value28 + hitArea.widPx * 0.5;
                                 } else {
                                     flag4 = false;
@@ -949,56 +831,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value29 = hitArea.y;
                                     } else {
-                                        var relativeTo18: Entity;
-                                        relativeTo18 = hitArea.relativeTo;
+                                        var relativeTo18: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity;
-                                            relativeTo19 = hitArea.relativeTo;
-                                            var cy10: Int;
-                                            cy10 = relativeTo19.cy;
-                                            var cy11: Float;
-                                            cy11 = relativeTo19.cy;
-                                            var yr6: Float;
-                                            yr6 = relativeTo19.yr;
-                                            var value30: Float;
-                                            value30 = (cy11 + relativeTo19.yr) * 24.0;
-                                            var relativeTo20: Entity;
-                                            relativeTo20 = hitArea.relativeTo;
+                                            var relativeTo19: Entity = hitArea.relativeTo;
+                                            var cy10: Int = relativeTo19.cy;
+                                            var cy11: Float = relativeTo19.cy;
+                                            var yr6: Float = relativeTo19.yr;
+                                            var value30: Float = (cy11 + relativeTo19.yr) * 24.0;
+                                            var relativeTo20: Entity = hitArea.relativeTo;
                                             value29 = value30 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo21: Entity;
-                                            relativeTo21 = hitArea.relativeTo;
-                                            var cy12: Int;
-                                            cy12 = relativeTo21.cy;
-                                            var cy13: Float;
-                                            cy13 = relativeTo21.cy;
-                                            var yr7: Float;
-                                            yr7 = relativeTo21.yr;
-                                            var value31: Float;
-                                            value31 = (cy13 + relativeTo21.yr) * 24.0;
-                                            var hei4: Float;
-                                            hei4 = relativeTo21.hei;
+                                            var relativeTo21: Entity = hitArea.relativeTo;
+                                            var cy12: Int = relativeTo21.cy;
+                                            var cy13: Float = relativeTo21.cy;
+                                            var yr7: Float = relativeTo21.yr;
+                                            var value31: Float = (cy13 + relativeTo21.yr) * 24.0;
+                                            var hei4: Float = relativeTo21.hei;
                                             value29 = value31 - relativeTo21.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy5: Int;
-                                    e1Cy5 = e2.cy;
-                                    var e1Cy6: Float;
-                                    e1Cy6 = e2.cy;
-                                    var e1Yr3: Float;
-                                    e1Yr3 = e2.yr;
-                                    var value32: Float;
-                                    value32 = (e1Cy6 + e2.yr) * 24.0;
-                                    var e1Hei5: Float;
-                                    e1Hei5 = e2.hei;
-                                    var value33: Float;
-                                    value33 = value32 - e2.hei * 0.5;
-                                    var e1Hei6: Float;
-                                    e1Hei6 = e2.hei;
-                                    var value34: Float;
-                                    value34 = value33 - e2.hei * 0.5;
-                                    var heiPx2: Float;
-                                    heiPx2 = hitArea.heiPx;
+                                    var e1Cy5: Int = e2.cy;
+                                    var e1Cy6: Float = e2.cy;
+                                    var e1Yr3: Float = e2.yr;
+                                    var value32: Float = (e1Cy6 + e2.yr) * 24.0;
+                                    var e1Hei5: Float = e2.hei;
+                                    var value33: Float = value32 - e2.hei * 0.5;
+                                    var e1Hei6: Float = e2.hei;
+                                    var value34: Float = value33 - e2.hei * 0.5;
+                                    var heiPx2: Float = hitArea.heiPx;
                                     flag5 = value29 >= value34 - hitArea.heiPx * 0.5;
                                 } else {
                                     flag5 = false;
@@ -1008,56 +868,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value35 = hitArea.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = hitArea.relativeTo;
+                                        var relativeTo22: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo23: Entity;
-                                            relativeTo23 = hitArea.relativeTo;
-                                            var cy14: Int;
-                                            cy14 = relativeTo23.cy;
-                                            var cy15: Float;
-                                            cy15 = relativeTo23.cy;
-                                            var yr8: Float;
-                                            yr8 = relativeTo23.yr;
-                                            var value36: Float;
-                                            value36 = (cy15 + relativeTo23.yr) * 24.0;
-                                            var relativeTo24: Entity;
-                                            relativeTo24 = hitArea.relativeTo;
+                                            var relativeTo23: Entity = hitArea.relativeTo;
+                                            var cy14: Int = relativeTo23.cy;
+                                            var cy15: Float = relativeTo23.cy;
+                                            var yr8: Float = relativeTo23.yr;
+                                            var value36: Float = (cy15 + relativeTo23.yr) * 24.0;
+                                            var relativeTo24: Entity = hitArea.relativeTo;
                                             value35 = value36 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo25: Entity;
-                                            relativeTo25 = hitArea.relativeTo;
-                                            var cy16: Int;
-                                            cy16 = relativeTo25.cy;
-                                            var cy17: Float;
-                                            cy17 = relativeTo25.cy;
-                                            var yr9: Float;
-                                            yr9 = relativeTo25.yr;
-                                            var value37: Float;
-                                            value37 = (cy17 + relativeTo25.yr) * 24.0;
-                                            var hei5: Float;
-                                            hei5 = relativeTo25.hei;
+                                            var relativeTo25: Entity = hitArea.relativeTo;
+                                            var cy16: Int = relativeTo25.cy;
+                                            var cy17: Float = relativeTo25.cy;
+                                            var yr9: Float = relativeTo25.yr;
+                                            var value37: Float = (cy17 + relativeTo25.yr) * 24.0;
+                                            var hei5: Float = relativeTo25.hei;
                                             value35 = value37 - relativeTo25.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy7: Int;
-                                    e1Cy7 = e2.cy;
-                                    var e1Cy8: Float;
-                                    e1Cy8 = e2.cy;
-                                    var e1Yr4: Float;
-                                    e1Yr4 = e2.yr;
-                                    var value38: Float;
-                                    value38 = (e1Cy8 + e2.yr) * 24.0;
-                                    var e1Hei7: Float;
-                                    e1Hei7 = e2.hei;
-                                    var value39: Float;
-                                    value39 = value38 - e2.hei * 0.5;
-                                    var e1Hei8: Float;
-                                    e1Hei8 = e2.hei;
-                                    var value40: Float;
-                                    value40 = value39 + e2.hei * 0.5;
-                                    var heiPx3: Float;
-                                    heiPx3 = hitArea.heiPx;
+                                    var e1Cy7: Int = e2.cy;
+                                    var e1Cy8: Float = e2.cy;
+                                    var e1Yr4: Float = e2.yr;
+                                    var value38: Float = (e1Cy8 + e2.yr) * 24.0;
+                                    var e1Hei7: Float = e2.hei;
+                                    var value39: Float = value38 - e2.hei * 0.5;
+                                    var e1Hei8: Float = e2.hei;
+                                    var value40: Float = value39 + e2.hei * 0.5;
+                                    var heiPx3: Float = hitArea.heiPx;
                                     flag = value35 < value40 + hitArea.heiPx * 0.5;
                                 } else {
                                     flag = false;
@@ -1069,158 +907,96 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (hitArea.relativeTo == null) {
                                     value41 = hitArea.x;
                                 } else {
-                                    var relativeTo26: Entity;
-                                    relativeTo26 = hitArea.relativeTo;
-                                    var cx10: Int;
-                                    cx10 = relativeTo26.cx;
-                                    var cx11: Float;
-                                    cx11 = relativeTo26.cx;
-                                    var xr6: Float;
-                                    xr6 = relativeTo26.xr;
-                                    var value42: Float;
-                                    value42 = cx11 + relativeTo26.xr;
-                                    var relativeTo27: Entity;
-                                    relativeTo27 = hitArea.relativeTo;
+                                    var relativeTo26: Entity = hitArea.relativeTo;
+                                    var cx10: Int = relativeTo26.cx;
+                                    var cx11: Float = relativeTo26.cx;
+                                    var xr6: Float = relativeTo26.xr;
+                                    var value42: Float = cx11 + relativeTo26.xr;
+                                    var relativeTo27: Entity = hitArea.relativeTo;
                                     value41 = value42 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var value43: Float;
                                 if (hitArea.relativeTo == null) {
                                     value43 = hitArea.y;
                                 } else {
-                                    var relativeTo28: Entity;
-                                    relativeTo28 = hitArea.relativeTo;
+                                    var relativeTo28: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo29: Entity;
-                                        relativeTo29 = hitArea.relativeTo;
-                                        var cy18: Int;
-                                        cy18 = relativeTo29.cy;
-                                        var cy19: Float;
-                                        cy19 = relativeTo29.cy;
-                                        var yr10: Float;
-                                        yr10 = relativeTo29.yr;
-                                        var value44: Float;
-                                        value44 = cy19 + relativeTo29.yr;
-                                        var relativeTo30: Entity;
-                                        relativeTo30 = hitArea.relativeTo;
+                                        var relativeTo29: Entity = hitArea.relativeTo;
+                                        var cy18: Int = relativeTo29.cy;
+                                        var cy19: Float = relativeTo29.cy;
+                                        var yr10: Float = relativeTo29.yr;
+                                        var value44: Float = cy19 + relativeTo29.yr;
+                                        var relativeTo30: Entity = hitArea.relativeTo;
                                         value43 = value44 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo31: Entity;
-                                        relativeTo31 = hitArea.relativeTo;
-                                        var cy20: Int;
-                                        cy20 = relativeTo31.cy;
-                                        var cy21: Float;
-                                        cy21 = relativeTo31.cy;
-                                        var yr11: Float;
-                                        yr11 = relativeTo31.yr;
-                                        var value45: Float;
-                                        value45 = cy21 + relativeTo31.yr;
-                                        var hei6: Float;
-                                        hei6 = relativeTo31.hei;
+                                        var relativeTo31: Entity = hitArea.relativeTo;
+                                        var cy20: Int = relativeTo31.cy;
+                                        var cy21: Float = relativeTo31.cy;
+                                        var yr11: Float = relativeTo31.yr;
+                                        var value45: Float = cy21 + relativeTo31.yr;
+                                        var hei6: Float = relativeTo31.hei;
                                         value43 = value45 * 24.0 - relativeTo31.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cx9: Int;
-                                e1Cx9 = e2.cx;
-                                var e1Cx10: Float;
-                                e1Cx10 = e2.cx;
-                                var e1Xr5: Float;
-                                e1Xr5 = e2.xr;
-                                var value46: Float;
-                                value46 = (e1Cx10 + e2.xr) * 24.0;
-                                var e1Cy9: Int;
-                                e1Cy9 = e2.cy;
-                                var e1Cy10: Float;
-                                e1Cy10 = e2.cy;
-                                var e1Yr5: Float;
-                                e1Yr5 = e2.yr;
-                                var value47: Float;
-                                value47 = (e1Cy10 + e2.yr) * 24.0;
-                                var e1Hei9: Float;
-                                e1Hei9 = e2.hei;
-                                var value48: Float;
-                                value48 = value47 - e2.hei * 0.5;
-                                var widPx8: Float;
-                                widPx8 = hitArea.widPx;
-                                var value49: Float;
-                                value49 = hitArea.widPx / 24.0 * 24.0 * 0.5;
-                                var e1Radius5: Float;
-                                e1Radius5 = e2.radius;
-                                var value50: Float;
-                                value50 = value49 + e2.radius;
-                                var widPx9: Float;
-                                widPx9 = hitArea.widPx;
-                                var wid: Float;
-                                wid = hitArea.widPx / 24.0;
-                                var e1Radius6: Float;
-                                e1Radius6 = e2.radius;
+                                var e1Cx9: Int = e2.cx;
+                                var e1Cx10: Float = e2.cx;
+                                var e1Xr5: Float = e2.xr;
+                                var value46: Float = (e1Cx10 + e2.xr) * 24.0;
+                                var e1Cy9: Int = e2.cy;
+                                var e1Cy10: Float = e2.cy;
+                                var e1Yr5: Float = e2.yr;
+                                var value47: Float = (e1Cy10 + e2.yr) * 24.0;
+                                var e1Hei9: Float = e2.hei;
+                                var value48: Float = value47 - e2.hei * 0.5;
+                                var widPx8: Float = hitArea.widPx;
+                                var value49: Float = hitArea.widPx / 24.0 * 24.0 * 0.5;
+                                var e1Radius5: Float = e2.radius;
+                                var value50: Float = value49 + e2.radius;
+                                var widPx9: Float = hitArea.widPx;
+                                var wid: Float = hitArea.widPx / 24.0;
+                                var e1Radius6: Float = e2.radius;
                                 flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (hitArea.relativeTo == null) {
                                     value52 = hitArea.x;
                                 } else {
-                                    var relativeTo32: Entity;
-                                    relativeTo32 = hitArea.relativeTo;
-                                    var cx12: Int;
-                                    cx12 = relativeTo32.cx;
-                                    var cx13: Float;
-                                    cx13 = relativeTo32.cx;
-                                    var xr7: Float;
-                                    xr7 = relativeTo32.xr;
-                                    var value53: Float;
-                                    value53 = cx13 + relativeTo32.xr;
-                                    var relativeTo33: Entity;
-                                    relativeTo33 = hitArea.relativeTo;
+                                    var relativeTo32: Entity = hitArea.relativeTo;
+                                    var cx12: Int = relativeTo32.cx;
+                                    var cx13: Float = relativeTo32.cx;
+                                    var xr7: Float = relativeTo32.xr;
+                                    var value53: Float = cx13 + relativeTo32.xr;
+                                    var relativeTo33: Entity = hitArea.relativeTo;
                                     value52 = value53 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx11: Int;
-                                e1Cx11 = e2.cx;
-                                var e1Cx12: Float;
-                                e1Cx12 = e2.cx;
-                                var e1Xr6: Float;
-                                e1Xr6 = e2.xr;
-                                var value54: Float;
-                                value54 = (e1Cx12 + e2.xr) * 24.0;
-                                var widPx10: Float;
-                                widPx10 = hitArea.widPx;
-                                var value55: Float;
-                                value55 = value52 - hitArea.widPx * 0.5;
-                                var e1Radius7: Float;
-                                e1Radius7 = e2.radius;
+                                var e1Cx11: Int = e2.cx;
+                                var e1Cx12: Float = e2.cx;
+                                var e1Xr6: Float = e2.xr;
+                                var value54: Float = (e1Cx12 + e2.xr) * 24.0;
+                                var widPx10: Float = hitArea.widPx;
+                                var value55: Float = value52 - hitArea.widPx * 0.5;
+                                var e1Radius7: Float = e2.radius;
                                 var flag6: Bool;
                                 if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (hitArea.relativeTo == null) {
                                         value56 = hitArea.x;
                                     } else {
-                                        var relativeTo34: Entity;
-                                        relativeTo34 = hitArea.relativeTo;
-                                        var cx14: Int;
-                                        cx14 = relativeTo34.cx;
-                                        var cx15: Float;
-                                        cx15 = relativeTo34.cx;
-                                        var xr8: Float;
-                                        xr8 = relativeTo34.xr;
-                                        var value57: Float;
-                                        value57 = cx15 + relativeTo34.xr;
-                                        var relativeTo35: Entity;
-                                        relativeTo35 = hitArea.relativeTo;
+                                        var relativeTo34: Entity = hitArea.relativeTo;
+                                        var cx14: Int = relativeTo34.cx;
+                                        var cx15: Float = relativeTo34.cx;
+                                        var xr8: Float = relativeTo34.xr;
+                                        var value57: Float = cx15 + relativeTo34.xr;
+                                        var relativeTo35: Entity = hitArea.relativeTo;
                                         value56 = value57 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    var e1Cx13: Int;
-                                    e1Cx13 = e2.cx;
-                                    var e1Cx14: Float;
-                                    e1Cx14 = e2.cx;
-                                    var e1Xr7: Float;
-                                    e1Xr7 = e2.xr;
-                                    var value58: Float;
-                                    value58 = e1Cx14 + e2.xr;
-                                    var widPx11: Float;
-                                    widPx11 = hitArea.widPx;
-                                    var value59: Float;
-                                    value59 = value56 + hitArea.widPx * 0.5;
-                                    var e1Radius8: Float;
-                                    e1Radius8 = e2.radius;
+                                    var e1Cx13: Int = e2.cx;
+                                    var e1Cx14: Float = e2.cx;
+                                    var e1Xr7: Float = e2.xr;
+                                    var value58: Float = e1Cx14 + e2.xr;
+                                    var widPx11: Float = hitArea.widPx;
+                                    var value59: Float = value56 + hitArea.widPx * 0.5;
+                                    var e1Radius8: Float = e2.radius;
                                     flag6 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
@@ -1231,56 +1007,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value60 = hitArea.y;
                                     } else {
-                                        var relativeTo36: Entity;
-                                        relativeTo36 = hitArea.relativeTo;
+                                        var relativeTo36: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo37: Entity;
-                                            relativeTo37 = hitArea.relativeTo;
-                                            var cy22: Int;
-                                            cy22 = relativeTo37.cy;
-                                            var cy23: Float;
-                                            cy23 = relativeTo37.cy;
-                                            var yr12: Float;
-                                            yr12 = relativeTo37.yr;
-                                            var value61: Float;
-                                            value61 = cy23 + relativeTo37.yr;
-                                            var relativeTo38: Entity;
-                                            relativeTo38 = hitArea.relativeTo;
+                                            var relativeTo37: Entity = hitArea.relativeTo;
+                                            var cy22: Int = relativeTo37.cy;
+                                            var cy23: Float = relativeTo37.cy;
+                                            var yr12: Float = relativeTo37.yr;
+                                            var value61: Float = cy23 + relativeTo37.yr;
+                                            var relativeTo38: Entity = hitArea.relativeTo;
                                             value60 = value61 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo39: Entity;
-                                            relativeTo39 = hitArea.relativeTo;
-                                            var cy24: Int;
-                                            cy24 = relativeTo39.cy;
-                                            var cy25: Float;
-                                            cy25 = relativeTo39.cy;
-                                            var yr13: Float;
-                                            yr13 = relativeTo39.yr;
-                                            var value62: Float;
-                                            value62 = cy25 + relativeTo39.yr;
-                                            var hei7: Float;
-                                            hei7 = relativeTo39.hei;
+                                            var relativeTo39: Entity = hitArea.relativeTo;
+                                            var cy24: Int = relativeTo39.cy;
+                                            var cy25: Float = relativeTo39.cy;
+                                            var yr13: Float = relativeTo39.yr;
+                                            var value62: Float = cy25 + relativeTo39.yr;
+                                            var hei7: Float = relativeTo39.hei;
                                             value60 = value62 * 24.0 - relativeTo39.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy11: Int;
-                                    e1Cy11 = e2.cy;
-                                    var e1Cy12: Float;
-                                    e1Cy12 = e2.cy;
-                                    var e1Yr6: Float;
-                                    e1Yr6 = e2.yr;
-                                    var value63: Float;
-                                    value63 = (e1Cy12 + e2.yr) * 24.0;
-                                    var e1Hei10: Float;
-                                    e1Hei10 = e2.hei;
-                                    var value64: Float;
-                                    value64 = value63 - e2.hei * 0.5;
-                                    var heiPx4: Float;
-                                    heiPx4 = hitArea.heiPx;
-                                    var value65: Float;
-                                    value65 = value60 - hitArea.heiPx * 0.5;
-                                    var e1Radius9: Float;
-                                    e1Radius9 = e2.radius;
+                                    var e1Cy11: Int = e2.cy;
+                                    var e1Cy12: Float = e2.cy;
+                                    var e1Yr6: Float = e2.yr;
+                                    var value63: Float = (e1Cy12 + e2.yr) * 24.0;
+                                    var e1Hei10: Float = e2.hei;
+                                    var value64: Float = value63 - e2.hei * 0.5;
+                                    var heiPx4: Float = hitArea.heiPx;
+                                    var value65: Float = value60 - hitArea.heiPx * 0.5;
+                                    var e1Radius9: Float = e2.radius;
                                     flag7 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
@@ -1290,56 +1044,34 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (hitArea.relativeTo == null) {
                                         value66 = hitArea.y;
                                     } else {
-                                        var relativeTo40: Entity;
-                                        relativeTo40 = hitArea.relativeTo;
+                                        var relativeTo40: Entity = hitArea.relativeTo;
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo41: Entity;
-                                            relativeTo41 = hitArea.relativeTo;
-                                            var cy26: Int;
-                                            cy26 = relativeTo41.cy;
-                                            var cy27: Float;
-                                            cy27 = relativeTo41.cy;
-                                            var yr14: Float;
-                                            yr14 = relativeTo41.yr;
-                                            var value67: Float;
-                                            value67 = cy27 + relativeTo41.yr;
-                                            var relativeTo42: Entity;
-                                            relativeTo42 = hitArea.relativeTo;
+                                            var relativeTo41: Entity = hitArea.relativeTo;
+                                            var cy26: Int = relativeTo41.cy;
+                                            var cy27: Float = relativeTo41.cy;
+                                            var yr14: Float = relativeTo41.yr;
+                                            var value67: Float = cy27 + relativeTo41.yr;
+                                            var relativeTo42: Entity = hitArea.relativeTo;
                                             value66 = value67 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo43: Entity;
-                                            relativeTo43 = hitArea.relativeTo;
-                                            var cy28: Int;
-                                            cy28 = relativeTo43.cy;
-                                            var cy29: Float;
-                                            cy29 = relativeTo43.cy;
-                                            var yr15: Float;
-                                            yr15 = relativeTo43.yr;
-                                            var value68: Float;
-                                            value68 = cy29 + relativeTo43.yr;
-                                            var hei8: Float;
-                                            hei8 = relativeTo43.hei;
+                                            var relativeTo43: Entity = hitArea.relativeTo;
+                                            var cy28: Int = relativeTo43.cy;
+                                            var cy29: Float = relativeTo43.cy;
+                                            var yr15: Float = relativeTo43.yr;
+                                            var value68: Float = cy29 + relativeTo43.yr;
+                                            var hei8: Float = relativeTo43.hei;
                                             value66 = value68 * 24.0 - relativeTo43.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    var e1Cy13: Int;
-                                    e1Cy13 = e2.cy;
-                                    var e1Cy14: Float;
-                                    e1Cy14 = e2.cy;
-                                    var e1Yr7: Float;
-                                    e1Yr7 = e2.yr;
-                                    var value69: Float;
-                                    value69 = (e1Cy14 + e2.yr) * 24.0;
-                                    var e1Hei11: Float;
-                                    e1Hei11 = e2.hei;
-                                    var value70: Float;
-                                    value70 = value69 - e2.hei * 0.5;
-                                    var heiPx5: Float;
-                                    heiPx5 = hitArea.heiPx;
-                                    var value71: Float;
-                                    value71 = value66 + hitArea.heiPx * 0.5;
-                                    var e1Radius10: Float;
-                                    e1Radius10 = e2.radius;
+                                    var e1Cy13: Int = e2.cy;
+                                    var e1Cy14: Float = e2.cy;
+                                    var e1Yr7: Float = e2.yr;
+                                    var value69: Float = (e1Cy14 + e2.yr) * 24.0;
+                                    var e1Hei11: Float = e2.hei;
+                                    var value70: Float = value69 - e2.hei * 0.5;
+                                    var heiPx5: Float = hitArea.heiPx;
+                                    var value71: Float = value66 + hitArea.heiPx * 0.5;
+                                    var e1Radius10: Float = e2.radius;
                                     flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
@@ -1354,85 +1086,53 @@ class ThunderShield extends tool.weap.BaseShield {
                 }
                 var flag8: Bool;
                 if (flag && !e2.cd.has("holdShieldHit")) {
-                    var owner5: en.Hero;
-                    owner5 = this.owner;
-                    var is2: Bool;
-                    is2 = Std.is(e2, en.inter.Door);
+                    var owner5: en.Hero = this.owner;
+                    var is2: Bool = Std.is(e2, en.inter.Door);
                     var flag10: Bool;
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag10 = false;
                     } else {
                         var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                        var e1Cx15: Int;
-                        e1Cx15 = e2.cx;
-                        var e1Cy15: Int;
-                        e1Cy15 = e2.cy;
+                        var e1Cx15: Int = e2.cx;
+                        var e1Cy15: Int = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
-                            var wid2: Int;
-                            wid2 = levelMap.wid;
+                            var wid2: Int = levelMap.wid;
                             flag10 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                         } else {
                             flag10 = true;
                         }
                     }
                     if (flag10) {
-                        var e1Cx16: Int;
-                        e1Cx16 = e2.cx;
-                        var leftECx: Int;
-                        leftECx = e2.cx - 1;
-                        var e1Cy16: Int;
-                        e1Cy16 = e2.cy;
+                        var e1Cx16: Int = e2.cx;
+                        var leftECx: Int = e2.cx - 1;
+                        var e1Cy16: Int = e2.cy;
                         flag8 = owner5.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner5.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
-                        var cx16: Int;
-                        cx16 = owner5.cx;
-                        var cx17: Float;
-                        cx17 = owner5.cx;
-                        var xr9: Float;
-                        xr9 = owner5.xr;
-                        var cx: Int;
-                        cx = Std.int((cx17 + owner5.xr) * 24.0 / 24.0);
-                        var cy30: Int;
-                        cy30 = owner5.cy;
-                        var cy31: Float;
-                        cy31 = owner5.cy;
-                        var yr16: Float;
-                        yr16 = owner5.yr;
-                        var value72: Float;
-                        value72 = (cy31 + owner5.yr) * 24.0;
-                        var hei9: Float;
-                        hei9 = owner5.hei;
-                        var n5: Int;
-                        n5 = Std.int((value72 - owner5.hei * 0.5) / 24.0);
-                        var e1Cx17: Int;
-                        e1Cx17 = e2.cx;
-                        var e1Cx18: Float;
-                        e1Cx18 = e2.cx;
-                        var e1Xr8: Float;
-                        e1Xr8 = e2.xr;
-                        var cx2: Int;
-                        cx2 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
-                        var e1Cy17: Int;
-                        e1Cy17 = e2.cy;
-                        var e1Cy18: Float;
-                        e1Cy18 = e2.cy;
-                        var e1Yr8: Float;
-                        e1Yr8 = e2.yr;
-                        var value73: Float;
-                        value73 = (e1Cy18 + e2.yr) * 24.0;
-                        var e1Hei12: Float;
-                        e1Hei12 = e2.hei;
-                        var n7: Int;
-                        n7 = Std.int((value73 - e2.hei * 0.5) / 24.0);
+                        var cx16: Int = owner5.cx;
+                        var cx17: Float = owner5.cx;
+                        var xr9: Float = owner5.xr;
+                        var cx: Int = Std.int((cx17 + owner5.xr) * 24.0 / 24.0);
+                        var cy30: Int = owner5.cy;
+                        var cy31: Float = owner5.cy;
+                        var yr16: Float = owner5.yr;
+                        var value72: Float = (cy31 + owner5.yr) * 24.0;
+                        var hei9: Float = owner5.hei;
+                        var n5: Int = Std.int((value72 - owner5.hei * 0.5) / 24.0);
+                        var e1Cx17: Int = e2.cx;
+                        var e1Cx18: Float = e2.cx;
+                        var e1Xr8: Float = e2.xr;
+                        var cx2: Int = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
+                        var e1Cy17: Int = e2.cy;
+                        var e1Cy18: Float = e2.cy;
+                        var e1Yr8: Float = e2.yr;
+                        var value73: Float = (e1Cy18 + e2.yr) * 24.0;
+                        var e1Hei12: Float = e2.hei;
+                        var n7: Int = Std.int((value73 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var n8: Int;
-                            n8 = cx;
-                            var n: Int;
-                            n = n5;
-                            var n2: Int;
-                            n2 = cx2;
-                            var n9: Int;
-                            n9 = n7;
+                            var n8: Int = cx;
+                            var n: Int = n5;
+                            var n2: Int = cx2;
+                            var n9: Int = n7;
                             var levelMap3: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var levelMap2: LevelMap;
                             var collisions: Array<Int>;
@@ -1443,15 +1143,13 @@ class ThunderShield extends tool.weap.BaseShield {
                             if (cx >= 0 && cx < levelMap3.wid && n5 >= 0 && n5 < levelMap3.hei) {
                                 var flag14: Bool;
                                 if (cx >= 0 && cx < levelMap3.wid && n5 >= 0 && n5 < levelMap3.hei) {
-                                    var wid3: Int;
-                                    wid3 = levelMap3.wid;
+                                    var wid3: Int = levelMap3.wid;
                                     flag14 = levelMap3.collisions[cx + n5 * levelMap3.wid] & 1 != 0;
                                 } else {
                                     flag14 = true;
                                 }
                                 if (flag14) {
-                                    var wid5: Int;
-                                    wid5 = levelMap3.wid;
+                                    var wid5: Int = levelMap3.wid;
                                     if (levelMap3.collisions[cx + n5 * levelMap3.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner5._level == null) {
@@ -1464,15 +1162,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 wid = levelMap2.wid;
                                                 n11 = cx + n5 * wid;
                                                 collision = collisions[n11];
-                                                if (collision & 8 != 0) {
-                                                    if (levelMap2.hasColl(cx, n5 + 1)) {
-                                                        flag9 = cx >= 0 && cx < levelMap2.wid && n5 - 1 >= 0 && n5 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n5 - 1) * levelMap2.wid] & 512 != 0;
-                                                    } else {
-                                                        flag9 = true;
-                                                    }
-                                                } else {
-                                                    flag9 = false;
-                                                }
+                                                flag9 = collision & 8 != 0
+                                                    && (!levelMap2.hasColl(cx, n5 + 1) || cx >= 0 && cx < levelMap2.wid && n5 - 1 >= 0 && n5 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n5 - 1) * levelMap2.wid] & 512 != 0);
                                             } else {
                                                 flag9 = false;
                                             }
@@ -1497,15 +1188,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                         wid = levelMap2.wid;
                                         n11 = cx + n5 * wid;
                                         collision = collisions[n11];
-                                        if (collision & 8 != 0) {
-                                            if (levelMap2.hasColl(cx, n5 + 1)) {
-                                                flag9 = cx >= 0 && cx < levelMap2.wid && n5 - 1 >= 0 && n5 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n5 - 1) * levelMap2.wid] & 512 != 0;
-                                            } else {
-                                                flag9 = true;
-                                            }
-                                        } else {
-                                            flag9 = false;
-                                        }
+                                        flag9 = collision & 8 != 0
+                                            && (!levelMap2.hasColl(cx, n5 + 1) || cx >= 0 && cx < levelMap2.wid && n5 - 1 >= 0 && n5 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n5 - 1) * levelMap2.wid] & 512 != 0);
                                     } else {
                                         flag9 = false;
                                     }
@@ -1516,20 +1200,16 @@ class ThunderShield extends tool.weap.BaseShield {
                             var flag11: Bool;
                             if (!flag9) {
                                 var levelMap4: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                                var pickLimit2: Int;
-                                pickLimit2 = cast(pickLimit, Int);
-                                var wid6: Int;
-                                wid6 = levelMap4.wid;
-                                var cellIdx: Int;
-                                cellIdx = cx + n5 * levelMap4.wid;
+                                var pickLimit2: Int = cast(pickLimit, Int);
+                                var wid6: Int = levelMap4.wid;
+                                var cellIdx: Int = cx + n5 * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
                                     flag11 = false;
                                 } else {
-                                    var fastSpots2: Array<SpotFlags>;
-                                    fastSpots2 = cast levelMap4.fastSpots;
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag11 = true; } else { flag11 = false; }
+                                    var fastSpots2: Array<SpotFlags> = cast levelMap4.fastSpots;
+                                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                    flag11 = fastSpot != null
+                                        && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                                 }
                             } else {
                                 flag11 = true;
@@ -1546,15 +1226,13 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (cx2 >= 0 && cx2 < levelMap5.wid && n7 >= 0 && n7 < levelMap5.hei) {
                                     var flag17: Bool;
                                     if (cx2 >= 0 && cx2 < levelMap5.wid && n7 >= 0 && n7 < levelMap5.hei) {
-                                        var wid7: Int;
-                                        wid7 = levelMap5.wid;
+                                        var wid7: Int = levelMap5.wid;
                                         flag17 = levelMap5.collisions[cx2 + n7 * levelMap5.wid] & 1 != 0;
                                     } else {
                                         flag17 = true;
                                     }
                                     if (flag17) {
-                                        var wid8: Int;
-                                        wid8 = levelMap5.wid;
+                                        var wid8: Int = levelMap5.wid;
                                         if (levelMap5.collisions[cx2 + n7 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner5._level == null) {
@@ -1567,15 +1245,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     wid16 = levelMap6.wid;
                                                     n13 = cx2 + n7 * wid16;
                                                     collision2 = collisions2[n13];
-                                                    if (collision2 & 8 != 0) {
-                                                        if (levelMap6.hasColl(cx2, n7 + 1)) {
-                                                            flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n7 - 1 >= 0 && n7 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n7 - 1) * levelMap6.wid] & 512 != 0;
-                                                        } else {
-                                                            flag12 = true;
-                                                        }
-                                                    } else {
-                                                        flag12 = false;
-                                                    }
+                                                    flag12 = collision2 & 8 != 0
+                                                        && (!levelMap6.hasColl(cx2, n7 + 1) || cx2 >= 0 && cx2 < levelMap6.wid && n7 - 1 >= 0 && n7 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n7 - 1) * levelMap6.wid] & 512 != 0);
                                                 } else {
                                                     flag12 = false;
                                                 }
@@ -1600,15 +1271,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                             wid16 = levelMap6.wid;
                                             n13 = cx2 + n7 * wid16;
                                             collision2 = collisions2[n13];
-                                            if (collision2 & 8 != 0) {
-                                                if (levelMap6.hasColl(cx2, n7 + 1)) {
-                                                    flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n7 - 1 >= 0 && n7 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n7 - 1) * levelMap6.wid] & 512 != 0;
-                                                } else {
-                                                    flag12 = true;
-                                                }
-                                            } else {
-                                                flag12 = false;
-                                            }
+                                            flag12 = collision2 & 8 != 0
+                                                && (!levelMap6.hasColl(cx2, n7 + 1) || cx2 >= 0 && cx2 < levelMap6.wid && n7 - 1 >= 0 && n7 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n7 - 1) * levelMap6.wid] & 512 != 0);
                                         } else {
                                             flag12 = false;
                                         }
@@ -1619,20 +1283,16 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var flag13: Bool;
                                 if (!flag12) {
                                     var levelMap7: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                                    var pickLimit3: Int;
-                                    pickLimit3 = cast(pickLimit, Int);
-                                    var wid9: Int;
-                                    wid9 = levelMap7.wid;
-                                    var cellIdx: Int;
-                                    cellIdx = cx2 + n7 * levelMap7.wid;
+                                    var pickLimit3: Int = cast(pickLimit, Int);
+                                    var wid9: Int = levelMap7.wid;
+                                    var cellIdx: Int = cx2 + n7 * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag13 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast levelMap7.fastSpots;
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag13 = true; } else { flag13 = false; }
+                                        var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                        flag13 = fastSpot2 != null
+                                            && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                     }
                                 } else {
                                     flag13 = true;
@@ -1644,16 +1304,11 @@ class ThunderShield extends tool.weap.BaseShield {
                             if (flag15) {
                                 flag8 = false;
                             } else {
-                                var diff: Int;
-                                diff = n7 - n5;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag19: Bool;
-                                flag19 = absDiff > absDx;
+                                var diff: Int = n7 - n5;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag19: Bool = absDiff > absDx;
                                 if (flag19) {
                                     n8 = n5;
                                     n = cx;
@@ -1661,33 +1316,24 @@ class ThunderShield extends tool.weap.BaseShield {
                                     n9 = cx2;
                                 }
                                 if (n2 < n8) {
-                                    var n19: Int;
-                                    n19 = n8;
+                                    var n19: Int = n8;
                                     n8 = n2;
                                     n2 = n19;
-                                    var n20: Int;
-                                    n20 = n;
+                                    var n20: Int = n;
                                     n = n9;
                                     n9 = n20;
                                 }
-                                var diff2: Int;
-                                diff2 = n2 - n8;
-                                var diff3: Int;
-                                diff3 = n9 - n;
+                                var diff2: Int = n2 - n8;
+                                var diff3: Int = n9 - n;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n25: Int;
-                                n25 = Math.floor(diff2 / 2.0);
-                                var n10: Int;
-                                n10 = n;
-                                var n26: Int;
-                                n26 = (n < n9 ? 1 : -1);
-                                var flag20: Bool;
-                                flag20 = true;
+                                var n25: Int = Math.floor(diff2 / 2.0);
+                                var n10: Int = n;
+                                var n26: Int = (n < n9 ? 1 : -1);
+                                var flag20: Bool = true;
                                 if (flag19) {
-                                    var n27: Int;
-                                    n27 = n2 + 1;
+                                    var n27: Int = n2 + 1;
                                     for (i in n8...n27) {
                                         var levelMap8: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var levelMap9: LevelMap;
@@ -1699,15 +1345,13 @@ class ThunderShield extends tool.weap.BaseShield {
                                         if (n10 >= 0 && n10 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                             var flag21: Bool;
                                             if (n10 >= 0 && n10 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                                var wid4: Int;
-                                                wid4 = levelMap8.wid;
+                                                var wid4: Int = levelMap8.wid;
                                                 flag21 = levelMap8.collisions[n10 + i * levelMap8.wid] & 1 != 0;
                                             } else {
                                                 flag21 = true;
                                             }
                                             if (flag21) {
-                                                var wid10: Int;
-                                                wid10 = levelMap8.wid;
+                                                var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n10 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner5._level == null) {
@@ -1720,15 +1364,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                             wid17 = levelMap9.wid;
                                                             n28 = n10 + i * wid17;
                                                             collision3 = collisions3[n28];
-                                                            if (collision3 & 8 != 0) {
-                                                                if (levelMap9.hasColl(n10, i + 1)) {
-                                                                    flag18 = n10 >= 0 && n10 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n10 + (i - 1) * levelMap9.wid] & 512 != 0;
-                                                                } else {
-                                                                    flag18 = true;
-                                                                }
-                                                            } else {
-                                                                flag18 = false;
-                                                            }
+                                                            flag18 = collision3 & 8 != 0
+                                                                && (!levelMap9.hasColl(n10, i + 1) || n10 >= 0 && n10 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n10 + (i - 1) * levelMap9.wid] & 512 != 0);
                                                         } else {
                                                             flag18 = false;
                                                         }
@@ -1753,15 +1390,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     wid17 = levelMap9.wid;
                                                     n28 = n10 + i * wid17;
                                                     collision3 = collisions3[n28];
-                                                    if (collision3 & 8 != 0) {
-                                                        if (levelMap9.hasColl(n10, i + 1)) {
-                                                            flag18 = n10 >= 0 && n10 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n10 + (i - 1) * levelMap9.wid] & 512 != 0;
-                                                        } else {
-                                                            flag18 = true;
-                                                        }
-                                                    } else {
-                                                        flag18 = false;
-                                                    }
+                                                    flag18 = collision3 & 8 != 0
+                                                        && (!levelMap9.hasColl(n10, i + 1) || n10 >= 0 && n10 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n10 + (i - 1) * levelMap9.wid] & 512 != 0);
                                                 } else {
                                                     flag18 = false;
                                                 }
@@ -1772,20 +1402,16 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var flag16: Bool;
                                         if (!flag18) {
                                             var levelMap10: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                                            var pickLimit4: Int;
-                                            pickLimit4 = cast(pickLimit, Int);
-                                            var wid11: Int;
-                                            wid11 = levelMap10.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = n10 + i * levelMap10.wid;
+                                            var pickLimit4: Int = cast(pickLimit, Int);
+                                            var wid11: Int = levelMap10.wid;
+                                            var cellIdx: Int = n10 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag16 = false;
                                             } else {
-                                                var fastSpots4: Array<SpotFlags>;
-                                                fastSpots4 = cast levelMap10.fastSpots;
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag16 = true; } else { flag16 = false; }
+                                                var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                                var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                                flag16 = fastSpot3 != null
+                                                    && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                             }
                                         } else {
                                             flag16 = true;
@@ -1794,8 +1420,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             flag20 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n25 - absDiff3;
+                                        var diff: Int = n25 - absDiff3;
                                         n25 = diff;
                                         if (diff < 0) {
                                             n10 += n26;
@@ -1803,8 +1428,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                 } else {
-                                    var n31: Int;
-                                    n31 = n2 + 1;
+                                    var n31: Int = n2 + 1;
                                     for (i2 in n8...n31) {
                                         var levelMap11: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var levelMap12: LevelMap;
@@ -1816,15 +1440,13 @@ class ThunderShield extends tool.weap.BaseShield {
                                         if (i2 >= 0 && i2 < levelMap11.wid && n10 >= 0 && n10 < levelMap11.hei) {
                                             var flag23: Bool;
                                             if (i2 >= 0 && i2 < levelMap11.wid && n10 >= 0 && n10 < levelMap11.hei) {
-                                                var wid12: Int;
-                                                wid12 = levelMap11.wid;
+                                                var wid12: Int = levelMap11.wid;
                                                 flag23 = levelMap11.collisions[i2 + n10 * levelMap11.wid] & 1 != 0;
                                             } else {
                                                 flag23 = true;
                                             }
                                             if (flag23) {
-                                                var wid13: Int;
-                                                wid13 = levelMap11.wid;
+                                                var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n10 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner5._level == null) {
@@ -1837,15 +1459,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                             wid18 = levelMap12.wid;
                                                             n32 = i2 + n10 * wid18;
                                                             collision4 = collisions4[n32];
-                                                            if (collision4 & 8 != 0) {
-                                                                if (levelMap12.hasColl(i2, n10 + 1)) {
-                                                                    flag22 = i2 >= 0 && i2 < levelMap12.wid && n10 - 1 >= 0 && n10 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n10 - 1) * levelMap12.wid] & 512 != 0;
-                                                                } else {
-                                                                    flag22 = true;
-                                                                }
-                                                            } else {
-                                                                flag22 = false;
-                                                            }
+                                                            flag22 = collision4 & 8 != 0
+                                                                && (!levelMap12.hasColl(i2, n10 + 1) || i2 >= 0 && i2 < levelMap12.wid && n10 - 1 >= 0 && n10 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n10 - 1) * levelMap12.wid] & 512 != 0);
                                                         } else {
                                                             flag22 = false;
                                                         }
@@ -1870,15 +1485,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     wid18 = levelMap12.wid;
                                                     n32 = i2 + n10 * wid18;
                                                     collision4 = collisions4[n32];
-                                                    if (collision4 & 8 != 0) {
-                                                        if (levelMap12.hasColl(i2, n10 + 1)) {
-                                                            flag22 = i2 >= 0 && i2 < levelMap12.wid && n10 - 1 >= 0 && n10 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n10 - 1) * levelMap12.wid] & 512 != 0;
-                                                        } else {
-                                                            flag22 = true;
-                                                        }
-                                                    } else {
-                                                        flag22 = false;
-                                                    }
+                                                    flag22 = collision4 & 8 != 0
+                                                        && (!levelMap12.hasColl(i2, n10 + 1) || i2 >= 0 && i2 < levelMap12.wid && n10 - 1 >= 0 && n10 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n10 - 1) * levelMap12.wid] & 512 != 0);
                                                 } else {
                                                     flag22 = false;
                                                 }
@@ -1889,20 +1497,16 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var flag24: Bool;
                                         if (!flag22) {
                                             var levelMap13: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                                            var pickLimit5: Int;
-                                            pickLimit5 = cast(pickLimit, Int);
-                                            var wid14: Int;
-                                            wid14 = levelMap13.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n10 * levelMap13.wid;
+                                            var pickLimit5: Int = cast(pickLimit, Int);
+                                            var wid14: Int = levelMap13.wid;
+                                            var cellIdx: Int = i2 + n10 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag24 = false;
                                             } else {
-                                                var fastSpots5: Array<SpotFlags>;
-                                                fastSpots5 = cast levelMap13.fastSpots;
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag24 = true; } else { flag24 = false; }
+                                                var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                                var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                                flag24 = fastSpot4 != null
+                                                    && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                             }
                                         } else {
                                             flag24 = true;
@@ -1911,8 +1515,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             flag20 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n25 - absDiff3;
+                                        var diff: Int = n25 - absDiff3;
                                         n25 = diff;
                                         if (diff < 0) {
                                             n10 += n26;
@@ -1923,26 +1526,17 @@ class ThunderShield extends tool.weap.BaseShield {
                                 flag8 = flag20;
                             }
                         } else {
-                            var n35: Int;
-                            n35 = cx;
-                            var n36: Int;
-                            n36 = n5;
-                            var n37: Int;
-                            n37 = cx2;
-                            var n38: Int;
-                            n38 = n7;
+                            var n35: Int = cx;
+                            var n36: Int = n5;
+                            var n37: Int = cx2;
+                            var n38: Int = n7;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                             if (isPositionEmptyWithoutOneWay(cx, n5) && isPositionEmptyWithoutOneWay(cx2, n7)) {
-                                var diff: Int;
-                                diff = n7 - n5;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag25: Bool;
-                                flag25 = absDiff > absDx;
+                                var diff: Int = n7 - n5;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag25: Bool = absDiff > absDx;
                                 if (flag25) {
                                     n35 = n5;
                                     n36 = cx;
@@ -1950,42 +1544,31 @@ class ThunderShield extends tool.weap.BaseShield {
                                     n38 = cx2;
                                 }
                                 if (n37 < n35) {
-                                    var n43: Int;
-                                    n43 = n35;
+                                    var n43: Int = n35;
                                     n35 = n37;
                                     n37 = n43;
-                                    var n44: Int;
-                                    n44 = n36;
+                                    var n44: Int = n36;
                                     n36 = n38;
                                     n38 = n44;
                                 }
-                                var diff2: Int;
-                                diff2 = n37 - n35;
-                                var diff3: Int;
-                                diff3 = n38 - n36;
+                                var diff2: Int = n37 - n35;
+                                var diff3: Int = n38 - n36;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n49: Int;
-                                n49 = Math.floor(diff2 / 2.0);
-                                var n50: Int;
-                                n50 = n36;
-                                var n51: Int;
-                                n51 = (n36 < n38 ? 1 : -1);
-                                var flag26: Bool;
-                                flag26 = true;
+                                var n49: Int = Math.floor(diff2 / 2.0);
+                                var n50: Int = n36;
+                                var n51: Int = (n36 < n38 ? 1 : -1);
+                                var flag26: Bool = true;
                                 if (flag25) {
-                                    var n52: Int;
-                                    n52 = n37 + 1;
+                                    var n52: Int = n37 + 1;
                                     for (i3 in n35...n52) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n50, i3);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag26 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n49 - absDiff3;
+                                        var diff: Int = n49 - absDiff3;
                                         n49 = diff;
                                         if (diff < 0) {
                                             n50 += n51;
@@ -1993,17 +1576,14 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                 } else {
-                                    var n54: Int;
-                                    n54 = n37 + 1;
+                                    var n54: Int = n37 + 1;
                                     for (i4 in n35...n54) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n50);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag26 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n49 - absDiff3;
+                                        var diff: Int = n49 - absDiff3;
                                         n49 = diff;
                                         if (diff < 0) {
                                             n50 += n51;
@@ -2022,18 +1602,14 @@ class ThunderShield extends tool.weap.BaseShield {
                 }
                 if (flag8) {
                     lastHit = e2;
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                    var infProps: Data.Item_props;
-                    infProps = inf.props;
-                    var propsDps: Dynamic;
-                    propsDps = inf.props.dps;
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                    var infProps: Data.Item_props = inf.props;
+                    var propsDps: Dynamic = inf.props.dps;
                     var propsDps3: Float;
                     if (propsDps == null) {
                         propsDps3 = 0.0;
                     } else {
-                        var typeof2: Type.ValueType;
-                        typeof2 = Type.typeof(propsDps);
+                        var typeof2: Type.ValueType = Type.typeof(propsDps);
                         switch (typeof2) {
                             case TInt, TFloat:
                                 propsDps3 = cast(propsDps, Float);
@@ -2048,31 +1624,25 @@ class ThunderShield extends tool.weap.BaseShield {
                                         propsDps3 = cast(Std.parseInt("0x" + propsDps4.substr(1, 999)), Int);
                                     }
                                 } else {
-                                    var propsDps2: Array<Float>;
-                                    propsDps2 = propsDps;
+                                    var propsDps2: Array<Float> = propsDps;
                                     if (propsDps2.length == 1) {
                                         if (pickFlag || Cdb.NO_RANDOM) {
                                             propsDps3 = propsDps2[0];
                                         } else {
-                                            var propsDp: Float;
-                                            propsDp = propsDps2[0];
+                                            var propsDp: Float = propsDps2[0];
                                             var value74: Float;
                                             if (omitted == null) {
                                                 value74 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
-                                                var seed2: Float;
-                                                seed2 = null.seed;
+                                                var seed2: Float = null.seed;
                                                 var seed: Float;
                                                 seed = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = seed;
                                                 value74 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
-                                            var value75: Float;
-                                            value75 = propsDp * value74;
-                                            var typeof3: Type.ValueType;
-                                            typeof3 = Type.typeof(propsDps2[0]);
-                                            var tInt: Type.ValueType;
-                                            tInt = Type.ValueType.TInt;
+                                            var value75: Float = propsDp * value74;
+                                            var typeof3: Type.ValueType = Type.typeof(propsDps2[0]);
+                                            var tInt: Type.ValueType = Type.ValueType.TInt;
                                             var propsDps: Float = (typeof3 == tInt ? Std.int((value75 > 0.0 ? value75 + 0.5 : (value75 < 0.0 ? value75 - 0.5 : 0.0))) : value75);
                                             propsDps3 = propsDps;
                                         }
@@ -2085,12 +1655,9 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var propsDp3: Float = propsDps2[1];
                                                 propsDps3 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
                                             } else {
-                                                var propsDp4: Float;
-                                                propsDp4 = propsDps2[0];
-                                                var seed3: Float;
-                                                seed3 = null.seed;
-                                                var seed4: Float;
-                                                seed4 = (null.seed * 16807.0) % 2147483647.0;
+                                                var propsDp4: Float = propsDps2[0];
+                                                var seed3: Float = null.seed;
+                                                var seed4: Float = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = seed4;
                                                 propsDps3 = propsDp4 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps2[1] - propsDp4);
                                             }
@@ -2105,52 +1672,36 @@ class ThunderShield extends tool.weap.BaseShield {
                     a.removeTag(1);
                     a.addTag(14);
                     a.addTag(12);
-                    var electricity: DamageType;
-                    electricity = DamageType.Electricity;
+                    var electricity: DamageType = DamageType.Electricity;
                     a.dmgType = electricity;
-                    var curSkillInf: Data.Weapon_strikeChain;
-                    curSkillInf = super.get_curSkillInf();
+                    var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                     var breachBonus: Float;
                     breachBonus = curSkillInf.breachBonus;
                     a.breachBonus = curSkillInf.breachBonus;
                     tool.atk.AttackUtils.hit(a, lastHit);
-                    var lastHitCd2: tool.Cooldown;
-                    lastHitCd2 = lastHit.cd;
-                    var infProps3: Data.Item_props;
-                    infProps3 = inf.props;
-                    var propsTick: Float;
-                    propsTick = cast(inf.props.tick, Float);
-                    var lastHitCd: tool.Cooldown;
-                    lastHitCd = lastHit.cd;
+                    var lastHitCd2: tool.Cooldown = lastHit.cd;
+                    var infProps3: Data.Item_props = inf.props;
+                    var propsTick: Float = cast(inf.props.tick, Float);
+                    var lastHitCd: tool.Cooldown = lastHit.cd;
                     lastHitCd2.setF("holdShieldHit", propsTick * lastHit.cd.baseFps, false);
                 }
             }
             var dist: Float = 1.0;
             while (true) {
-                var infProps4: Data.Item_props;
-                infProps4 = inf.props;
+                var infProps4: Data.Item_props = inf.props;
                 var flag29: Bool;
                 if (dist < cast(inf.props.width, Float)) {
-                    var owner6: en.Hero;
-                    owner6 = this.owner;
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var owner7: en.Hero;
-                    owner7 = this.owner;
-                    var ownerCx: Int;
-                    ownerCx = this.owner.cx;
-                    var owner8: en.Hero;
-                    owner8 = this.owner;
-                    var n56: Int;
-                    n56 = ownerCx + this.owner.dir * Std.int(dist);
-                    var owner9: en.Hero;
-                    owner9 = this.owner;
-                    var aboveOwnerCy: Int;
-                    aboveOwnerCy = this.owner.cy - 1;
+                    var owner6: en.Hero = this.owner;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var owner7: en.Hero = this.owner;
+                    var ownerCx: Int = this.owner.cx;
+                    var owner8: en.Hero = this.owner;
+                    var n56: Int = ownerCx + this.owner.dir * Std.int(dist);
+                    var owner9: en.Hero = this.owner;
+                    var aboveOwnerCy: Int = this.owner.cy - 1;
                     var flag30: Bool;
                     if (n56 >= 0 && n56 < levelMap.wid && aboveOwnerCy >= 0 && aboveOwnerCy < levelMap.hei) {
-                        var wid15: Int;
-                        wid15 = levelMap.wid;
+                        var wid15: Int = levelMap.wid;
                         flag30 = levelMap.collisions[n56 + aboveOwnerCy * levelMap.wid] & 1 != 0;
                     } else {
                         flag30 = true;
@@ -2180,94 +1731,62 @@ class ThunderShield extends tool.weap.BaseShield {
             var owner12: en.Hero = this.owner;
             level2.addTickLineAreaAffectS(ownerCellX * 24.0, ownerCenterY, ownerCellX2 * 24.0 + ownerDir * (24.0 * dist - rand), (owner12.cy + owner12.yr) * 24.0 - owner12.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 93, cast(inf.props.aoeDuration, Float), cast(inf.props.dotDps, Float));
             if (lastHit == null) {
-                var fx2: Fx;
-                fx2 = this.owner._level.fx;
-                var owner13: en.Hero;
-                owner13 = this.owner;
-                var ownerCellX: Float;
-                ownerCellX = owner13.cx + owner13.xr;
-                var ownerDir2: Int;
-                ownerDir2 = this.owner.dir;
-                var rand: Float;
-                rand = 13.0 + Math.random() * 2.0;
-                var owner14: en.Hero;
-                owner14 = this.owner;
-                var ownerCenterY: Float;
-                ownerCenterY = (owner14.cy + owner14.yr) * 24.0 - owner14.hei * 0.5;
+                var fx2: Fx = this.owner._level.fx;
+                var owner13: en.Hero = this.owner;
+                var ownerCellX: Float = owner13.cx + owner13.xr;
+                var ownerDir2: Int = this.owner.dir;
+                var rand: Float = 13.0 + Math.random() * 2.0;
+                var owner14: en.Hero = this.owner;
+                var ownerCenterY: Float = (owner14.cy + owner14.yr) * 24.0 - owner14.hei * 0.5;
                 var ftime: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
-                var value84: Float;
-                value84 = ownerCenterY + Math.cos(ftime * cast(inf.props.speed, Float)) * 6.0;
-                var fy: Float;
-                fy = value84 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var ownerCellX2: Float;
-                ownerCellX2 = owner3.cx + owner3.xr;
-                var ownerDir3: Int;
-                ownerDir3 = this.owner.dir;
-                var rand2: Float;
-                rand2 = 10.0 + Math.random() * 25.0;
-                var owner15: en.Hero;
-                owner15 = this.owner;
-                var ty: Float;
-                ty = (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                var value84: Float = ownerCenterY + Math.cos(ftime * cast(inf.props.speed, Float)) * 6.0;
+                var fy: Float = value84 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var owner3: en.Hero = this.owner;
+                var ownerCellX2: Float = owner3.cx + owner3.xr;
+                var ownerDir3: Int = this.owner.dir;
+                var rand2: Float = 10.0 + Math.random() * 25.0;
+                var owner15: en.Hero = this.owner;
+                var ty: Float = (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
                 var flag31: Bool;
                 if (this.owner != null) {
-                    var owner16: en.Hero;
-                    owner16 = this.owner;
+                    var owner16: en.Hero = this.owner;
                     flag31 = owner16.life > 0 && !owner16.destroyed;
                 } else {
                     flag31 = false;
                 }
-                var coreColor: Int;
-                coreColor = (flag31 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
+                var coreColor: Int = (flag31 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
                 var flag32: Bool;
                 if (this.owner != null) {
-                    var owner17: en.Hero;
-                    owner17 = this.owner;
+                    var owner17: en.Hero = this.owner;
                     flag32 = owner17.life > 0 && !owner17.destroyed;
                 } else {
                     flag32 = false;
                 }
                 fx2.shieldLightningBolt(ownerCellX * 24.0 + ownerDir2 * rand, fy, ownerCellX2 * 24.0 + ownerDir3 * (24.0 * dist - rand2), ty, 0.0, coreColor, (flag32 && this.owner.cd.has("recentThunderParry") ? 16760576 : 4478114), false);
             } else {
-                var fx3: Fx;
-                fx3 = this.owner._level.fx;
-                var owner18: en.Hero;
-                owner18 = this.owner;
-                var ownerCellX: Float;
-                ownerCellX = owner18.cx + owner18.xr;
-                var ownerDir4: Int;
-                ownerDir4 = this.owner.dir;
-                var rand: Float;
-                rand = 13.0 + Math.random() * 2.0;
-                var owner19: en.Hero;
-                owner19 = this.owner;
-                var ownerCenterY: Float;
-                ownerCenterY = (owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5;
+                var fx3: Fx = this.owner._level.fx;
+                var owner18: en.Hero = this.owner;
+                var ownerCellX: Float = owner18.cx + owner18.xr;
+                var ownerDir4: Int = this.owner.dir;
+                var rand: Float = 13.0 + Math.random() * 2.0;
+                var owner19: en.Hero = this.owner;
+                var ownerCenterY: Float = (owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5;
                 var ftime2: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
-                var value92: Float;
-                value92 = ownerCenterY + Math.cos(ftime2 * cast(inf.props.speed, Float)) * 6.0;
-                var fy: Float;
-                fy = value92 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                var tx: Float;
-                tx = (lastHit.cx + lastHit.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-                var ty: Float;
-                ty = (lastHit.cy + lastHit.yr) * 24.0 - lastHit.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                var value92: Float = ownerCenterY + Math.cos(ftime2 * cast(inf.props.speed, Float)) * 6.0;
+                var fy: Float = value92 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var tx: Float = (lastHit.cx + lastHit.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+                var ty: Float = (lastHit.cy + lastHit.yr) * 24.0 - lastHit.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
                 var flag33: Bool;
                 if (this.owner != null) {
-                    var owner20: en.Hero;
-                    owner20 = this.owner;
+                    var owner20: en.Hero = this.owner;
                     flag33 = owner20.life > 0 && !owner20.destroyed;
                 } else {
                     flag33 = false;
                 }
-                var coreColor: Int;
-                coreColor = (flag33 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
+                var coreColor: Int = (flag33 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
                 var flag34: Bool;
                 if (this.owner != null) {
-                    var owner21: en.Hero;
-                    owner21 = this.owner;
+                    var owner21: en.Hero = this.owner;
                     flag34 = owner21.life > 0 && !owner21.destroyed;
                 } else {
                     flag34 = false;
@@ -2292,8 +1811,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var ty: Float = (owner25.cy + owner25.yr) * 24.0 - owner25.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
             var flag35: Bool;
             if (this.owner != null) {
-                var owner26: en.Hero;
-                owner26 = this.owner;
+                var owner26: en.Hero = this.owner;
                 flag35 = owner26.life > 0 && !owner26.destroyed;
             } else {
                 flag35 = false;
@@ -2301,8 +1819,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var coreColor: Int = (flag35 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
             var flag36: Bool;
             if (this.owner != null) {
-                var owner27: en.Hero;
-                owner27 = this.owner;
+                var owner27: en.Hero = this.owner;
                 flag36 = owner27.life > 0 && !owner27.destroyed;
             } else {
                 flag36 = false;

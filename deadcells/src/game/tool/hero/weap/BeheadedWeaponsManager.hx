@@ -117,26 +117,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 if (duringHeroInit) {
                     create.item.restoreAmmoOnReload(this.hero._level);
                 }
-                var weaponItem: tool.InventItem;
-                weaponItem = weapon.item;
-                var ammo2: Int;
-                ammo2 = weaponItem.ammo;
-                var flag: Bool;
-                if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                    flag = false;
-                } else {
-                    flag = weaponItem.getKindId() != null;
-                }
-                var hasAmmo: Bool;
-                if (flag) {
-                    hasAmmo = weaponItem.getItemData().commonProps.ammo != null;
-                } else {
-                    hasAmmo = false;
-                }
+                var weaponItem: tool.InventItem = weapon.item;
+                var ammo2: Int = weaponItem.ammo;
+                var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                    && weaponItem.getKindId() != null
+                    && weaponItem.getItemData().commonProps.ammo != null;
                 var ammo: Int;
                 if (hasAmmo) {
-                    var maxAmmo: Int;
-                    maxAmmo = weaponItem.getMaxAmmo();
+                    var maxAmmo: Int = weaponItem.getMaxAmmo();
                     var maxAmmo3: Int;
                     if (ammo2 < 0) {
                         maxAmmo3 = 0;
@@ -168,22 +156,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             }
             var backpackWeaponItem: tool.InventItem = backpackWeapon.item;
             var ammo3: Int = backpackWeaponItem.ammo;
-            var flag3: Bool;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag3 = false;
-            } else {
-                flag3 = backpackWeaponItem.getKindId() != null;
-            }
-            var hasAmmo: Bool;
-            if (flag3) {
-                hasAmmo = backpackWeaponItem.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && backpackWeaponItem.getKindId() != null
+                && backpackWeaponItem.getItemData().commonProps.ammo != null;
             var ammo4: Int;
             if (hasAmmo) {
-                var maxAmmo2: Int;
-                maxAmmo2 = backpackWeaponItem.getMaxAmmo();
+                var maxAmmo2: Int = backpackWeaponItem.getMaxAmmo();
                 var maxAmmo4: Int;
                 if (ammo3 < 0) {
                     maxAmmo4 = 0;
@@ -215,8 +193,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             } else {
                 if (this.hero.cd.has("backpackHoldedRangedExecute")) {
                     backpackWeapon.interrupt();
-                    var heroCd: tool.Cooldown;
-                    heroCd = this.hero.cd;
+                    var heroCd: tool.Cooldown = this.hero.cd;
                     heroCd.unset("backpackHoldedRangedExecute");
                 }
             }
@@ -267,26 +244,21 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         if (this.backpackRollAttackArea == null) {
                             this.backpackRollAttackArea = new tool.Area(cast(inf.props.width, Float) * 24.0, cast(inf.props.height, Float) * 24.0);
                         }
-                        var hero3: en.Hero;
-                        hero3 = this.hero;
-                        var hero2: en.Hero;
-                        hero2 = this.hero;
+                        var hero3: en.Hero = this.hero;
+                        var hero2: en.Hero = this.hero;
                         this.backpackRollAttackArea.setAbsolutePos((hero3.cx + hero3.xr) * 24.0 + this.hero.dir * cast(inf.props.width, Float) * 0.5 * 24.0, (hero2.cy + hero2.yr) * 24.0 - cast(inf.props.height, Float) * 0.5 * 24.0);
-                        var p: HSprite;
-                        p = this.hero._level.fx.playWeaponFx(this.hero, "fxRollslash", 1.0, null, null, null);
+                        var p: HSprite = this.hero._level.fx.playWeaponFx(this.hero, "fxRollslash", 1.0, null, null, null);
                         p.alpha = 0.9;
                         p.blendMode = h2d.BlendMode.Add;
                         this.backpackDoAreaEffect(this.backpackRollAttackArea);
-                        var heroCd: tool.Cooldown;
-                        heroCd = this.hero.cd;
+                        var heroCd: tool.Cooldown = this.hero.cd;
                         heroCd.setF("BackPack_Melee_Active", duration * this.hero.cd.baseFps, false);
                     }
                 case 5:
                     if (this.hero.inventory.hasItem("P_Backpack_Ranged") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Ranged")) {
                         inf = Data.item.byId.get("P_Backpack_Ranged");
                         this.hero._level.fx.heroHeadPopFinal(this.hero, 9432831, false, true);
-                        var heroCd2: tool.Cooldown;
-                        heroCd2 = this.hero.cd;
+                        var heroCd2: tool.Cooldown = this.hero.cd;
                         heroCd2.setF("recentBackpackRoll", cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
                     }
                 case 6:
@@ -297,8 +269,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             this.backpackRollParryArea = new tool.Area(cast(inf.props.range, Float) * 24.0, null);
                         }
                         this.backpackRollParryArea.setRelativePos(this.hero, 0.0, 0.0);
-                        var heroCd3: tool.Cooldown;
-                        heroCd3 = this.hero.cd;
+                        var heroCd3: tool.Cooldown = this.hero.cd;
                         heroCd3.setF("BackPack_Shield_Active", duration * this.hero.cd.baseFps, false);
                     }
             }
@@ -346,8 +317,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         } else {
             var dynamicCharge: Int = backpackWeapon.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge == 1) {
-                var heroCd: tool.Cooldown;
-                heroCd = this.hero.cd;
+                var heroCd: tool.Cooldown = this.hero.cd;
                 heroCd.setF("backpackHoldedRangedExecute", cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
                 backpackWeapon.get_curSkill().canMoveDuringCharge = true;
                 this.heldChargeBackpackWeapon = backpackWeapon;
@@ -392,8 +362,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var cx: Float;
             var flag: Bool;
             if (e2.life > 0 && !e2.destroyed) {
@@ -450,8 +419,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             if (backpackRollAttackArea.relativeTo == null) {
                                 value = backpackRollAttackArea.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = backpackRollAttackArea.relativeTo;
+                                var relativeTo3: Entity = backpackRollAttackArea.relativeTo;
                                 value = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag6: Bool;
@@ -460,8 +428,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value2 = backpackRollAttackArea.x;
                                 } else {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = backpackRollAttackArea.relativeTo;
+                                    var relativeTo4: Entity = backpackRollAttackArea.relativeTo;
                                     value2 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
                                 flag6 = value2 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -475,12 +442,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value3 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo7: Entity;
-                                        relativeTo7 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo7: Entity = backpackRollAttackArea.relativeTo;
                                         value3 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo9: Entity;
-                                        relativeTo9 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo9: Entity = backpackRollAttackArea.relativeTo;
                                         value3 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
@@ -494,12 +459,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value4 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo11: Entity;
-                                        relativeTo11 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo11: Entity = backpackRollAttackArea.relativeTo;
                                         value4 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo13: Entity;
-                                        relativeTo13 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo13: Entity = backpackRollAttackArea.relativeTo;
                                         value4 = ((relativeTo13.cy + relativeTo13.yr) * 24.0) - relativeTo13.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
@@ -512,8 +475,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             if (backpackRollAttackArea.relativeTo == null) {
                                 value5 = backpackRollAttackArea.x;
                             } else {
-                                var relativeTo14: Entity;
-                                relativeTo14 = backpackRollAttackArea.relativeTo;
+                                var relativeTo14: Entity = backpackRollAttackArea.relativeTo;
                                 value5 = ((relativeTo14.cx + relativeTo14.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag8: Bool;
@@ -522,8 +484,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value6 = backpackRollAttackArea.x;
                                 } else {
-                                    var relativeTo16: Entity;
-                                    relativeTo16 = backpackRollAttackArea.relativeTo;
+                                    var relativeTo16: Entity = backpackRollAttackArea.relativeTo;
                                     value6 = ((relativeTo16.cx + relativeTo16.xr) * 24.0) + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
                                 flag8 = value6 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + backpackRollAttackArea.widPx * 0.5;
@@ -537,12 +498,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value7 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity;
-                                        relativeTo19 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo19: Entity = backpackRollAttackArea.relativeTo;
                                         value7 = ((relativeTo19.cy + relativeTo19.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo21: Entity;
-                                        relativeTo21 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo21: Entity = backpackRollAttackArea.relativeTo;
                                         value7 = ((relativeTo21.cy + relativeTo21.yr) * 24.0) - relativeTo21.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
@@ -556,12 +515,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value8 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo23: Entity;
-                                        relativeTo23 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo23: Entity = backpackRollAttackArea.relativeTo;
                                         value8 = ((relativeTo23.cy + relativeTo23.yr) * 24.0) - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo25: Entity;
-                                        relativeTo25 = backpackRollAttackArea.relativeTo;
+                                        var relativeTo25: Entity = backpackRollAttackArea.relativeTo;
                                         value8 = ((relativeTo25.cy + relativeTo25.yr) * 24.0) - relativeTo25.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
@@ -575,8 +532,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             if (backpackRollAttackArea.relativeTo == null) {
                                 cx = backpackRollAttackArea.x;
                             } else {
-                                var relativeTo26: Entity;
-                                relativeTo26 = backpackRollAttackArea.relativeTo;
+                                var relativeTo26: Entity = backpackRollAttackArea.relativeTo;
                                 cx = (relativeTo26.cx + relativeTo26.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var value9: Float;
@@ -584,26 +540,21 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 value9 = backpackRollAttackArea.y;
                             } else {
                                 if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo29: Entity;
-                                    relativeTo29 = backpackRollAttackArea.relativeTo;
+                                    var relativeTo29: Entity = backpackRollAttackArea.relativeTo;
                                     value9 = (relativeTo29.cy + relativeTo29.yr) * 24.0 - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                 } else {
-                                    var relativeTo31: Entity;
-                                    relativeTo31 = backpackRollAttackArea.relativeTo;
+                                    var relativeTo31: Entity = backpackRollAttackArea.relativeTo;
                                     value9 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - relativeTo31.hei * 0.5 + backpackRollAttackArea.y;
                                 }
                             }
-                            var eX: Float;
-                            eX = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float;
-                            eCenterY = ((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5;
+                            var eX: Float = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float = ((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5;
                             flag5 = (cx - eX) * (cx - eX) + (value9 - eCenterY) * (value9 - eCenterY) <= ((backpackRollAttackArea.widPx / 24.0 * 24.0 * 0.5) + e2.radius) * ((backpackRollAttackArea.widPx / 24.0) * 24.0 * 0.5 + e2.radius);
                         } else {
                             if (backpackRollAttackArea.relativeTo == null) {
                                 cx = backpackRollAttackArea.x;
                             } else {
-                                var relativeTo32: Entity;
-                                relativeTo32 = backpackRollAttackArea.relativeTo;
+                                var relativeTo32: Entity = backpackRollAttackArea.relativeTo;
                                 cx = (relativeTo32.cx + relativeTo32.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                             }
                             var flag10: Bool;
@@ -612,8 +563,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 if (backpackRollAttackArea.relativeTo == null) {
                                     value12 = backpackRollAttackArea.x;
                                 } else {
-                                    var relativeTo34: Entity;
-                                    relativeTo34 = backpackRollAttackArea.relativeTo;
+                                    var relativeTo34: Entity = backpackRollAttackArea.relativeTo;
                                     value12 = (relativeTo34.cx + relativeTo34.xr) * 24.0 + backpackRollAttackArea.x * backpackRollAttackArea.relativeTo.dir;
                                 }
                                 flag10 = (e2.cx + e2.xr) * 24.0 < (value12 + backpackRollAttackArea.widPx * 0.5) + e2.radius * 0.75;
@@ -627,31 +577,21 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value13 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo37: Entity;
-                                        relativeTo37 = backpackRollAttackArea.relativeTo;
-                                        var cy25: Float;
-                                        cy25 = relativeTo37.cy;
-                                        var value14: Float;
-                                        value14 = cy25 + relativeTo37.yr;
+                                        var relativeTo37: Entity = backpackRollAttackArea.relativeTo;
+                                        var cy25: Float = relativeTo37.cy;
+                                        var value14: Float = cy25 + relativeTo37.yr;
                                         value13 = value14 * 24.0 - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo39: Entity;
-                                        relativeTo39 = backpackRollAttackArea.relativeTo;
-                                        var cy27: Float;
-                                        cy27 = relativeTo39.cy;
-                                        var value15: Float;
-                                        value15 = cy27 + relativeTo39.yr;
+                                        var relativeTo39: Entity = backpackRollAttackArea.relativeTo;
+                                        var cy27: Float = relativeTo39.cy;
+                                        var value15: Float = cy27 + relativeTo39.yr;
                                         value13 = value15 * 24.0 - relativeTo39.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                var e1Cy16: Float;
-                                e1Cy16 = e2.cy;
-                                var value16: Float;
-                                value16 = (e1Cy16 + e2.yr) * 24.0;
-                                var value17: Float;
-                                value17 = value16 - e2.hei * 0.5;
-                                var value18: Float;
-                                value18 = value13 - backpackRollAttackArea.heiPx * 0.5;
+                                var e1Cy16: Float = e2.cy;
+                                var value16: Float = (e1Cy16 + e2.yr) * 24.0;
+                                var value17: Float = value16 - e2.hei * 0.5;
+                                var value18: Float = value13 - backpackRollAttackArea.heiPx * 0.5;
                                 flag12 = value17 >= value18 - e2.radius * 0.75;
                             } else {
                                 flag12 = false;
@@ -662,31 +602,21 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     value19 = backpackRollAttackArea.y;
                                 } else {
                                     if (backpackRollAttackArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo41: Entity;
-                                        relativeTo41 = backpackRollAttackArea.relativeTo;
-                                        var cy29: Float;
-                                        cy29 = relativeTo41.cy;
-                                        var value20: Float;
-                                        value20 = cy29 + relativeTo41.yr;
+                                        var relativeTo41: Entity = backpackRollAttackArea.relativeTo;
+                                        var cy29: Float = relativeTo41.cy;
+                                        var value20: Float = cy29 + relativeTo41.yr;
                                         value19 = value20 * 24.0 - backpackRollAttackArea.relativeTo.hei * 0.5 + backpackRollAttackArea.y;
                                     } else {
-                                        var relativeTo43: Entity;
-                                        relativeTo43 = backpackRollAttackArea.relativeTo;
-                                        var cy31: Float;
-                                        cy31 = relativeTo43.cy;
-                                        var value21: Float;
-                                        value21 = cy31 + relativeTo43.yr;
+                                        var relativeTo43: Entity = backpackRollAttackArea.relativeTo;
+                                        var cy31: Float = relativeTo43.cy;
+                                        var value21: Float = cy31 + relativeTo43.yr;
                                         value19 = value21 * 24.0 - relativeTo43.hei * 0.5 + backpackRollAttackArea.y;
                                     }
                                 }
-                                var e1Cy18: Float;
-                                e1Cy18 = e2.cy;
-                                var value22: Float;
-                                value22 = (e1Cy18 + e2.yr) * 24.0;
-                                var value23: Float;
-                                value23 = value22 - e2.hei * 0.5;
-                                var value24: Float;
-                                value24 = value19 + backpackRollAttackArea.heiPx * 0.5;
+                                var e1Cy18: Float = e2.cy;
+                                var value22: Float = (e1Cy18 + e2.yr) * 24.0;
+                                var value23: Float = value22 - e2.hei * 0.5;
+                                var value24: Float = value19 + backpackRollAttackArea.heiPx * 0.5;
                                 flag5 = value23 < value24 + e2.radius * 0.75;
                             } else {
                                 flag5 = false;
@@ -702,31 +632,24 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 var levelMap: LevelMap = this.hero._level.map;
                 var e1Cx19: Int = e2.cx;
                 var e1Cy19: Int = e2.cy;
-                var flag15: Bool;
-                if (e1Cx19 >= 0 && e1Cx19 < levelMap.wid && e1Cy19 >= 0 && e1Cy19 < levelMap.hei) {
-                    flag15 = levelMap.collisions[e1Cx19 + e1Cy19 * levelMap.wid] & 1 != 0;
-                } else {
-                    flag15 = true;
-                }
+                var flag15: Bool = e1Cx19 >= 0
+                    && e1Cx19 < levelMap.wid
+                    && e1Cy19 >= 0
+                    && e1Cy19 < levelMap.hei ? levelMap.collisions[e1Cx19 + e1Cy19 * levelMap.wid] & 1 != 0 : true;
                 if (!flag15) {
-                    var hero12: Entity;
-                    hero12 = this.hero;
-                    var is2: Bool;
-                    is2 = Std.is(e2, en.inter.Door);
+                    var hero12: Entity = this.hero;
+                    var is2: Bool = Std.is(e2, en.inter.Door);
                     var flag17: Bool;
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag17 = false;
                     } else {
                         var levelMap: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                        var e1Cx20: Int;
-                        e1Cx20 = e2.cx;
-                        var e1Cy20: Int;
-                        e1Cy20 = e2.cy;
-                        if (e1Cx20 >= 0 && e1Cx20 < levelMap.wid && e1Cy20 >= 0 && e1Cy20 < levelMap.hei) {
-                            flag17 = levelMap.collisions[e1Cx20 + e1Cy20 * levelMap.wid] & 1 != 0;
-                        } else {
-                            flag17 = true;
-                        }
+                        var e1Cx20: Int = e2.cx;
+                        var e1Cy20: Int = e2.cy;
+                        flag17 = e1Cx20 >= 0
+                            && e1Cx20 < levelMap.wid
+                            && e1Cy20 >= 0
+                            && e1Cy20 < levelMap.hei ? levelMap.collisions[e1Cx20 + e1Cy20 * levelMap.wid] & 1 != 0 : true;
                     }
                     if (flag17) {
                         flag14 = hero12.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || hero12.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
@@ -735,49 +658,34 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         cx += hero12.xr;
                         cx *= 24.0;
                         cx /= 24.0;
-                        var cx2: Int;
-                        cx2 = Std.int(cx);
-                        var cy33: Float;
-                        cy33 = hero12.cy;
-                        var value25: Float;
-                        value25 = (cy33 + hero12.yr) * 24.0;
-                        var n4: Int;
-                        n4 = Std.int((value25 - hero12.hei * 0.5) / 24.0);
-                        var e1Cx23: Float;
-                        e1Cx23 = e2.cx;
-                        var cx: Int;
-                        cx = Std.int((e1Cx23 + e2.xr) * 24.0 / 24.0);
-                        var e1Cy23: Float;
-                        e1Cy23 = e2.cy;
-                        var value26: Float;
-                        value26 = (e1Cy23 + e2.yr) * 24.0;
-                        var cy: Int;
-                        cy = Std.int((value26 - e2.hei * 0.5) / 24.0);
+                        var cx2: Int = Std.int(cx);
+                        var cy33: Float = hero12.cy;
+                        var value25: Float = (cy33 + hero12.yr) * 24.0;
+                        var n4: Int = Std.int((value25 - hero12.hei * 0.5) / 24.0);
+                        var e1Cx23: Float = e2.cx;
+                        var cx: Int = Std.int((e1Cx23 + e2.xr) * 24.0 / 24.0);
+                        var e1Cy23: Float = e2.cy;
+                        var value26: Float = (e1Cy23 + e2.yr) * 24.0;
+                        var cy: Int = Std.int((value26 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var cx3: Int;
-                            cx3 = cx2;
-                            var n7: Int;
-                            n7 = n4;
-                            var n: Int;
-                            n = cx;
-                            var n8: Int;
-                            n8 = cy;
+                            var cx3: Int = cx2;
+                            var n7: Int = n4;
+                            var n: Int = cx;
+                            var n8: Int = cy;
                             var levelMap2: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                            var flag18: Bool;
-                            flag18 = (cx2 >= 0 && cx2 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) && (!(levelMap2.hasColl(cx2, n4) && levelMap2.collisions[cx2 + n4 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx2 >= 0 && cx2 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[cx2 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, n4 + 1)) || ({ var probeY: Int = n4 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            var flag18: Bool = (cx2 >= 0 && cx2 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) && (!(levelMap2.hasColl(cx2, n4) && levelMap2.collisions[cx2 + n4 * levelMap2.wid] & 4 == 0))
+                                || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx2 >= 0 && cx2 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[cx2 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, n4 + 1)) || ({ var probeY: Int = n4 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag19: Bool;
                             if (!flag18) {
                                 var levelMap3: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                var pickLimit2: Int;
-                                pickLimit2 = cast(pickLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = cx2 + n4 * levelMap3.wid;
+                                var pickLimit2: Int = cast(pickLimit, Int);
+                                var cellIdx: Int = cx2 + n4 * levelMap3.wid;
                                 if (cellIdx >= levelMap3.fastSpots.length) {
                                     flag19 = false;
                                 } else {
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap3.fastSpots[cellIdx];
-                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag19 = true; } else { flag19 = false; }
+                                    var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
+                                    flag19 = fastSpot != null
+                                        && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0 ? true : false;
                                 }
                             } else {
                                 flag19 = true;
@@ -785,21 +693,19 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             var flag20: Bool;
                             if (flag19) {
                                 var levelMap4: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                var flag11: Bool;
-                                flag11 = (cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei) && (!(levelMap4.hasColl(cx, cy) && levelMap4.collisions[cx + cy * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                var flag11: Bool = (cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei) && (!(levelMap4.hasColl(cx, cy) && levelMap4.collisions[cx + cy * levelMap4.wid] & 4 == 0))
+                                    || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                                 var flag21: Bool;
                                 if (!flag11) {
                                     var levelMap5: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                    var pickLimit3: Int;
-                                    pickLimit3 = cast(pickLimit, Int);
-                                    var cellIdx: Int;
-                                    cellIdx = cx + cy * levelMap5.wid;
+                                    var pickLimit3: Int = cast(pickLimit, Int);
+                                    var cellIdx: Int = cx + cy * levelMap5.wid;
                                     if (cellIdx >= levelMap5.fastSpots.length) {
                                         flag21 = false;
                                     } else {
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap5.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag21 = true; } else { flag21 = false; }
+                                        var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
+                                        flag21 = fastSpot2 != null
+                                            && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0 ? true : false;
                                     }
                                 } else {
                                     flag21 = true;
@@ -811,16 +717,11 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             if (flag20) {
                                 flag14 = false;
                             } else {
-                                var diff: Int;
-                                diff = cy - n4;
-                                var dx: Int;
-                                dx = cx - cx2;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag22: Bool;
-                                flag22 = absDiff > absDx;
+                                var diff: Int = cy - n4;
+                                var dx: Int = cx - cx2;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag22: Bool = absDiff > absDx;
                                 if (flag22) {
                                     cx3 = n4;
                                     n7 = cx2;
@@ -828,48 +729,38 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     n8 = cx;
                                 }
                                 if (n < cx3) {
-                                    var cx4: Int;
-                                    cx4 = cx3;
+                                    var cx4: Int = cx3;
                                     cx3 = n;
                                     n = cx4;
-                                    var n15: Int;
-                                    n15 = n7;
+                                    var n15: Int = n7;
                                     n7 = n8;
                                     n8 = n15;
                                 }
-                                var diff2: Int;
-                                diff2 = n - cx3;
-                                var diff3: Int;
-                                diff3 = n8 - n7;
+                                var diff2: Int = n - cx3;
+                                var diff3: Int = n8 - n7;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n20: Int;
-                                n20 = Math.floor(diff2 / 2.0);
-                                var n2: Int;
-                                n2 = n7;
-                                var n3: Int;
-                                n3 = (n7 < n8 ? 1 : -1);
-                                var flag23: Bool;
-                                flag23 = true;
+                                var n20: Int = Math.floor(diff2 / 2.0);
+                                var n2: Int = n7;
+                                var n3: Int = (n7 < n8 ? 1 : -1);
+                                var flag23: Bool = true;
                                 if (flag22) {
                                     for (i in cx3...n + 1) {
                                         var levelMap6: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                        var flag13: Bool;
-                                        flag13 = (n2 >= 0 && n2 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n2, i) && levelMap6.collisions[n2 + i * levelMap6.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); n2 >= 0 && n2 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n2 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n2, i + 1)) || ({ var probeY: Int = i - 1; n2 >= 0 && n2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        var flag13: Bool = (n2 >= 0 && n2 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n2, i) && levelMap6.collisions[n2 + i * levelMap6.wid] & 4 == 0))
+                                            || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); n2 >= 0 && n2 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n2 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n2, i + 1)) || ({ var probeY: Int = i - 1; n2 >= 0 && n2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag16: Bool;
                                         if (!flag13) {
                                             var levelMap7: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                            var pickLimit4: Int;
-                                            pickLimit4 = cast(pickLimit, Int);
-                                            var cellIdx: Int;
-                                            cellIdx = n2 + i * levelMap7.wid;
+                                            var pickLimit4: Int = cast(pickLimit, Int);
+                                            var cellIdx: Int = n2 + i * levelMap7.wid;
                                             if (cellIdx >= levelMap7.fastSpots.length) {
                                                 flag16 = false;
                                             } else {
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap7.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag16 = true; } else { flag16 = false; }
+                                                var fastSpot3: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                                flag16 = fastSpot3 != null
+                                                    && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0 ? true : false;
                                             }
                                         } else {
                                             flag16 = true;
@@ -878,8 +769,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                             flag23 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n20 - absDiff3;
+                                        var diff: Int = n20 - absDiff3;
                                         n20 = diff;
                                         if (diff < 0) {
                                             n2 += n3;
@@ -889,21 +779,19 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 } else {
                                     for (i2 in cx3...n + 1) {
                                         var levelMap8: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                        var flag24: Bool;
-                                        flag24 = (i2 >= 0 && i2 < levelMap8.wid && n2 >= 0 && n2 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n2) && levelMap8.collisions[i2 + n2 * levelMap8.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); i2 >= 0 && i2 < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[i2 + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n2 + 1)) || ({ var probeY: Int = n2 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        var flag24: Bool = (i2 >= 0 && i2 < levelMap8.wid && n2 >= 0 && n2 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n2) && levelMap8.collisions[i2 + n2 * levelMap8.wid] & 4 == 0))
+                                            || (pickFlag && ({ var probeMap: LevelMap = (hero12._level == null ? null : hero12._level.map); i2 >= 0 && i2 < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[i2 + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n2 + 1)) || ({ var probeY: Int = n2 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag25: Bool;
                                         if (!flag24) {
                                             var levelMap9: LevelMap = (hero12._level == null ? null : hero12._level.map);
-                                            var pickLimit5: Int;
-                                            pickLimit5 = cast(pickLimit, Int);
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n2 * levelMap9.wid;
+                                            var pickLimit5: Int = cast(pickLimit, Int);
+                                            var cellIdx: Int = i2 + n2 * levelMap9.wid;
                                             if (cellIdx >= levelMap9.fastSpots.length) {
                                                 flag25 = false;
                                             } else {
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap9.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag25 = true; } else { flag25 = false; }
+                                                var fastSpot4: SpotFlags = levelMap9.fastSpots[cellIdx];
+                                                flag25 = fastSpot4 != null
+                                                    && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0 ? true : false;
                                             }
                                         } else {
                                             flag25 = true;
@@ -912,8 +800,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                             flag23 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n20 - absDiff3;
+                                        var diff: Int = n20 - absDiff3;
                                         n20 = diff;
                                         if (diff < 0) {
                                             n2 += n3;
@@ -924,28 +811,19 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 flag14 = flag23;
                             }
                         } else {
-                            var cx5: Int;
-                            cx5 = cx2;
-                            var n25: Int;
-                            n25 = n4;
-                            var n26: Int;
-                            n26 = cx;
-                            var n27: Int;
-                            n27 = cy;
+                            var cx5: Int = cx2;
+                            var n25: Int = n4;
+                            var n26: Int = cx;
+                            var n27: Int = cy;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? hero12.isPositionEmptyWithoutOneWay : hero12.isPositionEmpty);
                             if (!(isPositionEmptyWithoutOneWay(cx2, n4) && isPositionEmptyWithoutOneWay(cx, cy))) {
                                 flag14 = false;
                             } else {
-                                var diff: Int;
-                                diff = cy - n4;
-                                var dx: Int;
-                                dx = cx - cx2;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag26: Bool;
-                                flag26 = absDiff > absDx;
+                                var diff: Int = cy - n4;
+                                var dx: Int = cx - cx2;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag26: Bool = absDiff > absDx;
                                 if (flag26) {
                                     cx5 = n4;
                                     n25 = cx2;
@@ -953,40 +831,30 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     n27 = cx;
                                 }
                                 if (n26 < cx5) {
-                                    var cx6: Int;
-                                    cx6 = cx5;
+                                    var cx6: Int = cx5;
                                     cx5 = n26;
                                     n26 = cx6;
-                                    var n32: Int;
-                                    n32 = n25;
+                                    var n32: Int = n25;
                                     n25 = n27;
                                     n27 = n32;
                                 }
-                                var diff2: Int;
-                                diff2 = n26 - cx5;
-                                var diff3: Int;
-                                diff3 = n27 - n25;
+                                var diff2: Int = n26 - cx5;
+                                var diff3: Int = n27 - n25;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n37: Int;
-                                n37 = Math.floor(diff2 / 2.0);
-                                var n38: Int;
-                                n38 = n25;
-                                var n39: Int;
-                                n39 = (n25 < n27 ? 1 : -1);
-                                var flag27: Bool;
-                                flag27 = true;
+                                var n37: Int = Math.floor(diff2 / 2.0);
+                                var n38: Int = n25;
+                                var n39: Int = (n25 < n27 ? 1 : -1);
+                                var flag27: Bool = true;
                                 if (flag26) {
                                     for (i3 in cx5...n26 + 1) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n38, i3);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n38, i3);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag27 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n37 - absDiff3;
+                                        var diff: Int = n37 - absDiff3;
                                         n37 = diff;
                                         if (diff < 0) {
                                             n38 += n39;
@@ -995,14 +863,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     }
                                 } else {
                                     for (i4 in cx5...n26 + 1) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n38);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n38);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag27 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n37 - absDiff3;
+                                        var diff: Int = n37 - absDiff3;
                                         n37 = diff;
                                         if (diff < 0) {
                                             n38 += n39;

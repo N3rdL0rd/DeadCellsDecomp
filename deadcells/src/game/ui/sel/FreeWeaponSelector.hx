@@ -47,8 +47,7 @@ class FreeWeaponSelector extends TieredItemSelector {
         var act: Int = 23;
         var isPressed: Bool;
         if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-            var parent2: tool.Controller;
-            parent2 = controller5.parent;
+            var parent2: tool.Controller = controller5.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
                 var primary: Int;
                 primary = parent2.get_bindings().primary[act];
@@ -81,23 +80,19 @@ class FreeWeaponSelector extends TieredItemSelector {
         var act2: Int = 22;
         var isPressed4: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent3: tool.Controller;
-            parent3 = controller2.parent;
+            var parent3: tool.Controller = controller2.parent;
             if (!parent3.padIsPressed(parent3.get_bindings().padA[act2]) && !parent3.padIsPressed(parent3.get_bindings().padB[act2]) && !parent3.padIsPressed(parent3.get_bindings().padC[act2])) {
-                var primary2: Int;
-                primary2 = parent3.get_bindings().primary[act2];
+                var primary2: Int = parent3.get_bindings().primary[act2];
                 var isPressed5: Bool = ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || primary2 < 0) ? false : hxd.Key.isPressed(primary2);
                 var isPressed6: Bool;
                 if (!isPressed5) {
-                    var secondary2: Int;
-                    secondary2 = parent3.get_bindings().secondary[act2];
+                    var secondary2: Int = parent3.get_bindings().secondary[act2];
                     isPressed6 = ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || secondary2 < 0) ? false : hxd.Key.isPressed(secondary2);
                 } else {
                     isPressed6 = true;
                 }
                 if (!isPressed6) {
-                    var third2: Int;
-                    third2 = parent3.get_bindings().third[act2];
+                    var third2: Int = parent3.get_bindings().third[act2];
                     isPressed4 = ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || third2 < 0) ? false : hxd.Key.isPressed(third2);
                 } else {
                     isPressed4 = true;
@@ -115,23 +110,19 @@ class FreeWeaponSelector extends TieredItemSelector {
         var act3: Int = 20;
         var isPressed7: Bool;
         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-            var parent4: tool.Controller;
-            parent4 = controller3.parent;
+            var parent4: tool.Controller = controller3.parent;
             if (!parent4.padIsPressed(parent4.get_bindings().padA[act3]) && !parent4.padIsPressed(parent4.get_bindings().padB[act3]) && !parent4.padIsPressed(parent4.get_bindings().padC[act3])) {
-                var primary3: Int;
-                primary3 = parent4.get_bindings().primary[act3];
+                var primary3: Int = parent4.get_bindings().primary[act3];
                 var isPressed8: Bool = ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || primary3 < 0) ? false : hxd.Key.isPressed(primary3);
                 var isPressed9: Bool;
                 if (!isPressed8) {
-                    var secondary3: Int;
-                    secondary3 = parent4.get_bindings().secondary[act3];
+                    var secondary3: Int = parent4.get_bindings().secondary[act3];
                     isPressed9 = ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || secondary3 < 0) ? false : hxd.Key.isPressed(secondary3);
                 } else {
                     isPressed9 = true;
                 }
                 if (!isPressed9) {
-                    var third3: Int;
-                    third3 = parent4.get_bindings().third[act3];
+                    var third3: Int = parent4.get_bindings().third[act3];
                     isPressed7 = ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || third3 < 0) ? false : hxd.Key.isPressed(third3);
                 } else {
                     isPressed7 = true;
@@ -149,23 +140,19 @@ class FreeWeaponSelector extends TieredItemSelector {
         var act4: Int = 21;
         var isPressed10: Bool;
         if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-            var parent5: tool.Controller;
-            parent5 = controller4.parent;
+            var parent5: tool.Controller = controller4.parent;
             if (!parent5.padIsPressed(parent5.get_bindings().padA[act4]) && !parent5.padIsPressed(parent5.get_bindings().padB[act4]) && !parent5.padIsPressed(parent5.get_bindings().padC[act4])) {
-                var primary4: Int;
-                primary4 = parent5.get_bindings().primary[act4];
+                var primary4: Int = parent5.get_bindings().primary[act4];
                 var isPressed11: Bool = ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || primary4 < 0) ? false : hxd.Key.isPressed(primary4);
                 var isPressed12: Bool;
                 if (!isPressed11) {
-                    var secondary4: Int;
-                    secondary4 = parent5.get_bindings().secondary[act4];
+                    var secondary4: Int = parent5.get_bindings().secondary[act4];
                     isPressed12 = ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || secondary4 < 0) ? false : hxd.Key.isPressed(secondary4);
                 } else {
                     isPressed12 = true;
                 }
                 if (!isPressed12) {
-                    var third4: Int;
-                    third4 = parent5.get_bindings().third[act4];
+                    var third4: Int = parent5.get_bindings().third[act4];
                     isPressed10 = ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || third4 < 0) ? false : hxd.Key.isPressed(third4);
                 } else {
                     isPressed10 = true;

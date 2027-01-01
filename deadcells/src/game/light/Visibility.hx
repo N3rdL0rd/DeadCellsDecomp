@@ -1718,8 +1718,7 @@ class Visibility {
             tmpRay2.y = center2.y;
             tmpRay2.dx = e.x - tmpRay2.x;
             tmpRay2.dy = e.y - tmpRay2.y;
-            var skip: Bool;
-            skip = false;
+            var skip: Bool = false;
             var projFound: Bool = false;
             var closestInterDsq: Float = Math.POSITIVE_INFINITY;
             var eDir: Int = Visibility.getEdgeDir(e);
@@ -1735,8 +1734,7 @@ class Visibility {
                     if ((tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) * (tmpRay3.dx * (w.y + w.dy - tmpRay3.y) - tmpRay3.dy * (w.x + w.dx - tmpRay3.x)) > 0.0) {
                         inter = null;
                     } else {
-                        var value: Float;
-                        value = (tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) / (tmpRay3.dy * w.dx - tmpRay3.dx * w.dy);
+                        var value: Float = (tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) / (tmpRay3.dy * w.dx - tmpRay3.dx * w.dy);
                         if (!(!(value < 0.0) && !(1.0 < value))) {
                             inter = null;
                         } else {
@@ -1751,14 +1749,10 @@ class Visibility {
                     if (!(inter != null && !((inter.x - this.tmpRay.x) * this.tmpRay.dx < 0.0) && !((inter.y - this.tmpRay.y) * this.tmpRay.dy < 0.0))) {
                         w = w.next;
                     } else {
-                        var center3: IPoint;
-                        center3 = this.center;
-                        var dx: Float;
-                        dx = inter.x - center3.x;
-                        var dy: Float;
-                        dy = inter.y - center3.y;
-                        var interDsq: Float;
-                        interDsq = dx * dx + dy * dy;
+                        var center3: IPoint = this.center;
+                        var dx: Float = inter.x - center3.x;
+                        var dy: Float = inter.y - center3.y;
+                        var interDsq: Float = dx * dx + dy * dy;
                         if (interDsq < e.distSq) {
                             skip = true;
                             break;
@@ -1768,14 +1762,12 @@ class Visibility {
                                 w = w.next;
                                 continue;
                             }
-                            var onCircle: Bool;
-                            onCircle = false;
+                            var onCircle: Bool = false;
                             if (rangeSq < interDsq) {
                                 inter.x = inter.x - this.center.x;
                                 inter.y = inter.y - this.center.y;
                                 inter.normalize();
-                                var range2: Float;
-                                range2 = this.range;
+                                var range2: Float = this.range;
                                 inter.x *= range2;
                                 inter.y *= range2;
                                 inter.x = inter.x + this.center.x;
@@ -1785,8 +1777,7 @@ class Visibility {
                             }
                             if (interDsq < closestInterDsq) {
                                 closestInterDsq = interDsq;
-                                var eProj: Proj;
-                                eProj = e.proj;
+                                var eProj: Proj = e.proj;
                                 eProj.x = inter.x;
                                 eProj.y = inter.y;
                                 e.proj.wall = (onCircle ? null : w);
@@ -1802,19 +1793,15 @@ class Visibility {
             } else {
                 if (e.hasProj && !projFound) {
                     e.proj.wall = null;
-                    var eProj2: Proj;
-                    eProj2 = e.proj;
+                    var eProj2: Proj = e.proj;
                     eProj2.x = e.x - this.center.x;
                     eProj2.y = e.y - this.center.y;
                     e.proj.normalize();
-                    var eProj3: Proj;
-                    eProj3 = e.proj;
-                    var range3: Float;
-                    range3 = this.range;
+                    var eProj3: Proj = e.proj;
+                    var range3: Float = this.range;
                     eProj3.x *= range3;
                     eProj3.y *= range3;
-                    var eProj4: Proj;
-                    eProj4 = e.proj;
+                    var eProj4: Proj = e.proj;
                     eProj4.x = e.proj.x + this.center.x;
                     eProj4.y = e.proj.y + this.center.y;
                 }

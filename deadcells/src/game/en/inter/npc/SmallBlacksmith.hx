@@ -111,10 +111,10 @@ class SmallBlacksmith extends en.inter.Npc {
         var flag: Bool;
         if (!this.cd.has("talked") && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
-            var hasColl: Bool;
             var rtFlag0:Bool = false;
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
+            var hasColl: Bool;
             if (Std.is(gameHero, en.inter.Door) || Std.is(gameHero, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = gameHero.cx;
@@ -175,7 +175,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             flag3 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag3 = true; } else { flag3 = false; }
+                            flag3 = fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0;
                         }
                     } else {
                         flag3 = true;
@@ -221,7 +221,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                 flag6 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0) { flag6 = true; } else { flag6 = false; }
+                                flag6 = fastSpot2 != null
+                                    && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag6 = true;
@@ -299,7 +300,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
+                                        flag10 = fastSpot3 != null
+                                            && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0;
                                     }
                                 } else {
                                     flag10 = true;
@@ -353,7 +355,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot4 != null
+                                            && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -504,18 +507,11 @@ class SmallBlacksmith extends en.inter.Npc {
         var flag19: Bool;
         if (distSq <= 169.0) {
             var gameHero5: en.Hero = this._level.game.hero;
-            var hasColl2: Bool;
             var rtFlag1:Bool = false;
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
-            if (Std.is(gameHero5, en.inter.Door) || Std.is(gameHero5, en.active.EtheralDoorSocle)) {
-                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Int = gameHero5.cx;
-                var cy3: Int = gameHero5.cy;
-                hasColl2 = levelMap14.hasColl(cx4, cy3);
-            } else {
-                hasColl2 = false;
-            }
+            var hasColl2: Bool = (Std.is(gameHero5, en.inter.Door) || Std.is(gameHero5, en.active.EtheralDoorSocle))
+                && (this._level == null ? null : this._level.map).hasColl(gameHero5.cx, gameHero5.cy);
             if (hasColl2) {
                 flag19 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, (null : Null<Int>));
             } else {
@@ -567,7 +563,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             flag21 = false;
                         } else {
                             var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
-                            if (fastSpot5 != null && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0) { flag21 = true; } else { flag21 = false; }
+                            flag21 = fastSpot5 != null && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0;
                         }
                     } else {
                         flag21 = true;
@@ -613,7 +609,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                 flag24 = false;
                             } else {
                                 var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
-                                if (fastSpot6 != null && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0) { flag24 = true; } else { flag24 = false; }
+                                flag24 = fastSpot6 != null
+                                    && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0;
                             }
                         } else {
                             flag24 = true;
@@ -691,7 +688,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                     } else {
                                         var fastSpots4: Array<SpotFlags>;
                                         var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
-                                        if (fastSpot7 != null && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0) { flag28 = true; } else { flag28 = false; }
+                                        flag28 = fastSpot7 != null
+                                            && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0;
                                     }
                                 } else {
                                     flag28 = true;
@@ -745,7 +743,8 @@ class SmallBlacksmith extends en.inter.Npc {
                                     } else {
                                         var fastSpots5: Array<SpotFlags>;
                                         var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
-                                        if (fastSpot8 != null && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0) { flag30 = true; } else { flag30 = false; }
+                                        flag30 = fastSpot8 != null
+                                            && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0;
                                     }
                                 } else {
                                     flag30 = true;
@@ -801,8 +800,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         var flag32: Bool = true;
                         if (flag31) {
                             for (i7 in n61...(n63 + 1)) {
-                                var flag33: Bool = isPositionEmptyWithoutOneWay2(n76, i7);
-                                if (!flag33) {
+                                if (!isPositionEmptyWithoutOneWay2(n76, i7)) {
                                     flag32 = false;
                                     break;
                                 }
@@ -814,8 +812,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             }
                         } else {
                             for (i8 in n61...(n63 + 1)) {
-                                var flag34: Bool = isPositionEmptyWithoutOneWay2(i8, n76);
-                                if (!flag34) {
+                                if (!isPositionEmptyWithoutOneWay2(i8, n76)) {
                                     flag32 = false;
                                     break;
                                 }

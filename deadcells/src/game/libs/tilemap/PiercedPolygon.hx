@@ -423,10 +423,10 @@ class PiercedPolygon {
                                 flag = outside <= s.ref;
                         }
                     }
-                    var flag2: Bool;
                     var n3: Int = (flag ? 1 : 0);
                     var aboveInterY2: Int = interY - 1;
                     var outside236=s.outsideVal; var outside2: Int = interX < 0 || interX >= parser.wid ? outside236 : (aboveInterY2 < 0 || aboveInterY2 >= parser.hei ? outside236 : parser.grid[aboveInterY2 * parser.wid + interX]);
+                    var flag2: Bool;
                     if (s.earlyFilter != null && !s.earlyFilter(outside2)) {
                         flag2 = false;
                     } else {
@@ -450,9 +450,9 @@ class PiercedPolygon {
                                 flag2 = outside2 <= s.ref;
                         }
                     }
-                    var flag3: Bool;
                     var n5: Int = n3 | (flag2 ? 1 : 0) << 1;
                     var outside262=s.outsideVal; var outside3: Int = interX < 0 || interX >= parser.wid ? outside262 : (interY < 0 || interY >= parser.hei ? outside262 : parser.grid[interY * parser.wid + interX]);
+                    var flag3: Bool;
                     if (s.earlyFilter != null && !s.earlyFilter(outside3)) {
                         flag3 = false;
                     } else {
@@ -476,10 +476,10 @@ class PiercedPolygon {
                                 flag3 = outside3 <= s.ref;
                         }
                     }
-                    var flag4: Bool;
                     var n6: Int = n5 | (flag3 ? 1 : 0) << 2;
                     var leftInterX2: Int = interX - 1;
                     var outside289=s.outsideVal; var outside4: Int = leftInterX2 < 0 || leftInterX2 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + leftInterX2]);
+                    var flag4: Bool;
                     if (s.earlyFilter != null && !s.earlyFilter(outside4)) {
                         flag4 = false;
                     } else {

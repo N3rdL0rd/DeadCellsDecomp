@@ -76,7 +76,6 @@ class AspectSelect extends Process {
         this.aspectInter = new h2d.Interactive(0.0, 0.0, this.aspectMask, null);
         var fn: (Void -> Float);
         this.aspectInter.onWheel = function(e: hxd.Event) {
-            var hSprite: Bool;
             var centerFactorX: Float;
             var pivot5: h2d.Flow;
             var value: Float;
@@ -86,6 +85,7 @@ class AspectSelect extends Process {
             var fn3: (Void -> Float);
             var fn4: ((Dynamic) -> Void);
             var fn5: ((Float) -> Void);
+            var hSprite: Bool;
             if (this.controller != null) {
                 var arg0Controller: tool.Controller.ControllerAccess = this.controller;
                 hSprite = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -309,7 +309,6 @@ class AspectSelect extends Process {
         var rtSuffix49: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind8: tool.InventItemKind;
-        var flag2: Bool;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind9: tool.InventItemKind;
         var langT5: GetText;
@@ -1188,6 +1187,7 @@ class AspectSelect extends Process {
                                 }
                                 untranslated = langT4.untranslated("{" + str2 + "@CL}");
                             } else {
+                                var flag2: Bool;
                                 var flag2:Bool;
                                 if (tier == null) {
                                     if (ii._itemData == null) {
@@ -2452,8 +2452,7 @@ class AspectSelect extends Process {
                                     }
                                     if (subIcon.pivot.isUndefined) {
                                         var rtY = subIcon.lib.defaultCenterY;
-                                        var pivot2: SpritePivot;
-                                        pivot2 = subIcon.pivot;
+                                        var pivot2: SpritePivot = subIcon.pivot;
                                         pivot2.centerFactorX = subIcon.lib.defaultCenterX;
                                         pivot2.centerFactorY = rtY;
                                         pivot2.usingFactor = true;
@@ -2539,14 +2538,11 @@ class AspectSelect extends Process {
             var fbBox3: UIBox = this.aspects[this.curAspectId].fb.box;
             var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
             if (this.aspectMask.height * 0.75 < value2 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
-                var fbY: Float;
-                fbY = this.aspects[this.curAspectId].fb.y;
-                var fbBox4: UIBox;
-                fbBox4 = this.aspects[this.curAspectId].fb.box;
+                var fbY: Float = this.aspects[this.curAspectId].fb.y;
+                var fbBox4: UIBox = this.aspects[this.curAspectId].fb.box;
                 newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.aspectMask.height * 0.75);
             } else {
-                var value3: Float;
-                value3 = newY + this.aspects[this.curAspectId].fb.y;
+                var value3: Float = newY + this.aspects[this.curAspectId].fb.y;
                 if (value3 < this.aspectMask.height * 0.15 && newY < 0.0) {
                     newY = -(this.aspects[this.curAspectId].fb.y - this.aspectMask.height * 0.15);
                 }
@@ -2562,8 +2558,7 @@ class AspectSelect extends Process {
                 aspectFlow = this.aspectFlow;
                 aspectFlow.y = newY;
             } else {
-                var tw2: Tweenie;
-                tw2 = this.tw;
+                var tw2: Tweenie = this.tw;
                 var v02: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
                 v02 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -2610,13 +2605,10 @@ class AspectSelect extends Process {
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
             var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
             if (this.aspectMask.height < value7 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
-                var fbY2: Float;
-                fbY2 = this.aspects[this.curAspectId].fb.y;
-                var fbBox6: UIBox;
-                fbBox6 = this.aspects[this.curAspectId].fb.box;
+                var fbY2: Float = this.aspects[this.curAspectId].fb.y;
+                var fbBox6: UIBox = this.aspects[this.curAspectId].fb.box;
                 newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2) - this.aspectMask.height);
-                var tw5: Tweenie;
-                tw5 = this.tw;
+                var tw5: Tweenie = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
                 v05 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -2626,12 +2618,10 @@ class AspectSelect extends Process {
 
                 tw5.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v05, Float));
             } else {
-                var value8: Float;
-                value8 = newY + this.aspects[this.curAspectId].fb.y;
+                var value8: Float = newY + this.aspects[this.curAspectId].fb.y;
                 if (value8 < 0.0 && newY < 0.0) {
                     newY = -this.aspects[this.curAspectId].fb.y;
-                    var tw6: Tweenie;
-                    tw6 = this.tw;
+                    var tw6: Tweenie = this.tw;
                     var v06: Null<Float>;
                     var rtGuits_speedCursor = "ts_speedCursor";
                     v06 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -2783,8 +2773,7 @@ class AspectSelect extends Process {
                 iPoint.x = -Std.int(line2.pivot.coordX + realX2);
                 iPoint.y = -Std.int(line2.pivot.coordY + realY2);
             } else {
-                var pivot3: libs.heaps.slib.SpritePivot;
-                pivot3 = line2.pivot;
+                var pivot3: libs.heaps.slib.SpritePivot = line2.pivot;
                 if (!pivot3.isUndefined && pivot3.usingFactor) {
                     iPoint.x = -Std.int(realWid2 * line2.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
@@ -2799,8 +2788,7 @@ class AspectSelect extends Process {
                 iPoint.x = -Std.int(line2.pivot.coordX);
                 iPoint.y = -Std.int(line2.pivot.coordY);
             } else {
-                var pivot5: libs.heaps.slib.SpritePivot;
-                pivot5 = line2.pivot;
+                var pivot5: libs.heaps.slib.SpritePivot = line2.pivot;
                 if (!pivot5.isUndefined && pivot5.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * line2.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
@@ -2849,8 +2837,7 @@ class AspectSelect extends Process {
                 iPoint2.x = -Std.int(gb5.pivot.coordX + realX3);
                 iPoint2.y = -Std.int(gb5.pivot.coordY + realY3);
             } else {
-                var pivot7: libs.heaps.slib.SpritePivot;
-                pivot7 = gb5.pivot;
+                var pivot7: libs.heaps.slib.SpritePivot = gb5.pivot;
                 if (!pivot7.isUndefined && pivot7.usingFactor) {
                     iPoint2.x = -Std.int(realWid3 * gb5.pivot.centerFactorX + realX3);
                     iPoint2.y = -Std.int(realHei3 * gb5.pivot.centerFactorY + realY3);
@@ -2865,8 +2852,7 @@ class AspectSelect extends Process {
                 iPoint2.x = -Std.int(gb5.pivot.coordX);
                 iPoint2.y = -Std.int(gb5.pivot.coordY);
             } else {
-                var pivot9: libs.heaps.slib.SpritePivot;
-                pivot9 = gb5.pivot;
+                var pivot9: libs.heaps.slib.SpritePivot = gb5.pivot;
                 if (!pivot9.isUndefined && pivot9.usingFactor) {
                     iPoint2.x = -Std.int(rawTileWidth2 * gb5.pivot.centerFactorX);
                     iPoint2.y = -Std.int(rawTileHeight2 * gb5.pivot.centerFactorY);
@@ -2900,8 +2886,7 @@ class AspectSelect extends Process {
                 iPoint3.x = -Std.int(gt4.pivot.coordX + realX4);
                 iPoint3.y = -Std.int(gt4.pivot.coordY + realY4);
             } else {
-                var pivot11: libs.heaps.slib.SpritePivot;
-                pivot11 = gt4.pivot;
+                var pivot11: libs.heaps.slib.SpritePivot = gt4.pivot;
                 if (!pivot11.isUndefined && pivot11.usingFactor) {
                     iPoint3.x = -Std.int(realWid4 * gt4.pivot.centerFactorX + realX4);
                     iPoint3.y = -Std.int(realHei4 * gt4.pivot.centerFactorY + realY4);
@@ -2916,8 +2901,7 @@ class AspectSelect extends Process {
                 iPoint3.x = -Std.int(gt4.pivot.coordX);
                 iPoint3.y = -Std.int(gt4.pivot.coordY);
             } else {
-                var pivot13: libs.heaps.slib.SpritePivot;
-                pivot13 = gt4.pivot;
+                var pivot13: libs.heaps.slib.SpritePivot = gt4.pivot;
                 if (!pivot13.isUndefined && pivot13.usingFactor) {
                     iPoint3.x = -Std.int(rawTileWidth3 * gt4.pivot.centerFactorX);
                     iPoint3.y = -Std.int(rawTileHeight3 * gt4.pivot.centerFactorY);
@@ -2943,19 +2927,15 @@ class AspectSelect extends Process {
         if (this.controller != null) {
             var isPressedDir: Bool;
             if (this.curAspectId < this.aspects.length - 1) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
+                var controller4: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir: Bool = controller4.isDownDir(12);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
-                isPressedDir = controller5.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(12);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var fb2: FlowBox;
-                    fb2 = this.aspects[this.curAspectId].fb;
+                    var fb2: FlowBox = this.aspects[this.curAspectId].fb;
                     fb2.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -2967,19 +2947,15 @@ class AspectSelect extends Process {
             }
             var isPressedDir2: Bool;
             if (this.curAspectId > 0) {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
+                var controller6: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir2: Bool = controller6.isDownDir(10);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                isPressedDir2 = controller7.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(10);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var fb3: FlowBox;
-                    fb3 = this.aspects[this.curAspectId].fb;
+                    var fb3: FlowBox = this.aspects[this.curAspectId].fb;
                     fb3.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -2993,8 +2969,7 @@ class AspectSelect extends Process {
             var isDownDir3: Bool = controller8.isDownDir(12);
             var flag: Bool;
             if (!isDownDir3) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir4: Bool = controller2.isDownDir(10);
                 flag = !isDownDir4;
             } else {
@@ -3008,8 +2983,7 @@ class AspectSelect extends Process {
             if (isPressed) {
                 this.onValidate();
             } else {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
                 var isPressed2: Bool = controller3.isPressed(16);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);

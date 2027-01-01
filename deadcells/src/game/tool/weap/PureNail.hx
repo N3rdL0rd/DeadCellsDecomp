@@ -42,8 +42,7 @@ class PureNail extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (this.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -153,12 +152,10 @@ class PureNail extends tool.Weapon {
         var omitted: Null<Int> = null;
         var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         for (e in this.owner._level.getEntities(en.LevelTrap)) {
-            var throughOneWays: Bool;
-            throughOneWays = cast(super.get_curSkillInf().props.limit, Float) > 0.0;
+            var throughOneWays: Bool = cast(super.get_curSkillInf().props.limit, Float) > 0.0;
             var flag: Bool;
             if (!this.destroyed) {
-                var owner2: en.Hero;
-                owner2 = this.owner;
+                var owner2: en.Hero = this.owner;
                 flag = owner2.life > 0 && !owner2.destroyed;
             } else {
                 flag = false;
@@ -174,8 +171,7 @@ class PureNail extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var areaRelativeTo2: Entity;
-                            areaRelativeTo2 = area.relativeTo;
+                            var areaRelativeTo2: Entity = area.relativeTo;
                             value = ((areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0) + area.x * area.relativeTo.dir;
                         }
                         var flag3: Bool;
@@ -184,8 +180,7 @@ class PureNail extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
-                                var areaRelativeTo3: Entity;
-                                areaRelativeTo3 = area.relativeTo;
+                                var areaRelativeTo3: Entity = area.relativeTo;
                                 value2 = ((areaRelativeTo3.cx + areaRelativeTo3.xr) * 24.0) + area.x * area.relativeTo.dir;
                             }
                             flag3 = value2 < (((e.cx + e.xr) * 24.0) + e.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -199,12 +194,10 @@ class PureNail extends tool.Weapon {
                                 value3 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo6: Entity;
-                                    areaRelativeTo6 = area.relativeTo;
+                                    var areaRelativeTo6: Entity = area.relativeTo;
                                     value3 = ((areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo8: Entity;
-                                    areaRelativeTo8 = area.relativeTo;
+                                    var areaRelativeTo8: Entity = area.relativeTo;
                                     value3 = ((areaRelativeTo8.cy + areaRelativeTo8.yr) * 24.0) - areaRelativeTo8.hei * 0.5 + area.y;
                                 }
                             }
@@ -218,12 +211,10 @@ class PureNail extends tool.Weapon {
                                 value4 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo10: Entity;
-                                    areaRelativeTo10 = area.relativeTo;
+                                    var areaRelativeTo10: Entity = area.relativeTo;
                                     value4 = ((areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo12: Entity;
-                                    areaRelativeTo12 = area.relativeTo;
+                                    var areaRelativeTo12: Entity = area.relativeTo;
                                     value4 = ((areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0) - areaRelativeTo12.hei * 0.5 + area.y;
                                 }
                             }
@@ -236,8 +227,7 @@ class PureNail extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value5 = area.x;
                         } else {
-                            var areaRelativeTo13: Entity;
-                            areaRelativeTo13 = area.relativeTo;
+                            var areaRelativeTo13: Entity = area.relativeTo;
                             value5 = ((areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0) + area.x * area.relativeTo.dir;
                         }
                         var flag5: Bool;
@@ -246,8 +236,7 @@ class PureNail extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
-                                var areaRelativeTo15: Entity;
-                                areaRelativeTo15 = area.relativeTo;
+                                var areaRelativeTo15: Entity = area.relativeTo;
                                 value6 = ((areaRelativeTo15.cx + areaRelativeTo15.xr) * 24.0) + area.x * area.relativeTo.dir;
                             }
                             flag5 = value6 < (((e.cx + e.xr) * 24.0) + e.radius) + area.widPx * 0.5;
@@ -261,12 +250,10 @@ class PureNail extends tool.Weapon {
                                 value7 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo18: Entity;
-                                    areaRelativeTo18 = area.relativeTo;
+                                    var areaRelativeTo18: Entity = area.relativeTo;
                                     value7 = ((areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo20: Entity;
-                                    areaRelativeTo20 = area.relativeTo;
+                                    var areaRelativeTo20: Entity = area.relativeTo;
                                     value7 = ((areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0) - areaRelativeTo20.hei * 0.5 + area.y;
                                 }
                             }
@@ -280,12 +267,10 @@ class PureNail extends tool.Weapon {
                                 value8 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo22: Entity;
-                                    areaRelativeTo22 = area.relativeTo;
+                                    var areaRelativeTo22: Entity = area.relativeTo;
                                     value8 = ((areaRelativeTo22.cy + areaRelativeTo22.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo24: Entity;
-                                    areaRelativeTo24 = area.relativeTo;
+                                    var areaRelativeTo24: Entity = area.relativeTo;
                                     value8 = ((areaRelativeTo24.cy + areaRelativeTo24.yr) * 24.0) - areaRelativeTo24.hei * 0.5 + area.y;
                                 }
                             }
@@ -300,8 +285,7 @@ class PureNail extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value9 = area.x;
                         } else {
-                            var areaRelativeTo25: Entity;
-                            areaRelativeTo25 = area.relativeTo;
+                            var areaRelativeTo25: Entity = area.relativeTo;
                             value9 = (areaRelativeTo25.cx + areaRelativeTo25.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
@@ -309,27 +293,22 @@ class PureNail extends tool.Weapon {
                             value10 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo28: Entity;
-                                areaRelativeTo28 = area.relativeTo;
+                                var areaRelativeTo28: Entity = area.relativeTo;
                                 value10 = (areaRelativeTo28.cy + areaRelativeTo28.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo30: Entity;
-                                areaRelativeTo30 = area.relativeTo;
+                                var areaRelativeTo30: Entity = area.relativeTo;
                                 value10 = (areaRelativeTo30.cy + areaRelativeTo30.yr) * 24.0 - areaRelativeTo30.hei * 0.5 + area.y;
                             }
                         }
-                        var eX: Float;
-                        eX = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                        var eX: Float = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
                         flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= ((area.widPx / 24.0 * 24.0 * 0.5) + e.radius) * ((area.widPx / 24.0) * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
                             value13 = area.x;
                         } else {
-                            var areaRelativeTo31: Entity;
-                            areaRelativeTo31 = area.relativeTo;
+                            var areaRelativeTo31: Entity = area.relativeTo;
                             value13 = (areaRelativeTo31.cx + areaRelativeTo31.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag7: Bool;
@@ -338,8 +317,7 @@ class PureNail extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
-                                var areaRelativeTo33: Entity;
-                                areaRelativeTo33 = area.relativeTo;
+                                var areaRelativeTo33: Entity = area.relativeTo;
                                 value14 = (areaRelativeTo33.cx + areaRelativeTo33.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag7 = (e.cx + e.xr) * 24.0 < (value14 + area.widPx * 0.5) + e.radius * 0.75;
@@ -353,21 +331,16 @@ class PureNail extends tool.Weapon {
                                 value15 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo36: Entity;
-                                    areaRelativeTo36 = area.relativeTo;
+                                    var areaRelativeTo36: Entity = area.relativeTo;
                                     value15 = (areaRelativeTo36.cy + areaRelativeTo36.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo38: Entity;
-                                    areaRelativeTo38 = area.relativeTo;
+                                    var areaRelativeTo38: Entity = area.relativeTo;
                                     value15 = (areaRelativeTo38.cy + areaRelativeTo38.yr) * 24.0 - areaRelativeTo38.hei * 0.5 + area.y;
                                 }
                             }
-                            var eY: Float;
-                            eY = (e.cy + e.yr) * 24.0;
-                            var value17: Float;
-                            value17 = eY - e.hei * 0.5;
-                            var value18: Float;
-                            value18 = value15 - area.heiPx * 0.5;
+                            var eY: Float = (e.cy + e.yr) * 24.0;
+                            var value17: Float = eY - e.hei * 0.5;
+                            var value18: Float = value15 - area.heiPx * 0.5;
                             flag9 = value17 >= value18 - e.radius * 0.75;
                         } else {
                             flag9 = false;
@@ -378,31 +351,21 @@ class PureNail extends tool.Weapon {
                                 value19 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo40: Entity;
-                                    areaRelativeTo40 = area.relativeTo;
-                                    var cy27: Float;
-                                    cy27 = areaRelativeTo40.cy;
-                                    var value20: Float;
-                                    value20 = cy27 + areaRelativeTo40.yr;
+                                    var areaRelativeTo40: Entity = area.relativeTo;
+                                    var cy27: Float = areaRelativeTo40.cy;
+                                    var value20: Float = cy27 + areaRelativeTo40.yr;
                                     value19 = value20 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo42: Entity;
-                                    areaRelativeTo42 = area.relativeTo;
-                                    var cy29: Float;
-                                    cy29 = areaRelativeTo42.cy;
-                                    var value21: Float;
-                                    value21 = cy29 + areaRelativeTo42.yr;
+                                    var areaRelativeTo42: Entity = area.relativeTo;
+                                    var cy29: Float = areaRelativeTo42.cy;
+                                    var value21: Float = cy29 + areaRelativeTo42.yr;
                                     value19 = value21 * 24.0 - areaRelativeTo42.hei * 0.5 + area.y;
                                 }
                             }
-                            var eCy14: Float;
-                            eCy14 = e.cy;
-                            var value22: Float;
-                            value22 = (eCy14 + e.yr) * 24.0;
-                            var value23: Float;
-                            value23 = value22 - e.hei * 0.5;
-                            var value24: Float;
-                            value24 = value19 + area.heiPx * 0.5;
+                            var eCy14: Float = e.cy;
+                            var value22: Float = (eCy14 + e.yr) * 24.0;
+                            var value23: Float = value22 - e.hei * 0.5;
+                            var value24: Float = value19 + area.heiPx * 0.5;
                             flag2 = value23 < value24 + e.radius * 0.75;
                         } else {
                             flag2 = false;
@@ -415,86 +378,60 @@ class PureNail extends tool.Weapon {
             }
             var levelTrapsHit: Bool;
             if (flag2) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var eCx15: Int;
-                eCx15 = e.cx;
-                var eCy15: Int;
-                eCy15 = e.cy;
-                var flag10: Bool;
-                if (eCx15 >= 0 && eCx15 < levelMap.wid && eCy15 >= 0 && eCy15 < levelMap.hei) {
-                    flag10 = levelMap.collisions[eCx15 + eCy15 * levelMap.wid] & 1 != 0;
-                } else {
-                    flag10 = true;
-                }
+                var levelMap: LevelMap = this.owner._level.map;
+                var eCx15: Int = e.cx;
+                var eCy15: Int = e.cy;
+                var flag10: Bool = eCx15 >= 0
+                    && eCx15 < levelMap.wid
+                    && eCy15 >= 0
+                    && eCy15 < levelMap.hei ? levelMap.collisions[eCx15 + eCy15 * levelMap.wid] & 1 != 0 : true;
                 if (!flag10) {
-                    var owner4: Entity;
-                    owner4 = this.owner;
-                    var is2: Bool;
-                    is2 = Std.is(e, en.inter.Door);
+                    var owner4: Entity = this.owner;
+                    var is2: Bool = Std.is(e, en.inter.Door);
                     var flag11: Bool;
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         flag11 = false;
                     } else {
                         var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                        var eCx16: Int;
-                        eCx16 = e.cx;
-                        var eCy16: Int;
-                        eCy16 = e.cy;
-                        if (eCx16 >= 0 && eCx16 < levelMap.wid && eCy16 >= 0 && eCy16 < levelMap.hei) {
-                            flag11 = levelMap.collisions[eCx16 + eCy16 * levelMap.wid] & 1 != 0;
-                        } else {
-                            flag11 = true;
-                        }
+                        var eCx16: Int = e.cx;
+                        var eCy16: Int = e.cy;
+                        flag11 = eCx16 >= 0
+                            && eCx16 < levelMap.wid
+                            && eCy16 >= 0
+                            && eCy16 < levelMap.hei ? levelMap.collisions[eCx16 + eCy16 * levelMap.wid] & 1 != 0 : true;
                     }
                     if (flag11) {
                         levelTrapsHit = owner4.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var cx17: Float;
-                        cx17 = owner4.cx;
-                        var cx: Int;
-                        cx = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
-                        var cy31: Float;
-                        cy31 = owner4.cy;
-                        var value25: Float;
-                        value25 = (cy31 + owner4.yr) * 24.0;
-                        var cy: Int;
-                        cy = Std.int((value25 - owner4.hei * 0.5) / 24.0);
-                        var eCx19: Float;
-                        eCx19 = e.cx;
-                        var cx2: Int;
-                        cx2 = Std.int((eCx19 + e.xr) * 24.0 / 24.0);
-                        var eCy19: Float;
-                        eCy19 = e.cy;
-                        var value26: Float;
-                        value26 = (eCy19 + e.yr) * 24.0;
-                        var cy2: Int;
-                        cy2 = Std.int((value26 - e.hei * 0.5) / 24.0);
+                        var cx17: Float = owner4.cx;
+                        var cx: Int = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
+                        var cy31: Float = owner4.cy;
+                        var value25: Float = (cy31 + owner4.yr) * 24.0;
+                        var cy: Int = Std.int((value25 - owner4.hei * 0.5) / 24.0);
+                        var eCx19: Float = e.cx;
+                        var cx2: Int = Std.int((eCx19 + e.xr) * 24.0 / 24.0);
+                        var eCy19: Float = e.cy;
+                        var value26: Float = (eCy19 + e.yr) * 24.0;
+                        var cy2: Int = Std.int((value26 - e.hei * 0.5) / 24.0);
                         if (omitted != null) {
-                            var n9: Int;
-                            n9 = cx;
-                            var n10: Int;
-                            n10 = cy;
-                            var n: Int;
-                            n = cx2;
-                            var n2: Int;
-                            n2 = cy2;
+                            var n9: Int = cx;
+                            var n10: Int = cy;
+                            var n: Int = cx2;
+                            var n2: Int = cy2;
                             var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                            var flag8: Bool;
-                            flag8 = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0)) || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            var flag8: Bool = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0))
+                                || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag12: Bool;
                             if (!flag8) {
                                 var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                var n11: Int;
-                                n11 = cast(null, Int);
-                                var cellIdx: Int;
-                                cellIdx = cx + cy * levelMap3.wid;
+                                var n11: Int = cast(null, Int);
+                                var cellIdx: Int = cx + cy * levelMap3.wid;
                                 if (cellIdx >= levelMap3.fastSpots.length) {
                                     flag12 = false;
                                 } else {
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap3.fastSpots[cellIdx];
-                                    if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag12 = true; } else { flag12 = false; }
+                                    var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
+                                    flag12 = fastSpot != null
+                                        && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0 ? true : false;
                                 }
                             } else {
                                 flag12 = true;
@@ -502,21 +439,19 @@ class PureNail extends tool.Weapon {
                             var flag13: Bool;
                             if (flag12) {
                                 var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                var flag14: Bool;
-                                flag14 = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0)) || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                var flag14: Bool = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0))
+                                    || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                 var flag15: Bool;
                                 if (!flag14) {
                                     var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                    var n13: Int;
-                                    n13 = cast(null, Int);
-                                    var cellIdx: Int;
-                                    cellIdx = cx2 + cy2 * levelMap5.wid;
+                                    var n13: Int = cast(null, Int);
+                                    var cellIdx: Int = cx2 + cy2 * levelMap5.wid;
                                     if (cellIdx >= levelMap5.fastSpots.length) {
                                         flag15 = false;
                                     } else {
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap5.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag15 = true; } else { flag15 = false; }
+                                        var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
+                                        flag15 = fastSpot2 != null
+                                            && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0 ? true : false;
                                     }
                                 } else {
                                     flag15 = true;
@@ -528,16 +463,11 @@ class PureNail extends tool.Weapon {
                             if (flag13) {
                                 levelTrapsHit = false;
                             } else {
-                                var dy: Int;
-                                dy = cy2 - cy;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDy: Int;
-                                absDy = (dy < 0 ? -dy : dy);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var steep: Bool;
-                                steep = absDy > absDx;
+                                var dy: Int = cy2 - cy;
+                                var dx: Int = cx2 - cx;
+                                var absDy: Int = (dy < 0 ? -dy : dy);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var steep: Bool = absDy > absDx;
                                 if (steep) {
                                     n9 = cy;
                                     n10 = cx;
@@ -545,48 +475,38 @@ class PureNail extends tool.Weapon {
                                     n2 = cx2;
                                 }
                                 if (n < n9) {
-                                    var n19: Int;
-                                    n19 = n9;
+                                    var n19: Int = n9;
                                     n9 = n;
                                     n = n19;
-                                    var n20: Int;
-                                    n20 = n10;
+                                    var n20: Int = n10;
                                     n10 = n2;
                                     n2 = n20;
                                 }
-                                var diff: Int;
-                                diff = n - n9;
-                                var diff2: Int;
-                                diff2 = n2 - n10;
+                                var diff: Int = n - n9;
+                                var diff2: Int = n2 - n10;
                                 var absDiff2: Int;
                                 var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
                                 absDiff2 = Math.floor(absDiff);
-                                var n25: Int;
-                                n25 = Math.floor(diff / 2.0);
-                                var n3: Int;
-                                n3 = n10;
-                                var n4: Int;
-                                n4 = (n10 < n2 ? 1 : -1);
-                                var levelTrapsHit2: Bool;
-                                levelTrapsHit2 = true;
+                                var n25: Int = Math.floor(diff / 2.0);
+                                var n3: Int = n10;
+                                var n4: Int = (n10 < n2 ? 1 : -1);
+                                var levelTrapsHit2: Bool = true;
                                 if (steep) {
                                     for (i in n9...n + 1) {
                                         var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var flag18: Bool;
-                                        flag18 = (n3 >= 0 && n3 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n3, i) && levelMap6.collisions[n3 + i * levelMap6.wid] & 4 == 0)) || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n3 >= 0 && n3 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n3 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n3, i + 1)) || ({ var probeY: Int = i - 1; n3 >= 0 && n3 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n3 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        var flag18: Bool = (n3 >= 0 && n3 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n3, i) && levelMap6.collisions[n3 + i * levelMap6.wid] & 4 == 0))
+                                            || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n3 >= 0 && n3 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n3 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n3, i + 1)) || ({ var probeY: Int = i - 1; n3 >= 0 && n3 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n3 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag19: Bool;
                                         if (!flag18) {
                                             var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                            var n26: Int;
-                                            n26 = cast(null, Int);
-                                            var cellIdx: Int;
-                                            cellIdx = n3 + i * levelMap7.wid;
+                                            var n26: Int = cast(null, Int);
+                                            var cellIdx: Int = n3 + i * levelMap7.wid;
                                             if (cellIdx >= levelMap7.fastSpots.length) {
                                                 flag19 = false;
                                             } else {
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap7.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (n26 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n26 != 0) { flag19 = true; } else { flag19 = false; }
+                                                var fastSpot3: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                                flag19 = fastSpot3 != null
+                                                    && (n26 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n26 != 0 ? true : false;
                                             }
                                         } else {
                                             flag19 = true;
@@ -595,8 +515,7 @@ class PureNail extends tool.Weapon {
                                             levelTrapsHit2 = false;
                                             break;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n25 - absDiff2;
+                                        var diff2: Int = n25 - absDiff2;
                                         n25 = diff2;
                                         if (diff2 < 0) {
                                             n3 += n4;
@@ -606,21 +525,19 @@ class PureNail extends tool.Weapon {
                                 } else {
                                     for (i2 in n9...n + 1) {
                                         var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var flag20: Bool;
-                                        flag20 = (i2 >= 0 && i2 < levelMap8.wid && n3 >= 0 && n3 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n3) && levelMap8.collisions[i2 + n3 * levelMap8.wid] & 4 == 0)) || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); i2 >= 0 && i2 < probeMap.wid && n3 >= 0 && n3 < probeMap.hei && (probeMap.collisions[i2 + n3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n3 + 1)) || ({ var probeY: Int = n3 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                        var flag20: Bool = (i2 >= 0 && i2 < levelMap8.wid && n3 >= 0 && n3 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n3) && levelMap8.collisions[i2 + n3 * levelMap8.wid] & 4 == 0))
+                                            || (throughOneWays && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); i2 >= 0 && i2 < probeMap.wid && n3 >= 0 && n3 < probeMap.hei && (probeMap.collisions[i2 + n3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n3 + 1)) || ({ var probeY: Int = n3 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                         var flag21: Bool;
                                         if (!flag20) {
                                             var levelMap9: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                            var n29: Int;
-                                            n29 = cast(null, Int);
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n3 * levelMap9.wid;
+                                            var n29: Int = cast(null, Int);
+                                            var cellIdx: Int = i2 + n3 * levelMap9.wid;
                                             if (cellIdx >= levelMap9.fastSpots.length) {
                                                 flag21 = false;
                                             } else {
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap9.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0) { flag21 = true; } else { flag21 = false; }
+                                                var fastSpot4: SpotFlags = levelMap9.fastSpots[cellIdx];
+                                                flag21 = fastSpot4 != null
+                                                    && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0 ? true : false;
                                             }
                                         } else {
                                             flag21 = true;
@@ -629,8 +546,7 @@ class PureNail extends tool.Weapon {
                                             levelTrapsHit2 = false;
                                             break;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n25 - absDiff2;
+                                        var diff2: Int = n25 - absDiff2;
                                         n25 = diff2;
                                         if (diff2 < 0) {
                                             n3 += n4;
@@ -641,28 +557,19 @@ class PureNail extends tool.Weapon {
                                 levelTrapsHit = levelTrapsHit2;
                             }
                         } else {
-                            var n32: Int;
-                            n32 = cx;
-                            var n33: Int;
-                            n33 = cy;
-                            var n34: Int;
-                            n34 = cx2;
-                            var n35: Int;
-                            n35 = cy2;
+                            var n32: Int = cx;
+                            var n33: Int = cy;
+                            var n34: Int = cx2;
+                            var n35: Int = cy2;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (throughOneWays ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                             if (!(isPositionEmptyWithoutOneWay(cx, cy) && isPositionEmptyWithoutOneWay(cx2, cy2))) {
                                 levelTrapsHit = false;
                             } else {
-                                var dy: Int;
-                                dy = cy2 - cy;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDy: Int;
-                                absDy = (dy < 0 ? -dy : dy);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var steep: Bool;
-                                steep = absDy > absDx;
+                                var dy: Int = cy2 - cy;
+                                var dx: Int = cx2 - cx;
+                                var absDy: Int = (dy < 0 ? -dy : dy);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var steep: Bool = absDy > absDx;
                                 if (steep) {
                                     n32 = cy;
                                     n33 = cx;
@@ -670,40 +577,30 @@ class PureNail extends tool.Weapon {
                                     n35 = cx2;
                                 }
                                 if (n34 < n32) {
-                                    var n40: Int;
-                                    n40 = n32;
+                                    var n40: Int = n32;
                                     n32 = n34;
                                     n34 = n40;
-                                    var n41: Int;
-                                    n41 = n33;
+                                    var n41: Int = n33;
                                     n33 = n35;
                                     n35 = n41;
                                 }
-                                var diff: Int;
-                                diff = n34 - n32;
-                                var diff2: Int;
-                                diff2 = n35 - n33;
+                                var diff: Int = n34 - n32;
+                                var diff2: Int = n35 - n33;
                                 var absDiff2: Int;
                                 var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
                                 absDiff2 = Math.floor(absDiff);
-                                var n46: Int;
-                                n46 = Math.floor(diff / 2.0);
-                                var n47: Int;
-                                n47 = n33;
-                                var n48: Int;
-                                n48 = (n33 < n35 ? 1 : -1);
-                                var levelTrapsHit2: Bool;
-                                levelTrapsHit2 = true;
+                                var n46: Int = Math.floor(diff / 2.0);
+                                var n47: Int = n33;
+                                var n48: Int = (n33 < n35 ? 1 : -1);
+                                var levelTrapsHit2: Bool = true;
                                 if (steep) {
                                     for (i3 in n32...n34 + 1) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n47, i3);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n47, i3);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             levelTrapsHit2 = false;
                                             break;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n46 - absDiff2;
+                                        var diff2: Int = n46 - absDiff2;
                                         n46 = diff2;
                                         if (diff2 < 0) {
                                             n47 += n48;
@@ -712,14 +609,12 @@ class PureNail extends tool.Weapon {
                                     }
                                 } else {
                                     for (i4 in n32...n34 + 1) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n47);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n47);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             levelTrapsHit2 = false;
                                             break;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n46 - absDiff2;
+                                        var diff2: Int = n46 - absDiff2;
                                         n46 = diff2;
                                         if (diff2 < 0) {
                                             n47 += n48;
@@ -1086,12 +981,12 @@ class PureNail extends tool.Weapon {
             var eCy: Int = e.cy;
             var hasColl: Bool = levelMap.hasColl(eCx, eCy);
 
-        var hasColl2: Bool;
             if (!hasColl) {
             var owner3: en.Hero = this.owner;
             var throughOneWays2: Bool = throughOneWays;
             var n: Null<Int> = null;
             var owner: Entity = owner3;
+            var hasColl2: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx2: Int = e.cx;
@@ -1168,7 +1063,7 @@ class PureNail extends tool.Weapon {
                     flag10 = false;
                 } else {
                     var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag10 = true; } else { flag10 = false; }
+                    flag10 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag10 = true;
@@ -1210,7 +1105,7 @@ class PureNail extends tool.Weapon {
                         flag13 = false;
                     } else {
                         var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag13 = true; } else { flag13 = false; }
+                        flag13 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag13 = true;
@@ -1290,15 +1185,13 @@ class PureNail extends tool.Weapon {
                         var levelMap10: LevelMap = (owner._level == null ? null : owner._level.map);
                         var n29: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag16 = false;
                         } else {
                             var fastSpots2: Array<SpotFlags>;
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0) { flag16 = true; } else { flag16 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag16 = fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0;
                         }
                     } else {
                         flag16 = true;
@@ -1307,8 +1200,7 @@ class PureNail extends tool.Weapon {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -1355,18 +1247,15 @@ class PureNail extends tool.Weapon {
                     var flag18: Bool;
                     if (!flag17) {
                         var levelMap13: LevelMap = (owner._level == null ? null : owner._level.map);
-                        var n34: Int;
-                        n34 = cast(n, Int);
+                        var n34: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag18 = false;
                         } else {
                             var fastSpots3: Array<SpotFlags>;
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n34 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n34 != 0) { flag18 = true; } else { flag18 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag18 = fastSpot4 != null && (n34 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n34 != 0;
                         }
                     } else {
                         flag18 = true;
@@ -1375,8 +1264,7 @@ class PureNail extends tool.Weapon {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -1426,14 +1314,12 @@ class PureNail extends tool.Weapon {
         var result2: Bool = true;
         if (flag19) {
             for (i3 in n37...n39 + 1) {
-                var isPositionEmptyWithoutOneWay2: Bool;
-                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n52, i3);
+                var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n52, i3);
                 if (!isPositionEmptyWithoutOneWay2) {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n51 - absDiff3;
+                var diff: Int = n51 - absDiff3;
                 n51 = diff;
                 if (diff < 0) {
                     n52 += n53;
@@ -1442,14 +1328,12 @@ class PureNail extends tool.Weapon {
             }
         } else {
             for (i4 in n37...n39 + 1) {
-                var isPositionEmptyWithoutOneWay2: Bool;
-                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n52);
+                var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n52);
                 if (!isPositionEmptyWithoutOneWay2) {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n51 - absDiff3;
+                var diff: Int = n51 - absDiff3;
                 n51 = diff;
                 if (diff < 0) {
                     n52 += n53;
@@ -1467,12 +1351,10 @@ class PureNail extends tool.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         var animId: String = null;
         var enumIndex: Int = Type.enumIndex(this.currentNailAttackType);
-        var flag: Bool;
-        var walkOnGround: Bool;
-        var flag2: Bool;
         switch (enumIndex) {
             case 0:
                 var owner2: en.Hero = this.owner;
+                var flag: Bool;
                 if (owner2._level != null) {
                     var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     if (levelMap != null) {
@@ -1500,6 +1382,7 @@ class PureNail extends tool.Weapon {
                 } else {
                     flag = false;
                 }
+                var walkOnGround: Bool;
                 if (flag) {
                     var ownerDx: Float = this.owner.dx;
                     walkOnGround = (ownerDx < 0.0 ? -ownerDx : ownerDx) <= this.owner.runSpd * 0.25;
@@ -1510,6 +1393,7 @@ class PureNail extends tool.Weapon {
             case 1:
                 var str: String = "" + cinf.animId + "_";
                 var owner3: en.Hero = this.owner;
+                var flag2: Bool;
                 if (owner3._level != null) {
                     var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     if (levelMap4 != null) {
@@ -1568,14 +1452,12 @@ class PureNail extends tool.Weapon {
             var fxId: String = null;
             var enumIndex: Int = Type.enumIndex(this.currentNailAttackType);
             var owner2: en.Hero;
-            var flag: Bool;
-            var walkOnGround: Bool;
             var str: String;
             var owner3: en.Hero;
-            var flag2: Bool;
             switch (enumIndex) {
                 case 0:
                     owner2 = this.owner;
+                    var flag: Bool;
                     if (owner2._level != null) {
                         var levelMap: LevelMap;
                         if (owner2._level == null) {
@@ -1590,10 +1472,8 @@ class PureNail extends tool.Weapon {
                             } else {
                                 levelMap2 = owner2._level.map;
                             }
-                            var cx2: Int;
-                            cx2 = owner2.cx;
-                            var belowOwnerCy: Int;
-                            belowOwnerCy = owner2.cy + 1;
+                            var cx2: Int = owner2.cx;
+                            var belowOwnerCy: Int = owner2.cy + 1;
                             var levelMap3: LevelMap;
                             var cx: Int;
                             var cy: Int;
@@ -1617,9 +1497,9 @@ class PureNail extends tool.Weapon {
                     } else {
                         flag = false;
                     }
+                    var walkOnGround: Bool;
                     if (flag) {
-                        var ownerDx: Float;
-                        ownerDx = this.owner.dx;
+                        var ownerDx: Float = this.owner.dx;
                         walkOnGround = (ownerDx < 0.0 ? -ownerDx : ownerDx) <= this.owner.runSpd * 0.25;
                     } else {
                         walkOnGround = false;
@@ -1628,6 +1508,7 @@ class PureNail extends tool.Weapon {
                 case 1:
                     str = "" + cinf.fxId + "_";
                     owner3 = this.owner;
+                    var flag2: Bool;
                     if (owner3._level != null) {
                         var levelMap4: LevelMap;
                         if (owner3._level == null) {
@@ -1642,10 +1523,8 @@ class PureNail extends tool.Weapon {
                             } else {
                                 levelMap5 = owner3._level.map;
                             }
-                            var cx3: Int;
-                            cx3 = owner3.cx;
-                            var belowOwnerCy: Int;
-                            belowOwnerCy = owner3.cy + 1;
+                            var cx3: Int = owner3.cx;
+                            var belowOwnerCy: Int = owner3.cy + 1;
                             var levelMap6: LevelMap;
                             var cx4: Int;
                             var cy2: Int;
@@ -1695,20 +1574,12 @@ class PureNail extends tool.Weapon {
             var parent3: tool.Controller = ownerController.parent;
             var primary: Int = parent3.get_bindings().primary[rtAxis11_204];
             var isDown: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                isDown = false;
-            } else {
-                isDown = hxd.Key.isDown(primary);
-            }
+            isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
                 secondary = parent3.get_bindings().secondary[rtAxis11_204];
-                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                    isDown2 = false;
-                } else {
-                    isDown2 = hxd.Key.isDown(secondary);
-                }
+                isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
             }
@@ -1716,48 +1587,29 @@ class PureNail extends tool.Weapon {
             if (!isDown2) {
                 var third: Int;
                 third = parent3.get_bindings().third[rtAxis11_204];
-                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
-                    isDown3 = false;
-                } else {
-                    isDown3 = hxd.Key.isDown(third);
-                }
+                isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
             if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_204]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_204])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_204])) {
                 result = -1.0 * n;
             } else {
-                var parent2: tool.Controller;
-                parent2 = ownerController.parent;
-                var primary2: Int;
-                primary2 = parent2.get_bindings().primary[rtAxis13_204];
-                var isDown4: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0) {
-                    isDown4 = false;
-                } else {
-                    isDown4 = hxd.Key.isDown(primary2);
-                }
+                var parent2: tool.Controller = ownerController.parent;
+                var primary2: Int = parent2.get_bindings().primary[rtAxis13_204];
+                var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                    || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int;
-                    secondary2 = parent2.get_bindings().secondary[rtAxis13_204];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                        isDown5 = false;
-                    } else {
-                        isDown5 = hxd.Key.isDown(secondary2);
-                    }
+                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis13_204];
+                    isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
                     isDown5 = true;
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int;
-                    third2 = parent2.get_bindings().third[rtAxis13_204];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0) {
-                        isDown6 = false;
-                    } else {
-                        isDown6 = hxd.Key.isDown(third2);
-                    }
+                    var third2: Int = parent2.get_bindings().third[rtAxis13_204];
+                    isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
@@ -1767,23 +1619,19 @@ class PureNail extends tool.Weapon {
                     if (ownerController.parent.gc == null) {
                         result = 0.0;
                     } else {
-                        var value: Float;
-                        value = 0.0;
+                        var value: Float = 0.0;
                         for (movementStick in movementSticks) {
-                            var parentGc: GamePad;
-                            parentGc = ownerController.parent.gc;
+                            var parentGc: GamePad = ownerController.parent.gc;
                             var value2: Float;
                             if (leftDeadZone == null) {
                                 value2 = -1.0;
                             } else {
-                                var leftDeadZone3: Float;
-                                leftDeadZone3 = cast(leftDeadZone, Float);
+                                var leftDeadZone3: Float = cast(leftDeadZone, Float);
                                 value2 = (leftDeadZone3 < 0.0 ? 0.0 : (leftDeadZone3 > 1.0 ? 1.0 : leftDeadZone3));
                             }
                             var value3: Float;
                             if (parentGc.device != null) {
-                                var mapping: Int;
-                                mapping = GamePad.MAPPING[movementStick];
+                                var mapping: Int = GamePad.MAPPING[movementStick];
                                 var value4: Float = (mapping > -1 && mapping < parentGc.device.values.length ? parentGc.device.values[mapping] : 0.0);
                                 var deadZone: Float = (value2 < 0.0 ? parentGc.deadZone : value2);
                                 value3 = (-deadZone < value4 && value4 < deadZone ? 0.0 : value4);
@@ -1814,20 +1662,12 @@ class PureNail extends tool.Weapon {
             var parent3: tool.Controller = ownerController.parent;
             var primary: Int = parent3.get_bindings().primary[rtAxis12_202];
             var isDown: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                isDown = false;
-            } else {
-                isDown = hxd.Key.isDown(primary);
-            }
+            isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
                 secondary = parent3.get_bindings().secondary[rtAxis12_202];
-                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                    isDown2 = false;
-                } else {
-                    isDown2 = hxd.Key.isDown(secondary);
-                }
+                isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
             }
@@ -1835,48 +1675,29 @@ class PureNail extends tool.Weapon {
             if (!isDown2) {
                 var third: Int;
                 third = parent3.get_bindings().third[rtAxis12_202];
-                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
-                    isDown3 = false;
-                } else {
-                    isDown3 = hxd.Key.isDown(third);
-                }
+                isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
             if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis12_202]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis12_202])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis12_202])) {
                 result = -1.0 * n;
             } else {
-                var parent2: tool.Controller;
-                parent2 = ownerController.parent;
-                var primary2: Int;
-                primary2 = parent2.get_bindings().primary[rtAxis10_202];
-                var isDown4: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0) {
-                    isDown4 = false;
-                } else {
-                    isDown4 = hxd.Key.isDown(primary2);
-                }
+                var parent2: tool.Controller = ownerController.parent;
+                var primary2: Int = parent2.get_bindings().primary[rtAxis10_202];
+                var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                    || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int;
-                    secondary2 = parent2.get_bindings().secondary[rtAxis10_202];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                        isDown5 = false;
-                    } else {
-                        isDown5 = hxd.Key.isDown(secondary2);
-                    }
+                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis10_202];
+                    isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
                     isDown5 = true;
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int;
-                    third2 = parent2.get_bindings().third[rtAxis10_202];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0) {
-                        isDown6 = false;
-                    } else {
-                        isDown6 = hxd.Key.isDown(third2);
-                    }
+                    var third2: Int = parent2.get_bindings().third[rtAxis10_202];
+                    isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
@@ -1886,23 +1707,19 @@ class PureNail extends tool.Weapon {
                     if (ownerController.parent.gc == null) {
                         result = 0.0;
                     } else {
-                        var value: Float;
-                        value = 0.0;
+                        var value: Float = 0.0;
                         for (movementStick in movementSticks) {
-                            var parentGc: GamePad;
-                            parentGc = ownerController.parent.gc;
+                            var parentGc: GamePad = ownerController.parent.gc;
                             var value2: Float;
                             if (leftDeadZone == null) {
                                 value2 = -1.0;
                             } else {
-                                var leftDeadZone3: Float;
-                                leftDeadZone3 = cast(leftDeadZone, Float);
+                                var leftDeadZone3: Float = cast(leftDeadZone, Float);
                                 value2 = (leftDeadZone3 < 0.0 ? 0.0 : (leftDeadZone3 > 1.0 ? 1.0 : leftDeadZone3));
                             }
                             var value3: Float;
                             if (parentGc.device != null) {
-                                var mapping: Int;
-                                mapping = GamePad.MAPPING[movementStick];
+                                var mapping: Int = GamePad.MAPPING[movementStick];
                                 var value4: Float = (mapping > -1 && mapping < parentGc.device.values.length ? parentGc.device.values[mapping] : 0.0);
                                 var deadZone: Float = (value2 < 0.0 ? parentGc.deadZone : value2);
                                 value3 = (-deadZone < value4 && value4 < deadZone ? 0.0 : value4);

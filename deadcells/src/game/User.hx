@@ -416,17 +416,13 @@ class User implements hxbit.Serializable {
             var m = all[i++];
             var installMaskCacheDirty: Bool;
             if (m.blueprints.length > 0 && m.active && this.userStats.hasSeenMob(m.id.toString())) {
-                var mDlc: String;
-                mDlc = m.dlcId.toString();
+                var mDlc: String = m.dlcId.toString();
                 if (mDlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(mDlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(mDlc);
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -795,8 +791,7 @@ class User implements hxbit.Serializable {
             this.game.onReload();
         } else {
             if (this.mainGameData != null) {
-                var gd: tool.GameData;
-                gd = this.mainGameData;
+                var gd: tool.GameData = this.mainGameData;
                 gd.sUser = null;
                 game = new pr.Game(this, gd);
                 game.transitionToLevel();

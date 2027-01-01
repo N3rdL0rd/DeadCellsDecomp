@@ -51,19 +51,16 @@ class GoldNugget extends en.Interactive {
         shards[9] = cast null;
         this.shards = shards;
         for (i in 0...this.shards.length) {
-            var assetsCommon: SpriteLib;
-            assetsCommon = Assets.common;
+            var assetsCommon: SpriteLib = Assets.common;
             var rtSpriteRandom: ((Int) -> Int) = null;
             var rtSpriteParent: h2d.Object = null;
             var rtSpriteZero: Int = 0;
             if (rtSpriteZero < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "goldNugget";
             }
-            var rtSpriteRandom2: ((Int) -> Int);
-            rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
+            var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
             var s: HSprite = assetsCommon.h_get("goldNugget", rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length), rtSpriteParent);
-            var sPivot2: SpritePivot;
-            sPivot2 = s.pivot;
+            var sPivot2: SpritePivot = s.pivot;
             sPivot2.centerFactorX = 0.5;
             sPivot2.centerFactorY = 0.5;
             sPivot2.usingFactor = true;
@@ -115,8 +112,7 @@ class GoldNugget extends en.Interactive {
             stackVal = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 stackVal = (n3 < value ? n3 + 1 : n3);
             } else {
                 stackVal = 0;
@@ -187,24 +183,19 @@ class GoldNugget extends en.Interactive {
             var seed: Float;
             seed = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
-            var off: Float;
-            off = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
+            var off: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
             var ox: Int;
             if (i <= 3) {
-                var flag: Null<Bool>;
-                flag = true;
+                var flag: Null<Bool> = true;
                 if (flag == null) {
                     flag = false;
                 }
-                var seed2: Float;
-                seed2 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed2;
-                var n: Int;
-                n = 2 + ((Std.int(seed2) & 1073741823) : Int) % 9;
+                var n: Int = 2 + ((Std.int(seed2) & 1073741823) : Int) % 9;
                 var n2: Int;
                 if (cast(flag, Bool)) {
-                    var seed3: Float;
-                    seed3 = (rseed.seed * 16807.0) % 2147483647.0;
+                    var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed3;
                     n2 = ((Std.int(seed3) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
@@ -212,20 +203,16 @@ class GoldNugget extends en.Interactive {
                 }
                 ox = n * n2;
             } else {
-                var flag2: Null<Bool>;
-                flag2 = true;
+                var flag2: Null<Bool> = true;
                 if (flag2 == null) {
                     flag2 = false;
                 }
-                var seed4: Float;
-                seed4 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed4: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed4;
-                var n3: Int;
-                n3 = 8 + ((Std.int(seed4) & 1073741823) : Int) % 13;
+                var n3: Int = 8 + ((Std.int(seed4) & 1073741823) : Int) % 13;
                 var n4: Int;
                 if (cast(flag2, Bool)) {
-                    var seed5: Float;
-                    seed5 = (rseed.seed * 16807.0) % 2147483647.0;
+                    var seed5: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed5;
                     n4 = ((Std.int(seed5) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
@@ -235,20 +222,16 @@ class GoldNugget extends en.Interactive {
             }
             var oy: Int;
             if (i <= 3) {
-                var flag3: Null<Bool>;
-                flag3 = true;
+                var flag3: Null<Bool> = true;
                 if (flag3 == null) {
                     flag3 = false;
                 }
-                var seed6: Float;
-                seed6 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed6: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed6;
-                var n5: Int;
-                n5 = 2 + ((Std.int(seed6) & 1073741823) : Int) % 5;
+                var n5: Int = 2 + ((Std.int(seed6) & 1073741823) : Int) % 5;
                 var n6: Int;
                 if (cast(flag3, Bool)) {
-                    var seed7: Float;
-                    seed7 = (rseed.seed * 16807.0) % 2147483647.0;
+                    var seed7: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed7;
                     n6 = ((Std.int(seed7) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
@@ -256,20 +239,16 @@ class GoldNugget extends en.Interactive {
                 }
                 oy = n5 * n6;
             } else {
-                var flag4: Null<Bool>;
-                flag4 = true;
+                var flag4: Null<Bool> = true;
                 if (flag4 == null) {
                     flag4 = false;
                 }
-                var seed8: Float;
-                seed8 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed8: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed8;
-                var n7: Int;
-                n7 = -20 + ((Std.int(seed8) & 1073741823) : Int) % 27;
+                var n7: Int = -20 + ((Std.int(seed8) & 1073741823) : Int) % 27;
                 var n8: Int;
                 if (cast(flag4, Bool)) {
-                    var seed9: Float;
-                    seed9 = (rseed.seed * 16807.0) % 2147483647.0;
+                    var seed9: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed9;
                     n8 = ((Std.int(seed9) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
@@ -277,31 +256,20 @@ class GoldNugget extends en.Interactive {
                 }
                 oy = n7 * n8;
             }
-            var value: Float;
-            value = (this.cx + this.xr) * 24.0 + ox;
-            var me: pr.Game;
-            me = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = me.ftime;
-            var sinVal: Float;
-            sinVal = Math.sin(off + me.ftime * 0.032);
+            var value: Float = (this.cx + this.xr) * 24.0 + ox;
+            var me: pr.Game = pr.Game.ME;
+            var ftime2: Float = me.ftime;
+            var sinVal: Float = Math.sin(off + me.ftime * 0.032);
             s.x = value + sinVal;
-            var value3: Float;
-            value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
-            var me2: pr.Game;
-            me2 = pr.Game.ME;
-            var ftime3: Float;
-            ftime3 = me2.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(off + me2.ftime * 0.061);
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
+            var me2: pr.Game = pr.Game.ME;
+            var ftime3: Float = me2.ftime;
+            var cosVal: Float = Math.cos(off + me2.ftime * 0.061);
             s.y = value3 + cosVal * 3.0;
-            var exists: Bool;
-            exists = this.cd.has("oreShine" + i);
+            var exists: Bool = this.cd.has("oreShine" + i);
             if (!exists) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var n9: Int;
-                n9 = 868220928 | (i & 2097151);
+                var cd2: tool.Cooldown = this.cd;
+                var n9: Int = 868220928 | (i & 2097151);
                 var cdScale: tool.Cooldown = this.cd;
                 cd2._setF(n9, (0.3 + Math.random() * 0.3) * cdScale.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);

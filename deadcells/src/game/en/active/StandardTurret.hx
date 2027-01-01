@@ -338,36 +338,27 @@ class StandardTurret extends en.active.Turret {
         spr.y += d;
         var sawsLength: Int = this.saws.length;
         for (i in 0...sawsLength) {
-            var saw: HSprite;
-            saw = this.saws[i];
-            var shootY: Float;
-            shootY = this.get_shootY();
-            var me: pr.Game;
-            me = pr.Game.ME;
+            var saw: HSprite = this.saws[i];
+            var shootY: Float = this.get_shootY();
+            var me: pr.Game = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(me.ftime * 0.4 + i * 3);
+            var cosVal: Float = Math.cos(me.ftime * 0.4 + i * 3);
             saw.y = shootY + 0.5 * cosVal;
             if (!this.cd.has("depleted") && this.ammo - 1 >= i) {
-                var saw2: HSprite;
-                saw2 = this.saws[i];
+                var saw2: HSprite = this.saws[i];
                 saw2.x = (this.cx + this.xr) * 24.0 + this.dir * (-1.0 - 8 * i / (this.saws.length - 1));
-                var saw3: HSprite;
-                saw3 = this.saws[i];
+                var saw3: HSprite = this.saws[i];
                 var scaleY: Float;
                 scaleY = saw3.scaleY + (1.0 - this.saws[i].scaleY) * 0.3;
                 saw3.scaleY = scaleY;
             } else {
-                var saw4: HSprite;
-                saw4 = this.saws[i];
+                var saw4: HSprite = this.saws[i];
                 var x: Float;
                 x = saw4.x + this.dir * super.get_tmod();
                 saw4.x = x;
-                var saw5: HSprite;
-                saw5 = this.saws[i];
-                var scaleY2: Float;
-                scaleY2 = saw5.scaleY + (0.0 - this.saws[i].scaleY) * 0.5;
+                var saw5: HSprite = this.saws[i];
+                var scaleY2: Float = saw5.scaleY + (0.0 - this.saws[i].scaleY) * 0.5;
                 saw5.scaleY = scaleY2;
             }
         }
@@ -387,8 +378,8 @@ class StandardTurret extends en.active.Turret {
     public override function fixedUpdate(): Void {
         var itemData: Data.Item;
         var item: tool.InventItem;
-        var flag: Bool;
         super.fixedUpdate();
+        var flag: Bool;
         if (!this.cd.has("recentShoot")) {
             var ammo: Int = this.ammo;
             if (this.item == null) {

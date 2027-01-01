@@ -262,8 +262,7 @@ class Text extends h2d.HtmlText {
     public override function initGlyphs(text: String, rebuild: Bool = true, handleAlign: Bool = true, ?lines: Array<Int>): Void {
         super.initGlyphs(text, rebuild, handleAlign, lines);
         for (e in this.elements) {
-            var b: h2d.Bitmap;
-            b = Std.downcast(e, h2d.Bitmap);
+            var b: h2d.Bitmap = Std.downcast(e, h2d.Bitmap);
             if (b != null) {
                 var enumIndex: Int;
                 enumIndex = Type.enumIndex(this.imageVerticalAlign);

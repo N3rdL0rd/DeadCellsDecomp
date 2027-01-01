@@ -35,11 +35,9 @@ class HeroDeadCorpse extends Entity {
         this.speed = 1.0;
         var i: Int = 0;
         for (k in from.blueprints) {
-            var e: en.loot.Blueprint;
-            e = new en.loot.Blueprint(this._level, this.cx, this.cy, k);
+            var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy, k);
             e.init();
-            var dx: Float;
-            dx = -0.35 + 0.7 * i / (from.blueprints.length - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            var dx: Float = -0.35 + 0.7 * i / (from.blueprints.length - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             e.dx = dx;
             dx = 0.5 + Math.random() * 0.09999999999999998;
             dx = -dx;
@@ -50,8 +48,7 @@ class HeroDeadCorpse extends Entity {
         var n: Int = (cells > 5 ? 5 : cells);
         this.cells -= n;
         for (i in 0...n) {
-            var e: en.loot.GenericCell;
-            e = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
+            var e: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
             e.init();
             e.dx = -0.4 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             e.dy = -(0.2 + Math.random() * 0.39999999999999997);

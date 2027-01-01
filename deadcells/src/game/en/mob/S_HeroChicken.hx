@@ -139,10 +139,8 @@ class S_HeroChicken extends en.Mob {
             if (source == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (source.cx + source.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (source.cy + source.yr - 0.020833333333333332 * source.hei);
+                var dx: Float = this.cx + this.xr - (source.cx + source.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (source.cy + source.yr - 0.020833333333333332 * source.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -227,8 +225,7 @@ class S_HeroChicken extends en.Mob {
             } else {
                 var dx: Float = t.cx - this.cx;
                 if ((dx < 0.0 ? -dx : dx) > 2.0 && !this.cd.has("jump")) {
-                    var inf: Data.Mob_skill;
-                    inf = super.getOldSkillInfos("jump");
+                    var inf: Data.Mob_skill = super.getOldSkillInfos("jump");
                     var dir: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != dir) {
                         this.onDirChange(dir);
@@ -309,10 +306,8 @@ absDiff;
                 if (parent == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (parent.cx + parent.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
+                    var dx: Float = this.cx + this.xr - (parent.cx + parent.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

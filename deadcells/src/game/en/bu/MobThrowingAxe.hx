@@ -144,12 +144,10 @@ class MobThrowingAxe extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var retina: HSprite;
-            retina = this.retinas[i];
+            var retina: HSprite = this.retinas[i];
             retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var retina2: HSprite;
-            retina2 = this.retinas[i];
+            var retina2: HSprite = this.retinas[i];
             retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
         }
         var spr3: HSprite = this.spr;
@@ -177,10 +175,8 @@ class MobThrowingAxe extends en.Bullet {
                 if (parent3 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (parent3.cx + parent3.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
+                    var dx: Float = this.cx + this.xr - (parent3.cx + parent3.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

@@ -72,7 +72,6 @@ class ErrorHandler {
         var activeItems: Array<String>;
         var inventoryNbActives: Int;
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = cast null;
-        var hDestroyed: Bool;
         var hSurvivalTier: Int;
         var hBrutalityTier: Int;
         var hTacticTier: Int;
@@ -118,7 +117,7 @@ class ErrorHandler {
                     continue;
                 }
                 healBB = (cast h.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.HealBlackBoard) : tool.mainSkills.blackboards.HealBlackBoard);
-                hDestroyed = h.destroyed;
+                var hDestroyed: Bool = h.destroyed;
                 hSurvivalTier = h.survivalTier;
                 hBrutalityTier = h.brutalityTier;
                 hTacticTier = h.tacticTier;
@@ -183,16 +182,14 @@ class ErrorHandler {
         if (story.counters != null) {
             var k: { function hasNext(): Bool; function next(): String; } = story.counters.keys();
             while (k.hasNext()) {
-                var k2: String;
-                k2 = k.next();
+                var k2: String = k.next();
                 Reflect.setField(obj.counters, k2, story.counters.get(k2));
             }
         }
         if (story.npcProgresses != null) {
             var k2: { function hasNext(): Bool; function next(): NpcId; } = story.npcProgresses.keys();
             while (k2.hasNext()) {
-                var k: NpcId;
-                k = k2.next();
+                var k: NpcId = k2.next();
                 Reflect.setField(obj.npcs, Std.string(k), story.npcProgresses.get(k));
             }
         }
@@ -281,8 +278,7 @@ class ErrorHandler {
         }
         tool.ErrorHandler.prepareCommonObj((obj : Dynamic));
         tool.ErrorHandler.prepareGameObj((obj : Dynamic));
-        var report: Dynamic;
-        report = obj;
+        var report: Dynamic = obj;
         return report;
     }
 

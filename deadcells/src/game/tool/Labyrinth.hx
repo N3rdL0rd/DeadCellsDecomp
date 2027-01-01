@@ -69,8 +69,7 @@ class Labyrinth {
                     unconnected.push(node2);
                 }
             }
-            var neighbors: Array<tool.Labyrinth.LabyrinthNode>;
-            neighbors = ([] : Array<tool.Labyrinth.LabyrinthNode>);
+            var neighbors: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
             for (item2 in unconnected) {
                 if (item2.isNeighborOf(node)) {
                     neighbors.push(item2);

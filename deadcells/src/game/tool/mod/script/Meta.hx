@@ -62,10 +62,8 @@ class Meta {
         if (dlcKind != null) {
             enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcKind);
             if (tool.DLC.installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n: Int;
-                n = 1;
+                var installMask: Int = 0;
+                var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n;

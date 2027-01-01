@@ -41,33 +41,14 @@ class Exit extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var flag2: Bool;
             if (super.get_pf() != null) {
-                var pf2: Platform;
-                pf2 = super.get_pf();
-                var n2: Int;
-                n2 = pf2.left + pf2.wid - 1 - this.cx;
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf2: Platform = super.get_pf();
+                var n2: Int = pf2.left + pf2.wid - 1 - this.cx;
+                var pf: Platform = super.get_pf();
                 flag2 = n2 > this.cx - pf.left;
             } else {
                 flag2 = true;
@@ -215,24 +196,8 @@ class Exit extends en.Interactive {
         }
         var n: Null<Int> = 0;
         var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         var flag2: Bool;
         if (hasFlag) {
             var rooms: Array<Room> = ([] : Array<Room>);
@@ -276,10 +241,8 @@ class Exit extends en.Interactive {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -365,8 +328,7 @@ class Exit extends en.Interactive {
                     case TBool:
                     count = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                    var propsCount2: Array<Float>;
-                    propsCount2 = cast cast propsCount;
+                    var propsCount2: Array<Float> = cast cast propsCount;
                     if (propsCount2.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             count = propsCount2[0];
@@ -378,8 +340,7 @@ class Exit extends en.Interactive {
                             } else {
                                 value = 0.9 + rand.rand() * 0.20000000000000007;
                             }
-                            var value2: Float;
-                            value2 = propsCount3 * value;
+                            var value2: Float = propsCount3 * value;
                             var count2: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                             count = count2;
                         }
@@ -388,13 +349,11 @@ class Exit extends en.Interactive {
                             count = (propsCount2[0] + propsCount2[1]) * 0.5;
                         } else {
                             if (rand == null) {
-                                var propsCount4: Float;
-                                propsCount4 = propsCount2[0];
+                                var propsCount4: Float = propsCount2[0];
                                 var propsCount5: Float = propsCount2[1];
                                 count = propsCount4 + Math.random() * (propsCount5 - propsCount4);
                             } else {
-                                var propsCount6: Float;
-                                propsCount6 = propsCount2[0];
+                                var propsCount6: Float = propsCount2[0];
                                 count = propsCount6 + rand.rand() * (propsCount2[1] - propsCount6);
                             }
                         }
@@ -413,10 +372,8 @@ class Exit extends en.Interactive {
             var id: tool.DLCId = tool.DLC.getEnumFromCdbId(dlcId);
             tool.DLC.installMaskCacheDirty = true;
             if (tool.DLC.installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n: Int;
-                n = 1;
+                var installMask: Int = 0;
+                var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n;
@@ -443,12 +400,9 @@ class Exit extends en.Interactive {
             if (flag3) {
                 flag4 = true;
             } else {
-                var label: String;
-                label = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
-                var label2: String;
-                label2 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
-                var game: pr.Game;
-                game = pr.Game.ME;
+                var label: String = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
+                var label2: String = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var game: pr.Game = pr.Game.ME;
                 if (game != null && tool.DLC.canShowStore()) {
                     game.modalPause();
                     new Confirmation(null, label, () -> {
@@ -473,15 +427,11 @@ class Exit extends en.Interactive {
         } else {
             if (this.destLevel != null) {
                 if (this._level.map.infos.group == Data.Level_group.Transition && this._level.map.infos.nextLevels != null) {
-                    var dataGameTimePerLevel: Array<{ var id: String; var t: Float; }>;
-                    dataGameTimePerLevel = cast this._level.game.data.gameTimePerLevel;
-                    var lastMainLevel: { var id: String; var t: Float; };
-                    lastMainLevel = dataGameTimePerLevel[dataGameTimePerLevel.length - 1];
+                    var dataGameTimePerLevel: Array<{ var id: String; var t: Float; }> = cast this._level.game.data.gameTimePerLevel;
+                    var lastMainLevel: { var id: String; var t: Float; } = dataGameTimePerLevel[dataGameTimePerLevel.length - 1];
                     if (lastMainLevel != null) {
-                        var lastMainLevelInfo: Data.Level;
-                        lastMainLevelInfo = Data.level.byId.get(lastMainLevel.id);
-                        var probDelta: Float;
-                        probDelta = 0.1 / lastMainLevelInfo.nextLevels.length;
+                        var lastMainLevelInfo: Data.Level = Data.level.byId.get(lastMainLevel.id);
+                        var probDelta: Float = 0.1 / lastMainLevelInfo.nextLevels.length;
                         var nextLevels = lastMainLevelInfo.nextLevels;
                         var index: Int = 0;
                         while (index < nextLevels.length) {
@@ -494,10 +444,8 @@ class Exit extends en.Interactive {
                             while (subIndex < subLevels.length) {
                                 var l = subLevels[subIndex++];
                                 var user: User = (this._level == null ? null : this._level.game.user);
-                                var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<String, Float>;
-                                userStatsIncentivizedBiomesStats = cast user.userStats.incentivizedBiomesStats;
-                                var lLevel: String;
-                                lLevel = l.levelId.toString();
+                                var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<String, Float> = cast user.userStats.incentivizedBiomesStats;
+                                var lLevel: String = l.levelId.toString();
                                 var user2: User = (this._level == null ? null : this._level.game.user);
                                 var cur: Float = (cast user2.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(l.levelId.toString());
                                 var x: Float = cur + (l.levelId.toString() == this.destLevel ? probDelta : -probDelta);
@@ -531,10 +479,8 @@ class Exit extends en.Interactive {
             twitchIcon2.y = headY;
             var s: Float = 2.0;
             if (!this.cd.hasSetS("twitchIconBlink", 0.5, false)) {
-                var twitchIcon3: HSprite;
-                twitchIcon3 = this.twitchIcon;
-                var scaleX: Float;
-                scaleX = s + 0.8;
+                var twitchIcon3: HSprite = this.twitchIcon;
+                var scaleX: Float = s + 0.8;
                 twitchIcon3.scaleX = scaleX;
                 twitchIcon3.scaleY = scaleX;
             }
@@ -559,8 +505,7 @@ class Exit extends en.Interactive {
                 this._level.scroller.addChildAt(this.twitchIcon, Const.DP_CTX_UI);
             }
             if (this.twitchIcon != null && !tool.vote.NextLevel.isRunning()) {
-                var twitchIcon2: HSprite;
-                twitchIcon2 = this.twitchIcon;
+                var twitchIcon2: HSprite = this.twitchIcon;
                 if (twitchIcon2 != null && twitchIcon2.parent != null) {
                     twitchIcon2.parent.removeChild(twitchIcon2);
                 }
@@ -568,12 +513,10 @@ class Exit extends en.Interactive {
             }
             if (this.twitchIcon != null) {
                 if (tool.vote.NextLevel.isBestLevelId(this.destLevel)) {
-                    var twitchIcon3: HSprite;
-                    twitchIcon3 = this.twitchIcon;
+                    var twitchIcon3: HSprite = this.twitchIcon;
                                         twitchIcon3.set(null, "ok");
                 } else {
-                    var twitchIcon4: HSprite;
-                    twitchIcon4 = this.twitchIcon;
+                    var twitchIcon4: HSprite = this.twitchIcon;
                                         twitchIcon4.set(null, "affectNoPower");
                 }
             }
@@ -591,10 +534,8 @@ class Exit extends en.Interactive {
                 if (gameHero == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

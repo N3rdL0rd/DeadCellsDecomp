@@ -63,8 +63,7 @@ class Spiker extends en.Mob {
     public override function dispose(): Void {
         super.dispose();
         for (e in this.spikes) {
-            var eE: HSprite;
-            eE = e.e;
+            var eE: HSprite = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
             }
@@ -130,7 +129,6 @@ class Spiker extends en.Mob {
             }
             if (!(ccDist < dist)) {
                             var flag2: Bool;
-                var tr0_var361_2: Bool;
                 var levelMap: level.LevelMap;
                 var levelMap2: level.LevelMap;
                 var levelMap3: level.LevelMap;
@@ -166,6 +164,7 @@ class Spiker extends en.Mob {
                 } else {
                     hasColl = false;
                 }
+                var tr0_var361_2: Bool;
                 if (hasColl) {
                     tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
@@ -224,7 +223,8 @@ class Spiker extends en.Mob {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -277,7 +277,8 @@ class Spiker extends en.Mob {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -364,7 +365,8 @@ class Spiker extends en.Mob {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -428,7 +430,8 @@ class Spiker extends en.Mob {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -638,9 +641,9 @@ class Spiker extends en.Mob {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var value: Bool;
         var arg0Cd: tool.Cooldown = this.cd;
         var value2: Float = 0.06 * this.cd.baseFps;
+        var value: Bool;
         if (arg0Cd.has("landFx")) {
             value = true;
         } else {
@@ -773,30 +776,23 @@ class Spiker extends en.Mob {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
-                var eE: HSprite;
-                eE = e.e;
+                var eE: HSprite = e.e;
                 eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
-                var eE2: HSprite;
-                eE2 = e.e;
+                var eE2: HSprite = e.e;
                 eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
-                    var eE3: HSprite;
-                    eE3 = e.e;
+                    var eE3: HSprite = e.e;
                     eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
-                    var eE4: HSprite;
-                    eE4 = e.e;
+                    var eE4: HSprite = e.e;
                     eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
-                    var eE5: HSprite;
-                    eE5 = e.e;
+                    var eE5: HSprite = e.e;
                     eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
-                    var eE6: HSprite;
-                    eE6 = e.e;
+                    var eE6: HSprite = e.e;
                     eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
-                        var eE7: HSprite;
-                        eE7 = e.e;
+                        var eE7: HSprite = e.e;
                         if (eE7 != null && eE7.parent != null) {
                             eE7.parent.removeChild(eE7);
                         }
@@ -811,8 +807,7 @@ class Spiker extends en.Mob {
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
-                var value: Float;
-                value = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+                var value: Float = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
                 r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             this.skewTimer += super.get_tmod() * (0.1 + 0.3 * r);

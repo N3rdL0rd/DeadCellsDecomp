@@ -25,10 +25,8 @@ class Shark extends tool.Weapon {
             this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
             this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * 3), this.owner.cy);
             if (super.checkGroundHit(3)) {
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var owner2: en.Hero = this.owner;
+                var owner3: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 24 * 3, (owner3.cy + owner3.yr) * 24.0, null, null);
             }
         } else {
@@ -48,8 +46,7 @@ class Shark extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2, this._cycle);
                 anyHit = true;

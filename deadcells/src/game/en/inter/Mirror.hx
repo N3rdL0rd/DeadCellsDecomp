@@ -77,8 +77,7 @@ class Mirror extends en.Interactive {
             if (instant) {
                 this.mobSprite.alpha = 1.0;
             } else {
-                var tw2: Tweenie;
-                tw2 = this.tw;
+                var tw2: Tweenie = this.tw;
 
                 tw2.createMs(this.mobSprite.alpha, 0>1.0, 1000).onEnd = function() {
         var cd2: tool.Cooldown;

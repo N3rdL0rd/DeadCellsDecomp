@@ -129,8 +129,7 @@ class Elevator extends en.Interactive {
             } else {
                 levelMap2 = this._level.map;
             }
-            var ceilY2: Int;
-            ceilY2 = levelMap2.getCeilY(xs, this.yTop, null, null);
+            var ceilY2: Int = levelMap2.getCeilY(xs, this.yTop, null, null);
             if (ceilY2 < ceilY) {
                 var levelMap3: LevelMap;
                 if (this._level == null) {
@@ -200,8 +199,7 @@ class Elevator extends en.Interactive {
         var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
         this.bgChains.set_colorMatrix(h3d.Matrix.L(values));
         for (y in 0...hChainMid) {
-            var assetsGameElements2: SpriteLib;
-            assetsGameElements2 = Assets.gameElements;
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
             var bgChains: HSpriteBatch;
             bgChains = this.bgChains;
             var rnd1: ((Int) -> Int) = null;
@@ -209,13 +207,10 @@ class Elevator extends en.Interactive {
             if (zero1 < 0 || !assetsGameElements2.groups.exists("largeChain") || (assetsGameElements2.groups.get("largeChain") : LibGroup).frames.length <= zero1) {
                 throw "Unknown group " + "largeChain";
             }
-            var rnd: ((Int) -> Int);
-            rnd = (rnd1 == null ? Std.random : rnd1);
-            var group: LibGroup;
-            group = assetsGameElements2.groups.get("largeChain");
+            var rnd: ((Int) -> Int) = (rnd1 == null ? Std.random : rnd1);
+            var group: LibGroup = assetsGameElements2.groups.get("largeChain");
             var e: HSpriteBE = assetsGameElements2.hbe_get(bgChains, "largeChain", rnd(group.frames.length));
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
+            var ePivot2: SpritePivot = e.pivot;
             ePivot2.centerFactorX = 0.5;
             ePivot2.centerFactorY = 0.0;
             ePivot2.usingFactor = true;
@@ -244,8 +239,7 @@ class Elevator extends en.Interactive {
         var n3: Int = yBottom2 - levelMap7.getCeilY(this.xLeft, this.yTop, null, null);
         var hChainLeft: Int = n3 + 2;
         for (y in 0...hChainLeft) {
-            var assetsGameElements3: SpriteLib;
-            assetsGameElements3 = Assets.gameElements;
+            var assetsGameElements3: SpriteLib = Assets.gameElements;
             var mainChainsLeft: HSpriteBatch;
             mainChainsLeft = this.mainChainsLeft;
             var rnd2: ((Int) -> Int) = null;
@@ -253,13 +247,10 @@ class Elevator extends en.Interactive {
             if (zero2 < 0 || !assetsGameElements3.groups.exists("largeChain") || (assetsGameElements3.groups.get("largeChain") : LibGroup).frames.length <= zero2) {
                 throw "Unknown group " + "largeChain";
             }
-            var rnd4: ((Int) -> Int);
-            rnd4 = (rnd2 == null ? Std.random : rnd2);
-            var group: LibGroup;
-            group = assetsGameElements3.groups.get("largeChain");
+            var rnd4: ((Int) -> Int) = (rnd2 == null ? Std.random : rnd2);
+            var group: LibGroup = assetsGameElements3.groups.get("largeChain");
             var e1: HSpriteBE = assetsGameElements3.hbe_get(mainChainsLeft, "largeChain", rnd4(group.frames.length));
-            var e1Pivot2: SpritePivot;
-            e1Pivot2 = e1.pivot;
+            var e1Pivot2: SpritePivot = e1.pivot;
             e1Pivot2.centerFactorX = 0.5;
             e1Pivot2.centerFactorY = 0.0;
             e1Pivot2.usingFactor = true;
@@ -285,8 +276,7 @@ class Elevator extends en.Interactive {
         var n5: Int = yBottom3 - levelMap8.getCeilY(this.xRight, this.yTop, null, null);
         var hChainRight: Int = n5 + 2;
         for (y in 0...hChainRight) {
-            var assetsGameElements4: SpriteLib;
-            assetsGameElements4 = Assets.gameElements;
+            var assetsGameElements4: SpriteLib = Assets.gameElements;
             var mainChainsRight: HSpriteBatch;
             mainChainsRight = this.mainChainsRight;
             var rnd3: ((Int) -> Int) = null;
@@ -294,13 +284,10 @@ class Elevator extends en.Interactive {
             if (zero3 < 0 || !assetsGameElements4.groups.exists("largeChain") || (assetsGameElements4.groups.get("largeChain") : LibGroup).frames.length <= zero3) {
                 throw "Unknown group " + "largeChain";
             }
-            var rnd5: ((Int) -> Int);
-            rnd5 = (rnd3 == null ? Std.random : rnd3);
-            var group: LibGroup;
-            group = assetsGameElements4.groups.get("largeChain");
+            var rnd5: ((Int) -> Int) = (rnd3 == null ? Std.random : rnd3);
+            var group: LibGroup = assetsGameElements4.groups.get("largeChain");
             var e: HSpriteBE = assetsGameElements4.hbe_get(mainChainsRight, "largeChain", rnd5(group.frames.length));
-            var pivot3: SpritePivot;
-            pivot3 = e.pivot;
+            var pivot3: SpritePivot = e.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
@@ -431,8 +418,7 @@ class Elevator extends en.Interactive {
             if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.has("elevatorHit")) {
                 var flag2: Bool;
                 if (!((e.cy + e.yr) * 24.0 < (this.cy + this.yr) * 24.0 + 10.0) && !((this.cy + this.yr) * 24.0 + 48.0 < (e.cy + e.yr) * 24.0)) {
-                    var dx: Float;
-                    dx = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                    var dx: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
                     flag2 = (dx < 0.0 ? -dx : dx) >= (this.cWid * 0.5 + 0.35) * 24.0;
                 } else {
                     flag2 = true;
@@ -440,8 +426,7 @@ class Elevator extends en.Interactive {
                 if (flag2) {
                     continue;
                 }
-                var isSnapped: Bool;
-                isSnapped = false;
+                var isSnapped: Bool = false;
                 for (se in this.snappeds) {
                     if (se == e) {
                         isSnapped = true;
@@ -450,18 +435,15 @@ class Elevator extends en.Interactive {
                 if (isSnapped) {
                     continue;
                 }
-                var eCd: tool.Cooldown;
-                eCd = e.cd;
+                var eCd: tool.Cooldown = e.cd;
                 eCd.setF("elevatorHit", 2.0 * e.cd.baseFps, false);
                 var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
-                    var baseDmg: Dynamic;
-                    baseDmg = 25;
+                    var baseDmg: Dynamic = 25;
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     a = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);
                 } else {
-                    var baseDmg: Dynamic;
-                    baseDmg = 500;
+                    var baseDmg: Dynamic = 500;
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     a = tool.atk.AttackUtils.createFromHero(this, baseDmg, levelMap2.mobDmgTier);
                 }
@@ -469,8 +451,7 @@ class Elevator extends en.Interactive {
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var rand: Float;
-                    rand = dir * (0.4 + Math.random() * 0.09999999999999998);
+                    var rand: Float = dir * (0.4 + Math.random() * 0.09999999999999998);
                     e.bump(rand, 0.0, null);
                     if (e.life <= 0) {
                         if (Std.is(e, en.Hero)) {
@@ -497,15 +478,10 @@ class Elevator extends en.Interactive {
 	} else {
 		var xMin:Float = bounds.xMin;
 		var yMin:Float = bounds.yMin;
-		if (!(viewport.x + (viewport.wid >> 1) + 10.0 < xMin) && !(xMin + (bounds.xMax - xMin) < viewport.x - (viewport.wid >> 1) - 10.0)) {
-			if (!(viewport.y + (viewport.hei >> 1) + 10.0 < yMin) && !(yMin + (bounds.yMax - yMin) < viewport.y - (viewport.hei >> 1) - 10.0)) {
-				visible = true;
-			} else {
-				visible = false;
-			}
-		} else {
-			visible = false;
-		}
+		visible = !(viewport.x + (viewport.wid >> 1) + 10.0 < xMin)
+		    && !(xMin + (bounds.xMax - xMin) < viewport.x - (viewport.wid >> 1) - 10.0)
+		    && !(viewport.y + (viewport.hei >> 1) + 10.0 < yMin)
+		    && !(yMin + (bounds.yMax - yMin) < viewport.y - (viewport.hei >> 1) - 10.0);
 	}
 	this.set_chainsIsVisible(visible);
 	if ((this.cy + this.yr) * 24.0 != this.ty) {
@@ -612,8 +588,7 @@ class Elevator extends en.Interactive {
                 }
                 var inRange: Bool;
                 if (e.cx >= this.cx - this.cWid * 0.5 && e.cx < this.cx + this.cWid * 0.5) {
-                    var dy: Float;
-                    dy = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
+                    var dy: Float = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
                     inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
                 } else {
                     inRange = false;

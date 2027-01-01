@@ -262,15 +262,7 @@ class CritterGen {
                     var levelMap2: LevelMap = rpOwner.level.map;
                     var x2: Int = item.x;
                     var n15: Int = item.y - 1;
-                    var flag11: Bool;
-                    if (levelMap2.hasColl(x2, n15)) {
-                        var levelMap3: LevelMap = rpOwner.level.map;
-                        var x3: Int = item.x;
-                        var y2: Int = item.y;
-                        flag11 = !(levelMap3.hasColl(x3, y2));
-                    } else {
-                        flag11 = false;
-                    }
+                    var flag11: Bool = levelMap2.hasColl(x2, n15) && !(rpOwner.level.map.hasColl(item.x, item.y));
                     var flag12: Bool;
                     if (flag11) {
                         var levelMap13: LevelMap = rpOwner.level.map;

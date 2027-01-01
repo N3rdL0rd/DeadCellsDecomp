@@ -255,8 +255,7 @@ class Cemetery extends level.LevelStruct {
         if (content != null) {
             content.set_parent(n);
             while (n.children.length > 0) {
-                var nChildren: Array<RoomNode>;
-                nChildren = cast n.children;
+                var nChildren: Array<RoomNode> = cast n.children;
                 n = n.children[0];
             }
         }

@@ -33,11 +33,10 @@ class BossPart extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var flag: Bool;
-        var flag2: Bool;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         this.dc = null;
+        var flag: Bool;
         if (!(!this.forceDisplay && (this.bossKind == null || !this._level.game.user.userStats.hasSeenMob(this.bossKind)))) {
             var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
             var str: String = "bossRests" + this.bossName;
@@ -50,6 +49,7 @@ class BossPart extends en.deco.Pendulum {
             var hSprite: HSprite = Assets.lib.get("atlas/bossRushZone.atlas").h_get("bossRests" + this.bossName);
             this.dc = hSprite;
         } else {
+            var flag2: Bool;
             if (this.bossName != null) {
                 var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
                 var str2: String = "bossRests" + this.bossName + "Empty";

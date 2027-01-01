@@ -50,10 +50,8 @@ class Imp extends en.Mob {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -124,28 +122,15 @@ class Imp extends en.Mob {
             if (!dh.all[i].out) {
                 var item2: h2d.col.IPoint = untyped dh.all[i].item;
                 var levelMap: LevelMap = (self._level == null ? null : self._level.map);
-                var x2: Int;
-                x2 = item2.x;
-                var aboveItemY: Int;
-                aboveItemY = item2.y - 1;
-                var noColl: Bool;
-                if (!(levelMap.hasColl(x2, aboveItemY))) {
-                    var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
-                    var x3: Int;
-                    x3 = item2.x;
-                    var y2: Int;
-                    y2 = item2.y;
-                    noColl = !(levelMap2.hasColl(x3, y2));
-                } else {
-                    noColl = false;
-                }
+                var x2: Int = item2.x;
+                var aboveItemY: Int = item2.y - 1;
+                var noColl: Bool = !(levelMap.hasColl(x2, aboveItemY))
+                    && !((self._level == null ? null : self._level.map).hasColl(item2.x, item2.y));
                 var hasColl: Bool;
                 if (noColl) {
                     var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var belowItemY: Int;
-                    belowItemY = item2.y + 1;
+                    var x4: Int = item2.x;
+                    var belowItemY: Int = item2.y + 1;
                     hasColl = levelMap3.hasColl(x4, belowItemY);
                 } else {
                     hasColl = false;
@@ -161,16 +146,11 @@ class Imp extends en.Mob {
         for (i2 in 0...(dh.elementsCount)) {
             if (!dh.all[i2].out) {
                 var item3: h2d.col.IPoint = untyped dh.all[i2].item;
-                var gameHero: en.Hero;
-                gameHero = self._level.game.hero;
-                var gameHeroCellX: Float;
-                gameHeroCellX = gameHero.cx + gameHero.xr;
-                var gameHeroCenterY: Float;
-                gameHeroCenterY = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
-                var value3: Float;
-                value3 = item3.x + 0.5;
-                var value4: Float;
-                value4 = item3.y + 0.5;
+                var gameHero: en.Hero = self._level.game.hero;
+                var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
+                var gameHeroCenterY: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                var value3: Float = item3.x + 0.5;
+                var value4: Float = item3.y + 0.5;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i2];
                 all.score += Math.sqrt((gameHeroCellX - value3) * (gameHeroCellX - value3) + (gameHeroCenterY - value4) * (gameHeroCenterY - value4)) * 5.0;
@@ -180,16 +160,14 @@ class Imp extends en.Mob {
             if (!dh.all[i3].out) {
                 var item4: h2d.col.IPoint = untyped dh.all[i3].item;
                 var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
-                var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all2 = dh.all[i3];
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                 all2.score += (levelMap4.platformGrid[item4.x + (item4.y + 1) * levelMap4.wid] != super.get_pf() ? 35.0 : 0.0);
             }
         }
         for (i4 in 0...(dh.elementsCount)) {
             if (!dh.all[i4].out) {
                 var item5: h2d.col.IPoint = untyped dh.all[i4].item;
-                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all3 = dh.all[i4];
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                 all3.score += Math.random() * 70.0;
             }
         }
@@ -216,10 +194,8 @@ class Imp extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -277,8 +253,7 @@ class Imp extends en.Mob {
             if (this.dir == -1) {
                 n = super.get_pf().left + this.pfEndMinDist;
             } else {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 n = pf.left + pf.wid - 1 - this.pfEndMinDist;
             }
             move.goto(n, super.get_pf().walkY);
@@ -286,15 +261,13 @@ class Imp extends en.Mob {
             if (this.dir == -1) {
                 n2 = super.get_pf().left + this.pfEndMinDist;
             } else {
-                var pf2: Platform;
-                pf2 = super.get_pf();
+                var pf2: Platform = super.get_pf();
                 n2 = pf2.left + pf2.wid - 1 - this.pfEndMinDist;
             }
             var distToBorder: Float = Math.abs(n2 - this.cx);
             var inRange: Bool;
             if (distToBorder <= 2.0) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 var dist: Float;
                 if (gameHero == null) {
                     dist = 99999.0;
@@ -303,10 +276,8 @@ class Imp extends en.Mob {
                     if (gameHero == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                        var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);

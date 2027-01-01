@@ -60,15 +60,13 @@ class CDBManager {
         while (i < dirUnfolder.length) {
             var dirUnfolder2: hxd.fmt.pak.FileSystem.PakEntry = dirUnfolder[i];
             for (entry in dirUnfolder2.subs) {
-                var subDirName: String;
-                subDirName = dirFullName[i];
+                var subDirName: String = dirFullName[i];
                 if (subDirName != "") {
                     subDirName = subDirName + "/";
                 }
                 if (entry.get_isDirectory()) {
                     dirUnfolder.push(entry);
-                    var subDirName2: String;
-                    subDirName2 = subDirName + entry.name;
+                    var subDirName2: String = subDirName + entry.name;
                     dirFullName.push(subDirName2);
                 } else {
                     if (_filesContent.exists(subDirName + entry.name)) {
@@ -321,8 +319,7 @@ class CDBManager {
                     fullFileName = dir + "/";
                 }
                 var fullFileName2 = fullFileName + file;
-                var get2: { var additionalData: String; var content: String; };
-                get2 = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
+                var get2: { var additionalData: String; var content: String; } = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
                 var content = get2.content;
                 var jsonObj: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                 if (file == "__STRUCTURE__.json") {
@@ -425,12 +422,10 @@ class CDBManager {
                 var substring: String;
                 substring = _reference.substring(start, whereIs);
                 res = res + substring;
-                var str: String;
-                str = res + _newString;
+                var str: String = res + _newString;
                 res = str;
                 start = whereIs;
-                var n: Null<Int>;
-                n = whereIs + oldStringLength;
+                var n: Null<Int> = whereIs + oldStringLength;
                 whereIs = _reference.indexOf(_oldString, n);
             }
             if (start + oldStringLength < _reference.length) {

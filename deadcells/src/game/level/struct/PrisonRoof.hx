@@ -238,8 +238,7 @@ class PrisonRoof extends level.LevelStruct {
             rng = this.rng;
             var seed: Float;
             seed = rng.seed;
-            var seed3: Float;
-            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.75) {
                 super.createNode("Corridor", null, 18, null).addBefore(r, null).addFlag(RoomFlag.Outside);

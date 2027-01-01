@@ -23,10 +23,8 @@ class Throne extends BiomeDisp {
         for (room in this.level.map.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "CustomDeco" && marker.customId == "tree") {
-                    var n: Int;
-                    n = room.x + marker.cx;
-                    var n2: Int;
-                    n2 = room.y + marker.cy;
+                    var n: Int = room.x + marker.cx;
+                    var n2: Int = room.y + marker.cy;
                     if (flag || n < value) {
                         value = n;
                     }
@@ -55,12 +53,9 @@ class Throne extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "boucheTrou":
                     super.addTile(this.groupBackWallProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);

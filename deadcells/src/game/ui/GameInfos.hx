@@ -793,8 +793,8 @@ class GameInfos extends Process {
                 super.update();
         if (this.mainFlow.get_outerWidth() > (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var flag: Bool;
             var rtInputAction422: Int = 13;
+            var flag: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller2.parent;
                 var isDown: Bool;
@@ -803,11 +803,8 @@ class GameInfos extends Process {
                     var isDown2: Bool;
                     if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
                         var secondary: Int = parent2.get_bindings().secondary[rtInputAction422];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isDown2 = false;
-                        } else {
-                            isDown2 = hxd.Key.isDown(secondary);
-                        }
+                        isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown2 = true;
                     }
@@ -825,25 +822,20 @@ class GameInfos extends Process {
                 flag = false;
             }
             if (flag) {
-                var mainFlow2: h2d.Flow;
-                mainFlow2 = this.mainFlow;
+                var mainFlow2: h2d.Flow = this.mainFlow;
                 setFlowX(mainFlow2, mainFlow2.x - Std.int(this.get_pixelScale() * 5.0));
                 if (this.mainFlow.x < (-this.mainFlow.get_outerWidth() + ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())))) {
-                    var mainFlow3: h2d.Flow;
-                    mainFlow3 = this.mainFlow;
-                    var minX: Int;
-                    minX = -this.mainFlow.get_outerWidth();
-                    var stageWid: Int;
-                    stageWid = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var mainFlow3: h2d.Flow = this.mainFlow;
+                    var minX: Int = -this.mainFlow.get_outerWidth();
+                    var stageWid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     mainFlow3.x = minX + stageWid;
                 }
-                var sliderScroller2: HSprite;
-                sliderScroller2 = this.sliderScroller;
+                var sliderScroller2: HSprite = this.sliderScroller;
                 setX(sliderScroller2, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.get_pixelScale()) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.get_outerWidth() - ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var flag2: Bool;
             var rtInputAction4818: Int = 11;
+            var flag2: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent3: tool.Controller = controller3.parent;
                 var isDown3: Bool;
@@ -852,11 +844,8 @@ class GameInfos extends Process {
                     var isDown4: Bool;
                     if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
                         var secondary2: Int = parent3.get_bindings().secondary[rtInputAction4818];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                            isDown4 = false;
-                        } else {
-                            isDown4 = hxd.Key.isDown(secondary2);
-                        }
+                        isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                     } else {
                         isDown4 = true;
                     }
@@ -874,22 +863,19 @@ class GameInfos extends Process {
                 flag2 = false;
             }
             if (flag2) {
-                var mainFlow4: h2d.Flow;
-                mainFlow4 = this.mainFlow;
+                var mainFlow4: h2d.Flow = this.mainFlow;
                 setFlowX(mainFlow4, mainFlow4.x + Std.int(this.get_pixelScale() * 5.0));
                 if (this.mainFlow.x > 0.0) {
-                    var mainFlow5: h2d.Flow;
-                    mainFlow5 = this.mainFlow;
+                    var mainFlow5: h2d.Flow = this.mainFlow;
                     mainFlow5.x = 0.0;
                 }
-                var sliderScroller3: HSprite;
-                sliderScroller3 = this.sliderScroller;
+                var sliderScroller3: HSprite = this.sliderScroller;
                 setX(sliderScroller3, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.get_pixelScale()) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.get_outerWidth() - ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
             }
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;
-        var isPressed: Bool;
         var rtInputAction8613: Int = 16;
+        var isPressed: Bool;
         if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
             var parent4: tool.Controller = controller4.parent;
             if (!parent4.padIsPressed(parent4.get_bindings().padA[rtInputAction8613]) && !parent4.padIsPressed(parent4.get_bindings().padB[rtInputAction8613]) && !parent4.padIsPressed(parent4.get_bindings().padC[rtInputAction8613])) {
@@ -897,11 +883,8 @@ class GameInfos extends Process {
                 var isPressed2: Bool;
                 if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
                     var secondary3: Int = parent4.get_bindings().secondary[rtInputAction8613];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0) {
-                        isPressed2 = false;
-                    } else {
-                        isPressed2 = hxd.Key.isPressed(secondary3);
-                    }
+                    isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                 } else {
                     isPressed2 = true;
                 }

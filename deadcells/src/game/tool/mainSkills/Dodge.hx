@@ -37,8 +37,7 @@ class Dodge extends tool.HeroMainSkill {
             if (!this.hero._level.game.hasCinematic()) {
                 if (this.hero.affects[8].length <= 0) {
                     if (this.hero.affects[23].length <= 0 && this.hero._level.getEntities(en.Homunculus).length == 0) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
                         cd2.setF("anticipateDodge", 0.3 * this.cd.baseFps, false);
                     }
                 }
@@ -50,10 +49,10 @@ class Dodge extends tool.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var isDown: Bool;
         if (!super.isEnabled()) {
             return false;
         }
+        var isDown: Bool;
         if (this.dodgeHold) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var rtInputAction559: Int = 1;
@@ -65,11 +64,8 @@ class Dodge extends tool.HeroMainSkill {
                     var isDown3: Bool;
                     if (!isDown2) {
                         var secondary: Int = parent2.get_bindings().secondary[rtInputAction559];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isDown3 = false;
-                        } else {
-                            isDown3 = hxd.Key.isDown(secondary);
-                        }
+                        isDown3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown3 = true;
                     }
@@ -96,11 +92,8 @@ class Dodge extends tool.HeroMainSkill {
                     var isPressed2: Bool;
                     if (!isPressed) {
                         var secondary2: Int = parent3.get_bindings().secondary[rtInputAction2349];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(secondary2);
-                        }
+                        isPressed2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                     } else {
                         isPressed2 = true;
                     }
@@ -323,7 +316,8 @@ class Dodge extends tool.HeroMainSkill {
                                 tr0_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -379,7 +373,8 @@ class Dodge extends tool.HeroMainSkill {
                                     tr0_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot != null
+                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -470,7 +465,8 @@ class Dodge extends tool.HeroMainSkill {
                                             tr0_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot != null
+                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -537,7 +533,8 @@ class Dodge extends tool.HeroMainSkill {
                                             tr0_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot != null
+                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -787,17 +784,14 @@ class Dodge extends tool.HeroMainSkill {
             if (hero6._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = hero6._team;
+                var team: tool.Team = hero6._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag: Bool;
                 if (e2.life > 0 && !e2.destroyed && Std.is(e2, en.Mob)) {
-                    var hero7: en.Hero;
-                    hero7 = this.hero;
+                    var hero7: en.Hero = this.hero;
                     var dist: Float;
                     if (e2 == null) {
                         dist = 99999.0;
@@ -818,12 +812,9 @@ class Dodge extends tool.HeroMainSkill {
                     flag = false;
                 }
                 if (flag) {
-                    var propsDuration: Null<Float>;
-                    propsDuration = inf.props.duration;
-                    var rand: libs.Rand;
-                    rand = null;
-                    var flag2: Bool;
-                    flag2 = false;
+                    var propsDuration: Null<Float> = inf.props.duration;
+                    var rand: libs.Rand = null;
+                    var flag2: Bool = false;
                     var toFloat: Float = Cdb.toFloat(propsDuration);
                     var duration: Float = Const.scaleValueToTier(toFloat, this.hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     duration = Math.min(cast(inf.commonProps.scaledValueCap, Float), duration);

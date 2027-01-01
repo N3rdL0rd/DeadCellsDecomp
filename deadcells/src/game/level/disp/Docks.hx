@@ -38,10 +38,8 @@ class Docks extends BiomeDisp {
         for (room in levelMap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "ReflectWater") {
-                    var xMin: Int;
-                    xMin = room.x + marker.cx;
-                    var yMin: Int;
-                    yMin = room.y + marker.cy;
+                    var xMin: Int = room.x + marker.cx;
+                    var yMin: Int = room.y + marker.cy;
                     if (flag || xMin < bounds.xMin) {
                         bounds.xMin = xMin;
                     }
@@ -143,10 +141,8 @@ class Docks extends BiomeDisp {
             var wid2: Float = e.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var wid: Float;
-                    wid = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e.hei;
+                    var wid: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e.hei;
                     if (!(y2 + hei2 < wid)) {
                         return true;
                     }
@@ -232,10 +228,8 @@ class Docks extends BiomeDisp {
             var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var wid: Float;
-                    wid = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e2.hei;
+                    var wid: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e2.hei;
                     if (!(y2 + hei2 < wid)) {
                         return true;
                     }
@@ -283,8 +277,7 @@ class Docks extends BiomeDisp {
             m = m2;
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
@@ -458,13 +451,10 @@ class Docks extends BiomeDisp {
                 }
             }
             var animManager2: AnimManager = caustic._animManager;
-            var rng4: Rand;
-            rng4 = this.rng;
-            var seed3: Float;
-            seed3 = (rng4.seed * 16807.0) % 2147483647.0;
+            var rng4: Rand = this.rng;
+            var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = seed3;
-            var speed2: Float;
-            speed2 = 0.8 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.19999999999999996;
+            var speed2: Float = 0.8 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.19999999999999996;
             if (!animManager2.destroyed && animManager2.stack.length > 0) {
                 animManager2.stack[animManager2.stack.length - 1].speed = speed2;
             }
@@ -499,8 +489,7 @@ class Docks extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var cosVal: Float;
-            cosVal = Math.cos(this.ftime * b.r + b.s);
+            var cosVal: Float = Math.cos(this.ftime * b.r + b.s);
             b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
     }

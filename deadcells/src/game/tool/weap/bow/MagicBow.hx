@@ -154,8 +154,7 @@ class MagicBow extends tool.weap.BaseBow {
                                 } else {
                                     dmgFactor = 0.9 + dmgRng.rand() * 0.20000000000000007;
                                 }
-                                var dmgVal: Float;
-                                dmgVal = dmgBase * dmgFactor;
+                                var dmgVal: Float = dmgBase * dmgFactor;
                                 dmgPower2 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
                             }
                         } else {
@@ -163,13 +162,11 @@ class MagicBow extends tool.weap.BaseBow {
                                 dmgPower2 = (dmgArr[0] + dmgArr[1]) * 0.5;
                             } else {
                                 if (dmgRng == null) {
-                                    var dmgLo: Float;
-                                    dmgLo = dmgArr[0];
+                                    var dmgLo: Float = dmgArr[0];
                                     var dmgHi: Float = dmgArr[1];
                                     dmgPower2 = dmgLo + Math.random() * (dmgHi - dmgLo);
                                 } else {
-                                    var dmgLow: Float;
-                                    dmgLow = dmgArr[0];
+                                    var dmgLow: Float = dmgArr[0];
                                     dmgPower2 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
                                 }
                             }

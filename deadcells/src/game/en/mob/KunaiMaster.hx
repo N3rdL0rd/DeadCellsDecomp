@@ -58,11 +58,10 @@ class KunaiMaster extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -99,6 +98,7 @@ class KunaiMaster extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -116,10 +116,10 @@ class KunaiMaster extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -199,7 +199,6 @@ class KunaiMaster extends en.Mob {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        var flag: Bool;
         var pf: Platform;
         var arg0Cx: Int;
         var arg0ATarget2: Entity;
@@ -207,6 +206,7 @@ class KunaiMaster extends en.Mob {
         if (!this.flewOnce || this.cd.has("alliesShootLock")) {
             return false;
         }
+        var flag: Bool;
         {
             if (this.getOldSkill("flee").isReady()) {
                 arg0ATarget = this.aTarget;
@@ -398,10 +398,8 @@ class KunaiMaster extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -420,11 +418,11 @@ class KunaiMaster extends en.Mob {
         } else {
             noColl = false;
         }
-        var hasColl: Bool;
         if (noColl) {
             var flag2: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap2: LevelMap;
                 if (this._level == null) {
@@ -432,10 +430,8 @@ class KunaiMaster extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var eCx2: Int;
-                eCx2 = e.cx;
-                var eCy2: Int;
-                eCy2 = e.cy;
+                var eCx2: Int = e.cx;
+                var eCy2: Int = e.cy;
                 hasColl = levelMap2.hasColl(eCx2, eCy2);
             } else {
                 hasColl = false;
@@ -498,16 +494,13 @@ class KunaiMaster extends en.Mob {
                 } else {
                     levelMap5 = (this : Entity)._level.map;
                 }
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap5.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap5.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                    flag4 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag4 = true;
@@ -557,16 +550,13 @@ class KunaiMaster extends en.Mob {
                     } else {
                         levelMap8 = (this : Entity)._level.map;
                     }
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap8.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap8.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
+                        var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
+                        flag7 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -590,12 +580,10 @@ class KunaiMaster extends en.Mob {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -653,17 +641,14 @@ class KunaiMaster extends en.Mob {
                         } else {
                             levelMap11 = entity._level.map;
                         }
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap11.wid;
+                        var cellIdx: Int = n25 + i * levelMap11.wid;
                         if (cellIdx >= levelMap11.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap11.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot3: SpotFlags = levelMap11.fastSpots[cellIdx];
+                            flag10 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -672,8 +657,7 @@ class KunaiMaster extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -726,17 +710,14 @@ class KunaiMaster extends en.Mob {
                         } else {
                             levelMap14 = entity._level.map;
                         }
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap14.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap14.wid;
                         if (cellIdx >= levelMap14.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap14.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot4: SpotFlags = levelMap14.fastSpots[cellIdx];
+                            flag12 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -745,8 +726,7 @@ class KunaiMaster extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -805,8 +785,7 @@ class KunaiMaster extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -819,8 +798,7 @@ class KunaiMaster extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -846,10 +824,8 @@ class KunaiMaster extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -955,8 +931,7 @@ class KunaiMaster extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             if (this.aTarget.get_pf() == super.get_pf()) {
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
+                var aTarget4: Entity = this.aTarget;
                 var distToTarget: Float;
                 if (aTarget4 == null) {
                     distToTarget = 99999.0;
@@ -966,40 +941,32 @@ class KunaiMaster extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     distToTarget = Math.sqrt(distSq);
                 }
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
+                var aTarget2: Entity = this.aTarget;
                 var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (-dir == -1) {
                         left = super.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = super.get_pf();
+                        var pf: Platform = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = cellX - left;
+                    var diff: Float = cellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                var hasSpaceToJumpBack: Bool;
-                hasSpaceToJumpBack = absDiff > 3.0;
+                var hasSpaceToJumpBack: Bool = absDiff > 3.0;
                 if (distToTarget <= 3.0 && this.swapSkill.isReady() && super.get_pf().wid >= 4 && !hasSpaceToJumpBack && !super.moveBlocked()) {
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
+                    var aTarget3: Entity = this.aTarget;
                     var swapSkill: OldSkill;
                     swapSkill = this.swapSkill;
                     swapSkill.prepare(((aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) : Int));
@@ -1019,64 +986,53 @@ class KunaiMaster extends en.Mob {
                     }
                 }
             } else {
-                var aTarget5: Entity;
-                aTarget5 = this.aTarget;
+                var aTarget5: Entity = this.aTarget;
                 var dir2: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left2: Int;
                     if (dir2 == -1) {
                         left2 = super.get_pf().left;
                     } else {
-                        var pf2: Platform;
-                        pf2 = super.get_pf();
+                        var pf2: Platform = super.get_pf();
                         left2 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = cellX - left2;
+                    var diff: Float = cellX - left2;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (absDiff <= 2.0 && super.getOldSkill("flee").isReady()) {
                     super.getOldSkill("flee").prepare(null);
                 } else {
-                    var dx: Float;
-                    dx = this.cx - this.aTarget.cx;
+                    var dx: Float = this.cx - this.aTarget.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 4.0) {
                         super.lookAtDelayed(this.aTarget);
                         this.move.stop();
                     } else {
-                        var aTarget6: Entity;
-                        aTarget6 = this.aTarget;
+                        var aTarget6: Entity = this.aTarget;
                         var dir3: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left3: Int;
                             if (dir3 == -1) {
                                 left3 = super.get_pf().left;
                             } else {
-                                var pf3: Platform;
-                                pf3 = super.get_pf();
+                                var pf3: Platform = super.get_pf();
                                 left3 = pf3.left + pf3.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left3;
+                            var diff: Float = cellX - left3;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
                         if (absDiff > 5.0) {
                             var move: tool.AutoMove;
                             move = this.move;
-                            var pf4: Platform;
-                            pf4 = super.get_pf();
-                            var aTarget7: Entity;
-                            aTarget7 = this.aTarget;
+                            var pf4: Platform = super.get_pf();
+                            var aTarget7: Entity = this.aTarget;
                             move.goto(((aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                         } else {
                             this.move.stop();

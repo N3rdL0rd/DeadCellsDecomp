@@ -41,12 +41,11 @@ class Samurai extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -61,11 +60,10 @@ class Samurai extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -118,44 +116,32 @@ class Samurai extends en.Mob {
         };
         var dynOnChargeComplete: (Void -> Void) = function(): Void {
         var e: tool.Team.TeamIterator;
-        var flag: Bool;
         var levelMap: LevelMap;
-        var sightCheckCase: Bool;
         var levelMap2: LevelMap;
         var flag2: Bool;
         var levelMap3: LevelMap;
-        var flag3: Bool;
         var levelMap4: LevelMap;
-        var flag4: Bool;
         var n: Int;
         var levelMap5: LevelMap;
         var flag5: Bool;
         var levelMap6: LevelMap;
-        var flag6: Bool;
         var levelMap7: LevelMap;
-        var flag7: Bool;
         var n2: Int;
-        var flag8: Bool;
         var levelMap8: LevelMap;
         var flag9: Bool;
         var levelMap9: LevelMap;
-        var flag10: Bool;
         var levelMap10: LevelMap;
-        var flag11: Bool;
         var n3: Int;
         var levelMap11: LevelMap;
         var flag12: Bool;
         var levelMap12: LevelMap;
-        var flag13: Bool;
         var levelMap13: LevelMap;
-        var flag14: Bool;
         var n6: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var inf2: Data.Mob_skill;
         var absDiff: Float;
         var left: Int;
         var value2: Float;
-        var flag15: Bool;
         this.isSlashing = true;
         this._level.fx.playWeaponFx(this, "fxSaberA", (atk.getCastSpeed()), null, null, null);
         this._level.fx.dash(this, this.dir, 7628951);
@@ -175,10 +161,12 @@ class Samurai extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var sightCheckCase: Bool;
             if (atk.getTouchingAreaFor(e) != null) {
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var this2: Entity = this;
+                var flag: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (this._level == null) {
                         levelMap = null;
@@ -187,11 +175,8 @@ class Samurai extends en.Mob {
                     }
                     var e1Cx: Int = e.cx;
                     var e1Cy: Int = e.cy;
-                    if (e1Cx >= 0 && e1Cx < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
-                        flag = levelMap.collisions[e1Cx + e1Cy * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag = true;
-                    }
+                    flag = !(e1Cx >= 0 && e1Cx < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei)
+                        || levelMap.collisions[e1Cx + e1Cy * levelMap.wid] & 1 != 0;
                 } else {
                     flag = false;
                 }
@@ -219,10 +204,11 @@ class Samurai extends en.Mob {
                         } else {
                             levelMap2 = this2._level.map;
                         }
-                        flag3 = cx >= 0 && cx < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei && (!levelMap2.hasColl(cx, n8) || levelMap2.collisions[cx + n8 * levelMap2.wid] & 4 != 0) || rtFlag && ({
+                        var flag3: Bool = cx >= 0 && cx < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei && (!levelMap2.hasColl(cx, n8) || levelMap2.collisions[cx + n8 * levelMap2.wid] & 4 != 0) || rtFlag && ({
                             var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
                             cx >= 0 && cx < oneWayMap.wid && n8 >= 0 && n8 < oneWayMap.hei && oneWayMap.collisions[cx + n8 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(cx, n8 + 1) || ({ var probeY: Int = n8 - 1; cx >= 0 && cx < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[cx + probeY * oneWayMap.wid] & 512 != 0; }));
                         });
+                        var flag4: Bool;
                         if (!flag3) {
                             if (this2._level == null) {
                                 levelMap4 = null;
@@ -235,21 +221,23 @@ class Samurai extends en.Mob {
                                 flag4 = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag4 = true;
                         }
+                        var flag8: Bool;
                         if (flag4) {
                             if (this2._level == null) {
                                 levelMap5 = null;
                             } else {
                                 levelMap5 = this2._level.map;
                             }
-                            flag6 = n9 >= 0 && n9 < levelMap5.wid && n10 >= 0 && n10 < levelMap5.hei && (!levelMap5.hasColl(n9, n10) || levelMap5.collisions[n9 + n10 * levelMap5.wid] & 4 != 0) || rtFlag && ({
+                            var flag6: Bool = n9 >= 0 && n9 < levelMap5.wid && n10 >= 0 && n10 < levelMap5.hei && (!levelMap5.hasColl(n9, n10) || levelMap5.collisions[n9 + n10 * levelMap5.wid] & 4 != 0) || rtFlag && ({
                                 var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
                                 n9 >= 0 && n9 < oneWayMap.wid && n10 >= 0 && n10 < oneWayMap.hei && oneWayMap.collisions[n9 + n10 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(n9, n10 + 1) || ({ var probeY: Int = n10 - 1; n9 >= 0 && n9 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[n9 + probeY * oneWayMap.wid] & 512 != 0; }));
                             });
+                            var flag7: Bool;
                             if (!flag6) {
                                 if (this2._level == null) {
                                     levelMap7 = null;
@@ -262,7 +250,8 @@ class Samurai extends en.Mob {
                                     flag7 = false;
                                 } else {
                                     var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                    flag7 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag7 = true;
@@ -307,10 +296,11 @@ class Samurai extends en.Mob {
                                     } else {
                                         levelMap8 = this2._level.map;
                                     }
-                                    flag10 = n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n25, i) || levelMap8.collisions[n25 + i * levelMap8.wid] & 4 != 0) || rtFlag && ({
+                                    var flag10: Bool = n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n25, i) || levelMap8.collisions[n25 + i * levelMap8.wid] & 4 != 0) || rtFlag && ({
                                         var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
                                         n25 >= 0 && n25 < oneWayMap.wid && i >= 0 && i < oneWayMap.hei && oneWayMap.collisions[n25 + i * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(n25, i + 1) || ({ var probeY: Int = i - 1; n25 >= 0 && n25 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[n25 + probeY * oneWayMap.wid] & 512 != 0; }));
                                     });
+                                    var flag11: Bool;
                                     if (!flag10) {
                                         if (this2._level == null) {
                                             levelMap10 = null;
@@ -323,7 +313,8 @@ class Samurai extends en.Mob {
                                             flag11 = false;
                                         } else {
                                             var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                            flag11 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag11 = true;
@@ -346,10 +337,11 @@ class Samurai extends en.Mob {
                                     } else {
                                         levelMap11 = this2._level.map;
                                     }
-                                    flag13 = i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei && (!levelMap11.hasColl(i2, n25) || levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 != 0) || rtFlag && ({
+                                    var flag13: Bool = i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei && (!levelMap11.hasColl(i2, n25) || levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 != 0) || rtFlag && ({
                                         var oneWayMap: LevelMap = (this2._level == null ? null : this2._level.map);
                                         i2 >= 0 && i2 < oneWayMap.wid && n25 >= 0 && n25 < oneWayMap.hei && oneWayMap.collisions[i2 + n25 * oneWayMap.wid] & 8 != 0 && (!oneWayMap.hasColl(i2, n25 + 1) || ({ var probeY: Int = n25 - 1; i2 >= 0 && i2 < oneWayMap.wid && probeY >= 0 && probeY < oneWayMap.hei && oneWayMap.collisions[i2 + probeY * oneWayMap.wid] & 512 != 0; }));
                                     });
+                                    var flag14: Bool;
                                     if (!flag13) {
                                         if (this2._level == null) {
                                             levelMap13 = null;
@@ -362,7 +354,8 @@ class Samurai extends en.Mob {
                                             flag14 = false;
                                         } else {
                                             var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                            flag14 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -513,6 +506,7 @@ class Samurai extends en.Mob {
             var this7: en.mob.Samurai = this;
             fx3.minimothGroundSparks(this6, 16477444, 6, dx * -this7.dir * 24 / count);
         }
+        var flag15: Bool;
         if (followUp != null) {
             var aTarget: Entity = this.aTarget;
             flag15 = (aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) != this.dir;
@@ -553,8 +547,7 @@ class Samurai extends en.Mob {
         if (this.life > 0 && !this.destroyed && !super.aiLocked()) {
             if (this.affects[8].length <= 0) {
                 if (this.affects[23].length <= 0) {
-                    var chargingSkill: OldSkill;
-                    chargingSkill = null;
+                    var chargingSkill: OldSkill = null;
                     for (s in this.oldSkills) {
                         if (s.chargeF > 0.0) {
                             chargingSkill = s;
@@ -564,16 +557,14 @@ class Samurai extends en.Mob {
                     for (b in this._level.getEntities(en.Bullet)) {
                         var inRange: Bool;
                         if (b.dir == ((b.cx + b.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) {
-                            var dx: Float;
-                            dx = b.cx + b.xr - (this.cx + this.xr);
+                            var dx: Float = b.cx + b.xr - (this.cx + this.xr);
                             inRange = (dx < 0.0 ? -dx : dx) <= this.stanceInf.radius;
                         } else {
                             inRange = false;
                         }
                         var inRange2: Bool;
                         if (inRange) {
-                            var dy: Float;
-                            dy = b.cy + b.yr - (this.cy + this.yr);
+                            var dy: Float = b.cy + b.yr - (this.cy + this.yr);
                             inRange2 = (dy < 0.0 ? -dy : dy) <= cast(this.stanceInf.props.height, Float);
                         } else {
                             inRange2 = false;
@@ -621,15 +612,13 @@ class Samurai extends en.Mob {
         }
         if (flag3) {
             if (this.dx != 0.0) {
-                var anim2: AnimManager;
-                anim2 = this.spr.get_anim();
+                var anim2: AnimManager = this.spr.get_anim();
                 anim2.play("walk", null, null).loop(null);
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     anim2.stack[anim2.stack.length - 1].playDuration = 1.0;
                 }
             } else {
-                var anim3: AnimManager;
-                anim3 = this.spr.get_anim();
+                var anim3: AnimManager = this.spr.get_anim();
                 anim3.play("idle", null, null).loop(null);
                 if (!anim3.destroyed && anim3.stack.length > 0) {
                     anim3.stack[anim3.stack.length - 1].playDuration = 1.0;
@@ -642,27 +631,21 @@ class Samurai extends en.Mob {
         super.onTouch(e);
         if (Std.is(e, en.Bullet)) {
             if (this.affects[6].length > 0) {
-                var dx: Float;
-                dx = -this.dir * 0.1;
+                var dx: Float = -this.dir * 0.1;
                 if (this.life > 0 && !this.destroyed) {
-                    var signDx: Int;
-                    signDx = (dx > 0.0 ? 1 : -1);
-                    var value2: Float;
-                    value2 = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+                    var signDx: Int = (dx > 0.0 ? 1 : -1);
+                    var value2: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                     var absDiff: Float;
                     if (!(super.get_pf() == null)) {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
+                        var cellX: Float = this.cx + this.xr;
                         var left: Int;
                         if (signDx == -1) {
                             left = super.get_pf().left;
                         } else {
-                            var pf: Platform;
-                            pf = super.get_pf();
+                            var pf: Platform = super.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = cellX - left;
+                        var diff: Float = cellX - left;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     } else {
                         absDiff = 0.0;

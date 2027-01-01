@@ -238,8 +238,7 @@ class Cliff extends DynamicBiomeDisp {
         }
         for (i in this.lightningFxInf) {
             if (i != null && i.spriteBatch != null) {
-                var iSpriteBatch: HSpriteBatch;
-                iSpriteBatch = i.spriteBatch;
+                var iSpriteBatch: HSpriteBatch = i.spriteBatch;
                 if (iSpriteBatch != null && iSpriteBatch.parent != null) {
                     iSpriteBatch.parent.removeChild(iSpriteBatch);
                 }
@@ -287,16 +286,13 @@ class Cliff extends DynamicBiomeDisp {
         this.cliffXperY = cast hl.types.ArrayBase.allocF64(new hl.Bytes(0), 0);
         var lmapHei: Int = this.lmap.hei;
         for (y in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
+            var lmapWid: Int = this.lmap.wid;
             for (x in 0...lmapWid) {
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
+                var lmap3: LevelMap = this.lmap;
                 var decoGrid: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
                 var flag: Bool;
                 if (decoGrid & 8 == 0) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    var lmap2: LevelMap = this.lmap;
                     var decoGrid2: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
                     flag = decoGrid2 & 64 == 0;
                 } else {
@@ -355,23 +351,17 @@ class Cliff extends DynamicBiomeDisp {
         var placedCuves: Array<{ var px: Float; var py: Float; }> = ([] : Array<{ var px: Float; var py: Float; }>);var scene=self;
         for(r in rects){
             if(r.wid<bigCuveWidth || r.hei<bigCuveHeight)continue;{
-                var placementZones: Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>;
-                placementZones = ([] : Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>);
+                var placementZones: Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }> = ([] : Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>);
                 var rX2: Int = r.x;
                 var lx: Int = rX2 + 1;
                 var rx=r.x+r.wid-1;
-                var curZone: { var cxMax: Int; var cxMin: Int; var roof: Bool; };
-                curZone = null;
+                var curZone: { var cxMax: Int; var cxMin: Int; var roof: Bool; } = null;
                 for (cx in lx...rx) {
                     var lmap14: LevelMap = this.lmap;
                     var rY2: Int = r.y;
                     var prevRY: Int = rY2 - 1;
-                    var flag: Bool;
-                    if (cx >= 0 && cx < lmap14.wid && prevRY >= 0 && prevRY < lmap14.hei) {
-                        flag = lmap14.collisions[cx + prevRY * lmap14.wid] & 1 != 0;
-                    } else {
-                        flag = true;
-                    }
+                    var flag: Bool = !(cx >= 0 && cx < lmap14.wid && prevRY >= 0 && prevRY < lmap14.hei)
+                        || lmap14.collisions[cx + prevRY * lmap14.wid] & 1 != 0;
                     var flag2: Bool;
                     if (flag) {
                         var lmap15: LevelMap = this.lmap;
@@ -453,8 +443,7 @@ class Cliff extends DynamicBiomeDisp {
                         all3.score += ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
                     }
                 }
-                var zone: { var cxMax: Int; var cxMin: Int; var roof: Bool; };
-                zone = picker.getBest();
+                var zone: { var cxMax: Int; var cxMin: Int; var roof: Bool; } = picker.getBest();
                 var zoneCxMax: Int = zone.cxMax;
                 var nextZoneCxMax: Int = zoneCxMax + 1;
                 var zoneCxMin: Int = zone.cxMin;
@@ -534,10 +523,8 @@ class Cliff extends DynamicBiomeDisp {
                             var glassHei: Int = 103;
                             scene.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.cliff_big_cuve_bubble, cxmid, cymid, 0.5);
                             e.onUpdate = () -> {
-                                var flag3: Bool;
                                 var cd2: Cooldown = scene.cd;
-                                flag3 = cd2.hasSetF("cliffBigCuveBubbles" + cuveId, 0.03 * scene.cd.baseFps);
-                                if (!flag3) {
+                                if (!cd2.hasSetF("cliffBigCuveBubbles" + cuveId, 0.03 * scene.cd.baseFps)) {
                                     scene.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, true, scene.sbFxBack, scene.sbDisplaceBack);
                                 }
                                 return;
@@ -619,8 +606,7 @@ class Cliff extends DynamicBiomeDisp {
             if (maxPossibleCuves < minNbCuves) {
                 continue;
             }
-            var possiblePlaces: Array<{ var cx: Int; var nbCuves: Int; }>;
-            possiblePlaces = ([] : Array<{ var cx: Int; var nbCuves: Int; }>);
+            var possiblePlaces: Array<{ var cx: Int; var nbCuves: Int; }> = ([] : Array<{ var cx: Int; var nbCuves: Int; }>);
             var pfWalkY: Int = pf.walkY;
             var cy: Int = (pfWalkY : Int) - 4;
             for(cx in pf.left+1...pf.left+pf.wid-1-1){
@@ -654,8 +640,7 @@ class Cliff extends DynamicBiomeDisp {
                     }
                 }
             }
-            var chosenPlace: { var cx: Int; var nbCuves: Int; };
-            chosenPlace = this.rng.arrayPick(cast possiblePlaces);
+            var chosenPlace: { var cx: Int; var nbCuves: Int; } = this.rng.arrayPick(cast possiblePlaces);
             if (chosenPlace == null) {
                 continue;
             }
@@ -663,8 +648,7 @@ class Cliff extends DynamicBiomeDisp {
             var seed: Float = rng5.seed;
             var seed5: Float = (seed * 16807.0) % 2147483647.0;
             rng5.seed = seed5;
-            var roundFn: ((Float) -> Int);
-            roundFn = (((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? MLib.ceil : MLib.floor);
+            var roundFn: ((Float) -> Int) = (((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? MLib.ceil : MLib.floor);
             var nbLightedExpected: Int = roundFn(chosenPlace.nbCuves * lightedCuvesDensity);
             var idealMobTier: Int = Const.getIdealMobTier(nbLightedExpected);
             nbLightedExpected = idealMobTier;
@@ -679,12 +663,8 @@ class Cliff extends DynamicBiomeDisp {
                 var py = (cy + 0.3) * 24.0;
                 var cx = Std.int(px / 24.0);
                 var lmap21: LevelMap = this.lmap;
-                var flag4: Bool;
-                if (cx >= 0 && cx < lmap21.wid && cy >= 0 && cy < lmap21.hei) {
-                    flag4 = lmap21.collisions[cx + cy * lmap21.wid] & 1 != 0;
-                } else {
-                    flag4 = true;
-                }
+                var flag4: Bool = !(cx >= 0 && cx < lmap21.wid && cy >= 0 && cy < lmap21.hei)
+                    || lmap21.collisions[cx + cy * lmap21.wid] & 1 != 0;
                 var hasCeiling: Bool;
                 if (flag4) {
                     var lmap22: LevelMap = this.lmap;
@@ -766,10 +746,8 @@ class Cliff extends DynamicBiomeDisp {
                         var glassHei: Float = dimensions[3] - dimensions[1];
                         self.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.cliff_small_cuve_bubble, xmid, ymid, 0.3);
                         e.onUpdate = () -> {
-                            var flag3: Bool;
                             var cd2: Cooldown = self.cd;
-                            flag3 = cd2.hasSetF("cliffCuveBubbles" + cuveId, 0.03 * self.cd.baseFps);
-                            if (!flag3) {
+                            if (!cd2.hasSetF("cliffCuveBubbles" + cuveId, 0.03 * self.cd.baseFps)) {
                                 self.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, false, self.sbFxBack, self.sbDisplaceBack);
                             }
                             return;
@@ -937,8 +915,7 @@ class Cliff extends DynamicBiomeDisp {
             leftCornerCWid = (n < value ? n + 1 : n);
         } else {
             if (value < 0.0) {
-                var n2: Int;
-                n2 = Std.int(value - 0.5);
+                var n2: Int = Std.int(value - 0.5);
                 leftCornerCWid = (n2 < value ? n2 + 1 : n2);
             } else {
                 leftCornerCWid = 0;
@@ -949,11 +926,8 @@ class Cliff extends DynamicBiomeDisp {
             var lmap2: LevelMap = this.lmap;
             var prevXmin: Int = z.xmin - 1;
             var zYmin: Int = z.ymin;
-            if (prevXmin >= 0 && prevXmin < lmap2.wid && zYmin >= 0 && zYmin < lmap2.hei) {
-                flag = lmap2.collisions[prevXmin + zYmin * lmap2.wid] & 1 != 0;
-            } else {
-                flag = true;
-            }
+            flag = !(prevXmin >= 0 && prevXmin < lmap2.wid && zYmin >= 0 && zYmin < lmap2.hei)
+                || lmap2.collisions[prevXmin + zYmin * lmap2.wid] & 1 != 0;
         } else {
             flag = false;
         }
@@ -962,11 +936,8 @@ class Cliff extends DynamicBiomeDisp {
             var lmap3: LevelMap = this.lmap;
             var prevXmin: Int = z.xmin - 1;
             var nextYmin: Int = z.ymin + 1;
-            if (prevXmin >= 0 && prevXmin < lmap3.wid && nextYmin >= 0 && nextYmin < lmap3.hei) {
-                flag2 = lmap3.collisions[prevXmin + nextYmin * lmap3.wid] & 1 != 0;
-            } else {
-                flag2 = true;
-            }
+            flag2 = !(prevXmin >= 0 && prevXmin < lmap3.wid && nextYmin >= 0 && nextYmin < lmap3.hei)
+                || lmap3.collisions[prevXmin + nextYmin * lmap3.wid] & 1 != 0;
         } else {
             flag2 = false;
         }
@@ -987,8 +958,7 @@ class Cliff extends DynamicBiomeDisp {
             rightCornerCWid = (n6 < value2 ? n6 + 1 : n6);
         } else {
             if (value2 < 0.0) {
-                var n7: Int;
-                n7 = Std.int(value2 - 0.5);
+                var n7: Int = Std.int(value2 - 0.5);
                 rightCornerCWid = (n7 < value2 ? n7 + 1 : n7);
             } else {
                 rightCornerCWid = 0;
@@ -1028,10 +998,8 @@ class Cliff extends DynamicBiomeDisp {
         var rightCornerFirst: Bool;
         if (hasRightCorner2) {
             if (hasLeftCorner) {
-                var rng4: Rand;
-                rng4 = this.rng;
-                var seed3: Float;
-                seed3 = (rng4.seed * 16807.0) % 2147483647.0;
+                var rng4: Rand = this.rng;
+                var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = seed3;
                 rightCornerFirst2 = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
                 rightCornerFirst = rightCornerFirst2;
@@ -1073,14 +1041,10 @@ class Cliff extends DynamicBiomeDisp {
             indexHint = -1;
         }
         for (i in 0...nFabric) {
-            var tile: h2d.Tile;
-            tile = this.level.slib.getTileRandom("roofFabric", 0.0, 0.0, this.rng.random, null);
-            var xminPx: Float;
-            xminPx = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var px: Int;
-            px = Std.int(xminPx + (margin + tile.width) * i);
+            var tile: h2d.Tile = this.level.slib.getTileRandom("roofFabric", 0.0, 0.0, this.rng.random, null);
+            var xminPx: Float = z.xmin * 24;
+            var tileWidth: Int = tile.width;
+            var px: Int = Std.int(xminPx + (margin + tile.width) * i);
             if (i == indexHint) {
                 this.placeRuneFabric(hintFabricTileName, px, roofY);
             } else {
@@ -1245,10 +1209,8 @@ class Cliff extends DynamicBiomeDisp {
             return;
         }
         for (scroller in this.placedScroller) {
-            var dx: Float;
-            dx = cx - (scroller.cx : Int);
-            var dy: Float;
-            dy = cy - (scroller.cy : Int);
+            var dx: Float = cx - (scroller.cx : Int);
+            var dy: Float = cy - (scroller.cy : Int);
             if (dx * dx + dy * dy < this.minScrollerDistCase) {
                 return;
             }
@@ -1337,21 +1299,12 @@ class Cliff extends DynamicBiomeDisp {
             var lmap5: LevelMap = this.lmap;
             var leftCx: Int = cx - 1;
             var belowCy: Int = cy + 1;
-            var flag2: Bool;
-            if (leftCx >= 0 && leftCx < lmap5.wid && cy + 1 >= 0 && cy + 1 < lmap5.hei) {
-                if (lmap5.collisions[leftCx + belowCy * lmap5.wid] & 8 != 0) {
-                    if (lmap5.hasColl(leftCx, belowCy + 1)) {
-                        flag2 = leftCx >= 0 && leftCx < lmap5.wid && belowCy - 1 >= 0 && belowCy - 1 < lmap5.hei && lmap5.collisions[leftCx + (belowCy - 1) * lmap5.wid] & 512 != 0;
-                    } else {
-                        flag2 = true;
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-            flag = !flag2;
+            flag = !(leftCx >= 0
+                && leftCx < lmap5.wid
+                && cy + 1 >= 0
+                && cy + 1 < lmap5.hei
+                && lmap5.collisions[leftCx + belowCy * lmap5.wid] & 8 != 0
+                && (!lmap5.hasColl(leftCx, belowCy + 1) || leftCx >= 0 && leftCx < lmap5.wid && belowCy - 1 >= 0 && belowCy - 1 < lmap5.hei && lmap5.collisions[leftCx + (belowCy - 1) * lmap5.wid] & 512 != 0));
         } else {
             flag = false;
         }
@@ -1359,19 +1312,12 @@ class Cliff extends DynamicBiomeDisp {
         if (flag) {
             var lmap6: LevelMap = this.lmap;
             var rightCx: Int = cx + 1;
-            if (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                if (lmap6.collisions[rightCx + cy * lmap6.wid] & 8 != 0) {
-                    if (lmap6.hasColl(rightCx, cy + 1)) {
-                        flag3 = rightCx >= 0 && rightCx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[rightCx + (cy - 1) * lmap6.wid] & 512 != 0;
-                    } else {
-                        flag3 = true;
-                    }
-                } else {
-                    flag3 = false;
-                }
-            } else {
-                flag3 = false;
-            }
+            flag3 = cx + 1 >= 0
+                && cx + 1 < lmap6.wid
+                && cy >= 0
+                && cy < lmap6.hei
+                && lmap6.collisions[rightCx + cy * lmap6.wid] & 8 != 0
+                && (!lmap6.hasColl(rightCx, cy + 1) || rightCx >= 0 && rightCx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[rightCx + (cy - 1) * lmap6.wid] & 512 != 0);
         } else {
             flag3 = false;
         }
@@ -1379,19 +1325,12 @@ class Cliff extends DynamicBiomeDisp {
         if (flag3) {
             var lmap7: LevelMap = this.lmap;
             var cx2: Int = cx + 2;
-            if (cx + 2 >= 0 && cx + 2 < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
-                if (lmap7.collisions[cx2 + cy * lmap7.wid] & 8 != 0) {
-                    if (lmap7.hasColl(cx2, cy + 1)) {
-                        flag4 = cx2 >= 0 && cx2 < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei && lmap7.collisions[cx2 + (cy - 1) * lmap7.wid] & 512 != 0;
-                    } else {
-                        flag4 = true;
-                    }
-                } else {
-                    flag4 = false;
-                }
-            } else {
-                flag4 = false;
-            }
+            flag4 = cx + 2 >= 0
+                && cx + 2 < lmap7.wid
+                && cy >= 0
+                && cy < lmap7.hei
+                && lmap7.collisions[cx2 + cy * lmap7.wid] & 8 != 0
+                && (!lmap7.hasColl(cx2, cy + 1) || cx2 >= 0 && cx2 < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei && lmap7.collisions[cx2 + (cy - 1) * lmap7.wid] & 512 != 0);
         } else {
             flag4 = false;
         }
@@ -1400,115 +1339,58 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             var lmap8: LevelMap = this.lmap;
             var decoGrid: Int = (cx + 1 >= 0 && cx + 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + 1 + cy * lmap8.wid] : 0);
-            var hasCollEq2: Bool;
-            if (decoGrid & 16384 == 0) {
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                hasCollEq2 = lmap3.hasCollEq(cx + 2, cy, 225, 1);
-            } else {
-                hasCollEq2 = false;
-            }
+            var hasCollEq2: Bool = decoGrid & 16384 == 0 && this.lmap.hasCollEq(cx + 2, cy, 225, 1);
             var flag5: Bool;
             if (hasCollEq2) {
-                var lmap9: LevelMap;
-                lmap9 = this.lmap;
-                var cx2: Int;
-                cx2 = cx + 2;
-                var flag6: Bool;
-                if (cx + 2 >= 0 && cx + 2 < lmap9.wid && cy >= 0 && cy < lmap9.hei) {
-                    if (lmap9.collisions[cx2 + cy * lmap9.wid] & 8 != 0) {
-                        if (lmap9.hasColl(cx2, cy + 1)) {
-                            flag6 = cx2 >= 0 && cx2 < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei && lmap9.collisions[cx2 + (cy - 1) * lmap9.wid] & 512 != 0;
-                        } else {
-                            flag6 = true;
-                        }
-                    } else {
-                        flag6 = false;
-                    }
-                } else {
-                    flag6 = false;
-                }
-                flag5 = !flag6;
+                var lmap9: LevelMap = this.lmap;
+                var cx2: Int = cx + 2;
+                flag5 = !(cx + 2 >= 0
+                    && cx + 2 < lmap9.wid
+                    && cy >= 0
+                    && cy < lmap9.hei
+                    && lmap9.collisions[cx2 + cy * lmap9.wid] & 8 != 0
+                    && (!lmap9.hasColl(cx2, cy + 1) || cx2 >= 0 && cx2 < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei && lmap9.collisions[cx2 + (cy - 1) * lmap9.wid] & 512 != 0));
             } else {
                 flag5 = false;
             }
-            var hasCollEq3: Bool;
-            if (flag5) {
-                var lmap10: LevelMap;
-                lmap10 = this.lmap;
-                var cx2: Int;
-                cx2 = cx + 2;
-                hasCollEq3 = lmap10.hasCollEq(cx2, cy + 1, 225, 1);
-            } else {
-                hasCollEq3 = false;
-            }
+            var hasCollEq3: Bool = flag5 && this.lmap.hasCollEq(cx + 2, cy + 1, 225, 1);
             var flag7: Bool;
             if (hasCollEq3) {
-                var lmap11: LevelMap;
-                lmap11 = this.lmap;
-                var cx2: Int;
-                cx2 = cx + 2;
-                var belowCy: Int;
-                belowCy = cy + 1;
-                var flag8: Bool;
-                if (cx2 >= 0 && cx2 < lmap11.wid && cy + 1 >= 0 && cy + 1 < lmap11.hei) {
-                    if (lmap11.collisions[cx2 + belowCy * lmap11.wid] & 8 != 0) {
-                        if (lmap11.hasColl(cx2, belowCy + 1)) {
-                            flag8 = cx2 >= 0 && cx2 < lmap11.wid && belowCy - 1 >= 0 && belowCy - 1 < lmap11.hei && lmap11.collisions[cx2 + (belowCy - 1) * lmap11.wid] & 512 != 0;
-                        } else {
-                            flag8 = true;
-                        }
-                    } else {
-                        flag8 = false;
-                    }
-                } else {
-                    flag8 = false;
-                }
-                flag7 = !flag8;
+                var lmap11: LevelMap = this.lmap;
+                var cx2: Int = cx + 2;
+                var belowCy: Int = cy + 1;
+                flag7 = !(cx2 >= 0
+                    && cx2 < lmap11.wid
+                    && cy + 1 >= 0
+                    && cy + 1 < lmap11.hei
+                    && lmap11.collisions[cx2 + belowCy * lmap11.wid] & 8 != 0
+                    && (!lmap11.hasColl(cx2, belowCy + 1) || cx2 >= 0 && cx2 < lmap11.wid && belowCy - 1 >= 0 && belowCy - 1 < lmap11.hei && lmap11.collisions[cx2 + (belowCy - 1) * lmap11.wid] & 512 != 0));
             } else {
                 flag7 = false;
             }
             var flag9: Bool;
             if (flag7) {
-                var lmap12: LevelMap;
-                lmap12 = this.lmap;
-                var rightCx: Int;
-                rightCx = cx + 1;
-                if (cx + 1 >= 0 && cx + 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
-                    if (lmap12.collisions[rightCx + cy * lmap12.wid] & 8 != 0) {
-                        if (lmap12.hasColl(rightCx, cy + 1)) {
-                            flag9 = rightCx >= 0 && rightCx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[rightCx + (cy - 1) * lmap12.wid] & 512 != 0;
-                        } else {
-                            flag9 = true;
-                        }
-                    } else {
-                        flag9 = false;
-                    }
-                } else {
-                    flag9 = false;
-                }
+                var lmap12: LevelMap = this.lmap;
+                var rightCx: Int = cx + 1;
+                flag9 = cx + 1 >= 0
+                    && cx + 1 < lmap12.wid
+                    && cy >= 0
+                    && cy < lmap12.hei
+                    && lmap12.collisions[rightCx + cy * lmap12.wid] & 8 != 0
+                    && (!lmap12.hasColl(rightCx, cy + 1) || rightCx >= 0 && rightCx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[rightCx + (cy - 1) * lmap12.wid] & 512 != 0);
             } else {
                 flag9 = false;
             }
             var flag10: Bool;
             if (flag9) {
-                var lmap13: LevelMap;
-                lmap13 = this.lmap;
-                var leftCx: Int;
-                leftCx = cx - 1;
-                if (cx - 1 >= 0 && cx - 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei) {
-                    if (lmap13.collisions[leftCx + cy * lmap13.wid] & 8 != 0) {
-                        if (lmap13.hasColl(leftCx, cy + 1)) {
-                            flag10 = leftCx >= 0 && leftCx < lmap13.wid && cy - 1 >= 0 && cy - 1 < lmap13.hei && lmap13.collisions[leftCx + (cy - 1) * lmap13.wid] & 512 != 0;
-                        } else {
-                            flag10 = true;
-                        }
-                    } else {
-                        flag10 = false;
-                    }
-                } else {
-                    flag10 = false;
-                }
+                var lmap13: LevelMap = this.lmap;
+                var leftCx: Int = cx - 1;
+                flag10 = cx - 1 >= 0
+                    && cx - 1 < lmap13.wid
+                    && cy >= 0
+                    && cy < lmap13.hei
+                    && lmap13.collisions[leftCx + cy * lmap13.wid] & 8 != 0
+                    && (!lmap13.hasColl(leftCx, cy + 1) || leftCx >= 0 && leftCx < lmap13.wid && cy - 1 >= 0 && cy - 1 < lmap13.hei && lmap13.collisions[leftCx + (cy - 1) * lmap13.wid] & 512 != 0);
             } else {
                 flag10 = false;
             }
@@ -1518,13 +1400,7 @@ class Cliff extends DynamicBiomeDisp {
         }
         var t: String = "woodenPlatform";
         var lmap14: LevelMap = this.lmap;
-        var noCollEq: Bool;
-        if (lmap14.hasCollEq(cx - 1, cy, 225, 1)) {
-            var lmap15: LevelMap = this.lmap;
-            noCollEq = !(lmap15.hasCollEq(cx + 1, cy, 225, 1));
-        } else {
-            noCollEq = true;
-        }
+        var noCollEq: Bool = !lmap14.hasCollEq(cx - 1, cy, 225, 1) || !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
         var flag12: Bool;
         if (noCollEq) {
             var lmap16: LevelMap = this.lmap;
@@ -1543,8 +1419,7 @@ class Cliff extends DynamicBiomeDisp {
             if (!(lmap17.hasCollEq(cx - 1, cy, 225, 1))) {
                 t = t + "_left";
             } else {
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
+                var lmap4: LevelMap = this.lmap;
                 if (!(lmap4.hasCollEq(cx + 1, cy, 225, 1))) {
                     t = t + "_right";
                 }
@@ -1554,13 +1429,13 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public override function renderLadders(): Void {
-        var flag: Bool;
         for (cy in 0...this.lmap.hei) {
             for (cx in 0...this.lmap.wid) {
                 var lmap3: LevelMap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 var px: Float = (cx + 0.5) * 24.0;
                 var py: Int = cy * 24;
+                var flag: Bool;
                 if (df & 16384 != 0) {
                     var lmap2: LevelMap = this.lmap;
                     var y2: Int = cy + 1;
@@ -1774,8 +1649,7 @@ class Cliff extends DynamicBiomeDisp {
                 if (this.lightningParallaxes[3] == null) {
                     this.lightningParallaxes[3] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: false };
                 }
-                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; };
-                data = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
+                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; } = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
                 if (inf.name != Data.Level_parallaxKind.CL_LightningGradient && inf.name != Data.Level_parallaxKind.CL_LightningGradient_) {
                     this.lightningParallaxes[3].parallaxes.push(data);
                 }
@@ -2158,8 +2032,9 @@ class Cliff extends DynamicBiomeDisp {
         var hero: en.Hero = pr.Game.ME.hero;
         var flag: Bool;
         if (hero != null) {
-            var flag2: Bool;
-            flag2 = hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = hero._level != null
+                && (hero._level == null ? null : hero._level.map) != null
+                && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag = !flag2;
         } else {
             flag = false;
@@ -2172,8 +2047,7 @@ class Cliff extends DynamicBiomeDisp {
                 for (i in 1...20) {
                     var lmap: LevelMap;
                     lmap = this.lmap;
-                    var heroCx: Int;
-                    heroCx = hero.cx;
+                    var heroCx: Int = hero.cx;
                     var cy: Int;
                     cy = hero.cy + i;
                     if (lmap.hasColl(heroCx, cy)) {
@@ -2203,55 +2077,39 @@ class Cliff extends DynamicBiomeDisp {
         }
         var lightningParallaxesLength: Int = this.lightningParallaxes.length;
         for (i in 0...lightningParallaxesLength) {
-            var ratio: Float;
-            ratio = 0.15 - 0.05 * i;
-            var minAlpha: Float;
-            minAlpha = lightningFlashPower * ratio;
-            var lightningParallaxesLength2: Int;
-            lightningParallaxesLength2 = this.lightningParallaxes.length;
+            var ratio: Float = 0.15 - 0.05 * i;
+            var minAlpha: Float = lightningFlashPower * ratio;
+            var lightningParallaxesLength2: Int = this.lightningParallaxes.length;
             for (j in 0...lightningParallaxesLength2) {
-                var diff: Float;
-                diff = i - j;
+                var diff: Float = i - j;
                 ratio = 0.15 - 0.05 * (diff < 0.0 ? -diff : diff);
-                var value2: Float;
-                value2 = this.lightningParallaxes[j].curAlpha * ratio;
+                var value2: Float = this.lightningParallaxes[j].curAlpha * ratio;
                 var minAlpha2: Float = (minAlpha < value2 ? value2 : minAlpha);
                 minAlpha = minAlpha2;
             }
-            var cur: { var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; };
-            cur = this.lightningParallaxes[i];
+            var cur: { var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; } = this.lightningParallaxes[i];
             for (parallax_ in cur.parallaxes) {
                 if (parallax_.parallaxGroup != null) {
                     if (cur.isBackgroundLayer) {
-                        var curCurAlpha: Float;
-                        curCurAlpha = cur.curAlpha;
-                        var parallax_ParallaxGroup: ParallaxGroup;
-                        parallax_ParallaxGroup = parallax_.parallaxGroup;
+                        var curCurAlpha: Float = cur.curAlpha;
+                        var parallax_ParallaxGroup: ParallaxGroup = parallax_.parallaxGroup;
                         parallax_ParallaxGroup.alpha = (minAlpha < curCurAlpha ? curCurAlpha : minAlpha) * parallax_.maxAlpha;
                     } else {
-                        var parallaxGroupAlpha: Float;
-                        parallaxGroupAlpha = parallax_.parallaxGroup.alpha;
-                        var value4: Float;
-                        value4 = minAlpha * parallax_.maxAlpha;
-                        var parallax_ParallaxGroup2: ParallaxGroup;
-                        parallax_ParallaxGroup2 = parallax_.parallaxGroup;
+                        var parallaxGroupAlpha: Float = parallax_.parallaxGroup.alpha;
+                        var value4: Float = minAlpha * parallax_.maxAlpha;
+                        var parallax_ParallaxGroup2: ParallaxGroup = parallax_.parallaxGroup;
                         parallax_ParallaxGroup2.alpha = (value4 < parallaxGroupAlpha ? parallaxGroupAlpha : value4);
                     }
                 }
                 if (parallax_.parallax != null) {
                     if (cur.isBackgroundLayer) {
-                        var curCurAlpha2: Float;
-                        curCurAlpha2 = cur.curAlpha;
-                        var parallax_Parallax: Parallax;
-                        parallax_Parallax = parallax_.parallax;
+                        var curCurAlpha2: Float = cur.curAlpha;
+                        var parallax_Parallax: Parallax = parallax_.parallax;
                         parallax_Parallax.alpha = (minAlpha < curCurAlpha2 ? curCurAlpha2 : minAlpha) * parallax_.maxAlpha;
                     } else {
-                        var parallaxAlpha: Float;
-                        parallaxAlpha = parallax_.parallax.alpha;
-                        var value5: Float;
-                        value5 = minAlpha * parallax_.maxAlpha;
-                        var parallax_Parallax2: Parallax;
-                        parallax_Parallax2 = parallax_.parallax;
+                        var parallaxAlpha: Float = parallax_.parallax.alpha;
+                        var value5: Float = minAlpha * parallax_.maxAlpha;
+                        var parallax_Parallax2: Parallax = parallax_.parallax;
                         parallax_Parallax2.alpha = (value5 < parallaxAlpha ? parallaxAlpha : value5);
                     }
                 }
@@ -2378,10 +2236,8 @@ class Cliff extends DynamicBiomeDisp {
             var wid2: Float = e.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var tickS2: Float;
-                    tickS2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e.hei;
+                    var tickS2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e.hei;
                     if (!(y2 + hei2 < tickS2)) {
                         return true;
                     }
@@ -2467,10 +2323,8 @@ class Cliff extends DynamicBiomeDisp {
             var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var tickS2: Float;
-                    tickS2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e2.hei;
+                    var tickS2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e2.hei;
                     if (!(y2 + hei2 < tickS2)) {
                         return true;
                     }
@@ -2519,16 +2373,12 @@ class Cliff extends DynamicBiomeDisp {
         var n: Int = 55;
         var pos: Array<Array<Float>> = ([] : Array<Array<Float>>);
         for (i in 0...n) {
-            var lmapBounds: h2d.col.Bounds;
-            lmapBounds = this.lmap.bounds;
+            var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var value = (lmapBounds.xMax - lmapBounds.xMin) * (i / n);
-            var rng2: Rand;
-            rng2 = this.rng;
-            var lmapBounds2: h2d.col.Bounds;
-            lmapBounds2 = this.lmap.bounds;
+            var rng2: Rand = this.rng;
+            var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
             var value2 = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.6 / n;
-            var flag: Null<Bool>;
-            flag = true;
+            var flag: Null<Bool> = true;
             if (flag == null) {
                 flag = false;
             }
@@ -2545,8 +2395,7 @@ class Cliff extends DynamicBiomeDisp {
             } else {
                 n2 = 1;
             }
-            var rng3: Rand;
-            rng3 = this.rng;
+            var rng3: Rand = this.rng;
             var water: h2d.col.Bounds;
             water = this.water;
             var value4 = Std.int(water.yMax - water.yMin + 2.0);
@@ -2561,24 +2410,19 @@ class Cliff extends DynamicBiomeDisp {
             return (a[1] > b[1] ? 1 : 0);
         });
         for (i in 0...pos.length) {
-            var frame: Int;
-            frame = i % frames;
+            var frame: Int = i % frames;
             if (frame == 1) {
                 continue;
             }
-            var t: h2d.Tile;
-            t = this.level.slib.getTile("rockGard", frame, 0.5, 1.0, null);
-            var dpForegroundFx: Int;
-            dpForegroundFx = Const.DP_FOREGROUND_FX;
-            var p: Parallax;
-            p = super.createParallax(dpForegroundFx, 1.0 + pos[i][1] * 0.08, cast 1);
+            var t: h2d.Tile = this.level.slib.getTile("rockGard", frame, 0.5, 1.0, null);
+            var dpForegroundFx: Int = Const.DP_FOREGROUND_FX;
+            var p: Parallax = super.createParallax(dpForegroundFx, 1.0 + pos[i][1] * 0.08, cast 1);
             {
                 var seed = this.horizonY + pos[i][1] * 24.0 + 3.0;
                 p.x = pos[i][0];
                 p.y = seed;
             }
-            var bmp: h2d.Bitmap;
-            bmp = new h2d.Bitmap(t, p);
+            var bmp: h2d.Bitmap = new h2d.Bitmap(t, p);
             bmp.color = new h3d.Vector(0.5, 0.5, 0.8, 1.0);
             bmp.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(bmp, "MainFrontWalls");

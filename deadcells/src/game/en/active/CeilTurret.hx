@@ -39,31 +39,17 @@ class CeilTurret extends en.active.Turret {
         for (i2 in 0...dh.elementsCount) {
             var flag: Bool;
             if (!dh.all[i2].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[i2].item;
+                var item2: h2d.col.IPoint = dh.all[i2].item;
                 var levelMap: LevelMap = (self._level == null ? null : self._level.map);
-                var x2: Int;
-                x2 = item2.x;
-                var aboveItemY: Int;
-                aboveItemY = item2.y - 1;
-                var flag2: Bool;
-                if (levelMap.hasColl(x2, aboveItemY)) {
-                    var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
-                    var x3: Int;
-                    x3 = item2.x;
-                    var y2: Int;
-                    y2 = item2.y;
-                    flag2 = !(levelMap2.hasColl(x3, y2));
-                } else {
-                    flag2 = false;
-                }
+                var x2: Int = item2.x;
+                var aboveItemY: Int = item2.y - 1;
+                var flag2: Bool = levelMap.hasColl(x2, aboveItemY)
+                    && !((self._level == null ? null : self._level.map).hasColl(item2.x, item2.y));
                 var flag3: Bool;
                 if (flag2) {
                     var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var aboveItemY: Int;
-                    aboveItemY = item2.y - 1;
+                    var x4: Int = item2.x;
+                    var aboveItemY: Int = item2.y - 1;
                     flag3 = x4 >= 0 && x4 < levelMap3.wid && aboveItemY >= 0 && aboveItemY < levelMap3.hei;
                 } else {
                     flag3 = false;
@@ -79,8 +65,7 @@ class CeilTurret extends en.active.Turret {
         for (i3 in 0...dh.elementsCount) {
             var flag4: Bool;
             if (!dh.all[i3].out) {
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[i3].item;
+                var item3: h2d.col.IPoint = dh.all[i3].item;
                 flag4 = !self.sightCheckCase(item3.x, item3.y, (null : Null<Int>)) || cy < item3.y;
             } else {
                 flag4 = false;
@@ -94,8 +79,7 @@ class CeilTurret extends en.active.Turret {
                 for (i4 in 0...dh.elementsCount) {
                     var flag5: Bool;
                     if (!dh.all[i4].out) {
-                        var item4: h2d.col.IPoint;
-                        item4 = dh.all[i4].item;
+                        var item4: h2d.col.IPoint = dh.all[i4].item;
                         flag5 = item4.x == e.target.cx && item4.y == e.target.cy;
                     } else {
                         flag5 = false;
@@ -109,8 +93,7 @@ class CeilTurret extends en.active.Turret {
         for (i5 in 0...dh.elementsCount) {
             var flag6: Bool;
             if (!dh.all[i5].out) {
-                var dx: Float;
-                dx = cx - (dh.all[i5].item : h2d.col.IPoint).x;
+                var dx: Float = cx - (dh.all[i5].item : h2d.col.IPoint).x;
                 flag6 = (dx < 0.0 ? -dx : dx) > 4.0;
             } else {
                 flag6 = false;
@@ -123,12 +106,7 @@ class CeilTurret extends en.active.Turret {
             if (!dh.all[i6].out) {
                 var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
                 var hasColl: Bool;
-                if (!(levelMap4.hasColl(cx - 1, cy))) {
-                    var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
-                    hasColl = levelMap5.hasColl(cx + 1, cy);
-                } else {
-                    hasColl = true;
-                }
+                hasColl = levelMap4.hasColl(cx - 1, cy) || (self._level == null ? null : self._level.map).hasColl(cx + 1, cy);
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i6];
                 all.score += (hasColl ? -4.0 : 0.0);
@@ -136,27 +114,19 @@ class CeilTurret extends en.active.Turret {
         }
         for (i7 in 0...dh.elementsCount) {
             if (!dh.all[i7].out) {
-                var item5: h2d.col.IPoint;
-                item5 = dh.all[i7].item;
-                var selfCellX: Float;
-                selfCellX = self.cx + self.xr;
-                var selfCenterY: Float;
-                selfCenterY = self.cy + self.yr - 0.020833333333333332 * self.hei;
-                var value4: Float;
-                value4 = item5.x + 0.5;
-                var value5: Float;
-                value5 = item5.y + 0.5;
-                var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all2 = dh.all[i7];
+                var item5: h2d.col.IPoint = dh.all[i7].item;
+                var selfCellX: Float = self.cx + self.xr;
+                var selfCenterY: Float = self.cy + self.yr - 0.020833333333333332 * self.hei;
+                var value4: Float = item5.x + 0.5;
+                var value5: Float = item5.y + 0.5;
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
                 all2.score += -Math.sqrt((selfCellX - value4) * (selfCellX - value4) + (selfCenterY - value5) * (selfCenterY - value5));
             }
         }
         for (i8 in 0...dh.elementsCount) {
             if (!dh.all[i8].out) {
-                var dx: Int;
-                dx = cx - (dh.all[i8].item : h2d.col.IPoint).x;
-                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all3 = dh.all[i8];
+                var dx: Int = cx - (dh.all[i8].item : h2d.col.IPoint).x;
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
                 all3.score += -(dx < 0 ? -dx : dx) * 2.5;
             }
         }
@@ -433,23 +403,17 @@ class CeilTurret extends en.active.Turret {
             spr5.scaleY = scaleY;
         } else {
             if (this.floating) {
-                var spr6: HSprite;
-                spr6 = this.spr;
-                var scaleX2: Float;
-                scaleX2 = spr6.scaleX + 0.07 * Math.cos(pr.Game.ME.ftime * 0.1);
+                var spr6: HSprite = this.spr;
+                var scaleX2: Float = spr6.scaleX + 0.07 * Math.cos(pr.Game.ME.ftime * 0.1);
                 spr6.scaleX = scaleX2;
-                var spr7: HSprite;
-                spr7 = this.spr;
-                var scaleY2: Float;
-                scaleY2 = spr7.scaleY + 0.05 * Math.sin(pr.Game.ME.ftime * 0.1);
+                var spr7: HSprite = this.spr;
+                var scaleY2: Float = spr7.scaleY + 0.05 * Math.sin(pr.Game.ME.ftime * 0.1);
                 spr7.scaleY = scaleY2;
-                var spr8: HSprite;
-                spr8 = this.spr;
+                var spr8: HSprite = this.spr;
                 var x: Float;
                 x = spr8.x + 3.0 * Math.cos(pr.Game.ME.ftime * 0.028);
                 spr8.x = x;
-                var spr9: HSprite;
-                spr9 = this.spr;
+                var spr9: HSprite = this.spr;
                 var y: Float;
                 y = spr9.y + 7.0 * Math.cos(pr.Game.ME.ftime * 0.017);
                 spr9.y = y;
@@ -459,12 +423,10 @@ class CeilTurret extends en.active.Turret {
         var e: HSprite = null;
         for (e2 in this.links) {
             e = e2;
-            var me: pr.Game;
-            me = pr.Game.ME;
+            var me: pr.Game = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(me.ftime * 0.1 + i * 2);
+            var cosVal: Float = Math.cos(me.ftime * 0.1 + i * 2);
             e.scaleY = 1.0 + 0.1 * cosVal;
             i++;
         }
@@ -474,11 +436,9 @@ class CeilTurret extends en.active.Turret {
             var r: Float = (this.balloons.length == 1 ? 0.5 : i / (this.balloons.length - 1));
             e.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - w * 0.5 + w * r;
             var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var cosVal: Float;
-            cosVal = Math.cos(i);
+            var cosVal: Float = Math.cos(i);
             e.y = value2 - 20.0 + cosVal * 2.0;
-            var cosVal2: Float;
-            cosVal2 = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
+            var cosVal2: Float = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
             e.rotation = -0.1 + 0.2 * r + cosVal2 * 0.1;
             i++;
         }
@@ -631,31 +591,22 @@ class CeilTurret extends en.active.Turret {
         });
         var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
         dh.score(function(element1) {
-            var cellX: Float;
-            cellX = this.cx + this.xr;
-            var centerY: Float;
-            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-            var value3: Float;
-            value3 = element1.cx + 0.5;
-            var value4: Float;
-            value4 = element1.cy + 0.5;
+            var cellX: Float = this.cx + this.xr;
+            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var value3: Float = element1.cx + 0.5;
+            var value4: Float = element1.cy + 0.5;
             return Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) <= 2.0 ? -3.0 : 0.0;
         });
         dh.score(function(element2) {
-            var cellX: Float;
-            cellX = this.cx + this.xr;
-            var centerY: Float;
-            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-            var value7: Float;
-            value7 = element2.cx + 0.5;
-            var value8: Float;
-            value8 = element2.cy + 0.5;
+            var cellX: Float = this.cx + this.xr;
+            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var value7: Float = element2.cx + 0.5;
+            var value8: Float = element2.cy + 0.5;
             return -Math.sqrt((cellX - value7) * (cellX - value7) + (centerY - value8) * (centerY - value8));
         });
         dh.score(function(element3) return element3.cy < this.cy ? 0.5 : 0.0);
         for (i in 0...5) {
-            var pt: tool.CPoint;
-            pt = dh.getBest();
+            var pt: tool.CPoint = dh.getBest();
             if (pt != null) {
                 var tx: Float = (pt.cx + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
                 var ty: Float = (pt.cy + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
@@ -692,14 +643,11 @@ class CeilTurret extends en.active.Turret {
                 var dist: Float = Math.sqrt((eX - tx) * (eX - tx) + (eY - ty) * (eY - ty));
                 var iPoint: h2d.col.IPoint;
                 if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
-                    var eFrameData: FrameData;
-                    eFrameData = e.frameData;
+                    var eFrameData: FrameData = e.frameData;
                     e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                     e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
-                    var realX2: Float;
-                    realX2 = eFrameData.realX;
-                    var realY2: Float;
-                    realY2 = eFrameData.realY;
+                    var realX2: Float = eFrameData.realX;
+                    var realY2: Float = eFrameData.realY;
                     var realWid: Float;
                     realWid = eFrameData.realWid;
                     var realHei: Float;
@@ -717,10 +665,8 @@ class CeilTurret extends en.active.Turret {
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = e.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = e.rawTile.height;
+                    var rawTileWidth: Float = e.rawTile.width;
+                    var rawTileHeight: Float = e.rawTile.height;
                     iPoint = new h2d.col.IPoint();
                     var rpPivot3 = e.pivot;
                     if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
@@ -755,10 +701,8 @@ class CeilTurret extends en.active.Turret {
             var flag: Bool;
             if (this.target == null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var aboveCy: Int;
-                aboveCy = this.cy - 1;
+                var cx2: Int = this.cx;
+                var aboveCy: Int = this.cy - 1;
                 flag = !(levelMap.hasColl(cx2, aboveCy)) || this.yr > 0.0;
             } else {
                 flag = false;
@@ -773,10 +717,8 @@ class CeilTurret extends en.active.Turret {
             var hasColl: Bool;
             if (!this.snapped && this.target == null && this.dy < 0.0) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var aboveCy: Int;
-                aboveCy = this.cy - 1;
+                var cx3: Int = this.cx;
+                var aboveCy: Int = this.cy - 1;
                 hasColl = levelMap2.hasColl(cx3, aboveCy);
             } else {
                 hasColl = false;
@@ -788,8 +730,7 @@ class CeilTurret extends en.active.Turret {
                 if (!this.cd.hasSetS("announce", 99999.0, false)) {
                     this._level.fx.trapShine((this.target.cx + 0.5) * 24.0, (this.target.cy + 0.5) * 24.0, 8635452);
                 }
-                var a: Float;
-                a = Math.atan2((this.target.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.target.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a: Float = Math.atan2((this.target.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.target.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
                 this.dx += Math.cos(a) * this.gravity;
                 this.dy += Math.sin(a) * this.gravity;
                 if (this.cx == this.target.cx && this.cy == this.target.cy) {

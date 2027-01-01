@@ -68,10 +68,8 @@ class SmokeBomb extends Power {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(id):
                         kindId = id;
@@ -115,8 +113,7 @@ class SmokeBomb extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var owner6: Entity = this.owner;
             var item4: tool.InventItem = this.item;
             var itemData2: Data.Item;
@@ -125,10 +122,8 @@ class SmokeBomb extends Power {
             } else {
                 var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
-                    var kind3: tool.InventItemKind;
-                    kind3 = item5.kind;
+                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = item5.kind;
                     switch (kind3) {
                         case Weapon(id):
                             kindId = id;
@@ -157,8 +152,7 @@ class SmokeBomb extends Power {
                         case BossRushStatueUnlock(id):
                             kindId = id;
                     }
-                    var byId2: haxe.ds.StringMap<Dynamic>;
-                    byId2 = dataItem2.byId;
+                    var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                     item5._itemData = dataItem2.byId.get(kindId);
                 }
                 itemData2 = (item5._itemData);
@@ -174,68 +168,42 @@ class SmokeBomb extends Power {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var areaRelativeTo2: Entity;
-                            areaRelativeTo2 = area.relativeTo;
-                            var cx2: Int;
-                            cx2 = areaRelativeTo2.cx;
-                            var cx3: Float;
-                            cx3 = areaRelativeTo2.cx;
-                            var xr2: Float;
-                            xr2 = areaRelativeTo2.xr;
-                            var value2: Float;
-                            value2 = (cx3 + areaRelativeTo2.xr) * 24.0;
-                            var areaRelativeTo: Entity;
-                            areaRelativeTo = area.relativeTo;
+                            var areaRelativeTo2: Entity = area.relativeTo;
+                            var cx2: Int = areaRelativeTo2.cx;
+                            var cx3: Float = areaRelativeTo2.cx;
+                            var xr2: Float = areaRelativeTo2.xr;
+                            var value2: Float = (cx3 + areaRelativeTo2.xr) * 24.0;
+                            var areaRelativeTo: Entity = area.relativeTo;
                             value = value2 + area.x * area.relativeTo.dir;
                         }
-                        var e1Cx: Int;
-                        e1Cx = e2.cx;
-                        var e1Cx2: Float;
-                        e1Cx2 = e2.cx;
-                        var e1Xr: Float;
-                        e1Xr = e2.xr;
-                        var value3: Float;
-                        value3 = (e1Cx2 + e2.xr) * 24.0;
-                        var e1Radius: Float;
-                        e1Radius = e2.radius;
-                        var diff: Float;
-                        diff = value3 - e2.radius;
-                        var areaWidPx: Float;
-                        areaWidPx = area.widPx;
+                        var e1Cx: Int = e2.cx;
+                        var e1Cx2: Float = e2.cx;
+                        var e1Xr: Float = e2.xr;
+                        var value3: Float = (e1Cx2 + e2.xr) * 24.0;
+                        var e1Radius: Float = e2.radius;
+                        var diff: Float = value3 - e2.radius;
+                        var areaWidPx: Float = area.widPx;
                         var flag2: Bool;
                         if (value >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value5: Float;
                             if (area.relativeTo == null) {
                                 value5 = area.x;
                             } else {
-                                var areaRelativeTo3: Entity;
-                                areaRelativeTo3 = area.relativeTo;
-                                var cx4: Int;
-                                cx4 = areaRelativeTo3.cx;
-                                var cx5: Float;
-                                cx5 = areaRelativeTo3.cx;
-                                var xr3: Float;
-                                xr3 = areaRelativeTo3.xr;
-                                var value6: Float;
-                                value6 = (cx5 + areaRelativeTo3.xr) * 24.0;
-                                var areaRelativeTo4: Entity;
-                                areaRelativeTo4 = area.relativeTo;
+                                var areaRelativeTo3: Entity = area.relativeTo;
+                                var cx4: Int = areaRelativeTo3.cx;
+                                var cx5: Float = areaRelativeTo3.cx;
+                                var xr3: Float = areaRelativeTo3.xr;
+                                var value6: Float = (cx5 + areaRelativeTo3.xr) * 24.0;
+                                var areaRelativeTo4: Entity = area.relativeTo;
                                 value5 = value6 + area.x * area.relativeTo.dir;
                             }
-                            var e1Cx3: Int;
-                            e1Cx3 = e2.cx;
-                            var e1Cx4: Float;
-                            e1Cx4 = e2.cx;
-                            var e1Xr2: Float;
-                            e1Xr2 = e2.xr;
-                            var value7: Float;
-                            value7 = (e1Cx4 + e2.xr) * 24.0;
-                            var e1Radius2: Float;
-                            e1Radius2 = e2.radius;
-                            var value8: Float;
-                            value8 = value7 + e2.radius;
-                            var areaWidPx2: Float;
-                            areaWidPx2 = area.widPx;
+                            var e1Cx3: Int = e2.cx;
+                            var e1Cx4: Float = e2.cx;
+                            var e1Xr2: Float = e2.xr;
+                            var value7: Float = (e1Cx4 + e2.xr) * 24.0;
+                            var e1Radius2: Float = e2.radius;
+                            var value8: Float = value7 + e2.radius;
+                            var areaWidPx2: Float = area.widPx;
                             flag2 = value5 < value8 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
@@ -246,56 +214,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value9 = area.y;
                             } else {
-                                var areaRelativeTo5: Entity;
-                                areaRelativeTo5 = area.relativeTo;
+                                var areaRelativeTo5: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo6: Entity;
-                                    areaRelativeTo6 = area.relativeTo;
-                                    var cy2: Int;
-                                    cy2 = areaRelativeTo6.cy;
-                                    var cy3: Float;
-                                    cy3 = areaRelativeTo6.cy;
-                                    var yr2: Float;
-                                    yr2 = areaRelativeTo6.yr;
-                                    var value10: Float;
-                                    value10 = (cy3 + areaRelativeTo6.yr) * 24.0;
-                                    var areaRelativeTo7: Entity;
-                                    areaRelativeTo7 = area.relativeTo;
+                                    var areaRelativeTo6: Entity = area.relativeTo;
+                                    var cy2: Int = areaRelativeTo6.cy;
+                                    var cy3: Float = areaRelativeTo6.cy;
+                                    var yr2: Float = areaRelativeTo6.yr;
+                                    var value10: Float = (cy3 + areaRelativeTo6.yr) * 24.0;
+                                    var areaRelativeTo7: Entity = area.relativeTo;
                                     value9 = value10 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo8: Entity;
-                                    areaRelativeTo8 = area.relativeTo;
-                                    var cy4: Int;
-                                    cy4 = areaRelativeTo8.cy;
-                                    var cy5: Float;
-                                    cy5 = areaRelativeTo8.cy;
-                                    var yr3: Float;
-                                    yr3 = areaRelativeTo8.yr;
-                                    var value11: Float;
-                                    value11 = (cy5 + areaRelativeTo8.yr) * 24.0;
-                                    var hei2: Float;
-                                    hei2 = areaRelativeTo8.hei;
+                                    var areaRelativeTo8: Entity = area.relativeTo;
+                                    var cy4: Int = areaRelativeTo8.cy;
+                                    var cy5: Float = areaRelativeTo8.cy;
+                                    var yr3: Float = areaRelativeTo8.yr;
+                                    var value11: Float = (cy5 + areaRelativeTo8.yr) * 24.0;
+                                    var hei2: Float = areaRelativeTo8.hei;
                                     value9 = value11 - areaRelativeTo8.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy: Int;
-                            e1Cy = e2.cy;
-                            var e1Cy2: Float;
-                            e1Cy2 = e2.cy;
-                            var e1Yr: Float;
-                            e1Yr = e2.yr;
-                            var value12: Float;
-                            value12 = (e1Cy2 + e2.yr) * 24.0;
-                            var e1Hei: Float;
-                            e1Hei = e2.hei;
-                            var value13: Float;
-                            value13 = value12 - e2.hei * 0.5;
-                            var e1Hei2: Float;
-                            e1Hei2 = e2.hei;
-                            var value14: Float;
-                            value14 = value13 - e2.hei * 0.5;
-                            var areaWidPx3: Float;
-                            areaWidPx3 = area.widPx;
+                            var e1Cy: Int = e2.cy;
+                            var e1Cy2: Float = e2.cy;
+                            var e1Yr: Float = e2.yr;
+                            var value12: Float = (e1Cy2 + e2.yr) * 24.0;
+                            var e1Hei: Float = e2.hei;
+                            var value13: Float = value12 - e2.hei * 0.5;
+                            var e1Hei2: Float = e2.hei;
+                            var value14: Float = value13 - e2.hei * 0.5;
+                            var areaWidPx3: Float = area.widPx;
                             flag3 = value9 >= value14 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
@@ -305,56 +251,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value15 = area.y;
                             } else {
-                                var areaRelativeTo9: Entity;
-                                areaRelativeTo9 = area.relativeTo;
+                                var areaRelativeTo9: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo10: Entity;
-                                    areaRelativeTo10 = area.relativeTo;
-                                    var cy6: Int;
-                                    cy6 = areaRelativeTo10.cy;
-                                    var cy7: Float;
-                                    cy7 = areaRelativeTo10.cy;
-                                    var yr4: Float;
-                                    yr4 = areaRelativeTo10.yr;
-                                    var value16: Float;
-                                    value16 = (cy7 + areaRelativeTo10.yr) * 24.0;
-                                    var areaRelativeTo11: Entity;
-                                    areaRelativeTo11 = area.relativeTo;
+                                    var areaRelativeTo10: Entity = area.relativeTo;
+                                    var cy6: Int = areaRelativeTo10.cy;
+                                    var cy7: Float = areaRelativeTo10.cy;
+                                    var yr4: Float = areaRelativeTo10.yr;
+                                    var value16: Float = (cy7 + areaRelativeTo10.yr) * 24.0;
+                                    var areaRelativeTo11: Entity = area.relativeTo;
                                     value15 = value16 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo12: Entity;
-                                    areaRelativeTo12 = area.relativeTo;
-                                    var cy8: Int;
-                                    cy8 = areaRelativeTo12.cy;
-                                    var cy9: Float;
-                                    cy9 = areaRelativeTo12.cy;
-                                    var yr5: Float;
-                                    yr5 = areaRelativeTo12.yr;
-                                    var value17: Float;
-                                    value17 = (cy9 + areaRelativeTo12.yr) * 24.0;
-                                    var hei3: Float;
-                                    hei3 = areaRelativeTo12.hei;
+                                    var areaRelativeTo12: Entity = area.relativeTo;
+                                    var cy8: Int = areaRelativeTo12.cy;
+                                    var cy9: Float = areaRelativeTo12.cy;
+                                    var yr5: Float = areaRelativeTo12.yr;
+                                    var value17: Float = (cy9 + areaRelativeTo12.yr) * 24.0;
+                                    var hei3: Float = areaRelativeTo12.hei;
                                     value15 = value17 - areaRelativeTo12.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy3: Int;
-                            e1Cy3 = e2.cy;
-                            var e1Cy4: Float;
-                            e1Cy4 = e2.cy;
-                            var e1Yr2: Float;
-                            e1Yr2 = e2.yr;
-                            var value18: Float;
-                            value18 = (e1Cy4 + e2.yr) * 24.0;
-                            var e1Hei3: Float;
-                            e1Hei3 = e2.hei;
-                            var value19: Float;
-                            value19 = value18 - e2.hei * 0.5;
-                            var e1Hei4: Float;
-                            e1Hei4 = e2.hei;
-                            var value20: Float;
-                            value20 = value19 + e2.hei * 0.5;
-                            var areaWidPx4: Float;
-                            areaWidPx4 = area.widPx;
+                            var e1Cy3: Int = e2.cy;
+                            var e1Cy4: Float = e2.cy;
+                            var e1Yr2: Float = e2.yr;
+                            var value18: Float = (e1Cy4 + e2.yr) * 24.0;
+                            var e1Hei3: Float = e2.hei;
+                            var value19: Float = value18 - e2.hei * 0.5;
+                            var e1Hei4: Float = e2.hei;
+                            var value20: Float = value19 + e2.hei * 0.5;
+                            var areaWidPx4: Float = area.widPx;
                             flag = value15 < value20 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
@@ -364,68 +288,42 @@ class SmokeBomb extends Power {
                         if (area.relativeTo == null) {
                             value21 = area.x;
                         } else {
-                            var areaRelativeTo13: Entity;
-                            areaRelativeTo13 = area.relativeTo;
-                            var cx6: Int;
-                            cx6 = areaRelativeTo13.cx;
-                            var cx7: Float;
-                            cx7 = areaRelativeTo13.cx;
-                            var xr4: Float;
-                            xr4 = areaRelativeTo13.xr;
-                            var value22: Float;
-                            value22 = (cx7 + areaRelativeTo13.xr) * 24.0;
-                            var areaRelativeTo14: Entity;
-                            areaRelativeTo14 = area.relativeTo;
+                            var areaRelativeTo13: Entity = area.relativeTo;
+                            var cx6: Int = areaRelativeTo13.cx;
+                            var cx7: Float = areaRelativeTo13.cx;
+                            var xr4: Float = areaRelativeTo13.xr;
+                            var value22: Float = (cx7 + areaRelativeTo13.xr) * 24.0;
+                            var areaRelativeTo14: Entity = area.relativeTo;
                             value21 = value22 + area.x * area.relativeTo.dir;
                         }
-                        var e1Cx5: Int;
-                        e1Cx5 = e2.cx;
-                        var e1Cx6: Float;
-                        e1Cx6 = e2.cx;
-                        var e1Xr3: Float;
-                        e1Xr3 = e2.xr;
-                        var value23: Float;
-                        value23 = (e1Cx6 + e2.xr) * 24.0;
-                        var e1Radius3: Float;
-                        e1Radius3 = e2.radius;
-                        var diff: Float;
-                        diff = value23 - e2.radius;
-                        var areaWidPx5: Float;
-                        areaWidPx5 = area.widPx;
+                        var e1Cx5: Int = e2.cx;
+                        var e1Cx6: Float = e2.cx;
+                        var e1Xr3: Float = e2.xr;
+                        var value23: Float = (e1Cx6 + e2.xr) * 24.0;
+                        var e1Radius3: Float = e2.radius;
+                        var diff: Float = value23 - e2.radius;
+                        var areaWidPx5: Float = area.widPx;
                         var flag4: Bool;
                         if (value21 >= diff - area.widPx * 0.5) {
                             var value25: Float;
                             if (area.relativeTo == null) {
                                 value25 = area.x;
                             } else {
-                                var areaRelativeTo15: Entity;
-                                areaRelativeTo15 = area.relativeTo;
-                                var cx8: Int;
-                                cx8 = areaRelativeTo15.cx;
-                                var cx9: Float;
-                                cx9 = areaRelativeTo15.cx;
-                                var xr5: Float;
-                                xr5 = areaRelativeTo15.xr;
-                                var value26: Float;
-                                value26 = (cx9 + areaRelativeTo15.xr) * 24.0;
-                                var areaRelativeTo16: Entity;
-                                areaRelativeTo16 = area.relativeTo;
+                                var areaRelativeTo15: Entity = area.relativeTo;
+                                var cx8: Int = areaRelativeTo15.cx;
+                                var cx9: Float = areaRelativeTo15.cx;
+                                var xr5: Float = areaRelativeTo15.xr;
+                                var value26: Float = (cx9 + areaRelativeTo15.xr) * 24.0;
+                                var areaRelativeTo16: Entity = area.relativeTo;
                                 value25 = value26 + area.x * area.relativeTo.dir;
                             }
-                            var e1Cx7: Int;
-                            e1Cx7 = e2.cx;
-                            var e1Cx8: Float;
-                            e1Cx8 = e2.cx;
-                            var e1Xr4: Float;
-                            e1Xr4 = e2.xr;
-                            var value27: Float;
-                            value27 = (e1Cx8 + e2.xr) * 24.0;
-                            var e1Radius4: Float;
-                            e1Radius4 = e2.radius;
-                            var value28: Float;
-                            value28 = value27 + e2.radius;
-                            var areaWidPx6: Float;
-                            areaWidPx6 = area.widPx;
+                            var e1Cx7: Int = e2.cx;
+                            var e1Cx8: Float = e2.cx;
+                            var e1Xr4: Float = e2.xr;
+                            var value27: Float = (e1Cx8 + e2.xr) * 24.0;
+                            var e1Radius4: Float = e2.radius;
+                            var value28: Float = value27 + e2.radius;
+                            var areaWidPx6: Float = area.widPx;
                             flag4 = value25 < value28 + area.widPx * 0.5;
                         } else {
                             flag4 = false;
@@ -436,56 +334,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value29 = area.y;
                             } else {
-                                var areaRelativeTo17: Entity;
-                                areaRelativeTo17 = area.relativeTo;
+                                var areaRelativeTo17: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo18: Entity;
-                                    areaRelativeTo18 = area.relativeTo;
-                                    var cy10: Int;
-                                    cy10 = areaRelativeTo18.cy;
-                                    var cy11: Float;
-                                    cy11 = areaRelativeTo18.cy;
-                                    var yr6: Float;
-                                    yr6 = areaRelativeTo18.yr;
-                                    var value30: Float;
-                                    value30 = (cy11 + areaRelativeTo18.yr) * 24.0;
-                                    var areaRelativeTo19: Entity;
-                                    areaRelativeTo19 = area.relativeTo;
+                                    var areaRelativeTo18: Entity = area.relativeTo;
+                                    var cy10: Int = areaRelativeTo18.cy;
+                                    var cy11: Float = areaRelativeTo18.cy;
+                                    var yr6: Float = areaRelativeTo18.yr;
+                                    var value30: Float = (cy11 + areaRelativeTo18.yr) * 24.0;
+                                    var areaRelativeTo19: Entity = area.relativeTo;
                                     value29 = value30 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo20: Entity;
-                                    areaRelativeTo20 = area.relativeTo;
-                                    var cy12: Int;
-                                    cy12 = areaRelativeTo20.cy;
-                                    var cy13: Float;
-                                    cy13 = areaRelativeTo20.cy;
-                                    var yr7: Float;
-                                    yr7 = areaRelativeTo20.yr;
-                                    var value31: Float;
-                                    value31 = (cy13 + areaRelativeTo20.yr) * 24.0;
-                                    var hei4: Float;
-                                    hei4 = areaRelativeTo20.hei;
+                                    var areaRelativeTo20: Entity = area.relativeTo;
+                                    var cy12: Int = areaRelativeTo20.cy;
+                                    var cy13: Float = areaRelativeTo20.cy;
+                                    var yr7: Float = areaRelativeTo20.yr;
+                                    var value31: Float = (cy13 + areaRelativeTo20.yr) * 24.0;
+                                    var hei4: Float = areaRelativeTo20.hei;
                                     value29 = value31 - areaRelativeTo20.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy5: Int;
-                            e1Cy5 = e2.cy;
-                            var e1Cy6: Float;
-                            e1Cy6 = e2.cy;
-                            var e1Yr3: Float;
-                            e1Yr3 = e2.yr;
-                            var value32: Float;
-                            value32 = (e1Cy6 + e2.yr) * 24.0;
-                            var e1Hei5: Float;
-                            e1Hei5 = e2.hei;
-                            var value33: Float;
-                            value33 = value32 - e2.hei * 0.5;
-                            var e1Hei6: Float;
-                            e1Hei6 = e2.hei;
-                            var value34: Float;
-                            value34 = value33 - e2.hei * 0.5;
-                            var areaHeiPx: Float;
-                            areaHeiPx = area.heiPx;
+                            var e1Cy5: Int = e2.cy;
+                            var e1Cy6: Float = e2.cy;
+                            var e1Yr3: Float = e2.yr;
+                            var value32: Float = (e1Cy6 + e2.yr) * 24.0;
+                            var e1Hei5: Float = e2.hei;
+                            var value33: Float = value32 - e2.hei * 0.5;
+                            var e1Hei6: Float = e2.hei;
+                            var value34: Float = value33 - e2.hei * 0.5;
+                            var areaHeiPx: Float = area.heiPx;
                             flag5 = value29 >= value34 - area.heiPx * 0.5;
                         } else {
                             flag5 = false;
@@ -495,56 +371,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value35 = area.y;
                             } else {
-                                var areaRelativeTo21: Entity;
-                                areaRelativeTo21 = area.relativeTo;
+                                var areaRelativeTo21: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo22: Entity;
-                                    areaRelativeTo22 = area.relativeTo;
-                                    var cy14: Int;
-                                    cy14 = areaRelativeTo22.cy;
-                                    var cy15: Float;
-                                    cy15 = areaRelativeTo22.cy;
-                                    var yr8: Float;
-                                    yr8 = areaRelativeTo22.yr;
-                                    var value36: Float;
-                                    value36 = (cy15 + areaRelativeTo22.yr) * 24.0;
-                                    var areaRelativeTo23: Entity;
-                                    areaRelativeTo23 = area.relativeTo;
+                                    var areaRelativeTo22: Entity = area.relativeTo;
+                                    var cy14: Int = areaRelativeTo22.cy;
+                                    var cy15: Float = areaRelativeTo22.cy;
+                                    var yr8: Float = areaRelativeTo22.yr;
+                                    var value36: Float = (cy15 + areaRelativeTo22.yr) * 24.0;
+                                    var areaRelativeTo23: Entity = area.relativeTo;
                                     value35 = value36 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo24: Entity;
-                                    areaRelativeTo24 = area.relativeTo;
-                                    var cy16: Int;
-                                    cy16 = areaRelativeTo24.cy;
-                                    var cy17: Float;
-                                    cy17 = areaRelativeTo24.cy;
-                                    var yr9: Float;
-                                    yr9 = areaRelativeTo24.yr;
-                                    var value37: Float;
-                                    value37 = (cy17 + areaRelativeTo24.yr) * 24.0;
-                                    var hei5: Float;
-                                    hei5 = areaRelativeTo24.hei;
+                                    var areaRelativeTo24: Entity = area.relativeTo;
+                                    var cy16: Int = areaRelativeTo24.cy;
+                                    var cy17: Float = areaRelativeTo24.cy;
+                                    var yr9: Float = areaRelativeTo24.yr;
+                                    var value37: Float = (cy17 + areaRelativeTo24.yr) * 24.0;
+                                    var hei5: Float = areaRelativeTo24.hei;
                                     value35 = value37 - areaRelativeTo24.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy7: Int;
-                            e1Cy7 = e2.cy;
-                            var e1Cy8: Float;
-                            e1Cy8 = e2.cy;
-                            var e1Yr4: Float;
-                            e1Yr4 = e2.yr;
-                            var value38: Float;
-                            value38 = (e1Cy8 + e2.yr) * 24.0;
-                            var e1Hei7: Float;
-                            e1Hei7 = e2.hei;
-                            var value39: Float;
-                            value39 = value38 - e2.hei * 0.5;
-                            var e1Hei8: Float;
-                            e1Hei8 = e2.hei;
-                            var value40: Float;
-                            value40 = value39 + e2.hei * 0.5;
-                            var areaHeiPx2: Float;
-                            areaHeiPx2 = area.heiPx;
+                            var e1Cy7: Int = e2.cy;
+                            var e1Cy8: Float = e2.cy;
+                            var e1Yr4: Float = e2.yr;
+                            var value38: Float = (e1Cy8 + e2.yr) * 24.0;
+                            var e1Hei7: Float = e2.hei;
+                            var value39: Float = value38 - e2.hei * 0.5;
+                            var e1Hei8: Float = e2.hei;
+                            var value40: Float = value39 + e2.hei * 0.5;
+                            var areaHeiPx2: Float = area.heiPx;
                             flag = value35 < value40 + area.heiPx * 0.5;
                         } else {
                             flag = false;
@@ -556,88 +410,56 @@ class SmokeBomb extends Power {
                         if (area.relativeTo == null) {
                             value41 = area.x;
                         } else {
-                            var areaRelativeTo25: Entity;
-                            areaRelativeTo25 = area.relativeTo;
-                            var cx10: Int;
-                            cx10 = areaRelativeTo25.cx;
-                            var cx11: Float;
-                            cx11 = areaRelativeTo25.cx;
-                            var xr6: Float;
-                            xr6 = areaRelativeTo25.xr;
-                            var value42: Float;
-                            value42 = cx11 + areaRelativeTo25.xr;
-                            var areaRelativeTo26: Entity;
-                            areaRelativeTo26 = area.relativeTo;
+                            var areaRelativeTo25: Entity = area.relativeTo;
+                            var cx10: Int = areaRelativeTo25.cx;
+                            var cx11: Float = areaRelativeTo25.cx;
+                            var xr6: Float = areaRelativeTo25.xr;
+                            var value42: Float = cx11 + areaRelativeTo25.xr;
+                            var areaRelativeTo26: Entity = area.relativeTo;
                             value41 = value42 * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value43: Float;
                         if (area.relativeTo == null) {
                             value43 = area.y;
                         } else {
-                            var areaRelativeTo27: Entity;
-                            areaRelativeTo27 = area.relativeTo;
+                            var areaRelativeTo27: Entity = area.relativeTo;
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo28: Entity;
-                                areaRelativeTo28 = area.relativeTo;
-                                var cy18: Int;
-                                cy18 = areaRelativeTo28.cy;
-                                var cy19: Float;
-                                cy19 = areaRelativeTo28.cy;
-                                var yr10: Float;
-                                yr10 = areaRelativeTo28.yr;
-                                var value44: Float;
-                                value44 = cy19 + areaRelativeTo28.yr;
-                                var areaRelativeTo29: Entity;
-                                areaRelativeTo29 = area.relativeTo;
+                                var areaRelativeTo28: Entity = area.relativeTo;
+                                var cy18: Int = areaRelativeTo28.cy;
+                                var cy19: Float = areaRelativeTo28.cy;
+                                var yr10: Float = areaRelativeTo28.yr;
+                                var value44: Float = cy19 + areaRelativeTo28.yr;
+                                var areaRelativeTo29: Entity = area.relativeTo;
                                 value43 = value44 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo30: Entity;
-                                areaRelativeTo30 = area.relativeTo;
-                                var cy20: Int;
-                                cy20 = areaRelativeTo30.cy;
-                                var cy21: Float;
-                                cy21 = areaRelativeTo30.cy;
-                                var yr11: Float;
-                                yr11 = areaRelativeTo30.yr;
-                                var value45: Float;
-                                value45 = cy21 + areaRelativeTo30.yr;
-                                var hei6: Float;
-                                hei6 = areaRelativeTo30.hei;
+                                var areaRelativeTo30: Entity = area.relativeTo;
+                                var cy20: Int = areaRelativeTo30.cy;
+                                var cy21: Float = areaRelativeTo30.cy;
+                                var yr11: Float = areaRelativeTo30.yr;
+                                var value45: Float = cy21 + areaRelativeTo30.yr;
+                                var hei6: Float = areaRelativeTo30.hei;
                                 value43 = value45 * 24.0 - areaRelativeTo30.hei * 0.5 + area.y;
                             }
                         }
-                        var e1Cx9: Int;
-                        e1Cx9 = e2.cx;
-                        var e1Cx10: Float;
-                        e1Cx10 = e2.cx;
-                        var e1Xr5: Float;
-                        e1Xr5 = e2.xr;
-                        var value46: Float;
-                        value46 = (e1Cx10 + e2.xr) * 24.0;
-                        var e1Cy9: Int;
-                        e1Cy9 = e2.cy;
-                        var e1Cy10: Float;
-                        e1Cy10 = e2.cy;
-                        var e1Yr5: Float;
-                        e1Yr5 = e2.yr;
-                        var value47: Float;
-                        value47 = (e1Cy10 + e2.yr) * 24.0;
-                        var e1Hei9: Float;
-                        e1Hei9 = e2.hei;
-                        var value48: Float;
-                        value48 = value47 - e2.hei * 0.5;
-                        var value49: Float;
-                        value49 = area.widPx / 24.0 * 24.0 * 0.5;
+                        var e1Cx9: Int = e2.cx;
+                        var e1Cx10: Float = e2.cx;
+                        var e1Xr5: Float = e2.xr;
+                        var value46: Float = (e1Cx10 + e2.xr) * 24.0;
+                        var e1Cy9: Int = e2.cy;
+                        var e1Cy10: Float = e2.cy;
+                        var e1Yr5: Float = e2.yr;
+                        var value47: Float = (e1Cy10 + e2.yr) * 24.0;
+                        var e1Hei9: Float = e2.hei;
+                        var value48: Float = value47 - e2.hei * 0.5;
+                        var value49: Float = area.widPx / 24.0 * 24.0 * 0.5;
                         var radius: Float;
                         radius = e2.radius;
-                        var value50: Float;
-                        value50 = value49 + radius;
+                        var value50: Float = value49 + radius;
                         radius = area.widPx;
                         radius = area.widPx / 24.0;
                         radius *= 24.0;
                         radius *= 0.5;
-                        var e1Radius5: Float;
-                        e1Radius5 = e2.radius;
+                        var e1Radius5: Float = e2.radius;
                         radius += e2.radius;
                         flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * radius;
                     } else {
@@ -645,68 +467,42 @@ class SmokeBomb extends Power {
                         if (area.relativeTo == null) {
                             value51 = area.x;
                         } else {
-                            var areaRelativeTo31: Entity;
-                            areaRelativeTo31 = area.relativeTo;
-                            var cx12: Int;
-                            cx12 = areaRelativeTo31.cx;
-                            var cx13: Float;
-                            cx13 = areaRelativeTo31.cx;
-                            var xr7: Float;
-                            xr7 = areaRelativeTo31.xr;
-                            var value52: Float;
-                            value52 = cx13 + areaRelativeTo31.xr;
-                            var areaRelativeTo32: Entity;
-                            areaRelativeTo32 = area.relativeTo;
+                            var areaRelativeTo31: Entity = area.relativeTo;
+                            var cx12: Int = areaRelativeTo31.cx;
+                            var cx13: Float = areaRelativeTo31.cx;
+                            var xr7: Float = areaRelativeTo31.xr;
+                            var value52: Float = cx13 + areaRelativeTo31.xr;
+                            var areaRelativeTo32: Entity = area.relativeTo;
                             value51 = value52 * 24.0 + area.x * area.relativeTo.dir;
                         }
-                        var e1Cx11: Int;
-                        e1Cx11 = e2.cx;
-                        var e1Cx12: Float;
-                        e1Cx12 = e2.cx;
-                        var e1Xr6: Float;
-                        e1Xr6 = e2.xr;
-                        var value53: Float;
-                        value53 = (e1Cx12 + e2.xr) * 24.0;
-                        var areaWidPx7: Float;
-                        areaWidPx7 = area.widPx;
-                        var value54: Float;
-                        value54 = value51 - area.widPx * 0.5;
-                        var e1Radius6: Float;
-                        e1Radius6 = e2.radius;
+                        var e1Cx11: Int = e2.cx;
+                        var e1Cx12: Float = e2.cx;
+                        var e1Xr6: Float = e2.xr;
+                        var value53: Float = (e1Cx12 + e2.xr) * 24.0;
+                        var areaWidPx7: Float = area.widPx;
+                        var value54: Float = value51 - area.widPx * 0.5;
+                        var e1Radius6: Float = e2.radius;
                         var flag7: Bool;
                         if (value53 >= value54 - e2.radius * 0.75) {
                             var value55: Float;
                             if (area.relativeTo == null) {
                                 value55 = area.x;
                             } else {
-                                var areaRelativeTo33: Entity;
-                                areaRelativeTo33 = area.relativeTo;
-                                var cx14: Int;
-                                cx14 = areaRelativeTo33.cx;
-                                var cx15: Float;
-                                cx15 = areaRelativeTo33.cx;
-                                var xr8: Float;
-                                xr8 = areaRelativeTo33.xr;
-                                var value56: Float;
-                                value56 = cx15 + areaRelativeTo33.xr;
-                                var areaRelativeTo34: Entity;
-                                areaRelativeTo34 = area.relativeTo;
+                                var areaRelativeTo33: Entity = area.relativeTo;
+                                var cx14: Int = areaRelativeTo33.cx;
+                                var cx15: Float = areaRelativeTo33.cx;
+                                var xr8: Float = areaRelativeTo33.xr;
+                                var value56: Float = cx15 + areaRelativeTo33.xr;
+                                var areaRelativeTo34: Entity = area.relativeTo;
                                 value55 = value56 * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            var e1Cx13: Int;
-                            e1Cx13 = e2.cx;
-                            var e1Cx14: Float;
-                            e1Cx14 = e2.cx;
-                            var e1Xr7: Float;
-                            e1Xr7 = e2.xr;
-                            var value57: Float;
-                            value57 = e1Cx14 + e2.xr;
-                            var areaWidPx8: Float;
-                            areaWidPx8 = area.widPx;
-                            var value58: Float;
-                            value58 = value55 + area.widPx * 0.5;
-                            var e1Radius7: Float;
-                            e1Radius7 = e2.radius;
+                            var e1Cx13: Int = e2.cx;
+                            var e1Cx14: Float = e2.cx;
+                            var e1Xr7: Float = e2.xr;
+                            var value57: Float = e1Cx14 + e2.xr;
+                            var areaWidPx8: Float = area.widPx;
+                            var value58: Float = value55 + area.widPx * 0.5;
+                            var e1Radius7: Float = e2.radius;
                             flag7 = value57 * 24.0 < value58 + e2.radius * 0.75;
                         } else {
                             flag7 = false;
@@ -717,56 +513,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value59 = area.y;
                             } else {
-                                var areaRelativeTo35: Entity;
-                                areaRelativeTo35 = area.relativeTo;
+                                var areaRelativeTo35: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo36: Entity;
-                                    areaRelativeTo36 = area.relativeTo;
-                                    var cy22: Int;
-                                    cy22 = areaRelativeTo36.cy;
-                                    var cy23: Float;
-                                    cy23 = areaRelativeTo36.cy;
-                                    var yr12: Float;
-                                    yr12 = areaRelativeTo36.yr;
-                                    var value60: Float;
-                                    value60 = cy23 + areaRelativeTo36.yr;
-                                    var areaRelativeTo37: Entity;
-                                    areaRelativeTo37 = area.relativeTo;
+                                    var areaRelativeTo36: Entity = area.relativeTo;
+                                    var cy22: Int = areaRelativeTo36.cy;
+                                    var cy23: Float = areaRelativeTo36.cy;
+                                    var yr12: Float = areaRelativeTo36.yr;
+                                    var value60: Float = cy23 + areaRelativeTo36.yr;
+                                    var areaRelativeTo37: Entity = area.relativeTo;
                                     value59 = value60 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo38: Entity;
-                                    areaRelativeTo38 = area.relativeTo;
-                                    var cy24: Int;
-                                    cy24 = areaRelativeTo38.cy;
-                                    var cy25: Float;
-                                    cy25 = areaRelativeTo38.cy;
-                                    var yr13: Float;
-                                    yr13 = areaRelativeTo38.yr;
-                                    var value61: Float;
-                                    value61 = cy25 + areaRelativeTo38.yr;
-                                    var hei7: Float;
-                                    hei7 = areaRelativeTo38.hei;
+                                    var areaRelativeTo38: Entity = area.relativeTo;
+                                    var cy24: Int = areaRelativeTo38.cy;
+                                    var cy25: Float = areaRelativeTo38.cy;
+                                    var yr13: Float = areaRelativeTo38.yr;
+                                    var value61: Float = cy25 + areaRelativeTo38.yr;
+                                    var hei7: Float = areaRelativeTo38.hei;
                                     value59 = value61 * 24.0 - areaRelativeTo38.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy11: Int;
-                            e1Cy11 = e2.cy;
-                            var e1Cy12: Float;
-                            e1Cy12 = e2.cy;
-                            var e1Yr6: Float;
-                            e1Yr6 = e2.yr;
-                            var value62: Float;
-                            value62 = (e1Cy12 + e2.yr) * 24.0;
-                            var e1Hei10: Float;
-                            e1Hei10 = e2.hei;
-                            var value63: Float;
-                            value63 = value62 - e2.hei * 0.5;
-                            var areaHeiPx3: Float;
-                            areaHeiPx3 = area.heiPx;
-                            var value64: Float;
-                            value64 = value59 - area.heiPx * 0.5;
-                            var e1Radius8: Float;
-                            e1Radius8 = e2.radius;
+                            var e1Cy11: Int = e2.cy;
+                            var e1Cy12: Float = e2.cy;
+                            var e1Yr6: Float = e2.yr;
+                            var value62: Float = (e1Cy12 + e2.yr) * 24.0;
+                            var e1Hei10: Float = e2.hei;
+                            var value63: Float = value62 - e2.hei * 0.5;
+                            var areaHeiPx3: Float = area.heiPx;
+                            var value64: Float = value59 - area.heiPx * 0.5;
+                            var e1Radius8: Float = e2.radius;
                             flag8 = value63 >= value64 - e2.radius * 0.75;
                         } else {
                             flag8 = false;
@@ -776,56 +550,34 @@ class SmokeBomb extends Power {
                             if (area.relativeTo == null) {
                                 value65 = area.y;
                             } else {
-                                var areaRelativeTo39: Entity;
-                                areaRelativeTo39 = area.relativeTo;
+                                var areaRelativeTo39: Entity = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var areaRelativeTo40: Entity;
-                                    areaRelativeTo40 = area.relativeTo;
-                                    var cy26: Int;
-                                    cy26 = areaRelativeTo40.cy;
-                                    var cy27: Float;
-                                    cy27 = areaRelativeTo40.cy;
-                                    var yr14: Float;
-                                    yr14 = areaRelativeTo40.yr;
-                                    var value66: Float;
-                                    value66 = cy27 + areaRelativeTo40.yr;
-                                    var areaRelativeTo41: Entity;
-                                    areaRelativeTo41 = area.relativeTo;
+                                    var areaRelativeTo40: Entity = area.relativeTo;
+                                    var cy26: Int = areaRelativeTo40.cy;
+                                    var cy27: Float = areaRelativeTo40.cy;
+                                    var yr14: Float = areaRelativeTo40.yr;
+                                    var value66: Float = cy27 + areaRelativeTo40.yr;
+                                    var areaRelativeTo41: Entity = area.relativeTo;
                                     value65 = value66 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var areaRelativeTo42: Entity;
-                                    areaRelativeTo42 = area.relativeTo;
-                                    var cy28: Int;
-                                    cy28 = areaRelativeTo42.cy;
-                                    var cy29: Float;
-                                    cy29 = areaRelativeTo42.cy;
-                                    var yr15: Float;
-                                    yr15 = areaRelativeTo42.yr;
-                                    var value67: Float;
-                                    value67 = cy29 + areaRelativeTo42.yr;
-                                    var hei8: Float;
-                                    hei8 = areaRelativeTo42.hei;
+                                    var areaRelativeTo42: Entity = area.relativeTo;
+                                    var cy28: Int = areaRelativeTo42.cy;
+                                    var cy29: Float = areaRelativeTo42.cy;
+                                    var yr15: Float = areaRelativeTo42.yr;
+                                    var value67: Float = cy29 + areaRelativeTo42.yr;
+                                    var hei8: Float = areaRelativeTo42.hei;
                                     value65 = value67 * 24.0 - areaRelativeTo42.hei * 0.5 + area.y;
                                 }
                             }
-                            var e1Cy13: Int;
-                            e1Cy13 = e2.cy;
-                            var e1Cy14: Float;
-                            e1Cy14 = e2.cy;
-                            var e1Yr7: Float;
-                            e1Yr7 = e2.yr;
-                            var value68: Float;
-                            value68 = (e1Cy14 + e2.yr) * 24.0;
-                            var e1Hei11: Float;
-                            e1Hei11 = e2.hei;
-                            var value69: Float;
-                            value69 = value68 - e2.hei * 0.5;
-                            var areaHeiPx4: Float;
-                            areaHeiPx4 = area.heiPx;
-                            var value70: Float;
-                            value70 = value65 + area.heiPx * 0.5;
-                            var e1Radius9: Float;
-                            e1Radius9 = e2.radius;
+                            var e1Cy13: Int = e2.cy;
+                            var e1Cy14: Float = e2.cy;
+                            var e1Yr7: Float = e2.yr;
+                            var value68: Float = (e1Cy14 + e2.yr) * 24.0;
+                            var e1Hei11: Float = e2.hei;
+                            var value69: Float = value68 - e2.hei * 0.5;
+                            var areaHeiPx4: Float = area.heiPx;
+                            var value70: Float = value65 + area.heiPx * 0.5;
+                            var e1Radius9: Float = e2.radius;
                             flag = value69 < value70 + e2.radius * 0.75;
                         } else {
                             flag = false;
@@ -850,92 +602,59 @@ class SmokeBomb extends Power {
                 var e1Cy15: Int = e2.cy;
                 var flag12: Bool;
                 if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
-                    var wid2: Int;
-                    wid2 = levelMap.wid;
+                    var wid2: Int = levelMap.wid;
                     flag12 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                 } else {
                     flag12 = true;
                 }
                 if (!flag12) {
-                    var owner12: Entity;
-                    owner12 = this.owner;
-                    var is2: Bool;
-                    is2 = Std.is(e2, en.inter.Door);
+                    var owner12: Entity = this.owner;
+                    var is2: Bool = Std.is(e2, en.inter.Door);
                     var flag6: Bool;
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
                         var levelMap3: LevelMap = (owner12._level == null ? null : owner12._level.map);
-                        var e1Cx16: Int;
-                        e1Cx16 = e2.cx;
-                        var e1Cy16: Int;
-                        e1Cy16 = e2.cy;
+                        var e1Cx16: Int = e2.cx;
+                        var e1Cy16: Int = e2.cy;
                         if (e1Cx16 >= 0 && e1Cx16 < levelMap3.wid && e1Cy16 >= 0 && e1Cy16 < levelMap3.hei) {
-                            var wid3: Int;
-                            wid3 = levelMap3.wid;
+                            var wid3: Int = levelMap3.wid;
                             flag6 = levelMap3.collisions[e1Cx16 + e1Cy16 * levelMap3.wid] & 1 != 0;
                         } else {
                             flag6 = true;
                         }
                     }
                     if (flag6) {
-                        var e1Cx17: Int;
-                        e1Cx17 = e2.cx;
-                        var leftECx: Int;
-                        leftECx = e2.cx - 1;
-                        var e1Cy17: Int;
-                        e1Cy17 = e2.cy;
+                        var e1Cx17: Int = e2.cx;
+                        var leftECx: Int = e2.cx - 1;
+                        var e1Cy17: Int = e2.cy;
                         flag11 = owner12.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner12.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
-                        var cx16: Int;
-                        cx16 = owner12.cx;
-                        var cx17: Float;
-                        cx17 = owner12.cx;
-                        var xr9: Float;
-                        xr9 = owner12.xr;
-                        var cx: Int;
-                        cx = Std.int((cx17 + owner12.xr) * 24.0 / 24.0);
-                        var cy30: Int;
-                        cy30 = owner12.cy;
-                        var cy31: Float;
-                        cy31 = owner12.cy;
-                        var yr16: Float;
-                        yr16 = owner12.yr;
-                        var value71: Float;
-                        value71 = (cy31 + owner12.yr) * 24.0;
-                        var hei9: Float;
-                        hei9 = owner12.hei;
-                        var n6: Int;
-                        n6 = Std.int((value71 - owner12.hei * 0.5) / 24.0);
-                        var e1Cx18: Int;
-                        e1Cx18 = e2.cx;
-                        var e1Cx19: Float;
-                        e1Cx19 = e2.cx;
-                        var e1Xr8: Float;
-                        e1Xr8 = e2.xr;
-                        var cx2: Int;
-                        cx2 = Std.int((e1Cx19 + e2.xr) * 24.0 / 24.0);
-                        var e1Cy18: Int;
-                        e1Cy18 = e2.cy;
-                        var e1Cy19: Float;
-                        e1Cy19 = e2.cy;
-                        var e1Yr8: Float;
-                        e1Yr8 = e2.yr;
-                        var value72: Float;
-                        value72 = (e1Cy19 + e2.yr) * 24.0;
-                        var e1Hei12: Float;
-                        e1Hei12 = e2.hei;
-                        var n10: Int;
-                        n10 = Std.int((value72 - e2.hei * 0.5) / 24.0);
+                        var cx16: Int = owner12.cx;
+                        var cx17: Float = owner12.cx;
+                        var xr9: Float = owner12.xr;
+                        var cx: Int = Std.int((cx17 + owner12.xr) * 24.0 / 24.0);
+                        var cy30: Int = owner12.cy;
+                        var cy31: Float = owner12.cy;
+                        var yr16: Float = owner12.yr;
+                        var value71: Float = (cy31 + owner12.yr) * 24.0;
+                        var hei9: Float = owner12.hei;
+                        var n6: Int = Std.int((value71 - owner12.hei * 0.5) / 24.0);
+                        var e1Cx18: Int = e2.cx;
+                        var e1Cx19: Float = e2.cx;
+                        var e1Xr8: Float = e2.xr;
+                        var cx2: Int = Std.int((e1Cx19 + e2.xr) * 24.0 / 24.0);
+                        var e1Cy18: Int = e2.cy;
+                        var e1Cy19: Float = e2.cy;
+                        var e1Yr8: Float = e2.yr;
+                        var value72: Float = (e1Cy19 + e2.yr) * 24.0;
+                        var e1Hei12: Float = e2.hei;
+                        var n10: Int = Std.int((value72 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var n11: Int;
-                            n11 = cx;
-                            var n: Int;
-                            n = n6;
-                            var n2: Int;
-                            n2 = cx2;
-                            var n12: Int;
-                            n12 = n10;
+                            var n11: Int = cx;
+                            var n: Int = n6;
+                            var n2: Int = cx2;
+                            var n12: Int = n10;
                             var levelMap4: LevelMap = (owner12._level == null ? null : owner12._level.map);
                             var levelMap: LevelMap;
                             var collisions: Array<Int>;
@@ -946,15 +665,13 @@ class SmokeBomb extends Power {
                             if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                 var flag14: Bool;
                                 if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
-                                    var wid4: Int;
-                                    wid4 = levelMap4.wid;
+                                    var wid4: Int = levelMap4.wid;
                                     flag14 = levelMap4.collisions[cx + n6 * levelMap4.wid] & 1 != 0;
                                 } else {
                                     flag14 = true;
                                 }
                                 if (flag14) {
-                                    var wid6: Int;
-                                    wid6 = levelMap4.wid;
+                                    var wid6: Int = levelMap4.wid;
                                     if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner12._level == null) {
@@ -1019,20 +736,16 @@ class SmokeBomb extends Power {
                             var flag15: Bool;
                             if (!flag9) {
                                 var levelMap5: LevelMap = (owner12._level == null ? null : owner12._level.map);
-                                var pickLimit2: Int;
-                                pickLimit2 = cast(pickLimit, Int);
-                                var wid7: Int;
-                                wid7 = levelMap5.wid;
-                                var cellIdx: Int;
-                                cellIdx = cx + n6 * levelMap5.wid;
+                                var pickLimit2: Int = cast(pickLimit, Int);
+                                var wid7: Int = levelMap5.wid;
+                                var cellIdx: Int = cx + n6 * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag15 = false;
                                 } else {
-                                    var fastSpots2: Array<SpotFlags>;
-                                    fastSpots2 = cast levelMap5.fastSpots;
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap5.fastSpots[cellIdx];
-                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag15 = true; } else { flag15 = false; }
+                                    var fastSpots2: Array<SpotFlags> = cast levelMap5.fastSpots;
+                                    var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                                    flag15 = fastSpot != null
+                                        && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                                 }
                             } else {
                                 flag15 = true;
@@ -1049,15 +762,13 @@ class SmokeBomb extends Power {
                                 if (cx2 >= 0 && cx2 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
                                     var flag17: Bool;
                                     if (cx2 >= 0 && cx2 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
-                                        var wid8: Int;
-                                        wid8 = levelMap6.wid;
+                                        var wid8: Int = levelMap6.wid;
                                         flag17 = levelMap6.collisions[cx2 + n10 * levelMap6.wid] & 1 != 0;
                                     } else {
                                         flag17 = true;
                                     }
                                     if (flag17) {
-                                        var wid9: Int;
-                                        wid9 = levelMap6.wid;
+                                        var wid9: Int = levelMap6.wid;
                                         if (levelMap6.collisions[cx2 + n10 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner12._level == null) {
@@ -1122,20 +833,16 @@ class SmokeBomb extends Power {
                                 var flag18: Bool;
                                 if (!flag13) {
                                     var levelMap7: LevelMap = (owner12._level == null ? null : owner12._level.map);
-                                    var pickLimit3: Int;
-                                    pickLimit3 = cast(pickLimit, Int);
-                                    var wid10: Int;
-                                    wid10 = levelMap7.wid;
-                                    var cellIdx: Int;
-                                    cellIdx = cx2 + n10 * levelMap7.wid;
+                                    var pickLimit3: Int = cast(pickLimit, Int);
+                                    var wid10: Int = levelMap7.wid;
+                                    var cellIdx: Int = cx2 + n10 * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag18 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast levelMap7.fastSpots;
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag18 = true; } else { flag18 = false; }
+                                        var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                        flag18 = fastSpot2 != null
+                                            && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                     }
                                 } else {
                                     flag18 = true;
@@ -1147,16 +854,11 @@ class SmokeBomb extends Power {
                             if (flag16) {
                                 flag11 = false;
                             } else {
-                                var diff: Int;
-                                diff = n10 - n6;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag19: Bool;
-                                flag19 = absDiff > absDx;
+                                var diff: Int = n10 - n6;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag19: Bool = absDiff > absDx;
                                 if (flag19) {
                                     n11 = n6;
                                     n = cx;
@@ -1164,33 +866,24 @@ class SmokeBomb extends Power {
                                     n12 = cx2;
                                 }
                                 if (n2 < n11) {
-                                    var n21: Int;
-                                    n21 = n11;
+                                    var n21: Int = n11;
                                     n11 = n2;
                                     n2 = n21;
-                                    var n22: Int;
-                                    n22 = n;
+                                    var n22: Int = n;
                                     n = n12;
                                     n12 = n22;
                                 }
-                                var diff2: Int;
-                                diff2 = n2 - n11;
-                                var diff3: Int;
-                                diff3 = n12 - n;
+                                var diff2: Int = n2 - n11;
+                                var diff3: Int = n12 - n;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n27: Int;
-                                n27 = Math.floor(diff2 / 2.0);
-                                var n5: Int;
-                                n5 = n;
-                                var n7: Int;
-                                n7 = (n < n12 ? 1 : -1);
-                                var flag20: Bool;
-                                flag20 = true;
+                                var n27: Int = Math.floor(diff2 / 2.0);
+                                var n5: Int = n;
+                                var n7: Int = (n < n12 ? 1 : -1);
+                                var flag20: Bool = true;
                                 if (flag19) {
-                                    var n9: Int;
-                                    n9 = n2 + 1;
+                                    var n9: Int = n2 + 1;
                                     for (i in n11...n9) {
                                         var levelMap8: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                         var levelMap9: LevelMap;
@@ -1202,15 +895,13 @@ class SmokeBomb extends Power {
                                         if (n5 >= 0 && n5 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                             var flag22: Bool;
                                             if (n5 >= 0 && n5 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                                var wid5: Int;
-                                                wid5 = levelMap8.wid;
+                                                var wid5: Int = levelMap8.wid;
                                                 flag22 = levelMap8.collisions[n5 + i * levelMap8.wid] & 1 != 0;
                                             } else {
                                                 flag22 = true;
                                             }
                                             if (flag22) {
-                                                var wid11: Int;
-                                                wid11 = levelMap8.wid;
+                                                var wid11: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n5 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner12._level == null) {
@@ -1275,20 +966,16 @@ class SmokeBomb extends Power {
                                         var flag23: Bool;
                                         if (!flag21) {
                                             var levelMap10: LevelMap = (owner12._level == null ? null : owner12._level.map);
-                                            var pickLimit4: Int;
-                                            pickLimit4 = cast(pickLimit, Int);
-                                            var wid12: Int;
-                                            wid12 = levelMap10.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = n5 + i * levelMap10.wid;
+                                            var pickLimit4: Int = cast(pickLimit, Int);
+                                            var wid12: Int = levelMap10.wid;
+                                            var cellIdx: Int = n5 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag23 = false;
                                             } else {
-                                                var fastSpots4: Array<SpotFlags>;
-                                                fastSpots4 = cast levelMap10.fastSpots;
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag23 = true; } else { flag23 = false; }
+                                                var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                                var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                                flag23 = fastSpot3 != null
+                                                    && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                             }
                                         } else {
                                             flag23 = true;
@@ -1297,8 +984,7 @@ class SmokeBomb extends Power {
                                             flag20 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n27 - absDiff3;
+                                        var diff: Int = n27 - absDiff3;
                                         n27 = diff;
                                         if (diff < 0) {
                                             n5 += n7;
@@ -1306,8 +992,7 @@ class SmokeBomb extends Power {
                                         }
                                     }
                                 } else {
-                                    var n31: Int;
-                                    n31 = n2 + 1;
+                                    var n31: Int = n2 + 1;
                                     for (i2 in n11...n31) {
                                         var levelMap11: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                         var levelMap12: LevelMap;
@@ -1319,15 +1004,13 @@ class SmokeBomb extends Power {
                                         if (i2 >= 0 && i2 < levelMap11.wid && n5 >= 0 && n5 < levelMap11.hei) {
                                             var flag25: Bool;
                                             if (i2 >= 0 && i2 < levelMap11.wid && n5 >= 0 && n5 < levelMap11.hei) {
-                                                var wid13: Int;
-                                                wid13 = levelMap11.wid;
+                                                var wid13: Int = levelMap11.wid;
                                                 flag25 = levelMap11.collisions[i2 + n5 * levelMap11.wid] & 1 != 0;
                                             } else {
                                                 flag25 = true;
                                             }
                                             if (flag25) {
-                                                var wid14: Int;
-                                                wid14 = levelMap11.wid;
+                                                var wid14: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n5 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner12._level == null) {
@@ -1392,20 +1075,16 @@ class SmokeBomb extends Power {
                                         var flag26: Bool;
                                         if (!flag24) {
                                             var levelMap13: LevelMap = (owner12._level == null ? null : owner12._level.map);
-                                            var pickLimit5: Int;
-                                            pickLimit5 = cast(pickLimit, Int);
-                                            var wid15: Int;
-                                            wid15 = levelMap13.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n5 * levelMap13.wid;
+                                            var pickLimit5: Int = cast(pickLimit, Int);
+                                            var wid15: Int = levelMap13.wid;
+                                            var cellIdx: Int = i2 + n5 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag26 = false;
                                             } else {
-                                                var fastSpots5: Array<SpotFlags>;
-                                                fastSpots5 = cast levelMap13.fastSpots;
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag26 = true; } else { flag26 = false; }
+                                                var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                                var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                                flag26 = fastSpot4 != null
+                                                    && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                             }
                                         } else {
                                             flag26 = true;
@@ -1414,8 +1093,7 @@ class SmokeBomb extends Power {
                                             flag20 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n27 - absDiff3;
+                                        var diff: Int = n27 - absDiff3;
                                         n27 = diff;
                                         if (diff < 0) {
                                             n5 += n7;
@@ -1426,26 +1104,17 @@ class SmokeBomb extends Power {
                                 flag11 = flag20;
                             }
                         } else {
-                            var n35: Int;
-                            n35 = cx;
-                            var n36: Int;
-                            n36 = n6;
-                            var n37: Int;
-                            n37 = cx2;
-                            var n38: Int;
-                            n38 = n10;
+                            var n35: Int = cx;
+                            var n36: Int = n6;
+                            var n37: Int = cx2;
+                            var n38: Int = n10;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner12.isPositionEmptyWithoutOneWay : owner12.isPositionEmpty);
                             if (isPositionEmptyWithoutOneWay(cx, n6) && isPositionEmptyWithoutOneWay(cx2, n10)) {
-                                var diff: Int;
-                                diff = n10 - n6;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag27: Bool;
-                                flag27 = absDiff > absDx;
+                                var diff: Int = n10 - n6;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag27: Bool = absDiff > absDx;
                                 if (flag27) {
                                     n35 = n6;
                                     n36 = cx;
@@ -1453,42 +1122,31 @@ class SmokeBomb extends Power {
                                     n38 = cx2;
                                 }
                                 if (n37 < n35) {
-                                    var n43: Int;
-                                    n43 = n35;
+                                    var n43: Int = n35;
                                     n35 = n37;
                                     n37 = n43;
-                                    var n44: Int;
-                                    n44 = n36;
+                                    var n44: Int = n36;
                                     n36 = n38;
                                     n38 = n44;
                                 }
-                                var diff2: Int;
-                                diff2 = n37 - n35;
-                                var diff3: Int;
-                                diff3 = n38 - n36;
+                                var diff2: Int = n37 - n35;
+                                var diff3: Int = n38 - n36;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n49: Int;
-                                n49 = Math.floor(diff2 / 2.0);
-                                var n50: Int;
-                                n50 = n36;
-                                var n51: Int;
-                                n51 = (n36 < n38 ? 1 : -1);
-                                var flag28: Bool;
-                                flag28 = true;
+                                var n49: Int = Math.floor(diff2 / 2.0);
+                                var n50: Int = n36;
+                                var n51: Int = (n36 < n38 ? 1 : -1);
+                                var flag28: Bool = true;
                                 if (flag27) {
-                                    var n52: Int;
-                                    n52 = n37 + 1;
+                                    var n52: Int = n37 + 1;
                                     for (i3 in n35...n52) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n50, i3);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag28 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n49 - absDiff3;
+                                        var diff: Int = n49 - absDiff3;
                                         n49 = diff;
                                         if (diff < 0) {
                                             n50 += n51;
@@ -1496,17 +1154,14 @@ class SmokeBomb extends Power {
                                         }
                                     }
                                 } else {
-                                    var n54: Int;
-                                    n54 = n37 + 1;
+                                    var n54: Int = n37 + 1;
                                     for (i4 in n35...n54) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n50);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag28 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n49 - absDiff3;
+                                        var diff: Int = n49 - absDiff3;
                                         n49 = diff;
                                         if (diff < 0) {
                                             n50 += n51;
@@ -1533,13 +1188,10 @@ class SmokeBomb extends Power {
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
-                        var item6: tool.InventItem;
-                        item6 = this.item;
+                        var item6: tool.InventItem = this.item;
                         if (item6._itemData == null) {
-                            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem3 = Data.item;
-                            var kind4: tool.InventItemKind;
-                            kind4 = item6.kind;
+                            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var kind4: tool.InventItemKind = item6.kind;
                             switch (kind4) {
                                 case Weapon(id):
                                     kindId = id;
@@ -1568,36 +1220,26 @@ class SmokeBomb extends Power {
                                 case BossRushStatueUnlock(id):
                                     kindId = id;
                             }
-                            var byId3: haxe.ds.StringMap<Dynamic>;
-                            byId3 = dataItem3.byId;
+                            var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                             item6._itemData = dataItem3.byId.get(kindId);
                         }
                         itemData3 = (item6._itemData);
                     }
-                    var props3: Data.Item_props;
-                    props3 = itemData3.props;
+                    var props3: Data.Item_props = itemData3.props;
                     e2.setAffectS(8, cast(itemData3.props.duration2, Float));
-                    var owner13: Entity;
-                    owner13 = this.owner;
+                    var owner13: Entity = this.owner;
                     var cx: Int = e2.cx;
                     var dir: Int;
                     if (e2 == null) {
                         dir = owner13.dir;
                     } else {
-                        var cx18: Int;
-                        cx18 = owner13.cx;
-                        var cx19: Float;
-                        cx19 = owner13.cx;
-                        var xr10: Float;
-                        xr10 = owner13.xr;
-                        var value73: Float;
-                        value73 = cx19 + owner13.xr;
-                        var e1Cx20: Int;
-                        e1Cx20 = e2.cx;
-                        var e1Cx21: Float;
-                        e1Cx21 = e2.cx;
-                        var e1Xr9: Float;
-                        e1Xr9 = e2.xr;
+                        var cx18: Int = owner13.cx;
+                        var cx19: Float = owner13.cx;
+                        var xr10: Float = owner13.xr;
+                        var value73: Float = cx19 + owner13.xr;
+                        var e1Cx20: Int = e2.cx;
+                        var e1Cx21: Float = e2.cx;
+                        var e1Xr9: Float = e2.xr;
                         if ((e1Cx21 + e2.xr) * 24.0 < value73 * 24.0) {
                             dir = -1;
                         } else {
@@ -1608,13 +1250,10 @@ class SmokeBomb extends Power {
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
-                        var item7: tool.InventItem;
-                        item7 = this.item;
+                        var item7: tool.InventItem = this.item;
                         if (item7._itemData == null) {
-                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem4 = Data.item;
-                            var kind5: tool.InventItemKind;
-                            kind5 = item7.kind;
+                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var kind5: tool.InventItemKind = item7.kind;
                             switch (kind5) {
                                 case Weapon(id):
                                     kindId = id;
@@ -1643,16 +1282,13 @@ class SmokeBomb extends Power {
                                 case BossRushStatueUnlock(id):
                                     kindId = id;
                             }
-                            var byId4: haxe.ds.StringMap<Dynamic>;
-                            byId4 = dataItem4.byId;
+                            var byId4: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                             item7._itemData = dataItem4.byId.get(kindId);
                         }
                         itemData4 = (item7._itemData);
                     }
-                    var dir2: Float;
-                    dir2 = dir;
-                    var props4: Data.Item_props;
-                    props4 = itemData4.props;
+                    var dir2: Float = dir;
+                    var props4: Data.Item_props = itemData4.props;
                     e2.bump(dir2 * cast(itemData4.props.bump, Float), 0.0, null);
                 }
             }
@@ -1667,10 +1303,8 @@ class SmokeBomb extends Power {
         } else {
             var item8: tool.InventItem = this.item;
             if (item8._itemData == null) {
-                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem5 = Data.item;
-                var kind6: tool.InventItemKind;
-                kind6 = item8.kind;
+                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind6: tool.InventItemKind = item8.kind;
                 switch (kind6) {
                     case Weapon(id):
                         kindId = id;
@@ -1711,10 +1345,8 @@ class SmokeBomb extends Power {
         } else {
             var item9: tool.InventItem = this.item;
             if (item9._itemData == null) {
-                var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem6 = Data.item;
-                var kind7: tool.InventItemKind;
-                kind7 = item9.kind;
+                var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind7: tool.InventItemKind = item9.kind;
                 switch (kind7) {
                     case Weapon(id):
                         kindId = id;
@@ -1754,10 +1386,8 @@ class SmokeBomb extends Power {
         } else {
             var item10: tool.InventItem = this.item;
             if (item10._itemData == null) {
-                var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem7 = Data.item;
-                var kind8: tool.InventItemKind;
-                kind8 = item10.kind;
+                var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind8: tool.InventItemKind = item10.kind;
                 switch (kind8) {
                     case Weapon(id):
                         kindId = id;
@@ -1797,10 +1427,8 @@ class SmokeBomb extends Power {
         } else {
             var item11: tool.InventItem = this.item;
             if (item11._itemData == null) {
-                var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem8 = Data.item;
-                var kind9: tool.InventItemKind;
-                kind9 = item11.kind;
+                var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind9: tool.InventItemKind = item11.kind;
                 switch (kind9) {
                     case Weapon(id):
                         kindId = id;
@@ -1840,10 +1468,8 @@ class SmokeBomb extends Power {
         } else {
             var item12: tool.InventItem = this.item;
             if (item12._itemData == null) {
-                var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem9 = Data.item;
-                var kind10: tool.InventItemKind;
-                kind10 = item12.kind;
+                var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind10: tool.InventItemKind = item12.kind;
                 switch (kind10) {
                     case Weapon(id):
                         kindId = id;
@@ -1897,11 +1523,9 @@ class SmokeBomb extends Power {
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if (!atk.hasTag(29) && this.item.hasAffix("Assassin") && Std.is(target, en.Mob)) {
             if (this.owner.affects[136].length > 0 && target.life <= 0) {
-                var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                aff = this.owner.getShortestAffect(136, null);
+                var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getShortestAffect(136, null);
                 this.owner.removeAffects(aff);
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 var value: Float;
                 cd2.setF("cast", 0.1 * this.cd.baseFps, false);
             }

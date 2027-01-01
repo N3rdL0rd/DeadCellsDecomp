@@ -57,10 +57,8 @@ class GardenerStage extends Cliff {
         for (room in levelMap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "ReflectWater") {
-                    var xMin: Int;
-                    xMin = room.x + marker.cx;
-                    var yMin: Int;
-                    yMin = room.y + marker.cy;
+                    var xMin: Int = room.x + marker.cx;
+                    var yMin: Int = room.y + marker.cy;
                     if (flag || xMin < bounds2.xMin) {
                         bounds2.xMin = xMin;
                     }
@@ -161,10 +159,8 @@ class GardenerStage extends Cliff {
             var wid2: Float = e.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var tickS2: Float;
-                    tickS2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e.hei;
+                    var tickS2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e.hei;
                     if (!(y2 + hei2 < tickS2)) {
                         return true;
                     }
@@ -250,10 +246,8 @@ class GardenerStage extends Cliff {
             var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var tickS2: Float;
-                    tickS2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e2.hei;
+                    var tickS2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e2.hei;
                     if (!(y2 + hei2 < tickS2)) {
                         return true;
                     }
@@ -304,20 +298,15 @@ class GardenerStage extends Cliff {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var px: Int;
-            px = mcx * 24;
-            var py: Int;
-            py = mcy * 24;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var px: Int = mcx * 24;
+            var py: Int = mcy * 24;
             var width: Int;
             width = m.width * 24;
             var height: Int;
             height = m.height * 24;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mCustomId: String = m.customId;
             var beGlow: HSpriteBE;
             switch (mCustomId) {
                 case "arbre":
@@ -377,28 +366,21 @@ class GardenerStage extends Cliff {
             if (!arena) {
                 this.rosePerCase = Std.random(3);
             }
-            var j: Int;
-            j = 0;
+            var j: Int = 0;
             var rosePerCase: Int;
             rosePerCase = this.rosePerCase;
             while (j < rosePerCase) {
                 j++;
-                var randString: String;
-                randString = Std.string(Std.random(5));
-                var levelSlib2: SpriteLib;
-                levelSlib2 = this.level.slib;
+                var randString: String = Std.string(Std.random(5));
+                var levelSlib2: SpriteLib = this.level.slib;
                 var sbRoses: HSpriteBatch;
                 sbRoses = this.sbRoses;
                 var string: String;
                 string = Std.string(randString);
-                var str: String;
-                str = "Rose" + string;
-                var n: Null<Int>;
-                n = 0;
-                var centerFactorX: Null<Float>;
-                centerFactorX = 0.5;
-                var centerFactorY: Null<Float>;
-                centerFactorY = 1.0;
+                var str: String = "Rose" + string;
+                var n: Null<Int> = 0;
+                var centerFactorX: Null<Float> = 0.5;
+                var centerFactorY: Null<Float> = 1.0;
                 if (centerFactorY == null) {
                     centerFactorY = 0.0;
                 }
@@ -415,8 +397,7 @@ class GardenerStage extends Cliff {
                 if (isDisposed && levelSlib2.pages.length == 1) {
                     sbRoses.tile.setTexture(levelSlib2.pages[0].innerTex);
                 }
-                var spRose: HSpriteBE;
-                spRose = new HSpriteBE(sbRoses, levelSlib2, str, n);
+                var spRose: HSpriteBE = new HSpriteBE(sbRoses, levelSlib2, str, n);
                 var pivot: SpritePivot;
                 pivot = spRose.pivot;
                 pivot.centerFactorX = cast(centerFactorX, Float);
@@ -424,10 +405,8 @@ class GardenerStage extends Cliff {
                 pivot.usingFactor = true;
                 pivot.isUndefined = false;
                 spRose.updateTile();
-                var posX: Float;
-                posX = (_cx + i + 1) * 24 + (_xr + (-0.5 + Math.random())) * 24.0;
-                var posY: Float;
-                posY = _cy * 24 + (_yr + 0.8 + Math.random() * 0.3) * 24.0;
+                var posX: Float = (_cx + i + 1) * 24 + (_xr + (-0.5 + Math.random())) * 24.0;
+                var posY: Float = _cy * 24 + (_yr + 0.8 + Math.random() * 0.3) * 24.0;
                 spRose.x = posX;
                 spRose.y = posY;
                 this.tileRoses.push(spRose);
@@ -521,8 +500,7 @@ class GardenerStage extends Cliff {
                 if (this.lightningParallaxes[3] == null) {
                     this.lightningParallaxes[3] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: false };
                 }
-                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; };
-                data = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
+                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; } = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
                 if (inf.name != Data.Level_parallaxKind.GS_LightningGradient) {
                     this.lightningParallaxes[3].parallaxes.push(data);
                 }
@@ -558,16 +536,12 @@ class GardenerStage extends Cliff {
         var n: Int = 55;
         var pos: Array<Array<Float>> = ([] : Array<Array<Float>>);
         for (i in 0...n) {
-            var lmapBounds: h2d.col.Bounds;
-            lmapBounds = this.lmap.bounds;
+            var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var value = (lmapBounds.xMax - lmapBounds.xMin) * (i / n);
-            var rng2: Rand;
-            rng2 = this.rng;
-            var lmapBounds2: h2d.col.Bounds;
-            lmapBounds2 = this.lmap.bounds;
+            var rng2: Rand = this.rng;
+            var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
             var value2 = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.6 / n;
-            var flag: Null<Bool>;
-            flag = true;
+            var flag: Null<Bool> = true;
             if (flag == null) {
                 flag = false;
             }
@@ -584,8 +558,7 @@ class GardenerStage extends Cliff {
             } else {
                 n2 = 1;
             }
-            var rng3: Rand;
-            rng3 = this.rng;
+            var rng3: Rand = this.rng;
             var water: h2d.col.Bounds;
             water = this.water;
             var value4 = Std.int(water.yMax - water.yMin + 2.0);
@@ -600,24 +573,19 @@ class GardenerStage extends Cliff {
             return (a[1] > b[1] ? 1 : 0);
         });
         for (i in 0...pos.length) {
-            var frame: Int;
-            frame = i % frames;
+            var frame: Int = i % frames;
             if (frame == 1) {
                 continue;
             }
-            var t: h2d.Tile;
-            t = this.level.slib.getTile("rockGard", frame, 0.5, 1.0, null);
-            var dpForeground: Int;
-            dpForeground = Const.DP_FOREGROUND;
-            var p: Parallax;
-            p = super.createParallax(dpForeground, 1.0 + pos[i][1] * 0.08, cast 1);
+            var t: h2d.Tile = this.level.slib.getTile("rockGard", frame, 0.5, 1.0, null);
+            var dpForeground: Int = Const.DP_FOREGROUND;
+            var p: Parallax = super.createParallax(dpForeground, 1.0 + pos[i][1] * 0.08, cast 1);
             {
                 var seed = this.horizonY + pos[i][1] * 24.0 + 3.0;
                 p.x = pos[i][0];
                 p.y = seed;
             }
-            var bmp: h2d.Bitmap;
-            bmp = new h2d.Bitmap(t, p);
+            var bmp: h2d.Bitmap = new h2d.Bitmap(t, p);
             bmp.color = new h3d.Vector(0.5, 0.5, 0.8, 1.0);
             bmp.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(bmp, "MainFrontWalls");
@@ -646,16 +614,11 @@ class GardenerStage extends Cliff {
         tileRoses = cast this.tileRoses;
         var i: Int;
         for (e in tileRoses) {
-            var heroX: Float;
-            heroX = (hero.cx + hero.xr) * 24.0;
-            var heroY: Float;
-            heroY = (hero.cy + hero.yr) * 24.0;
-            var eX: Float;
-            eX = e.x;
-            var value3: Float;
-            value3 = e.y + 10.0;
-            var dist: Float;
-            dist = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
+            var heroX: Float = (hero.cx + hero.xr) * 24.0;
+            var heroY: Float = (hero.cy + hero.yr) * 24.0;
+            var eX: Float = e.x;
+            var value3: Float = e.y + 10.0;
+            var dist: Float = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
             if (dist > 16.0) {
                 continue;
             }
@@ -665,10 +628,8 @@ class GardenerStage extends Cliff {
                     var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
                     if (levelMap != null) {
                         var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
-                        var heroCx: Int;
-                        heroCx = hero.cx;
-                        var belowHeroCy: Int;
-                        belowHeroCy = hero.cy + 1;
+                        var heroCx: Int = hero.cx;
+                        var belowHeroCy: Int = hero.cy + 1;
                         var levelMap3: LevelMap;
                         var cx2: Int;
                         var cy2: Int;
@@ -683,11 +644,11 @@ class GardenerStage extends Cliff {
                                 }
                                 cx2 = hero.cx;
                                 cy2 = hero.cy;
-                                if (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei) {
-                                    flag = levelMap3.collisions[cx2 + cy2 * levelMap3.wid] & 512 != 0;
-                                } else {
-                                    flag = false;
-                                }
+                                flag = cx2 >= 0
+                                    && cx2 < levelMap3.wid
+                                    && cy2 >= 0
+                                    && cy2 < levelMap3.hei
+                                    && levelMap3.collisions[cx2 + cy2 * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag = false;
                             }
@@ -702,19 +663,15 @@ class GardenerStage extends Cliff {
                 flag = false;
             }
             if (flag) {
-                var r: Float;
-                r = 0.2 + Math.random() * 0.45;
-                var fakeDx: Float;
-                fakeDx = 0.2 + Math.random() * 0.45;
+                var r: Float = 0.2 + Math.random() * 0.45;
+                var fakeDx: Float = 0.2 + Math.random() * 0.45;
                 if (e.rotation == 0.0) {
-                    var levelTw: Tweenie;
-                    levelTw = this.level.tw;
+                    var levelTw: Tweenie = this.level.tw;
 
                     levelTw.createMs(e.rotation, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
                 i = 0;
-                var random2: Int;
-                random2 = Std.random(2);
+                var random2: Int = Std.random(2);
                 while (i < random2) {
                     i++;
                     this.level.fx.swampRosesPetals((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 8661076, -2.5);
@@ -762,10 +719,8 @@ class GardenerStage extends Cliff {
             while (i < nbGouttes) {
                 i++;
                 cx = Std.random(indexX + 1);
-                var nextYMin: Int;
-                nextYMin = Std.int(this.water.yMin + 1.0);
-                var random3: Int;
-                random3 = Std.random(Std.int(this.water.yMax) - nextYMin + 1);
+                var nextYMin: Int = Std.int(this.water.yMin + 1.0);
+                var random3: Int = Std.random(Std.int(this.water.yMax) - nextYMin + 1);
                 cy = nextYMin + random3;
                 this.level.fx.waterSmallHit(cx * 24, cy * 24, false);
             }

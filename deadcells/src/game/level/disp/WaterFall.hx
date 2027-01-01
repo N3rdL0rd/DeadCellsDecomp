@@ -94,11 +94,10 @@ class WaterFall extends Process {
         } else {
             var xMin: Float = bounds.xMin;
             var yMin: Float = bounds.yMin;
-            if (!(levelViewport.x + (levelViewport.wid >> 1) + 10.0 < xMin) && !(xMin + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - 10.0)) {
-                flag = !(levelViewport.y + (levelViewport.hei >> 1) + 10.0 < yMin) && !(yMin + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - 10.0);
-            } else {
-                flag = false;
-            }
+            flag = !(levelViewport.x + (levelViewport.wid >> 1) + 10.0 < xMin)
+                && !(xMin + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - 10.0)
+                && !(levelViewport.y + (levelViewport.hei >> 1) + 10.0 < yMin)
+                && !(yMin + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - 10.0);
         }
         this.set_visible(flag);
     }

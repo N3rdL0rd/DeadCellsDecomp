@@ -33,8 +33,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     public function remove(): Void {
         var object: { function hasNext(): Bool; function next(): HSpriteBatch; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
-            var object2: HSpriteBatch;
-            object2 = object.next();
+            var object2: HSpriteBatch = object.next();
             if (object2 != null && object2 != null && object2.parent != null) {
                 object2.parent.removeChild(object2);
             }
@@ -61,12 +60,10 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
             return;
         }
         for (i in n...tilesLength) {
-            var tile2: h2d.Tile;
-            tile2 = tiles[i];
+            var tile2: h2d.Tile = tiles[i];
             tile = tile2;
             if (tile != null) {
-                var object: HSpriteBatch;
-                object = new HSpriteBatch(tile2, parent);
+                var object: HSpriteBatch = new HSpriteBatch(tile2, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {
                     (cast object.addShader(new NormalMap(normalTiles[i].innerTex)) : NormalMap);
@@ -142,12 +139,10 @@ class MultiTileObject_h2d_TileGroup {
             return;
         }
         for (i in n...tilesLength) {
-            var tile2: h2d.Tile;
-            tile2 = tiles[i];
+            var tile2: h2d.Tile = tiles[i];
             tile = tile2;
             if (tile != null) {
-                var object: h2d.TileGroup;
-                object = new h2d.TileGroup(tile2, parent);
+                var object: h2d.TileGroup = new h2d.TileGroup(tile2, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {
                     (cast object.addShader(new NormalMap(normalTiles[i].innerTex)) : NormalMap);

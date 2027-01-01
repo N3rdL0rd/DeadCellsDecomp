@@ -320,10 +320,8 @@ class GiantDeath4 extends GameCinematic {
                     } else {
                         levelMap2 = hero._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = hero.cx;
-                    var belowHeroCy: Int;
-                    belowHeroCy = hero.cy + 1;
+                    var cx2: Int = hero.cx;
+                    var belowHeroCy: Int = hero.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;

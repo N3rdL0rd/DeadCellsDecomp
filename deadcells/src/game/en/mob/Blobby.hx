@@ -143,8 +143,7 @@ class Blobby extends en.Mob {
             this.setAffectS(5, inf.charge + inf.lockAiAfter);
             var _tween: Tween = this.tw.createS(this.sprScaleY, 0.0, TType.TElasticStart, inf.charge);
             var fn: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
-            var fn2: (Void -> Void);
-            fn2 = fn;
+            var fn2: (Void -> Void) = fn;
             _tween.update(fn2);
             this.delayer.addS(null, function() {
                 var fx2: Fx = this._level.fx;
@@ -175,65 +174,43 @@ class Blobby extends en.Mob {
                 if (!out) {
                     var all: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
                     all = dh.all[i2];
-                    var item2: h2d.col.IPoint;
-                    item2 = all.item;
+                    var item2: h2d.col.IPoint = all.item;
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK2:Int=17;                var cellIdx: Int;
-                    cellIdx = item2.x + item2.y * levelMap.wid;
+                    var spotK2:Int=17;                var cellIdx: Int = item2.x + item2.y * levelMap.wid;
                     var flag3: Bool;
                     if (cellIdx >= levelMap.fastSpots.length) {
                         flag3 = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap.fastSpots[cellIdx];
-                        if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
+                        var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
+                        flag3 = fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0;
                     }
                     var flag4: Bool;
                     if (!flag3) {
                         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                        var x2: Int;
-                        x2 = item2.x;
-                        var aboveItemY: Int;
-                        aboveItemY = item2.y - 1;
-                        var flag6: Bool;
-                        if (x2 >= 0 && x2 < levelMap.wid && aboveItemY >= 0 && aboveItemY < levelMap.hei) {
-                            flag6 = levelMap.collisions[x2 + aboveItemY * levelMap.wid] & 1 != 0;
-                        } else {
-                            flag6 = true;
-                        }
-                        flag4 = !flag6;
+                        var x2: Int = item2.x;
+                        var aboveItemY: Int = item2.y - 1;
+                        flag4 = !(!(x2 >= 0 && x2 < levelMap.wid && aboveItemY >= 0 && aboveItemY < levelMap.hei)
+                            || levelMap.collisions[x2 + aboveItemY * levelMap.wid] & 1 != 0);
                     } else {
                         flag4 = false;
                     }
                     var flag7: Bool;
                     if (flag4) {
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                        var x3: Int;
-                        x3 = item2.x;
-                        var y3: Int;
-                        y3 = item2.y;
-                        var flag8: Bool;
-                        if (x3 >= 0 && x3 < levelMap2.wid && y3 >= 0 && y3 < levelMap2.hei) {
-                            flag8 = levelMap2.collisions[x3 + y3 * levelMap2.wid] & 1 != 0;
-                        } else {
-                            flag8 = true;
-                        }
-                        flag7 = !flag8;
+                        var x3: Int = item2.x;
+                        var y3: Int = item2.y;
+                        flag7 = !(!(x3 >= 0 && x3 < levelMap2.wid && y3 >= 0 && y3 < levelMap2.hei)
+                            || levelMap2.collisions[x3 + y3 * levelMap2.wid] & 1 != 0);
                     } else {
                         flag7 = false;
                     }
                     var fn: Bool;
                     if (flag7) {
                         var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                        var x4: Int;
-                        x4 = item2.x;
-                        var belowItemY: Int;
-                        belowItemY = item2.y + 1;
-                        if (x4 >= 0 && x4 < levelMap3.wid && belowItemY >= 0 && belowItemY < levelMap3.hei) {
-                            fn = levelMap3.collisions[x4 + belowItemY * levelMap3.wid] & 1 != 0;
-                        } else {
-                            fn = true;
-                        }
+                        var x4: Int = item2.x;
+                        var belowItemY: Int = item2.y + 1;
+                        fn = !(x4 >= 0 && x4 < levelMap3.wid && belowItemY >= 0 && belowItemY < levelMap3.hei)
+                            || levelMap3.collisions[x4 + belowItemY * levelMap3.wid] & 1 != 0;
                     } else {
                         fn = false;
                     }
@@ -248,10 +225,8 @@ class Blobby extends en.Mob {
             for (i3 in 0...dh.elementsCount) {
                 var flag9: Bool;
                 if (!dh.all[i3].out) {
-                    var all2: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all2 = dh.all[i3];
-                    var item5: h2d.col.IPoint;
-                    item5 = all2.item;
+                    var all2: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i3];
+                    var item5: h2d.col.IPoint = all2.item;
                     var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                     var platformGrid:Platform=levelMap4.platformGrid[item5.x+(item5.y+1)*levelMap4.wid];
                     flag9 = platformGrid == null || platformGrid.wid < 3 || item5.x - platformGrid.left < 2 || platformGrid.left + platformGrid.wid - 1 - item5.x < 2;
@@ -264,20 +239,13 @@ class Blobby extends en.Mob {
             }
             for (i4 in 0...dh.elementsCount) {
                 if (!dh.all[i4].out) {
-                    var all3: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all3 = dh.all[i4];
-                    var score2: Float;
-                    score2 = all3.score;
-                    var all4: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all4 = dh.all[i4];
-                    var item7: h2d.col.IPoint;
-                    item7 = all4.item;
-                    var checkSpecial:Bool=false;var flag:Null<Int>=null;                var this2: Entity;
-                    this2 = this;
-                    var n4: Int;
-                    n4 = item7.x;
-                    var n5: Int;
-                    n5 = item7.y;
+                    var all3: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
+                    var score2: Float = all3.score;
+                    var all4: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
+                    var item7: h2d.col.IPoint = all4.item;
+                    var checkSpecial:Bool=false;var flag:Null<Int>=null;                var this2: Entity = this;
+                    var n4: Int = item7.x;
+                    var n5: Int = item7.y;
                     var cx: Int;
                     cx = this.aTarget.cx;
                     var cy: Int;
@@ -322,18 +290,14 @@ class Blobby extends en.Mob {
                         if (!flag11) {
                             if (flag != null) {
                                 var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
-                                var flag12: Int;
-                                flag12 = cast(flag,Int);
-                                var cellIdx: Int;
-                                cellIdx = n4 + n5 * levelMap9.wid;
+                                var flag12: Int = cast(flag,Int);
+                                var cellIdx: Int = n4 + n5 * levelMap9.wid;
                                 if (cellIdx >= levelMap9.fastSpots.length) {
                                     flag10 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap9.fastSpots[cellIdx];
-                                    var flag13: Bool;
-                                    if (fastSpot2 != null && (flag12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << flag12 != 0) { flag13 = true; } else { flag13 = false; }
-                                    flag10 = flag13;
+                                    var fastSpot2: SpotFlags = levelMap9.fastSpots[cellIdx];
+                                    flag10 = fastSpot2 != null
+                                        && (flag12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << flag12 != 0;
                                 }
                             } else {
                                 flag10 = false;
@@ -384,18 +348,14 @@ class Blobby extends en.Mob {
                             if (!flag17) {
                                 if (flag != null) {
                                     var levelMap13: LevelMap = (this2._level == null ? null : this2._level.map);
-                                    var flag18: Int;
-                                    flag18 = cast(flag,Int);
-                                    var cellIdx: Int;
-                                    cellIdx = cx + cy * levelMap13.wid;
+                                    var flag18: Int = cast(flag,Int);
+                                    var cellIdx: Int = cx + cy * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag16 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap13.fastSpots[cellIdx];
-                                        var flag19: Bool;
-                                        if (fastSpot3 != null && (flag18 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << flag18 != 0) { flag19 = true; } else { flag19 = false; }
-                                        flag16 = flag19;
+                                        var fastSpot3: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                        flag16 = fastSpot3 != null
+                                            && (flag18 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << flag18 != 0;
                                     }
                                 } else {
                                     flag16 = false;
@@ -412,54 +372,38 @@ class Blobby extends en.Mob {
                     if (flag14) {
                         flag20 = false;
                     } else {
-                        var diff: Int;
-                        diff = cy - n5;
-                        var diff2: Int;
-                        diff2 = cx - n4;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag21: Bool;
-                        flag21 = absDiff > absDiff2;
+                        var diff: Int = cy - n5;
+                        var diff2: Int = cx - n4;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag21: Bool = absDiff > absDiff2;
                         if (flag21){
-                            var n18: Int;
-                            n18 = n4;
+                            var n18: Int = n4;
                             n4 = n5;
                             n5 = n18;
-                            var cx2: Int;
-                            cx2 = cx;
+                            var cx2: Int = cx;
                             cx = cy;
                             cy = cx2;
                         }
                         if (cx < n4) {
-                            var cx2: Int;
-                            cx2 = n4;
+                            var cx2: Int = n4;
                             n4 = cx;
                             cx = cx2;
-                            var cy2: Int;
-                            cy2 = n5;
+                            var cy2: Int = n5;
                             n5 = cy;
                             cy = cy2;
                         }
-                        var diff3: Int;
-                        diff3 = cx - n4;
-                        var diff4: Int;
-                        diff4 = cy - n5;
+                        var diff3: Int = cx - n4;
+                        var diff4: Int = cy - n5;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n25: Int;
-                        n25 = Math.floor(diff3 / 2.0);
-                        var n11: Int;
-                        n11 = n5;
-                        var value6: Int;
-                        value6 = (n5 < cy ? 1 : -1);
-                        var flag22: Bool;
-                        flag22 = true;
+                        var n25: Int = Math.floor(diff3 / 2.0);
+                        var n11: Int = n5;
+                        var value6: Int = (n5 < cy ? 1 : -1);
+                        var flag22: Bool = true;
                         if (flag21) {
-                            var rightCx: Int;
-                            rightCx = cx + 1;
+                            var rightCx: Int = cx + 1;
                             for (i5 in n4...rightCx) {
                                 var levelMap14: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var flag15: Bool;
@@ -501,18 +445,14 @@ class Blobby extends en.Mob {
                                     if (!flag23) {
                                         if (flag != null) {
                                             var levelMap17: LevelMap = (this2._level == null ? null : this2._level.map);
-                                            var flag24: Int;
-                                            flag24 = cast(flag,Int);
-                                            var cellIdx: Int;
-                                            cellIdx = n11 + i5 * levelMap17.wid;
+                                            var flag24: Int = cast(flag,Int);
+                                            var cellIdx: Int = n11 + i5 * levelMap17.wid;
                                             if (cellIdx >= levelMap17.fastSpots.length) {
                                                 flag15 = false;
                                             } else {
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap17.fastSpots[cellIdx];
-                                                var flag25: Bool;
-                                                if (fastSpot4 != null && (flag24 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << flag24 != 0) { flag25 = true; } else { flag25 = false; }
-                                                flag15 = flag25;
+                                                var fastSpot4: SpotFlags = levelMap17.fastSpots[cellIdx];
+                                                flag15 = fastSpot4 != null
+                                                    && (flag24 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << flag24 != 0;
                                             }
                                         } else {
                                             flag15 = false;
@@ -525,8 +465,7 @@ class Blobby extends en.Mob {
                                     flag22 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n25 - absDiff4;
+                                var diff: Int = n25 - absDiff4;
                                 n25 = diff;
                                 if (diff < 0) {
                                     n11 += value6;
@@ -534,8 +473,7 @@ class Blobby extends en.Mob {
                                 }
                             }
                         } else {
-                            var rightCx: Int;
-                            rightCx = cx + 1;
+                            var rightCx: Int = cx + 1;
                             for (i6 in n4...rightCx) {
                                 var levelMap18: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var flag26: Bool;
@@ -577,18 +515,14 @@ class Blobby extends en.Mob {
                                     if (!flag27) {
                                         if (flag != null) {
                                             var levelMap21: LevelMap = (this2._level == null ? null : this2._level.map);
-                                            var flag28: Int;
-                                            flag28 = cast(flag,Int);
-                                            var cellIdx: Int;
-                                            cellIdx = i6 + n11 * levelMap21.wid;
+                                            var flag28: Int = cast(flag,Int);
+                                            var cellIdx: Int = i6 + n11 * levelMap21.wid;
                                             if (cellIdx >= levelMap21.fastSpots.length) {
                                                 flag26 = false;
                                             } else {
-                                                var fastSpot5: SpotFlags;
-                                                fastSpot5 = levelMap21.fastSpots[cellIdx];
-                                                var flag29: Bool;
-                                                if (fastSpot5 != null && (flag28 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << flag28 != 0) { flag29 = true; } else { flag29 = false; }
-                                                flag26 = flag29;
+                                                var fastSpot5: SpotFlags = levelMap21.fastSpots[cellIdx];
+                                                flag26 = fastSpot5 != null
+                                                    && (flag28 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << flag28 != 0;
                                             }
                                         } else {
                                             flag26 = false;
@@ -601,8 +535,7 @@ class Blobby extends en.Mob {
                                     flag22 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n25 - absDiff4;
+                                var diff: Int = n25 - absDiff4;
                                 n25 = diff;
                                 if (diff < 0) {
                                     n11 += value6;
@@ -619,93 +552,59 @@ class Blobby extends en.Mob {
                 if (!dh.all[i7].out) {
                     var flag30: Bool;
                     if (this.aTarget.dx != 0.0) {
-                        var aTargetDx: Float;
-                        aTargetDx = this.aTarget.dx;
-                        var all5: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                        all5 = dh.all[i7];
-                        var x5: Int;
-                        x5 = (all5.item : h2d.col.IPoint).x;
-                        var dx: Float;
-                        dx = x5 - this.aTarget.cx;
+                        var aTargetDx: Float = this.aTarget.dx;
+                        var all5: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i7];
+                        var x5: Int = (all5.item : h2d.col.IPoint).x;
+                        var dx: Float = x5 - this.aTarget.cx;
                         flag30 = (aTargetDx > 0.0 ? 1 : (aTargetDx < 0.0 ? -1 : 0)) == (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                     } else {
                         flag30 = false;
                     }
-                    var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all6 = dh.all[i7];
+                    var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i7];
                     all6.score += (flag30 ? 5.0 : 0.0);
                 }
             }
             for (i8 in 0...dh.elementsCount) {
                 if (!dh.all[i8].out) {
-                    var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all7 = dh.all[i8];
-                    var item10: h2d.col.IPoint;
-                    item10 = all7.item;
-                    var aTarget7: Entity;
-                    aTarget7 = this.aTarget;
-                    var cx3: Float;
-                    cx3 = aTarget7.cx;
-                    var value8: Float;
-                    value8 = cx3 + aTarget7.xr;
-                    var cy3: Float;
-                    cy3 = aTarget7.cy;
-                    var value9: Float;
-                    value9 = cy3 + aTarget7.yr;
-                    var value10: Float;
-                    value10 = value9 - 0.020833333333333332 * aTarget7.hei;
-                    var value11: Float;
-                    value11 = item10.x + 0.5;
-                    var value12: Float;
-                    value12 = item10.y + 0.5;
-                    var all8: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all8 = dh.all[i8];
-                    var score3: Float;
-                    score3 = all8.score;
-                    var dist: Float;
-                    dist = Math.sqrt((value8 - value11) * (value8 - value11) + (value10 - value12) * (value10 - value12));
-                    var inf3: Data.Mob_skill;
-                    inf3 = inf;
+                    var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i8];
+                    var item10: h2d.col.IPoint = all7.item;
+                    var aTarget7: Entity = this.aTarget;
+                    var cx3: Float = aTarget7.cx;
+                    var value8: Float = cx3 + aTarget7.xr;
+                    var cy3: Float = aTarget7.cy;
+                    var value9: Float = cy3 + aTarget7.yr;
+                    var value10: Float = value9 - 0.020833333333333332 * aTarget7.hei;
+                    var value11: Float = item10.x + 0.5;
+                    var value12: Float = item10.y + 0.5;
+                    var all8: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i8];
+                    var score3: Float = all8.score;
+                    var dist: Float = Math.sqrt((value8 - value11) * (value8 - value11) + (value10 - value12) * (value10 - value12));
+                    var inf3: Data.Mob_skill = inf;
                     all8.score = score3 + -Math.abs(dist - cast(inf3.props.x, Float));
                 }
             }
             for (i9 in 0...dh.elementsCount) {
                 if (!dh.all[i9].out) {
-                    var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all9 = dh.all[i9];
-                    var item12: h2d.col.IPoint;
-                    item12 = all9.item;
-                    var cx5: Float;
-                    cx5 = this.cx;
-                    var value14: Float;
-                    value14 = cx5 + this.xr;
-                    var cy5: Float;
-                    cy5 = this.cy;
-                    var value15: Float;
-                    value15 = cy5 + this.yr;
-                    var value16: Float;
-                    value16 = value15 - 0.020833333333333332 * this.hei;
-                    var value17: Float;
-                    value17 = item12.x + 0.5;
-                    var value18: Float;
-                    value18 = item12.y + 0.5;
-                    var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all10 = dh.all[i9];
+                    var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i9];
+                    var item12: h2d.col.IPoint = all9.item;
+                    var cx5: Float = this.cx;
+                    var value14: Float = cx5 + this.xr;
+                    var cy5: Float = this.cy;
+                    var value15: Float = cy5 + this.yr;
+                    var value16: Float = value15 - 0.020833333333333332 * this.hei;
+                    var value17: Float = item12.x + 0.5;
+                    var value18: Float = item12.y + 0.5;
+                    var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i9];
                     all10.score += Math.sqrt((value14 - value17) * (value14 - value17) + (value16 - value18) * (value16 - value18));
                 }
             }
             for (i10 in 0...dh.elementsCount) {
                 if (!dh.all[i10].out) {
-                    var all11: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all11 = dh.all[i10];
-                    var score4: Float;
-                    score4 = all11.score;
-                    var aTargetCy: Int;
-                    aTargetCy = this.aTarget.cy;
-                    var all12: tool.DecisionHelper.DecisionElement<h2d.col.IPoint>;
-                    all12 = dh.all[i10];
-                    var item14: h2d.col.IPoint;
-                    item14 = all12.item;
+                    var all11: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i10];
+                    var score4: Float = all11.score;
+                    var aTargetCy: Int = this.aTarget.cy;
+                    var all12: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i10];
+                    var item14: h2d.col.IPoint = all12.item;
                     all11.score = score4 + -Math.abs(aTargetCy - item14.y);
                 }
             }
@@ -742,8 +641,7 @@ class Blobby extends en.Mob {
             fx2.dirtExplosion(cellX * 24.0, cellY * 24.0, 3.0, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
             var _tween: Tween = this.tw.createS(this.sprScaleY, 1.0, TType.TElasticEnd, inf.lockAiAfter);
             var fn4: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
-            var fn3: (Void -> Void);
-            fn3 = fn4;
+            var fn3: (Void -> Void) = fn4;
             _tween.update(fn3);
             this.spr.get_anim().play("stun", null, null);
             atk.playReleaseSfx(null, null);
@@ -818,7 +716,6 @@ class Blobby extends en.Mob {
             var n39: Int;
             var fn6: ((Int, Int) -> Bool);
             var flag5: Bool;
-            var tr0_var361_2: Bool;
             var levelMap: level.LevelMap;
             var levelMap2: level.LevelMap;
             var levelMap3: level.LevelMap;
@@ -854,6 +751,7 @@ class Blobby extends en.Mob {
             } else {
                 hasColl = false;
             }
+            var tr0_var361_2: Bool;
             if (hasColl) {
                 tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
             } else {
@@ -912,7 +810,8 @@ class Blobby extends en.Mob {
                             tr0_var40 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            tr0_var40 = fastSpot != null
+                                && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                         }
                     } else {
                         tr0_var40 = true;
@@ -965,7 +864,8 @@ class Blobby extends en.Mob {
                                 tr0_var45 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                tr0_var45 = fastSpot2 != null
+                                    && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                             }
                         } else {
                             tr0_var45 = true;
@@ -1052,7 +952,8 @@ class Blobby extends en.Mob {
                                         tr0_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        tr0_var60 = fastSpot3 != null
+                                            && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -1116,7 +1017,8 @@ class Blobby extends en.Mob {
                                         tr0_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        tr0_var581 = fastSpot4 != null
+                                            && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -1337,13 +1239,10 @@ class Blobby extends en.Mob {
             var maxX: Float = (frontX < rearX ? rearX : frontX);
             var x: Float = minX;
             while (maxX >= x) {
-                var y: Float;
-                y = (this.cy + this.yr) * 24.0;
-                var caseX: Int;
-                caseX = Std.int(x / 24.0);
+                var y: Float = (this.cy + this.yr) * 24.0;
+                var caseX: Int = Std.int(x / 24.0);
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cy2: Int;
-                cy2 = this.cy;
+                var cy2: Int = this.cy;
                 var hasColl: Bool = levelMap.hasColl(caseX, cy2);
                 var flag2: Bool;
                 if (!hasColl) {
@@ -1367,18 +1266,15 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
                 }
                 var flag3: Bool;
                 if (flag2) {
-                    var levelMap: LevelMap;
-                    levelMap = this._level.map;
+                    var levelMap: LevelMap = this._level.map;
                     var spotK: Int = cast 5;
-                    var cellIdx: Int;
-                    cellIdx = this.cx + this.cy * levelMap.wid;
+                    var cellIdx: Int = this.cx + this.cy * levelMap.wid;
                     var flag4: Bool;
                     if (cellIdx >= levelMap.fastSpots.length) {
                         flag4 = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap.fastSpots[cellIdx];
-                        if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag4 = true; } else { flag4 = false; }
+                        var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
+                        flag4 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                     }
                     flag3 = !flag4;
                 } else {
@@ -1400,20 +1296,17 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
                 x += (0.75 + Math.random() * 0.25) * 24.0;
             }
         }
-        var flag5: Bool;
-        flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag5: Bool = this._level != null
+            && (this._level == null ? null : this._level.map) != null
+            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag5 && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
             var stack: AnimInstance = this.spr.get_anim().stack[0];
             if (stack != null) {
-                var t: Float;
-                t = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var t: Float = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);
+                var spr2: HSprite = this.spr;
                 spr2.scaleX = this.dir * (1.0 + t * 0.1);
-                var spr3: HSprite;
-                spr3 = this.spr;
-                var sprScaleX: Float;
-                sprScaleX = this.spr.scaleX;
+                var spr3: HSprite = this.spr;
+                var sprScaleX: Float = this.spr.scaleX;
                 spr3.scaleY = 1.0 / (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
             }
         }

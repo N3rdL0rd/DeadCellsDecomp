@@ -101,18 +101,15 @@ class TickWall extends en.inter.ForceField {
 
     public function show(): Void {
         for (i in 0...(this.arms.length)) {
-            var arm: en.mob.boss.mamaTick.TickArm;
-            arm = this.arms[i];
+            var arm: en.mob.boss.mamaTick.TickArm = this.arms[i];
             if (arm.anim.visible) {
                 continue;
             }
             if (Math.random() > 0.5) {
-                var armAnim: spine.SpineAnimation;
-                armAnim = arm.anim;
+                var armAnim: spine.SpineAnimation = arm.anim;
                 armAnim.scaleX *= -1.0;
             }
-            var str: String;
-            str = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
+            var str: String = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
             arm.anim.state.setAnimationByName(0, str, false);
             arm.anim.set_visible(true);
             arm.update();
@@ -124,8 +121,7 @@ class TickWall extends en.inter.ForceField {
             if (!this.arms[i].anim.visible) {
                 continue;
             }
-            var str: String;
-            str = (i % 2 == 0 ? "wallDisappear1" : "wallDisappear2");
+            var str: String = (i % 2 == 0 ? "wallDisappear1" : "wallDisappear2");
             this.arms[i].anim.state.setAnimationByName(0, str, false);
         }
     }

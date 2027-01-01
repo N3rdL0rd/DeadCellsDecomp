@@ -39,10 +39,8 @@ class LockedDoor extends en.inter.Door {
         } else {
             if (customId != null && customId.length > 0 && StringTools.startsWith(customId, "unlockId-")) {
                 this.unlockId = customId.substring("unlockId-".length, null);
-                var userStory: tool.StoryManager;
-                userStory = this._level.game.user.story;
-                var str: String;
-                str = "unlockKeyDoors-" + this.unlockId;
+                var userStory: tool.StoryManager = this._level.game.user.story;
+                var str: String = "unlockKeyDoors-" + this.unlockId;
                 var counter: Null<Int> = (userStory.counters.exists(str) ? userStory.counters.get(str) : 0);
                 if (counter == 1) {
                     super.set_closed(false);
@@ -194,7 +192,6 @@ class LockedDoorButton extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var frames: Float;
-        var flag: Bool;
         var i: tool.InventItem;
         if (!this.hasKey()) {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
@@ -458,12 +455,7 @@ class LockedDoorButton extends en.Interactive {
             var me: HUD = HUD.ME;
             me.keyStock.removeChildren();
             for (item in me.game.hero.inventory.items) {
-                if (!item.hasTag("Key")) {
-                    flag = item.getKindId() == "QuarterUp";
-                } else {
-                    flag = true;
-                }
-                if (flag) {
+                if (item.hasTag("Key") || item.getKindId() == "QuarterUp") {
                     Icon.createItemIcon(item.getKindId(), me.keyStock);
                 }
             }

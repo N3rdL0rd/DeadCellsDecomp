@@ -174,8 +174,7 @@ class NunchuckPan extends tool.Weapon {
                     if (area.relativeTo == null) {
                         value = area.x;
                     } else {
-                        var areaRelativeTo: Entity;
-                        areaRelativeTo = area.relativeTo;
+                        var areaRelativeTo: Entity = area.relativeTo;
                         value = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
                     }
                     var flag: Bool;
@@ -184,8 +183,7 @@ class NunchuckPan extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value2 = area.x;
                         } else {
-                            var areaRelativeTo2: Entity;
-                            areaRelativeTo2 = area.relativeTo;
+                            var areaRelativeTo2: Entity = area.relativeTo;
                             value2 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         flag = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -199,12 +197,10 @@ class NunchuckPan extends tool.Weapon {
                             value3 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo3: Entity;
-                                areaRelativeTo3 = area.relativeTo;
+                                var areaRelativeTo3: Entity = area.relativeTo;
                                 value3 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo4: Entity;
-                                areaRelativeTo4 = area.relativeTo;
+                                var areaRelativeTo4: Entity = area.relativeTo;
                                 value3 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
                             }
                         }
@@ -218,12 +214,10 @@ class NunchuckPan extends tool.Weapon {
                             value4 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo5: Entity;
-                                areaRelativeTo5 = area.relativeTo;
+                                var areaRelativeTo5: Entity = area.relativeTo;
                                 value4 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo6: Entity;
-                                areaRelativeTo6 = area.relativeTo;
+                                var areaRelativeTo6: Entity = area.relativeTo;
                                 value4 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
                             }
                         }
@@ -236,8 +230,7 @@ class NunchuckPan extends tool.Weapon {
                     if (area.relativeTo == null) {
                         value5 = area.x;
                     } else {
-                        var areaRelativeTo7: Entity;
-                        areaRelativeTo7 = area.relativeTo;
+                        var areaRelativeTo7: Entity = area.relativeTo;
                         value5 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
                     }
                     var flag3: Bool;
@@ -246,8 +239,7 @@ class NunchuckPan extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value6 = area.x;
                         } else {
-                            var areaRelativeTo8: Entity;
-                            areaRelativeTo8 = area.relativeTo;
+                            var areaRelativeTo8: Entity = area.relativeTo;
                             value6 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         flag3 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
@@ -261,12 +253,10 @@ class NunchuckPan extends tool.Weapon {
                             value7 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo9: Entity;
-                                areaRelativeTo9 = area.relativeTo;
+                                var areaRelativeTo9: Entity = area.relativeTo;
                                 value7 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo10: Entity;
-                                areaRelativeTo10 = area.relativeTo;
+                                var areaRelativeTo10: Entity = area.relativeTo;
                                 value7 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
                             }
                         }
@@ -280,12 +270,10 @@ class NunchuckPan extends tool.Weapon {
                             value8 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo11: Entity;
-                                areaRelativeTo11 = area.relativeTo;
+                                var areaRelativeTo11: Entity = area.relativeTo;
                                 value8 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo12: Entity;
-                                areaRelativeTo12 = area.relativeTo;
+                                var areaRelativeTo12: Entity = area.relativeTo;
                                 value8 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
                             }
                         }
@@ -300,8 +288,7 @@ class NunchuckPan extends tool.Weapon {
                     if (area.relativeTo == null) {
                         value9 = area.x;
                     } else {
-                        var areaRelativeTo13: Entity;
-                        areaRelativeTo13 = area.relativeTo;
+                        var areaRelativeTo13: Entity = area.relativeTo;
                         value9 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
                     }
                     var value10: Float;
@@ -309,27 +296,22 @@ class NunchuckPan extends tool.Weapon {
                         value10 = area.y;
                     } else {
                         if (area.relativeTo.affects[0].length > 0) {
-                            var areaRelativeTo14: Entity;
-                            areaRelativeTo14 = area.relativeTo;
+                            var areaRelativeTo14: Entity = area.relativeTo;
                             value10 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                         } else {
-                            var areaRelativeTo15: Entity;
-                            areaRelativeTo15 = area.relativeTo;
+                            var areaRelativeTo15: Entity = area.relativeTo;
                             value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
                         }
                     }
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     areaHits = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
                     if (area.relativeTo == null) {
                         value13 = area.x;
                     } else {
-                        var areaRelativeTo16: Entity;
-                        areaRelativeTo16 = area.relativeTo;
+                        var areaRelativeTo16: Entity = area.relativeTo;
                         value13 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
                     }
                     var flag5: Bool;
@@ -338,8 +320,7 @@ class NunchuckPan extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value14 = area.x;
                         } else {
-                            var areaRelativeTo17: Entity;
-                            areaRelativeTo17 = area.relativeTo;
+                            var areaRelativeTo17: Entity = area.relativeTo;
                             value14 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         flag5 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
@@ -353,12 +334,10 @@ class NunchuckPan extends tool.Weapon {
                             value15 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo18: Entity;
-                                areaRelativeTo18 = area.relativeTo;
+                                var areaRelativeTo18: Entity = area.relativeTo;
                                 value15 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo19: Entity;
-                                areaRelativeTo19 = area.relativeTo;
+                                var areaRelativeTo19: Entity = area.relativeTo;
                                 value15 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
                             }
                         }
@@ -372,12 +351,10 @@ class NunchuckPan extends tool.Weapon {
                             value16 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var areaRelativeTo20: Entity;
-                                areaRelativeTo20 = area.relativeTo;
+                                var areaRelativeTo20: Entity = area.relativeTo;
                                 value16 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var areaRelativeTo21: Entity;
-                                areaRelativeTo21 = area.relativeTo;
+                                var areaRelativeTo21: Entity = area.relativeTo;
                                 value16 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
                             }
                         }
@@ -405,18 +382,15 @@ class NunchuckPan extends tool.Weapon {
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
             if (!(levelMap.hasColl(eCx, eCy))) {
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var hasColl: Bool;
+                var owner3: en.Hero = this.owner;
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = owner3;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var eCx2: Int;
-                    eCx2 = e.cx;
-                    var eCy2: Int;
-                    eCy2 = e.cy;
+                    var eCx2: Int = e.cx;
+                    var eCy2: Int = e.cy;
                     hasColl = levelMap.hasColl(eCx2, eCy2);
                 } else {
                     hasColl = false;
@@ -424,23 +398,15 @@ class NunchuckPan extends tool.Weapon {
                 if (hasColl) {
                     flag8 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {
-                    var ownerCx: Int;
-                    ownerCx = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-                    var ownerCenterCy: Int;
-                    ownerCenterCy = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-                    var eCx: Int;
-                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var eCenterCy: Int;
-                    eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+                    var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
-                        var n6: Int;
-                        n6 = ownerCx;
-                        var n: Int;
-                        n = ownerCenterCy;
-                        var n7: Int;
-                        n7 = eCx;
-                        var n8: Int;
-                        n8 = eCenterCy;
+                        var n6: Int = ownerCx;
+                        var n: Int = ownerCenterCy;
+                        var n7: Int = eCx;
+                        var n8: Int = eCenterCy;
                         var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var levelMap3: LevelMap;
                         var flag10: Bool;
@@ -474,16 +440,13 @@ class NunchuckPan extends tool.Weapon {
                         var flag11: Bool;
                         if (!flag10) {
                             var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                            var rtLimit2: Int;
-                            rtLimit2 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                            var rtLimit2: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag11 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag11 = true; } else { flag11 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag11 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag11 = true;
@@ -523,16 +486,14 @@ class NunchuckPan extends tool.Weapon {
                             var flag14: Bool;
                             if (!flag13) {
                                 var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                                var rtLimit3: Int;
-                                rtLimit3 = cast(rtLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                var rtLimit3: Int = cast(rtLimit, Int);
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag14 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag14 = true; } else { flag14 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag14 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag14 = true;
@@ -544,16 +505,11 @@ class NunchuckPan extends tool.Weapon {
                         if (flag12) {
                             flag8 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - ownerCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - ownerCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag15: Bool;
-                            flag15 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - ownerCenterCy;
+                            var diff2: Int = eCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag15: Bool = absDiff > absDiff2;
                             if (flag15) {
                                 n6 = ownerCenterCy;
                                 n = ownerCx;
@@ -561,30 +517,22 @@ class NunchuckPan extends tool.Weapon {
                                 n8 = eCx;
                             }
                             if (n7 < n6) {
-                                var n15: Int;
-                                n15 = n6;
+                                var n15: Int = n6;
                                 n6 = n7;
                                 n7 = n15;
-                                var n16: Int;
-                                n16 = n;
+                                var n16: Int = n;
                                 n = n8;
                                 n8 = n16;
                             }
-                            var diff3: Int;
-                            diff3 = n7 - n6;
-                            var diff4: Int;
-                            diff4 = n8 - n;
+                            var diff3: Int = n7 - n6;
+                            var diff4: Int = n8 - n;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n21: Int;
-                            n21 = Math.floor(diff3 / 2.0);
-                            var n22: Int;
-                            n22 = n;
-                            var n23: Int;
-                            n23 = (n < n8 ? 1 : -1);
-                            var flag16: Bool;
-                            flag16 = true;
+                            var n21: Int = Math.floor(diff3 / 2.0);
+                            var n22: Int = n;
+                            var n23: Int = (n < n8 ? 1 : -1);
+                            var flag16: Bool = true;
                             if (flag15) {
                                 var n24: Int;
                                 for (i in n6...(n7 + 1)) {
@@ -626,18 +574,16 @@ class NunchuckPan extends tool.Weapon {
                                     var flag17: Bool;
                                     if (!flag9) {
                                         var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                        var rtLimit4: Int;
-                                        rtLimit4 = cast(rtLimit, Int);
+                                        var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n22 + i * levelMap10.wid;
+                                        var cellIdx: Int = n22 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag17 = false;
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag17 = true; } else { flag17 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag17 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag17 = true;
@@ -646,8 +592,7 @@ class NunchuckPan extends tool.Weapon {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n21 - absDiff4;
+                                    var diff: Int = n21 - absDiff4;
                                     n21 = diff;
                                     if (diff < 0) {
                                         n22 += n23;
@@ -695,18 +640,16 @@ class NunchuckPan extends tool.Weapon {
                                     var flag19: Bool;
                                     if (!flag18) {
                                         var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                        var rtLimit5: Int;
-                                        rtLimit5 = cast(rtLimit, Int);
+                                        var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n22 * levelMap13.wid;
+                                        var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag19 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag19 = true; } else { flag19 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag19 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag19 = true;
@@ -715,8 +658,7 @@ class NunchuckPan extends tool.Weapon {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n21 - absDiff4;
+                                    var diff: Int = n21 - absDiff4;
                                     n21 = diff;
                                     if (diff < 0) {
                                         n22 += n23;
@@ -727,28 +669,19 @@ class NunchuckPan extends tool.Weapon {
                             flag8 = flag16;
                         }
                     } else {
-                        var n34: Int;
-                        n34 = ownerCx;
-                        var n35: Int;
-                        n35 = ownerCenterCy;
-                        var n36: Int;
-                        n36 = eCx;
-                        var n37: Int;
-                        n37 = eCenterCy;
+                        var n34: Int = ownerCx;
+                        var n35: Int = ownerCenterCy;
+                        var n36: Int = eCx;
+                        var n37: Int = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag8 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - ownerCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - ownerCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag20: Bool;
-                            flag20 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - ownerCenterCy;
+                            var diff2: Int = eCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag20: Bool = absDiff > absDiff2;
                             if (flag20) {
                                 n34 = ownerCenterCy;
                                 n35 = ownerCx;
@@ -756,41 +689,31 @@ class NunchuckPan extends tool.Weapon {
                                 n37 = eCx;
                             }
                             if (n36 < n34) {
-                                var n42: Int;
-                                n42 = n34;
+                                var n42: Int = n34;
                                 n34 = n36;
                                 n36 = n42;
-                                var n43: Int;
-                                n43 = n35;
+                                var n43: Int = n35;
                                 n35 = n37;
                                 n37 = n43;
                             }
-                            var diff3: Int;
-                            diff3 = n36 - n34;
-                            var diff4: Int;
-                            diff4 = n37 - n35;
+                            var diff3: Int = n36 - n34;
+                            var diff4: Int = n37 - n35;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n48: Int;
-                            n48 = Math.floor(diff3 / 2.0);
-                            var n49: Int;
-                            n49 = n35;
-                            var n50: Int;
-                            n50 = (n35 < n37 ? 1 : -1);
-                            var flag21: Bool;
-                            flag21 = true;
+                            var n48: Int = Math.floor(diff3 / 2.0);
+                            var n49: Int = n35;
+                            var n50: Int = (n35 < n37 ? 1 : -1);
+                            var flag21: Bool = true;
                             if (flag20) {
                                 var n51: Int;
                                 for (i3 in n34...(n36 + 1)) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n49, i3);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag21 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff4;
+                                    var diff: Int = n48 - absDiff4;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;
@@ -800,14 +723,12 @@ class NunchuckPan extends tool.Weapon {
                             } else {
                                 var n53: Int;
                                 for (i4 in n34...(n36 + 1)) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n49);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag21 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff4;
+                                    var diff: Int = n48 - absDiff4;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;

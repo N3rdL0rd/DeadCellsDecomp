@@ -27,26 +27,20 @@ class BreakableOneWay extends en.Interactive {
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
         var n: Int = y + h;
         for (cy in y...n) {
-            var n2: Int;
-            n2 = x + w;
+            var n2: Int = x + w;
             for (cx in x...n2) {
-                var lvlMap: LevelMap;
-                lvlMap = lvl.map;
-                var wid2: Int;
-                wid2 = lvlMap.wid;
-                var cdat: Int;
-                cdat = lvlMap.collisions[cx + cy * lvlMap.wid];
+                var lvlMap: LevelMap = lvl.map;
+                var wid2: Int = lvlMap.wid;
+                var cdat: Int = lvlMap.collisions[cx + cy * lvlMap.wid];
                 cdat = cdat | 1;
                 cdat = cdat | 128;
                 cdat = cdat | 2;
                 cdat = (jumpThroughIt ? cdat | 8 : cdat & -9);
                 cdat = cdat & -5;
-                var lvlMap2: LevelMap;
-                lvlMap2 = lvl.map;
+                var lvlMap2: LevelMap = lvl.map;
                 var collisions: Array<Int>;
                 collisions = cast lvlMap2.collisions;
-                var wid3: Int;
-                wid3 = lvlMap2.wid;
+                var wid3: Int = lvlMap2.wid;
                 collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
@@ -65,11 +59,9 @@ class BreakableOneWay extends en.Interactive {
             this._level.lDisp.applyLayerConf(this.spr, "MainProps");
             var cfg: Data.Biome_layers = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
             if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
-                var shader: NormalMap;
-                shader = new NormalMap(this._level.lDisp.level.norm);
+                var shader: NormalMap = new NormalMap(this._level.lDisp.level.norm);
                 (cast this.spr.addShader(shader) : NormalMap);
-                var shader_Scale__: h3d.Vector;
-                shader_Scale__ = shader.scale;
+                var shader_Scale__: h3d.Vector = shader.scale;
                 shader_Scale__.x = (this.spr.scaleX < 0.0 ? -1.0 : 1.0);
                 shader_Scale__.y = 1.0;
                 shader_Scale__.z = 1.0;
@@ -81,11 +73,9 @@ class BreakableOneWay extends en.Interactive {
                 this._level.lDisp.applyLayerConf(this.cornerSprite, "MainProps");
                 cfg = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
                 if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
-                    var shader: NormalMap;
-                    shader = new NormalMap(this._level.lDisp.level.norm);
+                    var shader: NormalMap = new NormalMap(this._level.lDisp.level.norm);
                     (cast this.cornerSprite.addShader(shader) : NormalMap);
-                    var shader_1Scale__: h3d.Vector;
-                    shader_1Scale__ = shader.scale;
+                    var shader_1Scale__: h3d.Vector = shader.scale;
                     shader_1Scale__.x = (this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0);
                     shader_1Scale__.y = 1.0;
                     shader_1Scale__.z = 1.0;
@@ -96,9 +86,6 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public function chooseSprite(cx: Int, cy: Int): Void {
-        var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
         var currentGroup: LibGroup;
         var levelMap: LevelMap = this._level.map;
         var lx: Int = cx - 1;
@@ -106,6 +93,7 @@ class BreakableOneWay extends en.Interactive {
         if (leftFree) {
             var levelMap: LevelMap = this._level.map;
             var leftCx: Int = cx - 1;
+            var flag: Bool;
             if (leftCx >= 0 && leftCx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
                 if (levelMap.collisions[leftCx + cy * levelMap.wid] & 8 != 0) {
                     if (levelMap.hasColl(leftCx, cy + 1)) {
@@ -129,6 +117,7 @@ class BreakableOneWay extends en.Interactive {
         if (rightFree) {
             var levelMap: LevelMap = this._level.map;
             var rightCx: Int = cx + 1;
+            var flag2: Bool;
             if (rightCx >= 0 && rightCx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
                 if (levelMap.collisions[rightCx + cy * levelMap.wid] & 8 != 0) {
                     if (levelMap.hasColl(rightCx, cy + 1)) {
@@ -153,11 +142,10 @@ class BreakableOneWay extends en.Interactive {
         } else {
             var levelMap: LevelMap = this._level.map;
             var nx: Int = cx - 1;
-            if (nx >= 0 && nx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                flag3 = levelMap.collisions[nx + cy * levelMap.wid] & 1 != 0;
-            } else {
-                flag3 = true;
-            }
+            var flag3: Bool = nx >= 0
+                && nx < levelMap.wid
+                && cy >= 0
+                && cy < levelMap.hei ? levelMap.collisions[nx + cy * levelMap.wid] & 1 != 0 : true;
             if (!flag3) {
                 t = t + "_left";
             } else {
@@ -220,29 +208,22 @@ class BreakableOneWay extends en.Interactive {
         var ny: Int = 1;
         var n: Int = this.cy + this.chei;
         for (cy in this.cy...n) {
-            var n2: Int;
-            n2 = this.cx + this.cwid;
+            var n2: Int = this.cx + this.cwid;
             for (cx in this.cx...n2) {
-                var levelMap: LevelMap;
-                levelMap = this._level.map;
-                var wid2: Int;
-                wid2 = levelMap.wid;
-                var cdat: Int;
-                cdat = levelMap.collisions[cx + cy * levelMap.wid];
+                var levelMap: LevelMap = this._level.map;
+                var wid2: Int = levelMap.wid;
+                var cdat: Int = levelMap.collisions[cx + cy * levelMap.wid];
                 cdat = cdat & -2 & -129 & -3 & -9 | 4;
-                var levelMap2: LevelMap;
-                levelMap2 = this._level.map;
+                var levelMap2: LevelMap = this._level.map;
                 var collisions: Array<Int>;
                 collisions = cast levelMap2.collisions;
-                var wid3: Int;
-                wid3 = levelMap2.wid;
+                var wid3: Int = levelMap2.wid;
                 collisions[cx + cy * levelMap2.wid] = cdat;
             }
         }
         var n3: Int = this.cx + this.cwid;
         for (cx in this.cx...n3) {
-            var n4: Int;
-            n4 = this.cy + this.chei + 3;
+            var n4: Int = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx, cy);
             }

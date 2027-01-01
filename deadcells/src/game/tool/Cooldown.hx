@@ -41,8 +41,7 @@ class Cooldown #if !macro implements hxbit.Serializable #end {
     public function update(dt: Float): Void {
         var i: Int = 0;
         while (i < this.cdList.length) {
-            var cd: CdInst;
-            cd = this.cdList[i];
+            var cd: CdInst = this.cdList[i];
             cd.frames -= dt;
             if (cd.frames <= 0.0) {
                 if (cd != null) {

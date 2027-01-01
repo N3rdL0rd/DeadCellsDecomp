@@ -163,13 +163,11 @@ class Tick extends en.Mob {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 e2.setAffectS(8, 0.35);
                 e2.bumpAwayFrom(this, 1.6, null);
             }
@@ -436,10 +434,8 @@ class Tick extends en.Mob {
             if (h == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (h.cx + h.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                var dx: Float = this.cx + this.xr - (h.cx + h.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                 distSq = dx * dx + centerY * centerY;
             }
         } else {

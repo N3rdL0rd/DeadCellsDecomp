@@ -91,8 +91,7 @@ class LevelCard {
             levelCard.addChild(bg);
             var logo: h2d.Bitmap = this.getLevelLogo();
             if (logo != null) {
-                var scaleX: Float;
-                scaleX = 2.0 * scale;
+                var scaleX: Float = 2.0 * scale;
                 logo.scaleX = scaleX;
                 logo.scaleY = scaleX;
                 logo.x = width * 0.5;
@@ -118,12 +117,9 @@ class LevelCard {
             this.levelLogoBitmap.set_filter(blueFilter);
         } else {
             if (showTitle) {
-                var n2: Null<Int>;
-                n2 = 0;
-                var centerFactorX: Null<Float>;
-                centerFactorX = 0.5;
-                var centerFactorY: Null<Float>;
-                centerFactorY = 0.5;
+                var n2: Null<Int> = 0;
+                var centerFactorX: Null<Float> = 0.5;
+                var centerFactorY: Null<Float> = 0.5;
                 if (centerFactorY == null) {
                     centerFactorY = 0.0;
                 }
@@ -140,8 +136,7 @@ class LevelCard {
                 if (zzParent2 != null) {
                     zzParent2.addChild(nameBg);
                 }
-                var nameBgPivot: SpritePivot;
-                nameBgPivot = nameBg.pivot;
+                var nameBgPivot: SpritePivot = nameBg.pivot;
                 nameBgPivot.centerFactorX = cast(centerFactorX, Float);
                 nameBgPivot.centerFactorY = cast(centerFactorY, Float);
                 nameBgPivot.usingFactor = true;
@@ -153,14 +148,12 @@ class LevelCard {
                 nameBg.x = width * 0.5;
                 nameBg.y = height * 0.5;
                 levelCard.addChild(nameBg);
-                var levelName: Text;
-                levelName = Assets.makeText(Lang.t.get(this.name, null), null, null, null);
+                var levelName: Text = Assets.makeText(Lang.t.get(this.name, null), null, null, null);
                 levelName.set_textAlign(h2d.Text.Align.MultilineCenter);
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
                 if (Std.int(levelName.get_textWidth() * levelName.scaleX) > width * 0.9) {
-                    var scaleX2: Float;
-                    scaleX2 = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
+                    var scaleX2: Float = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
                     levelName.scaleX = scaleX2;
                     levelName.scaleY = scaleX2;
                 }

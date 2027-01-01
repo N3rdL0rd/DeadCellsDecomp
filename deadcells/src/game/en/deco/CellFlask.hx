@@ -37,16 +37,14 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var itemIsLocked: Bool;
         var currentGroup: LibGroup;
         var roll: Float;
         this.sbChain = this._level.sbPendulum_ChainFront;
         super.initGfx();
-        if (this.invItem != null && pr.Game.ME.data.cgData != null) {
-            itemIsLocked = pr.Game.ME.data.cgData.itemIsLocked(this.invItem.getKindId());
-        } else {
-            itemIsLocked = false;
-        }
+        var itemIsLocked: Bool;
+        itemIsLocked = this.invItem != null
+            && pr.Game.ME.data.cgData != null
+            && pr.Game.ME.data.cgData.itemIsLocked(this.invItem.getKindId());
         if (itemIsLocked) {
             var slib2: SpriteLib = this._level.slib;
             var str: String = this.nameFlask + "Broken";
@@ -96,9 +94,6 @@ class CellFlask extends en.deco.Pendulum {
 
     public function setItem(ii: tool.InventItem, immediate: Bool = true): Void {
         var t: h2d.Tile;
-        var hasTier: Bool;
-        var hasTier2: Bool;
-        var hasTier3: Bool;
 
 
         this.invItem = ii.clone(false, null);
@@ -139,11 +134,7 @@ class CellFlask extends en.deco.Pendulum {
         var flip: Bool = false;
         var tier12: String = ii.getItemData().tier1Id.toString();
         if (tier12 == "Brutality") {
-            if (ii.getItemData().tier1Id != null) {
-                hasTier = ii.getItemData().tier2Id != null;
-            } else {
-                hasTier = false;
-            }
+            var hasTier: Bool = ii.getItemData().tier1Id != null && ii.getItemData().tier2Id != null;
             if (hasTier) {
                 var tier22: String = ii.getItemData().tier2Id.toString();
                 if (tier22 == "Tactic") {
@@ -159,11 +150,7 @@ class CellFlask extends en.deco.Pendulum {
         } else {
             var tier13: String = ii.getItemData().tier1Id.toString();
             if (tier13 == "Tactic") {
-                if (ii.getItemData().tier1Id != null) {
-                    hasTier2 = ii.getItemData().tier2Id != null;
-                } else {
-                    hasTier2 = false;
-                }
+                var hasTier2: Bool = ii.getItemData().tier1Id != null && ii.getItemData().tier2Id != null;
                 if (hasTier2) {
                     var tier23: String = ii.getItemData().tier2Id.toString();
                     if (tier23 == "Brutality") {
@@ -181,11 +168,7 @@ class CellFlask extends en.deco.Pendulum {
             } else {
                 var tier14: String = ii.getItemData().tier1Id.toString();
                 if (tier14 == "Survival") {
-                    if (ii.getItemData().tier1Id != null) {
-                        hasTier3 = ii.getItemData().tier2Id != null;
-                    } else {
-                        hasTier3 = false;
-                    }
+                    var hasTier3: Bool = ii.getItemData().tier1Id != null && ii.getItemData().tier2Id != null;
                     if (hasTier3) {
                         var tier24: String = ii.getItemData().tier2Id.toString();
                         if (tier24 == "Brutality") {
@@ -249,10 +232,8 @@ class CellFlask extends en.deco.Pendulum {
         }
         if (r != null) {
             for (fz in r.getMarkersOfType("CustomDeco")) {
-                var fcx: Int;
-                fcx = fz.cx + r.x;
-                var fcy: Int;
-                fcy = fz.cy + r.y;
+                var fcx: Int = fz.cx + r.x;
+                var fcy: Int = fz.cy + r.y;
                 if (fz.customId.indexOf("flaskZone", null) != -1 && this.cx >= fcx && this.cx < fcx + fz.width && this.cy >= fcy && this.cy < fcy + fz.height) {
                     this.zone = cast(Std.parseInt(fz.customId.substr(-1, null)), Int);
                 }

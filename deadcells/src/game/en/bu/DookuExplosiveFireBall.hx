@@ -63,22 +63,17 @@ class DookuExplosiveFireBall extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2.canBeHitBy(this)) {
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 flag = distSq <= r * r;

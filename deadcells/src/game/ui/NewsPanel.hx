@@ -76,13 +76,11 @@ class NewsPanel extends Process {
             this.title = Assets.makeText(string2, 16777215, true, this.flow);
             this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
             if (NewsPanel.data.image != null) {
-                var tile: h2d.Tile;
-                tile = (new hxd.res.Image(new hxd.fs.BytesFileSystem.BytesFileEntry("", haxe.crypto.Base64.decode(NewsPanel.data.image)))).toTile();
+                var tile: h2d.Tile = (new hxd.res.Image(new hxd.fs.BytesFileSystem.BytesFileEntry("", haxe.crypto.Base64.decode(NewsPanel.data.image)))).toTile();
                 this.bmp = new h2d.Bitmap(tile, this.flow);
             }
             if (NewsPanel.data.text != null) {
-                var string3: String;
-                string3 = Std.string(NewsPanel.data.text);
+                var string3: String = Std.string(NewsPanel.data.text);
                 this.text = Assets.makeText(string3, 13421772, false, this.flow);
             }
             this.onResize();
@@ -197,11 +195,11 @@ class NewsPanel extends Process {
 
     public override function update(): Void {
         var parent: tool.Controller;
-        var flag: Bool;
         super.update();
         if (!this.focused) {
             return;
         }
+        var flag: Bool;
         if (this.controller != null) {
             var controller: tool.Controller.ControllerAccess = this.controller;
             var rtAction:Int = 14;
@@ -210,19 +208,12 @@ class NewsPanel extends Process {
                 if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
                     var primary: Int = parent.get_bindings().primary[rtAction];
                     var isPressed: Bool;
-                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                        isPressed = false;
-                    } else {
-                        isPressed = hxd.Key.isPressed(primary);
-                    }
+                    isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                     var isPressed2: Bool;
                     if (!isPressed) {
                         var secondary: Int = parent.get_bindings().secondary[rtAction];
-                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(secondary);
-                        }
+                        isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed2 = true;
                     }

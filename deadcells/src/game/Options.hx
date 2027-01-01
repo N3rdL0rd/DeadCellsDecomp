@@ -1193,17 +1193,13 @@ class Options {
             var pack = varArr2_1210[varI2_1210++];
             var installMaskCacheDirty: Bool;
             if (pack.folderName == this.musicFolder) {
-                var packDlc: String;
-                packDlc = pack.dlcId.toString();
+                var packDlc: String = pack.dlcId.toString();
                 if (packDlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(packDlc);
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -1645,13 +1641,10 @@ class Options {
         if (flag) {
             var previousAction: String = this.getKeyMapping(key);
             if (previousAction != null) {
-                var otherInput: Array<Null<Int>>;
-                otherInput = Reflect.field(this.get_keyboard(), previousAction);
+                var otherInput: Array<Null<Int>> = Reflect.field(this.get_keyboard(), previousAction);
                 if (otherInput != null) {
-                    var tempKey: Int;
-                    tempKey = cast(key, Int);
-                    var otherInputLength: Int;
-                    otherInputLength = otherInput.length;
+                    var tempKey: Int = cast(key, Int);
+                    var otherInputLength: Int = otherInput.length;
                     for (i in 0...otherInputLength) {
                         if (otherInput[i] != null && otherInput[i] == tempKey) {
                             otherInput[i] = previousKey;
@@ -1710,8 +1703,7 @@ class Options {
             this.set_keyboard({});
         }
         for (action in Options.keyboardRestrainedMultibindActions) {
-            var str: String;
-            str = switch (action) {
+            var str: String = switch (action) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -1755,8 +1747,7 @@ class Options {
             }
             var field: String;
             field = str.toLowerCase();
-            var keyArray: Array<Null<Int>>;
-            keyArray = Reflect.getProperty(this.get_keyboard(), field);
+            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.get_keyboard(), field);
             for (value in keyArray) {
                 if (value == key) {
                     return field;
@@ -1786,8 +1777,7 @@ class Options {
     public function resetStickMapping(stickOption: Int, padKeys: Array<Int>): Void {
         if (stickOption != 2) {
             for (key in padKeys) {
-                var action: String;
-                action = this.getPadMapping(key);
+                var action: String = this.getPadMapping(key);
                 if (action != null) {
                     Reflect.setField(this.get_gamepad(), action, [28, null, null]);
                 }

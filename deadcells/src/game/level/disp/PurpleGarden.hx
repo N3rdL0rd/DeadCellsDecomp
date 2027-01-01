@@ -217,8 +217,7 @@ class PurpleGarden extends BiomeDisp {
             var smokeShader: Foggy = new Foggy(tex);
             (cast pg.addShader(smokeShader) : Foggy);
             if (this.lmap.biome.smokeShader != null) {
-                var sdat: Data.Biome_smokeShader;
-                sdat = this.lmap.biome.smokeShader;
+                var sdat: Data.Biome_smokeShader = this.lmap.biome.smokeShader;
                 if (sdat.mode != null) {
                     smokeShader.mode = cast(sdat.mode, Int);
                 }
@@ -247,10 +246,8 @@ class PurpleGarden extends BiomeDisp {
         for (room in this.lmap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "CustomSpot" && marker.customId == "groundLevel") {
-                    var n: Int;
-                    n = room.x + marker.cx;
-                    var n2: Int;
-                    n2 = room.y + marker.cy;
+                    var n: Int = room.x + marker.cx;
+                    var n2: Int = room.y + marker.cy;
                     if (flag || n < value) {
                         value = n;
                     }
@@ -299,55 +296,27 @@ class PurpleGarden extends BiomeDisp {
             if (pf.wid < 5) {
                 continue;
             }
-            var xmin: Int;
-            xmin = -1;
-            var xmax: Int;
-            xmax = -1;
-            var height: Int;
-            height = -1;
+            var xmin: Int = -1;
+            var xmax: Int = -1;
+            var height: Int = -1;
             var left: Int;
             left = pf.left;
-            var right: Int;
-            right = pf.left + pf.wid - 1;
-            var nextRight: Int;
-            nextRight = right + 1;
+            var right: Int = pf.left + pf.wid - 1;
+            var nextRight: Int = right + 1;
             for (x in left...nextRight) {
-                var curHeight: Int;
-                curHeight = 0;
-                var shouldBreak: Bool;
-                shouldBreak = false;
+                var curHeight: Int = 0;
+                var shouldBreak: Bool = false;
                 while (true) {
                     var flag: Bool;
                     if (r.y < pf.walkY - curHeight) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
-                        var diff: Int;
-                        diff = pf.walkY - curHeight;
-                        var flag2: Bool;
-                        if (x >= 0 && x < lmap3.wid && diff >= 0 && diff < lmap3.hei) {
-                            if (lmap3.hasCollEq(x, diff, 225, 1)) {
-                                var flag3: Bool;
-                                if (x >= 0 && x < lmap3.wid && diff >= 0 && diff < lmap3.hei) {
-                                    if (lmap3.collisions[x + diff * lmap3.wid] & 8 != 0) {
-                                        if (lmap3.hasColl(x, diff + 1)) {
-                                            flag3 = x >= 0 && x < lmap3.wid && diff - 1 >= 0 && diff - 1 < lmap3.hei && lmap3.collisions[x + (diff - 1) * lmap3.wid] & 512 != 0;
-                                        } else {
-                                            flag3 = true;
-                                        }
-                                    } else {
-                                        flag3 = false;
-                                    }
-                                } else {
-                                    flag3 = false;
-                                }
-                                flag2 = !flag3;
-                            } else {
-                                flag2 = false;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
-                        flag = !flag2;
+                        var lmap3: LevelMap = this.lmap;
+                        var diff: Int = pf.walkY - curHeight;
+                        flag = !(x >= 0
+                            && x < lmap3.wid
+                            && diff >= 0
+                            && diff < lmap3.hei
+                            && lmap3.hasCollEq(x, diff, 225, 1)
+                            && !(x >= 0 && x < lmap3.wid && diff >= 0 && diff < lmap3.hei && lmap3.collisions[x + diff * lmap3.wid] & 8 != 0 && (!lmap3.hasColl(x, diff + 1) || x >= 0 && x < lmap3.wid && diff - 1 >= 0 && diff - 1 < lmap3.hei && lmap3.collisions[x + (diff - 1) * lmap3.wid] & 512 != 0)));
                     } else {
                         flag = false;
                     }
@@ -359,63 +328,24 @@ class PurpleGarden extends BiomeDisp {
                 if (shouldBreak) {
                     break;
                 }
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
-                var pfCollY: Int;
-                pfCollY = pf.collY;
-                var flag4: Bool;
-                if (x >= 0 && x < lmap4.wid && pfCollY >= 0 && pfCollY < lmap4.hei) {
-                    if (lmap4.hasCollEq(x, pfCollY, 225, 1)) {
-                        var flag5: Bool;
-                        if (x >= 0 && x < lmap4.wid && pfCollY >= 0 && pfCollY < lmap4.hei) {
-                            if (lmap4.collisions[x + pfCollY * lmap4.wid] & 8 != 0) {
-                                if (lmap4.hasColl(x, pfCollY + 1)) {
-                                    flag5 = x >= 0 && x < lmap4.wid && pfCollY - 1 >= 0 && pfCollY - 1 < lmap4.hei && lmap4.collisions[x + (pfCollY - 1) * lmap4.wid] & 512 != 0;
-                                } else {
-                                    flag5 = true;
-                                }
-                            } else {
-                                flag5 = false;
-                            }
-                        } else {
-                            flag5 = false;
-                        }
-                        flag4 = !flag5;
-                    } else {
-                        flag4 = false;
-                    }
-                } else {
-                    flag4 = false;
-                }
+                var lmap4: LevelMap = this.lmap;
+                var pfCollY: Int = pf.collY;
+                var flag4: Bool = x >= 0
+                    && x < lmap4.wid
+                    && pfCollY >= 0
+                    && pfCollY < lmap4.hei
+                    && lmap4.hasCollEq(x, pfCollY, 225, 1)
+                    && !(x >= 0 && x < lmap4.wid && pfCollY >= 0 && pfCollY < lmap4.hei && lmap4.collisions[x + pfCollY * lmap4.wid] & 8 != 0 && (!lmap4.hasColl(x, pfCollY + 1) || x >= 0 && x < lmap4.wid && pfCollY - 1 >= 0 && pfCollY - 1 < lmap4.hei && lmap4.collisions[x + (pfCollY - 1) * lmap4.wid] & 512 != 0));
                 var flag6: Bool;
                 if (flag4 && (xmin == -1 || curHeight == height)) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var diff: Int;
-                    diff = pf.walkY - curHeight;
-                    if (x >= 0 && x < lmap2.wid && diff >= 0 && diff < lmap2.hei) {
-                        if (lmap2.hasCollEq(x, diff, 225, 1)) {
-                            var flag7: Bool;
-                            if (x >= 0 && x < lmap2.wid && diff >= 0 && diff < lmap2.hei) {
-                                if (lmap2.collisions[x + diff * lmap2.wid] & 8 != 0) {
-                                    if (lmap2.hasColl(x, diff + 1)) {
-                                        flag7 = x >= 0 && x < lmap2.wid && diff - 1 >= 0 && diff - 1 < lmap2.hei && lmap2.collisions[x + (diff - 1) * lmap2.wid] & 512 != 0;
-                                    } else {
-                                        flag7 = true;
-                                    }
-                                } else {
-                                    flag7 = false;
-                                }
-                            } else {
-                                flag7 = false;
-                            }
-                            flag6 = !flag7;
-                        } else {
-                            flag6 = false;
-                        }
-                    } else {
-                        flag6 = false;
-                    }
+                    var lmap2: LevelMap = this.lmap;
+                    var diff: Int = pf.walkY - curHeight;
+                    flag6 = x >= 0
+                        && x < lmap2.wid
+                        && diff >= 0
+                        && diff < lmap2.hei
+                        && lmap2.hasCollEq(x, diff, 225, 1)
+                        && !(x >= 0 && x < lmap2.wid && diff >= 0 && diff < lmap2.hei && lmap2.collisions[x + diff * lmap2.wid] & 8 != 0 && (!lmap2.hasColl(x, diff + 1) || x >= 0 && x < lmap2.wid && diff - 1 >= 0 && diff - 1 < lmap2.hei && lmap2.collisions[x + (diff - 1) * lmap2.wid] & 512 != 0));
                 } else {
                     flag6 = false;
                 }
@@ -456,10 +386,8 @@ class PurpleGarden extends BiomeDisp {
                 var rng: Rand = this2.rng;
                 var tile: h2d.Tile = group2.getTileRandom("columnTile", 0.5, 1.0, this2.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
                 nTry++;
-                var tileHeight: Int;
-                tileHeight = tile.height;
-                var diff: Int;
-                diff = curPixY - tileTop.height;
+                var tileHeight: Int = tile.height;
+                var diff: Int = curPixY - tileTop.height;
                 if (diff - ymin * 24 >= tileHeight) {
                     var this3: PurpleGarden = this;
                     this3.addPixelTile(group, tile, (pixelPosX), (curPixY), setFlags, abortFlags, null, null, null, null);
@@ -580,20 +508,16 @@ class PurpleGarden extends BiomeDisp {
         }
         var centerOffset: Int = Std.int(toFillX / 2);
         for (object in objectsToPlace) {
-            var pixelPosX: Int;
-            pixelPosX = (object.x + centerOffset) * 24;
-            var pixelPosY: Int;
-            pixelPosY = (curY + 1) * 24;
+            var pixelPosX: Int = (object.x + centerOffset) * 24;
+            var pixelPosY: Int = (curY + 1) * 24;
             var rng: Rand;
             rng = this.rng;
             var seed: Float;
             seed = rng.seed;
-            var seed3: Float;
-            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < placeChance) {
-                var success: Bool;
-                success = super.addPixelTile(group, object.tile, pixelPosX, pixelPosY, setFlags, abortFlags, requiredFlags, null, null, null) != null;
+                var success: Bool = super.addPixelTile(group, object.tile, pixelPosX, pixelPosY, setFlags, abortFlags, requiredFlags, null, null, null) != null;
                 if (success && onAdd != null) {
                     onAdd(object.name, pixelPosX, pixelPosY, object.tile.width, object.tile.height);
                 }
@@ -611,10 +535,8 @@ class PurpleGarden extends BiomeDisp {
         for (room in this.lmap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "CustomSpot" && marker.customId == "groundLevel") {
-                    var n: Int;
-                    n = room.x + marker.cx;
-                    var n2: Int;
-                    n2 = room.y + marker.cy;
+                    var n: Int = room.x + marker.cx;
+                    var n2: Int = room.y + marker.cy;
                     if (flag || n < value) {
                         value = n;
                     }
@@ -653,10 +575,8 @@ class PurpleGarden extends BiomeDisp {
 
     public function shouldSkipLightPoint(px: Int, py: Int, maxDist: Int): Bool {
         for (p in this.lightPoints) {
-            var pCx: Float;
-            pCx = p.cx;
-            var pCy: Float;
-            pCy = p.cy;
+            var pCx: Float = p.cx;
+            var pCy: Float = p.cy;
             if ((pCx - px) * (pCx - px) + (pCy - py) * (pCy - py) < maxDist * maxDist) {
                 return true;
             }
@@ -670,38 +590,20 @@ class PurpleGarden extends BiomeDisp {
         }
         var n: Int = r.y + r.hei;
         for (cy in r.y...n) {
-            var n2: Int;
-            n2 = r.x + r.wid;
+            var n2: Int = r.x + r.wid;
             for (cx in r.x...n2) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+                var lmap2: LevelMap = this.lmap;
                 var decoFlags: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                 if (decoFlags & 512 != 0 && decoFlags & 2 == 0) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
+                    var lmap3: LevelMap = this.lmap;
                     var hasCollBit: Bool = (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei ? lmap3.collisions[cx + (cy - 1) * lmap3.wid] & 1 != 0 : true);
                     var hasColl: Bool;
-                    if (!hasCollBit) {
-                        var lmap4: LevelMap;
-                        lmap4 = this.lmap;
-                        hasColl = lmap4.hasColl(cx - 1, cy);
-                    } else {
-                        hasColl = true;
-                    }
-                    var hasColl2: Bool;
-                    if (!hasColl) {
-                        var lmap5: LevelMap;
-                        lmap5 = this.lmap;
-                        hasColl2 = lmap5.hasColl(cx + 1, cy);
-                    } else {
-                        hasColl2 = true;
-                    }
+                    hasColl = hasCollBit || this.lmap.hasColl(cx - 1, cy);
+                    var hasColl2: Bool = hasColl || this.lmap.hasColl(cx + 1, cy);
                     var hasColl3: Bool;
                     if (!hasColl2) {
-                        var lmap6: LevelMap;
-                        lmap6 = this.lmap;
-                        var leftCx: Int;
-                        leftCx = cx - 1;
+                        var lmap6: LevelMap = this.lmap;
+                        var leftCx: Int = cx - 1;
                         hasColl3 = lmap6.hasColl(leftCx, cy + 1);
                         hasColl3 = !hasColl3;
                     } else {
@@ -710,43 +612,34 @@ class PurpleGarden extends BiomeDisp {
                     if (hasColl3) {
                         continue;
                     }
-                    var px: Int;
-                    px = cx * 24 + 6;
-                    var py: Int;
-                    py = (cy + 1) * 24;
+                    var px: Int = cx * 24 + 6;
+                    var py: Int = (cy + 1) * 24;
                     hasColl3 = this.shouldSkipLightPoint(px, py, 240);
                     if (hasColl3) {
                         continue;
                     }
-                    var rng2: Rand;
-                    rng2 = this.rng;
+                    var rng2: Rand = this.rng;
                     var seed: Float;
                     seed = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = seed;
                     if (!(((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.2)) {
-                        var rng3: Rand;
-                        rng3 = this.rng;
-                        var seed2: Float;
-                        seed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                        var rng3: Rand = this.rng;
+                        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed2;
                         if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.25) {
                             py -= 72;
                             hasColl3 = this.lmap.hasZoneDecoFlag(DecoFlag.Water, cx - 1, cy - 3, 3, 2);
                             if (!hasColl3) {
-                                var lmap7: LevelMap;
-                                lmap7 = this.lmap;
-                                var bgWall: DecoFlag;
-                                bgWall = DecoFlag.BgWall;
+                                var lmap7: LevelMap = this.lmap;
+                                var bgWall: DecoFlag = DecoFlag.BgWall;
                                 hasColl3 = true;
                                 if (lmap7.hasZoneDecoFlag(bgWall, cx - 1, cy - 3, 3, 2, true) && !this.lmap.hasZoneDecoFlag(DecoFlag.BgWallHole, cx - 1, cy - 3, 3, 2)) {
                                     super.addTorch(px, py, null);
                                 }
                             }
                         } else {
-                            var rng4: Rand;
-                            rng4 = this.rng;
-                            var seed3: Float;
-                            seed3 = (rng4.seed * 16807.0) % 2147483647.0;
+                            var rng4: Rand = this.rng;
+                            var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                             rng4.seed = seed3;
                             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.33) {
                                 py -= 72;
@@ -754,14 +647,11 @@ class PurpleGarden extends BiomeDisp {
                                     super.addLantern(px, py);
                                 }
                             } else {
-                                var rng5: Rand;
-                                rng5 = this.rng;
-                                var seed4: Float;
-                                seed4 = (rng5.seed * 16807.0) % 2147483647.0;
+                                var rng5: Rand = this.rng;
+                                var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
                                 rng5.seed = seed4;
                                 if (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-                                    var lmap8: LevelMap;
-                                    lmap8 = this.lmap;
+                                    var lmap8: LevelMap = this.lmap;
                                     if (!(lmap8.hasColl(cx, cy - 4))) {
                                         super.addCauldronBrasero(px, py, "fireCauldronPurple");
                                     }
@@ -810,8 +700,7 @@ class PurpleGarden extends BiomeDisp {
         var sbGodRaysChildren: Array<h2d.Object> = cast this.sbGodRays.children;
         var length: Int = sbGodRaysChildren.length;
         for (i in 0...length) {
-            var e: h2d.Object;
-            e = sbGodRaysChildren[i];
+            var e: h2d.Object = sbGodRaysChildren[i];
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -855,10 +744,8 @@ class PurpleGarden extends BiomeDisp {
             var leftCx: Int = cx - 1;
             var decoGrid3: Int = (leftCx >= 0 && leftCx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[leftCx + (cy - 1) * lmap5.wid] : 0);
             if (decoGrid3 & 64 == 0) {
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
-                var leftCx: Int;
-                leftCx = cx - 1;
+                var lmap4: LevelMap = this.lmap;
+                var leftCx: Int = cx - 1;
                 var decoGrid4: Int = (leftCx >= 0 && leftCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[leftCx + (cy - 1) * lmap4.wid] : 0);
                 flag2 = decoGrid4 & 8 != 0;
             } else {
@@ -872,8 +759,7 @@ class PurpleGarden extends BiomeDisp {
             var lmap6: LevelMap = this.lmap;
             var decoGrid5: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
             if (decoGrid5 & 64 == 0) {
-                var lmap7: LevelMap;
-                lmap7 = this.lmap;
+                var lmap7: LevelMap = this.lmap;
                 var decoGrid6: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
                 flag3 = decoGrid6 & 8 != 0;
             } else {
@@ -887,8 +773,7 @@ class PurpleGarden extends BiomeDisp {
             var lmap8: LevelMap = this.lmap;
             var decoGrid7: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
             if (decoGrid7 & 64 == 0) {
-                var lmap9: LevelMap;
-                lmap9 = this.lmap;
+                var lmap9: LevelMap = this.lmap;
                 var decoGrid8: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
                 flag4 = decoGrid8 & 8 != 0;
             } else {
@@ -1018,12 +903,9 @@ class PurpleGarden extends BiomeDisp {
     public override function renderCustomDeco(r: Room): Void {
         super.renderCustomDeco(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             var t: h2d.Tile;
             var centerX: Float;
             var centerY: Float;

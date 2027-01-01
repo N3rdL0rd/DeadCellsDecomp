@@ -56,24 +56,17 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     public override function fixedUpdate(): Void {
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
-            var hudSkill: Skill;
-            hudSkill = super.hudGetSkillPower(i);
+            var hudSkill: Skill = super.hudGetSkillPower(i);
             if (hudSkill == null) {
                 continue;
             }
-            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-            as = this.activeSkills[i];
+            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[i];
             if (this.hero.inventory.getActiveOn(i) != null) {
-                var asSkill: OldSkill;
-                asSkill = as.skill;
-                var cooldownS: Float;
-                cooldownS = asSkill.framesToSec(asSkill.coolDownF);
-                var asSkill2: OldSkill;
-                asSkill2 = as.skill;
-                var value: Float;
-                value = asSkill2.coolDownF / asSkill2.coolDownMaxF;
-                var cooldownRatio: Float;
-                cooldownRatio = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+                var asSkill: OldSkill = as.skill;
+                var cooldownS: Float = asSkill.framesToSec(asSkill.coolDownF);
+                var asSkill2: OldSkill = as.skill;
+                var value: Float = asSkill2.coolDownF / asSkill2.coolDownMaxF;
+                var cooldownRatio: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                 if (cooldownS >= 0.0) {
                     if (as.get_usesLeft() == 0) {
                         hudSkill.setCooldown(cooldownS, cooldownRatio);
@@ -95,12 +88,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         super.postUpdate();
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
-            var item: tool.InventItem;
-            item = this.hero.inventory.getActiveOn(i);
+            var item: tool.InventItem = this.hero.inventory.getActiveOn(i);
             var flag: Bool;
             if (item != null) {
-                var itemKind: tool.InventItemKind;
-                itemKind = item.kind;
+                var itemKind: tool.InventItemKind = item.kind;
                 var kindId: String;
                 switch (itemKind) {
                     case Weapon(id):
@@ -135,36 +126,24 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 flag = false;
             }
             if (flag) {
-                var dashDir: Int;
-                dashDir = (this.hero.cd.has("dashedRight" + item.permanentId) ? -1 : 1);
-                var frames: Float;
-                frames = this.hero.cd.getF("autoTransformItem" + item.permanentId);
-                var timeLeft: Float;
-                timeLeft = frames / this.hero.cd.baseFps;
+                var dashDir: Int = (this.hero.cd.has("dashedRight" + item.permanentId) ? -1 : 1);
+                var frames: Float = this.hero.cd.getF("autoTransformItem" + item.permanentId);
+                var timeLeft: Float = frames / this.hero.cd.baseFps;
                 var flag2: Bool;
                 if (timeLeft > 0.0) {
-                    var heroCd: tool.Cooldown;
-                    heroCd = this.hero.cd;
-                    var n: Int;
-                    n = -1862270976 | (item.permanentId & 2097151);
-                    var flag3: Bool = heroCd._hasSetF(n, 0.01 * this.hero.cd.baseFps, false);
-                    flag2 = !flag3;
+                    var heroCd: tool.Cooldown = this.hero.cd;
+                    var n: Int = -1862270976 | (item.permanentId & 2097151);
+                    flag2 = !heroCd._hasSetF(n, 0.01 * this.hero.cd.baseFps, false);
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
-                    var ratio: Float;
-                    ratio = timeLeft / cast(Data.item.byId.get("BackDash").commonProps.autoTransformAfter, Float);
-                    var colEarly: Int;
-                    colEarly = 65792 * Math.round(255.0 * ratio);
-                    var colLate: Int;
-                    colLate = Math.round(255.0 * (1.0 - ratio));
-                    var col: Int;
-                    col = colEarly | colLate;
-                    var hero3: en.Hero;
-                    hero3 = this.hero;
-                    var hero2: en.Hero;
-                    hero2 = this.hero;
+                    var ratio: Float = timeLeft / cast(Data.item.byId.get("BackDash").commonProps.autoTransformAfter, Float);
+                    var colEarly: Int = 65792 * Math.round(255.0 * ratio);
+                    var colLate: Int = Math.round(255.0 * (1.0 - ratio));
+                    var col: Int = colEarly | colLate;
+                    var hero3: en.Hero = this.hero;
+                    var hero2: en.Hero = this.hero;
                     this.hero._level.fx.timeKeeperDash((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, 72.0, dashDir, 1.0, col);
                 }
             }
@@ -545,10 +524,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 switch (enumParam4) {
                     case "DarknessLantern":
                         if (i._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem = Data.item;
-                            var kind3: tool.InventItemKind;
-                            kind3 = i.kind;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var kind3: tool.InventItemKind = i.kind;
                             switch (kind3) {
                                 case Weapon(id):
                                     kindId = id;
@@ -577,8 +554,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 case BossRushStatueUnlock(id):
                                     kindId = id;
                             }
-                            var itemData: Data.Item;
-                            itemData = dataItem.byId.get(kindId);
+                            var itemData: Data.Item = dataItem.byId.get(kindId);
                             i._itemData = itemData;
                         }
                         var inf = i._itemData;
@@ -641,8 +617,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         } else {
             if (i.hasTag("Pet")) {
                 wasPet = true;
-                var infosId: String;
-                infosId = infos.id.toString();
+                var infosId: String = infos.id.toString();
                 var e: en.Pet;
                 var e2: en.pet.FlyingSword;
                 var e3: en.pet.Owl;
@@ -656,8 +631,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     case "Chicken":
                         e = en.Pet.find(this.hero, i);
                         if (e == null) {
-                            var e: en.pet.Chicken;
-                            e = new en.pet.Chicken(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
+                            var e: en.pet.Chicken = new en.pet.Chicken(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
                             e.init();
                             this.hero._level.fx.petSpawn(e, 14504226);
                         } else {
@@ -680,8 +654,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         j = 0;
                         while (j < count) {
                             j++;
-                            var e4: en.mob.S_LilStaphy;
-                            e4 = new en.mob.S_LilStaphy(this.hero._level, this.hero.cx, this.hero.cy, tier, tier, this.hero, i, count - 1);
+                            var e4: en.mob.S_LilStaphy = new en.mob.S_LilStaphy(this.hero._level, this.hero.cx, this.hero.cy, tier, tier, this.hero, i, count - 1);
                             e4.init();
                             this.hero._level.fx.petSpawn(e4, 15640081);
                         }
@@ -704,8 +677,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         throw "No implementation for " + infos.id.toString();
                 }
             } else {
-                var infosId2: String;
-                infosId2 = infos.id.toString();
+                var infosId2: String = infos.id.toString();
                 var n: Int;
                 var runningPowers: Array<pow.CollectorSpin>;
                 var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
@@ -739,8 +711,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             if (n >= runningPowers.length) {
                                 break;
                             }
-                            var p: pow.CollectorSpin;
-                            p = runningPowers[n];
+                            var p: pow.CollectorSpin = runningPowers[n];
                             n++;
                             if (p.item != i && !p.destroyed) {
                                 p.destroyed = true;
@@ -828,22 +799,16 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             var isDown2: Bool;
                             if (!isDown) {
                                 var secondary: Int = parent3.get_bindings().secondary[shared12];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                    isDown2 = false;
-                                } else {
-                                    isDown2 = hxd.Key.isDown(secondary);
-                                }
+                                isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                    || secondary < 0 ? false : hxd.Key.isDown(secondary);
                             } else {
                                 isDown2 = true;
                             }
                             var isDown3: Bool;
                             if (!isDown2) {
                                 var third: Int = parent3.get_bindings().third[shared12];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
-                                    isDown3 = false;
-                                } else {
-                                    isDown3 = hxd.Key.isDown(third);
-                                }
+                                isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                    || third < 0 ? false : hxd.Key.isDown(third);
                             } else {
                                 isDown3 = true;
                             }
@@ -857,22 +822,16 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 var isDown5: Bool;
                                 if (!isDown4) {
                                     var secondary2: Int = parent2.get_bindings().secondary[shared10];
-                                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                        isDown5 = false;
-                                    } else {
-                                        isDown5 = hxd.Key.isDown(secondary2);
-                                    }
+                                    isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                        || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                                 } else {
                                     isDown5 = true;
                                 }
                                 var isDown6: Bool;
                                 if (!isDown5) {
                                     var third2: Int = parent2.get_bindings().third[shared10];
-                                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0) {
-                                        isDown6 = false;
-                                    } else {
-                                        isDown6 = hxd.Key.isDown(third2);
-                                    }
+                                    isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                        || third2 < 0 ? false : hxd.Key.isDown(third2);
                                 } else {
                                     isDown6 = true;
                                 }
@@ -916,8 +875,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
-        var kindId: String;
-        kindId = i.getKindId();
+        var kindId: String = i.getKindId();
         var enumParam2: String = "CollectorSpin";
         if (kindId != "CollectorSpin") {
             super.interruptPowers(pow.CollectorSpin);
@@ -950,8 +908,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (passivePower.item == null) {
                 itemData = null;
             } else {
-                var passivePowerItem: tool.InventItem;
-                passivePowerItem = passivePower.item;
+                var passivePowerItem: tool.InventItem = passivePower.item;
                 itemData = passivePowerItem.getItemData();
             }
             flag = itemData.id.toString() == k;
@@ -968,15 +925,12 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             return false;
         }
         var i: tool.InventItem = this.hero.inventory.getActiveOn(id);
-        var kindId: String;
-        kindId = i.getKindId();
+        var kindId: String = i.getKindId();
         var enumParam2: String = "CollectorSpin";
         if (kindId == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             if (this.hero.cells <= pow.CollectorSpin.getCellsNeeded()) {
-                var hero3: en.Hero;
-                hero3 = this.hero;
-                var hero2: en.Hero;
-                hero2 = this.hero;
+                var hero3: en.Hero = this.hero;
+                var hero2: en.Hero = this.hero;
                 this.hero._level.fx.refusal((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, null);
                 return false;
             }
@@ -1096,8 +1050,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             }
             var s: OldSkill = super.getOldSkill(oldestPower.item);
             if (s != null) {
-                var oldestPowerItem: tool.InventItem;
-                oldestPowerItem = oldestPower.item;
+                var oldestPowerItem: tool.InventItem = oldestPower.item;
                 oldestPowerItem.getItemData();
                 var secToFrames: Float;
                 secToFrames = s.secToFrames(cast(oldestPowerItem._itemData.props.lock, Float));

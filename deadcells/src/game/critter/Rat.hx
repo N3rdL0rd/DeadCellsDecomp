@@ -173,12 +173,8 @@ class Rat extends Critter {
                 var levelMap3: LevelMap = level2.map;
                 var cx3: Int = this.cx;
                 var n2: Int = y + 1;
-                var flag: Bool;
-                if (cx3 >= 0 && cx3 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                    flag = levelMap3.collisions[cx3 + n2 * levelMap3.wid] & 1 != 0;
-                } else {
-                    flag = true;
-                }
+                var flag: Bool = !(cx3 >= 0 && cx3 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei)
+                    || levelMap3.collisions[cx3 + n2 * levelMap3.wid] & 1 != 0;
                 var flag2: Bool;
                 if (!flag) {
                     var level3: pr.Level = this.level;

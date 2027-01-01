@@ -62,8 +62,7 @@ class Anathema extends tool.Weapon {
             var a: AnimManager = play.stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd2 = 1.0;

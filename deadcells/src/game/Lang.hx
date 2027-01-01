@@ -141,8 +141,7 @@ class Lang {
                 } else {
                     return Lang.t._("::s::s",{ s: s });
                 }
-                var ms2: String;
-                ms2 = Std.string(ms);
+                var ms2: String = Std.string(ms);
                 while (true) {
                     if (ms2.length >= cast(n, Int)) {
                         break;
@@ -153,15 +152,12 @@ class Lang {
             }
             if (h == 0) {
                 if (cast(withMs, Bool)) {
-                    var langT2: GetText;
-                    langT2 = Lang.t;
-                    var n2: Null<Int>;
-                    n2 = 3;
+                    var langT2: GetText = Lang.t;
+                    var n2: Null<Int> = 3;
                     if (n2 == null) {
                         n2 = 2;
                     }
-                    var ms3: String;
-                    ms3 = Std.string(ms);
+                    var ms3: String = Std.string(ms);
                     while (true) {
                         if (ms3.length >= cast(n2, Int)) {
                             break;
@@ -170,35 +166,28 @@ class Lang {
                     }
                     return langT2._("::m::m ::s::s ::ms::ms",{ m: m, s: s, ms: ms3 });
                 }
-                var langT3: GetText;
-                langT3 = Lang.t;
-                var str: String;
-                str = Std.string(s);
+                var langT3: GetText = Lang.t;
+                var str: String = Std.string(s);
                 while (str.length < 2) {
                     str = "0" + str;
                 }
                 return langT3._("::m::m ::s::s",{ m: m, s: str });
             }
             if (cast(withMs, Bool)) {
-                var langT4: GetText;
-                langT4 = Lang.t;
-                var str2: String;
-                str2 = Std.string(m);
+                var langT4: GetText = Lang.t;
+                var str2: String = Std.string(m);
                 while (str2.length < 2) {
                     str2 = "0" + str2;
                 }
-                var str3: String;
-                str3 = Std.string(s);
+                var str3: String = Std.string(s);
                 while (str3.length < 2) {
                     str3 = "0" + str3;
                 }
-                var n3: Null<Int>;
-                n3 = 3;
+                var n3: Null<Int> = 3;
                 if (n3 == null) {
                     n3 = 2;
                 }
-                var ms4: String;
-                ms4 = Std.string(ms);
+                var ms4: String = Std.string(ms);
                 while (true) {
                     if (ms4.length >= cast(n3, Int)) {
                         break;
@@ -230,8 +219,7 @@ class Lang {
             } else {
                 return Lang.t._("::s:: seconde(s)",{ s: s });
             }
-            var ms5: String;
-            ms5 = Std.string(ms);
+            var ms5: String = Std.string(ms);
             while (true) {
                 if (ms5.length >= cast(n4, Int)) {
                     break;
@@ -242,20 +230,16 @@ class Lang {
         }
         if (h == 0) {
             if (cast(withMs, Bool)) {
-                var langT7: GetText;
-                langT7 = Lang.t;
-                var str6: String;
-                str6 = Std.string(s);
+                var langT7: GetText = Lang.t;
+                var str6: String = Std.string(s);
                 while (str6.length < 2) {
                     str6 = "0" + str6;
                 }
-                var n5: Null<Int>;
-                n5 = 3;
+                var n5: Null<Int> = 3;
                 if (n5 == null) {
                     n5 = 2;
                 }
-                var ms6: String;
-                ms6 = Std.string(ms);
+                var ms6: String = Std.string(ms);
                 while (true) {
                     if (ms6.length >= cast(n5, Int)) {
                         break;
@@ -264,35 +248,28 @@ class Lang {
                 }
                 return langT7._("::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ m: m, s: str6, ms: ms6 });
             }
-            var langT8: GetText;
-            langT8 = Lang.t;
-            var str7: String;
-            str7 = Std.string(s);
+            var langT8: GetText = Lang.t;
+            var str7: String = Std.string(s);
             while (str7.length < 2) {
                 str7 = "0" + str7;
             }
             return langT8._("::m:: minute(s) ::s:: seconde(s)",{ m: m, s: str7 });
         }
         if (cast(withMs, Bool)) {
-            var langT9: GetText;
-            langT9 = Lang.t;
-            var str8: String;
-            str8 = Std.string(m);
+            var langT9: GetText = Lang.t;
+            var str8: String = Std.string(m);
             while (str8.length < 2) {
                 str8 = "0" + str8;
             }
-            var str9: String;
-            str9 = Std.string(s);
+            var str9: String = Std.string(s);
             while (str9.length < 2) {
                 str9 = "0" + str9;
             }
-            var n6: Null<Int>;
-            n6 = 3;
+            var n6: Null<Int> = 3;
             if (n6 == null) {
                 n6 = 2;
             }
-            var ms7: String;
-            ms7 = Std.string(ms);
+            var ms7: String = Std.string(ms);
             while (true) {
                 if (ms7.length >= cast(n6, Int)) {
                     break;
@@ -977,8 +954,7 @@ class Lang {
     public static function cleanUtf16String(str: String): String {
         var i: Int = 0;
         while (i < str.length) {
-            var c: Null<Int>;
-            c = str.charCodeAt(i);
+            var c: Null<Int> = str.charCodeAt(i);
             if (cast(c, Int) >= 55296 && cast(c, Int) <= 57343) {
                 var substr2: String = str.substr(0, i);
                 var str2: String = substr2 + "�";
@@ -993,10 +969,8 @@ class Lang {
     public static function detectStringCharset(str: String): String {
         var strLength: Int = str.length;
         for (i in 0...strLength) {
-            var c: Null<Int>;
-            c = str.charCodeAt(i);
-            var charset: String;
-            charset = Lang.detectCharset(cast(c, Int));
+            var c: Null<Int> = str.charCodeAt(i);
+            var charset: String = Lang.detectCharset(cast(c, Int));
             if (charset != null) {
                 return charset;
             }
@@ -1008,8 +982,7 @@ class Lang {
         var unsupported: Bool = false;
         var strLength: Int = str.length;
         for (i in 0...strLength) {
-            var c: Null<Int>;
-            c = str.charCodeAt(i);
+            var c: Null<Int> = str.charCodeAt(i);
             if (!Assets.font12.hasChar(cast(c, Int))) {
                 unsupported = true;
                 break;
@@ -1173,12 +1146,9 @@ class Lang {
         if (lg.substr(0, 2) == "zh") {
             var k: { function hasNext(): Bool; function next(): String; } = t.texts.keys();
             while (k.hasNext()) {
-                var k2: String;
-                k2 = k.next();
-                var str: String;
-                str = t.texts.get(k2);
-                var str2: String;
-                str2 = (new EReg("(?:^|[^:\n]?)\\*(.+?[^:])\\*", "g")).map(str, (r) -> r.matched(1));
+                var k2: String = k.next();
+                var str: String = t.texts.get(k2);
+                var str2: String = (new EReg("(?:^|[^:\n]?)\\*(.+?[^:])\\*", "g")).map(str, (r) -> r.matched(1));
                 t.texts.set(k2, str2);
             }
         }
@@ -1220,10 +1190,8 @@ class Lang {
     public static function isFontCompatible(charset: String, font: String): Bool {
         for (compat in Lang.FONTS_COMPATIBILITY) {
             if (compat.chars == charset) {
-                var n: Int;
-                n = -1;
-                var n2: Int;
-                n2 = -1;
+                var n: Int = -1;
+                var n2: Int = -1;
                 for (font2 in compat.fonts) {
                     n2++;
                     if (font2 == font) {

@@ -183,7 +183,7 @@ class SpineSprite extends h2d.Drawable {
                         var region2 = (cast drawOrder2.attachment : spine.attachments.MeshAttachment);
                         var regionVertices: Int = region2.worldVerticesLength;
                         var tempVerticesArray2: Array<Float> = this._tempVerticesArray;
-                        var n2: Int; n2 = (regionVertices >> 1) * 2;
+                        var n2: Int = (regionVertices >> 1) * 2;
                         var boneSkeleton: spine.Skeleton = drawOrder2.bone.skeleton;
                         var attachmentVertices: Array<Float> = drawOrder2.attachmentVertices;
                         var vertices: Array<Float> = region2.vertices;
@@ -226,7 +226,7 @@ class SpineSprite extends h2d.Drawable {
                                 while (n8 < n2) {
                                     var value: Float = 0.0;
                                     var value2: Float = 0.0;
-                                    var n10: Int; n10 = region1Bones[n5++] + n5;
+                                    var n10: Int = region1Bones[n5++] + n5;
                                     while (n5 < n10) {
                                         var bone: spine.Bone = bones[region1Bones[n5]];
                                         var vertice3: Float = vertices[n9];
@@ -249,7 +249,7 @@ class SpineSprite extends h2d.Drawable {
                                 while (n11 < n2) {
                                     var value3: Float = 0.0;
                                     var value4: Float = 0.0;
-                                    var n14: Int; n14 = region1Bones[n5++] + n5;
+                                    var n14: Int = region1Bones[n5++] + n5;
                                     while (n5 < n14) {
                                         var bone4: spine.Bone = bones[region1Bones[n5]];
                                         var value5: Float = vertices[n12] + deform[n13];

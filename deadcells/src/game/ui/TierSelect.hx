@@ -2350,15 +2350,6 @@ class TierSelect extends Process {
 
     public function new(hero: en.Hero, sourceEnt: Entity, i: tool.InventItem) {
         var kindId: String;
-        var flag: Bool;
-        var flag2: Bool;
-        var hasBr: Bool;
-        var flag3: Bool;
-        var flag4: Bool;
-        var hasTa: Bool;
-        var flag5: Bool;
-        var flag6: Bool;
-        var hasSu: Bool;
         var customStageHeight: Int;
 
         var n: Int;
@@ -2415,6 +2406,7 @@ class TierSelect extends Process {
                 kindId = id;
         }
         var enumParam2: String = "AnyUp";
+        var flag: Bool;
         if (kindId != "AnyUp") {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2448,6 +2440,7 @@ class TierSelect extends Process {
         } else {
             flag = true;
         }
+        var flag2: Bool;
         if (!flag) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2481,6 +2474,7 @@ class TierSelect extends Process {
         } else {
             flag2 = true;
         }
+        var hasBr: Bool;
         if (!flag2) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2543,6 +2537,7 @@ class TierSelect extends Process {
                 enumParam2 = id;
         }
         var enumParam3: String = "AnyUp";
+        var flag3: Bool;
         if (enumParam2 != "AnyUp") {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2576,6 +2571,7 @@ class TierSelect extends Process {
         } else {
             flag3 = true;
         }
+        var flag4: Bool;
         if (!flag3) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2609,6 +2605,7 @@ class TierSelect extends Process {
         } else {
             flag4 = true;
         }
+        var hasTa: Bool;
         if (!flag4) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2671,6 +2668,7 @@ class TierSelect extends Process {
                 enumParam3 = id;
         }
         var enumParam4: String = "AnyUp";
+        var flag5: Bool;
         if (enumParam3 != "AnyUp") {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2704,6 +2702,7 @@ class TierSelect extends Process {
         } else {
             flag5 = true;
         }
+        var flag6: Bool;
         if (!flag5) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2737,6 +2736,7 @@ class TierSelect extends Process {
         } else {
             flag6 = true;
         }
+        var hasSu: Bool;
         if (!flag6) {
             switch (this.ii.kind) {
                 case Weapon(id):
@@ -2778,7 +2778,6 @@ class TierSelect extends Process {
         }
         this.fTier.onBeforeReflow = function(): Void {
             var kindId: String;
-            var flag7: Bool;
             this.fTier.removeChildren();
             var fTier3: h2d.Flow = this.fTier;
             var fTier2: h2d.Flow = this.fTier;
@@ -2817,6 +2816,7 @@ class TierSelect extends Process {
                     kindId = id;
             }
             var enumParam6: String = "AnyUp";
+            var flag7: Bool;
             if (kindId != "AnyUp") {
                 switch (this.ii.kind) {
                     case Weapon(id):
@@ -2850,8 +2850,7 @@ class TierSelect extends Process {
             } else {
                 flag7 = true;
             }
-            var tierWid: Float;
-            tierWid = nativeArray * (flag7 ? 1.0 : 0.6666666666666666);
+            var tierWid: Float = nativeArray * (flag7 ? 1.0 : 0.6666666666666666);
             fTier3.set_minWidth(fTier2.set_maxWidth(Std.int(tierWid)));
             this.fTier.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             this.tiers = ([] : Array<Pkg_ui_TierSelect_TierInfo>);
@@ -2884,15 +2883,9 @@ class TierSelect extends Process {
     }
 
     public function get_tiersWid(): Int {
-        var kindId: String;
-        var flag: Bool;
-        kindId = this.ii.getKindId();
+        var kindId: String = this.ii.getKindId();
         var enumParam2: String = "AnyUp";
-        if (kindId != "AnyUp") {
-            flag = this.ii.getKindId() == "QuarterUp";
-        } else {
-            flag = true;
-        }
+        var flag: Bool = kindId == "AnyUp" || this.ii.getKindId() == "QuarterUp";
         return Std.int(cast(this.fTier.minWidth, Int) / (flag ? 3 : 2));
     }
 
@@ -3154,8 +3147,7 @@ class TierSelect extends Process {
         if (this.controller != null) {
             var flag: Bool;
             if (this.curTierId < this.tiers.length - 1) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction311: Int = 13;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
@@ -3165,11 +3157,8 @@ class TierSelect extends Process {
                         var isDown2: Bool;
                         if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
                             var secondary: Int = parent2.get_bindings().secondary[rtInputAction311];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                isDown2 = false;
-                            } else {
-                                isDown2 = hxd.Key.isDown(secondary);
-                            }
+                            isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary < 0 ? false : hxd.Key.isDown(secondary);
                         } else {
                             isDown2 = true;
                         }
@@ -3198,8 +3187,7 @@ class TierSelect extends Process {
             }
             var flag2: Bool;
             if (this.curTierId > 0) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction3146: Int = 11;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                     var parent3: tool.Controller = controller3.parent;
@@ -3209,11 +3197,8 @@ class TierSelect extends Process {
                         var isDown4: Bool;
                         if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
                             var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3146];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                isDown4 = false;
-                            } else {
-                                isDown4 = hxd.Key.isDown(secondary2);
-                            }
+                            isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                         } else {
                             isDown4 = true;
                         }
@@ -3242,8 +3227,8 @@ class TierSelect extends Process {
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool;
             var rtInputAction5968: Int = 14;
+            var isPressed: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
                 var parent4: tool.Controller = controller4.parent;
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[rtInputAction5968]) && !parent4.padIsPressed(parent4.get_bindings().padB[rtInputAction5968]) && !parent4.padIsPressed(parent4.get_bindings().padC[rtInputAction5968])) {
@@ -3251,11 +3236,8 @@ class TierSelect extends Process {
                     var isPressed2: Bool;
                     if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
                         var secondary3: Int = parent4.get_bindings().secondary[rtInputAction5968];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(secondary3);
-                        }
+                        isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                     } else {
                         isPressed2 = true;
                     }
@@ -3283,19 +3265,17 @@ class TierSelect extends Process {
         var flag2: Bool;
         var flag3: Bool;
         var flag4: Bool;
-        var isDownDir: Bool;
-        var notIsDownDir: Bool;
-    var rtMotionDefault: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var isDownDir2: Bool = controller2.isDownDir(13);
+        var isDownDir: Bool;
         if (!isDownDir2) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction: Int = 11;
             isDownDir = controller3.isDownDir(11);
-            notIsDownDir = !isDownDir;
+            var notIsDownDir: Bool = !isDownDir;
             isDownDir = notIsDownDir;
         } else {
-            rtMotionDefault = false;
+            var rtMotionDefault: Bool = false;
             isDownDir = rtMotionDefault;
         }
         if (isDownDir) {

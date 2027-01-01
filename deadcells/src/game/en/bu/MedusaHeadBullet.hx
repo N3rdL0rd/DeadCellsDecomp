@@ -64,13 +64,8 @@ class MedusaHeadBullet extends en.Bullet {
 
     public override function initOrigin(x: Float, y: Float): Void {
         var levelMap: LevelMap;
-        var flag: Bool;
-        var flag2: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
-        var flag3: Bool;
-        var flag4: Bool;
-        var flag5: Bool;
         var levelMap4: LevelMap;
         super.initOrigin(x, y);
         if (this._level == null) {
@@ -81,9 +76,11 @@ class MedusaHeadBullet extends en.Bullet {
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var tileTest: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
+        var flag2: Bool;
         if (tileTest) {
             var tileTest: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
             var flag8: Bool = ({ var ny: Int = cy2 + 1; cx2 >= 0 && cx2 < levelMap.wid && ny >= 0 && ny < levelMap.hei && levelMap.collisions[cx2 + (cy2 + 1) * levelMap.wid] & 8 != 0; });
+            var flag: Bool;
             if (tileTest) {
                 if (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1024 != 0) {
                     flag = ({ var nx: Int = cx2 - 1; nx >= 0 && nx < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 - 1 + cy2 * levelMap.wid] & 8 != 0; });
@@ -114,9 +111,11 @@ class MedusaHeadBullet extends en.Bullet {
             var cx3: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var isSlope: Bool = cx3 >= 0 && cx3 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 512 != 0;
+            var flag5: Bool;
             if (isSlope) {
                 var tileTest: Bool = cx3 >= 0 && cx3 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 512 != 0;
                 var flag10: Bool = ({ var ny: Int = aboveCy + 1; cx3 >= 0 && cx3 < levelMap3.wid && ny >= 0 && ny < levelMap3.hei && levelMap3.collisions[cx3 + (aboveCy + 1) * levelMap3.wid] & 8 != 0; });
+                var flag3: Bool;
                 if (tileTest) {
                     if (levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 1024 != 0) {
                         flag3 = ({ var nx: Int = cx3 - 1; nx >= 0 && nx < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 - 1 + aboveCy * levelMap3.wid] & 8 != 0; });
@@ -126,8 +125,7 @@ class MedusaHeadBullet extends en.Bullet {
                 } else {
                     flag3 = false;
                 }
-                flag4 = tileTest && (flag10 || flag3);
-                flag5 = !flag4;
+                flag5 = !(tileTest && (flag10 || flag3));
             } else {
                 flag5 = false;
             }
@@ -164,11 +162,10 @@ class MedusaHeadBullet extends en.Bullet {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         var target: Float = (flag ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
     });
@@ -340,8 +337,7 @@ class MedusaHeadBullet extends en.Bullet {
                             if (aoeArea.relativeTo == null) {
                                 value3 = aoeArea.x;
                             } else {
-                                var aoeAreaRelativeTo: Entity;
-                                aoeAreaRelativeTo = aoeArea.relativeTo;
+                                var aoeAreaRelativeTo: Entity = aoeArea.relativeTo;
                                 value3 = (aoeAreaRelativeTo.cx + aoeAreaRelativeTo.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                             }
                             var flag2: Bool;
@@ -350,8 +346,7 @@ class MedusaHeadBullet extends en.Bullet {
                                 if (aoeArea.relativeTo == null) {
                                     value4 = aoeArea.x;
                                 } else {
-                                    var aoeAreaRelativeTo2: Entity;
-                                    aoeAreaRelativeTo2 = aoeArea.relativeTo;
+                                    var aoeAreaRelativeTo2: Entity = aoeArea.relativeTo;
                                     value4 = (aoeAreaRelativeTo2.cx + aoeAreaRelativeTo2.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                                 }
                                 flag2 = value4 < (e.cx + e.xr) * 24.0 + e.radius + aoeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -365,12 +360,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value5 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo3: Entity;
-                                        aoeAreaRelativeTo3 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo3: Entity = aoeArea.relativeTo;
                                         value5 = (aoeAreaRelativeTo3.cy + aoeAreaRelativeTo3.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo4: Entity;
-                                        aoeAreaRelativeTo4 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo4: Entity = aoeArea.relativeTo;
                                         value5 = (aoeAreaRelativeTo4.cy + aoeAreaRelativeTo4.yr) * 24.0 - aoeAreaRelativeTo4.hei * 0.5 + aoeArea.y;
                                     }
                                 }
@@ -384,12 +377,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value6 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo5: Entity;
-                                        aoeAreaRelativeTo5 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo5: Entity = aoeArea.relativeTo;
                                         value6 = (aoeAreaRelativeTo5.cy + aoeAreaRelativeTo5.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo6: Entity;
-                                        aoeAreaRelativeTo6 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo6: Entity = aoeArea.relativeTo;
                                         value6 = (aoeAreaRelativeTo6.cy + aoeAreaRelativeTo6.yr) * 24.0 - aoeAreaRelativeTo6.hei * 0.5 + aoeArea.y;
                                     }
                                 }
@@ -402,8 +393,7 @@ class MedusaHeadBullet extends en.Bullet {
                             if (aoeArea.relativeTo == null) {
                                 value7 = aoeArea.x;
                             } else {
-                                var aoeAreaRelativeTo7: Entity;
-                                aoeAreaRelativeTo7 = aoeArea.relativeTo;
+                                var aoeAreaRelativeTo7: Entity = aoeArea.relativeTo;
                                 value7 = (aoeAreaRelativeTo7.cx + aoeAreaRelativeTo7.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                             }
                             var flag4: Bool;
@@ -412,8 +402,7 @@ class MedusaHeadBullet extends en.Bullet {
                                 if (aoeArea.relativeTo == null) {
                                     value8 = aoeArea.x;
                                 } else {
-                                    var aoeAreaRelativeTo8: Entity;
-                                    aoeAreaRelativeTo8 = aoeArea.relativeTo;
+                                    var aoeAreaRelativeTo8: Entity = aoeArea.relativeTo;
                                     value8 = (aoeAreaRelativeTo8.cx + aoeAreaRelativeTo8.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                                 }
                                 flag4 = value8 < (e.cx + e.xr) * 24.0 + e.radius + aoeArea.widPx * 0.5;
@@ -427,12 +416,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value9 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo9: Entity;
-                                        aoeAreaRelativeTo9 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo9: Entity = aoeArea.relativeTo;
                                         value9 = (aoeAreaRelativeTo9.cy + aoeAreaRelativeTo9.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo10: Entity;
-                                        aoeAreaRelativeTo10 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo10: Entity = aoeArea.relativeTo;
                                         value9 = (aoeAreaRelativeTo10.cy + aoeAreaRelativeTo10.yr) * 24.0 - aoeAreaRelativeTo10.hei * 0.5 + aoeArea.y;
                                     }
                                 }
@@ -446,12 +433,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value10 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo11: Entity;
-                                        aoeAreaRelativeTo11 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo11: Entity = aoeArea.relativeTo;
                                         value10 = (aoeAreaRelativeTo11.cy + aoeAreaRelativeTo11.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo12: Entity;
-                                        aoeAreaRelativeTo12 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo12: Entity = aoeArea.relativeTo;
                                         value10 = (aoeAreaRelativeTo12.cy + aoeAreaRelativeTo12.yr) * 24.0 - aoeAreaRelativeTo12.hei * 0.5 + aoeArea.y;
                                     }
                                 }
@@ -466,8 +451,7 @@ class MedusaHeadBullet extends en.Bullet {
                             if (aoeArea.relativeTo == null) {
                                 value11 = aoeArea.x;
                             } else {
-                                var aoeAreaRelativeTo13: Entity;
-                                aoeAreaRelativeTo13 = aoeArea.relativeTo;
+                                var aoeAreaRelativeTo13: Entity = aoeArea.relativeTo;
                                 value11 = (aoeAreaRelativeTo13.cx + aoeAreaRelativeTo13.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                             }
                             var value12: Float;
@@ -475,27 +459,22 @@ class MedusaHeadBullet extends en.Bullet {
                                 value12 = aoeArea.y;
                             } else {
                                 if (aoeArea.relativeTo.affects[0].length > 0) {
-                                    var aoeAreaRelativeTo14: Entity;
-                                    aoeAreaRelativeTo14 = aoeArea.relativeTo;
+                                    var aoeAreaRelativeTo14: Entity = aoeArea.relativeTo;
                                     value12 = (aoeAreaRelativeTo14.cy + aoeAreaRelativeTo14.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                 } else {
-                                    var aoeAreaRelativeTo15: Entity;
-                                    aoeAreaRelativeTo15 = aoeArea.relativeTo;
+                                    var aoeAreaRelativeTo15: Entity = aoeArea.relativeTo;
                                     value12 = (aoeAreaRelativeTo15.cy + aoeAreaRelativeTo15.yr) * 24.0 - aoeAreaRelativeTo15.hei * 0.5 + aoeArea.y;
                                 }
                             }
-                            var eX: Float;
-                            eX = (e.cx + e.xr) * 24.0;
-                            var eCenterY: Float;
-                            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var eX: Float = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             flag = (value11 - eX) * (value11 - eX) + (value12 - eCenterY) * (value12 - eCenterY) <= (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value15: Float;
                             if (aoeArea.relativeTo == null) {
                                 value15 = aoeArea.x;
                             } else {
-                                var aoeAreaRelativeTo16: Entity;
-                                aoeAreaRelativeTo16 = aoeArea.relativeTo;
+                                var aoeAreaRelativeTo16: Entity = aoeArea.relativeTo;
                                 value15 = (aoeAreaRelativeTo16.cx + aoeAreaRelativeTo16.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                             }
                             var flag6: Bool;
@@ -504,8 +483,7 @@ class MedusaHeadBullet extends en.Bullet {
                                 if (aoeArea.relativeTo == null) {
                                     value16 = aoeArea.x;
                                 } else {
-                                    var aoeAreaRelativeTo17: Entity;
-                                    aoeAreaRelativeTo17 = aoeArea.relativeTo;
+                                    var aoeAreaRelativeTo17: Entity = aoeArea.relativeTo;
                                     value16 = (aoeAreaRelativeTo17.cx + aoeAreaRelativeTo17.xr) * 24.0 + aoeArea.x * aoeArea.relativeTo.dir;
                                 }
                                 flag6 = (e.cx + e.xr) * 24.0 < value16 + aoeArea.widPx * 0.5 + e.radius * 0.75;
@@ -519,12 +497,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value17 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo18: Entity;
-                                        aoeAreaRelativeTo18 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo18: Entity = aoeArea.relativeTo;
                                         value17 = (aoeAreaRelativeTo18.cy + aoeAreaRelativeTo18.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo19: Entity;
-                                        aoeAreaRelativeTo19 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo19: Entity = aoeArea.relativeTo;
                                         value17 = (aoeAreaRelativeTo19.cy + aoeAreaRelativeTo19.yr) * 24.0 - aoeAreaRelativeTo19.hei * 0.5 + aoeArea.y;
                                     }
                                 }
@@ -538,12 +514,10 @@ class MedusaHeadBullet extends en.Bullet {
                                     value18 = aoeArea.y;
                                 } else {
                                     if (aoeArea.relativeTo.affects[0].length > 0) {
-                                        var aoeAreaRelativeTo20: Entity;
-                                        aoeAreaRelativeTo20 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo20: Entity = aoeArea.relativeTo;
                                         value18 = (aoeAreaRelativeTo20.cy + aoeAreaRelativeTo20.yr) * 24.0 - aoeArea.relativeTo.hei * 0.5 + aoeArea.y;
                                     } else {
-                                        var aoeAreaRelativeTo21: Entity;
-                                        aoeAreaRelativeTo21 = aoeArea.relativeTo;
+                                        var aoeAreaRelativeTo21: Entity = aoeArea.relativeTo;
                                         value18 = (aoeAreaRelativeTo21.cy + aoeAreaRelativeTo21.yr) * 24.0 - aoeAreaRelativeTo21.hei * 0.5 + aoeArea.y;
                                     }
                                 }

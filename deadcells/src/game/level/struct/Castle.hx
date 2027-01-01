@@ -57,17 +57,14 @@ class Castle extends level.LevelStruct {
     public function buildHallways(): Void {
         var self: Castle = this;
         for (i in 0...this.numHallway) {
-            var roomNodes: Array<RoomNode>;
-            roomNodes = ([] : Array<RoomNode>);
+            var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
             for (item in this.all) {
                 if (!item.isInZBranch() && item.parent != null && !item.hasParentMetaGate(false)) {
                     roomNodes.push(item);
                 }
             }
-            var targets: Array<RoomNode>;
-            targets = roomNodes;
-            var rooms: Array<RoomNode>;
-            rooms = ([] : Array<RoomNode>);
+            var targets: Array<RoomNode> = roomNodes;
+            var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
             var targetsSource: Array<RoomNode> = roomNodes;
             for (item2 in targetsSource) {
                 if (item2.isParentOf(self.getId("end"), null) || item2 == self.getId("end")) {
@@ -76,10 +73,8 @@ class Castle extends level.LevelStruct {
             }
             var to: RoomNode = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice(cast targets));
             targets.remove(to);
-            var e: RoomNode;
-            e = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);
-            var rng3: Rand;
-            rng3 = this.rng;
+            var e: RoomNode = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);
+            var rng3: Rand = this.rng;
             var seed: Float;
             seed = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed;
@@ -98,12 +93,9 @@ class Castle extends level.LevelStruct {
             }
             to = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice(cast targets));
             targets.remove(to);
-            var x: RoomNode;
-            x = super.createNode(null, "CastleZDoorRoom", null, "exit" + i).addToList(cast this.zDoors, null);
-            var rng4: Rand;
-            rng4 = this.rng;
-            var seed2: Float;
-            seed2 = (rng4.seed * 16807.0) % 2147483647.0;
+            var x: RoomNode = super.createNode(null, "CastleZDoorRoom", null, "exit" + i).addToList(cast this.zDoors, null);
+            var rng4: Rand = this.rng;
+            var seed2: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = seed2;
             if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
                 x.addBefore(to, null);
@@ -111,10 +103,8 @@ class Castle extends level.LevelStruct {
                 var c: RoomNode = super.createNode("Corridor", null, null, null).addBefore(to, null);
                 x.set_parent(c);
             }
-            var rng2: Rand;
-            rng2 = this.rng;
-            var seed3: Float;
-            seed3 = (rng2.seed * 16807.0) % 2147483647.0;
+            var rng2: Rand = this.rng;
+            var seed3: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
                 this.createHallway(e, x);
@@ -169,8 +159,7 @@ class Castle extends level.LevelStruct {
             rng = this.rng;
             var seed: Float;
             seed = rng.seed;
-            var seed3: Float;
-            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.75) {
                 super.createNode("Combat", null, 51, null).addAfter(r, null);

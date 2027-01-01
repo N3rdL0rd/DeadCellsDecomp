@@ -81,12 +81,11 @@ class Richter extends en.Hero {
             var n: Int;
             var arg0Yr: Float;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap4: LevelMap;
             var n2: Int;
             var flag2: Bool;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
-                flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag2 = !flag;
             } else {
                 flag2 = false;
@@ -123,9 +122,8 @@ class Richter extends en.Hero {
             var arg0Yr: Float;
             var levelMap: LevelMap;
             var groundYr: Float;
-            var flag3: Bool;
             var n7: Int;
-            flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag3) {
                 if (this.affects[8].length > 0) {
                     return this.getHighestAffectDurationS(8) > 0.15;
@@ -144,11 +142,10 @@ class Richter extends en.Hero {
             var arg0Yr: Float;
             var levelMap: LevelMap;
             var groundYr: Float;
-            var flag3: Bool;
             var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
-            flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag4: Bool;
             if(flag3||this.cd.has("forceRunAnim")){var dx=this.dx;flag4=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag4=false;
             if (flag4) {
@@ -169,7 +166,6 @@ class Richter extends en.Hero {
                     if(exists){
                         var controller2=this.controller;
                         var value2=Main.ME.options.invertPlayerMovements?-1:1;
-                        var flag5:Bool;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
                         var rpButton = 11;
                         var rpButton2 = 13;
@@ -190,6 +186,7 @@ class Richter extends en.Hero {
                             }
                             value3 = rpSum * value2;
                         }
+                        var flag5: Bool;
                         if (!(value3 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -238,13 +235,12 @@ class Richter extends en.Hero {
             var arg0Yr: Float;
             var levelMap: LevelMap;
             var groundYr: Float;
-            var flag3: Bool;
             var levelMap9: LevelMap;
             var levelMap9: LevelMap;
             var n7: Int;
             var n12: Int;
             var n12: Int;
-            flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             return flag3 && this._level.getEntities(en.Homunculus).length > 0;
         });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
@@ -339,25 +335,19 @@ class Richter extends en.Hero {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var flag: Bool;
-        if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
-            if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
-                if (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0) {
-                    if (levelMap.hasColl(cx2, cy2 + 1)) {
-                        flag = cx2 >= 0 && cx2 < levelMap.wid && cy2 - 1 >= 0 && cy2 - 1 < levelMap.hei && levelMap.collisions[cx2 + (cy2 - 1) * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag = true;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag && this.dy >= 0.0 && this.yr < 0.5 && (this.ignoreGround == null || this.cy >= this.ignoreGround.untilY)) {
+        if (cx2 >= 0
+            && cx2 < levelMap.wid
+            && cy2 >= 0
+            && cy2 < levelMap.hei
+            && cx2 >= 0
+            && cx2 < levelMap.wid
+            && cy2 >= 0
+            && cy2 < levelMap.hei
+            && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0
+            && (!levelMap.hasColl(cx2, cy2 + 1) || cx2 >= 0 && cx2 < levelMap.wid && cy2 - 1 >= 0 && cy2 - 1 < levelMap.hei && levelMap.collisions[cx2 + (cy2 - 1) * levelMap.wid] & 512 != 0)
+            && this.dy >= 0.0
+            && this.yr < 0.5
+            && (this.ignoreGround == null || this.cy >= this.ignoreGround.untilY)) {
             this.cy--;
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
             this.yr = levelMap2.getGroundYr(this.cx, this.cy);
@@ -440,12 +430,9 @@ class Richter extends en.Hero {
         var activesManager: tool.hero.activeSkills.RichterActiveSkillsManager = (cast this.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
         if (activesManager != null && Std.is(loot, en.loot.Heart)) {
             if (activesManager.hearts < tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS) {
-                var heartValue: Int;
-                heartValue = ((cast loot : en.loot.Heart).big ? 5 : 1);
-                var n: Int;
-                n = activesManager.hearts + heartValue;
-                var maxHearts: Int;
-                maxHearts = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
+                var heartValue: Int = ((cast loot : en.loot.Heart).big ? 5 : 1);
+                var n: Int = activesManager.hearts + heartValue;
+                var maxHearts: Int = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
                 var n2: Int = (n < maxHearts ? n : maxHearts);
                 activesManager.set_hearts(n2);
             }

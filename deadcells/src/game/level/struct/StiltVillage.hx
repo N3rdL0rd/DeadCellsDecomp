@@ -78,8 +78,7 @@ class StiltVillage extends level.LevelStruct {
         this.addBuildingContent(this.rng.arraySplice(cast allZDoors), 0, super.createNode("Shop", null, null, null), ZDoorContentClue.CShop);
         this.addBuildingContent(this.rng.arraySplice(cast allZDoors), 0, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
         for (node in super.createCursedChestNodes(0.1)) {
-            var zRoom: RoomNode;
-            zRoom = this.rng.arraySplice(cast allZDoors);
+            var zRoom: RoomNode = this.rng.arraySplice(cast allZDoors);
             if (zRoom != null) {
                 this.addBuildingContent(zRoom, 1, node, ZDoorContentClue.CCursed);
             }
@@ -152,8 +151,7 @@ class StiltVillage extends level.LevelStruct {
         if (content != null) {
             content.set_parent(n);
             while (n.children.length > 0) {
-                var nChildren2: Array<RoomNode>;
-                nChildren2 = cast n.children;
+                var nChildren2: Array<RoomNode> = cast n.children;
                 n = n.children[0];
             }
         }
@@ -211,7 +209,6 @@ class StiltVillage extends level.LevelStruct {
 
     public override function buildEssentialLoreRooms(): Void {
         var counter: Null<Int>;
-        var flag: Bool;
         var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
         if (installMaskCacheDirty) {
             var installMask: Int = 0;
@@ -239,6 +236,7 @@ class StiltVillage extends level.LevelStruct {
             case Purple:
                 installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
+        var flag: Bool;
         if (installMaskCacheDirty && cast(this.user.story.getNpcProgress(NpcId.Fisherfish), Int) >= 2) {
             var userStory: tool.StoryManager = this.user.story;
             if (userStory.counters.exists("seenStaphyCine")) {

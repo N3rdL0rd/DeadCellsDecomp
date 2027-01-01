@@ -3600,8 +3600,7 @@ class HeadSelector extends GridSelector {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (h in this.heads) {
-            var heroHead: tool.HeroHead;
-            heroHead = h.head;
+            var heroHead: tool.HeroHead = h.head;
             if (heroHead != null) {
                 heroHead.setForcedPos(this.getHeadX(), this.getHeadY() - 3.0);
                 heroHead.updateHeadFx(this.ftime);

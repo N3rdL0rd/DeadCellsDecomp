@@ -41,10 +41,8 @@ class AirJump extends tool.HeroMainSkill {
             var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
-                var cx2: Int;
-                cx2 = hero.cx;
-                var belowHeroCy: Int;
-                belowHeroCy = hero.cy + 1;
+                var cx2: Int = hero.cx;
+                var belowHeroCy: Int = hero.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -79,9 +77,6 @@ class AirJump extends tool.HeroMainSkill {
         var airJumps: Int;
         var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
         var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
-        var flag4: Bool;
         if (super.canUse() && !this.hero.moveBlocked() && (Main.ME.options.holdToJump ? !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder : !this.hero.cd.has("jumpLock"))) {
             airJumps = this.get_airJumps();
             blackboard = this.blackboard;
@@ -89,8 +84,10 @@ class AirJump extends tool.HeroMainSkill {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero2: en.Hero = this.hero;
+            var flag2: Bool;
             if (hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null) {
                 var groundMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var groundX: Int = hero2.cx;
@@ -114,6 +111,7 @@ class AirJump extends tool.HeroMainSkill {
         } else {
             flag3 = false;
         }
+        var flag4: Bool;
         if (flag3) {
             var hero3: en.Hero = this.hero;
             flag4 = !(hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab);

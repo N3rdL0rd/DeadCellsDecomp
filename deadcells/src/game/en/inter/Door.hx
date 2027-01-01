@@ -171,12 +171,9 @@ class Door extends en.Interactive {
             var value8: Float = 0.0;
             if (diff != 0.0) {
                 value8 = diff / value5;
-                var value9: Float;
-                value9 = ((value5 - value) / 6.0 + diff / 2.0) / diff;
-                var value10: Float;
-                value10 = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
-                var value11: Float;
-                value11 = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
+                var value9: Float = ((value5 - value) / 6.0 + diff / 2.0) / diff;
+                var value10: Float = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
+                var value11: Float = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
                 if (value == value5) {
                     value7 = value11 - value10;
                 } else {
@@ -492,10 +489,8 @@ class Door extends en.Interactive {
                 frameData = side.frameData;
                 side.rawTile.setPosition(frameData.x, frameData.y);
                 side.rawTile.setSize(frameData.wid, frameData.hei);
-                var realX2: Float;
-                realX2 = frameData.realX;
-                var realY2: Float;
-                realY2 = frameData.realY;
+                var realX2: Float = frameData.realX;
+                var realY2: Float = frameData.realY;
                 var realWid: Float;
                 realWid = frameData.realWid;
                 var realHei: Float;
@@ -509,10 +504,8 @@ class Door extends en.Interactive {
                     iPoint.y = -Std.int(realHei * side.pivot.centerFactorY + realY2);
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = side.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = side.rawTile.height;
+                var rawTileWidth: Float = side.rawTile.width;
+                var rawTileHeight: Float = side.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 if (side.pivot.isUsingCoord()) {
                     iPoint.x = -Std.int(side.pivot.coordX);
@@ -787,7 +780,6 @@ class Door extends en.Interactive {
             this.lastHitDir = dir;
         }
         this.doorExplosionFx();
-        var inRange: Bool;
         for (e in this._level.getEntities(en.Mob)) {
             var dir2: Int;
             if (e == null) {
@@ -810,6 +802,7 @@ class Door extends en.Interactive {
             } else {
                 flag2 = false;
             }
+            var inRange: Bool;
             if (flag2) {
                 var dy:Float = this.cy - e.cy;
                 var distY = (dy < 0.0 ? -dy : dy);
@@ -840,8 +833,6 @@ class Door extends en.Interactive {
                 var distSq: Float;
                 var enemyGrenade: en.gr.EnemyGrenade;
                 var value4: Float;
-                var flag3: Bool;
-                var tr0_var361_2: Bool;
                 var flag: Int;
                 var values: Array<Float>;
                 var value6: Float;
@@ -858,6 +849,7 @@ class Door extends en.Interactive {
                 while(i<all.length){
                     var e=all[i];
                     i++;
+                    var flag3: Bool;
                     if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                         if (e == null) {
                             dist = 99999.0;
@@ -876,6 +868,7 @@ class Door extends en.Interactive {
                     } else {
                         flag3 = false;
                     }
+                    var tr0_var361_2: Bool;
                     if (flag3 && (Std.is(e, en.Hero) || Std.is(e, en.Mob))) {
                         var levelMap: level.LevelMap;
                         var levelMap2: level.LevelMap;
@@ -970,7 +963,8 @@ class Door extends en.Interactive {
                                         tr0_var40 = false;
                                     } else {
                                         fastSpot = levelMap4.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        tr0_var40 = fastSpot != null
+                                            && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -1023,7 +1017,8 @@ class Door extends en.Interactive {
                                             tr0_var45 = false;
                                         } else {
                                             fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            tr0_var45 = fastSpot2 != null
+                                                && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -1110,7 +1105,8 @@ class Door extends en.Interactive {
                                                     tr0_var60 = false;
                                                 } else {
                                                     fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    tr0_var60 = fastSpot3 != null
+                                                        && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -1174,7 +1170,8 @@ class Door extends en.Interactive {
                                                     tr0_var581 = false;
                                                 } else {
                                                     fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    tr0_var581 = fastSpot4 != null
+                                                        && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -1393,8 +1390,7 @@ class Door extends en.Interactive {
                 var inRange: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
                     if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
-                        var dx: Float;
-                        dx = e.cx - this.cx;
+                        var dx: Float = e.cx - this.cx;
                         inRange = (dx < 0.0 ? -dx : dx) <= 1.0;
                     } else {
                         inRange = false;
@@ -1410,21 +1406,18 @@ class Door extends en.Interactive {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
-                            var dx: Float;
-                            dx = h.cx - this.cx;
+                            var dx: Float = h.cx - this.cx;
                             if ((dx < 0.0 ? -dx : dx) <= 1.0 && !this.cd.hasSetF("heroHit", this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }
                     }
-                    var dx: Float;
-                    dx = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
+                    var dx: Float = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
                     var flag2: Bool;
                     if ((dx < 0.0 ? -dx : dx) <= 31.200000000000003) {
                         if (h.affects[96].length > 0) {
                             if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
-                                var value4: Float;
-                                value4 = h.dx + h.bdx;
+                                var value4: Float = h.dx + h.bdx;
                                 flag2 = (value4 < 0.0 ? -value4 : value4) >= 0.1;
                             } else {
                                 flag2 = false;
@@ -1799,18 +1792,13 @@ class Door extends en.Interactive {
             var side10: HSprite = this.side;
             var iPoint8: h2d.col.IPoint;
             if (!side10.destroyed && side10.lib != null && side10.groupName != null && side10.frameData != null) {
-                var frameData9: FrameData;
-                frameData9 = side10.frameData;
+                var frameData9: FrameData = side10.frameData;
                 side10.rawTile.setPosition(frameData9.x, frameData9.y);
                 side10.rawTile.setSize(frameData9.wid, frameData9.hei);
-                var realX9: Float;
-                realX9 = frameData9.realX;
-                var realY9: Float;
-                realY9 = frameData9.realY;
-                var realWid9: Float;
-                realWid9 = frameData9.realWid;
-                var realHei9: Float;
-                realHei9 = frameData9.realHei;
+                var realX9: Float = frameData9.realX;
+                var realY9: Float = frameData9.realY;
+                var realWid9: Float = frameData9.realWid;
+                var realHei9: Float = frameData9.realHei;
                 iPoint8 = new h2d.col.IPoint();
                 var owner18393 = side10.pivot;
                 if (!owner18393.isUndefined && !owner18393.usingFactor) {
@@ -1824,10 +1812,8 @@ class Door extends en.Interactive {
                     }
                 }
             } else {
-                var rawTileWidth8: Float;
-                rawTileWidth8 = side10.rawTile.width;
-                var rawTileHeight8: Float;
-                rawTileHeight8 = side10.rawTile.height;
+                var rawTileWidth8: Float = side10.rawTile.width;
+                var rawTileHeight8: Float = side10.rawTile.height;
                 iPoint8 = new h2d.col.IPoint();
                 var pv23 = side10.pivot;
                 if (!pv23.isUndefined && !pv23.usingFactor) {
@@ -1880,22 +1866,16 @@ class Door extends en.Interactive {
         var c: Int;
         var c2: Int;
         var levelMap2: LevelMap;
-        var flag: Bool;
         var fastSpot: SpotFlags;
         var n: Int;
-        var flag2: Bool;
         var levelMap3: LevelMap;
         var idx: Int;
-        var notClosed: Bool;
         var fastSpot2: SpotFlags;
         var n3: Int;
-        var flag4: Bool;
         var fastSpot3: SpotFlags;
         var n4: Int;
-        var flag5: Bool;
         var levelMap4: LevelMap;
         var idx2: Int;
-        var notClosed2: Bool;
         var fastSpot4: SpotFlags;
         var n6: Int;
         var n7: Int = Std.int(this.hei / 24.0);
@@ -1918,15 +1898,17 @@ class Door extends en.Interactive {
             }
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
+        var flag2: Bool;
         if (this._closed) {
             var levelMap: LevelMap = this._level.map;
             var idx: Int = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap.wid;
+            var flag: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag = false;
             } else {
                 fastSpot = levelMap.fastSpots[idx];
                 var spotK: Int = 19;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             flag2 = !flag;
         } else {
@@ -1935,6 +1917,7 @@ class Door extends en.Interactive {
         if (flag2) {
             this._level.map.addSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
         } else {
+            var notClosed: Bool;
             if (!this._closed) {
                 levelMap3 = this._level.map;
                 idx = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap3.wid;
@@ -1943,7 +1926,7 @@ class Door extends en.Interactive {
                 } else {
                     fastSpot2 = levelMap3.fastSpots[idx];
                     var spotK2: Int = 19;
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { notClosed = true; } else { notClosed = false; }
+                    notClosed = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
             } else {
                 notClosed = false;
@@ -1952,15 +1935,17 @@ class Door extends en.Interactive {
                 this._level.map.removeSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
             }
         }
+        var flag5: Bool;
         if (this._closed) {
             var levelMap: LevelMap = this._level.map;
             var idx: Int = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap.wid;
+            var flag4: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag4 = false;
             } else {
                 fastSpot3 = levelMap.fastSpots[idx];
                 var spotK3: Int = 20;
-                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag4 = true; } else { flag4 = false; }
+                flag4 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
             }
             flag5 = !flag4;
         } else {
@@ -1969,6 +1954,7 @@ class Door extends en.Interactive {
         if (flag5) {
             this._level.map.addSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
         } else {
+            var notClosed2: Bool;
             if (!this._closed) {
                 levelMap4 = this._level.map;
                 idx2 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap4.wid;
@@ -1977,7 +1963,7 @@ class Door extends en.Interactive {
                 } else {
                     fastSpot4 = levelMap4.fastSpots[idx2];
                     var spotK4: Int = 20;
-                    if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { notClosed2 = true; } else { notClosed2 = false; }
+                    notClosed2 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
                 }
             } else {
                 notClosed2 = false;

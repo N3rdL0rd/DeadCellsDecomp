@@ -52,10 +52,9 @@ class BehemothHammer extends tool.Weapon {
                     }
                 }
                 var value2: Float = this.hammerChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
-                var wasDeclaredReady2: Bool;
                 var playWeaponFx: HSprite;
                 if ((value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)) >= 1.0 || this.item.hasAffix("InstantCharge")) {
-                    wasDeclaredReady2 = wasDeclaredReady;
+                    var wasDeclaredReady2: Bool = wasDeclaredReady;
                     if (!wasDeclaredReady2) {
                         if (!this.item.hasAffix("InstantCharge")) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.weapon.hit_crit, 0.3);
@@ -126,8 +125,7 @@ class BehemothHammer extends tool.Weapon {
             throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
         }
         var onExecute: (Void -> Bool) = this.onExecute;
-        var onExecute3: (Void -> Void);
-        onExecute3 = onExecute;
+        var onExecute3: (Void -> Void) = onExecute;
         getCdObject.cb = onExecute3;
     }
 
@@ -315,8 +313,7 @@ class BehemothHammer extends tool.Weapon {
                     break;
                 }
                 var value12: Float = d;
-                var curSkillInf: Data.Weapon_strikeChain;
-                curSkillInf = super.get_curSkillInf();
+                var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                 if (cast(curSkillInf.props.range, Float) < value12) {
                     var rpDelayer = this.owner.delayer;
                     var x = (cx + 0.5) * 24.0;

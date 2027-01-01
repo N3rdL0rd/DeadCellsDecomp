@@ -34,10 +34,8 @@ class Jump extends tool.HeroMainSkill {
                 var levelMap:LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (levelMap != null) {
                     var levelMap2:LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var cx2:Int;
-                    cx2 = hero2.cx;
-                    var belowHeroCy:Int;
-                    belowHeroCy = hero2.cy + 1;
+                    var cx2: Int = hero2.cx;
+                    var belowHeroCy: Int = hero2.cy + 1;
                     var levelMap3:LevelMap;
                     var cx:Int;
                     var cy:Int;
@@ -72,27 +70,22 @@ class Jump extends tool.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var isPressed: Bool;
-        var isPressed2: Bool;
-        var isDown: Bool;
-        var isDown2: Bool;
         if (!super.isEnabled()) {
             return false;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
         var __clAction1: Int = 0;
+        var isPressed2: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
                 var primary: Int = parent2.get_bindings().primary[__clAction1];
                 var isPressed3: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
+                var isPressed: Bool;
                 if (!isPressed3) {
                     var secondary: Int = parent2.get_bindings().secondary[__clAction1];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                        isPressed = false;
-                    } else {
-                        isPressed = hxd.Key.isPressed(secondary);
-                    }
+                    isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                 } else {
                     isPressed = true;
                 }
@@ -108,6 +101,7 @@ class Jump extends tool.HeroMainSkill {
         } else {
             isPressed2 = false;
         }
+        var isDown2: Bool;
         if (!isPressed2) {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var __clAction2: Int = 0;
@@ -116,13 +110,11 @@ class Jump extends tool.HeroMainSkill {
                 if (!parent3.padIsDown(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padC[__clAction2])) {
                     var primary2: Int = parent3.get_bindings().primary[__clAction2];
                     var isDown3: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2));
+                    var isDown: Bool;
                     if (!isDown3) {
                         var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                            isDown = false;
-                        } else {
-                            isDown = hxd.Key.isDown(secondary2);
-                        }
+                        isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                     } else {
                         isDown = true;
                     }
@@ -145,18 +137,18 @@ class Jump extends tool.HeroMainSkill {
     }
 
     public override function onStart(): Void {
-        var flag: Bool;
         var n: Int;
         var heroCd: tool.Cooldown;
         super.onStart();
         var levelMap: LevelMap = this.hero._level.map;
         var cellIdx: Int = this.hero.cx + (this.hero.cy - 3) * levelMap.wid;
+        var flag: Bool;
         if (cellIdx >= levelMap.fastSpots.length) {
             flag = false;
         } else {
             var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
             var spotK: Int = 1;
-            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+            flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
         }
         if (flag) {
             this.hero.exitLadderTop(this.hero.cy - 3);

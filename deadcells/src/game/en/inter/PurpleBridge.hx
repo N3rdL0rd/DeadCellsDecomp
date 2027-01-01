@@ -254,8 +254,7 @@ class PurpleBridge extends en.Interactive {
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_E_front"));
         for (spr in this.mechaSpr) {
             this._level.scroller.addChildAt(spr, Const.DP_FOREGROUND);
-            var sprPivot: SpritePivot;
-            sprPivot = spr.pivot;
+            var sprPivot: SpritePivot = spr.pivot;
             sprPivot.centerFactorX = 0.5;
             sprPivot.centerFactorY = 0.5;
             sprPivot.usingFactor = true;
@@ -288,8 +287,7 @@ class PurpleBridge extends en.Interactive {
             this.chain.tense();
             var flag: Bool;
             if (this.cd.has("chainWobble")) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 var flag2: Bool;
                 if (cd2.has("straighten")) {
                     flag2 = true;
@@ -368,18 +366,15 @@ class PurpleBridge extends en.Interactive {
         this.setBridgeCollisions();
         var i: Int = 1;
         for (spr in this.mechaSpr) {
-            var value: Float;
-            value = 5 + i;
+            var value: Float = 5 + i;
             var value2: Float;
             if (i % 2 == 0) {
                 value2 = -Math.PI / 2.0;
             } else {
                 value2 = Math.PI / 2.0;
             }
-            var rotFactor: Float;
-            rotFactor = value * value2 * (this.isBridgeUp ? -1.0 : 1.0);
-            var tw2: Tweenie;
-            tw2 = this.tw;
+            var rotFactor: Float = value * value2 * (this.isBridgeUp ? -1.0 : 1.0);
+            var tw2: Tweenie = this.tw;
 
             tw2.createMs(spr.rotation, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;

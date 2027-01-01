@@ -74,8 +74,7 @@ class ElevatorDoor extends en.inter.Door {
         } else {
             var flag: Bool;
             if (!this._closed) {
-                var elevator4: en.inter.Elevator;
-                elevator4 = this.elevator;
+                var elevator4: en.inter.Elevator = this.elevator;
                 flag = (elevator4.cy + elevator4.yr) * 24.0 != elevator4.ty || this.cy != this.elevator.cy;
             } else {
                 flag = false;

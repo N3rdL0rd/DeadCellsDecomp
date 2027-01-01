@@ -98,12 +98,9 @@ class FlameThrower extends tool.Weapon {
             }
             var wid: Int = Std.int(((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0);
             for (d in 2...wid) {
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var owner2: en.Hero = this.owner;
+                var owner3: en.Hero = this.owner;
+                var owner4: en.Hero = this.owner;
                 if ((this.owner.sightCheckCase((this.owner.cx + this.owner.dir * d), this.owner.cy, (null : Null<Int>)))) {
                     this.owner._level.addAreaAffectS((this.owner.cx + this.owner.dir * d), this.owner.cy, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), (Const.scaleHeroValueToTier(inf.props.dps, this.owner.getRelevantTierFor(this.item))) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
                 }
@@ -113,13 +110,11 @@ class FlameThrower extends tool.Weapon {
             if (owner9._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner9._team;
+                var team: tool.Team = owner9._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag2: Bool;
                 if (e2.canBeHitBy(this.owner)) {
                     var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
@@ -131,48 +126,32 @@ class FlameThrower extends tool.Weapon {
                                 if (area.relativeTo == null) {
                                     value = area.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = area.relativeTo;
-                                    var cx2: Int;
-                                    cx2 = relativeTo3.cx;
-                                    var xr2: Float;
-                                    xr2 = relativeTo3.xr;
-                                    var relativeTo2: Entity;
-                                    relativeTo2 = area.relativeTo;
+                                    var relativeTo3: Entity = area.relativeTo;
+                                    var cx2: Int = relativeTo3.cx;
+                                    var xr2: Float = relativeTo3.xr;
+                                    var relativeTo2: Entity = area.relativeTo;
                                     value = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + area.x * area.relativeTo.dir;
                                 }
-                                var e1Cx: Int;
-                                e1Cx = e2.cx;
-                                var e1Xr: Float;
-                                e1Xr = e2.xr;
-                                var e1Radius: Float;
-                                e1Radius = e2.radius;
-                                var widPx2: Float;
-                                widPx2 = area.widPx;
+                                var e1Cx: Int = e2.cx;
+                                var e1Xr: Float = e2.xr;
+                                var e1Radius: Float = e2.radius;
+                                var widPx2: Float = area.widPx;
                                 var flag4: Bool;
                                 if (value >= (((e2.cx + e2.xr) * 24.0) - e2.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (area.relativeTo == null) {
                                         value2 = area.x;
                                     } else {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = area.relativeTo;
-                                        var cx4: Int;
-                                        cx4 = relativeTo4.cx;
-                                        var xr3: Float;
-                                        xr3 = relativeTo4.xr;
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = area.relativeTo;
+                                        var relativeTo4: Entity = area.relativeTo;
+                                        var cx4: Int = relativeTo4.cx;
+                                        var xr3: Float = relativeTo4.xr;
+                                        var relativeTo5: Entity = area.relativeTo;
                                         value2 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + area.x * area.relativeTo.dir;
                                     }
-                                    var e1Cx3: Int;
-                                    e1Cx3 = e2.cx;
-                                    var e1Xr2: Float;
-                                    e1Xr2 = e2.xr;
-                                    var e1Radius2: Float;
-                                    e1Radius2 = e2.radius;
-                                    var widPx3: Float;
-                                    widPx3 = area.widPx;
+                                    var e1Cx3: Int = e2.cx;
+                                    var e1Xr2: Float = e2.xr;
+                                    var e1Radius2: Float = e2.radius;
+                                    var widPx3: Float = area.widPx;
                                     flag4 = value2 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag4 = false;
@@ -183,40 +162,26 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value3 = area.y;
                                     } else {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = area.relativeTo;
+                                        var relativeTo6: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo7: Entity;
-                                            relativeTo7 = area.relativeTo;
-                                            var cy2: Int;
-                                            cy2 = relativeTo7.cy;
-                                            var yr2: Float;
-                                            yr2 = relativeTo7.yr;
-                                            var relativeTo8: Entity;
-                                            relativeTo8 = area.relativeTo;
+                                            var relativeTo7: Entity = area.relativeTo;
+                                            var cy2: Int = relativeTo7.cy;
+                                            var yr2: Float = relativeTo7.yr;
+                                            var relativeTo8: Entity = area.relativeTo;
                                             value3 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo9: Entity;
-                                            relativeTo9 = area.relativeTo;
-                                            var cy4: Int;
-                                            cy4 = relativeTo9.cy;
-                                            var yr3: Float;
-                                            yr3 = relativeTo9.yr;
-                                            var hei2: Float;
-                                            hei2 = relativeTo9.hei;
+                                            var relativeTo9: Entity = area.relativeTo;
+                                            var cy4: Int = relativeTo9.cy;
+                                            var yr3: Float = relativeTo9.yr;
+                                            var hei2: Float = relativeTo9.hei;
                                             value3 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy: Int;
-                                    e1Cy = e2.cy;
-                                    var e1Yr: Float;
-                                    e1Yr = e2.yr;
-                                    var e1Hei: Float;
-                                    e1Hei = e2.hei;
-                                    var e1Hei2: Float;
-                                    e1Hei2 = e2.hei;
-                                    var widPx4: Float;
-                                    widPx4 = area.widPx;
+                                    var e1Cy: Int = e2.cy;
+                                    var e1Yr: Float = e2.yr;
+                                    var e1Hei: Float = e2.hei;
+                                    var e1Hei2: Float = e2.hei;
+                                    var widPx4: Float = area.widPx;
                                     flag5 = value3 >= ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) - e2.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag5 = false;
@@ -226,50 +191,31 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value4 = area.y;
                                     } else {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = area.relativeTo;
+                                        var relativeTo10: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo11: Entity;
-                                            relativeTo11 = area.relativeTo;
-                                            var cy6: Int;
-                                            cy6 = relativeTo11.cy;
-                                            var yr4: Float;
-                                            yr4 = relativeTo11.yr;
-                                            var relativeTo12: Entity;
-                                            relativeTo12 = area.relativeTo;
+                                            var relativeTo11: Entity = area.relativeTo;
+                                            var cy6: Int = relativeTo11.cy;
+                                            var yr4: Float = relativeTo11.yr;
+                                            var relativeTo12: Entity = area.relativeTo;
                                             value4 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo13: Entity;
-                                            relativeTo13 = area.relativeTo;
-                                            var cy8: Int;
-                                            cy8 = relativeTo13.cy;
-                                            var yr5: Float;
-                                            yr5 = relativeTo13.yr;
-                                            var relativeToY: Float;
-                                            relativeToY = (relativeTo13.cy + relativeTo13.yr) * 24.0;
-                                            var hei3: Float;
-                                            hei3 = relativeTo13.hei;
+                                            var relativeTo13: Entity = area.relativeTo;
+                                            var cy8: Int = relativeTo13.cy;
+                                            var yr5: Float = relativeTo13.yr;
+                                            var relativeToY: Float = (relativeTo13.cy + relativeTo13.yr) * 24.0;
+                                            var hei3: Float = relativeTo13.hei;
                                             value4 = relativeToY - relativeTo13.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy3: Int;
-                                    e1Cy3 = e2.cy;
-                                    var e1Cy4: Float;
-                                    e1Cy4 = e2.cy;
-                                    var e1Yr2: Float;
-                                    e1Yr2 = e2.yr;
-                                    var value6: Float;
-                                    value6 = (e1Cy4 + e2.yr) * 24.0;
-                                    var e1Hei3: Float;
-                                    e1Hei3 = e2.hei;
-                                    var value7: Float;
-                                    value7 = value6 - e2.hei * 0.5;
-                                    var e1Hei4: Float;
-                                    e1Hei4 = e2.hei;
-                                    var value8: Float;
-                                    value8 = value7 + e2.hei * 0.5;
-                                    var widPx5: Float;
-                                    widPx5 = area.widPx;
+                                    var e1Cy3: Int = e2.cy;
+                                    var e1Cy4: Float = e2.cy;
+                                    var e1Yr2: Float = e2.yr;
+                                    var value6: Float = (e1Cy4 + e2.yr) * 24.0;
+                                    var e1Hei3: Float = e2.hei;
+                                    var value7: Float = value6 - e2.hei * 0.5;
+                                    var e1Hei4: Float = e2.hei;
+                                    var value8: Float = value7 + e2.hei * 0.5;
+                                    var widPx5: Float = area.widPx;
                                     flag3 = value4 < value8 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
@@ -279,68 +225,42 @@ class FlameThrower extends tool.Weapon {
                                 if (area.relativeTo == null) {
                                     value9 = area.x;
                                 } else {
-                                    var relativeTo14: Entity;
-                                    relativeTo14 = area.relativeTo;
-                                    var cx6: Int;
-                                    cx6 = relativeTo14.cx;
-                                    var cx7: Float;
-                                    cx7 = relativeTo14.cx;
-                                    var xr4: Float;
-                                    xr4 = relativeTo14.xr;
-                                    var value10: Float;
-                                    value10 = (cx7 + relativeTo14.xr) * 24.0;
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = area.relativeTo;
+                                    var relativeTo14: Entity = area.relativeTo;
+                                    var cx6: Int = relativeTo14.cx;
+                                    var cx7: Float = relativeTo14.cx;
+                                    var xr4: Float = relativeTo14.xr;
+                                    var value10: Float = (cx7 + relativeTo14.xr) * 24.0;
+                                    var relativeTo15: Entity = area.relativeTo;
                                     value9 = value10 + area.x * area.relativeTo.dir;
                                 }
-                                var e1Cx5: Int;
-                                e1Cx5 = e2.cx;
-                                var e1Cx6: Float;
-                                e1Cx6 = e2.cx;
-                                var e1Xr3: Float;
-                                e1Xr3 = e2.xr;
-                                var value11: Float;
-                                value11 = (e1Cx6 + e2.xr) * 24.0;
-                                var e1Radius3: Float;
-                                e1Radius3 = e2.radius;
-                                var diff: Float;
-                                diff = value11 - e2.radius;
-                                var widPx6: Float;
-                                widPx6 = area.widPx;
+                                var e1Cx5: Int = e2.cx;
+                                var e1Cx6: Float = e2.cx;
+                                var e1Xr3: Float = e2.xr;
+                                var value11: Float = (e1Cx6 + e2.xr) * 24.0;
+                                var e1Radius3: Float = e2.radius;
+                                var diff: Float = value11 - e2.radius;
+                                var widPx6: Float = area.widPx;
                                 var flag6: Bool;
                                 if (value9 >= diff - area.widPx * 0.5) {
                                     var value13: Float;
                                     if (area.relativeTo == null) {
                                         value13 = area.x;
                                     } else {
-                                        var relativeTo16: Entity;
-                                        relativeTo16 = area.relativeTo;
-                                        var cx8: Int;
-                                        cx8 = relativeTo16.cx;
-                                        var cx9: Float;
-                                        cx9 = relativeTo16.cx;
-                                        var xr5: Float;
-                                        xr5 = relativeTo16.xr;
-                                        var value14: Float;
-                                        value14 = (cx9 + relativeTo16.xr) * 24.0;
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = area.relativeTo;
+                                        var relativeTo16: Entity = area.relativeTo;
+                                        var cx8: Int = relativeTo16.cx;
+                                        var cx9: Float = relativeTo16.cx;
+                                        var xr5: Float = relativeTo16.xr;
+                                        var value14: Float = (cx9 + relativeTo16.xr) * 24.0;
+                                        var relativeTo17: Entity = area.relativeTo;
                                         value13 = value14 + area.x * area.relativeTo.dir;
                                     }
-                                    var e1Cx7: Int;
-                                    e1Cx7 = e2.cx;
-                                    var e1Cx8: Float;
-                                    e1Cx8 = e2.cx;
-                                    var e1Xr4: Float;
-                                    e1Xr4 = e2.xr;
-                                    var value15: Float;
-                                    value15 = (e1Cx8 + e2.xr) * 24.0;
-                                    var e1Radius4: Float;
-                                    e1Radius4 = e2.radius;
-                                    var value16: Float;
-                                    value16 = value15 + e2.radius;
-                                    var widPx7: Float;
-                                    widPx7 = area.widPx;
+                                    var e1Cx7: Int = e2.cx;
+                                    var e1Cx8: Float = e2.cx;
+                                    var e1Xr4: Float = e2.xr;
+                                    var value15: Float = (e1Cx8 + e2.xr) * 24.0;
+                                    var e1Radius4: Float = e2.radius;
+                                    var value16: Float = value15 + e2.radius;
+                                    var widPx7: Float = area.widPx;
                                     flag6 = value13 < value16 + area.widPx * 0.5;
                                 } else {
                                     flag6 = false;
@@ -351,56 +271,34 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value17 = area.y;
                                     } else {
-                                        var relativeTo18: Entity;
-                                        relativeTo18 = area.relativeTo;
+                                        var relativeTo18: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity;
-                                            relativeTo19 = area.relativeTo;
-                                            var cy10: Int;
-                                            cy10 = relativeTo19.cy;
-                                            var cy11: Float;
-                                            cy11 = relativeTo19.cy;
-                                            var yr6: Float;
-                                            yr6 = relativeTo19.yr;
-                                            var value18: Float;
-                                            value18 = (cy11 + relativeTo19.yr) * 24.0;
-                                            var relativeTo20: Entity;
-                                            relativeTo20 = area.relativeTo;
+                                            var relativeTo19: Entity = area.relativeTo;
+                                            var cy10: Int = relativeTo19.cy;
+                                            var cy11: Float = relativeTo19.cy;
+                                            var yr6: Float = relativeTo19.yr;
+                                            var value18: Float = (cy11 + relativeTo19.yr) * 24.0;
+                                            var relativeTo20: Entity = area.relativeTo;
                                             value17 = value18 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo21: Entity;
-                                            relativeTo21 = area.relativeTo;
-                                            var cy12: Int;
-                                            cy12 = relativeTo21.cy;
-                                            var cy13: Float;
-                                            cy13 = relativeTo21.cy;
-                                            var yr7: Float;
-                                            yr7 = relativeTo21.yr;
-                                            var value19: Float;
-                                            value19 = (cy13 + relativeTo21.yr) * 24.0;
-                                            var hei4: Float;
-                                            hei4 = relativeTo21.hei;
+                                            var relativeTo21: Entity = area.relativeTo;
+                                            var cy12: Int = relativeTo21.cy;
+                                            var cy13: Float = relativeTo21.cy;
+                                            var yr7: Float = relativeTo21.yr;
+                                            var value19: Float = (cy13 + relativeTo21.yr) * 24.0;
+                                            var hei4: Float = relativeTo21.hei;
                                             value17 = value19 - relativeTo21.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy5: Int;
-                                    e1Cy5 = e2.cy;
-                                    var e1Cy6: Float;
-                                    e1Cy6 = e2.cy;
-                                    var e1Yr3: Float;
-                                    e1Yr3 = e2.yr;
-                                    var value20: Float;
-                                    value20 = (e1Cy6 + e2.yr) * 24.0;
-                                    var e1Hei5: Float;
-                                    e1Hei5 = e2.hei;
-                                    var value21: Float;
-                                    value21 = value20 - e2.hei * 0.5;
-                                    var e1Hei6: Float;
-                                    e1Hei6 = e2.hei;
-                                    var value22: Float;
-                                    value22 = value21 - e2.hei * 0.5;
-                                    var heiPx2: Float;
-                                    heiPx2 = area.heiPx;
+                                    var e1Cy5: Int = e2.cy;
+                                    var e1Cy6: Float = e2.cy;
+                                    var e1Yr3: Float = e2.yr;
+                                    var value20: Float = (e1Cy6 + e2.yr) * 24.0;
+                                    var e1Hei5: Float = e2.hei;
+                                    var value21: Float = value20 - e2.hei * 0.5;
+                                    var e1Hei6: Float = e2.hei;
+                                    var value22: Float = value21 - e2.hei * 0.5;
+                                    var heiPx2: Float = area.heiPx;
                                     flag7 = value17 >= value22 - area.heiPx * 0.5;
                                 } else {
                                     flag7 = false;
@@ -410,56 +308,34 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value23 = area.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = area.relativeTo;
+                                        var relativeTo22: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo23: Entity;
-                                            relativeTo23 = area.relativeTo;
-                                            var cy14: Int;
-                                            cy14 = relativeTo23.cy;
-                                            var cy15: Float;
-                                            cy15 = relativeTo23.cy;
-                                            var yr8: Float;
-                                            yr8 = relativeTo23.yr;
-                                            var value24: Float;
-                                            value24 = (cy15 + relativeTo23.yr) * 24.0;
-                                            var relativeTo24: Entity;
-                                            relativeTo24 = area.relativeTo;
+                                            var relativeTo23: Entity = area.relativeTo;
+                                            var cy14: Int = relativeTo23.cy;
+                                            var cy15: Float = relativeTo23.cy;
+                                            var yr8: Float = relativeTo23.yr;
+                                            var value24: Float = (cy15 + relativeTo23.yr) * 24.0;
+                                            var relativeTo24: Entity = area.relativeTo;
                                             value23 = value24 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo25: Entity;
-                                            relativeTo25 = area.relativeTo;
-                                            var cy16: Int;
-                                            cy16 = relativeTo25.cy;
-                                            var cy17: Float;
-                                            cy17 = relativeTo25.cy;
-                                            var yr9: Float;
-                                            yr9 = relativeTo25.yr;
-                                            var value25: Float;
-                                            value25 = (cy17 + relativeTo25.yr) * 24.0;
-                                            var hei5: Float;
-                                            hei5 = relativeTo25.hei;
+                                            var relativeTo25: Entity = area.relativeTo;
+                                            var cy16: Int = relativeTo25.cy;
+                                            var cy17: Float = relativeTo25.cy;
+                                            var yr9: Float = relativeTo25.yr;
+                                            var value25: Float = (cy17 + relativeTo25.yr) * 24.0;
+                                            var hei5: Float = relativeTo25.hei;
                                             value23 = value25 - relativeTo25.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy7: Int;
-                                    e1Cy7 = e2.cy;
-                                    var e1Cy8: Float;
-                                    e1Cy8 = e2.cy;
-                                    var e1Yr4: Float;
-                                    e1Yr4 = e2.yr;
-                                    var value26: Float;
-                                    value26 = (e1Cy8 + e2.yr) * 24.0;
-                                    var e1Hei7: Float;
-                                    e1Hei7 = e2.hei;
-                                    var value27: Float;
-                                    value27 = value26 - e2.hei * 0.5;
-                                    var e1Hei8: Float;
-                                    e1Hei8 = e2.hei;
-                                    var value28: Float;
-                                    value28 = value27 + e2.hei * 0.5;
-                                    var heiPx3: Float;
-                                    heiPx3 = area.heiPx;
+                                    var e1Cy7: Int = e2.cy;
+                                    var e1Cy8: Float = e2.cy;
+                                    var e1Yr4: Float = e2.yr;
+                                    var value26: Float = (e1Cy8 + e2.yr) * 24.0;
+                                    var e1Hei7: Float = e2.hei;
+                                    var value27: Float = value26 - e2.hei * 0.5;
+                                    var e1Hei8: Float = e2.hei;
+                                    var value28: Float = value27 + e2.hei * 0.5;
+                                    var heiPx3: Float = area.heiPx;
                                     flag3 = value23 < value28 + area.heiPx * 0.5;
                                 } else {
                                     flag3 = false;
@@ -471,158 +347,96 @@ class FlameThrower extends tool.Weapon {
                                 if (area.relativeTo == null) {
                                     value29 = area.x;
                                 } else {
-                                    var relativeTo26: Entity;
-                                    relativeTo26 = area.relativeTo;
-                                    var cx10: Int;
-                                    cx10 = relativeTo26.cx;
-                                    var cx11: Float;
-                                    cx11 = relativeTo26.cx;
-                                    var xr6: Float;
-                                    xr6 = relativeTo26.xr;
-                                    var value30: Float;
-                                    value30 = cx11 + relativeTo26.xr;
-                                    var relativeTo27: Entity;
-                                    relativeTo27 = area.relativeTo;
+                                    var relativeTo26: Entity = area.relativeTo;
+                                    var cx10: Int = relativeTo26.cx;
+                                    var cx11: Float = relativeTo26.cx;
+                                    var xr6: Float = relativeTo26.xr;
+                                    var value30: Float = cx11 + relativeTo26.xr;
+                                    var relativeTo27: Entity = area.relativeTo;
                                     value29 = value30 * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var value31: Float;
                                 if (area.relativeTo == null) {
                                     value31 = area.y;
                                 } else {
-                                    var relativeTo28: Entity;
-                                    relativeTo28 = area.relativeTo;
+                                    var relativeTo28: Entity = area.relativeTo;
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var relativeTo29: Entity;
-                                        relativeTo29 = area.relativeTo;
-                                        var cy18: Int;
-                                        cy18 = relativeTo29.cy;
-                                        var cy19: Float;
-                                        cy19 = relativeTo29.cy;
-                                        var yr10: Float;
-                                        yr10 = relativeTo29.yr;
-                                        var value32: Float;
-                                        value32 = cy19 + relativeTo29.yr;
-                                        var relativeTo30: Entity;
-                                        relativeTo30 = area.relativeTo;
+                                        var relativeTo29: Entity = area.relativeTo;
+                                        var cy18: Int = relativeTo29.cy;
+                                        var cy19: Float = relativeTo29.cy;
+                                        var yr10: Float = relativeTo29.yr;
+                                        var value32: Float = cy19 + relativeTo29.yr;
+                                        var relativeTo30: Entity = area.relativeTo;
                                         value31 = value32 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo31: Entity;
-                                        relativeTo31 = area.relativeTo;
-                                        var cy20: Int;
-                                        cy20 = relativeTo31.cy;
-                                        var cy21: Float;
-                                        cy21 = relativeTo31.cy;
-                                        var yr11: Float;
-                                        yr11 = relativeTo31.yr;
-                                        var value33: Float;
-                                        value33 = cy21 + relativeTo31.yr;
-                                        var hei6: Float;
-                                        hei6 = relativeTo31.hei;
+                                        var relativeTo31: Entity = area.relativeTo;
+                                        var cy20: Int = relativeTo31.cy;
+                                        var cy21: Float = relativeTo31.cy;
+                                        var yr11: Float = relativeTo31.yr;
+                                        var value33: Float = cy21 + relativeTo31.yr;
+                                        var hei6: Float = relativeTo31.hei;
                                         value31 = value33 * 24.0 - relativeTo31.hei * 0.5 + area.y;
                                     }
                                 }
-                                var e1Cx9: Int;
-                                e1Cx9 = e2.cx;
-                                var e1Cx10: Float;
-                                e1Cx10 = e2.cx;
-                                var e1Xr5: Float;
-                                e1Xr5 = e2.xr;
-                                var value34: Float;
-                                value34 = (e1Cx10 + e2.xr) * 24.0;
-                                var e1Cy9: Int;
-                                e1Cy9 = e2.cy;
-                                var e1Cy10: Float;
-                                e1Cy10 = e2.cy;
-                                var e1Yr5: Float;
-                                e1Yr5 = e2.yr;
-                                var value35: Float;
-                                value35 = (e1Cy10 + e2.yr) * 24.0;
-                                var e1Hei9: Float;
-                                e1Hei9 = e2.hei;
-                                var value36: Float;
-                                value36 = value35 - e2.hei * 0.5;
-                                var widPx8: Float;
-                                widPx8 = area.widPx;
-                                var value37: Float;
-                                value37 = area.widPx / 24.0 * 24.0 * 0.5;
-                                var e1Radius5: Float;
-                                e1Radius5 = e2.radius;
-                                var value38: Float;
-                                value38 = value37 + e2.radius;
-                                var widPx9: Float;
-                                widPx9 = area.widPx;
-                                var wid: Float;
-                                wid = area.widPx / 24.0;
-                                var e1Radius6: Float;
-                                e1Radius6 = e2.radius;
+                                var e1Cx9: Int = e2.cx;
+                                var e1Cx10: Float = e2.cx;
+                                var e1Xr5: Float = e2.xr;
+                                var value34: Float = (e1Cx10 + e2.xr) * 24.0;
+                                var e1Cy9: Int = e2.cy;
+                                var e1Cy10: Float = e2.cy;
+                                var e1Yr5: Float = e2.yr;
+                                var value35: Float = (e1Cy10 + e2.yr) * 24.0;
+                                var e1Hei9: Float = e2.hei;
+                                var value36: Float = value35 - e2.hei * 0.5;
+                                var widPx8: Float = area.widPx;
+                                var value37: Float = area.widPx / 24.0 * 24.0 * 0.5;
+                                var e1Radius5: Float = e2.radius;
+                                var value38: Float = value37 + e2.radius;
+                                var widPx9: Float = area.widPx;
+                                var wid: Float = area.widPx / 24.0;
+                                var e1Radius6: Float = e2.radius;
                                 flag3 = (value29 - value34) * (value29 - value34) + (value31 - value36) * (value31 - value36) <= value38 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value40: Float;
                                 if (area.relativeTo == null) {
                                     value40 = area.x;
                                 } else {
-                                    var relativeTo32: Entity;
-                                    relativeTo32 = area.relativeTo;
-                                    var cx12: Int;
-                                    cx12 = relativeTo32.cx;
-                                    var cx13: Float;
-                                    cx13 = relativeTo32.cx;
-                                    var xr7: Float;
-                                    xr7 = relativeTo32.xr;
-                                    var value41: Float;
-                                    value41 = cx13 + relativeTo32.xr;
-                                    var relativeTo33: Entity;
-                                    relativeTo33 = area.relativeTo;
+                                    var relativeTo32: Entity = area.relativeTo;
+                                    var cx12: Int = relativeTo32.cx;
+                                    var cx13: Float = relativeTo32.cx;
+                                    var xr7: Float = relativeTo32.xr;
+                                    var value41: Float = cx13 + relativeTo32.xr;
+                                    var relativeTo33: Entity = area.relativeTo;
                                     value40 = value41 * 24.0 + area.x * area.relativeTo.dir;
                                 }
-                                var e1Cx11: Int;
-                                e1Cx11 = e2.cx;
-                                var e1Cx12: Float;
-                                e1Cx12 = e2.cx;
-                                var e1Xr6: Float;
-                                e1Xr6 = e2.xr;
-                                var value42: Float;
-                                value42 = (e1Cx12 + e2.xr) * 24.0;
-                                var widPx10: Float;
-                                widPx10 = area.widPx;
-                                var value43: Float;
-                                value43 = value40 - area.widPx * 0.5;
-                                var e1Radius7: Float;
-                                e1Radius7 = e2.radius;
+                                var e1Cx11: Int = e2.cx;
+                                var e1Cx12: Float = e2.cx;
+                                var e1Xr6: Float = e2.xr;
+                                var value42: Float = (e1Cx12 + e2.xr) * 24.0;
+                                var widPx10: Float = area.widPx;
+                                var value43: Float = value40 - area.widPx * 0.5;
+                                var e1Radius7: Float = e2.radius;
                                 var flag8: Bool;
                                 if (value42 >= value43 - e2.radius * 0.75) {
                                     var value44: Float;
                                     if (area.relativeTo == null) {
                                         value44 = area.x;
                                     } else {
-                                        var relativeTo34: Entity;
-                                        relativeTo34 = area.relativeTo;
-                                        var cx14: Int;
-                                        cx14 = relativeTo34.cx;
-                                        var cx15: Float;
-                                        cx15 = relativeTo34.cx;
-                                        var xr8: Float;
-                                        xr8 = relativeTo34.xr;
-                                        var value45: Float;
-                                        value45 = cx15 + relativeTo34.xr;
-                                        var relativeTo35: Entity;
-                                        relativeTo35 = area.relativeTo;
+                                        var relativeTo34: Entity = area.relativeTo;
+                                        var cx14: Int = relativeTo34.cx;
+                                        var cx15: Float = relativeTo34.cx;
+                                        var xr8: Float = relativeTo34.xr;
+                                        var value45: Float = cx15 + relativeTo34.xr;
+                                        var relativeTo35: Entity = area.relativeTo;
                                         value44 = value45 * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    var e1Cx13: Int;
-                                    e1Cx13 = e2.cx;
-                                    var e1Cx14: Float;
-                                    e1Cx14 = e2.cx;
-                                    var e1Xr7: Float;
-                                    e1Xr7 = e2.xr;
-                                    var value46: Float;
-                                    value46 = e1Cx14 + e2.xr;
-                                    var widPx11: Float;
-                                    widPx11 = area.widPx;
-                                    var value47: Float;
-                                    value47 = value44 + area.widPx * 0.5;
-                                    var e1Radius8: Float;
-                                    e1Radius8 = e2.radius;
+                                    var e1Cx13: Int = e2.cx;
+                                    var e1Cx14: Float = e2.cx;
+                                    var e1Xr7: Float = e2.xr;
+                                    var value46: Float = e1Cx14 + e2.xr;
+                                    var widPx11: Float = area.widPx;
+                                    var value47: Float = value44 + area.widPx * 0.5;
+                                    var e1Radius8: Float = e2.radius;
                                     flag8 = value46 * 24.0 < value47 + e2.radius * 0.75;
                                 } else {
                                     flag8 = false;
@@ -633,56 +447,34 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value48 = area.y;
                                     } else {
-                                        var relativeTo36: Entity;
-                                        relativeTo36 = area.relativeTo;
+                                        var relativeTo36: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo37: Entity;
-                                            relativeTo37 = area.relativeTo;
-                                            var cy22: Int;
-                                            cy22 = relativeTo37.cy;
-                                            var cy23: Float;
-                                            cy23 = relativeTo37.cy;
-                                            var yr12: Float;
-                                            yr12 = relativeTo37.yr;
-                                            var value49: Float;
-                                            value49 = cy23 + relativeTo37.yr;
-                                            var relativeTo38: Entity;
-                                            relativeTo38 = area.relativeTo;
+                                            var relativeTo37: Entity = area.relativeTo;
+                                            var cy22: Int = relativeTo37.cy;
+                                            var cy23: Float = relativeTo37.cy;
+                                            var yr12: Float = relativeTo37.yr;
+                                            var value49: Float = cy23 + relativeTo37.yr;
+                                            var relativeTo38: Entity = area.relativeTo;
                                             value48 = value49 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo39: Entity;
-                                            relativeTo39 = area.relativeTo;
-                                            var cy24: Int;
-                                            cy24 = relativeTo39.cy;
-                                            var cy25: Float;
-                                            cy25 = relativeTo39.cy;
-                                            var yr13: Float;
-                                            yr13 = relativeTo39.yr;
-                                            var value50: Float;
-                                            value50 = cy25 + relativeTo39.yr;
-                                            var hei7: Float;
-                                            hei7 = relativeTo39.hei;
+                                            var relativeTo39: Entity = area.relativeTo;
+                                            var cy24: Int = relativeTo39.cy;
+                                            var cy25: Float = relativeTo39.cy;
+                                            var yr13: Float = relativeTo39.yr;
+                                            var value50: Float = cy25 + relativeTo39.yr;
+                                            var hei7: Float = relativeTo39.hei;
                                             value48 = value50 * 24.0 - relativeTo39.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy11: Int;
-                                    e1Cy11 = e2.cy;
-                                    var e1Cy12: Float;
-                                    e1Cy12 = e2.cy;
-                                    var e1Yr6: Float;
-                                    e1Yr6 = e2.yr;
-                                    var value51: Float;
-                                    value51 = (e1Cy12 + e2.yr) * 24.0;
-                                    var e1Hei10: Float;
-                                    e1Hei10 = e2.hei;
-                                    var value52: Float;
-                                    value52 = value51 - e2.hei * 0.5;
-                                    var heiPx4: Float;
-                                    heiPx4 = area.heiPx;
-                                    var value53: Float;
-                                    value53 = value48 - area.heiPx * 0.5;
-                                    var e1Radius9: Float;
-                                    e1Radius9 = e2.radius;
+                                    var e1Cy11: Int = e2.cy;
+                                    var e1Cy12: Float = e2.cy;
+                                    var e1Yr6: Float = e2.yr;
+                                    var value51: Float = (e1Cy12 + e2.yr) * 24.0;
+                                    var e1Hei10: Float = e2.hei;
+                                    var value52: Float = value51 - e2.hei * 0.5;
+                                    var heiPx4: Float = area.heiPx;
+                                    var value53: Float = value48 - area.heiPx * 0.5;
+                                    var e1Radius9: Float = e2.radius;
                                     flag9 = value52 >= value53 - e2.radius * 0.75;
                                 } else {
                                     flag9 = false;
@@ -692,56 +484,34 @@ class FlameThrower extends tool.Weapon {
                                     if (area.relativeTo == null) {
                                         value54 = area.y;
                                     } else {
-                                        var relativeTo40: Entity;
-                                        relativeTo40 = area.relativeTo;
+                                        var relativeTo40: Entity = area.relativeTo;
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var relativeTo41: Entity;
-                                            relativeTo41 = area.relativeTo;
-                                            var cy26: Int;
-                                            cy26 = relativeTo41.cy;
-                                            var cy27: Float;
-                                            cy27 = relativeTo41.cy;
-                                            var yr14: Float;
-                                            yr14 = relativeTo41.yr;
-                                            var value55: Float;
-                                            value55 = cy27 + relativeTo41.yr;
-                                            var relativeTo42: Entity;
-                                            relativeTo42 = area.relativeTo;
+                                            var relativeTo41: Entity = area.relativeTo;
+                                            var cy26: Int = relativeTo41.cy;
+                                            var cy27: Float = relativeTo41.cy;
+                                            var yr14: Float = relativeTo41.yr;
+                                            var value55: Float = cy27 + relativeTo41.yr;
+                                            var relativeTo42: Entity = area.relativeTo;
                                             value54 = value55 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo43: Entity;
-                                            relativeTo43 = area.relativeTo;
-                                            var cy28: Int;
-                                            cy28 = relativeTo43.cy;
-                                            var cy29: Float;
-                                            cy29 = relativeTo43.cy;
-                                            var yr15: Float;
-                                            yr15 = relativeTo43.yr;
-                                            var value56: Float;
-                                            value56 = cy29 + relativeTo43.yr;
-                                            var hei8: Float;
-                                            hei8 = relativeTo43.hei;
+                                            var relativeTo43: Entity = area.relativeTo;
+                                            var cy28: Int = relativeTo43.cy;
+                                            var cy29: Float = relativeTo43.cy;
+                                            var yr15: Float = relativeTo43.yr;
+                                            var value56: Float = cy29 + relativeTo43.yr;
+                                            var hei8: Float = relativeTo43.hei;
                                             value54 = value56 * 24.0 - relativeTo43.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var e1Cy13: Int;
-                                    e1Cy13 = e2.cy;
-                                    var e1Cy14: Float;
-                                    e1Cy14 = e2.cy;
-                                    var e1Yr7: Float;
-                                    e1Yr7 = e2.yr;
-                                    var value57: Float;
-                                    value57 = (e1Cy14 + e2.yr) * 24.0;
-                                    var e1Hei11: Float;
-                                    e1Hei11 = e2.hei;
-                                    var value58: Float;
-                                    value58 = value57 - e2.hei * 0.5;
-                                    var heiPx5: Float;
-                                    heiPx5 = area.heiPx;
-                                    var value59: Float;
-                                    value59 = value54 + area.heiPx * 0.5;
-                                    var e1Radius10: Float;
-                                    e1Radius10 = e2.radius;
+                                    var e1Cy13: Int = e2.cy;
+                                    var e1Cy14: Float = e2.cy;
+                                    var e1Yr7: Float = e2.yr;
+                                    var value57: Float = (e1Cy14 + e2.yr) * 24.0;
+                                    var e1Hei11: Float = e2.hei;
+                                    var value58: Float = value57 - e2.hei * 0.5;
+                                    var heiPx5: Float = area.heiPx;
+                                    var value59: Float = value54 + area.heiPx * 0.5;
+                                    var e1Radius10: Float = e2.radius;
                                     flag3 = value58 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag3 = false;
@@ -757,22 +527,17 @@ class FlameThrower extends tool.Weapon {
                 }
                 var flag13: Bool;
                 if (!flag2) {
-                    var owner11: en.Hero;
-                    owner11 = this.owner;
-                    var is2: Bool;
-                    is2 = Std.is(e2, en.inter.Door);
+                    var owner11: en.Hero = this.owner;
+                    var is2: Bool = Std.is(e2, en.inter.Door);
                     var flag14: Bool;
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag14 = false;
                     } else {
                         var levelMap: LevelMap = (owner11._level == null ? null : owner11._level.map);
-                        var e1Cx15: Int;
-                        e1Cx15 = e2.cx;
-                        var e1Cy15: Int;
-                        e1Cy15 = e2.cy;
+                        var e1Cx15: Int = e2.cx;
+                        var e1Cy15: Int = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
-                            var wid4: Int;
-                            wid4 = levelMap.wid;
+                            var wid4: Int = levelMap.wid;
                             flag14 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                         } else {
                             flag14 = true;
@@ -780,63 +545,36 @@ class FlameThrower extends tool.Weapon {
                     }
                     var flag15: Bool;
                     if (flag14) {
-                        var e1Cx16: Int;
-                        e1Cx16 = e2.cx;
-                        var leftECx: Int;
-                        leftECx = e2.cx - 1;
-                        var e1Cy16: Int;
-                        e1Cy16 = e2.cy;
+                        var e1Cx16: Int = e2.cx;
+                        var leftECx: Int = e2.cx - 1;
+                        var e1Cy16: Int = e2.cy;
                         flag15 = owner11.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner11.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
-                        var cx16: Int;
-                        cx16 = owner11.cx;
-                        var cx17: Float;
-                        cx17 = owner11.cx;
-                        var xr9: Float;
-                        xr9 = owner11.xr;
-                        var cx: Int;
-                        cx = Std.int((cx17 + owner11.xr) * 24.0 / 24.0);
-                        var cy30: Int;
-                        cy30 = owner11.cy;
-                        var cy31: Float;
-                        cy31 = owner11.cy;
-                        var yr16: Float;
-                        yr16 = owner11.yr;
-                        var value60: Float;
-                        value60 = (cy31 + owner11.yr) * 24.0;
-                        var hei9: Float;
-                        hei9 = owner11.hei;
-                        var n7: Int;
-                        n7 = Std.int((value60 - owner11.hei * 0.5) / 24.0);
-                        var e1Cx17: Int;
-                        e1Cx17 = e2.cx;
-                        var e1Cx18: Float;
-                        e1Cx18 = e2.cx;
-                        var e1Xr8: Float;
-                        e1Xr8 = e2.xr;
-                        var cx2: Int;
-                        cx2 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
-                        var e1Cy17: Int;
-                        e1Cy17 = e2.cy;
-                        var e1Cy18: Float;
-                        e1Cy18 = e2.cy;
-                        var e1Yr8: Float;
-                        e1Yr8 = e2.yr;
-                        var value61: Float;
-                        value61 = (e1Cy18 + e2.yr) * 24.0;
-                        var e1Hei12: Float;
-                        e1Hei12 = e2.hei;
-                        var n9: Int;
-                        n9 = Std.int((value61 - e2.hei * 0.5) / 24.0);
+                        var cx16: Int = owner11.cx;
+                        var cx17: Float = owner11.cx;
+                        var xr9: Float = owner11.xr;
+                        var cx: Int = Std.int((cx17 + owner11.xr) * 24.0 / 24.0);
+                        var cy30: Int = owner11.cy;
+                        var cy31: Float = owner11.cy;
+                        var yr16: Float = owner11.yr;
+                        var value60: Float = (cy31 + owner11.yr) * 24.0;
+                        var hei9: Float = owner11.hei;
+                        var n7: Int = Std.int((value60 - owner11.hei * 0.5) / 24.0);
+                        var e1Cx17: Int = e2.cx;
+                        var e1Cx18: Float = e2.cx;
+                        var e1Xr8: Float = e2.xr;
+                        var cx2: Int = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
+                        var e1Cy17: Int = e2.cy;
+                        var e1Cy18: Float = e2.cy;
+                        var e1Yr8: Float = e2.yr;
+                        var value61: Float = (e1Cy18 + e2.yr) * 24.0;
+                        var e1Hei12: Float = e2.hei;
+                        var n9: Int = Std.int((value61 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var n10: Int;
-                            n10 = cx;
-                            var n11: Int;
-                            n11 = n7;
-                            var n12: Int;
-                            n12 = cx2;
-                            var n3: Int;
-                            n3 = n9;
+                            var n10: Int = cx;
+                            var n11: Int = n7;
+                            var n12: Int = cx2;
+                            var n3: Int = n9;
                             var levelMap2: LevelMap = (owner11._level == null ? null : owner11._level.map);
                             var levelMap3: LevelMap;
                             var collisions: Array<Int>;
@@ -847,15 +585,13 @@ class FlameThrower extends tool.Weapon {
                             if (cx >= 0 && cx < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
                                 var flag17: Bool;
                                 if (cx >= 0 && cx < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
-                                    var wid2: Int;
-                                    wid2 = levelMap2.wid;
+                                    var wid2: Int = levelMap2.wid;
                                     flag17 = levelMap2.collisions[cx + n7 * levelMap2.wid] & 1 != 0;
                                 } else {
                                     flag17 = true;
                                 }
                                 if (flag17) {
-                                    var wid5: Int;
-                                    wid5 = levelMap2.wid;
+                                    var wid5: Int = levelMap2.wid;
                                     if (levelMap2.collisions[cx + n7 * levelMap2.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner11._level == null) {
@@ -868,15 +604,8 @@ class FlameThrower extends tool.Weapon {
                                                 wid = levelMap3.wid;
                                                 n13 = cx + n7 * wid;
                                                 collision = collisions[n13];
-                                                if (collision & 8 != 0) {
-                                                    if (levelMap3.hasColl(cx, n7 + 1)) {
-                                                        flag10 = cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0;
-                                                    } else {
-                                                        flag10 = true;
-                                                    }
-                                                } else {
-                                                    flag10 = false;
-                                                }
+                                                flag10 = collision & 8 != 0
+                                                    && (!levelMap3.hasColl(cx, n7 + 1) || cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0);
                                             } else {
                                                 flag10 = false;
                                             }
@@ -901,15 +630,8 @@ class FlameThrower extends tool.Weapon {
                                         wid = levelMap3.wid;
                                         n13 = cx + n7 * wid;
                                         collision = collisions[n13];
-                                        if (collision & 8 != 0) {
-                                            if (levelMap3.hasColl(cx, n7 + 1)) {
-                                                flag10 = cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0;
-                                            } else {
-                                                flag10 = true;
-                                            }
-                                        } else {
-                                            flag10 = false;
-                                        }
+                                        flag10 = collision & 8 != 0
+                                            && (!levelMap3.hasColl(cx, n7 + 1) || cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0);
                                     } else {
                                         flag10 = false;
                                     }
@@ -920,20 +642,16 @@ class FlameThrower extends tool.Weapon {
                             var flag11: Bool;
                             if (!flag10) {
                                 var levelMap4: LevelMap = (owner11._level == null ? null : owner11._level.map);
-                                var pickLimit2: Int;
-                                pickLimit2 = cast(pickLimit, Int);
-                                var wid6: Int;
-                                wid6 = levelMap4.wid;
-                                var cellIdx: Int;
-                                cellIdx = cx + n7 * levelMap4.wid;
+                                var pickLimit2: Int = cast(pickLimit, Int);
+                                var wid6: Int = levelMap4.wid;
+                                var cellIdx: Int = cx + n7 * levelMap4.wid;
                                 if (cellIdx >= levelMap4.fastSpots.length) {
                                     flag11 = false;
                                 } else {
-                                    var fastSpots2: Array<SpotFlags>;
-                                    fastSpots2 = cast levelMap4.fastSpots;
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag11 = true; } else { flag11 = false; }
+                                    var fastSpots2: Array<SpotFlags> = cast levelMap4.fastSpots;
+                                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                    flag11 = fastSpot != null
+                                        && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                                 }
                             } else {
                                 flag11 = true;
@@ -950,15 +668,13 @@ class FlameThrower extends tool.Weapon {
                                 if (cx2 >= 0 && cx2 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
                                     var flag20: Bool;
                                     if (cx2 >= 0 && cx2 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
-                                        var wid7: Int;
-                                        wid7 = levelMap5.wid;
+                                        var wid7: Int = levelMap5.wid;
                                         flag20 = levelMap5.collisions[cx2 + n9 * levelMap5.wid] & 1 != 0;
                                     } else {
                                         flag20 = true;
                                     }
                                     if (flag20) {
-                                        var wid8: Int;
-                                        wid8 = levelMap5.wid;
+                                        var wid8: Int = levelMap5.wid;
                                         if (levelMap5.collisions[cx2 + n9 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner11._level == null) {
@@ -971,15 +687,8 @@ class FlameThrower extends tool.Weapon {
                                                     wid17 = levelMap6.wid;
                                                     n15 = cx2 + n9 * wid17;
                                                     collision2 = collisions2[n15];
-                                                    if (collision2 & 8 != 0) {
-                                                        if (levelMap6.hasColl(cx2, n9 + 1)) {
-                                                            flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0;
-                                                        } else {
-                                                            flag12 = true;
-                                                        }
-                                                    } else {
-                                                        flag12 = false;
-                                                    }
+                                                    flag12 = collision2 & 8 != 0
+                                                        && (!levelMap6.hasColl(cx2, n9 + 1) || cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0);
                                                 } else {
                                                     flag12 = false;
                                                 }
@@ -1004,15 +713,8 @@ class FlameThrower extends tool.Weapon {
                                             wid17 = levelMap6.wid;
                                             n15 = cx2 + n9 * wid17;
                                             collision2 = collisions2[n15];
-                                            if (collision2 & 8 != 0) {
-                                                if (levelMap6.hasColl(cx2, n9 + 1)) {
-                                                    flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0;
-                                                } else {
-                                                    flag12 = true;
-                                                }
-                                            } else {
-                                                flag12 = false;
-                                            }
+                                            flag12 = collision2 & 8 != 0
+                                                && (!levelMap6.hasColl(cx2, n9 + 1) || cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0);
                                         } else {
                                             flag12 = false;
                                         }
@@ -1023,20 +725,16 @@ class FlameThrower extends tool.Weapon {
                                 var flag21: Bool;
                                 if (!flag12) {
                                     var levelMap7: LevelMap = (owner11._level == null ? null : owner11._level.map);
-                                    var pickLimit3: Int;
-                                    pickLimit3 = cast(pickLimit, Int);
-                                    var wid9: Int;
-                                    wid9 = levelMap7.wid;
-                                    var cellIdx: Int;
-                                    cellIdx = cx2 + n9 * levelMap7.wid;
+                                    var pickLimit3: Int = cast(pickLimit, Int);
+                                    var wid9: Int = levelMap7.wid;
+                                    var cellIdx: Int = cx2 + n9 * levelMap7.wid;
                                     if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag21 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast levelMap7.fastSpots;
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag21 = true; } else { flag21 = false; }
+                                        var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                        flag21 = fastSpot2 != null
+                                            && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                     }
                                 } else {
                                     flag21 = true;
@@ -1048,16 +746,11 @@ class FlameThrower extends tool.Weapon {
                             if (flag19) {
                                 flag15 = false;
                             } else {
-                                var diff: Int;
-                                diff = n9 - n7;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag22: Bool;
-                                flag22 = absDiff > absDx;
+                                var diff: Int = n9 - n7;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag22: Bool = absDiff > absDx;
                                 if (flag22) {
                                     n10 = n7;
                                     n11 = cx;
@@ -1065,33 +758,24 @@ class FlameThrower extends tool.Weapon {
                                     n3 = cx2;
                                 }
                                 if (n12 < n10) {
-                                    var n21: Int;
-                                    n21 = n10;
+                                    var n21: Int = n10;
                                     n10 = n12;
                                     n12 = n21;
-                                    var n22: Int;
-                                    n22 = n11;
+                                    var n22: Int = n11;
                                     n11 = n3;
                                     n3 = n22;
                                 }
-                                var diff2: Int;
-                                diff2 = n12 - n10;
-                                var diff3: Int;
-                                diff3 = n3 - n11;
+                                var diff2: Int = n12 - n10;
+                                var diff3: Int = n3 - n11;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n27: Int;
-                                n27 = Math.floor(diff2 / 2.0);
-                                var n2: Int;
-                                n2 = n11;
-                                var n28: Int;
-                                n28 = (n11 < n3 ? 1 : -1);
-                                var flag23: Bool;
-                                flag23 = true;
+                                var n27: Int = Math.floor(diff2 / 2.0);
+                                var n2: Int = n11;
+                                var n28: Int = (n11 < n3 ? 1 : -1);
+                                var flag23: Bool = true;
                                 if (flag22) {
-                                    var n5: Int;
-                                    n5 = n12 + 1;
+                                    var n5: Int = n12 + 1;
                                     for (i in n10...n5) {
                                         var levelMap8: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var levelMap9: LevelMap;
@@ -1103,15 +787,13 @@ class FlameThrower extends tool.Weapon {
                                         if (n2 >= 0 && n2 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                             var flag24: Bool;
                                             if (n2 >= 0 && n2 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                                var wid3: Int;
-                                                wid3 = levelMap8.wid;
+                                                var wid3: Int = levelMap8.wid;
                                                 flag24 = levelMap8.collisions[n2 + i * levelMap8.wid] & 1 != 0;
                                             } else {
                                                 flag24 = true;
                                             }
                                             if (flag24) {
-                                                var wid10: Int;
-                                                wid10 = levelMap8.wid;
+                                                var wid10: Int = levelMap8.wid;
                                                 if (levelMap8.collisions[n2 + i * levelMap8.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner11._level == null) {
@@ -1124,15 +806,8 @@ class FlameThrower extends tool.Weapon {
                                                             wid18 = levelMap9.wid;
                                                             n29 = n2 + i * wid18;
                                                             collision3 = collisions3[n29];
-                                                            if (collision3 & 8 != 0) {
-                                                                if (levelMap9.hasColl(n2, i + 1)) {
-                                                                    flag16 = n2 >= 0 && n2 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n2 + (i - 1) * levelMap9.wid] & 512 != 0;
-                                                                } else {
-                                                                    flag16 = true;
-                                                                }
-                                                            } else {
-                                                                flag16 = false;
-                                                            }
+                                                            flag16 = collision3 & 8 != 0
+                                                                && (!levelMap9.hasColl(n2, i + 1) || n2 >= 0 && n2 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n2 + (i - 1) * levelMap9.wid] & 512 != 0);
                                                         } else {
                                                             flag16 = false;
                                                         }
@@ -1157,15 +832,8 @@ class FlameThrower extends tool.Weapon {
                                                     wid18 = levelMap9.wid;
                                                     n29 = n2 + i * wid18;
                                                     collision3 = collisions3[n29];
-                                                    if (collision3 & 8 != 0) {
-                                                        if (levelMap9.hasColl(n2, i + 1)) {
-                                                            flag16 = n2 >= 0 && n2 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n2 + (i - 1) * levelMap9.wid] & 512 != 0;
-                                                        } else {
-                                                            flag16 = true;
-                                                        }
-                                                    } else {
-                                                        flag16 = false;
-                                                    }
+                                                    flag16 = collision3 & 8 != 0
+                                                        && (!levelMap9.hasColl(n2, i + 1) || n2 >= 0 && n2 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n2 + (i - 1) * levelMap9.wid] & 512 != 0);
                                                 } else {
                                                     flag16 = false;
                                                 }
@@ -1176,20 +844,16 @@ class FlameThrower extends tool.Weapon {
                                         var flag18: Bool;
                                         if (!flag16) {
                                             var levelMap10: LevelMap = (owner11._level == null ? null : owner11._level.map);
-                                            var pickLimit4: Int;
-                                            pickLimit4 = cast(pickLimit, Int);
-                                            var wid11: Int;
-                                            wid11 = levelMap10.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = n2 + i * levelMap10.wid;
+                                            var pickLimit4: Int = cast(pickLimit, Int);
+                                            var wid11: Int = levelMap10.wid;
+                                            var cellIdx: Int = n2 + i * levelMap10.wid;
                                             if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag18 = false;
                                             } else {
-                                                var fastSpots4: Array<SpotFlags>;
-                                                fastSpots4 = cast levelMap10.fastSpots;
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag18 = true; } else { flag18 = false; }
+                                                var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                                var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                                flag18 = fastSpot3 != null
+                                                    && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                             }
                                         } else {
                                             flag18 = true;
@@ -1198,8 +862,7 @@ class FlameThrower extends tool.Weapon {
                                             flag23 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n27 - absDiff3;
+                                        var diff: Int = n27 - absDiff3;
                                         n27 = diff;
                                         if (diff < 0) {
                                             n2 += n28;
@@ -1207,8 +870,7 @@ class FlameThrower extends tool.Weapon {
                                         }
                                     }
                                 } else {
-                                    var n32: Int;
-                                    n32 = n12 + 1;
+                                    var n32: Int = n12 + 1;
                                     for (i2 in n10...n32) {
                                         var levelMap11: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var levelMap12: LevelMap;
@@ -1220,15 +882,13 @@ class FlameThrower extends tool.Weapon {
                                         if (i2 >= 0 && i2 < levelMap11.wid && n2 >= 0 && n2 < levelMap11.hei) {
                                             var flag26: Bool;
                                             if (i2 >= 0 && i2 < levelMap11.wid && n2 >= 0 && n2 < levelMap11.hei) {
-                                                var wid12: Int;
-                                                wid12 = levelMap11.wid;
+                                                var wid12: Int = levelMap11.wid;
                                                 flag26 = levelMap11.collisions[i2 + n2 * levelMap11.wid] & 1 != 0;
                                             } else {
                                                 flag26 = true;
                                             }
                                             if (flag26) {
-                                                var wid13: Int;
-                                                wid13 = levelMap11.wid;
+                                                var wid13: Int = levelMap11.wid;
                                                 if (levelMap11.collisions[i2 + n2 * levelMap11.wid] & 4 == 0) {
                                                     if (pickFlag) {
                                                         if (owner11._level == null) {
@@ -1241,15 +901,8 @@ class FlameThrower extends tool.Weapon {
                                                             wid19 = levelMap12.wid;
                                                             n33 = i2 + n2 * wid19;
                                                             collision4 = collisions4[n33];
-                                                            if (collision4 & 8 != 0) {
-                                                                if (levelMap12.hasColl(i2, n2 + 1)) {
-                                                                    flag25 = i2 >= 0 && i2 < levelMap12.wid && n2 - 1 >= 0 && n2 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n2 - 1) * levelMap12.wid] & 512 != 0;
-                                                                } else {
-                                                                    flag25 = true;
-                                                                }
-                                                            } else {
-                                                                flag25 = false;
-                                                            }
+                                                            flag25 = collision4 & 8 != 0
+                                                                && (!levelMap12.hasColl(i2, n2 + 1) || i2 >= 0 && i2 < levelMap12.wid && n2 - 1 >= 0 && n2 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n2 - 1) * levelMap12.wid] & 512 != 0);
                                                         } else {
                                                             flag25 = false;
                                                         }
@@ -1274,15 +927,8 @@ class FlameThrower extends tool.Weapon {
                                                     wid19 = levelMap12.wid;
                                                     n33 = i2 + n2 * wid19;
                                                     collision4 = collisions4[n33];
-                                                    if (collision4 & 8 != 0) {
-                                                        if (levelMap12.hasColl(i2, n2 + 1)) {
-                                                            flag25 = i2 >= 0 && i2 < levelMap12.wid && n2 - 1 >= 0 && n2 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n2 - 1) * levelMap12.wid] & 512 != 0;
-                                                        } else {
-                                                            flag25 = true;
-                                                        }
-                                                    } else {
-                                                        flag25 = false;
-                                                    }
+                                                    flag25 = collision4 & 8 != 0
+                                                        && (!levelMap12.hasColl(i2, n2 + 1) || i2 >= 0 && i2 < levelMap12.wid && n2 - 1 >= 0 && n2 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n2 - 1) * levelMap12.wid] & 512 != 0);
                                                 } else {
                                                     flag25 = false;
                                                 }
@@ -1293,20 +939,16 @@ class FlameThrower extends tool.Weapon {
                                         var flag27: Bool;
                                         if (!flag25) {
                                             var levelMap13: LevelMap = (owner11._level == null ? null : owner11._level.map);
-                                            var pickLimit5: Int;
-                                            pickLimit5 = cast(pickLimit, Int);
-                                            var wid14: Int;
-                                            wid14 = levelMap13.wid;
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n2 * levelMap13.wid;
+                                            var pickLimit5: Int = cast(pickLimit, Int);
+                                            var wid14: Int = levelMap13.wid;
+                                            var cellIdx: Int = i2 + n2 * levelMap13.wid;
                                             if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag27 = false;
                                             } else {
-                                                var fastSpots5: Array<SpotFlags>;
-                                                fastSpots5 = cast levelMap13.fastSpots;
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag27 = true; } else { flag27 = false; }
+                                                var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                                var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                                flag27 = fastSpot4 != null
+                                                    && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                             }
                                         } else {
                                             flag27 = true;
@@ -1315,8 +957,7 @@ class FlameThrower extends tool.Weapon {
                                             flag23 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n27 - absDiff3;
+                                        var diff: Int = n27 - absDiff3;
                                         n27 = diff;
                                         if (diff < 0) {
                                             n2 += n28;
@@ -1327,26 +968,17 @@ class FlameThrower extends tool.Weapon {
                                 flag15 = flag23;
                             }
                         } else {
-                            var n36: Int;
-                            n36 = cx;
-                            var n37: Int;
-                            n37 = n7;
-                            var n38: Int;
-                            n38 = cx2;
-                            var n39: Int;
-                            n39 = n9;
+                            var n36: Int = cx;
+                            var n37: Int = n7;
+                            var n38: Int = cx2;
+                            var n39: Int = n9;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
                             if (isPositionEmptyWithoutOneWay(cx, n7) && isPositionEmptyWithoutOneWay(cx2, n9)) {
-                                var diff: Int;
-                                diff = n9 - n7;
-                                var dx: Int;
-                                dx = cx2 - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDx: Int;
-                                absDx = (dx < 0 ? -dx : dx);
-                                var flag28: Bool;
-                                flag28 = absDiff > absDx;
+                                var diff: Int = n9 - n7;
+                                var dx: Int = cx2 - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var flag28: Bool = absDiff > absDx;
                                 if (flag28) {
                                     n36 = n7;
                                     n37 = cx;
@@ -1354,42 +986,31 @@ class FlameThrower extends tool.Weapon {
                                     n39 = cx2;
                                 }
                                 if (n38 < n36) {
-                                    var n44: Int;
-                                    n44 = n36;
+                                    var n44: Int = n36;
                                     n36 = n38;
                                     n38 = n44;
-                                    var n45: Int;
-                                    n45 = n37;
+                                    var n45: Int = n37;
                                     n37 = n39;
                                     n39 = n45;
                                 }
-                                var diff2: Int;
-                                diff2 = n38 - n36;
-                                var diff3: Int;
-                                diff3 = n39 - n37;
+                                var diff2: Int = n38 - n36;
+                                var diff3: Int = n39 - n37;
                                 var absDiff3: Int;
                                 var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                                 absDiff3 = Math.floor(absDiff2);
-                                var n50: Int;
-                                n50 = Math.floor(diff2 / 2.0);
-                                var n51: Int;
-                                n51 = n37;
-                                var n52: Int;
-                                n52 = (n37 < n39 ? 1 : -1);
-                                var flag29: Bool;
-                                flag29 = true;
+                                var n50: Int = Math.floor(diff2 / 2.0);
+                                var n51: Int = n37;
+                                var n52: Int = (n37 < n39 ? 1 : -1);
+                                var flag29: Bool = true;
                                 if (flag28) {
-                                    var n53: Int;
-                                    n53 = n38 + 1;
+                                    var n53: Int = n38 + 1;
                                     for (i3 in n36...n53) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n51, i3);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n51, i3);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag29 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n50 - absDiff3;
+                                        var diff: Int = n50 - absDiff3;
                                         n50 = diff;
                                         if (diff < 0) {
                                             n51 += n52;
@@ -1397,17 +1018,14 @@ class FlameThrower extends tool.Weapon {
                                         }
                                     }
                                 } else {
-                                    var n55: Int;
-                                    n55 = n38 + 1;
+                                    var n55: Int = n38 + 1;
                                     for (i4 in n36...n55) {
-                                        var isPositionEmptyWithoutOneWay2: Bool;
-                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n51);
+                                        var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n51);
                                         if (!isPositionEmptyWithoutOneWay2) {
                                             flag29 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n50 - absDiff3;
+                                        var diff: Int = n50 - absDiff3;
                                         n50 = diff;
                                         if (diff < 0) {
                                             n51 += n52;
@@ -1422,18 +1040,13 @@ class FlameThrower extends tool.Weapon {
                         }
                     }
                     if (!flag15) {
-                        var level2: pr.Level;
-                        level2 = e2._level;
-                        var levelMap: LevelMap;
-                        levelMap = e2._level.map;
-                        var e1Cx19: Int;
-                        e1Cx19 = e2.cx;
-                        var e1Cy19: Int;
-                        e1Cy19 = e2.cy;
+                        var level2: pr.Level = e2._level;
+                        var levelMap: LevelMap = e2._level.map;
+                        var e1Cx19: Int = e2.cx;
+                        var e1Cy19: Int = e2.cy;
                         var flag32: Bool;
                         if (e1Cx19 >= 0 && e1Cx19 < levelMap.wid && e1Cy19 >= 0 && e1Cy19 < levelMap.hei) {
-                            var wid15: Int;
-                            wid15 = levelMap.wid;
+                            var wid15: Int = levelMap.wid;
                             flag32 = levelMap.collisions[e1Cx19 + e1Cy19 * levelMap.wid] & 1 != 0;
                         } else {
                             flag32 = true;
@@ -1455,33 +1068,22 @@ class FlameThrower extends tool.Weapon {
             this.owner._level.fx.burningHand(this.get_shootX(), this.get_shootY(), this.owner.dir);
             var dist: Int = 0;
             while (true) {
-                var dist2: Float;
-                dist2 = dist;
+                var dist2: Float = dist;
                 var area2: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-                var widPx12: Float;
-                widPx12 = area2.widPx;
+                var widPx12: Float = area2.widPx;
                 var flag33: Bool;
                 if (dist2 < area2.widPx / 24.0) {
-                    var owner12: en.Hero;
-                    owner12 = this.owner;
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var owner13: en.Hero;
-                    owner13 = this.owner;
-                    var ownerCx: Int;
-                    ownerCx = this.owner.cx;
-                    var owner14: en.Hero;
-                    owner14 = this.owner;
-                    var n57: Int;
-                    n57 = ownerCx + this.owner.dir * dist;
-                    var owner15: en.Hero;
-                    owner15 = this.owner;
-                    var aboveOwnerCy: Int;
-                    aboveOwnerCy = this.owner.cy - 1;
+                    var owner12: en.Hero = this.owner;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var owner13: en.Hero = this.owner;
+                    var ownerCx: Int = this.owner.cx;
+                    var owner14: en.Hero = this.owner;
+                    var n57: Int = ownerCx + this.owner.dir * dist;
+                    var owner15: en.Hero = this.owner;
+                    var aboveOwnerCy: Int = this.owner.cy - 1;
                     var flag34: Bool;
                     if (n57 >= 0 && n57 < levelMap.wid && aboveOwnerCy >= 0 && aboveOwnerCy < levelMap.hei) {
-                        var wid16: Int;
-                        wid16 = levelMap.wid;
+                        var wid16: Int = levelMap.wid;
                         flag34 = levelMap.collisions[n57 + aboveOwnerCy * levelMap.wid] & 1 != 0;
                     } else {
                         flag34 = true;
@@ -1533,8 +1135,7 @@ class FlameThrower extends tool.Weapon {
             var n: Int = 1287651328 | (e.__uid & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var frames: Float = cast(super.get_curSkillInf().props.limit, Float) * ownerCd2.baseFps;
-            var flag2: Bool = ownerCd._hasSetF(n, frames, false);
-            flag = !flag2;
+            flag = !ownerCd._hasSetF(n, frames, false);
         } else {
             flag = false;
         }

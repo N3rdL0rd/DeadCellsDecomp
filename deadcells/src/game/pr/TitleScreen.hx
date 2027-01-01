@@ -362,8 +362,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.menuItemsWrapper.removeChildren();
         this.menuItemsWrapper.set_needReflow(true);
         for (mi in this.menuItems) {
-            var miT: Text;
-            miT = mi.t;
+            var miT: Text = mi.t;
             if (miT != null && miT.parent != null) {
                 miT.parent.removeChild(miT);
             }
@@ -424,14 +423,17 @@ class TitleScreen extends Pkg_ui_Process {
         if (currentSaveValid) {
             var gameExists: Bool = tool.Save.gameExists();
             if (gameExists) {
-                var gameExistAndIsCustom: Bool;
-                gameExistAndIsCustom = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData.isCustom;
-                var gameExistsOnTwitch: Bool;
-                gameExistsOnTwitch = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData._twitchMode;
+                var gameExistAndIsCustom: Bool = gameExists
+                    && this.user != null
+                    && this.user.mainGameData != null
+                    && this.user.mainGameData.isCustom;
+                var gameExistsOnTwitch: Bool = gameExists
+                    && this.user != null
+                    && this.user.mainGameData != null
+                    && this.user.mainGameData._twitchMode;
                 if (gameExistsOnTwitch) {
                     var text: String = gameExistAndIsCustom ? Lang.t._("Continuer (mode personnalisé - streaming)") : Lang.t._("Continuer (mode normal - streaming)");
-                    var fn: (Void -> Void);
-                    fn = function() {
+                    var fn: (Void -> Void) = function() {
         if (!Main.ME.isStreamConfigured()) {
             this.showOptions(OptionsSection.S_Stream);
         } else {
@@ -442,8 +444,7 @@ class TitleScreen extends Pkg_ui_Process {
                     this.addMenu(text, fn, text2, null);
                 } else {
                     if (!gameExistsOnTwitch) {
-                        var f: (((Void -> Void)) -> Void);
-                        f = this.close;
+                        var f: (((Void -> Void)) -> Void) = this.close;
                         var text: String = gameExistAndIsCustom ? Lang.t._("Continuer (mode personnalisé)") : Lang.t._("Continuer (mode normal)");
                         this.addMenu(text, () -> f(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
                     }
@@ -977,8 +978,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var front: HSprite;
         front = (this.titleScreenBg != null ? this.titleScreenBg.front : null);
-        var bg2: HSprite;
-        bg2 = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
+        var bg2: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
@@ -1020,11 +1020,9 @@ class TitleScreen extends Pkg_ui_Process {
         bg2.rawTile.dy = iPoint.y;
         front.y = bg2.rawTile.height;
         var wrapper2: h2d.Object = this.wrapper;
-        var customStageWidth: Int;
-        customStageWidth = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
-        var bg3: HSprite;
-        bg3 = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
+        var bg3: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint2: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
@@ -1065,11 +1063,9 @@ class TitleScreen extends Pkg_ui_Process {
         bg3.rawTile.dx = iPoint2.x;
         bg3.rawTile.dy = iPoint2.y;
         var value: Float = n / bg3.rawTile.width;
-        var customStageHeight: Int;
-        customStageHeight = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var n2: Int = customStageHeight + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
-        var bg4: HSprite;
-        bg4 = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
+        var bg4: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint3: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
             var frameData4: FrameData = bg4.frameData;
@@ -1112,11 +1108,9 @@ class TitleScreen extends Pkg_ui_Process {
         var value2: Float = n2 / bg4.rawTile.height;
         wrapper2.scaleX = (value2 < value ? value : value2) * this.sizeFactorX;
         var wrapper3: h2d.Object = this.wrapper;
-        var customStageWidth2: Int;
-        customStageWidth2 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var n3: Int = customStageWidth2 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
-        var bg5: HSprite;
-        bg5 = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
+        var bg5: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint4: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
             var frameData5: FrameData = bg5.frameData;
@@ -1157,11 +1151,9 @@ class TitleScreen extends Pkg_ui_Process {
         bg5.rawTile.dx = iPoint4.x;
         bg5.rawTile.dy = iPoint4.y;
         var value3: Float = n3 / bg5.rawTile.width;
-        var customStageHeight2: Int;
-        customStageHeight2 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var n4: Int = customStageHeight2 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
-        var bg6: HSprite;
-        bg6 = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
+        var bg6: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint5: h2d.col.IPoint;
         if (!bg6.destroyed && bg6.lib != null && bg6.groupName != null && bg6.frameData != null) {
             var frameData6: FrameData = bg6.frameData;
@@ -1226,8 +1218,7 @@ class TitleScreen extends Pkg_ui_Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey2;
             }
         }
-        var customStageWidth3: Int;
-        customStageWidth3 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         mainFlow2.x = cast(v03, Float) * 0.01 * customStageWidth3;
         var mainFlow3: h2d.Flow = this.mainFlow;
         var v04: Null<Float>;
@@ -1238,8 +1229,7 @@ class TitleScreen extends Pkg_ui_Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey3;
             }
         }
-        var customStageHeight3: Int;
-        customStageHeight3 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.y = cast(v04, Float) * 0.01 * customStageHeight3;
         var paddingLeft: Int = Std.int(this.get_pixelScale() * -23.0);
         this.mainFlow.getProperties(this.logo).paddingLeft = paddingLeft;
@@ -1315,14 +1305,12 @@ class TitleScreen extends Pkg_ui_Process {
         help.onResize();
         this.help.onResize();
         var padWarning3: Text = this.padWarning;
-        var customStageWidth4: Int;
-        customStageWidth4 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth4: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var x: Float = Std.int((customStageWidth4 / 2.0));
         padWarning3.x = x;
         this.padWarning.onResize();
         var padWarning4: Text = this.padWarning;
-        var customStageHeight4: Int;
-        customStageHeight4 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var padWarning2: Text = this.padWarning;
         var y: Float = Std.int(customStageHeight4 - Std.int(padWarning2.get_textHeight() * padWarning2.scaleY) - Std.int(this.get_pixelScale() * 2.0));
         padWarning4.y = y;
@@ -1331,8 +1319,7 @@ class TitleScreen extends Pkg_ui_Process {
             var x2: Float = Std.int(this.get_pixelScale() * 4.0);
             build2.x = x2;
             var build3: Text = this.build;
-            var customStageHeight5: Int;
-            customStageHeight5 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight5: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var n5: Int = customStageHeight5 - this.build.get_textHeight();
             var n6: Int = Std.int(this.get_pixelScale() * 4.0);
             var posY: Float = n5 - n6;
@@ -1351,14 +1338,11 @@ class TitleScreen extends Pkg_ui_Process {
         var isPressedDir: Bool;
         if (!this.newsSelected) {
             if (this.curMenu < this.menuItems.length - 1) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir: Bool = controller2.isDownDir(12);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
-                isPressedDir = controller6.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(12);
             }
         } else {
             isPressedDir = false;
@@ -1373,14 +1357,11 @@ class TitleScreen extends Pkg_ui_Process {
         var isPressedDir2: Bool;
         if (!this.newsSelected) {
             if (this.curMenu > 0) {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
+                var controller7: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir2: Bool = controller7.isDownDir(10);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                isPressedDir2 = controller8.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(10);
             }
         } else {
             isPressedDir2 = false;
@@ -1394,13 +1375,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir3: Bool = controller9.isPressedDir(11);
-        var isPressedDir4: Bool;
-        if (!isPressedDir3) {
-            var controller3: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir4 = controller3.isPressedDir(13);
-        } else {
-            isPressedDir4 = true;
-        }
+        var isPressedDir4: Bool = isPressedDir3 || this.controller.isPressedDir(13);
         if (isPressedDir4) {
             this.selectNews(!this.newsSelected);
         }
@@ -1475,18 +1450,13 @@ class TitleScreen extends Pkg_ui_Process {
             var bg: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint: h2d.col.IPoint;
             if (!bg.destroyed && bg.lib != null && bg.groupName != null && bg.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = bg.frameData;
+                var frameData2: FrameData = bg.frameData;
                 bg.rawTile.setPosition(frameData2.x, frameData2.y);
                 bg.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 var checkedPivot = bg.pivot;
                 if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
@@ -1500,10 +1470,8 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = bg.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = bg.rawTile.height;
+                var rawTileWidth: Float = bg.rawTile.width;
+                var rawTileHeight: Float = bg.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var checkedPivot3 = bg.pivot;
                 if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
@@ -1525,18 +1493,13 @@ class TitleScreen extends Pkg_ui_Process {
             var bg2: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint2: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = bg2.frameData;
+                var frameData3: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData3.x, frameData3.y);
                 bg2.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 var checkedPivot5 = bg2.pivot;
                 if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
@@ -1550,10 +1513,8 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = bg2.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = bg2.rawTile.height;
+                var rawTileWidth2: Float = bg2.rawTile.width;
+                var rawTileHeight3: Float = bg2.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var checkedPivot7 = bg2.pivot;
                 if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
@@ -1575,18 +1536,13 @@ class TitleScreen extends Pkg_ui_Process {
             var bg3: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint3: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = bg3.frameData;
+                var frameData4: FrameData = bg3.frameData;
                 bg3.rawTile.setPosition(frameData4.x, frameData4.y);
                 bg3.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
                 iPoint3 = new h2d.col.IPoint();
                 var checkedPivot9 = bg3.pivot;
                 if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
@@ -1600,10 +1556,8 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = bg3.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = bg3.rawTile.height;
+                var rawTileWidth3: Float = bg3.rawTile.width;
+                var rawTileHeight4: Float = bg3.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
                 var checkedPivot11 = bg3.pivot;
                 if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {

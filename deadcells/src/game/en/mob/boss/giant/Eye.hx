@@ -179,28 +179,19 @@ class Eye extends en.Mob {
                 this.hasGravity = false;
             } else {
                 this.hasGravity = true;
-                var a: Float;
-                a = Math.atan2(orig.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), orig.x - (this.cx + this.xr) * 24.0);
-                var origX: Float;
-                origX = orig.x;
-                var origY: Float;
-                origY = orig.y;
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var d: Float;
-                d = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
-                var maxLength: Float;
-                maxLength = 48.0;
-                var q: Float;
-                q = d / maxLength;
+                var a: Float = Math.atan2(orig.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), orig.x - (this.cx + this.xr) * 24.0);
+                var origX: Float = orig.x;
+                var origY: Float = orig.y;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var d: Float = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
+                var maxLength: Float = 48.0;
+                var q: Float = d / maxLength;
                 var q2: Float;
                 if (q < 0.0) {
                     q2 = 0.0;
                 } else {
-                    var q3: Float;
-                    q3 = (q > 1.0 ? 1.0 : q);
+                    var q3: Float = (q > 1.0 ? 1.0 : q);
                     q2 = q3;
                 }
                 q2 *= 0.2;

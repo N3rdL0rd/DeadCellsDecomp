@@ -146,10 +146,8 @@ class Spawnling extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (source2.cx + source2.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
+                    var dx: Float = this.cx + this.xr - (source2.cx + source2.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

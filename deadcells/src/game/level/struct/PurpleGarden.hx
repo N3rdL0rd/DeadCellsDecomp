@@ -98,8 +98,7 @@ class PurpleGarden extends level.LevelStruct {
         for (i in 0...number) {
             var addAfter: RoomNode;
             addAfter = super.createNode("Combat", null, 115, null).addFlag(RoomFlag.Outside).addAfter(node, null);
-            var combatNode: RoomNode;
-            combatNode = addAfter.setConstraint(LinkConstraint.RightOnly);
+            var combatNode: RoomNode = addAfter.setConstraint(LinkConstraint.RightOnly);
             node = combatNode;
             if (!placedFountain && i >= number / 2.0 - 1.0) {
                 placedFountain = true;
@@ -116,8 +115,7 @@ class PurpleGarden extends level.LevelStruct {
     public function buildTowerAfter(startNode: RoomNode, stages: Int): RoomNode {
         var towerNode: RoomNode = super.createNode("Teleport", null, 116, "towerBase").addAfter(startNode, null).setConstraint(LinkConstraint.RightOnly);
         for (i in 0...stages) {
-            var addAfter2: RoomNode;
-            addAfter2 = super.createNode("Combat", null, 116, null).addAfter(towerNode, null);
+            var addAfter2: RoomNode = super.createNode("Combat", null, 116, null).addAfter(towerNode, null);
             towerNode = addAfter2;
             if (i % 2 == 0) {
                 towerNode = super.createNode("Corridor", null, 116, null).addAfter(towerNode, null);
@@ -188,8 +186,7 @@ class PurpleGarden extends level.LevelStruct {
     public function addCursedChest(towerNodes: Array<RoomNode>): Void {
         for (node in super.createCursedChestNodes(0.1)) {
             node.group = 1;
-            var towerNode: RoomNode;
-            towerNode = this.rng.arraySplice(cast towerNodes);
+            var towerNode: RoomNode = this.rng.arraySplice(cast towerNodes);
             if (towerNode != null) {
                 node.branchTo(towerNode, null);
             }

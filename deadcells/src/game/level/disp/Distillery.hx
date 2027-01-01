@@ -153,14 +153,10 @@ class Distillery extends BiomeDisp {
                     rng.seed = seed;
                     subFrame = ((Std.int(seed) & 1073741823) : Int) % ((subFrames[i] - 1 + 1) : Int);
                 }
-                var frame: Int;
-                frame = 6 - i;
-                var xSpeed: Float;
-                xSpeed = 0.6 + 0.35 * (i / 4.0);
-                var tile: h2d.Tile;
-                tile = hxd.Res.load('scroller/distillery/corridorArches_${frame}_$subFrame.png').toImage().toTile();
-                var bg: h2d.Bitmap;
-                bg = rpSelf.addBgScroller(xmin, xmax, ymin, ymax, tile, xSpeed, 1.0, (null:Null<Float>), null);
+                var frame: Int = 6 - i;
+                var xSpeed: Float = 0.6 + 0.35 * (i / 4.0);
+                var tile: h2d.Tile = hxd.Res.load('scroller/distillery/corridorArches_${frame}_$subFrame.png').toImage().toTile();
+                var bg: h2d.Bitmap = rpSelf.addBgScroller(xmin, xmax, ymin, ymax, tile, xSpeed, 1.0, (null:Null<Float>), null);
                 bg.blendMode = h2d.BlendMode.Alpha;
             }
                 };
@@ -521,8 +517,7 @@ class Distillery extends BiomeDisp {
         var heights: Array<Int> = ([] : Array<Int>);
         var highest: Int = 0;
         for (i in 0...width) {
-            var height: Int;
-            height = cy - this.lmap.getCeilY(cx + i, cy, true, null);
+            var height: Int = cy - this.lmap.getCeilY(cx + i, cy, true, null);
             heights[i] = height;
             if (highest < height) {
                 highest = height;
@@ -668,20 +663,15 @@ class Distillery extends BiomeDisp {
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
         for (rect in rects) {
             if (rect.hei >= 6 && rect.wid >= 3) {
-                var rng2: Rand;
-                rng2 = this.rng;
+                var rng2: Rand = this.rng;
                 var seed: Float;
                 seed = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed;
-                var px: Float;
-                px = (rect.x + rect.wid * (0.34 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.33)) * 24.0;
-                var rng3: Rand;
-                rng3 = this.rng;
-                var seed2: Float;
-                seed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                var px: Float = (rect.x + rect.wid * (0.34 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.33)) * 24.0;
+                var rng3: Rand = this.rng;
+                var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = seed2;
-                var py: Float;
-                py = (rect.y + rect.hei * (0.34 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.33)) * 24.0;
+                var py: Float = (rect.y + rect.hei * (0.34 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.33)) * 24.0;
                 this.addLamp(px, py);
             }
         }
@@ -1019,41 +1009,28 @@ class Distillery extends BiomeDisp {
         var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
         for (rect in rects) {
-            var rectWid: Int;
-            rectWid = rect.wid;
+            var rectWid: Int = rect.wid;
             for (x in 0...rectWid) {
-                var rectHei: Int;
-                rectHei = rect.hei;
+                var rectHei: Int = rect.hei;
                 for (y in 0...rectHei) {
-                    var p: Float;
-                    p = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
+                    var p: Float = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
                     if (p < threshold) {
-                        var px: Int;
-                        px = (rect.x + x) * 24;
-                        var py: Int;
-                        py = (rect.y + y) * 24;
-                        var rng2: Rand;
-                        rng2 = this.rng;
-                        var levelSlib: SpriteLib;
-                        levelSlib = this.level.slib;
+                        var px: Int = (rect.x + x) * 24;
+                        var py: Int = (rect.y + y) * 24;
+                        var rng2: Rand = this.rng;
+                        var levelSlib: SpriteLib = this.level.slib;
                         if (0 < 0 || !levelSlib.groups.exists("bigPipe") || (levelSlib.groups.get("bigPipe") : LibGroup).frames.length <= 0) {
                             throw "Unknown group " + "bigPipe";
                         }
-                        var prevFrameCount: Int;
-                        prevFrameCount = (levelSlib.groups.get("bigPipe") : LibGroup).frames.length - 1;
+                        var prevFrameCount: Int = (levelSlib.groups.get("bigPipe") : LibGroup).frames.length - 1;
                         var seed: Float;
                         seed = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = seed;
-                        var frame: Int;
-                        frame = ((Std.int(seed) & 1073741823) : Int) % ((prevFrameCount + 1) : Int);
-                        var t: h2d.Tile;
-                        t = this.level.slib.getTile("bigPipe", frame, cast 0, cast 0, null);
-                        var pipe: h2d.Tile;
-                        pipe = super.addPixelTile(this.groupFrontWallProps, t, px, py, 262144, 17039368, 64, null, null, null);
-                        var rng3: Rand;
-                        rng3 = this.rng;
-                        var seed2: Float;
-                        seed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                        var frame: Int = ((Std.int(seed) & 1073741823) : Int) % ((prevFrameCount + 1) : Int);
+                        var t: h2d.Tile = this.level.slib.getTile("bigPipe", frame, cast 0, cast 0, null);
+                        var pipe: h2d.Tile = super.addPixelTile(this.groupFrontWallProps, t, px, py, 262144, 17039368, 64, null, null, null);
+                        var rng3: Rand = this.rng;
+                        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed2;
                         if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.3 && pipe != null) {
                             this.addFXLight("fxBigPipe", frame, px, py, 0.0, 0.0, true);
@@ -1078,26 +1055,18 @@ class Distillery extends BiomeDisp {
         this.groupMiddleAdd.setAlpha(0.1 + Math.sin(this.incrMiddle) * 0.4);
         var vp: Viewport = this.level.viewport;
         for (gr in this.godRays) {
-            var roomX: Float;
-            roomX = (gr.room.x : Int) * 24;
-            var roomY: Float;
-            roomY = (gr.room.y : Int) * 24;
+            var roomX: Float = (gr.room.x : Int) * 24;
+            var roomY: Float = (gr.room.y : Int) * 24;
             gr.mask.set_visible(!(vp.x + (vp.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < vp.y - (vp.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
-                var grRoom: Room;
-                grRoom = gr.room;
-                var xmid: Float;
-                xmid = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
-                var grRoom2: Room;
-                grRoom2 = gr.room;
-                var ymid: Float;
-                ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
+                var grRoom: Room = gr.room;
+                var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
+                var grRoom2: Room = gr.room;
+                var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var cosVal: Float;
-                    cosVal = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
-                    var dx: Float;
-                    dx = (vp.x - xmid) * (1.0 - e.z);
+                    var dx: Float = (vp.x - xmid) * (1.0 - e.z);
                     e.be.x = e.x + dx;
                 }
             }

@@ -53,8 +53,7 @@ class Blowgun extends tool.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + (this.owner.affects[0].length > 0 ? "Crouch" : ""), null, null);
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd2 = 1.0;

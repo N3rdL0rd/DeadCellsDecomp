@@ -74,13 +74,11 @@ class KillKingCinem extends KeyframesCinematic {
             var value: Float = customStageWidth / this.fxSbAdd.scaleX;
             var n: Int;
             if (value > 0.0) {
-                var n2: Int;
-                n2 = Std.int(value + 0.5);
+                var n2: Int = Std.int(value + 0.5);
                 n = (n2 < value ? n2 + 1 : n2);
             } else {
                 if (value < 0.0) {
-                    var n3: Int;
-                    n3 = Std.int(value - 0.5);
+                    var n3: Int = Std.int(value - 0.5);
                     n = (n3 < value ? n3 + 1 : n3);
                 } else {
                     n = 0;
@@ -90,13 +88,11 @@ class KillKingCinem extends KeyframesCinematic {
             var value2: Float = customStageHeight / this.fxSbAdd.scaleY;
             var n4: Int;
             if (value2 > 0.0) {
-                var n5: Int;
-                n5 = Std.int(value2 + 0.5);
+                var n5: Int = Std.int(value2 + 0.5);
                 n4 = (n5 < value2 ? n5 + 1 : n5);
             } else {
                 if (value2 < 0.0) {
-                    var n6: Int;
-                    n6 = Std.int(value2 - 0.5);
+                    var n6: Int = Std.int(value2 - 0.5);
                     n4 = (n6 < value2 ? n6 + 1 : n6);
                 } else {
                     n4 = 0;
@@ -323,8 +319,7 @@ class KillKingCinem extends KeyframesCinematic {
                 n2 = (n3 < value ? n3 + 1 : n3);
             } else {
                 if (value < 0.0) {
-                    var n4: Int;
-                    n4 = Std.int(value - 0.5);
+                    var n4: Int = Std.int(value - 0.5);
                     n2 = (n4 < value ? n4 + 1 : n4);
                 } else {
                     n2 = 0;
@@ -338,8 +333,7 @@ class KillKingCinem extends KeyframesCinematic {
                 n5 = (n6 < value2 ? n6 + 1 : n6);
             } else {
                 if (value2 < 0.0) {
-                    var n7: Int;
-                    n7 = Std.int(value2 - 0.5);
+                    var n7: Int = Std.int(value2 - 0.5);
                     n5 = (n7 < value2 ? n7 + 1 : n7);
                 } else {
                     n5 = 0;
@@ -354,8 +348,7 @@ class KillKingCinem extends KeyframesCinematic {
                 n8 = (n9 < value4 ? n9 + 1 : n9);
             } else {
                 if (value4 < 0.0) {
-                    var n10: Int;
-                    n10 = Std.int(value4 - 0.5);
+                    var n10: Int = Std.int(value4 - 0.5);
                     n8 = (n10 < value4 ? n10 + 1 : n10);
                 } else {
                     n8 = 0;
@@ -376,8 +369,7 @@ class KillKingCinem extends KeyframesCinematic {
                 n11 = (n12 < value15 ? n12 + 1 : n12);
             } else {
                 if (value15 < 0.0) {
-                    var n13: Int;
-                    n13 = Std.int(value15 - 0.5);
+                    var n13: Int = Std.int(value15 - 0.5);
                     n11 = (n13 < value15 ? n13 + 1 : n13);
                 } else {
                     n11 = 0;
@@ -391,8 +383,7 @@ class KillKingCinem extends KeyframesCinematic {
                 n14 = (n15 < value16 ? n15 + 1 : n15);
             } else {
                 if (value16 < 0.0) {
-                    var n16: Int;
-                    n16 = Std.int(value16 - 0.5);
+                    var n16: Int = Std.int(value16 - 0.5);
                     n14 = (n16 < value16 ? n16 + 1 : n16);
                 } else {
                     n14 = 0;

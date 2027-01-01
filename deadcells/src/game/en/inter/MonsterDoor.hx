@@ -282,10 +282,8 @@ class MonsterDoor extends en.inter.ZDoor {
             tool.DLC.installMaskCacheDirty = true;
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n: Int;
-                n = 1;
+                var installMask: Int = 0;
+                var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n;
@@ -312,12 +310,9 @@ class MonsterDoor extends en.inter.ZDoor {
             if (installMaskCacheDirty) {
                 installMaskCacheDirty2 = true;
             } else {
-                var label: String;
-                label = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
-                var label2: String;
-                label2 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
-                var game: pr.Game;
-                game = pr.Game.ME;
+                var label: String = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
+                var label2: String = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var game: pr.Game = pr.Game.ME;
                 if (game != null && tool.DLC.canShowStore()) {
                     game.modalPause();
                     new Confirmation(null, label, () -> {
@@ -355,46 +350,33 @@ class MonsterDoor extends en.inter.ZDoor {
         if (this.cd.has("shake")) {
             var r: Float = this.cd.getRatio("shake") * this.shakePow;
             if (this.cd.has("pushed")) {
-                var doorBack2: HSprite;
-                doorBack2 = this.doorBack;
-                var scaleX: Float;
-                scaleX = 1.0 - (0.02 + Math.random() * 0.039999999999999994) * r;
+                var doorBack2: HSprite = this.doorBack;
+                var scaleX: Float = 1.0 - (0.02 + Math.random() * 0.039999999999999994) * r;
                 doorBack2.scaleX = scaleX;
                 doorBack2.scaleY = scaleX;
-                var circle3: HSprite;
-                circle3 = this.circle;
+                var circle3: HSprite = this.circle;
                 circle3.x += r;
-                var circle4: HSprite;
-                circle4 = this.circle;
+                var circle4: HSprite = this.circle;
                 circle4.rotation = r * 0.12;
-                var circle5: HSprite;
-                circle5 = this.circle;
+                var circle5: HSprite = this.circle;
                 var y: Float;
                 y = circle5.y + (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
                 circle5.y = y;
-                var shadow3: HSprite;
-                shadow3 = this.shadow;
+                var shadow3: HSprite = this.shadow;
                 shadow3.y += 3.0 * r;
             } else {
-                var doorBack3: HSprite;
-                doorBack3 = this.doorBack;
-                var scaleX2: Float;
-                scaleX2 = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
+                var doorBack3: HSprite = this.doorBack;
+                var scaleX2: Float = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
                 doorBack3.scaleX = scaleX2;
                 doorBack3.scaleY = scaleX2;
-                var circle6: HSprite;
-                circle6 = this.circle;
+                var circle6: HSprite = this.circle;
                 circle6.x -= r;
-                var circle7: HSprite;
-                circle7 = this.circle;
+                var circle7: HSprite = this.circle;
                 circle7.rotation = r * 0.12;
-                var circle8: HSprite;
-                circle8 = this.circle;
-                var y2: Float;
-                y2 = circle8.y + (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
+                var circle8: HSprite = this.circle;
+                var y2: Float = circle8.y + (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
                 circle8.y = y2;
-                var shadow4: HSprite;
-                shadow4 = this.shadow;
+                var shadow4: HSprite = this.shadow;
                 shadow4.y += r;
             }
         }

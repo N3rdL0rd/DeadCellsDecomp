@@ -120,8 +120,7 @@ class ModalPopUp extends Process {
             t.onResize();
         }
         for (i in this.icons) {
-            var pixelScale: Float;
-            pixelScale = this.get_pixelScale();
+            var pixelScale: Float = this.get_pixelScale();
             i.scaleX = pixelScale;
             i.scaleY = pixelScale;
         }

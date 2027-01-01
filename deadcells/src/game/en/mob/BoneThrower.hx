@@ -45,8 +45,8 @@ class BoneThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -107,8 +107,8 @@ class BoneThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap5: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -172,9 +172,8 @@ class BoneThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap7: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -227,6 +226,7 @@ class BoneThrower extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag2 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -244,9 +244,8 @@ class BoneThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap7: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -299,6 +298,7 @@ class BoneThrower extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag2 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -336,10 +336,10 @@ class BoneThrower extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -539,8 +539,7 @@ class BoneThrower extends en.Mob {
             }
             var flag: Bool;
             if (dist >= safeDist) {
-                var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill("ThrowBone");
+                var oldSkill: OldSkill = super.getOldSkill("ThrowBone");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "ThrowBone";
                 }
@@ -767,8 +766,7 @@ class BoneThrower extends en.Mob {
             } else {
                 var move: tool.AutoMove;
                 move = this.move;
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 move.goto(pf.left + pf.wid - 1 - this.pfEndMinDist, super.get_pf().walkY);
             }
         }

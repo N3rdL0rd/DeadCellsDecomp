@@ -560,8 +560,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var value8: Float = fromY + value6 * (toY - fromY);
                 distSq2 = (eX - value7) * (eX - value7) + (eCenterY - value8) * (eCenterY - value8);
             }
-            var d: Float;
-            d = Math.sqrt(distSq2);
+            var d: Float = Math.sqrt(distSq2);
             if (d < 6.0) {
                 e.cancelVelocities();
                 var gameHero: en.Hero = this._level.game.hero;
@@ -570,10 +569,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e.bump(dir * strength / 30.0 * 2.0, 0.0, null);
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.hasSetF("laserDamage", e.cd.baseFps, false)) {
-                    var inf: Data.Mob_skill;
-                    inf = super.getOldSkillInfos("laserVise");
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                    var inf: Data.Mob_skill = super.getOldSkillInfos("laserVise");
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     tool.atk.AttackUtils.hit(a, e);
                 }
             }
@@ -607,10 +604,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (this.lastSay != null && this.lastSay.cd.has("speech")) {
-                var sayTime: Float;
-                sayTime = this.lastSay.ftime / 60.0;
-                var openRate: Float;
-                openRate = sayTime / 0.1;
+                var sayTime: Float = this.lastSay.ftime / 60.0;
+                var openRate: Float = sayTime / 0.1;
                 if (openRate > 1.0) {
                     openRate = 1.0;
                 }
@@ -805,8 +800,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
-                var value: Float;
-                value = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+                var value: Float = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
                 r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             var toY: Int = this.combatZoneCYMax * 24;
@@ -951,8 +945,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (n >= heros.length) {
                         break;
                     }
-                    var h: en.Hero;
-                    h = heros[n];
+                    var h: en.Hero = heros[n];
                     n++;
                     h.cancelVelocities();
                     h.setAffectS(8, 1.0);
@@ -997,22 +990,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var i: Int;
         var p: HParticle;
         for (i in 0...n) {
-            var a: Float;
-            a = this.portalAng + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            var d: Float;
-            d = radius * (0.7 + Math.random() * 0.30000000000000004);
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
+            var a: Float = this.portalAng + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
+            var d: Float = radius * (0.7 + Math.random() * 0.30000000000000004);
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
             p.scaleX = p.scaleY = (0.25 + Math.random() * 0.55) * (Std.random(2) * 2 - 1) * s;
             p.colorize(c);
-            var a2: Float;
-            a2 = 0.85 + Math.random() * 0.15000000000000002;
+            var a2: Float = 0.85 + Math.random() * 0.15000000000000002;
             p.maxAlpha = a2;
-            var value9: Float;
-            value9 = a + 1.57 + 0.7 * dir;
-            var rand: Float;
-            rand = (1.0 + Math.random()) * s * dir;
+            var value9: Float = a + 1.57 + 0.7 * dir;
+            var rand: Float = (1.0 + Math.random()) * s * dir;
             p.moveAng(value9, rand);
             p.dr = (0.07 + Math.random() * 0.03) * dir;
             p.alphaFlicker = 0.6;
@@ -1153,8 +1140,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var cd2: tool.Cooldown = this.cd;
         var n: Int = -1631584256 | (uid & 2097151);
-        var flag: Bool = cd2._hasSetF(n, 0.02 * this.cd.baseFps, false);
-        if (flag) {
+        if (cd2._hasSetF(n, 0.02 * this.cd.baseFps, false)) {
             return;
         }
         var i: Int = 0;
@@ -1337,11 +1323,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, 0.3);
         } else {
             if (newCharges < oldCharges) {
-                var diff: Int;
-                diff = oldCharges - newCharges;
+                var diff: Int = oldCharges - newCharges;
                 for (i in newCharges...oldCharges) {
-                    var pt: h2d.col.Point;
-                    pt = points[i];
+                    var pt: h2d.col.Point = points[i];
                     this.fxSlot(pt, shoulder, Std.int(30 / diff), 1.0 / diff);
                 }
                 this.updateSlotsGfx(right, newCharges);
@@ -1430,8 +1414,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hands.push(rightSecondHand);
         this.bossLevel = 2;
         for (h in this.hands) {
-            var value: Float;
-            value = h.getIdleMinTime() * 0.9;
+            var value: Float = h.getIdleMinTime() * 0.9;
             h.idleTime = Math.random() * value;
         }
     }

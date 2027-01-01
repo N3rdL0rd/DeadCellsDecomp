@@ -80,15 +80,13 @@ class TimeKeeperShuriken extends en.Bullet {
             }
             if (sp == null) {
                 sp = this.spr.lib.h_get(this.spr.groupName, this.spr.frame, 0.5, 0.5);
-                var be3: en.mob.boss.TimeKeeper;
-                be3 = this.be;
+                var be3: en.mob.boss.TimeKeeper = this.be;
                 if (be3._infos == null) {
                     be3._infos = Data.mob.byId.get(be3.type);
                 }
                 var glowInnerColor: Null<Int>;
                 glowInnerColor = be3._infos.glowInnerColor;
-                var be2: en.mob.boss.TimeKeeper;
-                be2 = this.be;
+                var be2: en.mob.boss.TimeKeeper = this.be;
                 if (be2._infos == null) {
                     be2._infos = Data.mob.byId.get(be2.type);
                 }

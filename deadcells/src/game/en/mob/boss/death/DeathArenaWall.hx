@@ -193,11 +193,9 @@ class DeathArenaWall extends en.inter.ForceField {
         this.wallSprites.push(spr);
         var pixelOffset: Int = 0;
         for (spr in this.wallSprites) {
-            var destY: Float;
-            destY = spr.y;
+            var destY: Float = spr.y;
             spr.y -= 480 - pixelOffset;
-            var tw2: Tweenie;
-            tw2 = this.tw;
+            var tw2: Tweenie = this.tw;
 
             tw2.createMs(spr.y, destY, TType.TLinear, 800.0);
             pixelOffset += 4;

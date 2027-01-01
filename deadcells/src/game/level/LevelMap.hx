@@ -370,12 +370,10 @@ class LevelMap implements hxbit.Serializable {
                     if (this.collisions[cx + cy * this.wid] & 512 != 0 && cy < this.hei - 1) {
                         this.addSpot(21, cx, cy + 1);
                     }
-                    var flag: Bool;
-                    if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag = this.collisions[cx + cy * this.wid] & 1 != 0;
-                    } else {
-                        flag = true;
-                    }
+                    var flag: Bool = cx >= 0
+                        && cx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[cx + cy * this.wid] & 1 != 0 : true;
                     var noCollBit: Bool;
                     if (!flag) {
                         var belowCy: Int = cy + 1;
@@ -385,12 +383,10 @@ class LevelMap implements hxbit.Serializable {
                     }
                     if (noCollBit) {
                         var leftCx: Int = cx - 1;
-                        var flag4: Bool;
-                        if (leftCx >= 0 && leftCx < this.wid && cy >= 0 && cy < this.hei) {
-                            flag4 = this.collisions[leftCx + cy * this.wid] & 1 != 0;
-                        } else {
-                            flag4 = true;
-                        }
+                        var flag4: Bool = leftCx >= 0
+                            && leftCx < this.wid
+                            && cy >= 0
+                            && cy < this.hei ? this.collisions[leftCx + cy * this.wid] & 1 != 0 : true;
                         var flag5: Bool;
                         if (flag4) {
                             var leftCx: Int = cx - 1;
@@ -420,12 +416,10 @@ class LevelMap implements hxbit.Serializable {
                             this.addSpot(19, cx, cy);
                         }
                         var rightCx: Int = cx + 1;
-                        var flag6: Bool;
-                        if (rightCx >= 0 && rightCx < this.wid && cy >= 0 && cy < this.hei) {
-                            flag6 = this.collisions[rightCx + cy * this.wid] & 1 != 0;
-                        } else {
-                            flag6 = true;
-                        }
+                        var flag6: Bool = rightCx >= 0
+                            && rightCx < this.wid
+                            && cy >= 0
+                            && cy < this.hei ? this.collisions[rightCx + cy * this.wid] & 1 != 0 : true;
                         var flag7: Bool;
                         if (flag6) {
                             var rightCx: Int = cx + 1;
@@ -470,21 +464,18 @@ class LevelMap implements hxbit.Serializable {
                                     for (y in 0...m.height) {
                                         var n17: Int = r.x + m.cx + x;
                                         var n18: Int = r.y + m.cy + y + 1;
-                                        var flag8: Bool;
-                                        if (n17 >= 0 && n17 < this.wid && n18 >= 0 && n18 < this.hei) {
-                                            flag8 = this.collisions[n17 + n18 * this.wid] & 1 != 0;
-                                        } else {
-                                            flag8 = true;
-                                        }
+                                        var flag8: Bool = n17 >= 0
+                                            && n17 < this.wid
+                                            && n18 >= 0
+                                            && n18 < this.hei ? this.collisions[n17 + n18 * this.wid] & 1 != 0 : true;
                                         var flag9: Bool;
                                         if (!flag8) {
                                             var n19: Int = r.x + m.cx + x;
                                             var n20: Int = r.y + m.cy + y - 1;
-                                            if (n19 >= 0 && n19 < this.wid && n20 >= 0 && n20 < this.hei) {
-                                                flag9 = this.collisions[n19 + n20 * this.wid] & 1 != 0;
-                                            } else {
-                                                flag9 = true;
-                                            }
+                                            flag9 = n19 >= 0
+                                                && n19 < this.wid
+                                                && n20 >= 0
+                                                && n20 < this.hei ? this.collisions[n19 + n20 * this.wid] & 1 != 0 : true;
                                         } else {
                                             flag9 = true;
                                         }
@@ -492,11 +483,10 @@ class LevelMap implements hxbit.Serializable {
                                         if (!flag9) {
                                             var n21: Int = r.x + m.cx + x - 1;
                                             var n22: Int = r.y + m.cy + y;
-                                            if (n21 >= 0 && n21 < this.wid && n22 >= 0 && n22 < this.hei) {
-                                                flag10 = this.collisions[n21 + n22 * this.wid] & 1 != 0;
-                                            } else {
-                                                flag10 = true;
-                                            }
+                                            flag10 = n21 >= 0
+                                                && n21 < this.wid
+                                                && n22 >= 0
+                                                && n22 < this.hei ? this.collisions[n21 + n22 * this.wid] & 1 != 0 : true;
                                         } else {
                                             flag10 = true;
                                         }
@@ -504,11 +494,10 @@ class LevelMap implements hxbit.Serializable {
                                         if (!flag10) {
                                             var n23: Int = r.x + m.cx + x + 1;
                                             var n24: Int = r.y + m.cy + y;
-                                            if (n23 >= 0 && n23 < this.wid && n24 >= 0 && n24 < this.hei) {
-                                                flag11 = this.collisions[n23 + n24 * this.wid] & 1 != 0;
-                                            } else {
-                                                flag11 = true;
-                                            }
+                                            flag11 = n23 >= 0
+                                                && n23 < this.wid
+                                                && n24 >= 0
+                                                && n24 < this.hei ? this.collisions[n23 + n24 * this.wid] & 1 != 0 : true;
                                         } else {
                                             flag11 = true;
                                         }
@@ -603,12 +592,10 @@ class LevelMap implements hxbit.Serializable {
                                     for (y in 0...m.height) {
                                         var n25: Int = r.x + m.cx + x;
                                         var n26: Int = r.y + m.cy + y;
-                                        var flag12: Bool;
-                                        if (n25 >= 0 && n25 < this.wid && n26 >= 0 && n26 < this.hei) {
-                                            flag12 = this.collisions[n25 + n26 * this.wid] & 1 != 0;
-                                        } else {
-                                            flag12 = true;
-                                        }
+                                        var flag12: Bool = n25 >= 0
+                                            && n25 < this.wid
+                                            && n26 >= 0
+                                            && n26 < this.hei ? this.collisions[n25 + n26 * this.wid] & 1 != 0 : true;
                                         if (!flag12) {
                                             this.addSpot(5, r.x + m.cx + x, r.y + m.cy + y);
                                         }
@@ -640,7 +627,8 @@ class LevelMap implements hxbit.Serializable {
                                             flag13 = false;
                                         } else {
                                             var fastSpot: SpotFlags = this.fastSpots[cellIdx];
-                                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag13 = true; } else { flag13 = false; }
+                                            flag13 = fastSpot != null
+                                                && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0 ? true : false;
                                         }
                                         if (flag13) {
                                             this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
@@ -673,20 +661,16 @@ class LevelMap implements hxbit.Serializable {
             }
             for (cx in 0...this.wid) {
                 for (cy in 0...this.hei) {
-                    var flag14: Bool;
-                    if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag14 = this.collisions[cx + cy * this.wid] & 1 != 0;
-                    } else {
-                        flag14 = true;
-                    }
+                    var flag14: Bool = cx >= 0
+                        && cx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[cx + cy * this.wid] & 1 != 0 : true;
                     if (flag14) {
                         var belowCy: Int = cy + 1;
-                        var flag15: Bool;
-                        if (cx >= 0 && cx < this.wid && belowCy >= 0 && belowCy < this.hei) {
-                            flag15 = this.collisions[cx + belowCy * this.wid] & 1 != 0;
-                        } else {
-                            flag15 = true;
-                        }
+                        var flag15: Bool = cx >= 0
+                            && cx < this.wid
+                            && belowCy >= 0
+                            && belowCy < this.hei ? this.collisions[cx + belowCy * this.wid] & 1 != 0 : true;
                         var flag16: Bool;
                         if (!flag15) {
                             var spotK2: Int = 0;                        var cellIdx: Int = cx + (cy + 1) * this.wid;
@@ -695,7 +679,8 @@ class LevelMap implements hxbit.Serializable {
                                 flag17 = false;
                             } else {
                                 var fastSpot2: SpotFlags = this.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag17 = true; } else { flag17 = false; }
+                                flag17 = fastSpot2 != null
+                                    && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0 ? true : false;
                             }
                             flag16 = !flag17;
                         } else {
@@ -709,7 +694,8 @@ class LevelMap implements hxbit.Serializable {
                                 flag19 = false;
                             } else {
                                 var fastSpot3: SpotFlags = this.fastSpots[cellIdx];
-                                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag19 = true; } else { flag19 = false; }
+                                flag19 = fastSpot3 != null
+                                    && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0 ? true : false;
                             }
                             flag18 = !flag19;
                         } else {
@@ -720,28 +706,23 @@ class LevelMap implements hxbit.Serializable {
                         }
                     } else {
                         var belowCy: Int = cy + 1;
-                        var flag20: Bool;
-                        if (cx >= 0 && cx < this.wid && belowCy >= 0 && belowCy < this.hei) {
-                            flag20 = this.collisions[cx + belowCy * this.wid] & 1 != 0;
-                        } else {
-                            flag20 = true;
-                        }
+                        var flag20: Bool = cx >= 0
+                            && cx < this.wid
+                            && belowCy >= 0
+                            && belowCy < this.hei ? this.collisions[cx + belowCy * this.wid] & 1 != 0 : true;
                         if (!flag20) {
                             var rightCx: Int = cx + 1;
-                            var flag21: Bool;
-                            if (rightCx >= 0 && rightCx < this.wid && cy >= 0 && cy < this.hei) {
-                                flag21 = this.collisions[rightCx + cy * this.wid] & 1 != 0;
-                            } else {
-                                flag21 = true;
-                            }
+                            var flag21: Bool = rightCx >= 0
+                                && rightCx < this.wid
+                                && cy >= 0
+                                && cy < this.hei ? this.collisions[rightCx + cy * this.wid] & 1 != 0 : true;
                             var flag22: Bool;
                             if (!flag21) {
                                 var rightCx: Int = cx + 1;
-                                var y=cy + 1;                            if (rightCx >= 0 && rightCx < this.wid && y >= 0 && y < this.hei) {
-                                    flag22 = this.collisions[rightCx + y * this.wid] & 1 != 0;
-                                } else {
-                                    flag22 = true;
-                                }
+                                var y=cy + 1;                            flag22 = rightCx >= 0
+                                    && rightCx < this.wid
+                                    && y >= 0
+                                    && y < this.hei ? this.collisions[rightCx + y * this.wid] & 1 != 0 : true;
                             } else {
                                 flag22 = false;
                             }
@@ -750,21 +731,18 @@ class LevelMap implements hxbit.Serializable {
                                 for (d in 0...3) {
                                     var rightCx: Int = cx + 1;
                                     var n37: Int = cy + 1 + d;
-                                    var flag23: Bool;
-                                    if (rightCx >= 0 && rightCx < this.wid && n37 >= 0 && n37 < this.hei) {
-                                        flag23 = this.collisions[rightCx + n37 * this.wid] & 1 != 0;
-                                    } else {
-                                        flag23 = true;
-                                    }
+                                    var flag23: Bool = rightCx >= 0
+                                        && rightCx < this.wid
+                                        && n37 >= 0
+                                        && n37 < this.hei ? this.collisions[rightCx + n37 * this.wid] & 1 != 0 : true;
                                     var flag24: Bool;
                                     if (!flag23) {
                                         var rightCx: Int = cx + 1;
                                         var n39: Int = cy + 2 + d;
-                                        if (rightCx >= 0 && rightCx < this.wid && n39 >= 0 && n39 < this.hei) {
-                                            flag24 = this.collisions[rightCx + n39 * this.wid] & 1 != 0;
-                                        } else {
-                                            flag24 = true;
-                                        }
+                                        flag24 = rightCx >= 0
+                                            && rightCx < this.wid
+                                            && n39 >= 0
+                                            && n39 < this.hei ? this.collisions[rightCx + n39 * this.wid] & 1 != 0 : true;
                                     } else {
                                         flag24 = false;
                                     }
@@ -775,20 +753,17 @@ class LevelMap implements hxbit.Serializable {
                                 }
                             }
                             var leftCx: Int = cx - 1;
-                            var flag25: Bool;
-                            if (leftCx >= 0 && leftCx < this.wid && cy >= 0 && cy < this.hei) {
-                                flag25 = this.collisions[leftCx + cy * this.wid] & 1 != 0;
-                            } else {
-                                flag25 = true;
-                            }
+                            var flag25: Bool = leftCx >= 0
+                                && leftCx < this.wid
+                                && cy >= 0
+                                && cy < this.hei ? this.collisions[leftCx + cy * this.wid] & 1 != 0 : true;
                             var flag26: Bool;
                             if (!flag25) {
                                 var leftCx: Int = cx - 1;
-                                var y=cy + 1;                            if (leftCx >= 0 && leftCx < this.wid && y >= 0 && y < this.hei) {
-                                    flag26 = this.collisions[leftCx + y * this.wid] & 1 != 0;
-                                } else {
-                                    flag26 = true;
-                                }
+                                var y=cy + 1;                            flag26 = leftCx >= 0
+                                    && leftCx < this.wid
+                                    && y >= 0
+                                    && y < this.hei ? this.collisions[leftCx + y * this.wid] & 1 != 0 : true;
                             } else {
                                 flag26 = false;
                             }
@@ -797,21 +772,18 @@ class LevelMap implements hxbit.Serializable {
                                 for (d in 0...3) {
                                     var leftCx: Int = cx - 1;
                                     var n43: Int = cy + 1 + d;
-                                    var flag27: Bool;
-                                    if (leftCx >= 0 && leftCx < this.wid && n43 >= 0 && n43 < this.hei) {
-                                        flag27 = this.collisions[leftCx + n43 * this.wid] & 1 != 0;
-                                    } else {
-                                        flag27 = true;
-                                    }
+                                    var flag27: Bool = leftCx >= 0
+                                        && leftCx < this.wid
+                                        && n43 >= 0
+                                        && n43 < this.hei ? this.collisions[leftCx + n43 * this.wid] & 1 != 0 : true;
                                     var flag28: Bool;
                                     if (!flag27) {
                                         var leftCx: Int = cx - 1;
                                         var n45: Int = cy + 2 + d;
-                                        if (leftCx >= 0 && leftCx < this.wid && n45 >= 0 && n45 < this.hei) {
-                                            flag28 = this.collisions[leftCx + n45 * this.wid] & 1 != 0;
-                                        } else {
-                                            flag28 = true;
-                                        }
+                                        flag28 = leftCx >= 0
+                                            && leftCx < this.wid
+                                            && n45 >= 0
+                                            && n45 < this.hei ? this.collisions[leftCx + n45 * this.wid] & 1 != 0 : true;
                                     } else {
                                         flag28 = false;
                                     }
@@ -823,20 +795,16 @@ class LevelMap implements hxbit.Serializable {
                             }
                         }
                         var belowCy2: Int = cy + 1;
-                        var flag29: Bool;
-                        if (cx >= 0 && cx < this.wid && belowCy2 >= 0 && belowCy2 < this.hei) {
-                            flag29 = this.collisions[cx + belowCy2 * this.wid] & 1 != 0;
-                        } else {
-                            flag29 = true;
-                        }
+                        var flag29: Bool = cx >= 0
+                            && cx < this.wid
+                            && belowCy2 >= 0
+                            && belowCy2 < this.hei ? this.collisions[cx + belowCy2 * this.wid] & 1 != 0 : true;
                         if (flag29) {
                             var leftCx: Int = cx - 1;
-                            var flag30: Bool;
-                            if (leftCx >= 0 && leftCx < this.wid && cy >= 0 && cy < this.hei) {
-                                flag30 = this.collisions[leftCx + cy * this.wid] & 1 != 0;
-                            } else {
-                                flag30 = true;
-                            }
+                            var flag30: Bool = leftCx >= 0
+                                && leftCx < this.wid
+                                && cy >= 0
+                                && cy < this.hei ? this.collisions[leftCx + cy * this.wid] & 1 != 0 : true;
                             var noCollBit: Bool;
                             if (flag30) {
                                 var leftCx: Int = cx - 1;
@@ -856,12 +824,10 @@ class LevelMap implements hxbit.Serializable {
                                 this.addSpot(9, cx, cy);
                             }
                             var rightCx: Int = cx + 1;
-                            var flag33: Bool;
-                            if (rightCx >= 0 && rightCx < this.wid && cy >= 0 && cy < this.hei) {
-                                flag33 = this.collisions[rightCx + cy * this.wid] & 1 != 0;
-                            } else {
-                                flag33 = true;
-                            }
+                            var flag33: Bool = rightCx >= 0
+                                && rightCx < this.wid
+                                && cy >= 0
+                                && cy < this.hei ? this.collisions[rightCx + cy * this.wid] & 1 != 0 : true;
                             var noCollBit2: Bool;
                             if (flag33) {
                                 var rightCx: Int = cx + 1;
@@ -882,28 +848,23 @@ class LevelMap implements hxbit.Serializable {
                             }
                         }
                         var belowCy3: Int = cy + 1;
-                        var flag36: Bool;
-                        if (cx >= 0 && cx < this.wid && belowCy3 >= 0 && belowCy3 < this.hei) {
-                            flag36 = this.collisions[cx + belowCy3 * this.wid] & 1 != 0;
-                        } else {
-                            flag36 = true;
-                        }
+                        var flag36: Bool = cx >= 0
+                            && cx < this.wid
+                            && belowCy3 >= 0
+                            && belowCy3 < this.hei ? this.collisions[cx + belowCy3 * this.wid] & 1 != 0 : true;
                         if (flag36) {
                             this.addSpot(11, cx, cy);
                             var aboveCy: Int = cy - 1;
-                            var flag37: Bool;
-                            if (cx >= 0 && cx < this.wid && aboveCy >= 0 && aboveCy < this.hei) {
-                                flag37 = this.collisions[cx + aboveCy * this.wid] & 1 != 0;
-                            } else {
-                                flag37 = true;
-                            }
+                            var flag37: Bool = cx >= 0
+                                && cx < this.wid
+                                && aboveCy >= 0
+                                && aboveCy < this.hei ? this.collisions[cx + aboveCy * this.wid] & 1 != 0 : true;
                             var flag38: Bool;
                             if (!flag37) {
-                                var y=cy - 2;                            if (cx >= 0 && cx < this.wid && y >= 0 && y < this.hei) {
-                                    flag38 = this.collisions[cx + y * this.wid] & 1 != 0;
-                                } else {
-                                    flag38 = true;
-                                }
+                                var y=cy - 2;                            flag38 = cx >= 0
+                                    && cx < this.wid
+                                    && y >= 0
+                                    && y < this.hei ? this.collisions[cx + y * this.wid] & 1 != 0 : true;
                             } else {
                                 flag38 = false;
                             }
@@ -947,12 +908,10 @@ class LevelMap implements hxbit.Serializable {
             for (cx in 0...this.wid) {
                 var hei: Int = this.hei;
                 var prevHei: Int = hei - 1;
-                var flag39: Bool;
-                if (cx >= 0 && cx < this.wid && prevHei >= 0 && prevHei < this.hei) {
-                    flag39 = this.collisions[cx + prevHei * this.wid] & 1 != 0;
-                } else {
-                    flag39 = true;
-                }
+                var flag39: Bool = cx >= 0
+                    && cx < this.wid
+                    && prevHei >= 0
+                    && prevHei < this.hei ? this.collisions[cx + prevHei * this.wid] & 1 != 0 : true;
                 if (flag39) {
                     if (sx > -1) {
                         addFatalFall(sx, cx - 1);
@@ -989,8 +948,7 @@ class LevelMap implements hxbit.Serializable {
                     flag = false;
                 }
                 if (flag) {
-                    var d: Int;
-                    d = this.collisions[cx + cy * this.wid];
+                    var d: Int = this.collisions[cx + cy * this.wid];
                     d = d | 1;
                     d = d & -129;
                     d = d & -3;
@@ -1011,8 +969,7 @@ class LevelMap implements hxbit.Serializable {
                 cx = r.x + m.cx;
                 var cy: Int;
                 cy = r.y + m.cy;
-                var mKind: String;
-                mKind = m.kind;
+                var mKind: String = m.kind;
                 var h: Int;
                 switch (mKind) {
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
@@ -1023,16 +980,17 @@ class LevelMap implements hxbit.Serializable {
                         h = 0;
                 }
                 if (h > 0) {
-                    var y: Int;
-                    y = cy - h;
+                    var y: Int = cy - h;
                     while (y >= 0) {
-                        var stop: Bool;
-                        stop = cx < 0 || cx >= this.wid || y < 0 || y >= this.hei || this.collisions[cx + y * this.wid] & 1 != 0;
+                        var stop: Bool = cx < 0
+                            || cx >= this.wid
+                            || y < 0
+                            || y >= this.hei
+                            || this.collisions[cx + y * this.wid] & 1 != 0;
                         if (stop) {
                             break;
                         }
-                        var d: Int;
-                        d = this.collisions[cx + y * this.wid];
+                        var d: Int = this.collisions[cx + y * this.wid];
                         d = d | 1;
                         this.collisions[cx + y * this.wid] = d;
                         y--;
@@ -1049,8 +1007,7 @@ class LevelMap implements hxbit.Serializable {
             }
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "OverrideColOutside" && r.flags.toInt() & 8 != 0) {
-                    var mCustomId: String;
-                    mCustomId = m.customId;
+                    var mCustomId: String = m.customId;
                     var colType: ColType;
                     if (mCustomId == null) {
                         colType = ColType.Empty;
@@ -1065,11 +1022,9 @@ class LevelMap implements hxbit.Serializable {
                             default: ColType.Empty;
                         }
                     }
-                    var mWidth: Int;
-                    mWidth = m.width;
+                    var mWidth: Int = m.width;
                     for (xOff in 0...mWidth) {
-                        var mHeight: Int;
-                        mHeight = m.height;
+                        var mHeight: Int = m.height;
                         for (yOff in 0...mHeight) {
                             var cx: Int;
                             cx = r.x + m.cx + xOff;
@@ -1403,12 +1358,10 @@ class LevelMap implements hxbit.Serializable {
         }
         for (cx in 0...this.wid) {
             for (cy in 0...this.hei) {
-                var flag: Bool;
-                if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                    flag = this.collisions[cx + cy * this.wid] & 1 != 0;
-                } else {
-                    flag = true;
-                }
+                var flag: Bool = cx >= 0
+                    && cx < this.wid
+                    && cy >= 0
+                    && cy < this.hei ? this.collisions[cx + cy * this.wid] & 1 != 0 : true;
                 var noCollBit: Bool;
                 if (!flag) {
                     var belowCy: Int = cy + 1;
@@ -1418,20 +1371,17 @@ class LevelMap implements hxbit.Serializable {
                 }
                 if (noCollBit) {
                     var rightCx: Int = cx + 1;
-                    var flag5: Bool;
-                    if (rightCx >= 0 && rightCx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag5 = this.collisions[rightCx + cy * this.wid] & 1 != 0;
-                    } else {
-                        flag5 = true;
-                    }
+                    var flag5: Bool = rightCx >= 0
+                        && rightCx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[rightCx + cy * this.wid] & 1 != 0 : true;
                     var flag6: Bool;
                     if (!flag5) {
                         var rightCx: Int = cx + 1;
-                        var boundary=cy + 1;                    if (rightCx >= 0 && rightCx < this.wid && boundary >= 0 && boundary < this.hei) {
-                            flag6 = this.collisions[rightCx + boundary * this.wid] & 1 != 0;
-                        } else {
-                            flag6 = true;
-                        }
+                        var boundary=cy + 1;                    flag6 = rightCx >= 0
+                            && rightCx < this.wid
+                            && boundary >= 0
+                            && boundary < this.hei ? this.collisions[rightCx + boundary * this.wid] & 1 != 0 : true;
                     } else {
                         flag6 = false;
                     }
@@ -1442,20 +1392,17 @@ class LevelMap implements hxbit.Serializable {
                         decoGrid36[idx] = varrmw | 1024;
                     }
                     var leftCx: Int = cx - 1;
-                    var flag7: Bool;
-                    if (leftCx >= 0 && leftCx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag7 = this.collisions[leftCx + cy * this.wid] & 1 != 0;
-                    } else {
-                        flag7 = true;
-                    }
+                    var flag7: Bool = leftCx >= 0
+                        && leftCx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[leftCx + cy * this.wid] & 1 != 0 : true;
                     var flag2: Bool;
                     if (!flag7) {
                         var leftCx: Int = cx - 1;
-                        var boundary=cy + 1;                    if (leftCx >= 0 && leftCx < this.wid && boundary >= 0 && boundary < this.hei) {
-                            flag2 = this.collisions[leftCx + boundary * this.wid] & 1 != 0;
-                        } else {
-                            flag2 = true;
-                        }
+                        var boundary=cy + 1;                    flag2 = leftCx >= 0
+                            && leftCx < this.wid
+                            && boundary >= 0
+                            && boundary < this.hei ? this.collisions[leftCx + boundary * this.wid] & 1 != 0 : true;
                     } else {
                         flag2 = false;
                     }
@@ -1474,12 +1421,10 @@ class LevelMap implements hxbit.Serializable {
             }
             for(cx in r.x...(r.x+r.wid)){
                 for(cy in r.y...(r.y+r.hei)){
-                    var flag8: Bool;
-                    if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag8 = this.collisions[cx + cy * this.wid] & 225 == 1;
-                    } else {
-                        flag8 = true;
-                    }
+                    var flag8: Bool = cx >= 0
+                        && cx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[cx + cy * this.wid] & 225 == 1 : true;
                     var flag9: Bool;
                     if (flag8) {
                         flag9 = if (cx>=0 && cx<this.wid && cy>=0 && cy<this.hei) { if(this.collisions[cx+cy*this.wid]&8!=0) {
@@ -1528,7 +1473,7 @@ class LevelMap implements hxbit.Serializable {
                     flag10 = false;
                 } else {
                     var fastSpot: SpotFlags = this.fastSpots[cellIdx];
-                    if (fastSpot != null && (spotK4 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK4 != 0) { flag10 = true; } else { flag10 = false; }
+                    flag10 = fastSpot != null && (spotK4 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK4 != 0 ? true : false;
                 }
                 var flag11: Bool;
                 if (flag10) {
@@ -1539,7 +1484,8 @@ class LevelMap implements hxbit.Serializable {
                         flag12 = false;
                     } else {
                         var fastSpot2: SpotFlags = this.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (spotK5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK5 != 0) { flag12 = true; } else { flag12 = false; }
+                        flag12 = fastSpot2 != null
+                            && (spotK5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK5 != 0 ? true : false;
                     }
                     flag11 = !flag12;
                 } else {
@@ -1551,23 +1497,20 @@ class LevelMap implements hxbit.Serializable {
                     var varrmw: Int = decoGrid39[cellIdx];
                     decoGrid39[cellIdx] = varrmw | 67108864;
                 }
-                var flag13: Bool;
-                if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                    flag13 = this.collisions[cx + cy * this.wid] & 225 == 1;
-                } else {
-                    flag13 = true;
-                }
+                var flag13: Bool = cx >= 0
+                    && cx < this.wid
+                    && cy >= 0
+                    && cy < this.hei ? this.collisions[cx + cy * this.wid] & 225 == 1 : true;
                 if (flag13) {
                     var cellIdx: Int = cx + cy * this.wid;
                     var decoGrid40: Array<Int> = this.decoGrid;
                     var varrmw: Int = decoGrid40[cellIdx];
                     decoGrid40[cellIdx] = varrmw | 64;
-                    var hit5: Bool;
                     var hit2 = if (cx>=0 && cx<this.wid && cy>=0 && cy<this.hei) { if(this.collisions[cx+cy*this.wid]&8!=0) {
                             var below = cy+1; if ((cx>=0 && cx<this.wid && below>=0 && below<this.hei ? this.collisions[cx+below*this.wid]&1!=0:true)) {
                                 var above = cy-1; cx>=0 && cx<this.wid && above>=0 && above<this.hei && this.collisions[cx+above*this.wid]&512!=0;
                             } else true;
-                        } else false;  } else false;hit5=hit2;
+                        } else false;  } else false;var hit5: Bool = hit2;
                     if (hit5) {
                         var cellIdx: Int = cx + cy * this.wid;
                         var decoGrid41: Array<Int> = this.decoGrid;
@@ -1642,11 +1585,10 @@ class LevelMap implements hxbit.Serializable {
                     }
                     var flag16: Bool;
                     if (cy > 0) {
-                        var boundary=cy - 1;                    if (cx >= 0 && cx < this.wid && boundary >= 0 && boundary < this.hei) {
-                            flag16 = this.collisions[cx + boundary * this.wid] & 225 == 1;
-                        } else {
-                            flag16 = true;
-                        }
+                        var boundary=cy - 1;                    flag16 = cx >= 0
+                            && cx < this.wid
+                            && boundary >= 0
+                            && boundary < this.hei ? this.collisions[cx + boundary * this.wid] & 225 == 1 : true;
                     } else {
                         flag16 = false;
                     }
@@ -1656,12 +1598,11 @@ class LevelMap implements hxbit.Serializable {
                         var varrmw: Int = decoGrid45[cellIdx];
                         decoGrid45[cellIdx] = varrmw | 4194304;
                         var aboveCy: Int = cy - 1;
-                        var hit6: Bool;
                         var hit3 = if (cx>=0 && cx<this.wid && aboveCy>=0 && aboveCy<this.hei) { if(this.collisions[cx+aboveCy*this.wid]&8!=0) {
                                 var below = aboveCy+1; if ((cx>=0 && cx<this.wid && below>=0 && below<this.hei ? this.collisions[cx+below*this.wid]&1!=0:true)) {
                                     var above = aboveCy-1; cx>=0 && cx<this.wid && above>=0 && above<this.hei && this.collisions[cx+above*this.wid]&512!=0;
                                 } else true;
-                            } else false;  } else false;hit6=hit3;
+                            } else false;  } else false;var hit6: Bool = hit3;
                         if (hit6) {
                             var cellIdx: Int = cx + cy * this.wid;
                             var decoGrid46: Array<Int> = this.decoGrid;
@@ -1670,19 +1611,16 @@ class LevelMap implements hxbit.Serializable {
                         }
                     }
                     var rightCx: Int = cx + 1;
-                    var flag17: Bool;
-                    if (rightCx >= 0 && rightCx < this.wid && cy >= 0 && cy < this.hei) {
-                        flag17 = this.collisions[rightCx + cy * this.wid] & 225 == 1;
-                    } else {
-                        flag17 = true;
-                    }
+                    var flag17: Bool = rightCx >= 0
+                        && rightCx < this.wid
+                        && cy >= 0
+                        && cy < this.hei ? this.collisions[rightCx + cy * this.wid] & 225 == 1 : true;
                     var flag18: Bool;
                     if (!flag17) {
-                        var boundary=cx - 1;                    if (boundary >= 0 && boundary < this.wid && cy >= 0 && cy < this.hei) {
-                            flag18 = this.collisions[boundary + cy * this.wid] & 225 == 1;
-                        } else {
-                            flag18 = true;
-                        }
+                        var boundary=cx - 1;                    flag18 = boundary >= 0
+                            && boundary < this.wid
+                            && cy >= 0
+                            && cy < this.hei ? this.collisions[boundary + cy * this.wid] & 225 == 1 : true;
                     } else {
                         flag18 = true;
                     }
@@ -1889,8 +1827,7 @@ class LevelMap implements hxbit.Serializable {
     public function hasZoneDecoFlag(f: DecoFlag, cx: Int, cy: Int, width: Int, height: Int, onEveryTile: Bool = false): Bool {
         var n: Int = cx + width;
         for (x in cx...n) {
-            var n2: Int;
-            n2 = cy + height;
+            var n2: Int = cy + height;
             for (y in cy...n2) {
                 var decoGrid: Int = (x >= 0 && x < this.wid && y >= 0 && y < this.hei ? this.decoGrid[x + y * this.wid] : 0);
                 if (decoGrid & 1 << Type.enumIndex(f) != 0) {
@@ -1910,8 +1847,7 @@ class LevelMap implements hxbit.Serializable {
     public function hasZoneAnyDecoFlag(f: Int, cx: Int, cy: Int, width: Int, height: Int): Bool {
         var n: Int = cx + width;
         for (x in cx...n) {
-            var n2: Int;
-            n2 = cy + height;
+            var n2: Int = cy + height;
             for (y in cy...n2) {
                 var decoGrid: Int = (x >= 0 && x < this.wid && y >= 0 && y < this.hei ? this.decoGrid[x + y * this.wid] : 0);
                 if (decoGrid & f != 0) {
@@ -1945,8 +1881,7 @@ class LevelMap implements hxbit.Serializable {
     public function checkCollRect(cx: Int, cy: Int, wid: Int, hei: Int, wantedColl: Bool): Bool {
         var n: Int = cx + wid;
         for (x in cx...n) {
-            var n2: Int;
-            n2 = cy + hei;
+            var n2: Int = cy + hei;
             for (y in cy...n2) {
                 var flag: Bool;
                 if ((this.hasColl(x, y)) == wantedColl) {
@@ -1957,67 +1892,22 @@ class LevelMap implements hxbit.Serializable {
                             if (this.collisions[x + y * this.wid] & 64 != 0) {
                                 flag = true;
                             } else if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                    if (this.hasColl(x, y + 1)) {
-                                        flag = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        flag = true;
-                                    }
-                                } else {
-                                    flag = false;
-                                }
+                                flag = this.collisions[x + y * this.wid] & 8 != 0
+                                    && (!this.hasColl(x, y + 1) || x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0);
                             } else {
                                 flag = false;
                             }
                         } else {
-                            if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                    if (this.hasColl(x, y + 1)) {
-                                        flag = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        flag = true;
-                                    }
-                                } else {
-                                    flag = false;
-                                }
-                            } else {
-                                flag = false;
-                            }
+                            flag = x >= 0
+                                && x < this.wid
+                                && y >= 0
+                                && y < this.hei
+                                && this.collisions[x + y * this.wid] & 8 != 0
+                                && (!this.hasColl(x, y + 1) || x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0);
                         }
                     } else {
-                        if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                            if (this.collisions[x + y * this.wid] & 64 == 0) {
-                                if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                    if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                        if (this.hasColl(x, y + 1)) {
-                                            flag = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                        } else {
-                                            flag = true;
-                                        }
-                                    } else {
-                                        flag = false;
-                                    }
-                                } else {
-                                    flag = false;
-                                }
-                            } else {
-                                flag = true;
-                            }
-                        } else {
-                            if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                    if (this.hasColl(x, y + 1)) {
-                                        flag = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        flag = true;
-                                    }
-                                } else {
-                                    flag = false;
-                                }
-                            } else {
-                                flag = false;
-                            }
-                        }
+                        flag = x >= 0 && x < this.wid && y >= 0 && y < this.hei ? this.collisions[x + y * this.wid] & 64 != 0
+                            || x >= 0 && x < this.wid && y >= 0 && y < this.hei && this.collisions[x + y * this.wid] & 8 != 0 && (!this.hasColl(x, y + 1) || x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0) : x >= 0 && x < this.wid && y >= 0 && y < this.hei && this.collisions[x + y * this.wid] & 8 != 0 && (!this.hasColl(x, y + 1) || x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0);
                     }
                 } else {
                     flag = true;
@@ -2086,8 +1976,7 @@ class LevelMap implements hxbit.Serializable {
         if (this.hasColl(cx, cy - 1)) {
             var flag: Bool;
             if (cast(ignoreOneWay, Bool)) {
-                var aboveCy: Int;
-                aboveCy = cy - 1;
+                var aboveCy: Int = cy - 1;
                 if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                     if (this.collisions[cx + aboveCy * this.wid] & 8 != 0) {
                         if (this.hasColl(cx, aboveCy + 1)) {
@@ -2115,8 +2004,7 @@ class LevelMap implements hxbit.Serializable {
             if (cellIdx >= this.fastSpots.length) {
                 hasFakeCeil = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = this.fastSpots[cellIdx];
+                var fastSpot: SpotFlags = this.fastSpots[cellIdx];
                 var flag2: Bool;
                 if (fastSpot != null) {
                     var high: Int = (31 < spotBit0 ? fastSpot.high : fastSpot.low);
@@ -2137,8 +2025,7 @@ class LevelMap implements hxbit.Serializable {
             if (this.hasColl(cx, cy - 1)) {
                 var flag3: Bool;
                 if (cast(ignoreOneWay, Bool)) {
-                    var aboveCy: Int;
-                    aboveCy = cy - 1;
+                    var aboveCy: Int = cy - 1;
                     if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                         if (this.collisions[cx + aboveCy * this.wid] & 8 != 0) {
                             if (this.hasColl(cx, aboveCy + 1)) {
@@ -2165,8 +2052,7 @@ class LevelMap implements hxbit.Serializable {
                 if (cellIdx >= this.fastSpots.length) {
                     hasFakeCeil = false;
                 } else {
-                    var fastSpot2: SpotFlags;
-                    fastSpot2 = this.fastSpots[cellIdx];
+                    var fastSpot2: SpotFlags = this.fastSpots[cellIdx];
                     var flag4: Bool;
                     if (fastSpot2 != null) {
                         var high2: Int = (31 < spotBit1 ? fastSpot2.high : fastSpot2.low);
@@ -2192,21 +2078,13 @@ class LevelMap implements hxbit.Serializable {
             var flag: Bool;
             if (this.hasColl(cx - 1, cy)) {
                 if (cast(ignoreOneWay, Bool)) {
-                    var leftCx: Int;
-                    leftCx = cx - 1;
-                    if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                        if (this.collisions[leftCx + cy * this.wid] & 8 != 0) {
-                            if (this.hasColl(leftCx, cy + 1)) {
-                                flag = leftCx >= 0 && leftCx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[leftCx + (cy - 1) * this.wid] & 512 != 0;
-                            } else {
-                                flag = true;
-                            }
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
+                    var leftCx: Int = cx - 1;
+                    flag = cx - 1 >= 0
+                        && cx - 1 < this.wid
+                        && cy >= 0
+                        && cy < this.hei
+                        && this.collisions[leftCx + cy * this.wid] & 8 != 0
+                        && (!this.hasColl(leftCx, cy + 1) || leftCx >= 0 && leftCx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[leftCx + (cy - 1) * this.wid] & 512 != 0);
                 } else {
                     flag = false;
                 }
@@ -2226,21 +2104,13 @@ class LevelMap implements hxbit.Serializable {
             var flag: Bool;
             if (this.hasColl(cx + 1, cy)) {
                 if (cast(ignoreOneWay, Bool)) {
-                    var rightCx: Int;
-                    rightCx = cx + 1;
-                    if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                        if (this.collisions[rightCx + cy * this.wid] & 8 != 0) {
-                            if (this.hasColl(rightCx, cy + 1)) {
-                                flag = rightCx >= 0 && rightCx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[rightCx + (cy - 1) * this.wid] & 512 != 0;
-                            } else {
-                                flag = true;
-                            }
-                        } else {
-                            flag = false;
-                        }
-                    } else {
-                        flag = false;
-                    }
+                    var rightCx: Int = cx + 1;
+                    flag = cx + 1 >= 0
+                        && cx + 1 < this.wid
+                        && cy >= 0
+                        && cy < this.hei
+                        && this.collisions[rightCx + cy * this.wid] & 8 != 0
+                        && (!this.hasColl(rightCx, cy + 1) || rightCx >= 0 && rightCx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[rightCx + (cy - 1) * this.wid] & 512 != 0);
                 } else {
                     flag = false;
                 }
@@ -2303,20 +2173,14 @@ class LevelMap implements hxbit.Serializable {
         for (p in this.platforms) {
             var flag: Bool;
             if (exclusives) {
-                var pLMap: LevelMap;
-                pLMap = p.lMap;
-                var pLeft: Int;
-                pLeft = p.left;
-                var pWalkY: Int;
-                pWalkY = p.walkY;
+                var pLMap: LevelMap = p.lMap;
+                var pLeft: Int = p.left;
+                var pWalkY: Int = p.walkY;
                 var cellToRoom: Int = (pLeft >= 0 && pLeft < pLMap.wid && pWalkY >= 0 && pWalkY < pLMap.hei ? pLMap.cellToRoom[pLeft + pWalkY * pLMap.wid] : -1);
                 if (cellToRoom == rid) {
-                    var pLMap2: LevelMap;
-                    pLMap2 = p.lMap;
-                    var n: Int;
-                    n = p.left + p.wid - 1;
-                    var pWalkY2: Int;
-                    pWalkY2 = p.walkY;
+                    var pLMap2: LevelMap = p.lMap;
+                    var n: Int = p.left + p.wid - 1;
+                    var pWalkY2: Int = p.walkY;
                     var cellToRoom2: Int = (n >= 0 && n < pLMap2.wid && pWalkY2 >= 0 && pWalkY2 < pLMap2.hei ? pLMap2.cellToRoom[n + pWalkY2 * pLMap2.wid] : -1);
                     flag = cellToRoom2 == rid;
                 } else {
@@ -2338,20 +2202,14 @@ class LevelMap implements hxbit.Serializable {
         for (p in this.platforms) {
             var flag: Bool;
             if (exclusives) {
-                var pLMap: LevelMap;
-                pLMap = p.lMap;
-                var pLeft: Int;
-                pLeft = p.left;
-                var pWalkY: Int;
-                pWalkY = p.walkY;
+                var pLMap: LevelMap = p.lMap;
+                var pLeft: Int = p.left;
+                var pWalkY: Int = p.walkY;
                 var cellToRoom: Int = (pLeft >= 0 && pLeft < pLMap.wid && pWalkY >= 0 && pWalkY < pLMap.hei ? pLMap.cellToRoom[pLeft + pWalkY * pLMap.wid] : -1);
                 if (cellToRoom == rid) {
-                    var pLMap2: LevelMap;
-                    pLMap2 = p.lMap;
-                    var n2: Int;
-                    n2 = p.left + p.wid - 1;
-                    var pWalkY2: Int;
-                    pWalkY2 = p.walkY;
+                    var pLMap2: LevelMap = p.lMap;
+                    var n2: Int = p.left + p.wid - 1;
+                    var pWalkY2: Int = p.walkY;
                     var cellToRoom2: Int = (n2 >= 0 && n2 < pLMap2.wid && pWalkY2 >= 0 && pWalkY2 < pLMap2.hei ? pLMap2.cellToRoom[n2 + pWalkY2 * pLMap2.wid] : -1);
                     flag = cellToRoom2 == rid;
                 } else {
@@ -2443,8 +2301,7 @@ class LevelMap implements hxbit.Serializable {
                 if (idx >= this.fastSpots.length) {
                     flag7 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = this.fastSpots[idx];
+                    var fastSpot: SpotFlags = this.fastSpots[idx];
                     var spotK12: Int = 3;
                     if (fastSpot != null && (spotK12 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK12 != 0) { flag7 = true; } else { flag7 = false; }
                 }
@@ -2464,14 +2321,12 @@ class LevelMap implements hxbit.Serializable {
         }
         var n6: Int = pf.left + pf.wid - 1 + 1;
         for (cx in pf.left...n6) {
-            var cellIdx: Int;
-            cellIdx = cx + pf.walkY * this.wid;
+            var cellIdx: Int = cx + pf.walkY * this.wid;
             var flag8: Bool;
             if (cellIdx >= this.fastSpots.length) {
                 flag8 = false;
             } else {
-                var fastSpot2: SpotFlags;
-                fastSpot2 = this.fastSpots[cellIdx];
+                var fastSpot2: SpotFlags = this.fastSpots[cellIdx];
                 var spotK13: Int = 5;
                 if (fastSpot2 != null && (spotK13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK13 != 0) { flag8 = true; } else { flag8 = false; }
             }
@@ -2526,18 +2381,8 @@ class LevelMap implements hxbit.Serializable {
             var hei: Int;
             hei = this.hei;
             for (cy in 0...hei) {
-                var hasCol: Bool;
-                if (visibleCheck) {
-                    hasCol = this.hasCollEq(cx, cy, 225, 1);
-                } else {
-                    hasCol = this.hasColl(cx, cy);
-                }
-                var flag: Bool;
-                if (hasCol && visibleCheck) {
-                    flag = !(this.hasCollEq(cx - 1, cy, 225, 1));
-                } else {
-                    flag = !(this.hasColl(cx - 1, cy));
-                }
+                var hasCol: Bool = visibleCheck ? this.hasCollEq(cx, cy, 225, 1) : this.hasColl(cx, cy);
+                var flag: Bool = hasCol && visibleCheck ? !(this.hasCollEq(cx - 1, cy, 225, 1)) : !(this.hasColl(cx - 1, cy));
                 if (flag) {
                     if (curL == null) {
                         curL = { cx: cx, cy: cy, h: 1, dir: -1 };
@@ -2552,12 +2397,7 @@ class LevelMap implements hxbit.Serializable {
                         curL = null;
                     }
                 }
-                var flag2: Bool;
-                if (hasCol && visibleCheck) {
-                    flag2 = !(this.hasCollEq(cx + 1, cy, 225, 1));
-                } else {
-                    flag2 = !(this.hasColl(cx + 1, cy));
-                }
+                var flag2: Bool = hasCol && visibleCheck ? !(this.hasCollEq(cx + 1, cy, 225, 1)) : !(this.hasColl(cx + 1, cy));
                 if (flag2) {
                     if (curR == null) {
                         curR = { cx: cx, cy: cy, h: 1, dir: 1 };
@@ -2588,21 +2428,16 @@ class LevelMap implements hxbit.Serializable {
         var mask: Int = req | excl;
         var hei: Int = this.hei;
         for (cy in 0...hei) {
-            var sx: Int;
-            sx = -1;
-            var all: Int;
-            all = 0;
-            var curSplit: Int;
-            curSplit = 0;
+            var sx: Int = -1;
+            var all: Int = 0;
+            var curSplit: Int = 0;
             var wid: Int;
             wid = this.wid;
             for (cx in 0...wid) {
-                var f: Int;
-                f = this.decoGrid[cx + cy * this.wid];
+                var f: Int = this.decoGrid[cx + cy * this.wid];
                 if (f & mask == req) {
                     if (f & split != curSplit && sx > -1) {
-                        var diff: Int;
-                        diff = cx - sx;
+                        var diff: Int = cx - sx;
                         if (cx - sx >= minWidth && all & invalidate == 0) {
                             r.push(new DecoPlatform(sx, cy, diff, all));
                         }
@@ -2616,8 +2451,7 @@ class LevelMap implements hxbit.Serializable {
                     all = all | f;
                 } else {
                     if (sx > -1) {
-                        var diff: Int;
-                        diff = cx - sx;
+                        var diff: Int = cx - sx;
                         if (cx - sx >= minWidth && all & invalidate == 0) {
                             r.push(new DecoPlatform(sx, cy, diff, all));
                         }
@@ -2627,8 +2461,7 @@ class LevelMap implements hxbit.Serializable {
                 }
             }
             if (sx > -1) {
-                var diff: Int;
-                diff = this.wid - sx;
+                var diff: Int = this.wid - sx;
                 if (diff >= minWidth && all & invalidate == 0) {
                     r.push(new DecoPlatform(sx, cy, diff, all));
                 }
@@ -2657,17 +2490,14 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 size = botSize;
             }
-            var aX: Int;
-            aX = s.a.x;
-            var aboveBY: Int;
-            aboveBY = s.b.y - 1;
+            var aX: Int = s.a.x;
+            var aboveBY: Int = s.b.y - 1;
             var decoGrid: Int = (aX >= 0 && aX < this.wid && aboveBY >= 0 && aboveBY < this.hei ? this.decoGrid[aX + aboveBY * this.wid] : 0);
             if (decoGrid & 131072 != 0 && size > 1) {
                 size = 1;
             }
             if (size > 0) {
-                var t: DecoTransition;
-                t = new DecoTransition(s.a.x, s.a.y, size, s.b.y - s.a.y, Direction.Right);
+                var t: DecoTransition = new DecoTransition(s.a.x, s.a.y, size, s.b.y - s.a.y, Direction.Right);
                 result.push(t);
                 leftTransitions.push(t);
             }
@@ -2683,17 +2513,14 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 size = botSize;
             }
-            var leftAX: Int;
-            leftAX = s.a.x - 1;
-            var aboveBY: Int;
-            aboveBY = s.b.y - 1;
+            var leftAX: Int = s.a.x - 1;
+            var aboveBY: Int = s.b.y - 1;
             var decoGrid2: Int = (leftAX >= 0 && leftAX < this.wid && aboveBY >= 0 && aboveBY < this.hei ? this.decoGrid[leftAX + aboveBY * this.wid] : 0);
             if (decoGrid2 & 131072 != 0 && size > 1) {
                 size = 1;
             }
             if (size > 0) {
-                var t: DecoTransition;
-                t = new DecoTransition(s.a.x - size, s.a.y, size, s.b.y - s.a.y, Direction.Left);
+                var t: DecoTransition = new DecoTransition(s.a.x - size, s.a.y, size, s.b.y - s.a.y, Direction.Left);
                 result.push(t);
                 rightTransitions.push(t);
             }
@@ -2731,10 +2558,8 @@ class LevelMap implements hxbit.Serializable {
         for (lt in leftTransitions) {
             for (rt in rightTransitions) {
                 if (rt.xmin >= lt.xmin && rt.xmin < lt.xmax) {
-                    var ltXmin: Int;
-                    ltXmin = lt.xmin;
-                    var n4: Int;
-                    n4 = rt.xmax - rt.xmin >> 1;
+                    var ltXmin: Int = lt.xmin;
+                    var n4: Int = rt.xmax - rt.xmin >> 1;
                     rt.xmin = lt.xmax = ltXmin + n4;
                 }
             }
@@ -2813,20 +2638,17 @@ class LevelMap implements hxbit.Serializable {
         }
         var hei: Int = this.hei;
         for (cy in 0...hei) {
-            var wid3: Int;
-            wid3 = this.wid;
+            var wid3: Int = this.wid;
             for (cx in 0...wid3) {
                 var decoGrid: Int = (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei ? this.decoGrid[cx + cy * this.wid] : 0);
                 if (decoGrid & mask == req) {
-                    var varrmw: Int;
-                    varrmw = tmpRow[cx];
+                    var varrmw: Int = tmpRow[cx];
                     tmpRow[cx] = varrmw + 1;
                 } else {
                     tmpRow[cx] = 0;
                 }
             }
-            var area: Int;
-            area = this.maxHist(tmpStack, tmpRow, tmpRect);
+            var area: Int = this.maxHist(tmpStack, tmpRow, tmpRect);
             if (maxArea < area) {
                 maxArea = area;
                 maxRect.load(tmpRect);
@@ -2868,8 +2690,7 @@ class LevelMap implements hxbit.Serializable {
             var decoFlag: DecoFlag = DecoFlag.Tmp;
             for (i3 in 0...ch) {
                 for (i4 in 0...cw) {
-                    var idx: Int;
-                    idx = cx + i4 + (cy + i3) * this.wid;
+                    var idx: Int = cx + i4 + (cy + i3) * this.wid;
                     var grid: Array<Int> = this.decoGrid;
                     var bit: Int = 1 << Type.enumIndex(decoFlag);
                     var merged: Int = grid[idx] | bit;

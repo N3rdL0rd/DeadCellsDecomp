@@ -168,8 +168,7 @@ class MIChallengeRoom extends Entity {
         if (!win) {
             var flag: Bool;
             if (this.hero.life > 0) {
-                var hero2: en.Hero;
-                hero2 = this.hero;
+                var hero2: en.Hero = this.hero;
                 flag = (hero2.affects[32].length > 0 || hero2.hasWeaponEquipped("EvilSword") || hero2.hasWeaponEquippedInBackpack("EvilSword")) && !this.hero.inventory.hasItem("ASP_Damned");
             } else {
                 flag = true;
@@ -187,8 +186,7 @@ class MIChallengeRoom extends Entity {
             this.retryCount++;
             this.hero.spr.get_anim().stopWithStateAnims();
             if (this.retryCount < 3) {
-                var gc: GameCinematic;
-                gc = new GameCinematic();
+                var gc: GameCinematic = new GameCinematic();
                 gc.cm.create({
                     800;
                     this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
@@ -210,8 +208,7 @@ class MIChallengeRoom extends Entity {
             }
             if (this.retryCount > 2) {
                 this.hero.spr.get_anim().stopWithStateAnims();
-                var gc: GameCinematic;
-                gc = new GameCinematic();
+                var gc: GameCinematic = new GameCinematic();
                 gc.cm.create({
                     1000;
                     this.hero.dir = 1;

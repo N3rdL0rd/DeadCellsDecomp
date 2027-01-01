@@ -70,19 +70,13 @@ class InventItem implements hxbit.Serializable {
             i.setItemLevel(cast(iLevel, Int));
         }
         i.getItemData();
-        var hasTier: Bool;
-        if (i._itemData.tier1Id == null) {
-            hasTier = i.getItemData().tier2Id != null;
-        } else {
-            hasTier = true;
-        }
+        var hasTier: Bool = i._itemData.tier1Id != null || i.getItemData().tier2Id != null;
         var flag2: Bool;
         if (!hasTier) {
             var itemData: Data.Item = i.getItemData();
             if (itemData.group != Data.Item_group.DeployedTrap && itemData.group != Data.Item_group.Grenade && itemData.group != Data.Item_group.SideKick && itemData.group != Data.Item_group.Power) {
                 i.getItemData();
-                var itemData2: Data.Item;
-                itemData2 = i._itemData;
+                var itemData2: Data.Item = i._itemData;
                 flag2 = itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield;
             } else {
                 flag2 = true;
@@ -98,8 +92,7 @@ class InventItem implements hxbit.Serializable {
             var itemData3: Data.Item = i.getItemData();
             if (itemData3.group != Data.Item_group.DeployedTrap && itemData3.group != Data.Item_group.Grenade && itemData3.group != Data.Item_group.SideKick && itemData3.group != Data.Item_group.Power) {
                 i.getItemData();
-                var itemData4: Data.Item;
-                itemData4 = i._itemData;
+                var itemData4: Data.Item = i._itemData;
                 flag3 = itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield;
             } else {
                 flag3 = true;
@@ -122,10 +115,9 @@ class InventItem implements hxbit.Serializable {
     @:s public var ammo(default, set): Int;
 
     @:extern inline function set_ammo(v: Int): Int {
-        var flag: Bool;
-        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
+        var flag: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
@@ -161,6 +153,7 @@ class InventItem implements hxbit.Serializable {
             }
             flag = kindId != null;
                     }
+        var hasAmmo: Bool;
         if (flag) {
             if (this._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -233,31 +226,13 @@ class InventItem implements hxbit.Serializable {
         this.posID = -1;
         this.affixes = ([] : Array<String>);
         this.inactiveAffixes = ([] : Array<String>);
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = this.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         var maxAmmo2: Int = (hasAmmo && !this.hasTag("ManualAmmoRefill") ? this.getMaxAmmo() : 0);
-        var flag3: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag3 = false;
-        } else {
-            flag3 = this.getKindId() != null;
-        }
-        var hasAmmo2: Bool;
-        if (flag3) {
-            hasAmmo2 = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo2 = false;
-        }
+        var hasAmmo2: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo2) {
             var maxAmmo: Int = this.getMaxAmmo();
@@ -442,10 +417,8 @@ class InventItem implements hxbit.Serializable {
         var hasAmmo: Bool;
         if (flag) {
             if (i._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var iKind2: tool.InventItemKind;
-                iKind2 = i.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var iKind2: tool.InventItemKind = i.kind;
                 switch (iKind2) {
                     case Weapon(var68):
                         enumParam2 = var68;
@@ -495,8 +468,7 @@ class InventItem implements hxbit.Serializable {
         var ammo3: Int;
         if (hasAmmo) {
             var maxAmmo: Int = i.getMaxAmmo();
-            var maxAmmo2: Int;
-            maxAmmo2 = (ammo < 0 ? 0 : (maxAmmo < ammo ? maxAmmo : ammo));
+            var maxAmmo2: Int = (ammo < 0 ? 0 : (maxAmmo < ammo ? maxAmmo : ammo));
             ammo3 = maxAmmo2;
         } else {
             ammo3 = ammo;
@@ -512,10 +484,8 @@ class InventItem implements hxbit.Serializable {
                 var flag4: Bool;
                 if (this.hasAffix("Legendary")) {
                     if (this._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem2 = Data.item;
-                        var kind3: tool.InventItemKind;
-                        kind3 = this.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind3: tool.InventItemKind = this.kind;
                         switch (kind3) {
                             case Weapon(id):
                                 enumParam2 = id;
@@ -546,8 +516,7 @@ class InventItem implements hxbit.Serializable {
                         }
                         this._itemData = dataItem2.byId.get(enumParam2);
                     }
-                    var list: Array<Data.Item_legendAffixes>;
-                    list = ([] : Array<Data.Item_legendAffixes>);
+                    var list: Array<Data.Item_legendAffixes> = ([] : Array<Data.Item_legendAffixes>);
                     for (legendAffixe in this._itemData.legendAffixes.castArray()) {
                         enumParam2 = a;
                         if (legendAffixe.affixId.toString() == a) {
@@ -560,10 +529,8 @@ class InventItem implements hxbit.Serializable {
                 }
                 if (flag4) {
                     if (i._itemData == null) {
-                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem3 = Data.item;
-                        var iKind3: tool.InventItemKind;
-                        iKind3 = i.kind;
+                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind3: tool.InventItemKind = i.kind;
                         switch (iKind3) {
                             case Weapon(id):
                                 enumParam2 = id;
@@ -594,8 +561,7 @@ class InventItem implements hxbit.Serializable {
                         }
                         i._itemData = dataItem3.byId.get(enumParam2);
                     }
-                    var list2: Array<Data.Item_legendAffixes>;
-                    list2 = ([] : Array<Data.Item_legendAffixes>);
+                    var list2: Array<Data.Item_legendAffixes> = ([] : Array<Data.Item_legendAffixes>);
                     for (legendAffixe2 in i._itemData.legendAffixes.castArray()) {
                         enumParam2 = a;
                         if (legendAffixe2.affixId.toString() == a) {
@@ -701,8 +667,7 @@ class InventItem implements hxbit.Serializable {
         if (value3 >= 0.0) {
             value4 = Std.int(value3);
         } else {
-            var value5: Int;
-            value5 = Std.int(value3);
+            var value5: Int = Std.int(value3);
             value4 = (value3 == value5 ? value5 : value5 - 1);
         }
         var value6: Float = (this.getAdjustedItemLevel() - 1) / 3.0;
@@ -710,8 +675,7 @@ class InventItem implements hxbit.Serializable {
         if (value6 >= 0.0) {
             value7 = Std.int(value6);
         } else {
-            var value8: Int;
-            value8 = Std.int(value6);
+            var value8: Int = Std.int(value6);
             value7 = (value6 == value8 ? value8 : value8 - 1);
         }
         return value4 + value7;
@@ -828,8 +792,7 @@ class InventItem implements hxbit.Serializable {
             var flag: Bool;
             if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                 this.getItemData();
-                var itemData2: Data.Item;
-                itemData2 = this._itemData;
+                var itemData2: Data.Item = this._itemData;
                 flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag = true;
@@ -846,18 +809,9 @@ class InventItem implements hxbit.Serializable {
 
     public function refillAmmo(): Void {
         var maxAmmo: Int = this.getMaxAmmo();
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = this.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo) {
             var maxAmmo2: Int = this.getMaxAmmo();
@@ -880,18 +834,9 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getMaxAmmo(): Int {
-        var flag: Bool;
-        if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
-            flag = this.getKindId() != null;
-        } else {
-            flag = false;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         if (!hasAmmo) {
             return 0;
         }
@@ -938,18 +883,9 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function restoreAmmoOnReload(level: pr.Level): Void {
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = this.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         if (!hasAmmo || this.hasTag("ManualAmmoRefill")) {
             return;
         }
@@ -960,18 +896,9 @@ class InventItem implements hxbit.Serializable {
                 n--;
             }
         }
-        var flag3: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag3 = false;
-        } else {
-            flag3 = this.getKindId() != null;
-        }
-        var hasAmmo2: Bool;
-        if (flag3) {
-            hasAmmo2 = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo2 = false;
-        }
+        var hasAmmo2: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         var ammo: Int;
         if (hasAmmo2) {
             var maxAmmo: Int = this.getMaxAmmo();
@@ -1001,16 +928,10 @@ class InventItem implements hxbit.Serializable {
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
+        var flag2: Bool = flag || this.getItemData().group == Data.Item_group.Talisman;
         var flag3: Bool;
         if (!flag2 && !this.isSmallHealing() && !this.isLargeHealing()) {
-            var kind5: tool.InventItemKind = this.kind;
-            flag3 = switch (kind5) {
+            flag3 = switch (this.kind) {
                 case Consumable("FlaskRefill"):
                     true;
                 default:
@@ -1052,13 +973,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (flag || this.getItemData().group == Data.Item_group.Talisman) {
             return !this.hasTag("NoAffix");
         }
         return false;
@@ -1202,8 +1117,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
     public function removeAllAffixes(k: String): Void {
         var i: Int = 0;
         while (i < this.affixes.length) {
-            var affixe: String;
-            affixe = this.affixes[i];
+            var affixe: String = this.affixes[i];
             if (affixe == k) {
                 this.affixes.splice(i, 1);
             } else {
@@ -1212,8 +1126,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         i = 0;
         while (i < this.inactiveAffixes.length) {
-            var inactiveAffixe: String;
-            inactiveAffixe = this.inactiveAffixes[i];
+            var inactiveAffixe: String = this.inactiveAffixes[i];
             if (inactiveAffixe == k) {
                 this.inactiveAffixes.splice(i, 1);
             } else {
@@ -1251,36 +1164,18 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             return this;
         }
         this.affixes.push(k);
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = this.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = this.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         var flag3: Bool;
         if (hasAmmo && !this.hasTag("ManualAmmoRefill")) {
             var maxAmmo: Int = this.getMaxAmmo();
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag3 = false;
-            } else {
-                flag3 = this.getKindId() != null;
-            }
-            var hasAmmo: Bool;
-            if (flag3) {
-                hasAmmo = this.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            flag3 = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && this.getKindId() != null;
+            var hasAmmo: Bool = flag3 && this.getItemData().commonProps.ammo != null;
             var maxAmmo3: Int;
             if (hasAmmo) {
-                var maxAmmo2: Int;
-                maxAmmo2 = this.getMaxAmmo();
+                var maxAmmo2: Int = this.getMaxAmmo();
                 var maxAmmo4: Int;
                 if (maxAmmo < 0) {
                     maxAmmo4 = 0;
@@ -1397,8 +1292,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 var kindId: String;
                 var flag: Bool;
                 if (this.isSmallHealing()) {
-                    var smallHealingKind: String;
-                    smallHealingKind = level.LootGen.getSmallHealingKind();
+                    var smallHealingKind: String = level.LootGen.getSmallHealingKind();
                     flag = smallHealingKind != this.getKindId();
                 } else {
                     flag = false;
@@ -1469,13 +1363,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (flag || this.getItemData().group == Data.Item_group.Talisman) {
             enumParam3 = "-" + this.getNameSuffix();
         } else {
             enumParam3 = "";
@@ -2698,8 +2586,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         v = v < commonPropsScaledValueCap ? v : commonPropsScaledValueCap;
                     }
                     base=v;} v=base*(1.0+this.getDamageBonus());
-            } else if (e.charAt(0)=="*"){ var kindId:String;
-                kindId = this.getKindId();
+            } else if (e.charAt(0)=="*"){ var kindId: String = this.getKindId();
                 if (kindId == null) {
                     var str2: String = "Missing specific scaling method for field " + k;
                     var str3: String = str2 + " in ";
@@ -2888,8 +2775,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case "Lightning", "LightningWhip", "MagnetGrenade", "ThunderShield", "Wings":
                         if (k == "ShockAffectDuration") {
                             var resolve: Data.Truelle = Data.truelle.resolve(k, null);
-                            var resolve3: Data.Truelle;
-                            resolve3 = resolve;
+                            var resolve3: Data.Truelle = resolve;
                             v = cast(resolve3.value0, Float);
                         } else {
                             var str4: String = "Missing specific scaling method for field " + k;
@@ -2992,9 +2878,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             } else {
                 if(e.indexOf("prct",null)==0 || e.indexOf("+prct",null)==0 || e.indexOf("*prct",null)==0){
                     if(!cast(isAffix,Bool) && this.isHealing()){
-                        var hasFood:Bool;
-                        if((pr.Game.ME!=null?pr.Game.ME.hero:null)==null) hasFood=false;
-                        else hasFood=(pr.Game.ME!=null?pr.Game.ME.hero:null).inventory.hasItem("P_Food");
+                        var hasFood: Bool = (pr.Game.ME!=null?pr.Game.ME.hero:null)==null ? false : (pr.Game.ME!=null?pr.Game.ME.hero:null).inventory.hasItem("P_Food");
                         if(hasFood) v *= (1.0 + cast((cast Data.item.byId.get("P_Food"):Data.Item).props.prct2,Float));
                     }
                     var kindId:String;
@@ -3307,10 +3191,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var flag: Bool;
         if (mainTier == null) {
             if (this._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = this.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = this.kind;
                 var rtItemKind: String;
                 var str2: String;
                 switch (kind4) {
@@ -3481,10 +3363,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             return langT3.untranslated("{" + rtResult13380 + "@BR}");
         }
         if (mainTier == "Tactic") {
-            var langT4: GetText;
-            langT4 = Lang.t;
-            var kind7: tool.InventItemKind;
-            kind7 = this.kind;
+            var langT4: GetText = Lang.t;
+            var kind7: tool.InventItemKind = this.kind;
             var rtResult18293: String;
             switch (kind7) {
                 case Weapon(_):
@@ -3601,10 +3481,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             return langT4.untranslated("{" + rtResult18293 + "@TA}");
         }
         if (mainTier == "Survival") {
-            var langT5: GetText;
-            langT5 = Lang.t;
-            var kind8: tool.InventItemKind;
-            kind8 = this.kind;
+            var langT5: GetText = Lang.t;
+            var kind8: tool.InventItemKind = this.kind;
             var rtResult23208: String;
             switch (kind8) {
                 case Weapon(_):
@@ -3886,8 +3764,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT: GetText;
-                        langT = Lang.t;
+                        var langT: GetText = Lang.t;
                         return langT.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -3937,8 +3814,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT2: GetText;
-                        langT2 = Lang.t;
+                        var langT2: GetText = Lang.t;
                         return langT2.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -3988,8 +3864,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT3: GetText;
-                        langT3 = Lang.t;
+                        var langT3: GetText = Lang.t;
                         return langT3.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4039,8 +3914,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT4: GetText;
-                        langT4 = Lang.t;
+                        var langT4: GetText = Lang.t;
                         return langT4.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4092,8 +3966,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT5: GetText;
-                        langT5 = Lang.t;
+                        var langT5: GetText = Lang.t;
                         return langT5.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4143,8 +4016,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT6: GetText;
-                        langT6 = Lang.t;
+                        var langT6: GetText = Lang.t;
                         return langT6.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4194,8 +4066,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT7: GetText;
-                        langT7 = Lang.t;
+                        var langT7: GetText = Lang.t;
                         return langT7.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4245,8 +4116,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT8: GetText;
-                        langT8 = Lang.t;
+                        var langT8: GetText = Lang.t;
                         return langT8.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4296,8 +4166,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT9: GetText;
-                        langT9 = Lang.t;
+                        var langT9: GetText = Lang.t;
                         return langT9.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4347,8 +4216,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT10: GetText;
-                        langT10 = Lang.t;
+                        var langT10: GetText = Lang.t;
                         return langT10.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4398,8 +4266,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT11: GetText;
-                        langT11 = Lang.t;
+                        var langT11: GetText = Lang.t;
                         return langT11.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4449,8 +4316,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 }
                 if (str != null) {
                     if (!neutral) {
-                        var langT12: GetText;
-                        langT12 = Lang.t;
+                        var langT12: GetText = Lang.t;
                         return langT12.get(this.getItemData().name, null);
                     }
                     return ItemTools.getBlueprintLocalizedName((this.getItemData()));
@@ -4605,13 +4471,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        if (flag2 && this.overridedMoneyValue == null) {
+        if ((flag || this.getItemData().group == Data.Item_group.Talisman) && this.overridedMoneyValue == null) {
             var prevRawItemLevel: Float = this.getRawItemLevel() - 1;
             var value3: Float = value + (cast 100) * prevRawItemLevel;
             p = Std.int(value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0));
@@ -4763,13 +4623,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (flag || this.getItemData().group == Data.Item_group.Talisman) {
             var prevRawItemLevel: Float = this.getRawItemLevel() - 1;
             var value2: Float = p + (cast 100) * prevRawItemLevel;
             p = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
@@ -4845,10 +4699,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var flag: Bool;
         if (tier12 != k) {
             if (this._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var kind3: tool.InventItemKind;
-                kind3 = this.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = this.kind;
                 switch (kind3) {
                     case Weapon(var52):
                         enumParam = var52;
@@ -4950,10 +4802,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var flag2: Bool;
         if (tier13 != k) {
             if (this._itemData == null) {
-                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem4 = Data.item;
-                var kind5: tool.InventItemKind;
-                kind5 = this.kind;
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind5: tool.InventItemKind = this.kind;
                 switch (kind5) {
                     case Weapon(var100):
                         enumParam = var100;
@@ -5005,10 +4855,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var noTier: Bool;
         if (flag2) {
             if (this._itemData == null) {
-                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem5 = Data.item;
-                var kind6: tool.InventItemKind;
-                kind6 = this.kind;
+                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind6: tool.InventItemKind = this.kind;
                 switch (kind6) {
                     case Weapon(var123):
                         enumParam = var123;
@@ -5054,10 +4902,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             var hasTier: Bool;
             if (this._itemData.tier1Id != null) {
                 if (this._itemData == null) {
-                    var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem6 = Data.item;
-                    var kind7: tool.InventItemKind;
-                    kind7 = this.kind;
+                    var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind7: tool.InventItemKind = this.kind;
                     switch (kind7) {
                         case Weapon(var146):
                             enumParam = var146;
@@ -5162,10 +5008,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var other: String;
         if (tier14 == k) {
             if (this._itemData == null) {
-                var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem8 = Data.item;
-                var kind9: tool.InventItemKind;
-                kind9 = this.kind;
+                var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind9: tool.InventItemKind = this.kind;
                 switch (kind9) {
                     case Weapon(id):
                         str4 = id;
@@ -5199,10 +5043,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             other = this._itemData.tier2Id.toString();
         } else {
             if (this._itemData == null) {
-                var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem9 = Data.item;
-                var kind10: tool.InventItemKind;
-                kind10 = this.kind;
+                var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind10: tool.InventItemKind = this.kind;
                 switch (kind10) {
                     case Weapon(id):
                         enumParam = id;
@@ -5348,10 +5190,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var flag: Bool;
         if (group == 7) {
             if (i._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var iKind2: tool.InventItemKind;
-                iKind2 = i.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var iKind2: tool.InventItemKind = i.kind;
                 switch (iKind2) {
                     case Weapon(var39):
                         enumParam = var39;
@@ -5623,8 +5463,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct8 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct;
+                        var propsPrct9: Array<Float> = propsPrct;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct8 = propsPrct9[0];
@@ -5680,8 +5519,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct14 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct2;
+                        var propsPrct9: Array<Float> = propsPrct2;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct14 = propsPrct9[0];
@@ -5737,8 +5575,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct15 = (cast(propsPrct3, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct3;
+                        var propsPrct9: Array<Float> = propsPrct3;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct15 = propsPrct9[0];
@@ -5794,8 +5631,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct16 = (cast(propsPrct4, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct4;
+                        var propsPrct9: Array<Float> = propsPrct4;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct16 = propsPrct9[0];
@@ -5851,8 +5687,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct17 = (cast(propsPrct5, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct5;
+                        var propsPrct9: Array<Float> = propsPrct5;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct17 = propsPrct9[0];
@@ -5908,8 +5743,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct18 = (cast(propsPrct6, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct6;
+                        var propsPrct9: Array<Float> = propsPrct6;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct18 = propsPrct9[0];
@@ -5965,8 +5799,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     case TBool:
                         propsPrct19 = (cast(propsPrct7, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct9: Array<Float>;
-                        propsPrct9 = propsPrct7;
+                        var propsPrct9: Array<Float> = propsPrct7;
                         if (propsPrct9.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 propsPrct19 = propsPrct9[0];
@@ -6040,30 +5873,24 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             if (hasAffix2) {
                 var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get2: Dynamic = dataAffix.byId.get("SuperCrit");
-                var affix: Data.Affix;
-                affix = get2;
-                var props3: Data.Affix_props;
-                props3 = affix.props;
+                var affix: Data.Affix = get2;
+                var props3: Data.Affix_props = affix.props;
                 critBonus += cast(props3.prct, Float);
             }
             var hasAffix3: Bool = this.hasAffix("HeavyCrit");
             if (hasAffix3) {
                 var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get3: Dynamic = dataAffix2.byId.get("HeavyCrit");
-                var affix: Data.Affix;
-                affix = get3;
-                var props4: Data.Affix_props;
-                props4 = affix.props;
+                var affix: Data.Affix = get3;
+                var props4: Data.Affix_props = affix.props;
                 critBonus += cast(props4.prct, Float);
             }
             var hasAffix4: Bool = this.hasAffix("MegaCrit");
             if (hasAffix4) {
                 var dataAffix3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get4: Dynamic = dataAffix3.byId.get("MegaCrit");
-                var affix: Data.Affix;
-                affix = get4;
-                var props5: Data.Affix_props;
-                props5 = affix.props;
+                var affix: Data.Affix = get4;
+                var props5: Data.Affix_props = affix.props;
                 critBonus += cast(props5.prct, Float);
             }
             var critMul3: Float = critMul + critMul * critBonus / dmgBonus;
@@ -6174,8 +6001,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         if (cast(withCrit, Bool) && c.canCrit) {
                             propsPower3 = critMul3 * power;
                         } else {
-                            var cProps2: Data.Weapon_strikeChain_props;
-                            cProps2 = c.props;
+                            var cProps2: Data.Weapon_strikeChain_props = c.props;
                             var propsPower2: Dynamic = cProps2.power2;
                             var rng:libs.Rand = null;
                             if (propsPower2 == null) {
@@ -6303,8 +6129,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             d += power * critMul * cast(c.props.count, Int);
                             var cCoolDown6: Float = c.coolDown;
                             var cLockCtrlAfter11: Float = c.lockCtrlAfter;
-                            var cProps6: Data.Weapon_strikeChain_props;
-                            cProps6 = c.props;
+                            var cProps6: Data.Weapon_strikeChain_props = c.props;
                             var propsFullCharge: Float = cast(cProps6.fullCharge, Float);
                             var cCoolDown13: Float = (cLockCtrlAfter11 < cCoolDown6 ? cCoolDown6 : cLockCtrlAfter11);
                             t += propsFullCharge + cCoolDown13;
@@ -6419,8 +6244,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                 var byId7: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                                 this._itemData = byId7.get(kindId);
                             }
-                            var itemData2: Data.Item;
-                            itemData2 = this._itemData;
+                            var itemData2: Data.Item = this._itemData;
                             var propsPower22: Dynamic = itemData2.props.power2;
                             var propsPower5: Float;
                             var rng:libs.Rand = null;
@@ -6501,8 +6325,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             }
                             if (cast(withCrit, Bool)) {
                                 var strikeIndex = 0;
-                                var cProps7: Data.Weapon_strikeChain_props;
-                                cProps7 = c.props;
+                                var cProps7: Data.Weapon_strikeChain_props = c.props;
                                 var propsCount: Null<Int> = cProps7.count;
                                 if (this._itemData == null) {
                                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -6543,8 +6366,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                 var total = cast(propsCount, Int) - Std.int(bonusValue);
                                 while (strikeIndex < total) {
                                     var i = strikeIndex++;
-                                    var cProps8: Data.Weapon_strikeChain_props;
-                                    cProps8 = c.props;
+                                    var cProps8: Data.Weapon_strikeChain_props = c.props;
                                     d += power * Math.pow(cast(cProps8.pct, Float), i) * critMul;
                                 }
                             }
@@ -6561,36 +6383,27 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         t += cCharge6 + cCoolDown15;
                     case "Lightning":
                         if (cast(withCrit, Bool)) {
-                            var cProps9: Data.Weapon_strikeChain_props;
-                            cProps9 = c.props;
+                            var cProps9: Data.Weapon_strikeChain_props = c.props;
                             var value10: Float = power * cast(cProps9.limit, Float);
-                            var cProps10: Data.Weapon_strikeChain_props;
-                            cProps10 = c.props;
+                            var cProps10: Data.Weapon_strikeChain_props = c.props;
                             var propsThreshold: Float = cast(cProps10.threshold, Float);
                             d += value10 * (propsThreshold + (1.0 - cast(c.props.threshold, Float)) * critMul);
                             var value11: Float = c.charge + c.lockCtrlAfter;
-                            var cProps12: Data.Weapon_strikeChain_props;
-                            cProps12 = c.props;
+                            var cProps12: Data.Weapon_strikeChain_props = c.props;
                             var propsTick: Float = cast(cProps12.tick, Float);
-                            var cProps13: Data.Weapon_strikeChain_props;
-                            cProps13 = c.props;
+                            var cProps13: Data.Weapon_strikeChain_props = c.props;
                             t += value11 + propsTick * (cast(cProps13.limit, Float) - 2.0);
                         } else {
-                            var cProps14: Data.Weapon_strikeChain_props;
-                            cProps14 = c.props;
+                            var cProps14: Data.Weapon_strikeChain_props = c.props;
                             var value12: Float = power * cast(cProps14.limit, Float);
-                            var cProps15: Data.Weapon_strikeChain_props;
-                            cProps15 = c.props;
+                            var cProps15: Data.Weapon_strikeChain_props = c.props;
                             d += value12 * cast(cProps15.threshold, Float);
                             var value13: Float = c.charge + c.lockCtrlAfter;
-                            var cProps16: Data.Weapon_strikeChain_props;
-                            cProps16 = c.props;
+                            var cProps16: Data.Weapon_strikeChain_props = c.props;
                             var propsTick2: Float = cast(cProps16.tick, Float);
-                            var cProps17: Data.Weapon_strikeChain_props;
-                            cProps17 = c.props;
+                            var cProps17: Data.Weapon_strikeChain_props = c.props;
                             var value14: Float = propsTick2 * cast(cProps17.limit, Float);
-                            var cProps18: Data.Weapon_strikeChain_props;
-                            cProps18 = c.props;
+                            var cProps18: Data.Weapon_strikeChain_props = c.props;
                             t += value13 + value14 * (cast(cProps18.threshold, Float) - 0.1);
                         }
                     case "MagicBow":
@@ -6643,8 +6456,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         if (cast(withCrit, Bool)) {
                             var cLockCtrlAfter21: Float = c.lockCtrlAfter;
                             var cCoolDown10: Float = c.coolDown;
-                            var cProps21: Data.Weapon_strikeChain_props;
-                            cProps21 = c.props;
+                            var cProps21: Data.Weapon_strikeChain_props = c.props;
                             var value16: Float = cast(cProps21.fullCharge, Float) * cast(c.props.scale, Float);
                             var cLockCtrlAfter2: Float = (cCoolDown10 < cLockCtrlAfter21 ? cLockCtrlAfter21 : cCoolDown10);
                             t += value16 + cLockCtrlAfter2;
@@ -6754,8 +6566,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             pow = cast(Std.parseInt("0x" + cPower2.substr(1, 999)), Int);
                         }
                     } else {
-                        var cPower3: Array<Float>;
-                        cPower3 = cPower;
+                        var cPower3: Array<Float> = cPower;
                         if (cPower3.length == 1) {
                             pow = cPower3[0];
                         } else {
@@ -6799,16 +6610,13 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 } else {
                     hero2 = null;
                 }
-                var tier: Int;
-                tier = hero2.getRelevantTierFor(this);
-                var propsPower: Dynamic;
-                propsPower = inf.props.power;
+                var tier: Int = hero2.getRelevantTierFor(this);
+                var propsPower: Dynamic = inf.props.power;
                 var propsPower3: Float;
                 if (propsPower == null) {
                     propsPower3 = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(propsPower);
+                    var typeof2: Type.ValueType = Type.typeof(propsPower);
                     switch (typeof2) {
                         case TInt, TFloat:
                             propsPower3 = cast(propsPower, Float);
@@ -6828,15 +6636,13 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                     propsPower3 = cast(Std.parseInt("0x" + propsPower4.substr(1, 999)), Int);
                                 }
                             } else {
-                                var propsPower5: Array<Float>;
-                                propsPower5 = propsPower;
+                                var propsPower5: Array<Float> = propsPower;
                                 var rangeRng: libs.Rand = null;
                                 if (propsPower5.length == 1) {
                                     if (Cdb.NO_RANDOM) {
                                         propsPower3 = propsPower5[0];
                                     } else {
-                                        var propsPower6: Float;
-                                        propsPower6 = propsPower5[0];
+                                        var propsPower6: Float = propsPower5[0];
                                         var value: Float;
                                         if (rangeRng == null) {
                                             value = 0.9 + Math.random() * 0.20000000000000007;
@@ -6846,8 +6652,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                             rangeRng.seed = seed;
                                             value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value2: Float;
-                                        value2 = propsPower6 * value;
+                                        var value2: Float = propsPower6 * value;
                                         var value3: Float;
                                         if (Type.typeof(propsPower5[0]) == Type.ValueType.TInt) {
                                             value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
@@ -6858,15 +6663,12 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                     }
                                 } else {
                                     if (rangeRng == null) {
-                                        var propsPower7: Float;
-                                        propsPower7 = propsPower5[0];
+                                        var propsPower7: Float = propsPower5[0];
                                         var rangeUpper: Float = propsPower5[1];
                                         propsPower3 = propsPower7 + Math.random() * (rangeUpper - propsPower7);
                                     } else {
-                                        var propsPower8: Float;
-                                        propsPower8 = propsPower5[0];
-                                        var seed2: Float;
-                                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        var propsPower8: Float = propsPower5[0];
+                                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                         rangeRng.seed = seed2;
                                         propsPower3 = propsPower8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower5[1] - propsPower8);
                                     }
@@ -6876,16 +6678,13 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             propsPower3 = 0.0;
                     }
                 }
-                var scale: Float;
-                scale = 1.0 + propsPower3 * (tier - 1);
-                var commonPropsScaledValueCap: Null<Float>;
-                commonPropsScaledValueCap = inf.commonProps.scaledValueCap;
+                var scale: Float = 1.0 + propsPower3 * (tier - 1);
+                var commonPropsScaledValueCap: Null<Float> = inf.commonProps.scaledValueCap;
                 var commonPropsScaledValueCap2: Float;
                 if (commonPropsScaledValueCap == null) {
                     commonPropsScaledValueCap2 = 0.0;
                 } else {
-                    var typeof3: Type.ValueType;
-                    typeof3 = Type.typeof(commonPropsScaledValueCap);
+                    var typeof3: Type.ValueType = Type.typeof(commonPropsScaledValueCap);
                     switch (typeof3) {
                         case TInt, TFloat:
                             commonPropsScaledValueCap2 = cast(commonPropsScaledValueCap, Float);
@@ -6905,26 +6704,22 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                     commonPropsScaledValueCap2 = cast(Std.parseInt("0x" + commonPropsScaledValueCap3.substr(1, 999)), Int);
                                 }
                             } else {
-                                var commonPropsScaledValueCap4: Array<Float>;
-                                commonPropsScaledValueCap4 = cast cast commonPropsScaledValueCap;
+                                var commonPropsScaledValueCap4: Array<Float> = cast cast commonPropsScaledValueCap;
                                 var rangeRng2: libs.Rand = null;
                                 if (commonPropsScaledValueCap4.length == 1) {
                                     if (Cdb.NO_RANDOM) {
                                         commonPropsScaledValueCap2 = commonPropsScaledValueCap4[0];
                                     } else {
-                                        var commonPropsScaledValueCap5: Float;
-                                        commonPropsScaledValueCap5 = commonPropsScaledValueCap4[0];
+                                        var commonPropsScaledValueCap5: Float = commonPropsScaledValueCap4[0];
                                         var value4: Float;
                                         if (rangeRng2 == null) {
                                             value4 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var seed3: Float;
-                                            seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                            var seed3: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                             rangeRng2.seed = seed3;
                                             value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value5: Float;
-                                        value5 = commonPropsScaledValueCap5 * value4;
+                                        var value5: Float = commonPropsScaledValueCap5 * value4;
                                         var value6: Float;
                                         if (Type.typeof(commonPropsScaledValueCap4[0]) == Type.ValueType.TInt) {
                                             value6 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
@@ -6935,15 +6730,12 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                     }
                                 } else {
                                     if (rangeRng2 == null) {
-                                        var commonPropsScaledValueCap6: Float;
-                                        commonPropsScaledValueCap6 = commonPropsScaledValueCap4[0];
+                                        var commonPropsScaledValueCap6: Float = commonPropsScaledValueCap4[0];
                                         var rangeUpper2: Float = commonPropsScaledValueCap4[1];
                                         commonPropsScaledValueCap2 = commonPropsScaledValueCap6 + Math.random() * (rangeUpper2 - commonPropsScaledValueCap6);
                                     } else {
-                                        var commonPropsScaledValueCap7: Float;
-                                        commonPropsScaledValueCap7 = commonPropsScaledValueCap4[0];
-                                        var seed4: Float;
-                                        seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        var commonPropsScaledValueCap7: Float = commonPropsScaledValueCap4[0];
+                                        var seed4: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                         rangeRng2.seed = seed4;
                                         commonPropsScaledValueCap2 = commonPropsScaledValueCap7 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (commonPropsScaledValueCap4[1] - commonPropsScaledValueCap7);
                                     }
@@ -6984,12 +6776,9 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 } else {
                     life = inf.props.life;
                 }
-                var value7: Float;
-                value7 = bonusLife + cast(life, Int);
-                var r: Int;
-                r = Std.int(value7 * scale);
-                var damageBonus: Float;
-                damageBonus = this.getDamageBonus();
+                var value7: Float = bonusLife + cast(life, Int);
+                var r: Int = Std.int(value7 * scale);
+                var damageBonus: Float = this.getDamageBonus();
                 return Std.int(r * (1.0 + damageBonus));
             }
         }
@@ -7018,8 +6807,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             propsPower9 = cast(Std.parseInt("0x" + propsPower10.substr(1, 999)), Int);
                         }
                     } else {
-                        var propsPower11: Array<Float>;
-                        propsPower11 = propsPower2;
+                        var propsPower11: Array<Float> = propsPower2;
                         if (propsPower11.length == 1) {
                             propsPower9 = propsPower11[0];
                         } else {
@@ -7065,8 +6853,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                             propsDps2 = cast(Std.parseInt("0x" + propsDps3.substr(1, 999)), Int);
                         }
                     } else {
-                        var propsDps4: Array<Float>;
-                        propsDps4 = propsDps;
+                        var propsDps4: Array<Float> = propsDps;
                         if (propsDps4.length == 1) {
                             propsDps2 = propsDps4[0];
                         } else {
@@ -7097,8 +6884,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         }
         for (skill in catSkill) {
             if (skill.id != "teleportJump") {
-                var skillPower: Dynamic;
-                skillPower = skill.power;
+                var skillPower: Dynamic = skill.power;
                 var skillPower2: Float;
                 if (skillPower == null) {
                     skillPower2 = 0.0;
@@ -7119,8 +6905,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                                     skillPower2 = cast(Std.parseInt("0x" + skillPower3.substr(1, 999)), Int);
                                 }
                             } else {
-                                var skillPower4: Array<Float>;
-                                skillPower4 = skillPower;
+                                var skillPower4: Array<Float> = skillPower;
                                 var skillPower5: Float = (skillPower4.length == 1 ? skillPower4[0] : (skillPower4[0] + skillPower4[1]) * 0.5);
                                 skillPower2 = skillPower5;
                             }
@@ -7129,12 +6914,9 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                     }
                 }
                 total += skillPower2 * 2.0;
-                var skillCoolDown: Float;
-                skillCoolDown = skill.coolDown;
-                var skillLockAiAfter: Float;
-                skillLockAiAfter = skill.lockAiAfter;
-                var skillCharge: Float;
-                skillCharge = skill.charge;
+                var skillCoolDown: Float = skill.coolDown;
+                var skillLockAiAfter: Float = skill.lockAiAfter;
+                var skillCharge: Float = skill.charge;
                 var skillCoolDown2: Float = (skillLockAiAfter < skillCoolDown ? skillCoolDown : skillLockAiAfter);
                 atkTime += skillCharge + skillCoolDown2;
             }
@@ -7154,19 +6936,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         } else {
             flag = true;
         }
-        var flag2: Bool;
-        if (!flag) {
-            flag2 = this.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        var flag3: Bool;
-        if (!flag2) {
-            flag3 = this.getItemData().group == Data.Item_group.Perk;
-        } else {
-            flag3 = true;
-        }
-        if (!flag3) {
+        if (!(flag || this.getItemData().group == Data.Item_group.Talisman || this.getItemData().group == Data.Item_group.Perk)) {
             this.getItemData();
         } else {
             return true;
@@ -7188,10 +6958,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             }
         }
         for (k in this.affixes) {
-            var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataAffix = Data.affix;
-            var affix: Data.Affix;
-            affix = dataAffix.byId.get(k);
+            var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
+            var affix: Data.Affix = dataAffix.byId.get(k);
             for (sTag in affix.synergy.castArray()) {
                 if (sTag.tagId.toString() == synergy && sTag.trigger == trigger) {
                     c++;

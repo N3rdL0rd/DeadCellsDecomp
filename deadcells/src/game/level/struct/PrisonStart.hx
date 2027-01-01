@@ -25,8 +25,7 @@ class PrisonStart extends level.LevelStruct {
             var counter: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
             var flag: Bool;
             if (counter != 1) {
-                var userStory: tool.StoryManager;
-                userStory = this.user.story;
+                var userStory: tool.StoryManager = this.user.story;
                 var counter2: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
                 flag = counter2 == 1;
             } else {
@@ -309,8 +308,7 @@ class PrisonStart extends level.LevelStruct {
             addGenData3.set_parent(addGenData2);
             var r: RoomNode = addGenData3;
             if (!this.user.itemMeta.hasRevealedItem("PrisonerGold")) {
-                var addGenData4: RoomNode;
-                addGenData4 = super.createNode(null, "SpecializedShopSkin", null, null).addGenData({ forcePauseTimer: true });
+                var addGenData4: RoomNode = super.createNode(null, "SpecializedShopSkin", null, null).addGenData({ forcePauseTimer: true });
                 addGenData4.set_parent(addGenData3);
                 r = addGenData4;
             }

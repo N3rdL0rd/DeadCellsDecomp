@@ -10,8 +10,7 @@ class ObjectHelper {
             if (Std.is(item, t)) {
                 return item;
             }
-            var result: h2d.Object;
-            result = tool.ObjectHelper.getChildOfType(t, new hxd.impl.ArrayIterator<h2d.Object>(cast item.children));
+            var result: h2d.Object = tool.ObjectHelper.getChildOfType(t, new hxd.impl.ArrayIterator<h2d.Object>(cast item.children));
             if (result != null) {
                 return result;
             }

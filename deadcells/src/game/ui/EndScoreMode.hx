@@ -62,8 +62,7 @@ class EndScoreMode extends Process {
         this.titleText = Assets.makeMedievalText(null, null, this.fb, null);
         this.titleText.set_textAlign(h2d.Text.Align.MultilineCenter);
         var titleText: Text = this.titleText;
-        var caption: String;
-        caption = Lang.t._("Défi Quotidien").toUpperCase();
+        var caption: String = Lang.t._("Défi Quotidien").toUpperCase();
         titleText.set_text(caption);
         this.addSpacerLine();
         this.subTitleText = Assets.makeText(null, null, true, this.fb);
@@ -91,8 +90,7 @@ class EndScoreMode extends Process {
                 Main.ME.writeSave();
                 this.scoreState = this.scoreState | 1;
                 this.subTitleText.set_text(Lang.t._("Félicitations, vous avez terminé la partie quotidienne !"));
-                var daysLeft: Null<Int>;
-                daysLeft = pr.Game.ME.user.howManyDaysBeforeDailyRun();
+                var daysLeft: Null<Int> = pr.Game.ME.user.howManyDaysBeforeDailyRun();
                 if (daysLeft != null) {
                     this.subTitleText2.set_visible(true);
                     if (daysLeft == 1) {
@@ -286,14 +284,12 @@ class EndScoreMode extends Process {
                 }
             }
             if (t1 != null) {
-                var rankText1: Text;
-                rankText1 = Assets.makeText(t1, null, false, this.fb);
+                var rankText1: Text = Assets.makeText(t1, null, false, this.fb);
 
                 this.tw.createMs(rankText1.alpha, 0>1.0, 200.0);
             }
             if (t2 != null) {
-                var rankText1: Text;
-                rankText1 = Assets.makeText(t2, null, true, this.fb);
+                var rankText1: Text = Assets.makeText(t2, null, true, this.fb);
 
                 this.tw.createMs(rankText1.alpha, 0>1.0, 200.0);
             }
@@ -322,11 +318,9 @@ class EndScoreMode extends Process {
         sendText.maxWidthWanted = this.wid;
         sendText.onResize();
         for (sl in this.spaceLine) {
-            var scaleX: Float;
-            scaleX = this.wid - Std.int(this.get_pixelScale() * 6.0);
+            var scaleX: Float = this.wid - Std.int(this.get_pixelScale() * 6.0);
             sl.scaleX = scaleX;
-            var pixelScale: Float;
-            pixelScale = this.get_pixelScale();
+            var pixelScale: Float = this.get_pixelScale();
             sl.scaleY = pixelScale;
         }
         for (s in this.steps) {
@@ -366,28 +360,20 @@ class EndScoreMode extends Process {
         } else {
             this.cm.update(this.tmod);
             if (!this.controller.isInputLocked() && !this.cd.has("lockCtrl")) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
-                var isPressed: Bool;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction602: Int = 16;
+                var isPressed: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
                     if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction602])) {
                         var primary: Int = parent2.get_bindings().primary[rtInputAction602];
-                        var isPressed2: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(primary);
-                        }
+                        var isPressed2: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || primary < 0 ? false : hxd.Key.isPressed(primary);
                         var isPressed3: Bool;
                         if (!isPressed2) {
                             var secondary: Int = parent2.get_bindings().secondary[rtInputAction602];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                isPressed3 = false;
-                            } else {
-                                isPressed3 = hxd.Key.isPressed(secondary);
-                            }
+                            isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                         } else {
                             isPressed3 = true;
                         }
@@ -412,16 +398,14 @@ class EndScoreMode extends Process {
                             return new TitleScreen(null);
                         }, (null : Null<Float>), null);
                     } else {
-                        var cd2: Cooldown;
-                        cd2 = this.cd;
+                        var cd2: Cooldown = this.cd;
                         cd2.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                         this.cm.skip();
                     }
                 } else {
-                    var controller3: tool.Controller.ControllerAccess;
-                    controller3 = this.controller;
-                    var isPressed4: Bool;
+                    var controller3: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction3452: Int = 14;
+                    var isPressed4: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction3452])) {
@@ -430,11 +414,8 @@ class EndScoreMode extends Process {
                             var isPressed6: Bool;
                             if (!isPressed5) {
                                 var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3452];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                    isPressed6 = false;
-                                } else {
-                                    isPressed6 = hxd.Key.isPressed(secondary2);
-                                }
+                                isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                    || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                             } else {
                                 isPressed6 = true;
                             }
@@ -463,8 +444,7 @@ class EndScoreMode extends Process {
                                 }
                             }
                         } else {
-                            var cd3: Cooldown;
-                            cd3 = this.cd;
+                            var cd3: Cooldown = this.cd;
                             cd3.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                             this.cm.skip();
                         }

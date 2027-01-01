@@ -68,12 +68,11 @@ class JavelinSnake extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -88,11 +87,10 @@ class JavelinSnake extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -145,10 +143,8 @@ class JavelinSnake extends en.Mob {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
+                    var cx2: Int = this.cx;
+                    var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -157,10 +153,8 @@ class JavelinSnake extends en.Mob {
                     cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -181,10 +175,8 @@ class JavelinSnake extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -194,30 +186,14 @@ class JavelinSnake extends en.Mob {
         } else {
             flag2 = false;
         }
-        var noColl: Bool;
-        if (flag2) {
-            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-            var eCx2: Int = e.cx;
-            var eCy2: Int = e.cy;
-            noColl = !(levelMap5.hasColl(eCx2, eCy2));
-        } else {
-            noColl = false;
-        }
-        var hasColl: Bool;
+        var noColl: Bool = flag2 && !((this._level == null ? null : this._level.map).hasColl(e.cx, e.cy));
         if (noColl) {
             var flag4: Bool = false;
             var n3: Null<Int> = null;
             var entity: Entity = this;
-            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
-                var eCx3: Int;
-                eCx3 = e.cx;
-                var eCy3: Int;
-                eCy3 = e.cy;
-                hasColl = levelMap6.hasColl(eCx3, eCy3);
-            } else {
-                hasColl = false;
-            }
+            var hasColl: Bool;
+            hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                && (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy);
         if (hasColl) {
             if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
@@ -250,16 +226,13 @@ class JavelinSnake extends en.Mob {
             var flag6: Bool;
             if (!flag5) {
                 var levelMap9: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                var n12: Int;
-                n12 = cast(n3, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap9.wid;
+                var n12: Int = cast(n3, Int);
+                var cellIdx: Int = cx + centerCy * levelMap9.wid;
                 if (cellIdx >= levelMap9.fastSpots.length) {
                     flag6 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap9.fastSpots[cellIdx];
-                    if (fastSpot != null && (n12 > 31 ? fastSpot.high : fastSpot.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                    var fastSpot: SpotFlags = levelMap9.fastSpots[cellIdx];
+                    flag6 = fastSpot != null && (n12 > 31 ? fastSpot.high : fastSpot.low) & 1 << n12 != 0;
                 }
             } else {
                 flag6 = true;
@@ -283,16 +256,13 @@ class JavelinSnake extends en.Mob {
                 var flag9: Bool;
                 if (!flag8) {
                     var levelMap12: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var n14: Int;
-                    n14 = cast(n3, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap12.wid;
+                    var n14: Int = cast(n3, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap12.wid;
                     if (cellIdx >= levelMap12.fastSpots.length) {
                         flag9 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap12.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n14 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n14 != 0) { flag9 = true; } else { flag9 = false; }
+                        var fastSpot2: SpotFlags = levelMap12.fastSpots[cellIdx];
+                        flag9 = fastSpot2 != null && (n14 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n14 != 0;
                     }
                 } else {
                     flag9 = true;
@@ -316,12 +286,10 @@ class JavelinSnake extends en.Mob {
                 n11 = eCx;
             }
             if (n10 < n8) {
-                var n20: Int;
-                n20 = n8;
+                var n20: Int = n8;
                 n8 = n10;
                 n10 = n20;
-                var n21: Int;
-                n21 = n9;
+                var n21: Int = n9;
                 n9 = n11;
                 n11 = n21;
             }
@@ -352,17 +320,14 @@ class JavelinSnake extends en.Mob {
                     var flag12: Bool;
                     if (!flag11) {
                         var levelMap15: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n29: Int;
-                        n29 = cast(n3, Int);
+                        var n29: Int = cast(n3, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n27 + i * levelMap15.wid;
+                        var cellIdx: Int = n27 + i * levelMap15.wid;
                         if (cellIdx >= levelMap15.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap15.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot3: SpotFlags = levelMap15.fastSpots[cellIdx];
+                            flag12 = fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -371,8 +336,7 @@ class JavelinSnake extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n26 - absDiff4;
+                    var diff: Int = n26 - absDiff4;
                     n26 = diff;
                     if (diff < 0) {
                         n27 += n28;
@@ -398,17 +362,14 @@ class JavelinSnake extends en.Mob {
                     var flag14: Bool;
                     if (!flag13) {
                         var levelMap18: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n32: Int;
-                        n32 = cast(n3, Int);
+                        var n32: Int = cast(n3, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n27 * levelMap18.wid;
+                        var cellIdx: Int = i2 + n27 * levelMap18.wid;
                         if (cellIdx >= levelMap18.fastSpots.length) {
                             flag14 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap18.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag14 = true; } else { flag14 = false; }
+                            var fastSpot4: SpotFlags = levelMap18.fastSpots[cellIdx];
+                            flag14 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag14 = true;
@@ -417,8 +378,7 @@ class JavelinSnake extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n26 - absDiff4;
+                    var diff: Int = n26 - absDiff4;
                     n26 = diff;
                     if (diff < 0) {
                         n27 += n28;
@@ -472,8 +432,7 @@ class JavelinSnake extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -486,8 +445,7 @@ class JavelinSnake extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -693,7 +651,8 @@ class JavelinSnake extends en.Mob {
                                                 tr0_var40 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                                tr0_var40 = fastSpot != null
+                                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                             }
                                         } else {
                                             tr0_var40 = true;
@@ -749,7 +708,8 @@ class JavelinSnake extends en.Mob {
                                                     tr0_var45 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                                    tr0_var45 = fastSpot != null
+                                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                                 }
                                             } else {
                                                 tr0_var45 = true;
@@ -840,7 +800,8 @@ class JavelinSnake extends en.Mob {
                                                             tr0_var60 = false;
                                                         } else {
                                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                            tr0_var60 = fastSpot != null
+                                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                                         }
                                                     } else {
                                                         tr0_var60 = true;
@@ -907,7 +868,8 @@ class JavelinSnake extends en.Mob {
                                                             tr0_var581 = false;
                                                         } else {
                                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                            tr0_var581 = fastSpot != null
+                                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                                         }
                                                     } else {
                                                         tr0_var581 = true;
@@ -1114,7 +1076,8 @@ class JavelinSnake extends en.Mob {
                                                     tr1_var40 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                                    tr1_var40 = fastSpot != null
+                                                        && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                                                 }
                                             } else {
                                                 tr1_var40 = true;
@@ -1170,7 +1133,8 @@ class JavelinSnake extends en.Mob {
                                                         tr1_var45 = false;
                                                     } else {
                                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                        if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                                        tr1_var45 = fastSpot != null
+                                                            && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                                     }
                                                 } else {
                                                     tr1_var45 = true;
@@ -1261,7 +1225,8 @@ class JavelinSnake extends en.Mob {
                                                                 tr1_var60 = false;
                                                             } else {
                                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                                if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                                tr1_var60 = fastSpot != null
+                                                                    && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                                             }
                                                         } else {
                                                             tr1_var60 = true;
@@ -1328,7 +1293,8 @@ class JavelinSnake extends en.Mob {
                                                                 tr1_var581 = false;
                                                             } else {
                                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                                if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                                tr1_var581 = fastSpot != null
+                                                                    && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                                             }
                                                         } else {
                                                             tr1_var581 = true;
@@ -1534,10 +1500,10 @@ class JavelinSnake extends en.Mob {
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var n: Int;
         var n2: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap2 = null;

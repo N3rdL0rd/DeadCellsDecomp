@@ -31,8 +31,6 @@ class UnstableGround extends en.LevelTrap {
 
     public override function initGfx(): Void {
         var __dcNs: Null<Bool> = null;
-        var leftEdge: Bool;
-        var rightEdge: Bool;
         var tname: String;
         var tname2: Null<Float>;
         var centerFactorY: Null<Float>;
@@ -43,8 +41,8 @@ class UnstableGround extends en.LevelTrap {
         super.initSprite(Assets.gameElements, "empty", null, null, null, null, null, null);
         var width: Int = this.width;
         for (i in 0...width) {
-            leftEdge = i == 0;
-            rightEdge = i == this.width - 1;
+            var leftEdge: Bool = i == 0;
+            var rightEdge: Bool = i == this.width - 1;
             tname = "unstablePlatformAlt";
             if (leftEdge && rightEdge) {
                 tname = tname + "Solo";
@@ -99,8 +97,7 @@ class UnstableGround extends en.LevelTrap {
             } else {
                 levelMap = this._level.map;
             }
-            var c: Int;
-            c = levelMap.collisions[cx + this.cy * levelMap.wid];
+            var c: Int = levelMap.collisions[cx + this.cy * levelMap.wid];
             c = c | 4;
             c = c | 32;
             c = c | 8;
@@ -114,13 +111,10 @@ class UnstableGround extends en.LevelTrap {
             }
             var collisions: Array<Int>;
             collisions = cast levelMap2.collisions;
-            var cellIdx: Int;
-            cellIdx = cx + this.cy * levelMap2.wid;
+            var cellIdx: Int = cx + this.cy * levelMap2.wid;
             collisions[cellIdx] = c;
-            var leftEdge: Bool;
-            leftEdge = i == 0;
-            var rightEdge: Bool;
-            rightEdge = i == this.width - 1;
+            var leftEdge: Bool = i == 0;
+            var rightEdge: Bool = i == this.width - 1;
             if (!leftEdge && !rightEdge) {
                 continue;
             }

@@ -33,17 +33,12 @@ class VoronoiExt {
         for (he in c.halfedges) {
             var p1: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.va : he.edge.vb);
             var p2: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.vb : he.edge.va);
-            var v: Float;
-            v = p1.x * p2.y - p2.x * p1.y;
-            var pr_X: Float;
-            pr_X = pr.x;
-            var value: Float;
-            value = (p1.x + p2.x) * v;
+            var v: Float = p1.x * p2.y - p2.x * p1.y;
+            var pr_X: Float = pr.x;
+            var value: Float = (p1.x + p2.x) * v;
             pr.x = pr_X + value;
-            var pr_Y: Float;
-            pr_Y = pr.y;
-            var value2: Float;
-            value2 = (p1.y + p2.y) * v;
+            var pr_Y: Float = pr.y;
+            var value2: Float = (p1.y + p2.y) * v;
             pr.y = pr_Y + value2;
         }
         var value3: Float = 1.0 / (area * 6.0);
@@ -100,12 +95,9 @@ class VoronoiExt {
             var p1: h2d.col.Point = points[start2];
             var pointsLength: Int = points.length;
             for (i in start...pointsLength) {
-                var p2: h2d.col.Point;
-                p2 = points[i];
-                var dx: Float;
-                dx = p1.x - p2.x;
-                var dy: Float;
-                dy = p1.y - p2.y;
+                var p2: h2d.col.Point = points[i];
+                var dx: Float = p1.x - p2.x;
+                var dy: Float = p1.y - p2.y;
                 if (distSq >= dx * dx + dy * dy) {
                     return false;
                 }

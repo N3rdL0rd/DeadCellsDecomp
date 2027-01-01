@@ -45,8 +45,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             n = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 n = (n3 < value ? n3 + 1 : n3);
             } else {
                 n = 0;
@@ -60,66 +59,52 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
             var e: libs.heaps.slib.HSprite = Assets.gameElements.h_get("chain", 0, 0, 0.5);
-            var value2: Float;
-            value2 = this.radius / this.chains.length;
+            var value2: Float = this.radius / this.chains.length;
             var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
-                var eFrameData: libs.heaps.slib.FrameData;
-                eFrameData = e.frameData;
+                var eFrameData: libs.heaps.slib.FrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
-                var realX2: Float;
-                realX2 = eFrameData.realX;
-                var realY2: Float;
-                realY2 = eFrameData.realY;
+                var realX2: Float = eFrameData.realX;
+                var realY2: Float = eFrameData.realY;
                 var realWid: Float;
                 realWid = eFrameData.realWid;
                 var realHei: Float;
                 realHei = eFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var ePivot2: libs.heaps.slib.SpritePivot;
-                ePivot2 = e.pivot;
+                var ePivot2: libs.heaps.slib.SpritePivot = e.pivot;
                 if (!ePivot2.isUndefined && !ePivot2.usingFactor) {
                     iPoint.x = -Std.int(e.pivot.coordX + realX2);
                     iPoint.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    var ePivot3: libs.heaps.slib.SpritePivot;
-                    ePivot3 = e.pivot;
+                    var ePivot3: libs.heaps.slib.SpritePivot = e.pivot;
                     if (!ePivot3.isUndefined && ePivot3.usingFactor) {
                         iPoint.x = -Std.int(realWid * e.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei * e.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = e.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = e.rawTile.height;
+                var rawTileWidth: Float = e.rawTile.width;
+                var rawTileHeight: Float = e.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var ePivot4: libs.heaps.slib.SpritePivot;
-                ePivot4 = e.pivot;
+                var ePivot4: libs.heaps.slib.SpritePivot = e.pivot;
                 if (!ePivot4.isUndefined && !ePivot4.usingFactor) {
                     iPoint.x = -Std.int(e.pivot.coordX);
                     iPoint.y = -Std.int(e.pivot.coordY);
                 } else {
-                    var ePivot5: libs.heaps.slib.SpritePivot;
-                    ePivot5 = e.pivot;
+                    var ePivot5: libs.heaps.slib.SpritePivot = e.pivot;
                     if (!ePivot5.isUndefined && ePivot5.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
                 }
             }
-            var eRawTile: h2d.Tile;
-            eRawTile = e.rawTile;
+            var eRawTile: h2d.Tile = e.rawTile;
             e.rawTile.dx = iPoint.x;
-            var eRawTile2: h2d.Tile;
-            eRawTile2 = e.rawTile;
+            var eRawTile2: h2d.Tile = e.rawTile;
             e.rawTile.dy = iPoint.y;
-            var eRawTile3: h2d.Tile;
-            eRawTile3 = e.rawTile;
-            var scaleX: Float;
-            scaleX = value2 / e.rawTile.width;
+            var eRawTile3: h2d.Tile = e.rawTile;
+            var scaleX: Float = value2 / e.rawTile.width;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
             this._level.scroller.addChildAt(e, this.curLayer);

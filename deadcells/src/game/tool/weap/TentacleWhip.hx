@@ -70,8 +70,7 @@ class TentacleWhip extends tool.Weapon {
             if (!play.destroyed && play.stack.length > 0) {
                 var stack: AnimInstance;
                 stack = play.stack[play.stack.length - 1];
-                var propsSpeed: Null<Float>;
-                propsSpeed = cinf.props.speed;
+                var propsSpeed: Null<Float> = cinf.props.speed;
                 stack.speed = cast(propsSpeed, Float);
             }
         }
@@ -99,9 +98,6 @@ class TentacleWhip extends tool.Weapon {
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inRange: Bool;
-        var inRange2: Bool;
-        var flag3: Bool;
         if (this.chain == null) {
             this.lastGrapX = -1.0;
             return;
@@ -115,18 +111,21 @@ class TentacleWhip extends tool.Weapon {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var inRange: Bool;
             if ((!Std.is(e, en.Mob) && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) && (e.affects[3].length <= 0)) {
                 var cdInst: Float = e.cx - this.owner.cx;
                 inRange = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
             } else {
                 inRange = false;
             }
+            var inRange2: Bool;
             if (inRange) {
                 var dy: Float = e.cy - this.owner.cy;
                 inRange2 = (dy < 0.0 ? -dy : dy) < 5.0;
             } else {
                 inRange2 = false;
             }
+            var flag3: Bool;
             if (inRange2) {
                 var arg0Chain: tool.HookChain = this.chain;
                 var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
@@ -184,16 +183,18 @@ class TentacleWhip extends tool.Weapon {
                 var flag4: Bool;
                 if (!(team < dist)) {
                     var owner2: en.Hero = this.owner;
-                    var flag5: Bool;
-                    flag5 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx: Int = owner2.cx; var cy: Int = owner2.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
+                    var flag5: Bool = (owner2._level != null)
+                        && ((owner2._level == null ? null : owner2._level.map) != null)
+                        && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx: Int = owner2.cx; var cy: Int = owner2.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
                     flag4 = !flag5;
                 } else {
                     flag4 = true;
                 }
                 if (flag4) {
                     var owner4: en.Hero = this.owner;
-                    var flag6: Bool;
-                    flag6 = (owner4._level != null) && ((owner4._level == null ? null : owner4._level.map) != null) && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map); var cx2: Int = owner4.cx; var cy2: Int = owner4.cy; cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; }));
+                    var flag6: Bool = (owner4._level != null)
+                        && ((owner4._level == null ? null : owner4._level.map) != null)
+                        && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map); var cx2: Int = owner4.cx; var cy2: Int = owner4.cy; cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; }));
                     if (!flag6) {
                         this.owner.setPosCase(this.owner.cx, e.cy, this.owner.xr, 0.9);
                     }
@@ -256,8 +257,9 @@ class TentacleWhip extends tool.Weapon {
         var chain: tool.HookChain = this.chain;
         this.lastGrapX = chain.owner.get_shootX() + chain.dir * chain.maxChainLength * chain.ratio;
         var owner2: en.Hero = this.owner;
-        var flag7: Bool;
-        flag7 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map).hasColl(owner2.cx, owner2.cy + 1)) && ((owner2.yr : Float) >= ((owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) : Float) && owner2.dy == 0.0) || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap3: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx3: Int = owner2.cx; var cy3: Int = owner2.cy; cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei && levelMap3.collisions[cx3 + cy3 * levelMap3.wid] & 512 != 0; }));
+        var flag7: Bool = (owner2._level != null)
+            && ((owner2._level == null ? null : owner2._level.map) != null)
+            && (((owner2._level == null ? null : owner2._level.map).hasColl(owner2.cx, owner2.cy + 1)) && ((owner2.yr : Float) >= ((owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) : Float) && owner2.dy == 0.0) || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap3: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx3: Int = owner2.cx; var cy3: Int = owner2.cy; cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei && levelMap3.collisions[cx3 + cy3 * levelMap3.wid] & 512 != 0; }));
         if (!flag7) {
             this.owner.setAffectS(4, super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter);
         }
@@ -282,13 +284,11 @@ class TentacleWhip extends tool.Weapon {
             if (owner._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner._team;
+                var team: tool.Team = owner._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 if (super.canHit(e2, null)) {
                     this.hitFromWeapon(e2);
                     anyHit = true;
@@ -678,7 +678,8 @@ class TentacleWhip extends tool.Weapon {
                                 tr0_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -734,7 +735,8 @@ class TentacleWhip extends tool.Weapon {
                                     tr0_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot != null
+                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -825,7 +827,8 @@ class TentacleWhip extends tool.Weapon {
                                             tr0_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot != null
+                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -892,7 +895,8 @@ class TentacleWhip extends tool.Weapon {
                                             tr0_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot != null
+                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -1043,14 +1047,12 @@ class TentacleWhip extends tool.Weapon {
         }
         var otherPlaying: Bool = false;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            var otherPlaying: Bool;
-            otherPlaying = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
+            var otherPlaying: Bool = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
         }
         if (this.spr.visible) {
             var flag: Bool;
             if (this.cinf != null && !otherPlaying) {
-                var anim: AnimManager;
-                anim = this.owner.spr.get_anim();
+                var anim: AnimManager = this.owner.spr.get_anim();
                 var anim2: AnimManager;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group != this.cinf.animId) {
@@ -1070,19 +1072,13 @@ class TentacleWhip extends tool.Weapon {
                 this.spr.set_visible(false);
             } else {
                 if (this.cinf != null) {
-                    var spr2: HSprite;
-                    spr2 = this.spr;
+                    var spr2: HSprite = this.spr;
                     spr2.scaleX = this.owner.dir;
-                    var spr3: HSprite;
-                    spr3 = this.spr;
-                    var owner2: en.Hero;
-                    owner2 = this.owner;
-                    var x: Float;
-                    x = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
-                    var owner3: en.Hero;
-                    owner3 = this.owner;
-                    var y: Float;
-                    y = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
+                    var spr3: HSprite = this.spr;
+                    var owner2: en.Hero = this.owner;
+                    var x: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+                    var owner3: en.Hero = this.owner;
+                    var y: Float = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
                     spr3.x = x;
                     spr3.y = y;
                 }
@@ -1094,30 +1090,24 @@ class TentacleWhip extends tool.Weapon {
         if (this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId)) {
             var tooFar: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var owner3: en.Hero = this.owner;
                 tooFar = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
             } else {
                 tooFar = false;
             }
             if (tooFar) {
-                var dir: Int;
-                dir = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var dir: Int = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
+                var owner4: en.Hero = this.owner;
                 this.lastX = (owner4.cx + owner4.xr) * 24.0;
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var dir2: Int;
-                dir2 = (dir >= 0 ? 1 : -1);
+                var owner2: en.Hero = this.owner;
+                var dir2: Int = (dir >= 0 ? 1 : -1);
                 if (owner2.onDirChange != null && owner2.dir != dir2) {
                     owner2.onDirChange(dir2);
                 }
                 @:bypassAccessor owner2.dir = dir2;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
                 this.owner.dy = 0.0;
-                var owner5: en.Hero;
-                owner5 = this.owner;
+                var owner5: en.Hero = this.owner;
                 owner5.bdx *= 0.1;
                 this.owner.bdy = 0.0;
             } else {
@@ -1162,10 +1152,8 @@ class TentacleWhip extends tool.Weapon {
             var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                var cx2: Int;
-                cx2 = owner2.cx;
-                var belowOwnerCy: Int;
-                belowOwnerCy = owner2.cy + 1;
+                var cx2: Int = owner2.cx;
+                var belowOwnerCy: Int = owner2.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;

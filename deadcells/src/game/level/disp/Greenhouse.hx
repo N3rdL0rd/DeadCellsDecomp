@@ -775,10 +775,8 @@ class Greenhouse extends DynamicBiomeDisp {
             return false;
         }
         for (i in n...nWindows2) {
-            var cx: Int;
-            cx = r.x + winMargin + windowWid * i + (windowWid >> 1) - (winW >> 1);
-            var cy: Int;
-            cy = r.y + r.hei - 1;
+            var cx: Int = r.x + winMargin + windowWid * i + (windowWid >> 1) - (winW >> 1);
+            var cy: Int = r.y + r.hei - 1;
             this.placeWindow(cx, cy, r.hei, winW, nameBot, botHei, nameMid, midHei, nameTop, topHei);
         }
         return true;
@@ -833,11 +831,9 @@ class Greenhouse extends DynamicBiomeDisp {
         }
         if (inf.scaling.type != Data.Level_parallax_scaling_type.None) {
             if (inf.scaling.type == Data.Level_parallax_scaling_type.ToBounds) {
-                var pVwid: Float;
-                pVwid = p.vwid;
+                var pVwid: Float = p.vwid;
                 bitmap2.scaleX = ((limitBounds.xMax - limitBounds.xMin - pVwid) * p.scrollX + pVwid) / tile.width;
-                var pVhei: Float;
-                pVhei = p.vhei;
+                var pVhei: Float = p.vhei;
                 bitmap2.scaleY = ((limitBounds.yMax - limitBounds.yMin - pVhei) * p.scrollY + pVhei) / tile.height;
             }
             bitmap2.scaleX *= cast((cast(inf.scaling.scaleX, Float) > 0.0 ? inf.scaling.scaleX : cast 1), Float);
@@ -1099,8 +1095,7 @@ class Greenhouse extends DynamicBiomeDisp {
             layers.push(p.createLayer(0, cloudMinScrollX + 0.1, cloudMinScrollY + 0.1));
             layers.push(p.createLayer(0, cloudMinScrollX + 0.2, cloudMinScrollY + 0.2));
             for (p in points) {
-                var l: ParallaxLayer;
-                l = this.rng.arrayPick(cast layers);
+                var l: ParallaxLayer = this.rng.arrayPick(cast layers);
                 var e: ParallaxElement;
                 var tileName: String = "bg/" + "cloud";
                 e = l.alloc(atlas.getTileRandom(tileName, 0.5, 0.5, self.rng.random, null));
@@ -1144,23 +1139,19 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (flag) {
                     var maxFrames: Int = 0;
                     if (groups.exists(k)) {
-                        var framesLength4: Int;
-                        framesLength4 = (groups.get(k) : LibGroup).frames.length;
+                        var framesLength4: Int = (groups.get(k) : LibGroup).frames.length;
                         maxFrames = (framesLength4 < maxFrames ? maxFrames : framesLength4);
                     }
                     if (groups.exists(k + "_alpha")) {
-                        var framesLength5: Int;
-                        framesLength5 = (groups.get(k + "_alpha") : LibGroup).frames.length;
+                        var framesLength5: Int = (groups.get(k + "_alpha") : LibGroup).frames.length;
                         maxFrames = (framesLength5 < maxFrames ? maxFrames : framesLength5);
                     }
                     if (groups.exists(k + "_BG")) {
-                        var framesLength6: Int;
-                        framesLength6 = (groups.get(k + "_BG") : LibGroup).frames.length;
+                        var framesLength6: Int = (groups.get(k + "_BG") : LibGroup).frames.length;
                         maxFrames = (framesLength6 < maxFrames ? maxFrames : framesLength6);
                     }
                     for (i in 0...maxFrames) {
-                        var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; };
-                        d = { foreground: null, alpha: null, background: null };
+                        var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = { foreground: null, alpha: null, background: null };
                         if (groups.exists(k)) {
                             if ((groups.get(k) : LibGroup).frames.length > i) {
                                 if ((groups.get(k) : LibGroup).frames[i] != null) {
@@ -1242,8 +1233,7 @@ class Greenhouse extends DynamicBiomeDisp {
             if (tile == null || remainingWid < tile.width) {
                 break;
             }
-            var decoZone: DecoZone;
-            decoZone = new DecoZone(null, null, null, null);
+            var decoZone: DecoZone = new DecoZone(null, null, null, null);
             decoZone.xmin = Math.ceil(px / 24.0);
             decoZone.xmax = Math.ceil((px + tile.width) / 24.0);
             decoZone.ymin = z.ymax - Math.floor(tile.height / 24.0);

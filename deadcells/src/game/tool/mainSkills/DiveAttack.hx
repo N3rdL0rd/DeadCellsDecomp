@@ -133,8 +133,7 @@ class DiveAttack extends tool.HeroMainSkill {
         if (super.canUse() && !this.hero.controlsLocked() && !this.hero.moveBlocked()) {
             var hero3: en.Hero = this.hero;
             if (hero3.collisionMode != CollisionMode.Ladder && hero3.collisionMode != CollisionMode.WallGrab) {
-                var hero2: en.Hero;
-                hero2 = this.hero;
+                var hero2: en.Hero = this.hero;
                 var flag2: Bool;
                 if (hero2._level != null) {
                     var levelMap: LevelMap;
@@ -150,10 +149,8 @@ class DiveAttack extends tool.HeroMainSkill {
                         } else {
                             levelMap2 = hero2._level.map;
                         }
-                        var cx2: Int;
-                        cx2 = hero2.cx;
-                        var belowHeroCy: Int;
-                        belowHeroCy = hero2.cy + 1;
+                        var cx2: Int = hero2.cx;
+                        var belowHeroCy: Int = hero2.cy + 1;
                         var levelMap3: LevelMap;
                         var cx: Int;
                         var cy: Int;
@@ -219,12 +216,9 @@ class DiveAttack extends tool.HeroMainSkill {
             e.holdWhile(this.isDiving, false, 0.2, null);
         }
         for (i in 0...this.heightIgnored + 1) {
-            var levelMap: LevelMap;
-            levelMap = this.hero._level.map;
-            var heroCx: Int;
-            heroCx = this.hero.cx;
-            var n: Int;
-            n = this.hero.cy + i;
+            var levelMap: LevelMap = this.hero._level.map;
+            var heroCx: Int = this.hero.cx;
+            var n: Int = this.hero.cy + i;
             if (heroCx >= 0 && heroCx < levelMap.wid && n >= 0 && n < levelMap.hei) {
                 if (levelMap.collisions[heroCx + n * levelMap.wid] & 16 != 0) {
                     this.hero.ignoreGround = { cx: this.hero.cx, untilY: this.hero.cy + i };
@@ -233,12 +227,9 @@ class DiveAttack extends tool.HeroMainSkill {
             }
         }
         for (i in 0...this.heightIgnored + 1) {
-            var levelMap: LevelMap;
-            levelMap = this.hero._level.map;
-            var heroCx2: Int;
-            heroCx2 = this.hero.cx;
-            var n2: Int;
-            n2 = this.hero.cy + i;
+            var levelMap: LevelMap = this.hero._level.map;
+            var heroCx2: Int = this.hero.cx;
+            var n2: Int = this.hero.cy + i;
             var flag: Bool;
             if (heroCx2 >= 0 && heroCx2 < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
                 if (levelMap.collisions[heroCx2 + n2 * levelMap.wid] & 8 != 0) {
@@ -324,11 +315,8 @@ class DiveAttack extends tool.HeroMainSkill {
                 var n: Int = hero12.cx + ox;
                 var hero13: en.Hero = this.hero;
                 var belowHeroCy: Int = hero13.cy + 1;
-                if (n >= 0 && n < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei) {
-                    flag = levelMap.collisions[n + belowHeroCy * levelMap.wid] & 1 != 0;
-                } else {
-                    flag = true;
-                }
+                flag = !(n >= 0 && n < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei)
+                    || levelMap.collisions[n + belowHeroCy * levelMap.wid] & 1 != 0;
             } else {
                 flag = false;
             }
@@ -370,8 +358,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     case TBool:
                         stomperDmgMult = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPrct2: Array<Float>;
-                        propsPrct2 = propsPrct;
+                        var propsPrct2: Array<Float> = propsPrct;
                         if (propsPrct2.length == 1) {
                             if (flag2 || Cdb.NO_RANDOM) {
                                 stomperDmgMult = propsPrct2[0];
@@ -499,7 +486,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                     tr0_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -555,7 +543,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                         tr0_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot != null
+                                            && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -646,7 +635,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                                 tr0_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot != null
+                                                    && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -713,7 +703,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                                 tr0_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot != null
+                                                    && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -942,7 +933,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                 tr1_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                tr1_var40 = fastSpot != null
+                                    && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                             }
                         } else {
                             tr1_var40 = true;
@@ -998,7 +990,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                     tr1_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    tr1_var45 = fastSpot != null
+                                        && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -1089,7 +1082,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                             tr1_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            tr1_var60 = fastSpot != null
+                                                && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -1156,7 +1150,8 @@ class DiveAttack extends tool.HeroMainSkill {
                                             tr1_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            tr1_var581 = fastSpot != null
+                                                && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                         }
                                     } else {
                                         tr1_var581 = true;
@@ -1363,8 +1358,8 @@ class DiveAttack extends tool.HeroMainSkill {
         }
         this.hero.breakBreakableGround(this.hero.cx, this.hero.cy);
         this.hero.pushFloatingPlatform(this.hero.cx, this.hero.cy, height);
-        var flag:Bool;
         for (e in (cast this.hero._level.getEntities(en.inter.HiddenGroundBlock) : Array<en.inter.HiddenGroundBlock>)) {
+            var flag: Bool;
             if (e.cy == this.hero.cy + 1) {
                 var hero66: en.Hero = this.hero;
                 var heroCx: Int = hero66.cx;
@@ -1428,15 +1423,7 @@ class DiveAttack extends tool.HeroMainSkill {
 	} else {
 		flag = false;
 	}
-	var flag3: Bool;
-	if (flag) {
-		var cd2: tool.Cooldown = this.cd;
-		var flag4: Bool = cd2.hasSetF("diveHit" + e.__uid, this.cd.baseFps, false);
-		flag3 = !flag4;
-	} else {
-		flag3 = false;
-	}
-	if (flag3) {
+	if (flag && !this.cd.hasSetF("diveHit" + e.__uid, this.cd.baseFps, false)) {
 		var hero2: en.Hero = this.hero;
 		var power: Dynamic;
 		if (this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")) {

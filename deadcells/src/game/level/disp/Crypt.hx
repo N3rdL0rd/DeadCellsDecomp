@@ -125,23 +125,17 @@ class Crypt extends BiomeDisp {
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 3) {
-                var validLeft: Bool;
-                validLeft = true;
-                var validRight: Bool;
-                validRight = true;
+                var validLeft: Bool = true;
+                var validRight: Bool = true;
                 for (cy in r.y...r.y + r.hei) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
-                    var leftRX: Int;
-                    leftRX = r.x - 1;
+                    var lmap5: LevelMap = this.lmap;
+                    var leftRX: Int = r.x - 1;
                     var decoGrid: Int = (leftRX >= 0 && leftRX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[leftRX + cy * lmap5.wid] : 0);
                     if (decoGrid & 64 != 0) {
                         validLeft = false;
                     }
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var n2: Int;
-                    n2 = r.x + r.wid;
+                    var lmap2: LevelMap = this.lmap;
+                    var n2: Int = r.x + r.wid;
                     var decoGrid2: Int = (n2 >= 0 && n2 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[n2 + cy * lmap2.wid] : 0);
                     if (decoGrid2 & 64 != 0) {
                         validRight = false;
@@ -151,42 +145,30 @@ class Crypt extends BiomeDisp {
                     }
                 }
                 for (i in 0...3) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
-                    var n3: Int;
-                    n3 = r.x + i;
-                    var aboveRY: Int;
-                    aboveRY = r.y - 1;
+                    var lmap6: LevelMap = this.lmap;
+                    var n3: Int = r.x + i;
+                    var aboveRY: Int = r.y - 1;
                     var decoGrid3: Int = (n3 >= 0 && n3 < lmap6.wid && aboveRY >= 0 && aboveRY < lmap6.hei ? lmap6.decoGrid[n3 + aboveRY * lmap6.wid] : 0);
                     if (decoGrid3 & 128 != 0) {
                         validLeft = false;
                     }
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
-                    var n5: Int;
-                    n5 = r.x + i;
-                    var n6: Int;
-                    n6 = r.y + r.hei;
+                    var lmap7: LevelMap = this.lmap;
+                    var n5: Int = r.x + i;
+                    var n6: Int = r.y + r.hei;
                     var decoGrid4: Int = (n5 >= 0 && n5 < lmap7.wid && n6 >= 0 && n6 < lmap7.hei ? lmap7.decoGrid[n5 + n6 * lmap7.wid] : 0);
                     if (decoGrid4 & 128 != 0) {
                         validLeft = false;
                     }
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var n7: Int;
-                    n7 = r.x + r.wid - i - 1;
-                    var aboveRY2: Int;
-                    aboveRY2 = r.y - 1;
+                    var lmap3: LevelMap = this.lmap;
+                    var n7: Int = r.x + r.wid - i - 1;
+                    var aboveRY2: Int = r.y - 1;
                     var decoGrid5: Int = (n7 >= 0 && n7 < lmap3.wid && aboveRY2 >= 0 && aboveRY2 < lmap3.hei ? lmap3.decoGrid[n7 + aboveRY2 * lmap3.wid] : 0);
                     if (decoGrid5 & 128 != 0) {
                         validRight = false;
                     }
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var n9: Int;
-                    n9 = r.x + r.wid - i - 1;
-                    var n10: Int;
-                    n10 = r.y + r.hei;
+                    var lmap4: LevelMap = this.lmap;
+                    var n9: Int = r.x + r.wid - i - 1;
+                    var n10: Int = r.y + r.hei;
                     var decoGrid6: Int = (n9 >= 0 && n9 < lmap4.wid && n10 >= 0 && n10 < lmap4.hei ? lmap4.decoGrid[n9 + n10 * lmap4.wid] : 0);
                     if (decoGrid6 & 128 != 0) {
                         validRight = false;
@@ -256,8 +238,7 @@ class Crypt extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
-            var px: Int;
-            px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, 2048, null, null, null, null);
             var lightX: Int;
             if (i < nalcoves - 1) {
@@ -265,8 +246,7 @@ class Crypt extends BiomeDisp {
                 super.addTorch(lightX, lightY, null);
             }
             if (nalcoves == 1) {
-                var n: Int;
-                n = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var n: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
                 var rng: Rand;
                 rng = this.rng;
                 var seed: Float;
@@ -284,14 +264,11 @@ class Crypt extends BiomeDisp {
         var diff2: Int = z.ymax - z.ymin;
         for (i2 in 0...diff2) {
             for (i3 in 0...diff) {
-                var idx: Int;
-                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var idx: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
-                var n5: Int;
-                n5 = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int;
-                varrmw = decoGrid[idx];
+                var n5: Int = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int = decoGrid[idx];
                 decoGrid[idx] = varrmw | n5;
             }
         }
@@ -344,8 +321,7 @@ class Crypt extends BiomeDisp {
             if (!animManager.destroyed && animManager.stack.length > 0) {
                 var stack: Array<AnimInstance>;
                 stack = cast animManager.stack;
-                var n: Int;
-                n = animManager.stack.length;
+                var n: Int = animManager.stack.length;
                 n = animManager.stack.length - 1;
                 stack[n].speed = 0.25;
             }
@@ -379,10 +355,8 @@ class Crypt extends BiomeDisp {
         if (height > 0) {
             t = this.level.slib.getTile("columnTile", 1, 0.5, 1.0, null);
             while (height >= t.height) {
-                var px3: Float;
-                px3 = px;
-                var py3: Float;
-                py3 = py;
+                var px3: Float = px;
+                var py3: Float = py;
                 super.addPixelTile(this.groupBackWallProps, t, px3, py3, 2, null, null, null, null, null);
                 height -= t.height;
                 py -= t.height;
@@ -396,8 +370,7 @@ class Crypt extends BiomeDisp {
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length: Int = sbAlcovesTorchesChildren.length;
             for (i in 0...length) {
-                var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[i];
+                var e: h2d.Object = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }

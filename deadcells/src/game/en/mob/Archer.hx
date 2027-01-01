@@ -53,9 +53,8 @@ class Archer extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -90,6 +89,7 @@ class Archer extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -105,8 +105,8 @@ class Archer extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -154,9 +154,8 @@ class Archer extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -191,6 +190,7 @@ class Archer extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -282,10 +282,8 @@ class Archer extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -304,11 +302,11 @@ class Archer extends en.Mob {
         } else {
             noColl = false;
         }
-        var hasColl: Bool;
         if (noColl) {
             var flag2: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap2: LevelMap;
                 if (this._level == null) {
@@ -316,10 +314,8 @@ class Archer extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var eCx2: Int;
-                eCx2 = e.cx;
-                var eCy2: Int;
-                eCy2 = e.cy;
+                var eCx2: Int = e.cx;
+                var eCy2: Int = e.cy;
                 hasColl = levelMap2.hasColl(eCx2, eCy2);
             } else {
                 hasColl = false;
@@ -382,16 +378,13 @@ class Archer extends en.Mob {
                 } else {
                     levelMap5 = (this : Entity)._level.map;
                 }
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap5.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap5.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                    flag4 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag4 = true;
@@ -441,16 +434,13 @@ class Archer extends en.Mob {
                     } else {
                         levelMap8 = (this : Entity)._level.map;
                     }
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap8.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap8.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
+                        var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
+                        flag7 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -474,12 +464,10 @@ class Archer extends en.Mob {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -537,17 +525,14 @@ class Archer extends en.Mob {
                         } else {
                             levelMap11 = entity._level.map;
                         }
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap11.wid;
+                        var cellIdx: Int = n25 + i * levelMap11.wid;
                         if (cellIdx >= levelMap11.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap11.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot3: SpotFlags = levelMap11.fastSpots[cellIdx];
+                            flag10 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -556,8 +541,7 @@ class Archer extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -610,17 +594,14 @@ class Archer extends en.Mob {
                         } else {
                             levelMap14 = entity._level.map;
                         }
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap14.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap14.wid;
                         if (cellIdx >= levelMap14.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap14.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot4: SpotFlags = levelMap14.fastSpots[cellIdx];
+                            flag12 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -629,8 +610,7 @@ class Archer extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -689,8 +669,7 @@ class Archer extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -703,8 +682,7 @@ class Archer extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -755,65 +733,54 @@ class Archer extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
             }
             if ((cast 11) * 0.75 >= dist) {
                 if (super.lookAtDelayed(this.aTarget)) {
-                    var aTarget4: Entity;
-                    aTarget4 = this.aTarget;
+                    var aTarget4: Entity = this.aTarget;
                     var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
+                        var cellX: Float = this.cx + this.xr;
                         var left: Int;
                         if (-dir == -1) {
                             left = super.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = super.get_pf();
+                            var pf2: Platform = super.get_pf();
                             left = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = cellX - left;
+                        var diff: Float = cellX - left;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (absDiff >= 2.0 && !this.cd.hasSetS("flee", 0.6, false)) {
-                        var aTarget2: Entity;
-                        aTarget2 = this.aTarget;
+                        var aTarget2: Entity = this.aTarget;
                         var dodge: OldSkill;
                         dodge = this.dodge;
                         dodge.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
                     } else {
                         var inRange: Bool;
                         if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
-                            var aTarget5: Entity;
-                            aTarget5 = this.aTarget;
+                            var aTarget5: Entity = this.aTarget;
                             var dir2: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                             var absDiff: Float;
                             if (super.get_pf() == null) {
                                 absDiff = 0.0;
                             } else {
-                                var cellX: Float;
-                                cellX = this.cx + this.xr;
+                                var cellX: Float = this.cx + this.xr;
                                 var left2: Int;
                                 if (-dir2 == -1) {
                                     left2 = super.get_pf().left;
                                 } else {
-                                    var pf3: Platform;
-                                    pf3 = super.get_pf();
+                                    var pf3: Platform = super.get_pf();
                                     left2 = pf3.left + pf3.wid - 1 + 1;
                                 }
-                                var diff: Float;
-                                diff = cellX - left2;
+                                var diff: Float = cellX - left2;
                                 absDiff = (diff < 0.0 ? -diff : diff);
                             }
                             inRange = absDiff < 2.0;
@@ -822,8 +789,7 @@ class Archer extends en.Mob {
                         }
                         var inRange2: Bool;
                         if (inRange) {
-                            var aTarget6: Entity;
-                            aTarget6 = this.aTarget;
+                            var aTarget6: Entity = this.aTarget;
                             var dist: Float;
                             if (aTarget6 == null) {
                                 dist = 99999.0;
@@ -833,10 +799,8 @@ class Archer extends en.Mob {
                                     distSq = 99999.0;
                                 } else {
                                     var roundtripScale:Float = 0.020833333333333332;
-                                    var dx: Float;
-                                    dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                                    var centerY: Float;
-                                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                                    var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                                     distSq = dx * dx + centerY * centerY;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -846,8 +810,7 @@ class Archer extends en.Mob {
                             inRange2 = false;
                         }
                         if (inRange2 && !this.cd.hasSetS("swap", 3.5, false) && !super.moveBlocked()) {
-                            var aTarget7: Entity;
-                            aTarget7 = this.aTarget;
+                            var aTarget7: Entity = this.aTarget;
                             var swap: OldSkill;
                             swap = this.swap;
                             swap.prepare(((aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)) : Int));
@@ -857,8 +820,7 @@ class Archer extends en.Mob {
                     }
                 }
             } else {
-                var aTarget8: Entity;
-                aTarget8 = this.aTarget;
+                var aTarget8: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget8 == null) {
                     dist = 99999.0;
@@ -868,34 +830,28 @@ class Archer extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget8.cy + aTarget8.yr - roundtripScale * aTarget8.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget8.cy + aTarget8.yr - roundtripScale * aTarget8.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if ((cast 11) < dist) {
-                    var aTarget9: Entity;
-                    aTarget9 = this.aTarget;
+                    var aTarget9: Entity = this.aTarget;
                     var dir3: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
+                        var cellX: Float = this.cx + this.xr;
                         var left3: Int;
                         if (dir3 == -1) {
                             left3 = super.get_pf().left;
                         } else {
-                            var pf4: Platform;
-                            pf4 = super.get_pf();
+                            var pf4: Platform = super.get_pf();
                             left3 = pf4.left + pf4.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = cellX - left3;
+                        var diff: Float = cellX - left3;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (absDiff <= 1.0) {
@@ -904,10 +860,8 @@ class Archer extends en.Mob {
                     } else {
                         var move: tool.AutoMove;
                         move = this.move;
-                        var pf5: Platform;
-                        pf5 = super.get_pf();
-                        var aTarget10: Entity;
-                        aTarget10 = this.aTarget;
+                        var pf5: Platform = super.get_pf();
+                        var aTarget10: Entity = this.aTarget;
                         move.goto(((aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                     }
                 }

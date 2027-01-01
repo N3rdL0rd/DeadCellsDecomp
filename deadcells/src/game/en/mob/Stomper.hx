@@ -56,8 +56,8 @@ class Stomper extends en.Mob {
         return true;
     });
     this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
-        var flag2: Bool;
         var levelMap: LevelMap;
+        var flag2: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -87,8 +87,8 @@ class Stomper extends en.Mob {
         return false;
     });
     this.spr.get_anim().registerStateAnim("jumpLoop", 11, null, function(): Bool {
-        var flag2: Bool;
         var levelMap: LevelMap;
+        var flag2: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -119,8 +119,8 @@ class Stomper extends en.Mob {
     });
     this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
     this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var flag2: Bool;
         var levelMap: LevelMap;
+        var flag2: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -203,11 +203,10 @@ class Stomper extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var n2: Int;
         var n3: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             return !this.cd.has("jumping");
         }
@@ -238,22 +237,15 @@ class Stomper extends en.Mob {
             var n4: Int = this.cx + this.dir * Std.int(propsMove) - tcx;
             var dist: Int = (n4 < 0 ? -n4 : n4);
             for (dx in 0...dist) {
-                var inf2: Data.Mob_skill;
-                inf2 = inf;
+                var inf2: Data.Mob_skill = inf;
                 var props: Data.Mob_skill_props;
                 props = inf2.props;
-                var propsMove2: Float;
-                propsMove2 = cast(props.move, Float);
-                var this3: en.mob.Stomper;
-                this3 = this;
-                var level2: pr.Level;
-                level2 = this3._level;
-                var fx2: Fx;
-                fx2 = this3._level.fx;
-                var n5: Int;
-                n5 = this.cx + this.dir * Std.int(propsMove2);
-                var this4: en.mob.Stomper;
-                this4 = this;
+                var propsMove2: Float = cast(props.move, Float);
+                var this3: en.mob.Stomper = this;
+                var level2: pr.Level = this3._level;
+                var fx2: Fx = this3._level.fx;
+                var n5: Int = this.cx + this.dir * Std.int(propsMove2);
+                var this4: en.mob.Stomper = this;
                 var dir: Int;
                 dir = this4.dir;
                 fx2.groundAreaAnnounce((n5 + dx * dir + 0.5) * 24.0, (y + 1) * 24, 8445153, dx / (dist - 1), inf.charge);
@@ -388,8 +380,7 @@ class Stomper extends en.Mob {
             if (dir == -1) {
                 left = super.get_pf().left;
             } else {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
             var diff: Float = cellX - left;
@@ -403,8 +394,7 @@ class Stomper extends en.Mob {
         super.onTouch(e);
         if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.has("jumping") && !e.cd.has("heavyJumpHit")) {
             if (e.affects[3].length <= 0 && !Std.is(e, en.Interactive)) {
-                var eCd: tool.Cooldown;
-                eCd = e.cd;
+                var eCd: tool.Cooldown = e.cd;
                 eCd.setF("heavyJumpHit", cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
                 e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float));
                 e.bump(this.dir * cast(this.jumpInf.props.bump, Float), -0.1, null);
@@ -446,10 +436,10 @@ class Stomper extends en.Mob {
             var flag2: Bool;
             if (flag && this.queuedOldSkill == null && this.aTarget.get_pf() == super.get_pf()) {
                 var aTarget2: Entity = this.aTarget;
-                var hasColl: Bool;
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = this;
+                var hasColl: Bool;
                 if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int = aTarget2.cx;
@@ -519,7 +509,7 @@ class Stomper extends en.Mob {
                                 flag4 = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag4 = true;
@@ -575,7 +565,8 @@ class Stomper extends en.Mob {
                                     flag7 = false;
                                 } else {
                                     var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                    flag7 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag7 = true;
@@ -651,7 +642,8 @@ class Stomper extends en.Mob {
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                            flag11 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag11 = true;
@@ -703,7 +695,8 @@ class Stomper extends en.Mob {
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                            flag13 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -936,8 +929,7 @@ class Stomper extends en.Mob {
             }
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var frames: Float;
-            frames = this.cd.getF("idling");
+            var frames: Float = this.cd.getF("idling");
             cd4.setF("randIdleLock", (frames / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps, false);
             this.move.stop();
             this.useIdleA = Std.random(2) == 0;
@@ -959,17 +951,14 @@ class Stomper extends en.Mob {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var team: tool.Team;
-                    team = this._team;
+                    var team: tool.Team = this._team;
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e2: Entity;
-                    e2 = e.next();
+                    var e2: Entity = e.next();
                     var flag2: Bool;
                     if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
-                        var value: Float;
-                        value = (this.stomp.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        var value: Float = (this.stomp.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
                         flag2 = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag2 = false;
@@ -985,10 +974,8 @@ class Stomper extends en.Mob {
                 }
                 var stomp: tool.CPoint;
                 stomp = this.stomp;
-                var cx3: Int;
-                cx3 = stomp.cx;
-                var n: Int;
-                n = (this.stomp.cx > this.stompTcx ? -1 : 1);
+                var cx3: Int = stomp.cx;
+                var n: Int = (this.stomp.cx > this.stompTcx ? -1 : 1);
                 stomp.cx = cx3 + n;
                 if (this.stomp.cx == this.stompTcx) {
                     this.stompTcx = -1;

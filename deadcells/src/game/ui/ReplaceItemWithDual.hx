@@ -143,26 +143,18 @@ class ReplaceItemWithDual extends Process {
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
-        var flag: Bool;
-        var item3: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
+        var flag: Bool;
         if (!((arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height))) {
             var arg0RiDesc: NewItemDesc = this.riDesc;
-            if (arg0RiDesc.scrollableMask == null) {
-                flag = false;
-            } else {
-                flag = arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
-            }
+            flag = arg0RiDesc.scrollableMask != null && arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
         } else {
             flag = true;
         }
+        var item3: Bool;
         if (!flag) {
             var arg0NiDesc: NewItemDesc = this.niDesc;
-            if (arg0NiDesc.scrollableMask == null) {
-                item3 = false;
-            } else {
-                item3 = arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height;
-            }
+            item3 = arg0NiDesc.scrollableMask != null && arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height;
         } else {
             item3 = true;
         }
@@ -229,15 +221,15 @@ class ReplaceItemWithDual extends Process {
             flag = false;
         }
         if (flag) {
-            var flag2: Bool;
-            var flag3: Bool;
             var ioff: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(offDesc.ii);
+            var flag2: Bool;
             if (ioff != null) {
                 itemData = (ioff.getItemData());
                 flag2 = !((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (ioff.hasTag("DualWeaponBase") || ioff.hasTag("DualWeaponOffhand")));
             } else {
                 flag2 = false;
             }
+            var flag3: Bool;
             if (flag2) {
                 if (this.curDesc.ii != null) {
                     curDescIi = this.curDesc.ii;
@@ -738,13 +730,7 @@ class ReplaceItemWithDual extends Process {
         if (!this.cd.has("lock") && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller7.isDown(27);
-            var isDown2: Bool;
-            if (!isDown) {
-                var controller2: tool.Controller.ControllerAccess = this.controller;
-                isDown2 = controller2.isDown(12);
-            } else {
-                isDown2 = true;
-            }
+            var isDown2: Bool = isDown || this.controller.isDown(12);
             var flag7: Bool;
             if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
@@ -820,13 +806,7 @@ class ReplaceItemWithDual extends Process {
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDown3: Bool = controller9.isDown(26);
-            var isDown4: Bool;
-            if (!isDown3) {
-                var controller3: tool.Controller.ControllerAccess = this.controller;
-                isDown4 = controller3.isDown(10);
-            } else {
-                isDown4 = true;
-            }
+            var isDown4: Bool = isDown3 || this.controller.isDown(10);
             var flag8: Bool;
             if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
@@ -902,13 +882,7 @@ class ReplaceItemWithDual extends Process {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir: Bool = controller11.isPressedDir(11);
-            var isPressedDir2: Bool;
-            if (!isPressedDir) {
-                var controller4: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = controller4.isPressedDir(13);
-            } else {
-                isPressedDir2 = true;
-            }
+            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
             if (isPressedDir2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
@@ -916,23 +890,11 @@ class ReplaceItemWithDual extends Process {
                     var liDesc: NewItemDesc = (((controller12.isPressedDir(11)) : Bool) ? this.liDesc : this.riDesc);
                     this.select(liDesc, false);
                 } else {
-                    var isPressedDir3: Bool;
-                    if (this.curDesc == this.liDesc) {
-                        var controller13: tool.Controller.ControllerAccess = this.controller;
-                        isPressedDir3 = controller13.isPressedDir(13);
-                    } else {
-                        isPressedDir3 = false;
-                    }
+                    var isPressedDir3: Bool = this.curDesc == this.liDesc && this.controller.isPressedDir(13);
                     if (isPressedDir3) {
                         this.select(this.riDesc, false);
                     } else {
-                        var isPressedDir4: Bool;
-                        if (this.curDesc == this.riDesc) {
-                            var controller14: tool.Controller.ControllerAccess = this.controller;
-                            isPressedDir4 = controller14.isPressedDir(11);
-                        } else {
-                            isPressedDir4 = false;
-                        }
+                        var isPressedDir4: Bool = this.curDesc == this.riDesc && this.controller.isPressedDir(11);
                         if (isPressedDir4) {
                             this.select(this.liDesc, false);
                         } else {

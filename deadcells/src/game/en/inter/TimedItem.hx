@@ -25,7 +25,6 @@ class TimedItem extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, sec: Float) {
         var enumParam: String;
         var str: String;
-        var highActivationPriority: Bool;
         this.item = i;
         super(lvl, x, y);
         this.limitS = sec;
@@ -76,6 +75,7 @@ class TimedItem extends en.Interactive {
                 enumParam = var40;
                 str = var40;
         }
+        var highActivationPriority: Bool;
         if (str != null) {
             var item: tool.InventItem = this.item;
             highActivationPriority = cast(item.getItemData().commonProps.highActivationPriority, Bool);
@@ -109,8 +109,7 @@ class TimedItem extends en.Interactive {
             if (this.visible) {
                 var flag2: Bool;
                 if (this.frozenTime == null) {
-                    var diff: Float;
-                    diff = this.limitS - this._level.game.data.gameTimeS;
+                    var diff: Float = this.limitS - this._level.game.data.gameTimeS;
                     flag2 = (diff < 0.0 ? 0.0 : diff) > 0.0;
                 } else {
                     flag2 = true;
@@ -150,11 +149,11 @@ class TimedItem extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var flag: Bool;
         var onlyName: String;
         var item3: h2d.Tile;
         var str: String;
         super.minimapTracking();
+        var flag: Bool;
         if (this.frozenTime == null) {
             var diff: Float = this.limitS - this._level.game.data.gameTimeS;
             flag = (diff < 0.0 ? 0.0 : diff) > 0.0;
@@ -395,9 +394,9 @@ class TimedItem extends en.Interactive {
         } else {
             flag = false;
         }
-        var flag2: Bool;
         var n: Null<Int>;
         var by2: Entity;
+        var flag2: Bool;
         var hasColl: Bool;
         if (flag) {
             flag2 = false;
@@ -406,12 +405,9 @@ class TimedItem extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 hasColl = false;
             } else {
-                var levelMap: LevelMap;
-                levelMap = (by._level == null ? null : by._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
             }
         } else {
@@ -426,16 +422,11 @@ class TimedItem extends en.Interactive {
             var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
             if (n != null) {
-                var n6: Int;
-                n6 = byCx;
-                var n7: Int;
-                n7 = byCenterCy;
-                var n8: Int;
-                n8 = cx;
-                var n9: Int;
-                n9 = centerCy;
-                var levelMap2: LevelMap;
-                levelMap2 = (by._level == null ? null : by._level.map);
+                var n6: Int = byCx;
+                var n7: Int = byCenterCy;
+                var n8: Int = cx;
+                var n9: Int = centerCy;
+                var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                 var levelMap3: LevelMap;
                 var flag4: Bool;
                 if ((byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) && (!(levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0))) {
@@ -458,26 +449,21 @@ class TimedItem extends en.Interactive {
                 }
                 var flag5: Bool;
                 if (!flag4) {
-                    var levelMap4: LevelMap;
-                    levelMap4 = (by._level == null ? null : by._level.map);
-                    var n10: Int;
-                    n10 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = byCx + byCenterCy * levelMap4.wid;
+                    var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
+                    var n10: Int = cast(n, Int);
+                    var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                     if (cellIdx >= levelMap4.fastSpots.length) {
                         flag5 = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap4.fastSpots[cellIdx];
-                        if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
+                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                        flag5 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                     }
                 } else {
                     flag5 = true;
                 }
                 var flag6: Bool;
                 if (flag5) {
-                    var levelMap5: LevelMap;
-                    levelMap5 = (by._level == null ? null : by._level.map);
+                    var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
                     var levelMap6: LevelMap;
                     var flag7: Bool;
                     if ((cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) && (!(levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0))) {
@@ -500,18 +486,14 @@ class TimedItem extends en.Interactive {
                     }
                     var flag8: Bool;
                     if (!flag7) {
-                        var levelMap7: LevelMap;
-                        levelMap7 = (by._level == null ? null : by._level.map);
-                        var n12: Int;
-                        n12 = cast(n, Int);
-                        var cellIdx: Int;
-                        cellIdx = cx + centerCy * levelMap7.wid;
+                        var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
+                        var n12: Int = cast(n, Int);
+                        var cellIdx: Int = cx + centerCy * levelMap7.wid;
                         if (cellIdx >= levelMap7.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap7.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
+                            var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                            flag8 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                         }
                     } else {
                         flag8 = true;
@@ -523,16 +505,11 @@ class TimedItem extends en.Interactive {
                 if (flag6) {
                     flag3 = false;
                 } else {
-                    var diff: Int;
-                    diff = centerCy - byCenterCy;
-                    var diff2: Int;
-                    diff2 = cx - byCx;
-                    var absDiff: Int;
-                    absDiff = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int;
-                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                    var flag9: Bool;
-                    flag9 = absDiff > absDiff2;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag9: Bool = absDiff > absDiff2;
                     if (flag9) {
                         n6 = byCenterCy;
                         n7 = byCx;
@@ -540,50 +517,38 @@ class TimedItem extends en.Interactive {
                         n9 = cx;
                     }
                     if (n8 < n6) {
-                        var n18: Int;
-                        n18 = n6;
+                        var n18: Int = n6;
                         n6 = n8;
                         n8 = n18;
-                        var n19: Int;
-                        n19 = n7;
+                        var n19: Int = n7;
                         n7 = n9;
                         n9 = n19;
                     }
-                    var diff3: Int;
-                    diff3 = n8 - n6;
-                    var diff4: Int;
-                    diff4 = n9 - n7;
+                    var diff3: Int = n8 - n6;
+                    var diff4: Int = n9 - n7;
                     var absDiff4: Int;
                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                     absDiff4 = Math.floor(absDiff3);
-                    var n24: Int;
-                    n24 = Math.floor(diff3 / 2.0);
-                    var n25: Int;
-                    n25 = n7;
-                    var n26: Int;
-                    n26 = (n7 < n9 ? 1 : -1);
-                    var flag10: Bool;
-                    flag10 = true;
+                    var n24: Int = Math.floor(diff3 / 2.0);
+                    var n25: Int = n7;
+                    var n26: Int = (n7 < n9 ? 1 : -1);
+                    var flag10: Bool = true;
                     if (flag9) {
-                        var n27: Int;
-                        n27 = n8 + 1;
+                        var n27: Int = n8 + 1;
                         for (i in n6...n27) {
-                            var levelMap8: LevelMap;
-                            levelMap8 = (by2._level == null ? null : by2._level.map);
+                            var levelMap8: LevelMap = (by2._level == null ? null : by2._level.map);
                             var levelMap9: LevelMap;
                             var flag11: Bool;
                             if (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                 var flag12: Bool;
                                 if (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                    var wid2: Int;
-                                    wid2 = levelMap8.wid;
+                                    var wid2: Int = levelMap8.wid;
                                     flag12 = levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0;
                                 } else {
                                     flag12 = true;
                                 }
                                 if (flag12) {
-                                    var wid3: Int;
-                                    wid3 = levelMap8.wid;
+                                    var wid3: Int = levelMap8.wid;
                                     if (levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                         if (flag2) {
                                             levelMap9 = (by2._level == null ? null : by2._level.map);
@@ -623,20 +588,15 @@ class TimedItem extends en.Interactive {
                             }
                             var flag13: Bool;
                             if (!flag11) {
-                                var levelMap10: LevelMap;
-                                levelMap10 = (by2._level == null ? null : by2._level.map);
-                                var n28: Int;
-                                n28 = cast(n, Int);
-                                var wid4: Int;
-                                wid4 = levelMap10.wid;
-                                var cellIdx: Int;
-                                cellIdx = n25 + i * levelMap10.wid;
+                                var levelMap10: LevelMap = (by2._level == null ? null : by2._level.map);
+                                var n28: Int = cast(n, Int);
+                                var wid4: Int = levelMap10.wid;
+                                var cellIdx: Int = n25 + i * levelMap10.wid;
                                 if (cellIdx >= levelMap10.fastSpots.length) {
                                     flag13 = false;
                                 } else {
-                                    var fastSpot3: SpotFlags;
-                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag13 = true; } else { flag13 = false; }
+                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                    flag13 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                                 }
                             } else {
                                 flag13 = true;
@@ -645,8 +605,7 @@ class TimedItem extends en.Interactive {
                                 flag10 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n24 - absDiff4;
+                            var diff: Int = n24 - absDiff4;
                             n24 = diff;
                             if (diff < 0) {
                                 n25 += n26;
@@ -654,25 +613,21 @@ class TimedItem extends en.Interactive {
                             }
                         }
                     } else {
-                        var n31: Int;
-                        n31 = n8 + 1;
+                        var n31: Int = n8 + 1;
                         for (i2 in n6...n31) {
-                            var levelMap11: LevelMap;
-                            levelMap11 = (by2._level == null ? null : by2._level.map);
+                            var levelMap11: LevelMap = (by2._level == null ? null : by2._level.map);
                             var levelMap12: LevelMap;
                             var flag14: Bool;
                             if (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) {
                                 var flag15: Bool;
                                 if (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) {
-                                    var wid5: Int;
-                                    wid5 = levelMap11.wid;
+                                    var wid5: Int = levelMap11.wid;
                                     flag15 = levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0;
                                 } else {
                                     flag15 = true;
                                 }
                                 if (flag15) {
-                                    var wid6: Int;
-                                    wid6 = levelMap11.wid;
+                                    var wid6: Int = levelMap11.wid;
                                     if (levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                         if (flag2) {
                                             levelMap12 = (by2._level == null ? null : by2._level.map);
@@ -712,20 +667,15 @@ class TimedItem extends en.Interactive {
                             }
                             var flag16: Bool;
                             if (!flag14) {
-                                var levelMap13: LevelMap;
-                                levelMap13 = (by2._level == null ? null : by2._level.map);
-                                var n32: Int;
-                                n32 = cast(n, Int);
-                                var wid7: Int;
-                                wid7 = levelMap13.wid;
-                                var cellIdx: Int;
-                                cellIdx = i2 + n25 * levelMap13.wid;
+                                var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
+                                var n32: Int = cast(n, Int);
+                                var wid7: Int = levelMap13.wid;
+                                var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                 if (cellIdx >= levelMap13.fastSpots.length) {
                                     flag16 = false;
                                 } else {
-                                    var fastSpot4: SpotFlags;
-                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag16 = true; } else { flag16 = false; }
+                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                    flag16 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                                 }
                             } else {
                                 flag16 = true;
@@ -734,8 +684,7 @@ class TimedItem extends en.Interactive {
                                 flag10 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n24 - absDiff4;
+                            var diff: Int = n24 - absDiff4;
                             n24 = diff;
                             if (diff < 0) {
                                 n25 += n26;
@@ -746,14 +695,10 @@ class TimedItem extends en.Interactive {
                     flag3 = flag10;
                 }
             } else {
-                var n35: Int;
-                n35 = byCx;
-                var n36: Int;
-                n36 = byCenterCy;
-                var n37: Int;
-                n37 = cx;
-                var n38: Int;
-                n38 = centerCy;
+                var n35: Int = byCx;
+                var n36: Int = byCenterCy;
+                var n37: Int = cx;
+                var n38: Int = centerCy;
                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                 if (flag2) {
                     isPositionEmptyWithoutOneWay = by.isPositionEmptyWithoutOneWay;
@@ -761,16 +706,11 @@ class TimedItem extends en.Interactive {
                     isPositionEmptyWithoutOneWay = by.isPositionEmpty;
                 }
                 if (isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy)) {
-                    var diff: Int;
-                    diff = centerCy - byCenterCy;
-                    var diff2: Int;
-                    diff2 = cx - byCx;
-                    var absDiff: Int;
-                    absDiff = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int;
-                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                    var flag17: Bool;
-                    flag17 = absDiff > absDiff2;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag17: Bool = absDiff > absDiff2;
                     if (flag17) {
                         n35 = byCenterCy;
                         n36 = byCx;
@@ -778,40 +718,30 @@ class TimedItem extends en.Interactive {
                         n38 = cx;
                     }
                     if (n37 < n35) {
-                        var n43: Int;
-                        n43 = n35;
+                        var n43: Int = n35;
                         n35 = n37;
                         n37 = n43;
-                        var n44: Int;
-                        n44 = n36;
+                        var n44: Int = n36;
                         n36 = n38;
                         n38 = n44;
                     }
-                    var diff3: Int;
-                    diff3 = n37 - n35;
-                    var diff4: Int;
-                    diff4 = n38 - n36;
+                    var diff3: Int = n37 - n35;
+                    var diff4: Int = n38 - n36;
                     var absDiff4: Int;
                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                     absDiff4 = Math.floor(absDiff3);
-                    var n49: Int;
-                    n49 = Math.floor(diff3 / 2.0);
-                    var n50: Int;
-                    n50 = n36;
-                    var n51: Int;
-                    n51 = (n36 < n38 ? 1 : -1);
-                    var flag18: Bool;
-                    flag18 = true;
+                    var n49: Int = Math.floor(diff3 / 2.0);
+                    var n50: Int = n36;
+                    var n51: Int = (n36 < n38 ? 1 : -1);
+                    var flag18: Bool = true;
                     if (flag17) {
-                        var n52: Int;
-                        n52 = n37 + 1;
+                        var n52: Int = n37 + 1;
                         for (i3 in n35...n52) {
                             if (!isPositionEmptyWithoutOneWay(n50, i3)) {
                                 flag18 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n49 - absDiff4;
+                            var diff: Int = n49 - absDiff4;
                             n49 = diff;
                             if (diff < 0) {
                                 n50 += n51;
@@ -819,15 +749,13 @@ class TimedItem extends en.Interactive {
                             }
                         }
                     } else {
-                        var n54: Int;
-                        n54 = n37 + 1;
+                        var n54: Int = n37 + 1;
                         for (i4 in n35...n54) {
                             if (!isPositionEmptyWithoutOneWay(i4, n50)) {
                                 flag18 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n49 - absDiff4;
+                            var diff: Int = n49 - absDiff4;
                             n49 = diff;
                             if (diff < 0) {
                                 n50 += n51;
@@ -859,8 +787,8 @@ class TimedItem extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-    var flag: Bool;
     super.onActivate(by, lp);
+    var flag: Bool;
     if (this.frozenTime == null) {
         var diff: Float = this.limitS - this._level.game.data.gameTimeS;
         flag = (diff < 0.0 ? 0.0 : diff) > 0.0;
@@ -874,8 +802,7 @@ class TimedItem extends en.Interactive {
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown = by.cd;
                 var byCd2: tool.Cooldown = by.cd;
-                var frames: Float;
-                frames = by.cd.getF("keepSaying");
+                var frames: Float = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -887,8 +814,7 @@ class TimedItem extends en.Interactive {
         if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
             this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-            var _createMoney: ((Int) -> Void);
-            _createMoney = (v) -> {
+            var _createMoney: ((Int) -> Void) = (v) -> {
                 var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
                 e.allocateTo(by);
                 e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
@@ -944,7 +870,6 @@ class TimedItem extends en.Interactive {
 
     public override function postUpdate(): Void {
         var item2: tool.InventItem;
-        var flag: Bool;
         var icon3: Icon;
         var y: Float;
         super.postUpdate();
@@ -954,15 +879,14 @@ class TimedItem extends en.Interactive {
             icon2.y = this.spr.y - 38.0;
             var flag2: Bool;
             if (this.frozenTime == null) {
-                var diff: Float;
-                diff = this.limitS - this._level.game.data.gameTimeS;
+                var diff: Float = this.limitS - this._level.game.data.gameTimeS;
                 flag2 = (diff < 0.0 ? 0.0 : diff) > 0.0;
             } else {
                 flag2 = true;
             }
+            var flag: Bool;
             if (flag2 && this.item != null && this.item != null) {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 if (item3.getItemData() != null) {
                     item2 = this.item;
                     flag = item2.getItemData().commonProps.disableFloatAnim != true;
@@ -1013,46 +937,27 @@ class TimedItem extends en.Interactive {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var cx2: Float;
-                        cx2 = this.cx;
-                        var xr2: Float;
-                        xr2 = this.xr;
-                        var value4: Float;
-                        value4 = cx2 + this.xr;
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var eCx2: Float;
-                        eCx2 = e.cx;
-                        var eXr: Float;
-                        eXr = e.xr;
-                        var value5: Float;
-                        value5 = value4 - (eCx2 + e.xr);
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var cy3: Float;
-                        cy3 = this.cy;
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var value6: Float;
-                        value6 = cy3 + this.yr;
+                        var cx3: Int = this.cx;
+                        var cx2: Float = this.cx;
+                        var xr2: Float = this.xr;
+                        var value4: Float = cx2 + this.xr;
+                        var eCx: Int = e.cx;
+                        var eCx2: Float = e.cx;
+                        var eXr: Float = e.xr;
+                        var value5: Float = value4 - (eCx2 + e.xr);
+                        var cy2: Int = this.cy;
+                        var cy3: Float = this.cy;
+                        var yr2: Float = this.yr;
+                        var value6: Float = cy3 + this.yr;
                         var hei: Float;
                         hei = this.hei;
-                        var value7: Float;
-                        value7 = value6 - 0.020833333333333332 * this.hei;
-                        var eCy: Int;
-                        eCy = e.cy;
-                        var eCy2: Float;
-                        eCy2 = e.cy;
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var value8: Float;
-                        value8 = eCy2 + e.yr;
-                        var eHei: Float;
-                        eHei = e.hei;
-                        var value9: Float;
-                        value9 = value8 - 0.020833333333333332 * e.hei;
+                        var value7: Float = value6 - 0.020833333333333332 * this.hei;
+                        var eCy: Int = e.cy;
+                        var eCy2: Float = e.cy;
+                        var eYr: Float = e.yr;
+                        var value8: Float = eCy2 + e.yr;
+                        var eHei: Float = e.hei;
+                        var value9: Float = value8 - 0.020833333333333332 * e.hei;
                         distSq = value5 * value5 + (value7 - value9) * (value7 - value9);
                     }
                     dist = Math.sqrt(distSq);
@@ -1138,7 +1043,8 @@ class TimedItem extends en.Interactive {
                                     tr0Var45 = false;
                                 } else {
                                     var tr0Var46: SpotFlags = tr0Var251.fastSpots[tr0Var256];
-                                    if (tr0Var46 != null && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0) { tr0Var45 = true; } else { tr0Var45 = false; }
+                                    tr0Var45 = tr0Var46 != null
+                                        && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0;
                                 }
                             } else {
                                 tr0Var45 = true;
@@ -1191,7 +1097,8 @@ class TimedItem extends en.Interactive {
                                         tr0Var50 = false;
                                     } else {
                                         var tr0Var368: SpotFlags = tr0Var358.fastSpots[tr0Var363];
-                                        if (tr0Var368 != null && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0) { tr0Var50 = true; } else { tr0Var50 = false; }
+                                        tr0Var50 = tr0Var368 != null
+                                            && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0;
                                     }
                                 } else {
                                     tr0Var50 = true;
@@ -1266,7 +1173,8 @@ class TimedItem extends en.Interactive {
                                                 tr0Var65 = false;
                                             } else {
                                                 var tr0Var497: SpotFlags = tr0Var487.fastSpots[tr0Var492];
-                                                if (tr0Var497 != null && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0) { tr0Var65 = true; } else { tr0Var65 = false; }
+                                                tr0Var65 = tr0Var497 != null
+                                                    && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0;
                                             }
                                         } else {
                                             tr0Var65 = true;
@@ -1317,7 +1225,8 @@ class TimedItem extends en.Interactive {
                                                 tr0Var617 = false;
                                             } else {
                                                 var tr0Var620: SpotFlags = tr0Var609.fastSpots[tr0Var614];
-                                                if (tr0Var620 != null && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0) { tr0Var617 = true; } else { tr0Var617 = false; }
+                                                tr0Var617 = tr0Var620 != null
+                                                    && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0;
                                             }
                                         } else {
                                             tr0Var617 = true;
@@ -1404,29 +1313,21 @@ class TimedItem extends en.Interactive {
                     tr0Var397_2 = false;
                 }
                 if (tr0Var397_2) {
-                    var level2: pr.Level;
-                    level2 = this._level;
-                    var fx2: Fx;
-                    fx2 = this._level.fx;
-                    var icon2: Icon;
-                    icon2 = this.icon;
-                    var iconX: Float;
-                    iconX = this.icon.x;
-                    var icon3: Icon;
-                    icon3 = this.icon;
+                    var level2: pr.Level = this._level;
+                    var fx2: Fx = this._level.fx;
+                    var icon2: Icon = this.icon;
+                    var iconX: Float = this.icon.x;
+                    var icon3: Icon = this.icon;
                     fx2.timedItemReached(iconX, this.icon.y, 11067136);
-                    var level3: pr.Level;
-                    level3 = this._level;
+                    var level3: pr.Level = this._level;
                     var game: pr.Game;
                     game = this._level.game;
                     var data: tool.GameData;
                     data = game.data;
-                    var diff: Float;
-                    diff = this.limitS - game.data.gameTimeS;
+                    var diff: Float = this.limitS - game.data.gameTimeS;
                     this.frozenTime = (diff < 0.0 ? 0.0 : diff) + 1.0;
                     this.updateRender();
-                    var level4: pr.Level;
-                    level4 = this._level;
+                    var level4: pr.Level = this._level;
                     this._level.lAudio.playEvent(hxd.Res.sfx.inter.rune_ping, cast 1, null, null);
                     break;
                 }
@@ -1446,8 +1347,7 @@ class TimedItem extends en.Interactive {
                 if (!this.cd.hasSetS("lost", 99999.0, false)) {
                     this._level.fx.timedItemMissed(this.icon.x, this.icon.y, 12657182);
                     this.item = null;
-                    var icon4: Icon;
-                    icon4 = this.icon;
+                    var icon4: Icon = this.icon;
                     if (icon4 != null && icon4.parent != null) {
                         icon4.parent.removeChild(icon4);
                     }

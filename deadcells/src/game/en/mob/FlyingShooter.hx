@@ -92,33 +92,24 @@ class FlyingShooter extends en.Mob {
                 var dist: Int = 15;
                 var propsCount: Null<Int> = inf.props.count;
                 for (i in 0...propsCount) {
-                    var this2: en.mob.FlyingShooter;
-                    this2 = this;
-                    var inf2: Data.Mob_skill;
-                    inf2 = inf;
+                    var this2: en.mob.FlyingShooter = this;
+                    var inf2: Data.Mob_skill = inf;
                     var power: Dynamic;
                     power = inf2.power;
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromMob(this2, inf2.power, null);
-                    var value7: Float;
-                    value7 = -dist * 0.5;
-                    var inf3: Data.Mob_skill;
-                    inf3 = inf;
-                    var props2: Data.Mob_skill_props;
-                    props2 = inf3.props;
-                    var off: Float;
-                    off = value7 + dist * i / ((cast(inf3.props.count, Int) : Int) - 1);
-                    var inf4: Data.Mob_skill;
-                    inf4 = inf;
-                    var props3: Data.Mob_skill_props;
-                    props3 = inf4.props;
+                    var value7: Float = -dist * 0.5;
+                    var inf3: Data.Mob_skill = inf;
+                    var props2: Data.Mob_skill_props = inf3.props;
+                    var off: Float = value7 + dist * i / ((cast(inf3.props.count, Int) : Int) - 1);
+                    var inf4: Data.Mob_skill = inf;
+                    var props3: Data.Mob_skill_props = inf4.props;
                     var speed: Null<Float>;
                     speed = inf4.props.speed;
                     if (speed == null) {
                         speed = 1.0;
                     }
-                    var b: en.Bullet;
-                    b = new en.Bullet(this, atk, a, speed, "smallArrow");
+                    var b: en.Bullet = new en.Bullet(this, atk, a, speed, "smallArrow");
                     b.init();
                     b.offsetOrigin(Math.cos(a + 1.57) * off, Math.sin(a + 1.57) * off);
                     b.maxDist = (cast 11) * 1.5 * 24.0;
@@ -143,10 +134,8 @@ class FlyingShooter extends en.Mob {
             if (e == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -240,15 +229,8 @@ class FlyingShooter extends en.Mob {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var x3: Int = element1.x;
                 var belowElementY: Int = element1.y + 1;
-                var flag3: Bool;
-                if (levelMap.hasColl(x3, belowElementY)) {
-                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var x7: Int = element1.x;
-                    var y6: Int = element1.y;
-                    flag3 = !(levelMap2.hasColl(x7, y6));
-                } else {
-                    flag3 = false;
-                }
+                var flag3: Bool = levelMap.hasColl(x3, belowElementY)
+                    && !((this._level == null ? null : this._level.map).hasColl(element1.x, element1.y));
                 var tooFar: Bool;
                 if (flag3) {
                     var aTarget4: Entity = this.aTarget;

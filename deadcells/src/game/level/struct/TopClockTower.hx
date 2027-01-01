@@ -46,8 +46,7 @@ class TopClockTower extends level.LevelStruct {
             if (!tool.utils.GameUtils.haveVisitedBiome("DookuCastle")) {
                 super.createExit("T_DookuCastleHard", "PurpleCastleExit", null, "eDooku").addAfter(null, "end");
             } else {
-                var userStory: tool.StoryManager;
-                userStory = this.user.story;
+                var userStory: tool.StoryManager = this.user.story;
                 var counter: Null<Int> = (userStory.counters.exists("alucardInClockTowerWithoutDoor") ? userStory.counters.get("alucardInClockTowerWithoutDoor") : 0);
                 if (counter != 1) {
                     super.createNode(null, "LinearRoom", null, null).addAfter(null, "end");
@@ -59,7 +58,6 @@ class TopClockTower extends level.LevelStruct {
 
     public override function finalize(): Void {
         var counter: Null<Int>;
-        var flag: Bool;
         var userStory2: tool.StoryManager;
         var counter2: Null<Int>;
         super.finalize();
@@ -90,6 +88,7 @@ class TopClockTower extends level.LevelStruct {
             case Purple:
                 installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
+        var flag: Bool;
         if (installMaskCacheDirty && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 3) {
             var userStory: tool.StoryManager = this.user.story;
             if (userStory.counters.exists("killedDookuBeast")) {

@@ -149,10 +149,8 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var flag: Bool;
         var item3: h2d.Tile;
         var pivot: SpritePivot;
-        var flag2: Bool;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var genFlag: Null<Int> = null;
         var lootFlag: Null<Int> = null;
@@ -165,9 +163,8 @@ class HiddenBlock extends en.Interactive {
         var currentGroup3: LibGroup;
         var groupName: String;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var flag3: Bool;
-        flag3 = (genFlag != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genFlag, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0 : true)))));
-        if (flag3 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
+        if ((genFlag != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genFlag, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0 : true)))))
+            || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var level2: pr.Level = this._level;
             var spawnCx: Int = this.cx + this.dir;
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -180,6 +177,7 @@ class HiddenBlock extends en.Interactive {
             e.init();
             e.xr = (this.dir == 1 ? 0.75 : 0.25);
         }
+        var flag: Bool;
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
             var item: tool.InventItem = this.item;
             flag = item.getItemData().group == Data.Item_group.PreciousLoot || this.item.isHealing();
@@ -300,6 +298,7 @@ class HiddenBlock extends en.Interactive {
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
         this._level.game.addScore(this, Std.int(cast 20));
+        var flag2: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             flag2 = gameHero.life > 0 && !gameHero.destroyed;
@@ -316,8 +315,7 @@ class HiddenBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var kindId: String;
-        kindId = this.item.getKindId();
+        var kindId: String = this.item.getKindId();
         if (kindId != null) {
             switch (kindId) {
                 case "BigGem":
@@ -380,21 +378,17 @@ class HiddenBlock extends en.Interactive {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e2.cx + e2.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                    var dx: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (max * max >= distSq) {
@@ -406,16 +400,13 @@ class HiddenBlock extends en.Interactive {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (e2.cx + e2.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                            var dx: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value8: Float;
-                    value8 = 1.0 - dist / max;
+                    var value8: Float = 1.0 - dist / max;
                     var int2: Float = (value8 < int ? int : value8);
                     int = int2;
                 }
@@ -435,8 +426,7 @@ class HiddenBlock extends en.Interactive {
             }
             var flag: Bool;
             if (this._level.game.hero != null) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 flag = false;
@@ -467,16 +457,14 @@ class HiddenBlock extends en.Interactive {
                                 roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                             }
                             if (roomAt3.rType != "TubeEntrance") {
-                                var heroCd: tool.Cooldown;
-                                heroCd = this._level.game.hero.cd;
+                                var heroCd: tool.Cooldown = this._level.game.hero.cd;
                                 heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
                             }
                         }
                     }
                 }
                 if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
-                    var gameHero2: en.Hero;
-                    gameHero2 = this._level.game.hero;
+                    var gameHero2: en.Hero = this._level.game.hero;
                     var dist: Float;
                     if (gameHero2 == null) {
                         dist = 99999.0;
@@ -485,10 +473,8 @@ class HiddenBlock extends en.Interactive {
                         if (gameHero2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                            var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);

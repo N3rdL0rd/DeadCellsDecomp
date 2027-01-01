@@ -40,10 +40,8 @@ class Freeze extends tool.Weapon {
                 var n: Int = this.owner.cx + this.owner.dir * (d + 1);
                 var ownerCy: Int = this.owner.cy;
                 if (n >= 0 && n < lMap.wid && ownerCy >= 0 && ownerCy < lMap.hei ? lMap.collisions[n + ownerCy * lMap.wid] & 1 != 0 : true) {
-                    var n2: Int;
-                    n2 = this.owner.cx + this.owner.dir * (d + 1);
-                    var aboveOwnerCy: Int;
-                    aboveOwnerCy = this.owner.cy - 1;
+                    var n2: Int = this.owner.cx + this.owner.dir * (d + 1);
+                    var aboveOwnerCy: Int = this.owner.cy - 1;
                     flag = !(n2 < 0 || n2 >= lMap.wid || aboveOwnerCy < 0 || aboveOwnerCy >= lMap.hei || lMap.collisions[n2 + aboveOwnerCy * lMap.wid] & 1 != 0);
                 } else {
                     flag = true;
@@ -67,12 +65,10 @@ class Freeze extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (e2.canBeHitBy(this.owner) && super.canHit(e2, null) && !Std.is(e2, en.inter.BreakableProp)) {
                 if (e2.affects[23].length <= 0) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     a.addTag(14);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, e2);
@@ -86,8 +82,7 @@ class Freeze extends tool.Weapon {
                 var sec: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
                 e2.setAffectS(23, sec);
                 if (f > 0.0) {
-                    var e1Cd: tool.Cooldown;
-                    e1Cd = e2.cd;
+                    var e1Cd: tool.Cooldown = e2.cd;
                     e1Cd.setF("recentFrostBlast", 18.0 * e2.cd.baseFps, false);
                 } else {
                     e2.popText(Lang.t._("Résiste"), 16748823);

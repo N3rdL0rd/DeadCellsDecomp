@@ -163,15 +163,11 @@ class Parser {
         var shapeHoles: Array<Array<Polygon>> = polygonses;
         var holesLength: Int = holes.length;
         for (i in 0...holesLength) {
-            var bestShape: Int;
-            bestShape = -1;
-            var bestScore: Float;
-            bestScore = Math.POSITIVE_INFINITY;
-            var shapesLength: Int;
-            shapesLength = shapes.length;
+            var bestShape: Int = -1;
+            var bestScore: Float = Math.POSITIVE_INFINITY;
+            var shapesLength: Int = shapes.length;
             for (j in 0...shapesLength) {
-                var score: Int;
-                score = holes[i].inclusionScore(shapes[j]);
+                var score: Int = holes[i].inclusionScore(shapes[j]);
                 if (score >= 0 && (bestShape < 0 || score < bestScore)) {
                     bestScore = score;
                     bestShape = j;
@@ -224,13 +220,11 @@ class Parser {
         var flag2: Bool;
         var n2: Int;
         var valid: Bool;
-        var valid2: Bool;
         var segment3: Segment;
         var segment4: Segment;
         var sA3: Selector;
         var n3: Int;
         var n4: Int;
-        var valid3: Bool;
         var segment: Segment;
         var segment2: Segment;
         if (nrm == -1) {
@@ -246,7 +240,7 @@ class Parser {
             for (y in 0...this.hei + 1) {
                 var start: Int = -1;
                 for (x in 0...this.wid) {
-                                        valid3 = test(sA, ({ var n5: Int = y - 1; var outside: Int = sA.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n5 < 0 || n5 >= this.hei) ? outside : this.grid[n5 * this.wid + x]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
+                                        var valid3: Bool = test(sA, ({ var n5: Int = y - 1; var outside: Int = sA.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n5 < 0 || n5 >= this.hei) ? outside : this.grid[n5 * this.wid + x]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
                     if (start < 0 && valid3) {
                         start = x;
                     }
@@ -275,7 +269,7 @@ class Parser {
             for (x in 0...this.wid + 1) {
                 var start: Int = -1;
                 for (y in 0...this.hei) {
-                                        valid2 = test(sA, ({ var n6: Int = x - 1; var outside: Int = sA.outsideVal; (n6 < 0 || n6 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n6]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
+                                        var valid2: Bool = test(sA, ({ var n6: Int = x - 1; var outside: Int = sA.outsideVal; (n6 < 0 || n6 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n6]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
                     if (start < 0 && valid2) {
                         start = y;
                     }

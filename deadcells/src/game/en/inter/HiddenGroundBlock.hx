@@ -95,7 +95,6 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var flag: Bool;
         var item3: h2d.Tile;
         var dirSourceToTarget: Int;
         var currentGroup: LibGroup;
@@ -104,7 +103,7 @@ class HiddenGroundBlock extends en.Interactive {
         var currentGroup2: LibGroup;
         var currentGroup3: LibGroup;
         var frame: FrameData;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
             var item: tool.InventItem = this.item;
             flag = item.getItemData().group == Data.Item_group.PreciousLoot || this.item.isHealing();
@@ -226,6 +225,7 @@ class HiddenGroundBlock extends en.Interactive {
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
         this._level.game.addScore(this, Std.int(cast 20));
+        var flag2: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             flag2 = gameHero.life > 0 && !gameHero.destroyed;
@@ -242,8 +242,7 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var kindId: String;
-        kindId = this.item.getKindId();
+        var kindId: String = this.item.getKindId();
         if (kindId != null) {
             switch (kindId) {
                 case "BigGem":
@@ -306,21 +305,17 @@ class HiddenGroundBlock extends en.Interactive {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e2.cx + e2.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                    var dx: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (max * max >= distSq) {
@@ -332,31 +327,26 @@ class HiddenGroundBlock extends en.Interactive {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (e2.cx + e2.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                            var dx: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value8: Float;
-                    value8 = 1.0 - dist / max;
+                    var value8: Float = 1.0 - dist / max;
                     var int2: Float = (value8 < int ? int : value8);
                     int = int2;
                 }
             }
             var gameHeroAlive: Bool;
             if (int >= 0.1) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 gameHeroAlive = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 gameHeroAlive = false;
             }
             if (gameHeroAlive) {
-                var heroCd: tool.Cooldown;
-                heroCd = this._level.game.hero.cd;
+                var heroCd: tool.Cooldown = this._level.game.hero.cd;
                 heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             var cosVal: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
@@ -373,8 +363,7 @@ class HiddenGroundBlock extends en.Interactive {
                 this.outlineShader.color.w = int;
             }
             if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
-                var gameHero2: en.Hero;
-                gameHero2 = this._level.game.hero;
+                var gameHero2: en.Hero = this._level.game.hero;
                 var dist: Float;
                 if (gameHero2 == null) {
                     dist = 99999.0;
@@ -383,10 +372,8 @@ class HiddenGroundBlock extends en.Interactive {
                     if (gameHero2 == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                        var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);

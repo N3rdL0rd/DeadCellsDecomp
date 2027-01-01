@@ -238,8 +238,8 @@ class Worm extends en.Mob {
         if (!(0.0 >= power3) && g._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
-            var flag: Bool = (null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0))));
-            if (flag) {
+            if (null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)))) {
                 for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         value8 = 99999.0;
@@ -296,8 +296,7 @@ class Worm extends en.Mob {
             var scaleX: Float = this.sprScaleX * this.dir * (1.0 - 0.45 * Math.sin(3.14 * this.volte));
             spr2.scaleX = scaleX;
             if (this.volte < 0.5) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 spr3.scaleX *= -1.0;
             }
             if (this.volte >= 1.0) {
@@ -400,10 +399,10 @@ class Worm extends en.Mob {
                     var flag3: Bool;
                     if (inRange) {
                         var aTarget4: Entity = this.aTarget;
-                        var hasColl: Bool;
                         var rtFlag0:Bool = false;
                         var rtLimit0:Null<Int> = null;
                         var rtOwner0:Entity = this;
+                        var hasColl: Bool;
                         if (Std.is(aTarget4, en.inter.Door) || Std.is(aTarget4, en.active.EtheralDoorSocle)) {
                             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                             var cx4: Int = aTarget4.cx;
@@ -463,7 +462,8 @@ class Worm extends en.Mob {
                                         flag5 = false;
                                     } else {
                                         var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                        if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag5 = true; } else { flag5 = false; }
+                                        flag5 = fastSpot != null
+                                            && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0;
                                     }
                                 } else {
                                     flag5 = true;
@@ -509,7 +509,8 @@ class Worm extends en.Mob {
                                             flag8 = false;
                                         } else {
                                             var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                            if (fastSpot2 != null && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0) { flag8 = true; } else { flag8 = false; }
+                                            flag8 = fastSpot2 != null
+                                                && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0;
                                         }
                                     } else {
                                         flag8 = true;
@@ -587,7 +588,8 @@ class Worm extends en.Mob {
                                                 } else {
                                                     var fastSpots2: Array<SpotFlags>;
                                                     var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                                    if (fastSpot3 != null && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0) { flag12 = true; } else { flag12 = false; }
+                                                    flag12 = fastSpot3 != null
+                                                        && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0;
                                                 }
                                             } else {
                                                 flag12 = true;
@@ -641,7 +643,8 @@ class Worm extends en.Mob {
                                                 } else {
                                                     var fastSpots3: Array<SpotFlags>;
                                                     var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                                    if (fastSpot4 != null && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0) { flag14 = true; } else { flag14 = false; }
+                                                    flag14 = fastSpot4 != null
+                                                        && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0;
                                                 }
                                             } else {
                                                 flag14 = true;
@@ -790,18 +793,11 @@ class Worm extends en.Mob {
                     var flag21: Bool;
                     if (inRange) {
                         var aTarget7: Entity = this.aTarget;
-                        var hasColl2: Bool;
                         var rtFlag1:Bool = false;
                         var rtLimit1:Null<Int> = null;
                         var rtOwner1:Entity = this;
-                        if (Std.is(aTarget7, en.inter.Door) || Std.is(aTarget7, en.active.EtheralDoorSocle)) {
-                            var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx6: Int = aTarget7.cx;
-                            var cy3: Int = aTarget7.cy;
-                            hasColl2 = levelMap14.hasColl(cx6, cy3);
-                        } else {
-                            hasColl2 = false;
-                        }
+                        var hasColl2: Bool = (Std.is(aTarget7, en.inter.Door) || Std.is(aTarget7, en.active.EtheralDoorSocle))
+                            && (this._level == null ? null : this._level.map).hasColl(aTarget7.cx, aTarget7.cy);
                         if (hasColl2) {
                             flag21 = super.sightCheckCase(aTarget7.cx - 1, aTarget7.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget7.cx + 1, aTarget7.cy, (null : Null<Int>));
                         } else {
@@ -853,7 +849,8 @@ class Worm extends en.Mob {
                                         flag23 = false;
                                     } else {
                                         var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
-                                        if (fastSpot5 != null && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0) { flag23 = true; } else { flag23 = false; }
+                                        flag23 = fastSpot5 != null
+                                            && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag23 = true;
@@ -899,7 +896,8 @@ class Worm extends en.Mob {
                                             flag26 = false;
                                         } else {
                                             var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
-                                            if (fastSpot6 != null && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0) { flag26 = true; } else { flag26 = false; }
+                                            flag26 = fastSpot6 != null
+                                                && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0;
                                         }
                                     } else {
                                         flag26 = true;
@@ -977,7 +975,8 @@ class Worm extends en.Mob {
                                                 } else {
                                                     var fastSpots4: Array<SpotFlags>;
                                                     var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
-                                                    if (fastSpot7 != null && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0) { flag30 = true; } else { flag30 = false; }
+                                                    flag30 = fastSpot7 != null
+                                                        && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0;
                                                 }
                                             } else {
                                                 flag30 = true;
@@ -1031,7 +1030,8 @@ class Worm extends en.Mob {
                                                 } else {
                                                     var fastSpots5: Array<SpotFlags>;
                                                     var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
-                                                    if (fastSpot8 != null && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0) { flag32 = true; } else { flag32 = false; }
+                                                    flag32 = fastSpot8 != null
+                                                        && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0;
                                                 }
                                             } else {
                                                 flag32 = true;
@@ -1087,8 +1087,7 @@ class Worm extends en.Mob {
                                     var flag34: Bool = true;
                                     if (flag33) {
                                         for (i7 in n69...(n71 + 1)) {
-                                            var flag35: Bool = isPositionEmptyWithoutOneWay2(n84, i7);
-                                            if (!flag35) {
+                                            if (!isPositionEmptyWithoutOneWay2(n84, i7)) {
                                                 flag34 = false;
                                                 break;
                                             }
@@ -1100,8 +1099,7 @@ class Worm extends en.Mob {
                                         }
                                     } else {
                                         for (i8 in n69...(n71 + 1)) {
-                                            var flag36: Bool = isPositionEmptyWithoutOneWay2(i8, n84);
-                                            if (!flag36) {
+                                            if (!isPositionEmptyWithoutOneWay2(i8, n84)) {
                                                 flag34 = false;
                                                 break;
                                             }

@@ -126,8 +126,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         } else {
             var flag4: Bool;
             if (this.servanteSurvival != null) {
-                var servanteSurvival8: en.mob.AmazonSurvival;
-                servanteSurvival8 = this.servanteSurvival;
+                var servanteSurvival8: en.mob.AmazonSurvival = this.servanteSurvival;
                 flag4 = servanteSurvival8.life > 0 && !servanteSurvival8.destroyed;
             } else {
                 flag4 = false;
@@ -137,8 +136,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             } else {
                 var flag5: Bool;
                 if (this.servanteTactic != null) {
-                    var servanteTactic6: en.mob.AmazonTactic;
-                    servanteTactic6 = this.servanteTactic;
+                    var servanteTactic6: en.mob.AmazonTactic = this.servanteTactic;
                     flag5 = servanteTactic6.life > 0 && !servanteTactic6.destroyed;
                 } else {
                     flag5 = false;
@@ -367,8 +365,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
             var flag6: Bool;
             if (this.servanteTactic != null) {
-                var servanteTactic7: en.mob.AmazonTactic;
-                servanteTactic7 = this.servanteTactic;
+                var servanteTactic7: en.mob.AmazonTactic = this.servanteTactic;
                 flag6 = servanteTactic7.life > 0 && !servanteTactic7.destroyed;
             } else {
                 flag6 = false;
@@ -376,8 +373,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var flag7: Bool;
             if (!flag6) {
                 if (this.servante != null) {
-                    var servante9: en.mob.AmazonBase;
-                    servante9 = this.servante;
+                    var servante9: en.mob.AmazonBase = this.servante;
                     flag7 = servante9.life > 0 && !servante9.destroyed;
                 } else {
                     flag7 = false;
@@ -428,8 +424,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
             var flag8: Bool;
             if (this.servanteSurvival != null) {
-                var servanteSurvival9: en.mob.AmazonSurvival;
-                servanteSurvival9 = this.servanteSurvival;
+                var servanteSurvival9: en.mob.AmazonSurvival = this.servanteSurvival;
                 flag8 = servanteSurvival9.life > 0 && !servanteSurvival9.destroyed;
             } else {
                 flag8 = false;
@@ -437,8 +432,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var flag9: Bool;
             if (!flag8) {
                 if (this.servante != null) {
-                    var servante10: en.mob.AmazonBase;
-                    servante10 = this.servante;
+                    var servante10: en.mob.AmazonBase = this.servante;
                     flag9 = servante10.life > 0 && !servante10.destroyed;
                 } else {
                     flag9 = false;

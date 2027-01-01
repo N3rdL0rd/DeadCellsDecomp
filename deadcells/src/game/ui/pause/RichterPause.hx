@@ -617,13 +617,8 @@ class RichterPause extends Pause {
         super.update();
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            if (this.curOptionId < this.options.length - 1) {
-                var controller7: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = ((controller7.isDownDir(13)) : Bool) && !this.cd.has("moveLock");
-            } else {
-                var controller8: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = controller8.isPressedDir(13);
-            }
+            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(13)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(13);
             if (isPressedDir) {
                 {
                     var curOptionId: Int = this.curOptionId + 1;
@@ -658,14 +653,8 @@ class RichterPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool;
-            if (this.curOptionId > 0) {
-                var controller9: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = ((controller9.isDownDir(11)) : Bool) && !this.cd.has("moveLock");
-            } else {
-                var controller10: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = controller10.isPressedDir(11);
-            }
+            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(11)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(11);
             if (isPressedDir2) {
                 {
                     var curOptionId2: Int = this.curOptionId - 1;
@@ -702,13 +691,7 @@ class RichterPause extends Pause {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(12);
-            var notIsDownDir: Bool;
-            if (!isDownDir) {
-                var controller2: tool.Controller.ControllerAccess = this.controller;
-                notIsDownDir = !((controller2.isDownDir(10)) : Bool);
-            } else {
-                notIsDownDir = false;
-            }
+            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(10)) : Bool);
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
@@ -829,19 +812,8 @@ class RichterPause extends Pause {
                 this.options[this.curOptionId].cb();
             } else {
                 var isPressed: Bool;
-                if (!this.shouldClose) {
-                    var controller6: tool.Controller.ControllerAccess = this.controller;
-                    isPressed = controller6.isPressed(16);
-                } else {
-                    isPressed = true;
-                }
-                var isPressed2: Bool;
-                if (!isPressed) {
-                    var controller15: tool.Controller.ControllerAccess = this.controller;
-                    isPressed2 = controller15.isPressed(8);
-                } else {
-                    isPressed2 = true;
-                }
+                isPressed = this.shouldClose || this.controller.isPressed(16);
+                var isPressed2: Bool = isPressed || this.controller.isPressed(8);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };

@@ -102,16 +102,14 @@ class FlyingCrow extends en.Mob {
         var cd: Float;
         if (!e.cd.has("FlyingCrowHit")) {
             if (e.affects[11].length <= 0) {
-                var values: Array<Float>;
-                values = [5.0];
+                var values: Array<Float> = [5.0];
                 var dmg: Float;
                 var rangeRng: libs.Rand = null;
                 if (values.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         dmg = values[0];
                     } else {
-                        var value: Float;
-                        value = values[0];
+                        var value: Float = values[0];
                         var value2: Float;
                         if (rangeRng == null) {
                             value2 = 0.9 + Math.random() * 0.20000000000000007;
@@ -121,34 +119,28 @@ class FlyingCrow extends en.Mob {
                             rangeRng.seed = seed;
                             value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var value3: Float;
-                        value3 = value * value2;
+                        var value3: Float = value * value2;
                         var dmg2: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
                         dmg = dmg2;
                     }
                 } else {
                     if (rangeRng == null) {
-                        var value5: Float;
-                        value5 = values[0];
+                        var value5: Float = values[0];
                         var rangeUpper: Float = values[1];
                         dmg = value5 + Math.random() * (rangeUpper - value5);
                     } else {
-                        var value6: Float;
-                        value6 = values[0];
-                        var seed2: Float;
-                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                        var value6: Float = values[0];
+                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                         rangeRng.seed = seed2;
                         dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
                     }
                 }
                 cd = cast 1;
-                var a: tool.atk.AttackData;
-                a = tool.atk.AttackUtils.createFromMob(this, dmg, null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
                 a.addTag(19);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    var eCd: tool.Cooldown;
-                    eCd = e.cd;
+                    var eCd: tool.Cooldown = e.cd;
                     eCd.setF("FlyingCrowHit", cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
@@ -175,10 +167,8 @@ class FlyingCrow extends en.Mob {
             if (hero == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (hero.cx + hero.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                var dx: Float = this.cx + this.xr - (hero.cx + hero.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);

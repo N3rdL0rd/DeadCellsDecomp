@@ -240,8 +240,7 @@ class Const {
                 case TBool:
                     base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var base3: Array<Float>;
-                    base3 = base;
+                    var base3: Array<Float> = base;
                     if (base3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             base2 = base3[0];
@@ -297,8 +296,7 @@ class Const {
                 case TBool:
                     base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var base3: Array<Float>;
-                    base3 = base;
+                    var base3: Array<Float> = base;
                     if (base3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             base2 = base3[0];
@@ -354,8 +352,7 @@ class Const {
                 case TBool:
                     base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var base3: Array<Float>;
-                    base3 = base;
+                    var base3: Array<Float> = base;
                     if (base3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             base2 = base3[0];
@@ -411,8 +408,7 @@ class Const {
                 case TBool:
                     base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var base3: Array<Float>;
-                    base3 = base;
+                    var base3: Array<Float> = base;
                     if (base3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             base2 = base3[0];
@@ -567,25 +563,21 @@ class Const {
     public static function prettifyPrice(v: Float): Int {
         if (v < 10.0) {
             if (v > 0.0) {
-                var n: Int;
-                n = Std.int(v + 0.5);
+                var n: Int = Std.int(v + 0.5);
                 return (n < v ? n + 1 : n);
             }
             if (v < 0.0) {
-                var n2: Int;
-                n2 = Std.int(v - 0.5);
+                var n2: Int = Std.int(v - 0.5);
                 return (n2 < v ? n2 + 1 : n2);
             }
             return 0;
         } else {
             if (v < 500.0) {
-                var value: Float;
-                value = v / 10.0;
+                var value: Float = v / 10.0;
                 return Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))) * 10;
             }
             if (v < 5000.0) {
-                var value2: Float;
-                value2 = v / 50.0;
+                var value2: Float = v / 50.0;
                 return Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) * 50;
             }
             var value3: Float = v / 100.0;

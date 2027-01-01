@@ -238,31 +238,18 @@ class Anchor extends en.Bullet {
             var flag: Bool;
             if (!(this.getProgress() >= 0.95)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 if (levelMap.hasColl(cx2, belowCy)) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
-                    var flag2: Bool;
-                    if (cx3 >= 0 && cx3 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei) {
-                        if (levelMap2.collisions[cx3 + belowCy * levelMap2.wid] & 8 != 0) {
-                            if (levelMap2.hasColl(cx3, belowCy + 1)) {
-                                flag2 = cx3 >= 0 && cx3 < levelMap2.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap2.hei && levelMap2.collisions[cx3 + (belowCy - 1) * levelMap2.wid] & 512 != 0;
-                            } else {
-                                flag2 = true;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                    flag = !flag2;
+                    var cx3: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
+                    flag = !(cx3 >= 0
+                        && cx3 < levelMap2.wid
+                        && belowCy >= 0
+                        && belowCy < levelMap2.hei
+                        && levelMap2.collisions[cx3 + belowCy * levelMap2.wid] & 8 != 0
+                        && (!levelMap2.hasColl(cx3, belowCy + 1) || cx3 >= 0 && cx3 < levelMap2.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap2.hei && levelMap2.collisions[cx3 + (belowCy - 1) * levelMap2.wid] & 512 != 0));
                 } else {
                     flag = false;
                 }
@@ -274,29 +261,18 @@ class Anchor extends en.Bullet {
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                 var cx: Int;
                 cx = this.cx + this.dir;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cy2: Int = this.cy;
                 if (levelMap3.hasColl(cx, cy2)) {
                     var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int;
                     cx = this.cx + this.dir;
-                    var cy3: Int;
-                    cy3 = this.cy;
-                    var flag4: Bool;
-                    if (cx >= 0 && cx < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei) {
-                        if (levelMap4.collisions[cx + cy3 * levelMap4.wid] & 8 != 0) {
-                            if (levelMap4.hasColl(cx, cy3 + 1)) {
-                                flag4 = cx >= 0 && cx < levelMap4.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap4.hei && levelMap4.collisions[cx + (cy3 - 1) * levelMap4.wid] & 512 != 0;
-                            } else {
-                                flag4 = true;
-                            }
-                        } else {
-                            flag4 = false;
-                        }
-                    } else {
-                        flag4 = false;
-                    }
-                    flag3 = !flag4;
+                    var cy3: Int = this.cy;
+                    flag3 = !(cx >= 0
+                        && cx < levelMap4.wid
+                        && cy3 >= 0
+                        && cy3 < levelMap4.hei
+                        && levelMap4.collisions[cx + cy3 * levelMap4.wid] & 8 != 0
+                        && (!levelMap4.hasColl(cx, cy3 + 1) || cx >= 0 && cx < levelMap4.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap4.hei && levelMap4.collisions[cx + (cy3 - 1) * levelMap4.wid] & 512 != 0));
                 } else {
                     flag3 = false;
                 }
@@ -306,17 +282,13 @@ class Anchor extends en.Bullet {
             if (flag3) {
                 this.disableFakePhysics();
             } else {
-                var a: Float;
-                a = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
-                var r: Float;
-                r = this.getProgress();
-                var sf: Float;
-                sf = 1.0;
+                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var r: Float = this.getProgress();
+                var sf: Float = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {
                     sf *= 0.55 + 0.45 * Math.sin(3.141592653589793 * (0.5 + 0.5 * r));
                 }
-                var tdt: Float;
-                tdt = (this.affects[24].length > 0 ? 0.05 : 1.0);
+                var tdt: Float = (this.affects[24].length > 0 ? 0.05 : 1.0);
                 this.dx = Math.cos(a) * this.baseSpd * sf * tdt;
                 this.dy = (Math.sin(a) * this.baseSpd * sf - this.curvePow * 0.6) * tdt;
                 this.curvePow *= Math.pow((r <= 0.7 ? 0.92 : 0.82), tdt);

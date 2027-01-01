@@ -108,8 +108,7 @@ class Audio extends Process {
     public function setReverb(preset: hxd.snd.effect.ReverbPreset): Void {
         if (preset == null) {
             for (rcg in this.reverbChanGroups) {
-                var e: hxd.snd.effect.Reverb;
-                e = (cast rcg.getEffect(hxd.snd.effect.Reverb) : hxd.snd.effect.Reverb);
+                var e: hxd.snd.effect.Reverb = (cast rcg.getEffect(hxd.snd.effect.Reverb) : hxd.snd.effect.Reverb);
                 if (e != null) {
                     rcg.removeEffect(e);
                 }

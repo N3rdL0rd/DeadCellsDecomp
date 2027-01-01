@@ -30,7 +30,6 @@ class Hooker extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
-        var flag2: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var arg0Cx: Int = this.cx;
@@ -51,8 +50,7 @@ class Hooker extends en.Mob {
             flag = false;
         }
         if (!flag) {
-            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-            return !flag2;
+            return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
@@ -278,21 +276,17 @@ class Hooker extends en.Mob {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (e.cx + e.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if (dist <= 1.0) {
                     if (e.affects[3].length > 0) {
-                        var inf: Data.Mob_skill;
-                        inf = super.getOldSkillInfos("rollKick");
+                        var inf: Data.Mob_skill = super.getOldSkillInfos("rollKick");
                         this.spr.get_anim().playOverlap("kick", null);
-                        var a: tool.atk.AttackData;
-                        a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e);
                         var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         e.bump(dir * cast(inf.props.bump, Float), -0.1, null);

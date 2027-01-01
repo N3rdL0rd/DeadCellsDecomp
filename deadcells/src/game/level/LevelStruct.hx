@@ -427,8 +427,7 @@ class LevelStruct {
             var _newId: String = "";
             var ex: { function hasNext(): Bool; function next(): String; } = _newExitMap.keys();
             while (ex.hasNext()) {
-                var ex2: String;
-                ex2 = ex.next();
+                var ex2: String = ex.next();
                 _newLvl = ex2;
                 _newId = _newExitMap.get(ex2);
             }
@@ -460,20 +459,16 @@ class LevelStruct {
         var ends2: Array<Dynamic> = (Std.is(ends, String) ? [ends] : ends);
         for (end in ends2) {
             var end2: String = (end == null ? null : Std.string(end));
-            var e: RoomNode;
-            e = this.getId(end2);
+            var e: RoomNode = this.getId(end2);
             if (e == s) {
-                var str: String;
-                str = "Start and end are the same room. Start id " + start + " - end id ";
+                var str: String = "Start and end are the same room. Start id " + start + " - end id ";
                 var end3: String = (end == null ? null : Std.string(end));
                 throw str + end3;
             }
             while (e != s) {
-                var p: RoomNode;
-                p = e.parent;
+                var p: RoomNode = e.parent;
                 if (p == null) {
-                    var str2: String;
-                    str2 = start + " is not a parent of ";
+                    var str2: String = start + " is not a parent of ";
                     var end4: String = (end == null ? null : Std.string(end));
                     throw str2 + end4;
                 }
@@ -580,8 +575,7 @@ class LevelStruct {
             i++;
             var rng: Rand = this.rng;
             var seed: Float = rng.seed;
-            var seed3: Float;
-            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < (chance < 0.0 ? 0.0 : (chance > 1.0 ? 1.0 : chance))) {
                 nodes.push(this.createNode("CursedTreasure", null, null, null));
@@ -629,29 +623,13 @@ class LevelStruct {
     }
 
     public function _createTeleport(ref: RoomNode, group: Null<Int>): RoomNode {
-        var hasFlag: Bool;
-        var noFlag: Bool;
         var n: RoomNode = this.createNode("Teleport", null, group, null);
+        var noFlag: Bool;
         if (ref.flags & 8 != 0) {
             var n2: Null<Int> = 15;
             var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            if (n2 != null) {
-                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = n2 != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             noFlag = !hasFlag;
         } else {
             noFlag = false;
@@ -897,24 +875,8 @@ class LevelStruct {
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
             var n: Null<Int> = 0;
             var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            var hasFlag: Bool;
-            if (null != null) {
-                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (n != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
-                        } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = null != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             noFlag = !hasFlag;
         } else {
             noFlag = false;
@@ -922,8 +884,7 @@ class LevelStruct {
         if (noFlag) {
             var loreRooms: Array<Data.LoreRoom> = ([] : Array<Data.LoreRoom>);
             for (item in Data.loreRoom.all.castArray()) {
-                var id2: String;
-                id2 = item.room.id.toString();
+                var id2: String = item.room.id.toString();
                 if (id2 == "MimicEscapedRoom") {
                     loreRooms.push(item);
                 }
@@ -1113,8 +1074,7 @@ class LevelStruct {
             }
             var exits: Array<RoomNode> = roomNodes;
             if (exits.length > 1) {
-                var n: Int;
-                n = 1;
+                var n: Int = 1;
                 while (n > 0) {
                     if (exits.length <= 0) {
                         break;

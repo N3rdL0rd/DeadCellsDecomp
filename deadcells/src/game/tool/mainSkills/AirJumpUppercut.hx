@@ -36,15 +36,13 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             var anim: AnimManager = this.hero.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "richterMode_upercut_loop") {
-                    var heroDy: Float;
-                    heroDy = this.hero.dy;
+                    var heroDy: Float = this.hero.dy;
                     if (heroDy >= 0.0) {
                         this.hero.spr.get_anim().play("richterMode_upercut_end", null, null);
                     } else {
                         var flag: Bool;
                         if (this.hero.dy < -0.3) {
-                            var cd2: tool.Cooldown;
-                            cd2 = this.cd;
+                            var cd2: tool.Cooldown = this.cd;
                             var flag2: Bool;
                             if (cd2.has("jumpOnion")) {
                                 flag2 = true;

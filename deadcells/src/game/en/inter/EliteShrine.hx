@@ -32,24 +32,8 @@ class EliteShrine extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var perma: Null<Bool> = true;
             if (perma == null) {
@@ -117,7 +101,6 @@ class EliteShrine extends en.Interactive {
         var popJingle: hxd.snd.Channel;
         var r: Room;
         var rType: String;
-        var overrideMusic: Bool;
 
         this.used = true;
         if (!this._level.game.isScoring() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType != "Boss") {
@@ -125,6 +108,7 @@ class EliteShrine extends en.Interactive {
             popJingle = audioRecv.playJingle(hxd.Res.sfx.gpfeedback.jingle_elite_pop, 1.0, 0.25, 1.0);
             r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
             rType = r.rType;
+            var overrideMusic: Bool;
             overrideMusic = switch (rType) {
                 case "MetaBreakableGroundKey": true;
                 case "MetaLadderKey": true;
@@ -217,46 +201,27 @@ class EliteShrine extends en.Interactive {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var cx3: Float;
-                        cx3 = this.cx;
-                        var xr2: Float;
-                        xr2 = this.xr;
-                        var value3: Float;
-                        value3 = cx3 + this.xr;
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var eCx2: Float;
-                        eCx2 = e.cx;
-                        var eXr: Float;
-                        eXr = e.xr;
-                        var value4: Float;
-                        value4 = value3 - (eCx2 + e.xr);
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var cy3: Float;
-                        cy3 = this.cy;
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var value5: Float;
-                        value5 = cy3 + this.yr;
+                        var cx2: Int = this.cx;
+                        var cx3: Float = this.cx;
+                        var xr2: Float = this.xr;
+                        var value3: Float = cx3 + this.xr;
+                        var eCx: Int = e.cx;
+                        var eCx2: Float = e.cx;
+                        var eXr: Float = e.xr;
+                        var value4: Float = value3 - (eCx2 + e.xr);
+                        var cy2: Int = this.cy;
+                        var cy3: Float = this.cy;
+                        var yr2: Float = this.yr;
+                        var value5: Float = cy3 + this.yr;
                         var hei: Float;
                         hei = this.hei;
-                        var value6: Float;
-                        value6 = value5 - 0.020833333333333332 * this.hei;
-                        var eCy: Int;
-                        eCy = e.cy;
-                        var eCy2: Float;
-                        eCy2 = e.cy;
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var value7: Float;
-                        value7 = eCy2 + e.yr;
-                        var eHei: Float;
-                        eHei = e.hei;
-                        var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        var value6: Float = value5 - 0.020833333333333332 * this.hei;
+                        var eCy: Int = e.cy;
+                        var eCy2: Float = e.cy;
+                        var eYr: Float = e.yr;
+                        var value7: Float = eCy2 + e.yr;
+                        var eHei: Float = e.hei;
+                        var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;
                     }
                     dist = Math.sqrt(distSq);
@@ -342,7 +307,8 @@ class EliteShrine extends en.Interactive {
                                     tr0Var45 = false;
                                 } else {
                                     var tr0Var46: SpotFlags = tr0Var251.fastSpots[tr0Var256];
-                                    if (tr0Var46 != null && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0) { tr0Var45 = true; } else { tr0Var45 = false; }
+                                    tr0Var45 = tr0Var46 != null
+                                        && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0;
                                 }
                             } else {
                                 tr0Var45 = true;
@@ -395,7 +361,8 @@ class EliteShrine extends en.Interactive {
                                         tr0Var50 = false;
                                     } else {
                                         var tr0Var368: SpotFlags = tr0Var358.fastSpots[tr0Var363];
-                                        if (tr0Var368 != null && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0) { tr0Var50 = true; } else { tr0Var50 = false; }
+                                        tr0Var50 = tr0Var368 != null
+                                            && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0;
                                     }
                                 } else {
                                     tr0Var50 = true;
@@ -470,7 +437,8 @@ class EliteShrine extends en.Interactive {
                                                 tr0Var65 = false;
                                             } else {
                                                 var tr0Var497: SpotFlags = tr0Var487.fastSpots[tr0Var492];
-                                                if (tr0Var497 != null && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0) { tr0Var65 = true; } else { tr0Var65 = false; }
+                                                tr0Var65 = tr0Var497 != null
+                                                    && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0;
                                             }
                                         } else {
                                             tr0Var65 = true;
@@ -521,7 +489,8 @@ class EliteShrine extends en.Interactive {
                                                 tr0Var617 = false;
                                             } else {
                                                 var tr0Var620: SpotFlags = tr0Var609.fastSpots[tr0Var614];
-                                                if (tr0Var620 != null && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0) { tr0Var617 = true; } else { tr0Var617 = false; }
+                                                tr0Var617 = tr0Var620 != null
+                                                    && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0;
                                             }
                                         } else {
                                             tr0Var617 = true;
@@ -620,7 +589,6 @@ class EliteShrine extends en.Interactive {
         if (!this.used) {
             var minDist: Float = Math.POSITIVE_INFINITY;
             for (e in this._team.members) {
-                var ray0Var397_2: Bool;
                 var ray0Var165: LevelMap;
                 var ray0Var27: LevelMap;
                 var ray0Var251: LevelMap;
@@ -641,6 +609,7 @@ class EliteShrine extends en.Interactive {
                 } else {
                     ray0Var24 = false;
                 }
+                var ray0Var397_2: Bool;
                 if (ray0Var24) {
                     ray0Var397_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
@@ -699,7 +668,8 @@ class EliteShrine extends en.Interactive {
                                 ray0Var45 = false;
                             } else {
                                 var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
-                                if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
+                                ray0Var45 = ray0Var46 != null
+                                    && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0;
                             }
                         } else {
                             ray0Var45 = true;
@@ -752,7 +722,8 @@ class EliteShrine extends en.Interactive {
                                     ray0Var50 = false;
                                 } else {
                                     var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
-                                    if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
+                                    ray0Var50 = ray0Var368 != null
+                                        && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0;
                                 }
                             } else {
                                 ray0Var50 = true;
@@ -827,7 +798,8 @@ class EliteShrine extends en.Interactive {
                                             ray0Var65 = false;
                                         } else {
                                             var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
-                                            if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
+                                            ray0Var65 = ray0Var497 != null
+                                                && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0;
                                         }
                                     } else {
                                         ray0Var65 = true;
@@ -878,7 +850,8 @@ class EliteShrine extends en.Interactive {
                                             ray0Var617 = false;
                                         } else {
                                             var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
-                                            if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
+                                            ray0Var617 = ray0Var620 != null
+                                                && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0;
                                         }
                                     } else {
                                         ray0Var617 = true;
@@ -972,46 +945,27 @@ class EliteShrine extends en.Interactive {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx4: Int;
-                        cx4 = this.cx;
-                        var cx5: Float;
-                        cx5 = this.cx;
-                        var xr3: Float;
-                        xr3 = this.xr;
-                        var value3: Float;
-                        value3 = cx5 + this.xr;
-                        var eCx5: Int;
-                        eCx5 = e.cx;
-                        var eCx6: Float;
-                        eCx6 = e.cx;
-                        var eXr: Float;
-                        eXr = e.xr;
-                        var value4: Float;
-                        value4 = value3 - (eCx6 + e.xr);
-                        var cy4: Int;
-                        cy4 = this.cy;
-                        var cy5: Float;
-                        cy5 = this.cy;
-                        var yr3: Float;
-                        yr3 = this.yr;
-                        var value5: Float;
-                        value5 = cy5 + this.yr;
+                        var cx4: Int = this.cx;
+                        var cx5: Float = this.cx;
+                        var xr3: Float = this.xr;
+                        var value3: Float = cx5 + this.xr;
+                        var eCx5: Int = e.cx;
+                        var eCx6: Float = e.cx;
+                        var eXr: Float = e.xr;
+                        var value4: Float = value3 - (eCx6 + e.xr);
+                        var cy4: Int = this.cy;
+                        var cy5: Float = this.cy;
+                        var yr3: Float = this.yr;
+                        var value5: Float = cy5 + this.yr;
                         var hei: Float;
                         hei = this.hei;
-                        var value6: Float;
-                        value6 = value5 - 0.020833333333333332 * this.hei;
-                        var eCy5: Int;
-                        eCy5 = e.cy;
-                        var eCy6: Float;
-                        eCy6 = e.cy;
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var value7: Float;
-                        value7 = eCy6 + e.yr;
-                        var eHei: Float;
-                        eHei = e.hei;
-                        var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        var value6: Float = value5 - 0.020833333333333332 * this.hei;
+                        var eCy5: Int = e.cy;
+                        var eCy6: Float = e.cy;
+                        var eYr: Float = e.yr;
+                        var value7: Float = eCy6 + e.yr;
+                        var eHei: Float = e.hei;
+                        var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;
                     }
                     dist = Math.sqrt(distSq);

@@ -13,8 +13,7 @@ class StunShield extends tool.weap.BaseShield {
         if (sourceAtk != null && fullParry && (sourceAtk.hasTag(18) || sourceAtk.source != null && sourceAtk.carrier == null && !sourceAtk.hasTag(14) && !sourceAtk.hasTag(29))) {
             var t: Null<Float> = super.get_curSkillInf().props.duration2;
             if (this.item.hasAffix("LongStun")) {
-                var value: Float;
-                value = cast(t, Float) * (1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float));
+                var value: Float = cast(t, Float) * (1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float));
                 t = value;
             }
             sourceAtk.source.setAffectS(8, cast(t, Float));

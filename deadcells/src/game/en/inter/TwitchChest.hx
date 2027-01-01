@@ -239,46 +239,26 @@ class TwitchChest extends en.Interactive {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var cx2: Float;
-                        cx2 = this.cx;
-                        var xr2: Float;
-                        xr2 = this.xr;
-                        var value3: Float;
-                        value3 = cx2 + this.xr;
-                        var e1Cx: Int;
-                        e1Cx = e.cx;
-                        var e1Cx2: Float;
-                        e1Cx2 = e.cx;
-                        var e1Xr: Float;
-                        e1Xr = e.xr;
-                        var value4: Float;
-                        value4 = value3 - (e1Cx2 + e.xr);
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var cy3: Float;
-                        cy3 = this.cy;
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var value5: Float;
-                        value5 = cy3 + this.yr;
-                        var hei2: Float;
-                        hei2 = this.hei;
-                        var value6: Float;
-                        value6 = value5 - 0.020833333333333332 * this.hei;
-                        var e1Cy: Int;
-                        e1Cy = e.cy;
-                        var e1Cy2: Float;
-                        e1Cy2 = e.cy;
-                        var e1Yr: Float;
-                        e1Yr = e.yr;
-                        var value7: Float;
-                        value7 = e1Cy2 + e.yr;
-                        var e1Hei: Float;
-                        e1Hei = e.hei;
-                        var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        var cx3: Int = this.cx;
+                        var cx2: Float = this.cx;
+                        var xr2: Float = this.xr;
+                        var value3: Float = cx2 + this.xr;
+                        var e1Cx: Int = e.cx;
+                        var e1Cx2: Float = e.cx;
+                        var e1Xr: Float = e.xr;
+                        var value4: Float = value3 - (e1Cx2 + e.xr);
+                        var cy2: Int = this.cy;
+                        var cy3: Float = this.cy;
+                        var yr2: Float = this.yr;
+                        var value5: Float = cy3 + this.yr;
+                        var hei2: Float = this.hei;
+                        var value6: Float = value5 - 0.020833333333333332 * this.hei;
+                        var e1Cy: Int = e.cy;
+                        var e1Cy2: Float = e.cy;
+                        var e1Yr: Float = e.yr;
+                        var value7: Float = e1Cy2 + e.yr;
+                        var e1Hei: Float = e.hei;
+                        var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;
                     }
                     dist = Math.sqrt(distSq);
@@ -367,7 +347,8 @@ class TwitchChest extends en.Interactive {
                                 ray0Var45 = false;
                             } else {
                                 var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
-                                if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
+                                ray0Var45 = ray0Var46 != null
+                                    && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0;
                             }
                         } else {
                             ray0Var45 = true;
@@ -420,7 +401,8 @@ class TwitchChest extends en.Interactive {
                                     ray0Var50 = false;
                                 } else {
                                     var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
-                                    if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
+                                    ray0Var50 = ray0Var368 != null
+                                        && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0;
                                 }
                             } else {
                                 ray0Var50 = true;
@@ -495,7 +477,8 @@ class TwitchChest extends en.Interactive {
                                             ray0Var65 = false;
                                         } else {
                                             var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
-                                            if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
+                                            ray0Var65 = ray0Var497 != null
+                                                && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0;
                                         }
                                     } else {
                                         ray0Var65 = true;
@@ -546,7 +529,8 @@ class TwitchChest extends en.Interactive {
                                             ray0Var617 = false;
                                         } else {
                                             var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
-                                            if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
+                                            ray0Var617 = ray0Var620 != null
+                                                && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0;
                                         }
                                     } else {
                                         ray0Var617 = true;
@@ -745,10 +729,8 @@ class TwitchChest extends en.Interactive {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -788,8 +770,7 @@ class TwitchChest extends en.Interactive {
                 var godRays: HSpriteBE;
                 godRays = this.godRays;
                 godRays.a *= 0.99;
-                var godRaysA: Float;
-                godRaysA = this.godRays.a;
+                var godRaysA: Float = this.godRays.a;
                 if (godRaysA <= 0.02) {
                     this.godRays.a = 0.0;
                 }

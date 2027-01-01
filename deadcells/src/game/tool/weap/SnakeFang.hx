@@ -35,17 +35,14 @@ class SnakeFang extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value3 < absDiff) {
@@ -74,8 +71,7 @@ class SnakeFang extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value9 = area.x;
                         } else {
-                            var relativeTo23: Entity;
-                            relativeTo23 = area.relativeTo;
+                            var relativeTo23: Entity = area.relativeTo;
                             value9 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -84,8 +80,7 @@ class SnakeFang extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value10 = area.x;
                             } else {
-                                var relativeTo24: Entity;
-                                relativeTo24 = area.relativeTo;
+                                var relativeTo24: Entity = area.relativeTo;
                                 value10 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag2 = value10 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -99,12 +94,10 @@ class SnakeFang extends tool.Weapon {
                                 value11 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo25: Entity;
-                                    relativeTo25 = area.relativeTo;
+                                    var relativeTo25: Entity = area.relativeTo;
                                     value11 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo26: Entity;
-                                    relativeTo26 = area.relativeTo;
+                                    var relativeTo26: Entity = area.relativeTo;
                                     value11 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + area.y;
                                 }
                             }
@@ -118,12 +111,10 @@ class SnakeFang extends tool.Weapon {
                                 value12 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo27: Entity;
-                                    relativeTo27 = area.relativeTo;
+                                    var relativeTo27: Entity = area.relativeTo;
                                     value12 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo28: Entity;
-                                    relativeTo28 = area.relativeTo;
+                                    var relativeTo28: Entity = area.relativeTo;
                                     value12 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + area.y;
                                 }
                             }
@@ -136,8 +127,7 @@ class SnakeFang extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value13 = area.x;
                         } else {
-                            var relativeTo29: Entity;
-                            relativeTo29 = area.relativeTo;
+                            var relativeTo29: Entity = area.relativeTo;
                             value13 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag5: Bool;
@@ -146,8 +136,7 @@ class SnakeFang extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
-                                var relativeTo30: Entity;
-                                relativeTo30 = area.relativeTo;
+                                var relativeTo30: Entity = area.relativeTo;
                                 value14 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag5 = value14 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx * 0.5;
@@ -161,12 +150,10 @@ class SnakeFang extends tool.Weapon {
                                 value15 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo31: Entity;
-                                    relativeTo31 = area.relativeTo;
+                                    var relativeTo31: Entity = area.relativeTo;
                                     value15 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo32: Entity;
-                                    relativeTo32 = area.relativeTo;
+                                    var relativeTo32: Entity = area.relativeTo;
                                     value15 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + area.y;
                                 }
                             }
@@ -180,12 +167,10 @@ class SnakeFang extends tool.Weapon {
                                 value16 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo33: Entity;
-                                    relativeTo33 = area.relativeTo;
+                                    var relativeTo33: Entity = area.relativeTo;
                                     value16 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo34: Entity;
-                                    relativeTo34 = area.relativeTo;
+                                    var relativeTo34: Entity = area.relativeTo;
                                     value16 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + area.y;
                                 }
                             }
@@ -199,8 +184,7 @@ class SnakeFang extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value8 = area.x;
                         } else {
-                            var relativeTo35: Entity;
-                            relativeTo35 = area.relativeTo;
+                            var relativeTo35: Entity = area.relativeTo;
                             value8 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value17: Float;
@@ -208,26 +192,22 @@ class SnakeFang extends tool.Weapon {
                             value17 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var relativeTo36: Entity;
-                                relativeTo36 = area.relativeTo;
+                                var relativeTo36: Entity = area.relativeTo;
                                 value17 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var relativeTo37: Entity;
-                                relativeTo37 = area.relativeTo;
+                                var relativeTo37: Entity = area.relativeTo;
                                 value17 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + area.y;
                             }
                         }
                         var targetX = (item.cx + item.xr) * 24.0;
-                        var targetCenterY: Float;
-                        targetCenterY = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+                        var targetCenterY: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
                         flag = (value8 - targetX) * (value8 - targetX) + (value17 - targetCenterY) * (value17 - targetCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
                     } else {
                         var value20: Float;
                         if (area.relativeTo == null) {
                             value20 = area.x;
                         } else {
-                            var relativeTo38: Entity;
-                            relativeTo38 = area.relativeTo;
+                            var relativeTo38: Entity = area.relativeTo;
                             value20 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag7: Bool;
@@ -236,8 +216,7 @@ class SnakeFang extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value21 = area.x;
                             } else {
-                                var relativeTo39: Entity;
-                                relativeTo39 = area.relativeTo;
+                                var relativeTo39: Entity = area.relativeTo;
                                 value21 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag7 = (item.cx + item.xr) * 24.0 < value21 + area.widPx * 0.5 + item.radius * 0.75;
@@ -251,12 +230,10 @@ class SnakeFang extends tool.Weapon {
                                 value22 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo40: Entity;
-                                    relativeTo40 = area.relativeTo;
+                                    var relativeTo40: Entity = area.relativeTo;
                                     value22 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo41: Entity;
-                                    relativeTo41 = area.relativeTo;
+                                    var relativeTo41: Entity = area.relativeTo;
                                     value22 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + area.y;
                                 }
                             }
@@ -270,12 +247,10 @@ class SnakeFang extends tool.Weapon {
                                 value23 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo42: Entity;
-                                    relativeTo42 = area.relativeTo;
+                                    var relativeTo42: Entity = area.relativeTo;
                                     value23 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo43: Entity;
-                                    relativeTo43 = area.relativeTo;
+                                    var relativeTo43: Entity = area.relativeTo;
                                     value23 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + area.y;
                                 }
                             }
@@ -288,8 +263,7 @@ class SnakeFang extends tool.Weapon {
             }
             var flag9: Bool;
             if (flag) {
-                var owner4: en.Hero;
-                owner4 = rtThis.owner;
+                var owner4: en.Hero = rtThis.owner;
                 var dist: Float;
                 if (item == null) {
                     dist = 99999.0;
@@ -299,10 +273,8 @@ class SnakeFang extends tool.Weapon {
                         distSq = 99999.0;
                     } else {
                         var rtFactor = 0.020833333333333332;
-                        var dx: Float;
-                        dx = owner4.cx + owner4.xr - (item.cx + item.xr);
-                        var ownerCenterY: Float;
-                        ownerCenterY = owner4.cy + owner4.yr - rtFactor * owner4.hei - (item.cy + item.yr - rtFactor * item.hei);
+                        var dx: Float = owner4.cx + owner4.xr - (item.cx + item.xr);
+                        var ownerCenterY: Float = owner4.cy + owner4.yr - rtFactor * owner4.hei - (item.cy + item.yr - rtFactor * item.hei);
                         distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
                     dist = Math.sqrt(distSq);

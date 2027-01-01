@@ -14,12 +14,11 @@ class PopDamageHotline extends PopDamage {
         this.textLayer = ([] : Array<Text>);
         super(e, ad, dmgIdx, big, customFont);
         for (i in 0...5) {
-            var nText: Text;
-            nText = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, (null : Null<Float>), null, customFont);
+            var nText: Text = new Text(null, big, ad.hitResult == HitResult.Critical
+                || ad.dmgType == DamageType.BleedExplosion, (null : Null<Float>), null, customFont);
             nText.set_textAlign(h2d.Text.Align.Center);
             nText.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
-            var shad: HotlineText;
-            shad = (cast nText.addShader(new HotlineText()) : HotlineText);
+            var shad: HotlineText = (cast nText.addShader(new HotlineText()) : HotlineText);
             shad.depth = i;
             nText.canHaveBackground = false;
             this.textLayer.push(nText);
@@ -47,21 +46,14 @@ class PopDamageHotline extends PopDamage {
         for (i in 0...textLayerLength) {
             var textLayer: Text;
             textLayer = this.textLayer[i];
-            var textX: Float;
-            textX = this.text.x;
-            var dy: Float;
-            dy = 0.5 * (i + 1) * Math.sin(this.jiggle);
-            var value2: Float;
-            value2 = Std.int(this.get_pixelScale() * dy);
+            var textX: Float = this.text.x;
+            var dy: Float = 0.5 * (i + 1) * Math.sin(this.jiggle);
+            var value2: Float = Std.int(this.get_pixelScale() * dy);
             textLayer.x = textX + value2;
-            var textLayer2: Text;
-            textLayer2 = this.textLayer[i];
-            var textY: Float;
-            textY = this.text.y;
-            var dy2: Float;
-            dy2 = 0.5 * (i + 1) * Math.sin(this.jiggle);
-            var value4: Float;
-            value4 = Std.int(this.get_pixelScale() * dy2);
+            var textLayer2: Text = this.textLayer[i];
+            var textY: Float = this.text.y;
+            var dy2: Float = 0.5 * (i + 1) * Math.sin(this.jiggle);
+            var value4: Float = Std.int(this.get_pixelScale() * dy2);
             textLayer2.y = textY + value4;
         }
     }

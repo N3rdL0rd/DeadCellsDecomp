@@ -45,11 +45,11 @@ class CrossbowMan extends en.Mob {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.CrossbowMan_tracks);
         this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var flag: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -86,11 +86,11 @@ class CrossbowMan extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var flag: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -127,12 +127,11 @@ class CrossbowMan extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
-        var flag: Bool;
-        var tooFar: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -163,11 +162,7 @@ class CrossbowMan extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag) {
-            tooFar = (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
-        } else {
-            tooFar = false;
-        }
+        var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
             return !this.aiLocked();
         }
@@ -414,8 +409,7 @@ class CrossbowMan extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var distCase: Float;
             if (e2 == null) {
                 distCase = 99999.0;
@@ -424,52 +418,31 @@ class CrossbowMan extends en.Mob {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var bCx: Int;
-                    bCx = b.cx;
-                    var bCx2: Float;
-                    bCx2 = b.cx;
-                    var bXr: Float;
-                    bXr = b.xr;
-                    var value2: Float;
-                    value2 = bCx2 + b.xr;
-                    var e1Cx: Int;
-                    e1Cx = e2.cx;
-                    var e1Cx2: Float;
-                    e1Cx2 = e2.cx;
-                    var e1Xr: Float;
-                    e1Xr = e2.xr;
-                    var value3: Float;
-                    value3 = value2 - (e1Cx2 + e2.xr);
-                    var bCy: Int;
-                    bCy = b.cy;
-                    var bCy2: Float;
-                    bCy2 = b.cy;
-                    var bYr: Float;
-                    bYr = b.yr;
-                    var value4: Float;
-                    value4 = bCy2 + b.yr;
-                    var bHei: Float;
-                    bHei = b.hei;
-                    var value5: Float;
-                    value5 = value4 - 0.020833333333333332 * b.hei;
-                    var e1Cy: Int;
-                    e1Cy = e2.cy;
-                    var e1Cy2: Float;
-                    e1Cy2 = e2.cy;
-                    var e1Yr: Float;
-                    e1Yr = e2.yr;
-                    var value6: Float;
-                    value6 = e1Cy2 + e2.yr;
-                    var e1Hei: Float;
-                    e1Hei = e2.hei;
-                    var value7: Float;
-                    value7 = value5 - (value6 - 0.020833333333333332 * e2.hei);
+                    var bCx: Int = b.cx;
+                    var bCx2: Float = b.cx;
+                    var bXr: Float = b.xr;
+                    var value2: Float = bCx2 + b.xr;
+                    var e1Cx: Int = e2.cx;
+                    var e1Cx2: Float = e2.cx;
+                    var e1Xr: Float = e2.xr;
+                    var value3: Float = value2 - (e1Cx2 + e2.xr);
+                    var bCy: Int = b.cy;
+                    var bCy2: Float = b.cy;
+                    var bYr: Float = b.yr;
+                    var value4: Float = bCy2 + b.yr;
+                    var bHei: Float = b.hei;
+                    var value5: Float = value4 - 0.020833333333333332 * b.hei;
+                    var e1Cy: Int = e2.cy;
+                    var e1Cy2: Float = e2.cy;
+                    var e1Yr: Float = e2.yr;
+                    var value6: Float = e1Cy2 + e2.yr;
+                    var e1Hei: Float = e2.hei;
+                    var value7: Float = value5 - (value6 - 0.020833333333333332 * e2.hei);
                     distSq = value3 * value3 + value7 * value7;
                 }
                 distCase = Math.sqrt(distSq);
             }
-            var canBeHitByThis: Bool;
-            canBeHitByThis = e2.canBeHitBy(this);
+            var canBeHitByThis: Bool = e2.canBeHitBy(this);
             var oldSkillInfos: Data.Mob_skill = super.getOldSkillInfos("shoot");
             var props2: Data.Mob_skill_props = oldSkillInfos.props;
             range = oldSkillInfos.props.range;
@@ -480,91 +453,60 @@ class CrossbowMan extends en.Mob {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e2.cx;
-                    var e1Cy3: Int;
-                    e1Cy3 = e2.cy;
+                    var e1Cx3: Int = e2.cx;
+                    var e1Cy3: Int = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
-                        var wid2: Int;
-                        wid2 = levelMap.wid;
+                        var wid2: Int = levelMap.wid;
                         flag2 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                     } else {
                         flag2 = true;
                     }
                 }
                 if (flag2) {
-                    var e1Cx4: Int;
-                    e1Cx4 = e2.cx;
-                    var leftECx: Int;
-                    leftECx = e2.cx - 1;
-                    var e1Cy4: Int;
-                    e1Cy4 = e2.cy;
+                    var e1Cx4: Int = e2.cx;
+                    var leftECx: Int = e2.cx - 1;
+                    var e1Cy4: Int = e2.cy;
                     flag = super.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cx3: Float;
-                    cx3 = this.cx;
-                    var xr2: Float;
-                    xr2 = this.xr;
-                    var n2: Int;
-                    n2 = Std.int((cx3 + this.xr) * 24.0 / 24.0);
-                    var cy2: Int;
-                    cy2 = this.cy;
-                    var cy3: Float;
-                    cy3 = this.cy;
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var value8: Float;
-                    value8 = (cy3 + this.yr) * 24.0;
+                    var cx2: Int = this.cx;
+                    var cx3: Float = this.cx;
+                    var xr2: Float = this.xr;
+                    var n2: Int = Std.int((cx3 + this.xr) * 24.0 / 24.0);
+                    var cy2: Int = this.cy;
+                    var cy3: Float = this.cy;
+                    var yr2: Float = this.yr;
+                    var value8: Float = (cy3 + this.yr) * 24.0;
                     var hei: Float;
                     hei = this.hei;
-                    var y: Int;
-                    y = Std.int((value8 - this.hei * 0.5) / 24.0);
-                    var e1Cx5: Int;
-                    e1Cx5 = e2.cx;
-                    var e1Cx6: Float;
-                    e1Cx6 = e2.cx;
-                    var e1Xr2: Float;
-                    e1Xr2 = e2.xr;
-                    var n4: Int;
-                    n4 = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
-                    var e1Cy5: Int;
-                    e1Cy5 = e2.cy;
-                    var e1Cy6: Float;
-                    e1Cy6 = e2.cy;
-                    var e1Yr2: Float;
-                    e1Yr2 = e2.yr;
-                    var value9: Float;
-                    value9 = (e1Cy6 + e2.yr) * 24.0;
-                    var e1Hei2: Float;
-                    e1Hei2 = e2.hei;
-                    var y2: Int;
-                    y2 = Std.int((value9 - e2.hei * 0.5) / 24.0);
+                    var y: Int = Std.int((value8 - this.hei * 0.5) / 24.0);
+                    var e1Cx5: Int = e2.cx;
+                    var e1Cx6: Float = e2.cx;
+                    var e1Xr2: Float = e2.xr;
+                    var n4: Int = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
+                    var e1Cy5: Int = e2.cy;
+                    var e1Cy6: Float = e2.cy;
+                    var e1Yr2: Float = e2.yr;
+                    var value9: Float = (e1Cy6 + e2.yr) * 24.0;
+                    var e1Hei2: Float = e2.hei;
+                    var y2: Int = Std.int((value9 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = n2;
-                        var n7: Int;
-                        n7 = y;
-                        var n8: Int;
-                        n8 = n4;
-                        var n9: Int;
-                        n9 = y2;
+                        var n6: Int = n2;
+                        var n7: Int = y;
+                        var n8: Int = n4;
+                        var n9: Int = y2;
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                             var flag4: Bool;
                             if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
-                                var wid3: Int;
-                                wid3 = levelMap2.wid;
+                                var wid3: Int = levelMap2.wid;
                                 flag4 = levelMap2.collisions[n2 + y * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag4 = true;
                             }
                             if (flag4) {
-                                var wid5: Int;
-                                wid5 = levelMap2.wid;
+                                var wid5: Int = levelMap2.wid;
                                 if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (this._level == null) {
@@ -613,18 +555,15 @@ class CrossbowMan extends en.Mob {
                         var flag5: Bool;
                         if (!flag3) {
                             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var wid6: Int;
-                            wid6 = levelMap4.wid;
-                            var cellIdx: Int;
-                            cellIdx = n2 + y * levelMap4.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var wid6: Int = levelMap4.wid;
+                            var cellIdx: Int = n2 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag5 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -637,15 +576,13 @@ class CrossbowMan extends en.Mob {
                             if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                 var flag8: Bool;
                                 if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
-                                    var wid7: Int;
-                                    wid7 = levelMap5.wid;
+                                    var wid7: Int = levelMap5.wid;
                                     flag8 = levelMap5.collisions[n4 + y2 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag8 = true;
                                 }
                                 if (flag8) {
-                                    var wid8: Int;
-                                    wid8 = levelMap5.wid;
+                                    var wid8: Int = levelMap5.wid;
                                     if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (this._level == null) {
@@ -694,18 +631,15 @@ class CrossbowMan extends en.Mob {
                             var flag9: Bool;
                             if (!flag7) {
                                 var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var wid9: Int;
-                                wid9 = levelMap7.wid;
-                                var cellIdx: Int;
-                                cellIdx = n4 + y2 * levelMap7.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var wid9: Int = levelMap7.wid;
+                                var cellIdx: Int = n4 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag9 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -717,16 +651,11 @@ class CrossbowMan extends en.Mob {
                         if (flag6) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag10: Bool;
-                            flag10 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag10: Bool = absDy > absDiff;
                             if (flag10) {
                                 n6 = y;
                                 n7 = n2;
@@ -734,33 +663,24 @@ class CrossbowMan extends en.Mob {
                                 n9 = n4;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff2: Int;
-                            diff2 = n8 - n6;
-                            var diff3: Int;
-                            diff3 = n9 - n7;
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n22: Int;
-                            n22 = Math.floor(diff2 / 2.0);
-                            var n23: Int;
-                            n23 = n7;
-                            var n24: Int;
-                            n24 = (n7 < n9 ? 1 : -1);
-                            var flag11: Bool;
-                            flag11 = true;
+                            var n22: Int = Math.floor(diff2 / 2.0);
+                            var n23: Int = n7;
+                            var n24: Int = (n7 < n9 ? 1 : -1);
+                            var flag11: Bool = true;
                             if (flag10) {
-                                var n25: Int;
-                                n25 = n8 + 1;
+                                var n25: Int = n8 + 1;
                                 for (i in n6...n25) {
                                     var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap9: LevelMap;
@@ -768,15 +688,13 @@ class CrossbowMan extends en.Mob {
                                     if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                         var flag13: Bool;
                                         if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                            var wid4: Int;
-                                            wid4 = levelMap8.wid;
+                                            var wid4: Int = levelMap8.wid;
                                             flag13 = levelMap8.collisions[n23 + i * levelMap8.wid] & 1 != 0;
                                         } else {
                                             flag13 = true;
                                         }
                                         if (flag13) {
-                                            var wid10: Int;
-                                            wid10 = levelMap8.wid;
+                                            var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (this._level == null) {
@@ -825,18 +743,15 @@ class CrossbowMan extends en.Mob {
                                     var flag14: Bool;
                                     if (!flag12) {
                                         var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var wid11: Int;
-                                        wid11 = levelMap10.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = n23 + i * levelMap10.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var wid11: Int = levelMap10.wid;
+                                        var cellIdx: Int = n23 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag14 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag14 = true; } else { flag14 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag14 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -845,8 +760,7 @@ class CrossbowMan extends en.Mob {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -854,8 +768,7 @@ class CrossbowMan extends en.Mob {
                                     }
                                 }
                             } else {
-                                var n28: Int;
-                                n28 = n8 + 1;
+                                var n28: Int = n8 + 1;
                                 for (i2 in n6...n28) {
                                     var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap12: LevelMap;
@@ -863,15 +776,13 @@ class CrossbowMan extends en.Mob {
                                     if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
                                         var flag16: Bool;
                                         if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
-                                            var wid12: Int;
-                                            wid12 = levelMap11.wid;
+                                            var wid12: Int = levelMap11.wid;
                                             flag16 = levelMap11.collisions[i2 + n23 * levelMap11.wid] & 1 != 0;
                                         } else {
                                             flag16 = true;
                                         }
                                         if (flag16) {
-                                            var wid13: Int;
-                                            wid13 = levelMap11.wid;
+                                            var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (this._level == null) {
@@ -920,18 +831,15 @@ class CrossbowMan extends en.Mob {
                                     var flag17: Bool;
                                     if (!flag15) {
                                         var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var wid14: Int;
-                                        wid14 = levelMap13.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var wid14: Int = levelMap13.wid;
+                                        var cellIdx: Int = i2 + n23 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag17 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag17 = true; } else { flag17 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag17 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag17 = true;
@@ -940,8 +848,7 @@ class CrossbowMan extends en.Mob {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -952,26 +859,17 @@ class CrossbowMan extends en.Mob {
                             flag = flag11;
                         }
                     } else {
-                        var n31: Int;
-                        n31 = n2;
-                        var n32: Int;
-                        n32 = y;
-                        var n33: Int;
-                        n33 = n4;
-                        var n34: Int;
-                        n34 = y2;
+                        var n31: Int = n2;
+                        var n32: Int = y;
+                        var n33: Int = n4;
+                        var n34: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay(n2, y) && isPositionEmptyWithoutOneWay(n4, y2)) {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag18: Bool;
-                            flag18 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag18: Bool = absDy > absDiff;
                             if (flag18) {
                                 n31 = y;
                                 n32 = n2;
@@ -979,40 +877,30 @@ class CrossbowMan extends en.Mob {
                                 n34 = n4;
                             }
                             if (n33 < n31) {
-                                var n39: Int;
-                                n39 = n31;
+                                var n39: Int = n31;
                                 n31 = n33;
                                 n33 = n39;
-                                var n40: Int;
-                                n40 = n32;
+                                var n40: Int = n32;
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var diff2: Int;
-                            diff2 = n33 - n31;
-                            var diff3: Int;
-                            diff3 = n34 - n32;
+                            var diff2: Int = n33 - n31;
+                            var diff3: Int = n34 - n32;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n45: Int;
-                            n45 = Math.floor(diff2 / 2.0);
-                            var n46: Int;
-                            n46 = n32;
-                            var n47: Int;
-                            n47 = (n32 < n34 ? 1 : -1);
-                            var flag19: Bool;
-                            flag19 = true;
+                            var n45: Int = Math.floor(diff2 / 2.0);
+                            var n46: Int = n32;
+                            var n47: Int = (n32 < n34 ? 1 : -1);
+                            var flag19: Bool = true;
                             if (flag18) {
-                                var n48: Int;
-                                n48 = n33 + 1;
+                                var n48: Int = n33 + 1;
                                 for (i3 in n31...n48) {
                                     if (!isPositionEmptyWithoutOneWay(n46, i3)) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -1020,15 +908,13 @@ class CrossbowMan extends en.Mob {
                                     }
                                 }
                             } else {
-                                var n50: Int;
-                                n50 = n33 + 1;
+                                var n50: Int = n33 + 1;
                                 for (i4 in n31...n50) {
                                     if (!isPositionEmptyWithoutOneWay(i4, n46)) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -1061,40 +947,26 @@ class CrossbowMan extends en.Mob {
                     if (e2 == null) {
                         dir = b.dir;
                     } else {
-                        var bCx3: Int;
-                        bCx3 = b.cx;
-                        var bCx4: Float;
-                        bCx4 = b.cx;
-                        var bXr2: Float;
-                        bXr2 = b.xr;
-                        var value10: Float;
-                        value10 = bCx4 + b.xr;
-                        var e1Cx7: Int;
-                        e1Cx7 = e2.cx;
-                        var e1Cx8: Float;
-                        e1Cx8 = e2.cx;
-                        var e1Xr3: Float;
-                        e1Xr3 = e2.xr;
+                        var bCx3: Int = b.cx;
+                        var bCx4: Float = b.cx;
+                        var bXr2: Float = b.xr;
+                        var value10: Float = bCx4 + b.xr;
+                        var e1Cx7: Int = e2.cx;
+                        var e1Cx8: Float = e2.cx;
+                        var e1Xr3: Float = e2.xr;
                         if ((e1Cx8 + e2.xr) * 24.0 < value10 * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
                         }
                     }
-                    var rand: Float;
-                    rand = dir * (0.4 + Math.random() * 0.19999999999999996);
-                    var oldSkillInfos2: Data.Mob_skill;
-                    oldSkillInfos2 = super.getOldSkillInfos("shoot");
-                    var props3: Data.Mob_skill_props;
-                    props3 = oldSkillInfos2.props;
-                    var value12: Float;
-                    value12 = rand * cast(oldSkillInfos2.props.bump, Float);
-                    var negRand: Float;
-                    negRand = -(0.1 + Math.random() * 0.1);
-                    var oldSkillInfos3: Data.Mob_skill;
-                    oldSkillInfos3 = super.getOldSkillInfos("shoot");
-                    var props4: Data.Mob_skill_props;
-                    props4 = oldSkillInfos3.props;
+                    var rand: Float = dir * (0.4 + Math.random() * 0.19999999999999996);
+                    var oldSkillInfos2: Data.Mob_skill = super.getOldSkillInfos("shoot");
+                    var props3: Data.Mob_skill_props = oldSkillInfos2.props;
+                    var value12: Float = rand * cast(oldSkillInfos2.props.bump, Float);
+                    var negRand: Float = -(0.1 + Math.random() * 0.1);
+                    var oldSkillInfos3: Data.Mob_skill = super.getOldSkillInfos("shoot");
+                    var props4: Data.Mob_skill_props = oldSkillInfos3.props;
                     e2.bump(value12, negRand * cast(oldSkillInfos3.props.bump, Float), null);
                 }
                 if (ta.isSuccess()) {
@@ -1114,10 +986,8 @@ class CrossbowMan extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -1136,11 +1006,11 @@ class CrossbowMan extends en.Mob {
         } else {
             noColl = false;
         }
-        var hasColl: Bool;
         if (noColl) {
             var flag2: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap2: LevelMap;
                 if (this._level == null) {
@@ -1148,10 +1018,8 @@ class CrossbowMan extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var eCx2: Int;
-                eCx2 = e.cx;
-                var eCy2: Int;
-                eCy2 = e.cy;
+                var eCx2: Int = e.cx;
+                var eCy2: Int = e.cy;
                 hasColl = levelMap2.hasColl(eCx2, eCy2);
             } else {
                 hasColl = false;
@@ -1214,16 +1082,13 @@ class CrossbowMan extends en.Mob {
                 } else {
                     levelMap5 = (this : Entity)._level.map;
                 }
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap5.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap5.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                    flag4 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag4 = true;
@@ -1273,16 +1138,13 @@ class CrossbowMan extends en.Mob {
                     } else {
                         levelMap8 = (this : Entity)._level.map;
                     }
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap8.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap8.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
+                        var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
+                        flag7 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -1306,12 +1168,10 @@ class CrossbowMan extends en.Mob {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -1369,17 +1229,14 @@ class CrossbowMan extends en.Mob {
                         } else {
                             levelMap11 = entity._level.map;
                         }
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap11.wid;
+                        var cellIdx: Int = n25 + i * levelMap11.wid;
                         if (cellIdx >= levelMap11.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap11.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot3: SpotFlags = levelMap11.fastSpots[cellIdx];
+                            flag10 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -1388,8 +1245,7 @@ class CrossbowMan extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -1442,17 +1298,14 @@ class CrossbowMan extends en.Mob {
                         } else {
                             levelMap14 = entity._level.map;
                         }
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap14.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap14.wid;
                         if (cellIdx >= levelMap14.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap14.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot4: SpotFlags = levelMap14.fastSpots[cellIdx];
+                            flag12 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -1461,8 +1314,7 @@ class CrossbowMan extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -1521,8 +1373,7 @@ class CrossbowMan extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -1535,8 +1386,7 @@ class CrossbowMan extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -1596,8 +1446,7 @@ class CrossbowMan extends en.Mob {
         } else {
             var flag2: Bool;
             if (super.moveBlocked()) {
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+                var aTarget3: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
                 var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
@@ -1619,10 +1468,8 @@ class CrossbowMan extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -1631,15 +1478,13 @@ class CrossbowMan extends en.Mob {
                 if (!super.moveBlocked()) {
                     super.lookAt(this.aTarget);
                 }
-                var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill("atkMelee");
+                var oldSkill: OldSkill = super.getOldSkill("atkMelee");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "atkMelee";
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             } else {
-                var aTarget5: Entity;
-                aTarget5 = this.aTarget;
+                var aTarget5: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget5 == null) {
                     dist = 99999.0;
@@ -1649,65 +1494,54 @@ class CrossbowMan extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if ((cast 11) * 0.75 >= dist && !super.hasSkillCharging()) {
                     if (super.lookAtDelayed(this.aTarget) && !super.moveBlocked()) {
-                        var aTarget6: Entity;
-                        aTarget6 = this.aTarget;
+                        var aTarget6: Entity = this.aTarget;
                         var dir4: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left: Int;
                             if (-dir4 == -1) {
                                 left = super.get_pf().left;
                             } else {
-                                var pf: Platform;
-                                pf = super.get_pf();
+                                var pf: Platform = super.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left;
+                            var diff: Float = cellX - left;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
                         if (absDiff >= 2.0 && !this.cd.hasSetS("flee", 0.6, false)) {
-                            var aTarget2: Entity;
-                            aTarget2 = this.aTarget;
+                            var aTarget2: Entity = this.aTarget;
                             var dodge: OldSkill;
                             dodge = this.dodge;
                             dodge.prepare(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)));
                         } else {
                             var inRange: Bool;
                             if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
-                                var aTarget7: Entity;
-                                aTarget7 = this.aTarget;
+                                var aTarget7: Entity = this.aTarget;
                                 var dir5: Int = (aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1));
                                 var absDiff: Float;
                                 if (super.get_pf() == null) {
                                     absDiff = 0.0;
                                 } else {
-                                    var cellX: Float;
-                                    cellX = this.cx + this.xr;
+                                    var cellX: Float = this.cx + this.xr;
                                     var left2: Int;
                                     if (-dir5 == -1) {
                                         left2 = super.get_pf().left;
                                     } else {
-                                        var pf2: Platform;
-                                        pf2 = super.get_pf();
+                                        var pf2: Platform = super.get_pf();
                                         left2 = pf2.left + pf2.wid - 1 + 1;
                                     }
-                                    var diff: Float;
-                                    diff = cellX - left2;
+                                    var diff: Float = cellX - left2;
                                     absDiff = (diff < 0.0 ? -diff : diff);
                                 }
                                 inRange = absDiff < 2.0;
@@ -1716,8 +1550,7 @@ class CrossbowMan extends en.Mob {
                             }
                             var inRange2: Bool;
                             if (inRange) {
-                                var aTarget8: Entity;
-                                aTarget8 = this.aTarget;
+                                var aTarget8: Entity = this.aTarget;
                                 var dist: Float;
                                 if (aTarget8 == null) {
                                     dist = 99999.0;
@@ -1727,10 +1560,8 @@ class CrossbowMan extends en.Mob {
                                         distSq = 99999.0;
                                     } else {
                                         var roundtripScale:Float = 0.020833333333333332;
-                                        var dx: Float;
-                                        dx = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
-                                        var centerY: Float;
-                                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget8.cy + aTarget8.yr - roundtripScale * aTarget8.hei);
+                                        var dx: Float = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
+                                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget8.cy + aTarget8.yr - roundtripScale * aTarget8.hei);
                                         distSq = dx * dx + centerY * centerY;
                                     }
                                     dist = Math.sqrt(distSq);
@@ -1740,8 +1571,7 @@ class CrossbowMan extends en.Mob {
                                 inRange2 = false;
                             }
                             if (inRange2 && !this.cd.hasSetS("swap", 3.5, false) && !super.moveBlocked()) {
-                                var aTarget9: Entity;
-                                aTarget9 = this.aTarget;
+                                var aTarget9: Entity = this.aTarget;
                                 var swap: OldSkill;
                                 swap = this.swap;
                                 swap.prepare(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) : Int));
@@ -1751,8 +1581,7 @@ class CrossbowMan extends en.Mob {
                         }
                     }
                 } else {
-                    var aTarget10: Entity;
-                    aTarget10 = this.aTarget;
+                    var aTarget10: Entity = this.aTarget;
                     var dist: Float;
                     if (aTarget10 == null) {
                         dist = 99999.0;
@@ -1762,34 +1591,28 @@ class CrossbowMan extends en.Mob {
                             distSq = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var dx: Float;
-                            dx = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
+                            var dx: Float = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
                     }
                     if ((cast 11) < dist && !super.hasSkillCharging()) {
-                        var aTarget11: Entity;
-                        aTarget11 = this.aTarget;
+                        var aTarget11: Entity = this.aTarget;
                         var dir6: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left3: Int;
                             if (dir6 == -1) {
                                 left3 = super.get_pf().left;
                             } else {
-                                var pf3: Platform;
-                                pf3 = super.get_pf();
+                                var pf3: Platform = super.get_pf();
                                 left3 = pf3.left + pf3.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left3;
+                            var diff: Float = cellX - left3;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
                         if (absDiff <= 1.0) {
@@ -1800,10 +1623,8 @@ class CrossbowMan extends en.Mob {
                         } else {
                             var move: tool.AutoMove;
                             move = this.move;
-                            var pf4: Platform;
-                            pf4 = super.get_pf();
-                            var aTarget12: Entity;
-                            aTarget12 = this.aTarget;
+                            var pf4: Platform = super.get_pf();
+                            var aTarget12: Entity = this.aTarget;
                             move.goto(((aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                         }
                     }

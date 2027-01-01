@@ -29,15 +29,11 @@ class IceShards extends tool.Weapon {
             var owner4: Entity = this.owner;
             var createFromHero: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 0, null);
             var item6: tool.InventItem = this.item;
-            var curSkillInf: Data.Weapon_strikeChain;
-            curSkillInf = super.get_curSkillInf();
-            var props2: Data.Weapon_strikeChain_props;
-            props2 = curSkillInf.props;
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var props2: Data.Weapon_strikeChain_props = curSkillInf.props;
             var value: Null<Float> = cast(props2.speed, Float) * (0.8 + 0.4 * i / (cast(n, Int) - 1));
-            var curSkillInf2: Data.Weapon_strikeChain;
-            curSkillInf2 = super.get_curSkillInf();
-            var props3: Data.Weapon_strikeChain_props;
-            props3 = curSkillInf2.props;
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var props3: Data.Weapon_strikeChain_props = curSkillInf2.props;
             var value2: Null<Float> = cast(props3.range, Float) * i / (cast(n, Int) - 1);
             if (value2 == null) {
                 value2 = 0.3;
@@ -56,10 +52,8 @@ class IceShards extends tool.Weapon {
             b.removeAllLights(true);
             var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             b.createLight(cast(c, Int), 1.2 * cast(value3, Float), 5.0 * rand, 0.35);
-            var curSkillInf3: Data.Weapon_strikeChain;
-            curSkillInf3 = super.get_curSkillInf();
-            var props4: Data.Weapon_strikeChain_props;
-            props4 = curSkillInf3.props;
+            var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var props4: Data.Weapon_strikeChain_props = curSkillInf3.props;
             var value5: Float = cast(props4.duration, Float) * i / (cast(n, Int) - 1);
             b.bulletDelayF = (value5 <= 0.0 ? 0.0 : 60.0 * value5);
             b.canHit = function(e: Entity): Bool {
@@ -114,12 +108,10 @@ class IceShards extends tool.Weapon {
                 var levelMap: LevelMap = owner2._level.map;
                 var e1Cx3: Int = e.cx;
                 var e1Cy3: Int = e.cy;
-                var flag22: Bool;
-                if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
-                    flag22 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
-                } else {
-                    flag22 = true;
-                }
+                var flag22: Bool = e1Cx3 >= 0
+                    && e1Cx3 < levelMap.wid
+                    && e1Cy3 >= 0
+                    && e1Cy3 < levelMap.hei ? levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0 : true;
                 if (!flag22) {
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
@@ -199,7 +191,8 @@ class IceShards extends tool.Weapon {
                                     tr0_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0 ? true : false;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -255,7 +248,8 @@ class IceShards extends tool.Weapon {
                                         tr0_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot != null
+                                            && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0 ? true : false;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -346,7 +340,8 @@ class IceShards extends tool.Weapon {
                                                 tr0_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot != null
+                                                    && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0 ? true : false;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -413,7 +408,8 @@ class IceShards extends tool.Weapon {
                                                 tr0_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot != null
+                                                    && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0 ? true : false;
                                             }
                                         } else {
                                             tr0_var581 = true;

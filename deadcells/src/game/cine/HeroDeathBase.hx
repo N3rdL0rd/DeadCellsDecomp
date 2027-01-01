@@ -119,8 +119,7 @@ class HeroDeathBase extends GameCinematic {
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
                 t = Lang.t._("Mort par infection");
             } else {
-                var hero3: en.Hero;
-                hero3 = this.hero;
+                var hero3: en.Hero = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
                         t = Lang.t._("Corps détruit (dégâts x4)");

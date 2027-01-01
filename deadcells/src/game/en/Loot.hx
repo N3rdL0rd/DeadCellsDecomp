@@ -13,7 +13,6 @@ import en.loot.Ammo;
 class Loot extends Entity {
     public static function create(lk: LootType, lvl: pr.Level, cx: Int, cy: Int): en.Loot {
         var v: Int;
-        var flag: Bool;
         switch (lk) {
             case MoneyGold(v2):
                 v = v2;
@@ -39,18 +38,15 @@ class Loot extends Entity {
                 return genericCell2;
             case Blueprint(ik):
                 var hasRevealedItem: Bool = lvl.game.user.itemMeta.hasRevealedItem(ik);
+                var flag: Bool;
                 if (!hasRevealedItem && !lvl.game.hero.hasBlueprint(ik)) {
-                    var dlc: String;
-                    dlc = Data.item.byId.get(ik).dlcId.toString();
+                    var dlc: String = Data.item.byId.get(ik).dlcId.toString();
                     if (dlc != null) {
-                        var enumFromCdbId: tool.DLCId;
-                        enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc);
+                        var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
                         hasRevealedItem = tool.DLC.installMaskCacheDirty;
                         if (hasRevealedItem) {
-                            var installMask: Int;
-                            installMask = 0;
-                            var n: Int;
-                            n = 1;
+                            var installMask: Int = 0;
+                            var n: Int = 1;
                             for (allEnum in Type.allEnums(tool.DLCId)) {
                                 if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                     installMask = installMask | n;
@@ -321,10 +317,8 @@ class Loot extends Entity {
         if (this.magnetedTo != null) {
             if (!this.magnetedTo.destroyed) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 flag = !(levelMap.hasColl(cx2, cy2)) && !this.canBePickedUpBy(this.magnetedTo);
             } else {
                 flag = true;
@@ -366,127 +360,76 @@ class Loot extends Entity {
             if (h == null) {
                 distSq = 99999.0;
             } else {
-                var cx3: Int;
-                cx3 = this.cx;
-                var cx2: Float;
-                cx2 = this.cx;
-                var xr2: Float;
-                xr2 = this.xr;
-                var value2: Float;
-                value2 = cx2 + this.xr;
-                var hCx: Int;
-                hCx = h.cx;
-                var hCx2: Float;
-                hCx2 = h.cx;
-                var hXr: Float;
-                hXr = h.xr;
-                var value3: Float;
-                value3 = value2 - (hCx2 + h.xr);
-                var cy2: Int;
-                cy2 = this.cy;
-                var cy3: Float;
-                cy3 = this.cy;
-                var yr2: Float;
-                yr2 = this.yr;
-                var value4: Float;
-                value4 = cy3 + this.yr;
-                var hei2: Float;
-                hei2 = this.hei;
-                var value5: Float;
-                value5 = value4 - 0.020833333333333332 * this.hei;
-                var hCy: Int;
-                hCy = h.cy;
-                var hCy2: Float;
-                hCy2 = h.cy;
-                var hYr: Float;
-                hYr = h.yr;
-                var value6: Float;
-                value6 = hCy2 + h.yr;
-                var hHei: Float;
-                hHei = h.hei;
-                var value7: Float;
-                value7 = value6 - 0.020833333333333332 * h.hei;
+                var cx3: Int = this.cx;
+                var cx2: Float = this.cx;
+                var xr2: Float = this.xr;
+                var value2: Float = cx2 + this.xr;
+                var hCx: Int = h.cx;
+                var hCx2: Float = h.cx;
+                var hXr: Float = h.xr;
+                var value3: Float = value2 - (hCx2 + h.xr);
+                var cy2: Int = this.cy;
+                var cy3: Float = this.cy;
+                var yr2: Float = this.yr;
+                var value4: Float = cy3 + this.yr;
+                var hei2: Float = this.hei;
+                var value5: Float = value4 - 0.020833333333333332 * this.hei;
+                var hCy: Int = h.cy;
+                var hCy2: Float = h.cy;
+                var hYr: Float = h.yr;
+                var value6: Float = hCy2 + h.yr;
+                var hHei: Float = h.hei;
+                var value7: Float = value6 - 0.020833333333333332 * h.hei;
                 distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
             }
             var flag: Bool;
             if (this.pickDist * this.pickDist >= distSq) {
-                var is2: Bool;
-                is2 = Std.is(h, en.inter.Door);
+                var is2: Bool = Std.is(h, en.inter.Door);
                 var flag2: Bool;
                 if (!is2 && !Std.is(h, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var hCx3: Int;
-                    hCx3 = h.cx;
-                    var hCy3: Int;
-                    hCy3 = h.cy;
+                    var hCx3: Int = h.cx;
+                    var hCy3: Int = h.cy;
                     if (hCx3 >= 0 && hCx3 < levelMap.wid && hCy3 >= 0 && hCy3 < levelMap.hei) {
-                        var wid2: Int;
-                        wid2 = levelMap.wid;
+                        var wid2: Int = levelMap.wid;
                         flag2 = levelMap.collisions[hCx3 + hCy3 * levelMap.wid] & 1 != 0;
                     } else {
                         flag2 = true;
                     }
                 }
                 if (flag2) {
-                    var hCx4: Int;
-                    hCx4 = h.cx;
-                    var leftHCx: Int;
-                    leftHCx = h.cx - 1;
-                    var hCy4: Int;
-                    hCy4 = h.cy;
+                    var hCx4: Int = h.cx;
+                    var leftHCx: Int = h.cx - 1;
+                    var hCy4: Int = h.cy;
                     flag = super.sightCheckCase(leftHCx, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
                 } else {
-                    var cx4: Int;
-                    cx4 = this.cx;
-                    var cx5: Float;
-                    cx5 = this.cx;
-                    var xr3: Float;
-                    xr3 = this.xr;
-                    var n2: Int;
-                    n2 = Std.int((cx5 + this.xr) * 24.0 / 24.0);
-                    var cy4: Int;
-                    cy4 = this.cy;
-                    var cy5: Float;
-                    cy5 = this.cy;
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var value8: Float;
-                    value8 = (cy5 + this.yr) * 24.0;
-                    var hei3: Float;
-                    hei3 = this.hei;
-                    var y: Int;
-                    y = Std.int((value8 - this.hei * 0.5) / 24.0);
-                    var hCx5: Int;
-                    hCx5 = h.cx;
-                    var hCx6: Float;
-                    hCx6 = h.cx;
-                    var hXr2: Float;
-                    hXr2 = h.xr;
-                    var n4: Int;
-                    n4 = Std.int((hCx6 + h.xr) * 24.0 / 24.0);
-                    var hCy5: Int;
-                    hCy5 = h.cy;
-                    var hCy6: Float;
-                    hCy6 = h.cy;
-                    var hYr2: Float;
-                    hYr2 = h.yr;
-                    var value9: Float;
-                    value9 = (hCy6 + h.yr) * 24.0;
-                    var hHei2: Float;
-                    hHei2 = h.hei;
-                    var y2: Int;
-                    y2 = Std.int((value9 - h.hei * 0.5) / 24.0);
+                    var cx4: Int = this.cx;
+                    var cx5: Float = this.cx;
+                    var xr3: Float = this.xr;
+                    var n2: Int = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                    var cy4: Int = this.cy;
+                    var cy5: Float = this.cy;
+                    var yr3: Float = this.yr;
+                    var value8: Float = (cy5 + this.yr) * 24.0;
+                    var hei3: Float = this.hei;
+                    var y: Int = Std.int((value8 - this.hei * 0.5) / 24.0);
+                    var hCx5: Int = h.cx;
+                    var hCx6: Float = h.cx;
+                    var hXr2: Float = h.xr;
+                    var n4: Int = Std.int((hCx6 + h.xr) * 24.0 / 24.0);
+                    var hCy5: Int = h.cy;
+                    var hCy6: Float = h.cy;
+                    var hYr2: Float = h.yr;
+                    var value9: Float = (hCy6 + h.yr) * 24.0;
+                    var hHei2: Float = h.hei;
+                    var y2: Int = Std.int((value9 - h.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = n2;
-                        var n7: Int;
-                        n7 = y;
-                        var n8: Int;
-                        n8 = n4;
-                        var n9: Int;
-                        n9 = y2;
+                        var n6: Int = n2;
+                        var n7: Int = y;
+                        var n8: Int = n4;
+                        var n9: Int = y2;
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap3: LevelMap;
                         var collisions: Array<Int>;
@@ -497,15 +440,13 @@ class Loot extends Entity {
                         if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                             var flag4: Bool;
                             if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
-                                var wid3: Int;
-                                wid3 = levelMap2.wid;
+                                var wid3: Int = levelMap2.wid;
                                 flag4 = levelMap2.collisions[n2 + y * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag4 = true;
                             }
                             if (flag4) {
-                                var wid5: Int;
-                                wid5 = levelMap2.wid;
+                                var wid5: Int = levelMap2.wid;
                                 if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag0) {
                                         if (this._level == null) {
@@ -570,20 +511,16 @@ class Loot extends Entity {
                         var flag5: Bool;
                         if (!flag3) {
                             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var wid6: Int;
-                            wid6 = levelMap4.wid;
-                            var cellIdx: Int;
-                            cellIdx = n2 + y * levelMap4.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var wid6: Int = levelMap4.wid;
+                            var cellIdx: Int = n2 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
-                                var fastSpots2: Array<SpotFlags>;
-                                fastSpots2 = cast levelMap4.fastSpots;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                                var fastSpots2: Array<SpotFlags> = cast levelMap4.fastSpots;
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag5 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -600,15 +537,13 @@ class Loot extends Entity {
                             if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                 var flag8: Bool;
                                 if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
-                                    var wid7: Int;
-                                    wid7 = levelMap5.wid;
+                                    var wid7: Int = levelMap5.wid;
                                     flag8 = levelMap5.collisions[n4 + y2 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag8 = true;
                                 }
                                 if (flag8) {
-                                    var wid8: Int;
-                                    wid8 = levelMap5.wid;
+                                    var wid8: Int = levelMap5.wid;
                                     if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag0) {
                                             if (this._level == null) {
@@ -673,20 +608,16 @@ class Loot extends Entity {
                             var flag9: Bool;
                             if (!flag7) {
                                 var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var wid9: Int;
-                                wid9 = levelMap7.wid;
-                                var cellIdx: Int;
-                                cellIdx = n4 + y2 * levelMap7.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var wid9: Int = levelMap7.wid;
+                                var cellIdx: Int = n4 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpots3: Array<SpotFlags>;
-                                    fastSpots3 = cast levelMap7.fastSpots;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                    var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag9 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -698,16 +629,11 @@ class Loot extends Entity {
                         if (flag6) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag10: Bool;
-                            flag10 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag10: Bool = absDy > absDiff;
                             if (flag10) {
                                 n6 = y;
                                 n7 = n2;
@@ -715,33 +641,24 @@ class Loot extends Entity {
                                 n9 = n4;
                             }
                             if (n8 < n6) {
-                                var n18: Int;
-                                n18 = n6;
+                                var n18: Int = n6;
                                 n6 = n8;
                                 n8 = n18;
-                                var n19: Int;
-                                n19 = n7;
+                                var n19: Int = n7;
                                 n7 = n9;
                                 n9 = n19;
                             }
-                            var diff2: Int;
-                            diff2 = n8 - n6;
-                            var diff3: Int;
-                            diff3 = n9 - n7;
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n24: Int;
-                            n24 = Math.floor(diff2 / 2.0);
-                            var n25: Int;
-                            n25 = n7;
-                            var n26: Int;
-                            n26 = (n7 < n9 ? 1 : -1);
-                            var flag11: Bool;
-                            flag11 = true;
+                            var n24: Int = Math.floor(diff2 / 2.0);
+                            var n25: Int = n7;
+                            var n26: Int = (n7 < n9 ? 1 : -1);
+                            var flag11: Bool = true;
                             if (flag10) {
-                                var n27: Int;
-                                n27 = n8 + 1;
+                                var n27: Int = n8 + 1;
                                 for (i in n6...n27) {
                                     var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap9: LevelMap;
@@ -753,15 +670,13 @@ class Loot extends Entity {
                                     if (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                         var flag13: Bool;
                                         if (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                            var wid4: Int;
-                                            wid4 = levelMap8.wid;
+                                            var wid4: Int = levelMap8.wid;
                                             flag13 = levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0;
                                         } else {
                                             flag13 = true;
                                         }
                                         if (flag13) {
-                                            var wid10: Int;
-                                            wid10 = levelMap8.wid;
+                                            var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag0) {
                                                     if (this._level == null) {
@@ -826,20 +741,16 @@ class Loot extends Entity {
                                     var flag14: Bool;
                                     if (!flag12) {
                                         var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var wid11: Int;
-                                        wid11 = levelMap10.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = n25 + i * levelMap10.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var wid11: Int = levelMap10.wid;
+                                        var cellIdx: Int = n25 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag14 = false;
                                         } else {
-                                            var fastSpots4: Array<SpotFlags>;
-                                            fastSpots4 = cast levelMap10.fastSpots;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag14 = true; } else { flag14 = false; }
+                                            var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag14 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -848,8 +759,7 @@ class Loot extends Entity {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n24 - absDiff3;
+                                    var diff: Int = n24 - absDiff3;
                                     n24 = diff;
                                     if (diff < 0) {
                                         n25 += n26;
@@ -857,8 +767,7 @@ class Loot extends Entity {
                                     }
                                 }
                             } else {
-                                var n31: Int;
-                                n31 = n8 + 1;
+                                var n31: Int = n8 + 1;
                                 for (i2 in n6...n31) {
                                     var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap12: LevelMap;
@@ -870,15 +779,13 @@ class Loot extends Entity {
                                     if (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) {
                                         var flag16: Bool;
                                         if (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) {
-                                            var wid12: Int;
-                                            wid12 = levelMap11.wid;
+                                            var wid12: Int = levelMap11.wid;
                                             flag16 = levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0;
                                         } else {
                                             flag16 = true;
                                         }
                                         if (flag16) {
-                                            var wid13: Int;
-                                            wid13 = levelMap11.wid;
+                                            var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag0) {
                                                     if (this._level == null) {
@@ -943,20 +850,16 @@ class Loot extends Entity {
                                     var flag17: Bool;
                                     if (!flag15) {
                                         var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var wid14: Int;
-                                        wid14 = levelMap13.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n25 * levelMap13.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var wid14: Int = levelMap13.wid;
+                                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag17 = false;
                                         } else {
-                                            var fastSpots5: Array<SpotFlags>;
-                                            fastSpots5 = cast levelMap13.fastSpots;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag17 = true; } else { flag17 = false; }
+                                            var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag17 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag17 = true;
@@ -965,8 +868,7 @@ class Loot extends Entity {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n24 - absDiff3;
+                                    var diff: Int = n24 - absDiff3;
                                     n24 = diff;
                                     if (diff < 0) {
                                         n25 += n26;
@@ -977,26 +879,17 @@ class Loot extends Entity {
                             flag = flag11;
                         }
                     } else {
-                        var n35: Int;
-                        n35 = n2;
-                        var n36: Int;
-                        n36 = y;
-                        var n37: Int;
-                        n37 = n4;
-                        var n38: Int;
-                        n38 = y2;
+                        var n35: Int = n2;
+                        var n36: Int = y;
+                        var n37: Int = n4;
+                        var n38: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay(n2, y) && isPositionEmptyWithoutOneWay(n4, y2)) {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag18: Bool;
-                            flag18 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag18: Bool = absDy > absDiff;
                             if (flag18) {
                                 n35 = y;
                                 n36 = n2;
@@ -1004,42 +897,31 @@ class Loot extends Entity {
                                 n38 = n4;
                             }
                             if (n37 < n35) {
-                                var n43: Int;
-                                n43 = n35;
+                                var n43: Int = n35;
                                 n35 = n37;
                                 n37 = n43;
-                                var n44: Int;
-                                n44 = n36;
+                                var n44: Int = n36;
                                 n36 = n38;
                                 n38 = n44;
                             }
-                            var diff2: Int;
-                            diff2 = n37 - n35;
-                            var diff3: Int;
-                            diff3 = n38 - n36;
+                            var diff2: Int = n37 - n35;
+                            var diff3: Int = n38 - n36;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n49: Int;
-                            n49 = Math.floor(diff2 / 2.0);
-                            var n50: Int;
-                            n50 = n36;
-                            var n51: Int;
-                            n51 = (n36 < n38 ? 1 : -1);
-                            var flag19: Bool;
-                            flag19 = true;
+                            var n49: Int = Math.floor(diff2 / 2.0);
+                            var n50: Int = n36;
+                            var n51: Int = (n36 < n38 ? 1 : -1);
+                            var flag19: Bool = true;
                             if (flag18) {
-                                var n52: Int;
-                                n52 = n37 + 1;
+                                var n52: Int = n37 + 1;
                                 for (i3 in n35...n52) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n50, i3);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n49 - absDiff3;
+                                    var diff: Int = n49 - absDiff3;
                                     n49 = diff;
                                     if (diff < 0) {
                                         n50 += n51;
@@ -1047,17 +929,14 @@ class Loot extends Entity {
                                     }
                                 }
                             } else {
-                                var n54: Int;
-                                n54 = n37 + 1;
+                                var n54: Int = n37 + 1;
                                 for (i4 in n35...n54) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n50);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n49 - absDiff3;
+                                    var diff: Int = n49 - absDiff3;
                                     n49 = diff;
                                     if (diff < 0) {
                                         n50 += n51;
@@ -1085,127 +964,76 @@ class Loot extends Entity {
             if (m == null) {
                 distSq = 99999.0;
             } else {
-                var cx6: Int;
-                cx6 = this.cx;
-                var cx7: Float;
-                cx7 = this.cx;
-                var xr4: Float;
-                xr4 = this.xr;
-                var value11: Float;
-                value11 = cx7 + this.xr;
-                var mCx: Int;
-                mCx = m.cx;
-                var mCx2: Float;
-                mCx2 = m.cx;
-                var mXr: Float;
-                mXr = m.xr;
-                var value12: Float;
-                value12 = value11 - (mCx2 + m.xr);
-                var cy6: Int;
-                cy6 = this.cy;
-                var cy7: Float;
-                cy7 = this.cy;
-                var yr4: Float;
-                yr4 = this.yr;
-                var value13: Float;
-                value13 = cy7 + this.yr;
-                var hei4: Float;
-                hei4 = this.hei;
-                var value14: Float;
-                value14 = value13 - 0.020833333333333332 * this.hei;
-                var mCy: Int;
-                mCy = m.cy;
-                var mCy2: Float;
-                mCy2 = m.cy;
-                var mYr: Float;
-                mYr = m.yr;
-                var value15: Float;
-                value15 = mCy2 + m.yr;
-                var mHei: Float;
-                mHei = m.hei;
-                var value16: Float;
-                value16 = value15 - 0.020833333333333332 * m.hei;
+                var cx6: Int = this.cx;
+                var cx7: Float = this.cx;
+                var xr4: Float = this.xr;
+                var value11: Float = cx7 + this.xr;
+                var mCx: Int = m.cx;
+                var mCx2: Float = m.cx;
+                var mXr: Float = m.xr;
+                var value12: Float = value11 - (mCx2 + m.xr);
+                var cy6: Int = this.cy;
+                var cy7: Float = this.cy;
+                var yr4: Float = this.yr;
+                var value13: Float = cy7 + this.yr;
+                var hei4: Float = this.hei;
+                var value14: Float = value13 - 0.020833333333333332 * this.hei;
+                var mCy: Int = m.cy;
+                var mCy2: Float = m.cy;
+                var mYr: Float = m.yr;
+                var value15: Float = mCy2 + m.yr;
+                var mHei: Float = m.hei;
+                var value16: Float = value15 - 0.020833333333333332 * m.hei;
                 distSq = value12 * value12 + (value14 - value16) * (value14 - value16);
             }
             var flag22: Bool;
             if (this.pickDist * this.pickDist >= distSq) {
-                var is3: Bool;
-                is3 = Std.is(m, en.inter.Door);
+                var is3: Bool = Std.is(m, en.inter.Door);
                 var flag23: Bool;
                 if (!is3 && !Std.is(m, en.active.EtheralDoorSocle)) {
                     flag23 = false;
                 } else {
                     var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                    var mCx3: Int;
-                    mCx3 = m.cx;
-                    var mCy3: Int;
-                    mCy3 = m.cy;
+                    var mCx3: Int = m.cx;
+                    var mCy3: Int = m.cy;
                     if (mCx3 >= 0 && mCx3 < levelMap14.wid && mCy3 >= 0 && mCy3 < levelMap14.hei) {
-                        var wid15: Int;
-                        wid15 = levelMap14.wid;
+                        var wid15: Int = levelMap14.wid;
                         flag23 = levelMap14.collisions[mCx3 + mCy3 * levelMap14.wid] & 1 != 0;
                     } else {
                         flag23 = true;
                     }
                 }
                 if (flag23) {
-                    var mCx4: Int;
-                    mCx4 = m.cx;
-                    var leftMCx: Int;
-                    leftMCx = m.cx - 1;
-                    var mCy4: Int;
-                    mCy4 = m.cy;
+                    var mCx4: Int = m.cx;
+                    var leftMCx: Int = m.cx - 1;
+                    var mCy4: Int = m.cy;
                     flag22 = super.sightCheckCase(leftMCx, m.cy, (null : Null<Int>)) || super.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
                 } else {
-                    var cx8: Int;
-                    cx8 = this.cx;
-                    var cx9: Float;
-                    cx9 = this.cx;
-                    var xr5: Float;
-                    xr5 = this.xr;
-                    var cx: Int;
-                    cx = Std.int((cx9 + this.xr) * 24.0 / 24.0);
-                    var cy8: Int;
-                    cy8 = this.cy;
-                    var cy9: Float;
-                    cy9 = this.cy;
-                    var yr5: Float;
-                    yr5 = this.yr;
-                    var value17: Float;
-                    value17 = (cy9 + this.yr) * 24.0;
-                    var hei5: Float;
-                    hei5 = this.hei;
-                    var n58: Int;
-                    n58 = Std.int((value17 - this.hei * 0.5) / 24.0);
-                    var mCx5: Int;
-                    mCx5 = m.cx;
-                    var mCx6: Float;
-                    mCx6 = m.cx;
-                    var mXr2: Float;
-                    mXr2 = m.xr;
-                    var cx2: Int;
-                    cx2 = Std.int((mCx6 + m.xr) * 24.0 / 24.0);
-                    var mCy5: Int;
-                    mCy5 = m.cy;
-                    var mCy6: Float;
-                    mCy6 = m.cy;
-                    var mYr2: Float;
-                    mYr2 = m.yr;
-                    var value18: Float;
-                    value18 = (mCy6 + m.yr) * 24.0;
-                    var mHei2: Float;
-                    mHei2 = m.hei;
-                    var n60: Int;
-                    n60 = Std.int((value18 - m.hei * 0.5) / 24.0);
+                    var cx8: Int = this.cx;
+                    var cx9: Float = this.cx;
+                    var xr5: Float = this.xr;
+                    var cx: Int = Std.int((cx9 + this.xr) * 24.0 / 24.0);
+                    var cy8: Int = this.cy;
+                    var cy9: Float = this.cy;
+                    var yr5: Float = this.yr;
+                    var value17: Float = (cy9 + this.yr) * 24.0;
+                    var hei5: Float = this.hei;
+                    var n58: Int = Std.int((value17 - this.hei * 0.5) / 24.0);
+                    var mCx5: Int = m.cx;
+                    var mCx6: Float = m.cx;
+                    var mXr2: Float = m.xr;
+                    var cx2: Int = Std.int((mCx6 + m.xr) * 24.0 / 24.0);
+                    var mCy5: Int = m.cy;
+                    var mCy6: Float = m.cy;
+                    var mYr2: Float = m.yr;
+                    var value18: Float = (mCy6 + m.yr) * 24.0;
+                    var mHei2: Float = m.hei;
+                    var n60: Int = Std.int((value18 - m.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n61: Int;
-                        n61 = cx;
-                        var n62: Int;
-                        n62 = n58;
-                        var n63: Int;
-                        n63 = cx2;
-                        var n64: Int;
-                        n64 = n60;
+                        var n61: Int = cx;
+                        var n62: Int = n58;
+                        var n63: Int = cx2;
+                        var n64: Int = n60;
                         var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap16: LevelMap;
                         var collisions5: Array<Int>;
@@ -1216,15 +1044,13 @@ class Loot extends Entity {
                         if (cx >= 0 && cx < levelMap15.wid && n58 >= 0 && n58 < levelMap15.hei) {
                             var flag25: Bool;
                             if (cx >= 0 && cx < levelMap15.wid && n58 >= 0 && n58 < levelMap15.hei) {
-                                var wid16: Int;
-                                wid16 = levelMap15.wid;
+                                var wid16: Int = levelMap15.wid;
                                 flag25 = levelMap15.collisions[cx + n58 * levelMap15.wid] & 1 != 0;
                             } else {
                                 flag25 = true;
                             }
                             if (flag25) {
-                                var wid17: Int;
-                                wid17 = levelMap15.wid;
+                                var wid17: Int = levelMap15.wid;
                                 if (levelMap15.collisions[cx + n58 * levelMap15.wid] & 4 == 0) {
                                     if (pickFlag0) {
                                         if (this._level == null) {
@@ -1289,20 +1115,16 @@ class Loot extends Entity {
                         var flag26: Bool;
                         if (!flag24) {
                             var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
-                            var pickLimit6: Int;
-                            pickLimit6 = cast(pickLimit, Int);
-                            var wid18: Int;
-                            wid18 = levelMap17.wid;
-                            var cellIdx: Int;
-                            cellIdx = cx + n58 * levelMap17.wid;
+                            var pickLimit6: Int = cast(pickLimit, Int);
+                            var wid18: Int = levelMap17.wid;
+                            var cellIdx: Int = cx + n58 * levelMap17.wid;
                             if (cellIdx >= levelMap17.fastSpots.length) {
                                 flag26 = false;
                             } else {
-                                var fastSpots6: Array<SpotFlags>;
-                                fastSpots6 = cast levelMap17.fastSpots;
-                                var fastSpot5: SpotFlags;
-                                fastSpot5 = levelMap17.fastSpots[cellIdx];
-                                if (fastSpot5 != null && (pickLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << pickLimit6 != 0) { flag26 = true; } else { flag26 = false; }
+                                var fastSpots6: Array<SpotFlags> = cast levelMap17.fastSpots;
+                                var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
+                                flag26 = fastSpot5 != null
+                                    && (pickLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << pickLimit6 != 0;
                             }
                         } else {
                             flag26 = true;
@@ -1319,15 +1141,13 @@ class Loot extends Entity {
                             if (cx2 >= 0 && cx2 < levelMap18.wid && n60 >= 0 && n60 < levelMap18.hei) {
                                 var flag29: Bool;
                                 if (cx2 >= 0 && cx2 < levelMap18.wid && n60 >= 0 && n60 < levelMap18.hei) {
-                                    var wid19: Int;
-                                    wid19 = levelMap18.wid;
+                                    var wid19: Int = levelMap18.wid;
                                     flag29 = levelMap18.collisions[cx2 + n60 * levelMap18.wid] & 1 != 0;
                                 } else {
                                     flag29 = true;
                                 }
                                 if (flag29) {
-                                    var wid20: Int;
-                                    wid20 = levelMap18.wid;
+                                    var wid20: Int = levelMap18.wid;
                                     if (levelMap18.collisions[cx2 + n60 * levelMap18.wid] & 4 == 0) {
                                         if (pickFlag0) {
                                             if (this._level == null) {
@@ -1392,20 +1212,16 @@ class Loot extends Entity {
                             var flag30: Bool;
                             if (!flag28) {
                                 var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
-                                var pickLimit7: Int;
-                                pickLimit7 = cast(pickLimit, Int);
-                                var wid21: Int;
-                                wid21 = levelMap20.wid;
-                                var cellIdx: Int;
-                                cellIdx = cx2 + n60 * levelMap20.wid;
+                                var pickLimit7: Int = cast(pickLimit, Int);
+                                var wid21: Int = levelMap20.wid;
+                                var cellIdx: Int = cx2 + n60 * levelMap20.wid;
                                 if (cellIdx >= levelMap20.fastSpots.length) {
                                     flag30 = false;
                                 } else {
-                                    var fastSpots7: Array<SpotFlags>;
-                                    fastSpots7 = cast levelMap20.fastSpots;
-                                    var fastSpot6: SpotFlags;
-                                    fastSpot6 = levelMap20.fastSpots[cellIdx];
-                                    if (fastSpot6 != null && (pickLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << pickLimit7 != 0) { flag30 = true; } else { flag30 = false; }
+                                    var fastSpots7: Array<SpotFlags> = cast levelMap20.fastSpots;
+                                    var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
+                                    flag30 = fastSpot6 != null
+                                        && (pickLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << pickLimit7 != 0;
                                 }
                             } else {
                                 flag30 = true;
@@ -1417,16 +1233,11 @@ class Loot extends Entity {
                         if (flag27) {
                             flag22 = false;
                         } else {
-                            var diff: Int;
-                            diff = n60 - n58;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var flag31: Bool;
-                            flag31 = absDiff > absDx;
+                            var diff: Int = n60 - n58;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag31: Bool = absDiff > absDx;
                             if (flag31) {
                                 n61 = n58;
                                 n62 = cx;
@@ -1434,33 +1245,24 @@ class Loot extends Entity {
                                 n64 = cx2;
                             }
                             if (n63 < n61) {
-                                var n73: Int;
-                                n73 = n61;
+                                var n73: Int = n61;
                                 n61 = n63;
                                 n63 = n73;
-                                var n74: Int;
-                                n74 = n62;
+                                var n74: Int = n62;
                                 n62 = n64;
                                 n64 = n74;
                             }
-                            var diff2: Int;
-                            diff2 = n63 - n61;
-                            var diff3: Int;
-                            diff3 = n64 - n62;
+                            var diff2: Int = n63 - n61;
+                            var diff3: Int = n64 - n62;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n79: Int;
-                            n79 = Math.floor(diff2 / 2.0);
-                            var n80: Int;
-                            n80 = n62;
-                            var n81: Int;
-                            n81 = (n62 < n64 ? 1 : -1);
-                            var flag32: Bool;
-                            flag32 = true;
+                            var n79: Int = Math.floor(diff2 / 2.0);
+                            var n80: Int = n62;
+                            var n81: Int = (n62 < n64 ? 1 : -1);
+                            var flag32: Bool = true;
                             if (flag31) {
-                                var n82: Int;
-                                n82 = n63 + 1;
+                                var n82: Int = n63 + 1;
                                 for (i5 in n61...n82) {
                                     var levelMap21: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap22: LevelMap;
@@ -1472,15 +1274,13 @@ class Loot extends Entity {
                                     if (n80 >= 0 && n80 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) {
                                         var flag34: Bool;
                                         if (n80 >= 0 && n80 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) {
-                                            var wid22: Int;
-                                            wid22 = levelMap21.wid;
+                                            var wid22: Int = levelMap21.wid;
                                             flag34 = levelMap21.collisions[n80 + i5 * levelMap21.wid] & 1 != 0;
                                         } else {
                                             flag34 = true;
                                         }
                                         if (flag34) {
-                                            var wid23: Int;
-                                            wid23 = levelMap21.wid;
+                                            var wid23: Int = levelMap21.wid;
                                             if (levelMap21.collisions[n80 + i5 * levelMap21.wid] & 4 == 0) {
                                                 if (pickFlag0) {
                                                     if (this._level == null) {
@@ -1545,20 +1345,16 @@ class Loot extends Entity {
                                     var flag35: Bool;
                                     if (!flag33) {
                                         var levelMap23: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit8: Int;
-                                        pickLimit8 = cast(pickLimit, Int);
-                                        var wid24: Int;
-                                        wid24 = levelMap23.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = n80 + i5 * levelMap23.wid;
+                                        var pickLimit8: Int = cast(pickLimit, Int);
+                                        var wid24: Int = levelMap23.wid;
+                                        var cellIdx: Int = n80 + i5 * levelMap23.wid;
                                         if (cellIdx >= levelMap23.fastSpots.length) {
                                             flag35 = false;
                                         } else {
-                                            var fastSpots8: Array<SpotFlags>;
-                                            fastSpots8 = cast levelMap23.fastSpots;
-                                            var fastSpot7: SpotFlags;
-                                            fastSpot7 = levelMap23.fastSpots[cellIdx];
-                                            if (fastSpot7 != null && (pickLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << pickLimit8 != 0) { flag35 = true; } else { flag35 = false; }
+                                            var fastSpots8: Array<SpotFlags> = cast levelMap23.fastSpots;
+                                            var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
+                                            flag35 = fastSpot7 != null
+                                                && (pickLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << pickLimit8 != 0;
                                         }
                                     } else {
                                         flag35 = true;
@@ -1567,8 +1363,7 @@ class Loot extends Entity {
                                         flag32 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n79 - absDiff3;
+                                    var diff: Int = n79 - absDiff3;
                                     n79 = diff;
                                     if (diff < 0) {
                                         n80 += n81;
@@ -1576,8 +1371,7 @@ class Loot extends Entity {
                                     }
                                 }
                             } else {
-                                var n86: Int;
-                                n86 = n63 + 1;
+                                var n86: Int = n63 + 1;
                                 for (i6 in n61...n86) {
                                     var levelMap24: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap25: LevelMap;
@@ -1589,15 +1383,13 @@ class Loot extends Entity {
                                     if (i6 >= 0 && i6 < levelMap24.wid && n80 >= 0 && n80 < levelMap24.hei) {
                                         var flag37: Bool;
                                         if (i6 >= 0 && i6 < levelMap24.wid && n80 >= 0 && n80 < levelMap24.hei) {
-                                            var wid25: Int;
-                                            wid25 = levelMap24.wid;
+                                            var wid25: Int = levelMap24.wid;
                                             flag37 = levelMap24.collisions[i6 + n80 * levelMap24.wid] & 1 != 0;
                                         } else {
                                             flag37 = true;
                                         }
                                         if (flag37) {
-                                            var wid26: Int;
-                                            wid26 = levelMap24.wid;
+                                            var wid26: Int = levelMap24.wid;
                                             if (levelMap24.collisions[i6 + n80 * levelMap24.wid] & 4 == 0) {
                                                 if (pickFlag0) {
                                                     if (this._level == null) {
@@ -1662,20 +1454,16 @@ class Loot extends Entity {
                                     var flag38: Bool;
                                     if (!flag36) {
                                         var levelMap26: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit9: Int;
-                                        pickLimit9 = cast(pickLimit, Int);
-                                        var wid27: Int;
-                                        wid27 = levelMap26.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = i6 + n80 * levelMap26.wid;
+                                        var pickLimit9: Int = cast(pickLimit, Int);
+                                        var wid27: Int = levelMap26.wid;
+                                        var cellIdx: Int = i6 + n80 * levelMap26.wid;
                                         if (cellIdx >= levelMap26.fastSpots.length) {
                                             flag38 = false;
                                         } else {
-                                            var fastSpots9: Array<SpotFlags>;
-                                            fastSpots9 = cast levelMap26.fastSpots;
-                                            var fastSpot8: SpotFlags;
-                                            fastSpot8 = levelMap26.fastSpots[cellIdx];
-                                            if (fastSpot8 != null && (pickLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << pickLimit9 != 0) { flag38 = true; } else { flag38 = false; }
+                                            var fastSpots9: Array<SpotFlags> = cast levelMap26.fastSpots;
+                                            var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
+                                            flag38 = fastSpot8 != null
+                                                && (pickLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << pickLimit9 != 0;
                                         }
                                     } else {
                                         flag38 = true;
@@ -1684,8 +1472,7 @@ class Loot extends Entity {
                                         flag32 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n79 - absDiff3;
+                                    var diff: Int = n79 - absDiff3;
                                     n79 = diff;
                                     if (diff < 0) {
                                         n80 += n81;
@@ -1696,26 +1483,17 @@ class Loot extends Entity {
                             flag22 = flag32;
                         }
                     } else {
-                        var n90: Int;
-                        n90 = cx;
-                        var n91: Int;
-                        n91 = n58;
-                        var n92: Int;
-                        n92 = cx2;
-                        var n93: Int;
-                        n93 = n60;
+                        var n90: Int = cx;
+                        var n91: Int = n58;
+                        var n92: Int = cx2;
+                        var n93: Int = n60;
                         var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = (pickFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay2(cx, n58) && isPositionEmptyWithoutOneWay2(cx2, n60)) {
-                            var diff: Int;
-                            diff = n60 - n58;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var flag39: Bool;
-                            flag39 = absDiff > absDx;
+                            var diff: Int = n60 - n58;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag39: Bool = absDiff > absDx;
                             if (flag39) {
                                 n90 = n58;
                                 n91 = cx;
@@ -1723,42 +1501,30 @@ class Loot extends Entity {
                                 n93 = cx2;
                             }
                             if (n92 < n90) {
-                                var n98: Int;
-                                n98 = n90;
+                                var n98: Int = n90;
                                 n90 = n92;
                                 n92 = n98;
-                                var n99: Int;
-                                n99 = n91;
+                                var n99: Int = n91;
                                 n91 = n93;
                                 n93 = n99;
                             }
-                            var diff2: Int;
-                            diff2 = n92 - n90;
-                            var diff3: Int;
-                            diff3 = n93 - n91;
+                            var diff2: Int = n92 - n90;
+                            var diff3: Int = n93 - n91;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n104: Int;
-                            n104 = Math.floor(diff2 / 2.0);
-                            var n105: Int;
-                            n105 = n91;
-                            var n106: Int;
-                            n106 = (n91 < n93 ? 1 : -1);
-                            var flag40: Bool;
-                            flag40 = true;
+                            var n104: Int = Math.floor(diff2 / 2.0);
+                            var n105: Int = n91;
+                            var n106: Int = (n91 < n93 ? 1 : -1);
+                            var flag40: Bool = true;
                             if (flag39) {
-                                var n107: Int;
-                                n107 = n92 + 1;
+                                var n107: Int = n92 + 1;
                                 for (i7 in n90...n107) {
-                                    var flag41: Bool;
-                                    flag41 = isPositionEmptyWithoutOneWay2(n105, i7);
-                                    if (!flag41) {
+                                    if (!isPositionEmptyWithoutOneWay2(n105, i7)) {
                                         flag40 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n104 - absDiff3;
+                                    var diff: Int = n104 - absDiff3;
                                     n104 = diff;
                                     if (diff < 0) {
                                         n105 += n106;
@@ -1766,17 +1532,13 @@ class Loot extends Entity {
                                     }
                                 }
                             } else {
-                                var n109: Int;
-                                n109 = n92 + 1;
+                                var n109: Int = n92 + 1;
                                 for (i8 in n90...n109) {
-                                    var flag42: Bool;
-                                    flag42 = isPositionEmptyWithoutOneWay2(i8, n105);
-                                    if (!flag42) {
+                                    if (!isPositionEmptyWithoutOneWay2(i8, n105)) {
                                         flag40 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n104 - absDiff3;
+                                    var diff: Int = n104 - absDiff3;
                                     n104 = diff;
                                     if (diff < 0) {
                                         n105 += n106;

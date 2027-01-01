@@ -34,24 +34,20 @@ class BulletBlade extends tool.Weapon {
                 var value: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
                 if (owner2.life > 0 && !owner2.destroyed) {
                     var bumpDir: Int = (value > 0.0 ? 1 : -1);
-                    var value2: Float;
-                    value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                    var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                     var absDiff: Float;
                     if (owner2.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerX: Float;
-                        ownerX = owner2.cx + owner2.xr;
+                        var ownerX: Float = owner2.cx + owner2.xr;
                         var left: Int;
                         if (bumpDir == -1) {
                             left = owner2.get_pf().left;
                         } else {
-                            var pf: Platform;
-                            pf = owner2.get_pf();
+                            var pf: Platform = owner2.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerX - left;
+                        var diff: Float = ownerX - left;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value2 < absDiff) {
@@ -71,8 +67,7 @@ class BulletBlade extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -119,8 +114,7 @@ class BulletBlade extends tool.Weapon {
             var hasAmmo: Bool;
             if (flag2) {
                 if (item2._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (item2.kind) {
                         case Weapon(id):
                             enumParam = id;
@@ -161,16 +155,14 @@ class BulletBlade extends tool.Weapon {
         }
         if (flag) {
             var n: Null<Int> = super.get_curSkillInf().props.count;
-            var spd: Null<Float>;
-            spd = (super.get_curSkillInf().props.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
+            var spd: Null<Float> = (super.get_curSkillInf().props.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
             for (i in 0...n) {
                 if (!super.consumeAmmo()) {
                     break;
                 }
                 var atk: tool.atk.AttackData;
                 atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                var curSkillInf: Data.Weapon_strikeChain;
-                curSkillInf = super.get_curSkillInf();
+                var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                 var dmgPower: Dynamic = curSkillInf.props.power2;
         var dmgRng: libs.Rand = null;
         var dmgDet: Bool = false;
@@ -196,8 +188,7 @@ class BulletBlade extends tool.Weapon {
                                 } else {
                                     dmgFactor = 0.9 + dmgRng.rand() * 0.20000000000000007;
                                 }
-                                var dmgVal: Float;
-                                dmgVal = dmgBase * dmgFactor;
+                                var dmgVal: Float = dmgBase * dmgFactor;
                                 dmgPower2 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
                             }
                         } else {
@@ -205,13 +196,11 @@ class BulletBlade extends tool.Weapon {
                                 dmgPower2 = (dmgArr[0] + dmgArr[1]) * 0.5;
                             } else {
                                 if (dmgRng == null) {
-                                    var dmgLo: Float;
-                                    dmgLo = dmgArr[0];
+                                    var dmgLo: Float = dmgArr[0];
                                     var dmgHi: Float = dmgArr[1];
                                     dmgPower2 = dmgLo + Math.random() * (dmgHi - dmgLo);
                                 } else {
-                                    var dmgLow: Float;
-                                    dmgLow = dmgArr[0];
+                                    var dmgLow: Float = dmgArr[0];
                                     dmgPower2 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
                                 }
                             }
@@ -230,17 +219,14 @@ class BulletBlade extends tool.Weapon {
                 atk.breachBonus = (super.isLastCycle() ? 0.5 : -0.8);
                 var ang: Float = (((this.owner.dir == 1 ? 0.0 : 3.14)) + ((n == 1 ? 0.0 : this.owner.dir * cast(super.get_curSkillInf().props.range, Float) * (-0.5 + i / (cast(n, Int) - 1)))));
                 var shooter: en.Hero = this.owner;
-                var rand: Null<Float>;
-                rand = (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float);
+                var rand: Null<Float> = (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float);
                 if (rand == null) {
                     rand = 1.0;
                 }
-                var b: en.Bullet;
-                b = new en.Bullet(shooter, atk, ang, rand, "smallArrow");
+                var b: en.Bullet = new en.Bullet(shooter, atk, ang, rand, "smallArrow");
                 b.init();
                 b.shootFromWeapon(this);
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 var flag4: Bool;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                     flag4 = false;
@@ -278,8 +264,7 @@ class BulletBlade extends tool.Weapon {
                 var hasAmmo: Bool;
                 if (flag4) {
                     if (item3._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem2 = Data.item;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (item3.kind) {
                             case Weapon(id):
                                 enumParam = id;
@@ -315,11 +300,9 @@ class BulletBlade extends tool.Weapon {
                     hasAmmo = false;
                 }
                 b.canStickInWall = !hasAmmo;
-                var curSkillInf2: Data.Weapon_strikeChain;
-                curSkillInf2 = super.get_curSkillInf();
+                var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
                 b.tail = en.BulletTail.Line(cast(curSkillInf2.glowColor, Int), 0.7, null);
-                var bSpr: HSprite;
-                bSpr = b.spr;
+                var bSpr: HSprite = b.spr;
                 var rtVisualLibrary:SpriteLib = null;
                 var rtVisualFrame:Int = 0;
                 if (rtVisualLibrary != null) {
@@ -347,13 +330,11 @@ class BulletBlade extends tool.Weapon {
                     bSpr.groupName = "auraShard";
                 }
                 if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = bSpr.lib;
+                    var lib3: SpriteLib = bSpr.lib;
                     var groupName: String;
                     groupName = bSpr.groupName;
                     bSpr.group = ((groupName == null ? lib3.currentGroup : lib3.groups.get(groupName)));
-                    var lib2: SpriteLib;
-                    lib2 = bSpr.lib;
+                    var lib2: SpriteLib = bSpr.lib;
                     enumParam = bSpr.groupName;
                     var currentGroup: LibGroup;
                     currentGroup = (enumParam == null ? lib2.currentGroup : lib2.groups.get(enumParam));
@@ -377,8 +358,7 @@ class BulletBlade extends tool.Weapon {
                 b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
                 if (cast(n, Int) > 1) {
                     b.offsetOrigin(0.0, 2 * cast(n, Int) * (-0.5 + i / (cast(n, Int) - 1)));
-                    var value6: Float;
-                    value6 = 0.15 * i / (cast(n, Int) - 1) + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
+                    var value6: Float = 0.15 * i / (cast(n, Int) - 1) + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
                     b.bulletDelayF = (value6 <= 0.0 ? 0.0 : 60.0 * value6);
                 }
             }

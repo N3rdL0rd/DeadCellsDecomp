@@ -44,12 +44,9 @@ class SewerTtcl extends en.Mob {
             var notPassThrough: Array<{ var cx: Int; var wid: Int; }> = ([] : Array<{ var cx: Int; var wid: Int; }>);
             var count: Int = 0;
             for (i in 0...pf.wid) {
-                var level_Map3: LevelMap;
-                level_Map3 = level.map;
-                var cx: Int;
-                cx = pf.left + i;
-                var belowCy: Int;
-                belowCy = cy + 1;
+                var level_Map3: LevelMap = level.map;
+                var cx: Int = pf.left + i;
+                var belowCy: Int = cy + 1;
                 var flag2: Bool;
                 if (cx >= 0 && cx < level_Map3.wid && belowCy >= 0 && belowCy < level_Map3.hei) {
                     if (cx >= 0 && cx < level_Map3.wid && belowCy >= 0 && belowCy < level_Map3.hei) {
@@ -303,8 +300,7 @@ class SewerTtcl extends en.Mob {
         super.initGfx();
         if (this.iceClones != null) {
             for (iceClone in this.iceClones) {
-                var e2: HSprite;
-                e2 = iceClone.e;
+                var e2: HSprite = iceClone.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
@@ -389,8 +385,7 @@ class SewerTtcl extends en.Mob {
             if (isActive) {
                 var frames: Float = this.cd.getF("endStroke");
                 this.timeLeftOffGround = frames / this.cd.baseFps;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("endStroke");
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
@@ -414,8 +409,6 @@ class SewerTtcl extends en.Mob {
     public override function behaviourAi(): Void {
         var left: Int;
         var pf: Platform;
-        var flag: Bool;
-        var flag2: Bool;
         if (this.life <= 0 || this.destroyed || super.aiLocked() || this.isSweepingAttk || this.isStrokeAttk) {
             return;
         }
@@ -432,6 +425,7 @@ class SewerTtcl extends en.Mob {
                 super.behaviourAi();
             }
         }
+        var flag: Bool;
         if (this.aTarget != null) {
             var aTarget: Entity = this.aTarget;
             flag = aTarget.life > 0 && !aTarget.destroyed;
@@ -450,24 +444,16 @@ class SewerTtcl extends en.Mob {
         var levelMap: LevelMap = this._level.map;
         var cx: Int = this.cx + this.dir;
         var belowCy: Int = this.cy + 1;
-        if (cx >= 0 && cx < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
-            if (cx >= 0 && cx < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
-                if (levelMap.collisions[cx + belowCy * levelMap.wid] & 8 != 0) {
-                    if (levelMap.hasColl(cx, belowCy + 1)) {
-                        flag2 = cx >= 0 && cx < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx + (belowCy - 1) * levelMap.wid] & 512 != 0;
-                    } else {
-                        flag2 = true;
-                    }
-                } else {
-                    flag2 = false;
-                }
-            } else {
-                flag2 = false;
-            }
-        } else {
-            flag2 = false;
-        }
-        if (flag2) {
+        if (cx >= 0
+            && cx < levelMap.wid
+            && belowCy >= 0
+            && belowCy < levelMap.hei
+            && cx >= 0
+            && cx < levelMap.wid
+            && belowCy >= 0
+            && belowCy < levelMap.hei
+            && levelMap.collisions[cx + belowCy * levelMap.wid] & 8 != 0
+            && (!levelMap.hasColl(cx, belowCy + 1) || cx >= 0 && cx < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx + (belowCy - 1) * levelMap.wid] & 512 != 0)) {
             if (this.isSweepingAttk) {
                 if (this.cx == this.sweepBeginX && this.isInGround) {
                     return;
@@ -491,8 +477,7 @@ class SewerTtcl extends en.Mob {
         super.fixedUpdate();
         if (this.isSweepingAttk && super.get_pf() != null) {
             if (this.cx == this.sweepBeginX && this.isInGround) {
-                var dir: Int;
-                dir = ((this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1) >= 0 ? 1 : -1);
+                var dir: Int = ((this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir) {
                     this.onDirChange(dir);
                 }
@@ -556,8 +541,7 @@ class SewerTtcl extends en.Mob {
             fxSweep2.x = this.spr.x;
             fxSweep2.y = this.spr.y;
             if (!this.isInGround && this.isSweepingAttk && this.dx != 0.0) {
-                var fxSweep3: HSprite;
-                fxSweep3 = this.fxSweep;
+                var fxSweep3: HSprite = this.fxSweep;
                 fxSweep3.scaleX = this.dir;
                 if (!this.fxSweepVisible) {
                     this.fxSweepVisible = true;
@@ -602,8 +586,7 @@ class SewerTtcl extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this._level.game.hero);
             Boot.ME.slowMo(0.4, 0.3, true, null);
             if (Std.is(e, en.Hero)) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("endSweeping", 0.2 * this.cd.baseFps, false);
             }
         }
@@ -731,8 +714,6 @@ class SewerTtcl extends en.Mob {
     }
 
     public function getPfEnd(dir: Int): Int {
-        var flag: Bool;
-        var flag2: Bool;
         var end: Int = this.cx;
         var tooFar: ((Int) -> Bool) = (x) -> {
             if (dir == -1 && this.get_pf().left + 1 >= x) {
@@ -746,24 +727,17 @@ class SewerTtcl extends en.Mob {
         };
         while (true) {
             var tooFar2: Bool = tooFar(end);
+            var flag2: Bool;
             if (!tooFar2) {
                 var levelMap: LevelMap = this._level.map;
                 var cx: Int = end + dir;
                 var belowCy: Int = this.cy + 1;
-                if (cx >= 0 && cx < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
-                    if (levelMap.collisions[cx + belowCy * levelMap.wid] & 8 != 0) {
-                        if (levelMap.hasColl(cx, belowCy + 1)) {
-                            flag = cx >= 0 && cx < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx + (belowCy - 1) * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag = true;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-                flag2 = !flag;
+                flag2 = !(cx >= 0
+                    && cx < levelMap.wid
+                    && belowCy >= 0
+                    && belowCy < levelMap.hei
+                    && levelMap.collisions[cx + belowCy * levelMap.wid] & 8 != 0
+                    && (!levelMap.hasColl(cx, belowCy + 1) || cx >= 0 && cx < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx + (belowCy - 1) * levelMap.wid] & 512 != 0));
             } else {
                 flag2 = false;
             }
@@ -785,36 +759,21 @@ class SewerTtcl extends en.Mob {
             var cx: Int = this.cx + rightCount + 1;
             var cy2: Int = this.cy;
             var levelMap: LevelMap = (self._level == null ? null : self._level.map);
-            var flag: Bool;
-            if (levelMap.hasColl(cx, cy2 + 1)) {
-                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
-                flag = !(levelMap2.hasColl(cx, cy2));
-            } else {
-                flag = false;
-            }
+            var flag: Bool = levelMap.hasColl(cx, cy2 + 1) && !((self._level == null ? null : self._level.map).hasColl(cx, cy2));
             var flag2: Bool;
             if (flag) {
                 var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                 var belowCy: Int = cy2 + 1;
-                var flag3: Bool;
-                if (cx >= 0 && cx < levelMap3.wid && cy2 + 1 >= 0 && cy2 + 1 < levelMap3.hei) {
-                    if (cx >= 0 && cx < levelMap3.wid && belowCy >= 0 && belowCy < levelMap3.hei) {
-                        if (levelMap3.collisions[cx + belowCy * levelMap3.wid] & 8 != 0) {
-                            if (levelMap3.hasColl(cx, belowCy + 1)) {
-                                flag3 = cx >= 0 && cx < levelMap3.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap3.hei && levelMap3.collisions[cx + (belowCy - 1) * levelMap3.wid] & 512 != 0;
-                            } else {
-                                flag3 = true;
-                            }
-                        } else {
-                            flag3 = false;
-                        }
-                    } else {
-                        flag3 = false;
-                    }
-                } else {
-                    flag3 = false;
-                }
-                flag2 = !flag3;
+                flag2 = !(cx >= 0
+                    && cx < levelMap3.wid
+                    && cy2 + 1 >= 0
+                    && cy2 + 1 < levelMap3.hei
+                    && cx >= 0
+                    && cx < levelMap3.wid
+                    && belowCy >= 0
+                    && belowCy < levelMap3.hei
+                    && levelMap3.collisions[cx + belowCy * levelMap3.wid] & 8 != 0
+                    && (!levelMap3.hasColl(cx, belowCy + 1) || cx >= 0 && cx < levelMap3.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap3.hei && levelMap3.collisions[cx + (belowCy - 1) * levelMap3.wid] & 512 != 0));
             } else {
                 flag2 = false;
             }
@@ -828,36 +787,22 @@ class SewerTtcl extends en.Mob {
             var prevDiff: Int = this.cx - leftCount - 1;
             var cy3: Int = this.cy;
             var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
-            var flag4: Bool;
-            if (levelMap4.hasColl(prevDiff, cy3 + 1)) {
-                var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
-                flag4 = !(levelMap5.hasColl(prevDiff, cy3));
-            } else {
-                flag4 = false;
-            }
+            var flag4: Bool = levelMap4.hasColl(prevDiff, cy3 + 1)
+                && !((self._level == null ? null : self._level.map).hasColl(prevDiff, cy3));
             var flag5: Bool;
             if (flag4) {
                 var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
                 var belowCy: Int = cy3 + 1;
-                var flag6: Bool;
-                if (prevDiff >= 0 && prevDiff < levelMap6.wid && cy3 + 1 >= 0 && cy3 + 1 < levelMap6.hei) {
-                    if (prevDiff >= 0 && prevDiff < levelMap6.wid && belowCy >= 0 && belowCy < levelMap6.hei) {
-                        if (levelMap6.collisions[prevDiff + belowCy * levelMap6.wid] & 8 != 0) {
-                            if (levelMap6.hasColl(prevDiff, belowCy + 1)) {
-                                flag6 = prevDiff >= 0 && prevDiff < levelMap6.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap6.hei && levelMap6.collisions[prevDiff + (belowCy - 1) * levelMap6.wid] & 512 != 0;
-                            } else {
-                                flag6 = true;
-                            }
-                        } else {
-                            flag6 = false;
-                        }
-                    } else {
-                        flag6 = false;
-                    }
-                } else {
-                    flag6 = false;
-                }
-                flag5 = !flag6;
+                flag5 = !(prevDiff >= 0
+                    && prevDiff < levelMap6.wid
+                    && cy3 + 1 >= 0
+                    && cy3 + 1 < levelMap6.hei
+                    && prevDiff >= 0
+                    && prevDiff < levelMap6.wid
+                    && belowCy >= 0
+                    && belowCy < levelMap6.hei
+                    && levelMap6.collisions[prevDiff + belowCy * levelMap6.wid] & 8 != 0
+                    && (!levelMap6.hasColl(prevDiff, belowCy + 1) || prevDiff >= 0 && prevDiff < levelMap6.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap6.hei && levelMap6.collisions[prevDiff + (belowCy - 1) * levelMap6.wid] & 512 != 0));
             } else {
                 flag5 = false;
             }

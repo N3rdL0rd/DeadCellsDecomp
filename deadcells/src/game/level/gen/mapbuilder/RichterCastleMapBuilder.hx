@@ -67,16 +67,13 @@ class RichterCastleMapBuilder extends MapBuilder {
             rd.markers.push(m);
         }
         for (lnk in rn.template.links) {
-            var t: RoomLinkType;
-            t = null;
-            var peerNode: RoomNode;
-            peerNode = null;
+            var t: RoomLinkType = null;
+            var peerNode: RoomNode = null;
             if (lnk == rn.parentLink) {
                 t = RoomLinkType.Enter;
                 peerNode = rn.parent;
             } else {
-                var idx: Int;
-                idx = rn.childrenLinks.indexOf(lnk, null);
+                var idx: Int = rn.childrenLinks.indexOf(lnk, null);
                 if (idx < 0) {
                     continue;
                 }
@@ -84,8 +81,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                 peerNode = rn.children[idx];
             }
             var flag: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
-            var lnkVert: Bool;
-            lnkVert = lnk.vert;
+            var lnkVert: Bool = lnk.vert;
             var dir: Direction;
             switch (t) {
                 case Enter:

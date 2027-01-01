@@ -169,17 +169,13 @@ class MobSelector extends GridSelector {
             if (mob.spr == null) {
                 continue;
             }
-            var mobSpr: HSprite;
-            mobSpr = mob.spr;
-            var pixelScale: Float;
-            pixelScale = this.get_pixelScale();
+            var mobSpr: HSprite = mob.spr;
+            var pixelScale: Float = this.get_pixelScale();
             mobSpr.scaleX = pixelScale;
             mobSpr.scaleY = pixelScale;
-            var mobSpr2: HSprite;
-            mobSpr2 = mob.spr;
+            var mobSpr2: HSprite = mob.spr;
             mobSpr2.x = globalRightFlowCenterX;
-            var mobSpr3: HSprite;
-            mobSpr3 = mob.spr;
+            var mobSpr3: HSprite = mob.spr;
             mobSpr3.y = globalRightFlowCenterY;
         }
         var lockedSprite2: HSprite = this.lockedSprite;

@@ -74,12 +74,12 @@ class CustomGameData implements hxbit.Serializable {
 
     public static function load(forceNew: Bool = false, slot: Null<Int>): CustomGameData {
         var str: String;
-        var exists: Bool;
         var str2: String;
         var field: Dynamic;
         var numMaxPotions: Dynamic;
         var cgdata: CustomGameData = new CustomGameData();
         var d: Dynamic;
+        var exists: Bool;
         if (!forceNew) {
             var curSlot: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
             if (slot == null) {

@@ -354,8 +354,7 @@ class CustomGame extends Process {
             t = (t : LocaleString).add(Lang.t.untranslated("\n" + Lang.t._("Moins de 20 armes ou actifs déverrouillés") + " - "));
         }
         for (dfa in this.cgData.disablingFieldAchievements()) {
-            var langT: GetText;
-            langT = Lang.t;
+            var langT: GetText = Lang.t;
             var label: String;
             switch (dfa) {
                 case "authorizeDoublons":
@@ -498,8 +497,7 @@ class CustomGame extends Process {
             var allEnums: Array<CGPreset> = Type.allEnums(CGPreset);
             while (i2 < allEnums.length) {
                 var length: Int;
-                var i: CGPreset;
-                i = allEnums[i2];
+                var i: CGPreset = allEnums[i2];
                 i2++;
                 var user2: User;
                 var presetOnlyTier2: ((String) -> Void);
@@ -789,65 +787,45 @@ class CustomGame extends Process {
                 }
                 if (this.user != null && this.cgData.canRandomizeSkin(this.user)) {
                     this.createSimpleText(null, Lang.t._("Random Skin"));
-                    var label: String;
-                    label = Lang.t.get("Enable random skin", null);
-                    var text: String;
-                    text = Lang.t._("Start every run with a randomly picked outfit.");
-                    var cgDataRandomSkin: Bool;
-                    cgDataRandomSkin = this.cgData.randomSkin;
-                    var fn: ((Bool) -> Bool);
-                    fn = function(b: Bool): Bool {
+                    var label: String = Lang.t.get("Enable random skin", null);
+                    var text: String = Lang.t._("Start every run with a randomly picked outfit.");
+                    var cgDataRandomSkin: Bool = this.cgData.randomSkin;
+                    var fn: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.randomSkin = b;
                         return b;
                     };
-                    var onUpdateValue: ((Bool) -> Void);
-                    onUpdateValue = fn;
+                    var onUpdateValue: ((Bool) -> Void) = fn;
                     this.createToggleWidget(label, text, cgDataRandomSkin, onUpdateValue);
-                    var label2: String;
-                    label2 = Lang.t.get("Randomize skin on every level", null);
-                    var text2: String;
-                    text2 = Lang.t._("Start every level with a outfit picked randomly");
-                    var cgDataRandomSkinEveryLevel: Bool;
-                    cgDataRandomSkinEveryLevel = this.cgData.randomSkinEveryLevel;
-                    var fn3: ((Bool) -> Bool);
-                    fn3 = function(b: Bool): Bool {
+                    var label2: String = Lang.t.get("Randomize skin on every level", null);
+                    var text2: String = Lang.t._("Start every level with a outfit picked randomly");
+                    var cgDataRandomSkinEveryLevel: Bool = this.cgData.randomSkinEveryLevel;
+                    var fn3: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.randomSkinEveryLevel = b;
                         return b;
                     };
-                    var onUpdateValue2: ((Bool) -> Void);
-                    onUpdateValue2 = fn3;
+                    var onUpdateValue2: ((Bool) -> Void) = fn3;
                     this.createToggleWidget(label2, text2, cgDataRandomSkinEveryLevel, onUpdateValue2);
                     this.createItemsGroupWidget(13);
                 }
                 if (this.user != null && this.cgData.canRandomizeHead(this.user)) {
                     this.createSimpleText(null, Lang.t._("U35_CUSTOMGAME_RANDOM_HEAD_CATEGORY"));
-                    var label: String;
-                    label = Lang.t.get("U35_CUSTOMGAME_RANDOM_HEAD_RUN_NAME", null);
-                    var text: String;
-                    text = Lang.t._("U35_CUSTOMGAME_RANDOM_HEAD_RUN_DESC");
-                    var cgDataRandomHead: Bool;
-                    cgDataRandomHead = this.cgData.randomHead;
-                    var fn5: ((Bool) -> Bool);
-                    fn5 = function(b: Bool): Bool {
+                    var label: String = Lang.t.get("U35_CUSTOMGAME_RANDOM_HEAD_RUN_NAME", null);
+                    var text: String = Lang.t._("U35_CUSTOMGAME_RANDOM_HEAD_RUN_DESC");
+                    var cgDataRandomHead: Bool = this.cgData.randomHead;
+                    var fn5: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.randomHead = b;
                         return b;
                     };
-                    var onUpdateValue: ((Bool) -> Void);
-                    onUpdateValue = fn5;
+                    var onUpdateValue: ((Bool) -> Void) = fn5;
                     this.createToggleWidget(label, text, cgDataRandomHead, onUpdateValue);
-                    var label2: String;
-                    label2 = Lang.t.get("U35_CUSTOMGAME_RANDOM_HEAD_LEVEL_NAME", null);
-                    var text2: String;
-                    text2 = Lang.t._("U35_CUSTOMGAME_RANDOM_HEAD_LEVEL_DESC");
-                    var cgDataRandomHeadEveryLevel: Bool;
-                    cgDataRandomHeadEveryLevel = this.cgData.randomHeadEveryLevel;
-                    var fn7: ((Bool) -> Bool);
-                    fn7 = function(b: Bool): Bool {
+                    var label2: String = Lang.t.get("U35_CUSTOMGAME_RANDOM_HEAD_LEVEL_NAME", null);
+                    var text2: String = Lang.t._("U35_CUSTOMGAME_RANDOM_HEAD_LEVEL_DESC");
+                    var cgDataRandomHeadEveryLevel: Bool = this.cgData.randomHeadEveryLevel;
+                    var fn7: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.randomHeadEveryLevel = b;
                         return b;
                     };
-                    var onUpdateValue2: ((Bool) -> Void);
-                    onUpdateValue2 = fn7;
+                    var onUpdateValue2: ((Bool) -> Void) = fn7;
                     this.createToggleWidget(label2, text2, cgDataRandomHeadEveryLevel, onUpdateValue2);
                     this.createItemsGroupWidget(14);
                 }
@@ -856,42 +834,30 @@ class CustomGame extends Process {
                     this.createSimpleText(null, Lang.t._("Si une option est décoché, le jeu se basera sur la progression de la sauvegarde en cours."), Text.COLORS.get("ST"));
                     this.createSimpleText(Assets.gameElements.getTile("metaLock"), Lang.t._("= Désactivera l'obtention de Haut Fait"), Text.COLORS.get("ST"));
                     this.createSimpleText(null, Lang.t._("Modifications Méta"));
-                    {                 var text: String;
-                        text = Lang.t._("Nombre de potions maximum");
-                        var tiles: Array<h2d.Tile>;
-                        tiles = [Assets.getItem("Flask1"), Assets.getItem("Flask2"), Assets.getItem("Flask3"), Assets.getItem("Flask4")];
-                        var isEnable: Bool;
-                        isEnable = this.cgData.numMaxPotions >= 0;
+                    {                 var text: String = Lang.t._("Nombre de potions maximum");
+                        var tiles: Array<h2d.Tile> = [Assets.getItem("Flask1"), Assets.getItem("Flask2"), Assets.getItem("Flask3"), Assets.getItem("Flask4")];
+                        var isEnable: Bool = this.cgData.numMaxPotions >= 0;
                         this.createCustomSlider(text, tiles, isEnable, this.cgData.numMaxPotions, this.user.itemMeta.getHealingsCount(), function(v: Int): Int {
                             this.cgData.numMaxPotions = v;
                             return v;
                         });
-                        var text2: String;
-                        text2 = Lang.t._("Niveau du Sauvetage de l'or");
-                        var tiles2: Array<h2d.Tile>;
-                        tiles2 = [Assets.getItem("Money1"), Assets.getItem("Money2"), Assets.getItem("Money3"), Assets.getItem("Money4"), Assets.getItem("Money5")];
-                        var isEnable2: Bool;
-                        isEnable2 = this.cgData.numSaveMoney >= 0;
+                        var text2: String = Lang.t._("Niveau du Sauvetage de l'or");
+                        var tiles2: Array<h2d.Tile> = [Assets.getItem("Money1"), Assets.getItem("Money2"), Assets.getItem("Money3"), Assets.getItem("Money4"), Assets.getItem("Money5")];
+                        var isEnable2: Bool = this.cgData.numSaveMoney >= 0;
                         this.createCustomSlider(text2, tiles2, isEnable2, this.cgData.numSaveMoney, this.user.itemMeta.getMetaMoneyCount(), function(v: Int): Int {
                             this.cgData.numSaveMoney = v;
                             return v;
                         });
-                        var text3: String;
-                        text3 = Lang.t._("Niveau du Recyclage");
-                        var tiles3: Array<h2d.Tile>;
-                        tiles3 = [Assets.getItem("Recycling1"), Assets.getItem("Recycling2")];
-                        var isEnable3: Bool;
-                        isEnable3 = this.cgData.numRecycling >= 0;
+                        var text3: String = Lang.t._("Niveau du Recyclage");
+                        var tiles3: Array<h2d.Tile> = [Assets.getItem("Recycling1"), Assets.getItem("Recycling2")];
+                        var isEnable3: Bool = this.cgData.numRecycling >= 0;
                         this.createCustomSlider(text3, tiles3, isEnable3, this.cgData.numRecycling, this.user.itemMeta.getRecycleCount(), function(v: Int): Int {
                             this.cgData.numRecycling = v;
                             return v;
                         });
-                        var text4: String;
-                        text4 = Lang.t._("Niveau de la Forge Avancée");
-                        var tiles4: Array<h2d.Tile>;
-                        tiles4 = [Assets.getItem("ForgeRefine1")];
-                        var isEnable4: Bool;
-                        isEnable4 = this.cgData.numForgeRefine >= 0;
+                        var text4: String = Lang.t._("Niveau de la Forge Avancée");
+                        var tiles4: Array<h2d.Tile> = [Assets.getItem("ForgeRefine1")];
+                        var isEnable4: Bool = this.cgData.numForgeRefine >= 0;
                         this.createCustomSlider(text4, tiles4, isEnable4, this.cgData.numForgeRefine, this.user.itemMeta.getForgeRefineProgress(), function(v: Int): Int {
                             this.cgData.numForgeRefine = v;
                             return v;
@@ -900,10 +866,8 @@ class CustomGame extends Process {
                     this.createSimpleText(null, Lang.t._("Modifications diverses"));
                     var cgw: Pkg_ui_CustomGame_CGWidget;
                     if (this.user.itemMeta.hasPermanentItem("LadderKey") && this.user.itemMeta.hasPermanentItem("TeleportKey") && this.user.itemMeta.hasPermanentItem("BreakableGroundKey") && this.user.itemMeta.hasPermanentItem("WallJumpKey")) {
-                        var text: String;
-                        text = Lang.t._("Seed fixe");
-                        var text2: String;
-                        text2 = Lang.t._("La génération des niveaux ne sera plus aléatoire.\nLes salles de lore seront désactivés.");
+                        var text: String = Lang.t._("Seed fixe");
+                        var text2: String = Lang.t._("La génération des niveaux ne sera plus aléatoire.\nLes salles de lore seront désactivés.");
                         this.createNumberWidget(text,text2,this.cgData.fixedSeed,6,this.cgData.fixedSeed != -1,function(v: Int): Int {
                             this.cgData.fixedSeed = v;
                             return v;
@@ -917,124 +881,88 @@ class CustomGame extends Process {
                             if (v02 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
                             }
-                            var value2: Float;
-                            value2 = cast(v02, Float) * 0.01;
+                            var value2: Float = cast(v02, Float) * 0.01;
                             var padding = value2 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
-                    {                 var text: String;
-                        text = Lang.t._("Timer par défaut");
-                        var text2: String;
-                        text2 = Lang.t._("Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.");
-                        var fn9: (Void -> Int);
-                        fn9 = function(): Int {
+                    {                 var text: String = Lang.t._("Timer par défaut");
+                        var text2: String = Lang.t._("Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.");
+                        var fn9: (Void -> Int) = function(): Int {
                             this.cgData.timerPermanent = 0;
                             return 0;
                         };
-                        var onValidate: (Void -> Void);
-                        onValidate = fn9;
+                        var onValidate: (Void -> Void) = fn9;
                         this.createRadioWidget(text, text2, onValidate, this.cgData.timerPermanent == 0);
-                        var text3: String;
-                        text3 = Lang.t._("Timer semi-permanent");
-                        var text4: String;
-                        text4 = Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales.");
-                        var fn11: (Void -> Int);
-                        fn11 = function(): Int {
+                        var text3: String = Lang.t._("Timer semi-permanent");
+                        var text4: String = Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales.");
+                        var fn11: (Void -> Int) = function(): Int {
                             this.cgData.timerPermanent = 1;
                             return 1;
                         };
-                        var onValidate2: (Void -> Void);
-                        onValidate2 = fn11;
+                        var onValidate2: (Void -> Void) = fn11;
                         this.createRadioWidget(text3, text4, onValidate2, this.cgData.timerPermanent == 1);
-                        var text5: String;
-                        text5 = Lang.t._("Timer permanent");
-                        var text6: String;
-                        text6 = Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.");
-                        var fn13: (Void -> Int);
-                        fn13 = function(): Int {
+                        var text5: String = Lang.t._("Timer permanent");
+                        var text6: String = Lang.t._("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.");
+                        var fn13: (Void -> Int) = function(): Int {
                             this.cgData.timerPermanent = 2;
                             return 2;
                         };
-                        var onValidate3: (Void -> Void);
-                        onValidate3 = fn13;
+                        var onValidate3: (Void -> Void) = fn13;
                         this.createRadioWidget(text5, text6, onValidate3, this.cgData.timerPermanent == 2);
-                        var text7: String;
-                        text7 = Lang.t._("Nombre de Cellules de Boss activés");
-                        var tiles5: Array<h2d.Tile>;
-                        tiles5 = [Assets.getItem("BossRune1"), Assets.getItem("BossRune2"), Assets.getItem("BossRune3"), Assets.getItem("BossRune4"), Assets.getItem("BossRune5")];
-                        var isEnable: Bool;
-                        isEnable = this.cgData.numBossCells >= 0;
+                        var text7: String = Lang.t._("Nombre de Cellules de Boss activés");
+                        var tiles5: Array<h2d.Tile> = [Assets.getItem("BossRune1"), Assets.getItem("BossRune2"), Assets.getItem("BossRune3"), Assets.getItem("BossRune4"), Assets.getItem("BossRune5")];
+                        var isEnable: Bool = this.cgData.numBossCells >= 0;
                         this.createCustomSlider(text7, tiles5, isEnable, this.cgData.numBossCells, this.user.br_numGot(), function(v: Int): Int {
                             this.cgData.numBossCells = v;
                             return v;
                         });
-                        var label: String;
-                        label = Lang.t.get("Nombre de malédiction d'un coffre maudit", null);
+                        var label: String = Lang.t.get("Nombre de malédiction d'un coffre maudit", null);
                         this.createNumberWidget(label,null,this.cgData.cursedChestNumCurse!=1 ? this.cgData.cursedChestNumCurse : Std.int(cast 10),3,this.cgData.cursedChestNumCurse != -1,function(v: Int): Int {
                             this.cgData.cursedChestNumCurse = v;
                             return v;
                         }).disableAchievement();
-                        var label2: String;
-                        label2 = Lang.t.get("Nombre d'or au départ", null);
+                        var label2: String = Lang.t.get("Nombre d'or au départ", null);
                         this.createSliderWidget(label2,null,this.cgData.startingMoney>=0,this.cgData.startingMoney,0,50000,1000,function(v: Int): Int {
                             this.cgData.startingMoney = v;
                             return v;
                         }).disableAchievement();
-                        var label3: String;
-                        label3 = Lang.t.get("Augmenter le Nombre de mutations maximum", null);
+                        var label3: String = Lang.t.get("Augmenter le Nombre de mutations maximum", null);
                         this.createSliderWidget(label3,null,this.cgData.mutationLimit>=0,this.cgData.mutationLimit,4,11,1,function(v: Int): Int {
                             this.cgData.mutationLimit = v;
                             return v;
                         }).disableAchievement();
-                        var label4: String;
-                        label4 = Lang.t.get("Toutes les armes et les compétences incolores", null);
-                        var cgDataColorless: Bool;
-                        var desc:String = null;                 cgDataColorless = this.cgData.colorless;
-                        var fn15: ((Bool) -> Bool);
-                        fn15 = function(b: Bool): Bool {
+                        var label4: String = Lang.t.get("Toutes les armes et les compétences incolores", null);
+                        var desc:String = null;                 var cgDataColorless: Bool = this.cgData.colorless;
+                        var fn15: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.colorless = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn15;
+                        var onUpdateValue: ((Bool) -> Void) = fn15;
                         this.createToggleWidget(label4, desc, cgDataColorless, onUpdateValue).disableAchievement();
-                        var label5: String;
-                        label5 = Lang.t.get("U30_CUSTOM_MODE_LEGENDARY_OPTION", null);
-                        var cgDataLegendary: Bool;
-                        var desc:String = null;                 cgDataLegendary = this.cgData.legendary;
-                        var fn17: ((Bool) -> Bool);
-                        fn17 = function(b: Bool): Bool {
+                        var label5: String = Lang.t.get("U30_CUSTOM_MODE_LEGENDARY_OPTION", null);
+                        var desc:String = null;                 var cgDataLegendary: Bool = this.cgData.legendary;
+                        var fn17: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.legendary = b;
                             return b;
                         };
-                        var onUpdateValue2: ((Bool) -> Void);
-                        onUpdateValue2 = fn17;
+                        var onUpdateValue2: ((Bool) -> Void) = fn17;
                         this.createToggleWidget(label5, desc, cgDataLegendary, onUpdateValue2).disableAchievement();
-                        var label6: String;
-                        label6 = Lang.t.get("Autoriser le maniement de deux armes ou actifs de même type", null);
-                        var cgDataAuthorizeDoublons: Bool;
-                        var desc:String = null;                 cgDataAuthorizeDoublons = this.cgData.authorizeDoublons;
-                        var fn19: ((Bool) -> Bool);
-                        fn19 = function(b: Bool): Bool {
+                        var label6: String = Lang.t.get("Autoriser le maniement de deux armes ou actifs de même type", null);
+                        var desc:String = null;                 var cgDataAuthorizeDoublons: Bool = this.cgData.authorizeDoublons;
+                        var fn19: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.authorizeDoublons = b;
                             return b;
                         };
-                        var onUpdateValue3: ((Bool) -> Void);
-                        onUpdateValue3 = fn19;
+                        var onUpdateValue3: ((Bool) -> Void) = fn19;
                         this.createToggleWidget(label6, desc, cgDataAuthorizeDoublons, onUpdateValue3).disableAchievement(); }
                     if (this.user.itemMeta.hasUnlockedItem("ShopCategories")) {
-                        var label: String;
-                        label = Lang.t.get("Utiliser les anciennes catégories pour les magasins.", null);
-                        var text: String;
-                        text = Lang.t._("Les magasins vous laisserons choisir le type d'objet à vendre plutôt que leur couleur.");
-                        var cgDataOldShopCategories: Bool;
-                        cgDataOldShopCategories = this.cgData.oldShopCategories;
-                        var fn21: ((Bool) -> Bool);
-                        fn21 = function(b: Bool): Bool {
+                        var label: String = Lang.t.get("Utiliser les anciennes catégories pour les magasins.", null);
+                        var text: String = Lang.t._("Les magasins vous laisserons choisir le type d'objet à vendre plutôt que leur couleur.");
+                        var cgDataOldShopCategories: Bool = this.cgData.oldShopCategories;
+                        var fn21: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.oldShopCategories = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn21;
+                        var onUpdateValue: ((Bool) -> Void) = fn21;
                         this.createToggleWidget(label, text, cgDataOldShopCategories, onUpdateValue);
                     } else {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en terminant la recherche \"::researchName::\".",{ researchName: Lang.t.get(Data.item.byId.get("ShopCategories").name, null) }), function(): Void {
@@ -1045,30 +973,23 @@ class CustomGame extends Process {
                             if (v03 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey2;
                             }
-                            var value3: Float;
-                            value3 = cast(v03, Float) * 0.01;
+                            var value3: Float = cast(v03, Float) * 0.01;
                             var padding = value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
                     { var from=1; var last=4; while(from<last) { var i=from++;
                             if (this.user.itemMeta.f_getUnlockedLootRatio(i) > 0.0) {
-                                var langT3: GetText;
-                                langT3 = Lang.t;
-                                var text: String;
-                                text = langT3._("Pourcentage des objets trouvés de qualité ::q::",{ q: Lang.getRawItemUpgradeSuffix(i,false) });
-                                var langT4: GetText;
-                                langT4 = Lang.t;
-                                var subStr: String;
-                                subStr = langT4._("Maximum basé sur votre sauvegarde actuelle");
-                                var isEnable: Bool;
-                                isEnable = this.cgData.prctForge[i - 1] >= 0.0;
+                                var langT3: GetText = Lang.t;
+                                var text: String = langT3._("Pourcentage des objets trouvés de qualité ::q::",{ q: Lang.getRawItemUpgradeSuffix(i,false) });
+                                var langT4: GetText = Lang.t;
+                                var subStr: String = langT4._("Maximum basé sur votre sauvegarde actuelle");
+                                var isEnable: Bool = this.cgData.prctForge[i - 1] >= 0.0;
                                 var value4: Float;
                                 if (this.cgData.prctForge[i-1] >= 0.0) {
                                     value4 = this.cgData.prctForge[i - 1] * 100.0;
                                 } else {
                                     value4 = this.user.itemMeta.f_getUnlockedLootRatio(i) * 100.0;
                                 }
-                                var value5: Int;
-                                value5 = Std.int(value4);
+                                var value5: Int = Std.int(value4);
                                 var f_getUnlockedLootRatio: Float;
                                 f_getUnlockedLootRatio = this.user.itemMeta.f_getUnlockedLootRatio(i);
                                 var high = f_getUnlockedLootRatio * 100.0;
@@ -1078,43 +999,30 @@ class CustomGame extends Process {
                             }
                         }
                     } if (this.user.br_numGot() >= 1) {
-                        var text: String;
-                        text = Lang.t._("Désactiver les Armes Légendaires");
-                        var cgDataLegendariesDisabled: Bool;
-                        var desc:String = null;                     cgDataLegendariesDisabled = this.cgData.legendariesDisabled;
-                        var fn23: ((Bool) -> Bool);
-                        fn23 = function(b: Bool): Bool {
+                        var text: String = Lang.t._("Désactiver les Armes Légendaires");
+                        var desc:String = null;                     var cgDataLegendariesDisabled: Bool = this.cgData.legendariesDisabled;
+                        var fn23: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.legendariesDisabled = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn23;
+                        var onUpdateValue: ((Bool) -> Void) = fn23;
                         this.createToggleWidget(text, desc, cgDataLegendariesDisabled, onUpdateValue);
-                        var text2: String;
-                        text2 = Lang.t._("Désactiver la Forge Mineure");
-                        var cgDataForgeUndergroundDisabled: Bool;
-                        var desc:String = null;                     cgDataForgeUndergroundDisabled = this.cgData.forgeUndergroundDisabled;
-                        var fn25: ((Bool) -> Bool);
-                        fn25 = function(b: Bool): Bool {
+                        var text2: String = Lang.t._("Désactiver la Forge Mineure");
+                        var desc:String = null;                     var cgDataForgeUndergroundDisabled: Bool = this.cgData.forgeUndergroundDisabled;
+                        var fn25: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.forgeUndergroundDisabled = b;
                             return b;
                         };
-                        var onUpdateValue2: ((Bool) -> Void);
-                        onUpdateValue2 = fn25;
+                        var onUpdateValue2: ((Bool) -> Void) = fn25;
                         this.createToggleWidget(text2, desc, cgDataForgeUndergroundDisabled, onUpdateValue2);
-                        var label: String;
-                        label = Lang.t.get("Fontaine de soin permanente", null);
-                        var text3: String;
-                        text3 = Lang.t._("La fontaine de soin sera toujours disponible dans les parties de difficulté \"::diff::\" et plus.",{ diff: Lang.getDifficultyName(1) });
-                        var cgDataUnlockFountain: Bool;
-                        cgDataUnlockFountain = this.cgData.unlockFountain;
-                        var fn27: ((Bool) -> Bool);
-                        fn27 = function(b: Bool): Bool {
+                        var label: String = Lang.t.get("Fontaine de soin permanente", null);
+                        var text3: String = Lang.t._("La fontaine de soin sera toujours disponible dans les parties de difficulté \"::diff::\" et plus.",{ diff: Lang.getDifficultyName(1) });
+                        var cgDataUnlockFountain: Bool = this.cgData.unlockFountain;
+                        var fn27: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.unlockFountain = b;
                             return b;
                         };
-                        var onUpdateValue3: ((Bool) -> Void);
-                        onUpdateValue3 = fn27;
+                        var onUpdateValue3: ((Bool) -> Void) = fn27;
                         this.createToggleWidget(label, text3, cgDataUnlockFountain, onUpdateValue3).disableAchievement();
                     } else {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
@@ -1125,8 +1033,7 @@ class CustomGame extends Process {
                             if (v04 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey3;
                             }
-                            var value6: Float;
-                            value6 = cast(v04, Float) * 0.01;
+                            var value6: Float = cast(v04, Float) * 0.01;
                             var padding = value6 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
@@ -1136,8 +1043,7 @@ class CustomGame extends Process {
                             if (v05 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey4;
                             }
-                            var value7: Float;
-                            value7 = cast(v05, Float) * 0.01;
+                            var value7: Float = cast(v05, Float) * 0.01;
                             var padding = value7 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
@@ -1147,64 +1053,44 @@ class CustomGame extends Process {
                             if (v06 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey5;
                             }
-                            var value8: Float;
-                            value8 = cast(v06, Float) * 0.01;
+                            var value8: Float = cast(v06, Float) * 0.01;
                             var padding = value8 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
                     if (this.user.br_numGot() >= 2) {
-                        var text: String;
-                        text = Lang.t._("Curses left you at 1hp instead of killing you");
-                        var text2: String;
-                        text2 = Lang.t._("Curses won't kill you in a single hit");
-                        var cgDataCurseHitOnePercent: Bool;
-                        cgDataCurseHitOnePercent = this.cgData.curseHitOnePercent;
-                        var fn29: ((Bool) -> Bool);
-                        fn29 = function(b: Bool): Bool {
+                        var text: String = Lang.t._("Curses left you at 1hp instead of killing you");
+                        var text2: String = Lang.t._("Curses won't kill you in a single hit");
+                        var cgDataCurseHitOnePercent: Bool = this.cgData.curseHitOnePercent;
+                        var fn29: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.curseHitOnePercent = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn29;
+                        var onUpdateValue: ((Bool) -> Void) = fn29;
                         this.createToggleWidget(text, text2, cgDataCurseHitOnePercent, onUpdateValue).disableAchievement();
-                        var label: String;
-                        label = Lang.t.get("Munitions illimitées", null);
-                        var cgDataUnlimitedAmmo: Bool;
-                        var desc:String = null;                     cgDataUnlimitedAmmo = this.cgData.unlimitedAmmo;
-                        var fn31: ((Bool) -> Bool);
-                        fn31 = function(b: Bool): Bool {
+                        var label: String = Lang.t.get("Munitions illimitées", null);
+                        var desc:String = null;                     var cgDataUnlimitedAmmo: Bool = this.cgData.unlimitedAmmo;
+                        var fn31: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.unlimitedAmmo = b;
                             return b;
                         };
-                        var onUpdateValue2: ((Bool) -> Void);
-                        onUpdateValue2 = fn31;
+                        var onUpdateValue2: ((Bool) -> Void) = fn31;
                         this.createToggleWidget(label, desc, cgDataUnlimitedAmmo, onUpdateValue2).disableAchievement();
-                        var text3: String;
-                        text3 = Lang.t._("Désactiver les Équipements Payants");
-                        var text4: String;
-                        text4 = Lang.t._("Magasins, objets derrière portes dorées.");
-                        var cgDataChargedObjectDisabled: Bool;
-                        cgDataChargedObjectDisabled = this.cgData.chargedObjectDisabled;
-                        var fn33: ((Bool) -> Bool);
-                        fn33 = function(b: Bool): Bool {
+                        var text3: String = Lang.t._("Désactiver les Équipements Payants");
+                        var text4: String = Lang.t._("Magasins, objets derrière portes dorées.");
+                        var cgDataChargedObjectDisabled: Bool = this.cgData.chargedObjectDisabled;
+                        var fn33: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.chargedObjectDisabled = b;
                             return b;
                         };
-                        var onUpdateValue3: ((Bool) -> Void);
-                        onUpdateValue3 = fn33;
+                        var onUpdateValue3: ((Bool) -> Void) = fn33;
                         this.createToggleWidget(text3, text4, cgDataChargedObjectDisabled, onUpdateValue3);
-                        var text5: String;
-                        text5 = Lang.t._("Désactiver les Équipements Gratuits");
-                        var text6: String;
-                        text6 = Lang.t._("Objets au sol, coffres normaux et maudits, salle de lore, et autels.");
-                        var cgDataFreeObjectDisabled: Bool;
-                        cgDataFreeObjectDisabled = this.cgData.freeObjectDisabled;
-                        var fn35: ((Bool) -> Bool);
-                        fn35 = function(b: Bool): Bool {
+                        var text5: String = Lang.t._("Désactiver les Équipements Gratuits");
+                        var text6: String = Lang.t._("Objets au sol, coffres normaux et maudits, salle de lore, et autels.");
+                        var cgDataFreeObjectDisabled: Bool = this.cgData.freeObjectDisabled;
+                        var fn35: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.freeObjectDisabled = b;
                             return b;
                         };
-                        var onUpdateValue4: ((Bool) -> Void);
-                        onUpdateValue4 = fn35;
+                        var onUpdateValue4: ((Bool) -> Void) = fn35;
                         this.createToggleWidget(text5, text6, cgDataFreeObjectDisabled, onUpdateValue4);
                     } else {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
@@ -1215,8 +1101,7 @@ class CustomGame extends Process {
                             if (v07 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey6;
                             }
-                            var value9: Float;
-                            value9 = cast(v07, Float) * 0.01;
+                            var value9: Float = cast(v07, Float) * 0.01;
                             var padding = value9 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
@@ -1226,8 +1111,7 @@ class CustomGame extends Process {
                             if (v08 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
                             }
-                            var value10: Float;
-                            value10 = cast(v08, Float) * 0.01;
+                            var value10: Float = cast(v08, Float) * 0.01;
                             var padding = value10 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
@@ -1237,8 +1121,7 @@ class CustomGame extends Process {
                             if (v09 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey8;
                             }
-                            var value11: Float;
-                            value11 = cast(v09, Float) * 0.01;
+                            var value11: Float = cast(v09, Float) * 0.01;
                             var padding = value11 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
@@ -1248,46 +1131,33 @@ class CustomGame extends Process {
                             if (v010 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey9;
                             }
-                            var value12: Float;
-                            value12 = cast(v010, Float) * 0.01;
+                            var value12: Float = cast(v010, Float) * 0.01;
                             var padding = value12 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
                     if (this.user.br_numGot() >= 3) {
-                        var text: String;
-                        text = Lang.t._("Désactiver les Modificateurs");
-                        var cgDataAffixesDisabled: Bool;
-                        var desc:String = null;                     cgDataAffixesDisabled = this.cgData.affixesDisabled;
-                        var fn37: ((Bool) -> Bool);
-                        fn37 = function(b: Bool): Bool {
+                        var text: String = Lang.t._("Désactiver les Modificateurs");
+                        var desc:String = null;                     var cgDataAffixesDisabled: Bool = this.cgData.affixesDisabled;
+                        var fn37: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.affixesDisabled = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn37;
+                        var onUpdateValue: ((Bool) -> Void) = fn37;
                         this.createToggleWidget(text, desc, cgDataAffixesDisabled, onUpdateValue);
-                        var text2: String;
-                        text2 = Lang.t._("Désactiver Protection Anti-OneShot");
-                        var cgDataOneShotProtectionDisabled: Bool;
-                        var desc:String = null;                     cgDataOneShotProtectionDisabled = this.cgData.oneShotProtectionDisabled;
-                        var fn39: ((Bool) -> Bool);
-                        fn39 = function(b: Bool): Bool {
+                        var text2: String = Lang.t._("Désactiver Protection Anti-OneShot");
+                        var desc:String = null;                     var cgDataOneShotProtectionDisabled: Bool = this.cgData.oneShotProtectionDisabled;
+                        var fn39: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.oneShotProtectionDisabled = b;
                             return b;
                         };
-                        var onUpdateValue2: ((Bool) -> Void);
-                        onUpdateValue2 = fn39;
+                        var onUpdateValue2: ((Bool) -> Void) = fn39;
                         this.createToggleWidget(text2, desc, cgDataOneShotProtectionDisabled, onUpdateValue2);
-                        var text3: String;
-                        text3 = Lang.t._("Désactiver Mutations");
-                        var cgDataPerkDisabled: Bool;
-                        var desc:String = null;                     cgDataPerkDisabled = this.cgData.perkDisabled;
-                        var fn41: ((Bool) -> Bool);
-                        fn41 = function(b: Bool): Bool {
+                        var text3: String = Lang.t._("Désactiver Mutations");
+                        var desc:String = null;                     var cgDataPerkDisabled: Bool = this.cgData.perkDisabled;
+                        var fn41: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.perkDisabled = b;
                             return b;
                         };
-                        var onUpdateValue3: ((Bool) -> Void);
-                        onUpdateValue3 = fn41;
+                        var onUpdateValue3: ((Bool) -> Void) = fn41;
                         this.createToggleWidget(text3, desc, cgDataPerkDisabled, onUpdateValue3);
                     } else {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
@@ -1298,8 +1168,7 @@ class CustomGame extends Process {
                             if (v011 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey10;
                             }
-                            var value13: Float;
-                            value13 = cast(v011, Float) * 0.01;
+                            var value13: Float = cast(v011, Float) * 0.01;
                             var padding = value13 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
@@ -1309,8 +1178,7 @@ class CustomGame extends Process {
                             if (v012 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey11;
                             }
-                            var value14: Float;
-                            value14 = cast(v012, Float) * 0.01;
+                            var value14: Float = cast(v012, Float) * 0.01;
                             var padding = value14 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
@@ -1320,61 +1188,43 @@ class CustomGame extends Process {
                             if (v013 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                             }
-                            var value15: Float;
-                            value15 = cast(v013, Float) * 0.01;
+                            var value15: Float = cast(v013, Float) * 0.01;
                             var padding = value15 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
                     this.createSimpleText(null, Lang.t._("Modificateurs de l'Infection"));
-                    var label: String;
-                    label = Lang.t.get("Enable malaise", null);
-                    var text: String;
-                    text = Lang.t._("This impacts all difficulties except \"Hell\".");
-                    var cgDataHasInfectionForEasyDifficulties: Bool;
-                    cgDataHasInfectionForEasyDifficulties = this.cgData.hasInfectionForEasyDifficulties;
-                    var fn43: ((Bool) -> Bool);
-                    fn43 = function(b: Bool): Bool {
+                    var label: String = Lang.t.get("Enable malaise", null);
+                    var text: String = Lang.t._("This impacts all difficulties except \"Hell\".");
+                    var cgDataHasInfectionForEasyDifficulties: Bool = this.cgData.hasInfectionForEasyDifficulties;
+                    var fn43: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.hasInfectionForEasyDifficulties = b;
                         return b;
                     };
-                    var onUpdateValue: ((Bool) -> Void);
-                    onUpdateValue = fn43;
+                    var onUpdateValue: ((Bool) -> Void) = fn43;
                     this.createToggleWidget(label, text, cgDataHasInfectionForEasyDifficulties, onUpdateValue);
-                    var label2: String;
-                    label2 = Lang.t.get("Désactiver le malaise", null);
-                    var text2: String;
-                    text2 = Lang.t._("This only impacts \"Hell\" difficulty.");
-                    var cgDataHasInfection: Bool;
-                    cgDataHasInfection = !this.cgData.hasInfection;
-                    var fn45: ((Bool) -> Bool);
-                    fn45 = function(b: Bool): Bool {
+                    var label2: String = Lang.t.get("Désactiver le malaise", null);
+                    var text2: String = Lang.t._("This only impacts \"Hell\" difficulty.");
+                    var cgDataHasInfection: Bool = !this.cgData.hasInfection;
+                    var fn45: ((Bool) -> Bool) = function(b: Bool): Bool {
                         var hasInfection = !b; this.cgData.hasInfection = hasInfection;
                         return hasInfection;
                     };
-                    var onUpdateValue2: ((Bool) -> Void);
-                    onUpdateValue2 = fn45;
+                    var onUpdateValue2: ((Bool) -> Void) = fn45;
                     this.createToggleWidget(label2, text2, cgDataHasInfection, onUpdateValue2).disableAchievement();
-                    var label3: String;
-                    label3 = Lang.t.get("La potion ne soigne plus l'infection", null);
-                    var cgDataPotionHealInfectionDisabled: Bool;
-                    var desc:String = null;                 cgDataPotionHealInfectionDisabled = this.cgData.potionHealInfectionDisabled;
-                    var fn47: ((Bool) -> Bool);
-                    fn47 = function(b: Bool): Bool {
+                    var label3: String = Lang.t.get("La potion ne soigne plus l'infection", null);
+                    var desc:String = null;                 var cgDataPotionHealInfectionDisabled: Bool = this.cgData.potionHealInfectionDisabled;
+                    var fn47: ((Bool) -> Bool) = function(b: Bool): Bool {
                         this.cgData.potionHealInfectionDisabled = b;
                         return b;
                     };
-                    var onUpdateValue3: ((Bool) -> Void);
-                    onUpdateValue3 = fn47;
+                    var onUpdateValue3: ((Bool) -> Void) = fn47;
                     this.createToggleWidget(label3, desc, cgDataPotionHealInfectionDisabled, onUpdateValue3).disableAchievement();
-                    var label4: String;
-                    label4 = Lang.t.get("Pourcentage de chances que la nourriture soit infecté", null);
-                    var cgDataPrctOfInfectedFood: Float;
-                    cgDataPrctOfInfectedFood = this.cgData.prctOfInfectedFood;
+                    var label4: String = Lang.t.get("Pourcentage de chances que la nourriture soit infecté", null);
+                    var cgDataPrctOfInfectedFood: Float = this.cgData.prctOfInfectedFood;
                     this.createSliderWidget(label4,null,this.cgData.prctOfInfectedFood>=0,Std.int(cgDataPrctOfInfectedFood)*100,0,100,5,function(v: Int): Float {
                         return this.cgData.prctOfInfectedFood = (v == -1 ? v : v / 100.0);
                     }).disableAchievement();
                     this.createSimpleText(null, Lang.t._("Modificateurs de Gameplay"));
-                    var allGP: Array<String>;
-                    allGP = Type.getEnumConstructs(GameplayMod);
+                    var allGP: Array<String> = Type.getEnumConstructs(GameplayMod);
                     for (gp in allGP) {
                         var e:GameplayMod=Type.createEnum(GameplayMod,gp,null);
                         var gpCanBeUsedInCustom: Bool;
@@ -1382,32 +1232,25 @@ class CustomGame extends Process {
                         if (!gpCanBeUsedInCustom) {
                             continue;
                         }
-                        var gPModeDesc: String;
-                        gPModeDesc = Lang.getGPModeDesc(e);
+                        var gPModeDesc: String = Lang.getGPModeDesc(e);
                         this.createToggleWidget(gPModeDesc,null,this.cgData.gpIsEnabled(e),function(b:Bool):Void { if(b) this.cgData.enableGP(e); else this.cgData.disableGP(e); }).disableAchievement();
                     }
                 } else {
                     if (this.curPage == CGPage.CGBindings) {
                         this.createSimpleText(null, Lang.t._("Alternate binding profile can only be used in Custom Mode, if the corresponding option is active. It enables binding multiple actions on the same button. || Alt binding desc"), Text.COLORS.get("ST"));
                         this.createSimpleText(Assets.gameElements.getTile("metaLock"), Lang.t._("= Désactivera l'obtention de Haut Fait"), Text.COLORS.get("ST"));
-                        var label: String;
-                        label = Lang.t.get("Use alternate binding profile || Alt binding custom", null);
-                        var cgDataUseCustomBindings: Bool;
-                        var desc:String = null;                     cgDataUseCustomBindings = this.cgData.useCustomBindings;
-                        var fn49: ((Bool) -> Bool);
-                        fn49 = function(b: Bool): Bool {
+                        var label: String = Lang.t.get("Use alternate binding profile || Alt binding custom", null);
+                        var desc:String = null;                     var cgDataUseCustomBindings: Bool = this.cgData.useCustomBindings;
+                        var fn49: ((Bool) -> Bool) = function(b: Bool): Bool {
                             this.cgData.useCustomBindings = b;
                             return b;
                         };
-                        var onUpdateValue: ((Bool) -> Void);
-                        onUpdateValue = fn49;
+                        var onUpdateValue: ((Bool) -> Void) = fn49;
                         this.createToggleWidget(label, desc, cgDataUseCustomBindings, onUpdateValue).disableAchievement();
-                        var label2: String;
-                        label2 = Lang.t.get("Manette", null);
+                        var label2: String = Lang.t.get("Manette", null);
                         var desc:String = null;                     var options: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Gamepad, true)) == null ? null : () -> new Options(null, OptionsSection.S_Gamepad, true));
                         this.createButtonWidget(label2, desc, options);
-                        var text: String;
-                        text = Lang.t._("Clavier - Souris");
+                        var text: String = Lang.t._("Clavier - Souris");
                         var desc:String = null;                     var options2: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Keyboard, true)) == null ? null : () -> new Options(null, OptionsSection.S_Keyboard, true));
                         this.createButtonWidget(text, desc, options2);
                     }
@@ -1513,8 +1356,8 @@ class CustomGame extends Process {
         if (slotCustom != null) {
             cgw.onUpdate = function(): Void {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed: Bool;
                     var rtInputAction146: Int = 20;
+                    var isPressed: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent2: tool.Controller = controller2.parent;
                         if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction146]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction146]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction146])) {
@@ -1523,11 +1366,8 @@ class CustomGame extends Process {
                             var isPressed3: Bool;
                             if (!isPressed2) {
                                 var customStageWidth: Int = parent2.get_bindings().secondary[rtInputAction146];
-                                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || customStageWidth < 0) {
-                                    isPressed3 = false;
-                                } else {
-                                    isPressed3 = hxd.Key.isPressed(customStageWidth);
-                                }
+                                isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                    || customStageWidth < 0 ? false : hxd.Key.isPressed(customStageWidth);
                             } else {
                                 isPressed3 = true;
                             }
@@ -1551,8 +1391,8 @@ class CustomGame extends Process {
                         this.flash();
                     } else {
                         var controller3: tool.Controller.ControllerAccess = this.controller;
-                        var isPressed4: Bool;
                         var rtInputAction2640: Int = 21;
+                        var isPressed4: Bool;
                         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                             var parent3: tool.Controller = controller3.parent;
                             if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction2640]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction2640]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction2640])) {
@@ -1561,11 +1401,8 @@ class CustomGame extends Process {
                                 var isPressed6: Bool;
                                 if (!isPressed5) {
                                     var secondary: Int = parent3.get_bindings().secondary[rtInputAction2640];
-                                    if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                        isPressed6 = false;
-                                    } else {
-                                        isPressed6 = hxd.Key.isPressed(secondary);
-                                    }
+                                    isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                        || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                                 } else {
                                     isPressed6 = true;
                                 }
@@ -1582,12 +1419,9 @@ class CustomGame extends Process {
                             isPressed4 = false;
                         }
                         if (isPressed4) {
-                            var text: String;
-                            text = Lang.t._("Quel nom pour cette présélection personnalisée ?");
-                            var text2: String;
-                            text2 = Lang.t._("Laissez le champ vide pour réinitialiser le nom.");
-                            var ti: TextInput;
-                            ti = new TextInput(this, text, text2, this.cgData.customName, function(newName: String) {
+                            var text: String = Lang.t._("Quel nom pour cette présélection personnalisée ?");
+                            var text2: String = Lang.t._("Laissez le champ vide pour réinitialiser le nom.");
+                            var ti: TextInput = new TextInput(this, text, text2, this.cgData.customName, function(newName: String) {
                     this.cgData.customName = newName;
                     this.customPresetNameCache[(cast(slotCustom, Int) : Int) - 1] = newName;
                     this.cgData.save(slotCustom);
@@ -1793,8 +1627,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = bmp.pivot;
+                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
                     pivot2.centerFactorX = bmp.lib.defaultCenterX;
                     pivot2.centerFactorY = rpDefY;
                     pivot2.usingFactor = true;
@@ -2158,8 +1991,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = bmp.pivot;
+                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
                     pivot2.centerFactorX = bmp.lib.defaultCenterX;
                     pivot2.centerFactorY = rpDefY;
                     pivot2.usingFactor = true;
@@ -2221,8 +2053,7 @@ class CustomGame extends Process {
             var isDownDir: Bool = controller2.isDownDir(13);
             isPressedDir = isDownDir && !this.cd.has("moveLockH");
         } else {
-            var controller4: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir = controller4.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(13);
         }
         if (isPressedDir) {
             v = v + step;
@@ -2239,8 +2070,7 @@ class CustomGame extends Process {
             var isDownDir2: Bool = controller5.isDownDir(11);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLockH");
         } else {
-            var controller6: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir2 = controller6.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(11);
         }
         if (isPressedDir2) {
             v = v - step;
@@ -2360,8 +2190,7 @@ class CustomGame extends Process {
             if (!this.user.itemMeta.hasUnlockedItem(s) && this.cgData.itemIsLocked(s)) {
                 this.cgData.unlockItem(s);
             }
-            var iw: Pkg_ui_CustomGame_CGWidget;
-            iw = this.createItemWidget(s, wrapper);
+            var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(s, wrapper);
             items.push(iw);
         }
         wrapper.reflow();
@@ -2386,8 +2215,7 @@ class CustomGame extends Process {
         for (item in all) {
             var flag: Bool;
             if (item.group.toInt() == group) {
-                var list: Array<Data.Item_tags>;
-                list = ([] : Array<Data.Item_tags>);
+                var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
                 for (tag2 in item.tags.castArray()) {
                     if (tag2.tagId == Data.ItemTagKind.NotRealItem) {
                         list.push(tag2);
@@ -2412,8 +2240,7 @@ class CustomGame extends Process {
             if (!this.user.itemMeta.hasUnlockedItem(groupItem.id.toString()) && this.cgData.itemIsLocked(groupItem.id.toString())) {
                 this.cgData.unlockItem(groupItem.id.toString());
             }
-            var iw: Pkg_ui_CustomGame_CGWidget;
-            iw = this.createItemWidget(groupItem.id.toString(), wrapper);
+            var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(groupItem.id.toString(), wrapper);
             items.push(iw);
         }
         wrapper.reflow();
@@ -2450,10 +2277,8 @@ class CustomGame extends Process {
                 if (!this.user.itemMeta.hasUnlockedItem(s.id.toString()) && this.cgData.itemIsLocked(s.id.toString())) {
                     this.cgData.unlockItem(s.id.toString());
                 }
-                var iw: Pkg_ui_CustomGame_CGWidget;
-                iw = this.createItemWidget(s.id.toString(), wrapper);
-                var minWidth: Int;
-                minWidth = Std.int(this.get_pixelScale() * 24.0);
+                var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(s.id.toString(), wrapper);
+                var minWidth: Int = Std.int(this.get_pixelScale() * 24.0);
                 wrapper.getProperties(iw).minWidth = minWidth;
                 items.push(iw);
             }
@@ -2613,8 +2438,7 @@ class CustomGame extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rpDefY = bmp.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = bmp.pivot;
+                    var pivot2: libs.heaps.slib.SpritePivot = bmp.pivot;
                     pivot2.centerFactorX = bmp.lib.defaultCenterX;
                     pivot2.centerFactorY = rpDefY;
                     pivot2.usingFactor = true;
@@ -2676,8 +2500,6 @@ class CustomGame extends Process {
         var scaleX2: Int;
         var centerFactorX2: Bool;
         var hSprite2: Bool;
-        var visible: Bool;
-        var visible2: Bool;
         var indexOf2: Int;
         var indexOf3: Int;
         var n: Null<Int>;
@@ -2688,26 +2510,15 @@ class CustomGame extends Process {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller2.isPressed(20);
             var isPressedDir: Bool;
-            if (!isPressed) {
-                var controller3: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = controller3.isPressedDir(11);
-            } else {
-                isPressedDir = true;
-            }
-            var isPressedDir2: Bool;
-            if (!isPressedDir) {
-                var controller7: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = controller7.isPressedDir(13);
-            } else {
-                isPressedDir2 = true;
-            }
+            isPressedDir = isPressed || this.controller.isPressedDir(11);
+            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
             if (isPressedDir2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 var isPressedDir3: Bool = controller8.isPressedDir(11);
                 curNum = isPressedDir3 ? nums.length - 1 : 0;
                 this.waitingForSeed = !this.waitingForSeed;
-                visible = sel.set_visible(true);
-                visible2 = upArrow.set_visible(visible);
+                var visible: Bool = sel.set_visible(true);
+                var visible2: Bool = upArrow.set_visible(visible);
                 downArrow.set_visible(visible2);
                 indexOf2 = this.widgets.indexOf(cgw, null);
                 this.select(indexOf2);
@@ -2819,8 +2630,7 @@ class CustomGame extends Process {
     };
         downArrow.set_visible(upArrow.set_visible(sel.set_visible(this.waitingForSeed)));
         var isEnable2: (Void -> Bool) = () -> cgw.set_isEnable(!cgw.isEnable);
-        var isEnable3: (Void -> Void);
-        isEnable3 = isEnable2;
+        var isEnable3: (Void -> Void) = isEnable2;
         cgw.onValidate = isEnable3;
         return cgw;
     }
@@ -3077,30 +2887,22 @@ class CustomGame extends Process {
         if (this.mask.height < outerHeight2) {
             var curY: Float = this.mask.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y;
             if (!noScroll) {
-                var value: Float;
-                value = curY + this.widgets[this.curWidgetId].get_outerHeight();
+                var value: Float = curY + this.widgets[this.curWidgetId].get_outerHeight();
                 if (this.mask.height * 0.75 < value) {
-                    var mainFlow2: h2d.Flow;
-                    mainFlow2 = this.mainFlow;
-                    var value2: Float;
-                    value2 = this.mask.height - this.mainFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
-                    var value3: Float;
-                    value3 = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y + this.widgets[this.curWidgetId].get_outerHeight() - this.mask.height * 0.75);
+                    var mainFlow2: h2d.Flow = this.mainFlow;
+                    var value2: Float = this.mask.height - this.mainFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
+                    var value3: Float = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y + this.widgets[this.curWidgetId].get_outerHeight() - this.mask.height * 0.75);
                     mainFlow2.y = (value3 < value2 ? value2 : value3);
                 } else {
                     if (curY < this.mask.height * 0.25) {
-                        var mainFlow3: h2d.Flow;
-                        mainFlow3 = this.mainFlow;
-                        var value4: Float;
-                        value4 = Std.int(this.get_pixelScale() * 5.0);
-                        var value5: Float;
-                        value5 = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y - this.mask.height * 0.25);
+                        var mainFlow3: h2d.Flow = this.mainFlow;
+                        var value4: Float = Std.int(this.get_pixelScale() * 5.0);
+                        var value5: Float = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y - this.mask.height * 0.25);
                         mainFlow3.y = (value4 < value5 ? value4 : value5);
                     }
                 }
                 if (this.curWidgetId == 0) {
-                    var mainFlow4: h2d.Flow;
-                    mainFlow4 = this.mainFlow;
+                    var mainFlow4: h2d.Flow = this.mainFlow;
                     mainFlow4.y = 0.0;
                 }
             }
@@ -3317,54 +3119,43 @@ class CustomGame extends Process {
         if (this.controller != null && !this.waitingForSeed) {
             var isPressedDir: Bool;
             if (this.curWidgetId < this.widgets.length - 1) {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
+                var controller6: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir: Bool = controller6.isDownDir(12);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                isPressedDir = controller7.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(12);
             }
             if (isPressedDir) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId + 1);
-                var cd2: Cooldown;
-                cd2 = this.cd;
+                var cd2: Cooldown = this.cd;
                 var rtTimer911 = this.cd;
                 cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer911.baseFps, true, null);
-                var cd3: Cooldown;
-                cd3 = this.cd;
+                var cd3: Cooldown = this.cd;
                 cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curWidgetId > 0) {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
+                var controller8: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir2: Bool = controller8.isDownDir(10);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                var controller9: tool.Controller.ControllerAccess;
-                controller9 = this.controller;
-                isPressedDir2 = controller9.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(10);
             }
             if (isPressedDir2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId - 1);
-                var cd4: Cooldown;
-                cd4 = this.cd;
+                var cd4: Cooldown = this.cd;
                 var rtTimer1935 = this.cd;
                 cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1935.baseFps, true, null);
-                var cd5: Cooldown;
-                cd5 = this.cd;
+                var cd5: Cooldown = this.cd;
                 cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller10.isDownDir(12);
             var flag: Bool;
             if (!isDownDir3) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir4: Bool = controller2.isDownDir(10);
                 flag = !isDownDir4;
             } else {
@@ -3383,8 +3174,7 @@ class CustomGame extends Process {
                 }
                 this.widgets[this.curWidgetId].onValidate();
             } else {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
                 var isPressed2: Bool = controller3.isPressed(23);
                 if (isPressed2 && this.curPage != CGPage.CGMain) {
                     var enumIndex: Int;
@@ -3423,12 +3213,10 @@ class CustomGame extends Process {
                     this.curWidgetId = 0;
                     this.onResize();
                 } else {
-                    var controller4: tool.Controller.ControllerAccess;
-                    controller4 = this.controller;
+                    var controller4: tool.Controller.ControllerAccess = this.controller;
                     var isPressed3: Bool = controller4.isPressed(22);
                     if (isPressed3 && this.curPage != CGPage.CGMain) {
-                        var enumIndex2: Int;
-                        enumIndex2 = Type.enumIndex(this.curPage);
+                        var enumIndex2: Int = Type.enumIndex(this.curPage);
                         var cgBindings2: CGPage;
                         var n5: Int;
                         var cgPresets2: CGPage;
@@ -3463,18 +3251,15 @@ class CustomGame extends Process {
                         this.curWidgetId = 0;
                         this.onResize();
                     } else {
-                        var controller5: tool.Controller.ControllerAccess;
-                        controller5 = this.controller;
+                        var controller5: tool.Controller.ControllerAccess = this.controller;
                         var isPressed4: Bool = controller5.isPressed(16);
                         if (isPressed4) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                            var enumIndex3: Int;
-                            enumIndex3 = Type.enumIndex(this.curPage);
+                            var enumIndex3: Int = Type.enumIndex(this.curPage);
                             if (enumIndex3 == 0) {
                                 this.close(false);
                             } else {
-                                var cgMain: CGPage;
-                                cgMain = CGPage.CGMain;
+                                var cgMain: CGPage = CGPage.CGMain;
                                 this.curPage = cgMain;
                                 var curWidgetIdMain: Int = (cgMain == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.curWidgetId = curWidgetIdMain;

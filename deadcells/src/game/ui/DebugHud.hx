@@ -273,7 +273,6 @@ class DebugHud extends Pkg_libs_Process {
         if (logOutput == null) {
             return;
         }
-        var shouldResize: Bool;
         var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
         while (severity.hasNext()) {
             var severity: tool.log.Severity = severity.next();
@@ -284,7 +283,7 @@ class DebugHud extends Pkg_libs_Process {
             text.set_text('$severityShort : $count');
             if (count > 0) {
                 this.logsFlow.set_visible(true);
-                shouldResize = true;
+                var shouldResize: Bool = true;
             }
         }
     }

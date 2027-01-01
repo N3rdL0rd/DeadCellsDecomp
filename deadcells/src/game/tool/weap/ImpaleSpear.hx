@@ -19,26 +19,21 @@ class ImpaleSpear extends tool.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var value: Float = ownerDir * propsBump * 0.8;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -56,8 +51,7 @@ class ImpaleSpear extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -76,12 +70,10 @@ class ImpaleSpear extends tool.Weapon {
             var cx: Int = e.cx + this.owner.dir;
             var eCy: Int = e.cy;
             if (!(levelMap.hasColl(cx, eCy))) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
+                var levelMap: LevelMap = this.owner._level.map;
                 var cx: Int;
                 cx = e.cx + this.owner.dir;
-                var aboveECy: Int;
-                aboveECy = e.cy - 1;
+                var aboveECy: Int = e.cy - 1;
                 hasColl = levelMap.hasColl(cx, aboveECy);
             } else {
                 hasColl = true;
@@ -98,12 +90,10 @@ class ImpaleSpear extends tool.Weapon {
             var cx: Int = e.cx + this.owner.dir * 2;
             var eCy2: Int = e.cy;
             if (!(levelMap.hasColl(cx, eCy2))) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
+                var levelMap: LevelMap = this.owner._level.map;
                 var cx: Int;
                 cx = e.cx + this.owner.dir * 2;
-                var aboveECy: Int;
-                aboveECy = e.cy - 1;
+                var aboveECy: Int = e.cy - 1;
                 hasColl2 = levelMap.hasColl(cx, aboveECy);
             } else {
                 hasColl2 = true;
@@ -120,99 +110,73 @@ class ImpaleSpear extends tool.Weapon {
             var pf: Platform = e.get_pf();
             var noColl: Bool;
             if (this.owner.dir == -1) {
-                var lMap2: LevelMap;
-                lMap2 = pf.lMap;
-                var prevLeft: Int;
-                prevLeft = pf.left - 1;
-                var walkY2: Int;
-                walkY2 = pf.walkY;
+                var lMap2: LevelMap = pf.lMap;
+                var prevLeft: Int = pf.left - 1;
+                var walkY2: Int = pf.walkY;
                 if (!(lMap2.hasColl(prevLeft, walkY2))) {
-                    var lMap3: LevelMap;
-                    lMap3 = pf.lMap;
-                    var prevLeft: Int;
-                    prevLeft = pf.left - 1;
-                    var belowWalkY: Int;
-                    belowWalkY = pf.walkY + 1;
+                    var lMap3: LevelMap = pf.lMap;
+                    var prevLeft: Int = pf.left - 1;
+                    var belowWalkY: Int = pf.walkY + 1;
                     noColl = !(lMap3.hasColl(prevLeft, belowWalkY));
                 } else {
                     noColl = false;
                 }
             } else {
-                var lMap4: LevelMap;
-                lMap4 = pf.lMap;
-                var cx: Int;
-                cx = pf.left + pf.wid - 1 + 1;
-                var walkY3: Int;
-                walkY3 = pf.walkY;
+                var lMap4: LevelMap = pf.lMap;
+                var cx: Int = pf.left + pf.wid - 1 + 1;
+                var walkY3: Int = pf.walkY;
                 if (!(lMap4.hasColl(cx, walkY3))) {
-                    var lMap5: LevelMap;
-                    lMap5 = pf.lMap;
-                    var cx: Int;
-                    cx = pf.left + pf.wid - 1 + 1;
-                    var belowWalkY: Int;
-                    belowWalkY = pf.walkY + 1;
+                    var lMap5: LevelMap = pf.lMap;
+                    var cx: Int = pf.left + pf.wid - 1 + 1;
+                    var belowWalkY: Int = pf.walkY + 1;
                     noColl = !(lMap5.hasColl(cx, belowWalkY));
                 } else {
                     noColl = false;
                 }
             }
             if (noColl) {
-                var ownerDir: Int;
-                ownerDir = this.owner.dir;
+                var ownerDir: Int = this.owner.dir;
                 var absDiff: Float;
                 if (e.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var eCellX: Float;
-                    eCellX = e.cx + e.xr;
+                    var eCellX: Float = e.cx + e.xr;
                     var left: Int;
                     if (ownerDir == -1) {
                         left = e.get_pf().left;
                     } else {
-                        var pf2: Platform;
-                        pf2 = e.get_pf();
+                        var pf2: Platform = e.get_pf();
                         left = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = eCellX - left;
+                    var diff: Float = eCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                var propsLimit: Float;
-                propsLimit = cast(super.get_curSkillInf().props.limit, Float);
+                var propsLimit: Float = cast(super.get_curSkillInf().props.limit, Float);
                 if (propsLimit < absDiff) {
-                    var ownerDir2: Int;
-                    ownerDir2 = this.owner.dir;
+                    var ownerDir2: Int = this.owner.dir;
                     var absDiff: Float;
                     if (e.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var eCellX: Float;
-                        eCellX = e.cx + e.xr;
+                        var eCellX: Float = e.cx + e.xr;
                         var left2: Int;
                         if (ownerDir2 == -1) {
                             left2 = e.get_pf().left;
                         } else {
-                            var pf3: Platform;
-                            pf3 = e.get_pf();
+                            var pf3: Platform = e.get_pf();
                             left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = eCellX - left2;
+                        var diff: Float = eCellX - left2;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    var f: Float;
-                    f = (absDiff - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
-                    var ownerDir3: Int;
-                    ownerDir3 = this.owner.dir;
-                    var propsBump: Float;
-                    propsBump = cast(super.get_curSkillInf().props.bump, Float);
+                    var f: Float = (absDiff - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
+                    var ownerDir3: Int = this.owner.dir;
+                    var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
                     e.bump(ownerDir3 * propsBump * (f < 0.0 ? 0.0 : (f > 1.0 ? 1.0 : f)), 0.0, null);
                 }
             } else {
-                var ownerDir4: Int;
-                ownerDir4 = this.owner.dir;
-                var propsBump2: Float;
-                propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
+                var ownerDir4: Int = this.owner.dir;
+                var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
                 e.bump(ownerDir4 * propsBump2, 0.0, null);
             }
         }

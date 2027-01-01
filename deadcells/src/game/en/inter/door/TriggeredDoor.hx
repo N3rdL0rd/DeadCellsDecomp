@@ -118,10 +118,8 @@ class TriggeredDoor extends en.inter.Door {
             if (by.life > 0 && !by.destroyed) {
                 by.say(msg, null, null, null);
                 if (by.lastSay != null) {
-                    var byCd: tool.Cooldown;
-                    byCd = by.cd;
-                    var byCd2: tool.Cooldown;
-                    byCd2 = by.cd;
+                    var byCd: tool.Cooldown = by.cd;
+                    var byCd2: tool.Cooldown = by.cd;
                     byCd.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
@@ -146,10 +144,8 @@ class TriggeredDoor extends en.inter.Door {
                 if (by.life > 0 && !by.destroyed) {
                     by.say(msg, null, null, null);
                     if (by.lastSay != null) {
-                        var byCd3: tool.Cooldown;
-                        byCd3 = by.cd;
-                        var byCd4: tool.Cooldown;
-                        byCd4 = by.cd;
+                        var byCd3: tool.Cooldown = by.cd;
+                        var byCd4: tool.Cooldown = by.cd;
                         byCd3.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
                         by.lastSay.tf.set_textColor(16777215);
@@ -174,10 +170,8 @@ class TriggeredDoor extends en.inter.Door {
                     if (by.life > 0 && !by.destroyed) {
                         by.say(msg, null, null, null);
                         if (by.lastSay != null) {
-                            var byCd5: tool.Cooldown;
-                            byCd5 = by.cd;
-                            var byCd6: tool.Cooldown;
-                            byCd6 = by.cd;
+                            var byCd5: tool.Cooldown = by.cd;
+                            var byCd6: tool.Cooldown = by.cd;
                             byCd5.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
@@ -194,10 +188,8 @@ class TriggeredDoor extends en.inter.Door {
                     if (by.life > 0 && !by.destroyed) {
                         by.say(msg2, null, null, null);
                         if (by.lastSay != null) {
-                            var byCd7: tool.Cooldown;
-                            byCd7 = by.cd;
-                            var byCd8: tool.Cooldown;
-                            byCd8 = by.cd;
+                            var byCd7: tool.Cooldown = by.cd;
+                            var byCd8: tool.Cooldown = by.cd;
                             byCd7.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
@@ -215,8 +207,7 @@ class TriggeredDoor extends en.inter.Door {
             var dx: Float = by.cx + by.xr - (this.cx + this.xr);
             var byCenterY: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(dx * dx + byCenterY * byCenterY) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
-                var e: Pointer;
-                e = new Pointer(this, Lang.t._("Porte ouverte"), 12.0, 7308211);
+                var e: Pointer = new Pointer(this, Lang.t._("Porte ouverte"), 12.0, 7308211);
                 e.killOnReach = true;
             }
             super.openFast(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), null);

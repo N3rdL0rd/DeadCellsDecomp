@@ -212,16 +212,11 @@ class LightningRod extends Power {
         }
         var thicknessBolt: Float = eRadius + cast(itemData.props.width, Float) * 24.0;
         for (pt in points) {
-            var px: Float;
-            px = (pt.x + 0.5) * 24.0;
-            var py: Float;
-            py = (pt.y + 0.5) * 24.0;
-            var eX: Float;
-            eX = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var dist: Float;
-            dist = Math.sqrt((eX - px) * (eX - px) + (eCenterY - py) * (eCenterY - py));
+            var px: Float = (pt.x + 0.5) * 24.0;
+            var py: Float = (pt.y + 0.5) * 24.0;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var dist: Float = Math.sqrt((eX - px) * (eX - px) + (eCenterY - py) * (eCenterY - py));
             if (thicknessBolt >= dist) {
                 return true;
             }
@@ -312,7 +307,6 @@ class LightningRod extends Power {
             var flag: Bool;
             if (!(cast(range, Float) < dist)) {
                 var rod3: en.Rod = this.rod;
-                var tr0_var361_2: Bool;
                 var levelMap: level.LevelMap;
                 var levelMap2: level.LevelMap;
                 var levelMap3: level.LevelMap;
@@ -348,6 +342,7 @@ class LightningRod extends Power {
                 } else {
                     hasColl = false;
                 }
+                var tr0_var361_2: Bool;
                 if (hasColl) {
                     tr0_var361_2 = rod3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || rod3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
@@ -406,7 +401,8 @@ class LightningRod extends Power {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -459,7 +455,8 @@ class LightningRod extends Power {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -546,7 +543,8 @@ class LightningRod extends Power {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -610,7 +608,8 @@ class LightningRod extends Power {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -712,8 +711,7 @@ class LightningRod extends Power {
                             if (area.relativeTo == null) {
                                 rpHit0Var17 = area.x;
                             } else {
-                                var rpHit0Relativeto2: Entity;
-                                rpHit0Relativeto2 = area.relativeTo;
+                                var rpHit0Relativeto2: Entity = area.relativeTo;
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
@@ -722,8 +720,7 @@ class LightningRod extends Power {
                                 if (area.relativeTo == null) {
                                     rpHit0Var64 = area.x;
                                 } else {
-                                    var rpHit0Relativeto3: Entity;
-                                    rpHit0Relativeto3 = area.relativeTo;
+                                    var rpHit0Relativeto3: Entity = area.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -737,12 +734,10 @@ class LightningRod extends Power {
                                     rpHit0Var95 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto4: Entity;
-                                        rpHit0Relativeto4 = area.relativeTo;
+                                        var rpHit0Relativeto4: Entity = area.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto5: Entity;
-                                        rpHit0Relativeto5 = area.relativeTo;
+                                        var rpHit0Relativeto5: Entity = area.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area.y;
                                     }
                                 }
@@ -756,12 +751,10 @@ class LightningRod extends Power {
                                     rpHit0Var153 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto6: Entity;
-                                        rpHit0Relativeto6 = area.relativeTo;
+                                        var rpHit0Relativeto6: Entity = area.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto7: Entity;
-                                        rpHit0Relativeto7 = area.relativeTo;
+                                        var rpHit0Relativeto7: Entity = area.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area.y;
                                     }
                                 }
@@ -774,8 +767,7 @@ class LightningRod extends Power {
                             if (area.relativeTo == null) {
                                 rpHit0Var215 = area.x;
                             } else {
-                                var rpHit0Relativeto8: Entity;
-                                rpHit0Relativeto8 = area.relativeTo;
+                                var rpHit0Relativeto8: Entity = area.relativeTo;
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
@@ -784,8 +776,7 @@ class LightningRod extends Power {
                                 if (area.relativeTo == null) {
                                     rpHit0Var241 = area.x;
                                 } else {
-                                    var rpHit0Relativeto9: Entity;
-                                    rpHit0Relativeto9 = area.relativeTo;
+                                    var rpHit0Relativeto9: Entity = area.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
@@ -799,12 +790,10 @@ class LightningRod extends Power {
                                     rpHit0Var268 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto10: Entity;
-                                        rpHit0Relativeto10 = area.relativeTo;
+                                        var rpHit0Relativeto10: Entity = area.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto11: Entity;
-                                        rpHit0Relativeto11 = area.relativeTo;
+                                        var rpHit0Relativeto11: Entity = area.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area.y;
                                     }
                                 }
@@ -818,12 +807,10 @@ class LightningRod extends Power {
                                     rpHit0Var323 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto12: Entity;
-                                        rpHit0Relativeto12 = area.relativeTo;
+                                        var rpHit0Relativeto12: Entity = area.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto13: Entity;
-                                        rpHit0Relativeto13 = area.relativeTo;
+                                        var rpHit0Relativeto13: Entity = area.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area.y;
                                     }
                                 }
@@ -838,8 +825,7 @@ class LightningRod extends Power {
                             if (area.relativeTo == null) {
                                 rpHit0Var16 = area.x;
                             } else {
-                                var rpHit0Relativeto14: Entity;
-                                rpHit0Relativeto14 = area.relativeTo;
+                                var rpHit0Relativeto14: Entity = area.relativeTo;
                                 rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var396: Float;
@@ -847,27 +833,22 @@ class LightningRod extends Power {
                                 rpHit0Var396 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto15: Entity;
-                                    rpHit0Relativeto15 = area.relativeTo;
+                                    var rpHit0Relativeto15: Entity = area.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var rpHit0Relativeto16: Entity;
-                                    rpHit0Relativeto16 = area.relativeTo;
+                                    var rpHit0Relativeto16: Entity = area.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + area.y;
                                 }
                             }
-                            var rpHit0Var438: Float;
-                            rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                            var rpHit0Var448: Float;
-                            rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                            var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             flag3 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var rpHit0Var476: Float;
                             if (area.relativeTo == null) {
                                 rpHit0Var476 = area.x;
                             } else {
-                                var rpHit0Relativeto17: Entity;
-                                rpHit0Relativeto17 = area.relativeTo;
+                                var rpHit0Relativeto17: Entity = area.relativeTo;
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
@@ -876,8 +857,7 @@ class LightningRod extends Power {
                                 if (area.relativeTo == null) {
                                     rpHit0Var506 = area.x;
                                 } else {
-                                    var rpHit0Relativeto18: Entity;
-                                    rpHit0Relativeto18 = area.relativeTo;
+                                    var rpHit0Relativeto18: Entity = area.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area.widPx * 0.5 + e.radius * 0.75;
@@ -891,12 +871,10 @@ class LightningRod extends Power {
                                     rpHit0Var537 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto19: Entity;
-                                        rpHit0Relativeto19 = area.relativeTo;
+                                        var rpHit0Relativeto19: Entity = area.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto20: Entity;
-                                        rpHit0Relativeto20 = area.relativeTo;
+                                        var rpHit0Relativeto20: Entity = area.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area.y;
                                     }
                                 }
@@ -910,12 +888,10 @@ class LightningRod extends Power {
                                     rpHit0Var595 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto21: Entity;
-                                        rpHit0Relativeto21 = area.relativeTo;
+                                        var rpHit0Relativeto21: Entity = area.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto22: Entity;
-                                        rpHit0Relativeto22 = area.relativeTo;
+                                        var rpHit0Relativeto22: Entity = area.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area.y;
                                     }
                                 }
@@ -964,8 +940,7 @@ class LightningRod extends Power {
                     case TBool:
                         propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPower4: Array<Float>;
-                        propsPower4 = propsPower;
+                        var propsPower4: Array<Float> = propsPower;
                         if (propsPower4.length == 1) {
                             if (flag4 || Cdb.NO_RANDOM) {
                                 propsPower3 = propsPower4[0];
@@ -1034,27 +1009,8 @@ class LightningRod extends Power {
             var meta: Null<Int> = null;
             var visual: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (gen != null) {
-                flag5 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
-            } else {
-                if (loot != null) {
-                    flag5 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
-                } else {
-                    if (n != null) {
-                        flag5 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (meta != null) {
-                            flag5 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
-                        } else {
-                            if (visual != null) {
-                                flag5 = infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
-                            } else {
-                                flag5 = true;
-                            }
-                        }
-                    }
-                }
-            }
+            flag5 = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
         } else {
             flag5 = false;
         }
@@ -1172,7 +1128,8 @@ class LightningRod extends Power {
                                     tr1_var40 = false;
                                 } else {
                                     fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                    tr1_var40 = fastSpot != null
+                                        && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                                 }
                             } else {
                                 tr1_var40 = true;
@@ -1225,7 +1182,8 @@ class LightningRod extends Power {
                                         tr1_var45 = false;
                                     } else {
                                         fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                        tr1_var45 = fastSpot2 != null
+                                            && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                                     }
                                 } else {
                                     tr1_var45 = true;
@@ -1312,7 +1270,8 @@ class LightningRod extends Power {
                                                 tr1_var60 = false;
                                             } else {
                                                 fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                tr1_var60 = fastSpot3 != null
+                                                    && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                             }
                                         } else {
                                             tr1_var60 = true;
@@ -1376,7 +1335,8 @@ class LightningRod extends Power {
                                                 tr1_var581 = false;
                                             } else {
                                                 fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                tr1_var581 = fastSpot4 != null
+                                                    && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                             }
                                         } else {
                                             tr1_var581 = true;
@@ -1479,8 +1439,7 @@ class LightningRod extends Power {
                                     if (area.relativeTo == null) {
                                         rpHit1Var17 = area.x;
                                     } else {
-                                        var rpHit1Relativeto2: Entity;
-                                        rpHit1Relativeto2 = area.relativeTo;
+                                        var rpHit1Relativeto2: Entity = area.relativeTo;
                                         rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var rpHit1Var22: Bool;
@@ -1489,8 +1448,7 @@ class LightningRod extends Power {
                                         if (area.relativeTo == null) {
                                             rpHit1Var64 = area.x;
                                         } else {
-                                            var rpHit1Relativeto3: Entity;
-                                            rpHit1Relativeto3 = area.relativeTo;
+                                            var rpHit1Relativeto3: Entity = area.relativeTo;
                                             rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         rpHit1Var22 = rpHit1Var64 < (entity.cx + entity.xr) * 24.0 + entity.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1504,12 +1462,10 @@ class LightningRod extends Power {
                                             rpHit1Var95 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto4: Entity;
-                                                rpHit1Relativeto4 = area.relativeTo;
+                                                var rpHit1Relativeto4: Entity = area.relativeTo;
                                                 rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto5: Entity;
-                                                rpHit1Relativeto5 = area.relativeTo;
+                                                var rpHit1Relativeto5: Entity = area.relativeTo;
                                                 rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1523,12 +1479,10 @@ class LightningRod extends Power {
                                             rpHit1Var153 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto6: Entity;
-                                                rpHit1Relativeto6 = area.relativeTo;
+                                                var rpHit1Relativeto6: Entity = area.relativeTo;
                                                 rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto7: Entity;
-                                                rpHit1Relativeto7 = area.relativeTo;
+                                                var rpHit1Relativeto7: Entity = area.relativeTo;
                                                 rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1541,8 +1495,7 @@ class LightningRod extends Power {
                                     if (area.relativeTo == null) {
                                         rpHit1Var215 = area.x;
                                     } else {
-                                        var rpHit1Relativeto8: Entity;
-                                        rpHit1Relativeto8 = area.relativeTo;
+                                        var rpHit1Relativeto8: Entity = area.relativeTo;
                                         rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var rpHit1Var266: Bool;
@@ -1551,8 +1504,7 @@ class LightningRod extends Power {
                                         if (area.relativeTo == null) {
                                             rpHit1Var241 = area.x;
                                         } else {
-                                            var rpHit1Relativeto9: Entity;
-                                            rpHit1Relativeto9 = area.relativeTo;
+                                            var rpHit1Relativeto9: Entity = area.relativeTo;
                                             rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         rpHit1Var266 = rpHit1Var241 < (entity.cx + entity.xr) * 24.0 + entity.radius + area.widPx * 0.5;
@@ -1566,12 +1518,10 @@ class LightningRod extends Power {
                                             rpHit1Var268 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto10: Entity;
-                                                rpHit1Relativeto10 = area.relativeTo;
+                                                var rpHit1Relativeto10: Entity = area.relativeTo;
                                                 rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto11: Entity;
-                                                rpHit1Relativeto11 = area.relativeTo;
+                                                var rpHit1Relativeto11: Entity = area.relativeTo;
                                                 rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1585,12 +1535,10 @@ class LightningRod extends Power {
                                             rpHit1Var323 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto12: Entity;
-                                                rpHit1Relativeto12 = area.relativeTo;
+                                                var rpHit1Relativeto12: Entity = area.relativeTo;
                                                 rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto13: Entity;
-                                                rpHit1Relativeto13 = area.relativeTo;
+                                                var rpHit1Relativeto13: Entity = area.relativeTo;
                                                 rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1605,8 +1553,7 @@ class LightningRod extends Power {
                                     if (area.relativeTo == null) {
                                         rpHit1Var16 = area.x;
                                     } else {
-                                        var rpHit1Relativeto14: Entity;
-                                        rpHit1Relativeto14 = area.relativeTo;
+                                        var rpHit1Relativeto14: Entity = area.relativeTo;
                                         rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var rpHit1Var396: Float;
@@ -1614,27 +1561,22 @@ class LightningRod extends Power {
                                         rpHit1Var396 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto15: Entity;
-                                            rpHit1Relativeto15 = area.relativeTo;
+                                            var rpHit1Relativeto15: Entity = area.relativeTo;
                                             rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto16: Entity;
-                                            rpHit1Relativeto16 = area.relativeTo;
+                                            var rpHit1Relativeto16: Entity = area.relativeTo;
                                             rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var rpHit1Var438: Float;
-                                    rpHit1Var438 = (entity.cx + entity.xr) * 24.0;
-                                    var rpHit1Var448: Float;
-                                    rpHit1Var448 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                                    var rpHit1Var438: Float = (entity.cx + entity.xr) * 24.0;
+                                    var rpHit1Var448: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
                                     isBetween = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                                 } else {
                                     var rpHit1Var476: Float;
                                     if (area.relativeTo == null) {
                                         rpHit1Var476 = area.x;
                                     } else {
-                                        var rpHit1Relativeto17: Entity;
-                                        rpHit1Relativeto17 = area.relativeTo;
+                                        var rpHit1Relativeto17: Entity = area.relativeTo;
                                         rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var rpHit1Var534: Bool;
@@ -1643,8 +1585,7 @@ class LightningRod extends Power {
                                         if (area.relativeTo == null) {
                                             rpHit1Var506 = area.x;
                                         } else {
-                                            var rpHit1Relativeto18: Entity;
-                                            rpHit1Relativeto18 = area.relativeTo;
+                                            var rpHit1Relativeto18: Entity = area.relativeTo;
                                             rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         rpHit1Var534 = (entity.cx + entity.xr) * 24.0 < rpHit1Var506 + area.widPx * 0.5 + entity.radius * 0.75;
@@ -1658,12 +1599,10 @@ class LightningRod extends Power {
                                             rpHit1Var537 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto19: Entity;
-                                                rpHit1Relativeto19 = area.relativeTo;
+                                                var rpHit1Relativeto19: Entity = area.relativeTo;
                                                 rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto20: Entity;
-                                                rpHit1Relativeto20 = area.relativeTo;
+                                                var rpHit1Relativeto20: Entity = area.relativeTo;
                                                 rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1677,12 +1616,10 @@ class LightningRod extends Power {
                                             rpHit1Var595 = area.y;
                                         } else {
                                             if (area.relativeTo.affects[0].length > 0) {
-                                                var rpHit1Relativeto21: Entity;
-                                                rpHit1Relativeto21 = area.relativeTo;
+                                                var rpHit1Relativeto21: Entity = area.relativeTo;
                                                 rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var rpHit1Relativeto22: Entity;
-                                                rpHit1Relativeto22 = area.relativeTo;
+                                                var rpHit1Relativeto22: Entity = area.relativeTo;
                                                 rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1721,8 +1658,7 @@ class LightningRod extends Power {
                             case TBool:
                                 propsPower9 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsPower4: Array<Float>;
-                                propsPower4 = propsPower2;
+                                var propsPower4: Array<Float> = propsPower2;
                                 if (propsPower4.length == 1) {
                                     if (flag4 || Cdb.NO_RANDOM) {
                                         propsPower9 = propsPower4[0];
@@ -1838,8 +1774,7 @@ class LightningRod extends Power {
         var item: tool.InventItem;
         if (this.nextPow != null) {
             var nextPow: pow.LightningRod = this.nextPow;
-            var frames: Float;
-            frames = this.cd.getF("duration");
+            var frames: Float = this.cd.getF("duration");
             var value: Float = frames / this.cd.baseFps;
             if (this.item == null) {
                 itemData = null;

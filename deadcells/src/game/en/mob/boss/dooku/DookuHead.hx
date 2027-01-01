@@ -107,8 +107,7 @@ class DookuHead extends Entity {
                 this.lastHeadFx.y = (this.cy + this.yr) * 24.0;
                 this.lastHeadFx.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
             } else {
-                var newFx: String;
-                newFx = this.getFxSpr();
+                var newFx: String = this.getFxSpr();
                 if (newFx != "") {
                     this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, newFx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6, 1.2, null);
                     this.lastHeadFx.onKill = function(): Void { this.lastHeadFx = null; };

@@ -88,14 +88,10 @@ class BankMoneyCheckDoor extends en.inter.Door {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
             } else {
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var color: Int;
-                color = cast(Text.COLORS.get("GO"), Int);
-                var value: Null<Float>;
-                value = 0.025;
-                var value2: Null<Float>;
-                value2 = 0.05;
+                var fx2: Fx = this._level.fx;
+                var color: Int = cast(Text.COLORS.get("GO"), Int);
+                var value: Null<Float> = 0.025;
+                var value2: Null<Float> = 0.05;
                 if (value2 == null) {
                     value2 = 0.1;
                 }

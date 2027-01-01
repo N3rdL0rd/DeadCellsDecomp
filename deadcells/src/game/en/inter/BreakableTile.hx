@@ -342,8 +342,7 @@ class BreakableTile extends en.Interactive {
         }
         var decoCounter: Int = 0;
         while (decoCounter < this._level.lDisp.customDecos.length) {
-            var deco: en.LoreDeco;
-            deco = this._level.lDisp.customDecos[decoCounter];
+            var deco: en.LoreDeco = this._level.lDisp.customDecos[decoCounter];
             if (deco.cx == this.cx && deco.cy == this.cy) {
                 this._level.lDisp.customDecos.remove(deco);
                 deco.dispose();
@@ -445,41 +444,15 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(9, cx + 1, cy);
         }
         var lvlMap11: LevelMap = lvl.map;
-        var noColl3: Bool;
-        if (!(lvlMap11.hasColl(cx - 1, cy))) {
-            var lvlMap4: LevelMap = lvl.map;
-            noColl3 = !(lvlMap4.hasColl(cx, cy - 1));
-        } else {
-            noColl3 = false;
-        }
-        var flag6: Bool;
-        if (noColl3) {
-            var lvlMap12: LevelMap = lvl.map;
-            flag6 = !(lvlMap12.hasColl(cx, cy - 2));
-        } else {
-            flag6 = false;
-        }
-        if (flag6) {
+        var noColl3: Bool = !(lvlMap11.hasColl(cx - 1, cy)) && !(lvl.map.hasColl(cx, cy - 1));
+        if (noColl3 && !(lvl.map.hasColl(cx, cy - 2))) {
             lvl.map.addSpot(15, cx - 1, cy);
             lvl.map.addSpot(15, cx - 1, cy + 1);
             lvl.map.addSpot(15, cx - 1, cy + 2);
         }
         var lvlMap13: LevelMap = lvl.map;
-        var noColl4: Bool;
-        if (!(lvlMap13.hasColl(cx + 1, cy))) {
-            var lvlMap5: LevelMap = lvl.map;
-            noColl4 = !(lvlMap5.hasColl(cx, cy - 1));
-        } else {
-            noColl4 = false;
-        }
-        var flag8: Bool;
-        if (noColl4) {
-            var lvlMap14: LevelMap = lvl.map;
-            flag8 = !(lvlMap14.hasColl(cx, cy - 2));
-        } else {
-            flag8 = false;
-        }
-        if (flag8) {
+        var noColl4: Bool = !(lvlMap13.hasColl(cx + 1, cy)) && !(lvl.map.hasColl(cx, cy - 1));
+        if (noColl4 && !(lvl.map.hasColl(cx, cy - 2))) {
             lvl.map.addSpot(14, cx + 1, cy);
             lvl.map.addSpot(14, cx + 1, cy + 1);
             lvl.map.addSpot(14, cx + 1, cy + 2);
@@ -513,8 +486,7 @@ class BreakableTile extends en.Interactive {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
-                    var dx: Float;
-                    dx = h.cx - this.cx;
+                    var dx: Float = h.cx - this.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 2.0 && !this.cd.hasSetF("rollHit", this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                         this.destroyBreakableAbove(null);

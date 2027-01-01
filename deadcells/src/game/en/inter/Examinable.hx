@@ -97,10 +97,8 @@ class Examinable extends en.Interactive {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -129,21 +127,13 @@ class Examinable extends en.Interactive {
         } else {
             flag = false;
         }
-        var hasColl: Bool;
         if (flag && !this.cd.has("autoUse")) {
             var flag2: Bool = false;
             var n2: Null<Int> = null;
             var by2: Entity = by;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
-                hasColl = levelMap4.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            var hasColl: Bool;
+            hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && (by._level == null ? null : by._level.map).hasColl(this.cx, this.cy);
         if (hasColl) {
             if (!by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>))) {
                 return by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
@@ -192,16 +182,13 @@ class Examinable extends en.Interactive {
             var flag4: Bool;
             if (!flag3) {
                 var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
-                var n11: Int;
-                n11 = cast(n2, Int);
-                var cellIdx: Int;
-                cellIdx = byCx + byCenterCy * levelMap7.wid;
+                var n11: Int = cast(n2, Int);
+                var cellIdx: Int = byCx + byCenterCy * levelMap7.wid;
                 if (cellIdx >= levelMap7.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap7.fastSpots[cellIdx];
-                    if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot: SpotFlags = levelMap7.fastSpots[cellIdx];
+                    flag4 = fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0;
                 }
             } else {
                 flag4 = true;
@@ -241,16 +228,13 @@ class Examinable extends en.Interactive {
                 var flag7: Bool;
                 if (!flag6) {
                     var levelMap10: LevelMap = (by._level == null ? null : by._level.map);
-                    var n13: Int;
-                    n13 = cast(n2, Int);
-                    var cellIdx: Int;
-                    cellIdx = cx + centerCy * levelMap10.wid;
+                    var n13: Int = cast(n2, Int);
+                    var cellIdx: Int = cx + centerCy * levelMap10.wid;
                     if (cellIdx >= levelMap10.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap10.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag7 = true; } else { flag7 = false; }
+                        var fastSpot2: SpotFlags = levelMap10.fastSpots[cellIdx];
+                        flag7 = fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -274,12 +258,10 @@ class Examinable extends en.Interactive {
                 n10 = cx;
             }
             if (n9 < n7) {
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
-                var n20: Int;
-                n20 = n8;
+                var n20: Int = n8;
                 n8 = n10;
                 n10 = n20;
             }
@@ -327,17 +309,14 @@ class Examinable extends en.Interactive {
                     var flag10: Bool;
                     if (!flag9) {
                         var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n29: Int;
-                        n29 = cast(n2, Int);
+                        var n29: Int = cast(n2, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n26 + i * levelMap13.wid;
+                        var cellIdx: Int = n26 + i * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot3: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag10 = fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -346,8 +325,7 @@ class Examinable extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n25 - absDiff4;
+                    var diff: Int = n25 - absDiff4;
                     n25 = diff;
                     if (diff < 0) {
                         n26 += n27;
@@ -390,17 +368,14 @@ class Examinable extends en.Interactive {
                     var flag12: Bool;
                     if (!flag11) {
                         var levelMap16: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n33: Int;
-                        n33 = cast(n2, Int);
+                        var n33: Int = cast(n2, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n26 * levelMap16.wid;
+                        var cellIdx: Int = i2 + n26 * levelMap16.wid;
                         if (cellIdx >= levelMap16.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap16.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n33 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n33 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot4: SpotFlags = levelMap16.fastSpots[cellIdx];
+                            flag12 = fastSpot4 != null && (n33 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n33 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -409,8 +384,7 @@ class Examinable extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n25 - absDiff4;
+                    var diff: Int = n25 - absDiff4;
                     n25 = diff;
                     if (diff < 0) {
                         n26 += n27;
@@ -464,8 +438,7 @@ class Examinable extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n50 - absDiff3;
+                var diff: Int = n50 - absDiff3;
                 n50 = diff;
                 if (diff < 0) {
                     n51 += n52;
@@ -478,8 +451,7 @@ class Examinable extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n50 - absDiff3;
+                var diff: Int = n50 - absDiff3;
                 n50 = diff;
                 if (diff < 0) {
                     n51 += n52;
@@ -541,8 +513,7 @@ class Examinable extends en.Interactive {
         super.fixedUpdate();
         if (this.cd.has("autoUse")) {
             for (e in this._level.getEntities(en.Hero)) {
-                var level2: pr.Level;
-                level2 = this._level;
+                var level2: pr.Level = this._level;
                 var flag: Bool;
                 if (!this._level.game.hasCinematic()) {
                     var dist: Float;
@@ -553,46 +524,27 @@ class Examinable extends en.Interactive {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var cx3: Int;
-                            cx3 = this.cx;
-                            var cx2: Float;
-                            cx2 = this.cx;
-                            var xr2: Float;
-                            xr2 = this.xr;
-                            var value3: Float;
-                            value3 = cx2 + this.xr;
-                            var eCx: Int;
-                            eCx = e.cx;
-                            var eCx2: Float;
-                            eCx2 = e.cx;
-                            var eXr: Float;
-                            eXr = e.xr;
-                            var value4: Float;
-                            value4 = value3 - (eCx2 + e.xr);
-                            var cy2: Int;
-                            cy2 = this.cy;
-                            var cy3: Float;
-                            cy3 = this.cy;
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var value5: Float;
-                            value5 = cy3 + this.yr;
+                            var cx3: Int = this.cx;
+                            var cx2: Float = this.cx;
+                            var xr2: Float = this.xr;
+                            var value3: Float = cx2 + this.xr;
+                            var eCx: Int = e.cx;
+                            var eCx2: Float = e.cx;
+                            var eXr: Float = e.xr;
+                            var value4: Float = value3 - (eCx2 + e.xr);
+                            var cy2: Int = this.cy;
+                            var cy3: Float = this.cy;
+                            var yr2: Float = this.yr;
+                            var value5: Float = cy3 + this.yr;
                             var hei: Float;
                             hei = this.hei;
-                            var value6: Float;
-                            value6 = value5 - 0.020833333333333332 * this.hei;
-                            var eCy: Int;
-                            eCy = e.cy;
-                            var eCy2: Float;
-                            eCy2 = e.cy;
-                            var eYr: Float;
-                            eYr = e.yr;
-                            var value7: Float;
-                            value7 = eCy2 + e.yr;
-                            var eHei: Float;
-                            eHei = e.hei;
-                            var value8: Float;
-                            value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                            var value6: Float = value5 - 0.020833333333333332 * this.hei;
+                            var eCy: Int = e.cy;
+                            var eCy2: Float = e.cy;
+                            var eYr: Float = e.yr;
+                            var value7: Float = eCy2 + e.yr;
+                            var eHei: Float = e.hei;
+                            var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                             distSq = value4 * value4 + value8 * value8;
                         }
                         dist = Math.sqrt(distSq);
@@ -682,7 +634,8 @@ class Examinable extends en.Interactive {
                                     tr0Var45 = false;
                                 } else {
                                     var tr0Var46: SpotFlags = tr0Var251.fastSpots[tr0Var256];
-                                    if (tr0Var46 != null && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0) { tr0Var45 = true; } else { tr0Var45 = false; }
+                                    tr0Var45 = tr0Var46 != null
+                                        && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0;
                                 }
                             } else {
                                 tr0Var45 = true;
@@ -735,7 +688,8 @@ class Examinable extends en.Interactive {
                                         tr0Var50 = false;
                                     } else {
                                         var tr0Var368: SpotFlags = tr0Var358.fastSpots[tr0Var363];
-                                        if (tr0Var368 != null && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0) { tr0Var50 = true; } else { tr0Var50 = false; }
+                                        tr0Var50 = tr0Var368 != null
+                                            && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0;
                                     }
                                 } else {
                                     tr0Var50 = true;
@@ -810,7 +764,8 @@ class Examinable extends en.Interactive {
                                                 tr0Var65 = false;
                                             } else {
                                                 var tr0Var497: SpotFlags = tr0Var487.fastSpots[tr0Var492];
-                                                if (tr0Var497 != null && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0) { tr0Var65 = true; } else { tr0Var65 = false; }
+                                                tr0Var65 = tr0Var497 != null
+                                                    && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0;
                                             }
                                         } else {
                                             tr0Var65 = true;
@@ -861,7 +816,8 @@ class Examinable extends en.Interactive {
                                                 tr0Var617 = false;
                                             } else {
                                                 var tr0Var620: SpotFlags = tr0Var609.fastSpots[tr0Var614];
-                                                if (tr0Var620 != null && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0) { tr0Var617 = true; } else { tr0Var617 = false; }
+                                                tr0Var617 = tr0Var620 != null
+                                                    && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0;
                                             }
                                         } else {
                                             tr0Var617 = true;

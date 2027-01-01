@@ -63,10 +63,8 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
@@ -81,8 +79,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         if (this.cd.has("unlockedSomething") && !this._level.game.hasCinematic()) {
             var user: User = (this._level == null ? null : this._level.game.user);
             if (user.story.getNpcProgress(this.npcId) == 1) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("unlockedSomething");
                 new LeaveCollector(this._level.game.hero, this);
             }

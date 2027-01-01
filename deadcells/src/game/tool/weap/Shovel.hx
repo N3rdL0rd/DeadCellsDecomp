@@ -25,26 +25,21 @@ class Shovel extends tool.Weapon {
                 var owner2: en.Hero = this.owner;
                 var value: Float = 0.1 * this.owner.dir;
                 if (owner2.life > 0 && !owner2.destroyed) {
-                    var n: Int;
-                    n = (value > 0.0 ? 1 : -1);
-                    var value2: Float;
-                    value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                    var n: Int = (value > 0.0 ? 1 : -1);
+                    var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                     var absDiff: Float;
                     if (owner2.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner2.cx + owner2.xr;
+                        var ownerCellX: Float = owner2.cx + owner2.xr;
                         var left: Int;
                         if (n == -1) {
                             left = owner2.get_pf().left;
                         } else {
-                            var pf: Platform;
-                            pf = owner2.get_pf();
+                            var pf: Platform = owner2.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left;
+                        var diff: Float = ownerCellX - left;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value2 < absDiff) {
@@ -55,26 +50,21 @@ class Shovel extends tool.Weapon {
                 var owner3: en.Hero = this.owner;
                 var value6: Float = cast(super.get_curSkillInf().props.bump, Float) * 0.5 * this.owner.dir;
                 if (owner3.life > 0 && !owner3.destroyed) {
-                    var n2: Int;
-                    n2 = (value6 > 0.0 ? 1 : -1);
-                    var value7: Float;
-                    value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
+                    var n2: Int = (value6 > 0.0 ? 1 : -1);
+                    var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
                     if (owner3.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner3.cx + owner3.xr;
+                        var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
                             left2 = owner3.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = owner3.get_pf();
+                            var pf2: Platform = owner3.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left2;
+                        var diff: Float = ownerCellX - left2;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value7 < absDiff) {
@@ -85,26 +75,21 @@ class Shovel extends tool.Weapon {
                 var owner4: en.Hero = this.owner;
                 var value11: Float = 0.2 * this.owner.dir;
                 if (owner4.life > 0 && !owner4.destroyed) {
-                    var n3: Int;
-                    n3 = (value11 > 0.0 ? 1 : -1);
-                    var value12: Float;
-                    value12 = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
+                    var n3: Int = (value11 > 0.0 ? 1 : -1);
+                    var value12: Float = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
                     var absDiff: Float;
                     if (owner4.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner4.cx + owner4.xr;
+                        var ownerCellX: Float = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
                             left3 = owner4.get_pf().left;
                         } else {
-                            var pf3: Platform;
-                            pf3 = owner4.get_pf();
+                            var pf3: Platform = owner4.get_pf();
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left3;
+                        var diff: Float = ownerCellX - left3;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value12 < absDiff) {
@@ -122,8 +107,7 @@ class Shovel extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -140,8 +124,7 @@ class Shovel extends tool.Weapon {
             e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir * e.getDiminishingFactor(48, 1, 5, null), -0.1, null);
         } else {
             if (super.isLastCycle()) {
-                var f: Float;
-                f = e.getDiminishingFactor(48, 4, 20, null);
+                var f: Float = e.getDiminishingFactor(48, 4, 20, null);
                 e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir * f, -0.37, null);
                 e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(49, 4, 15, null));
                 this.owner._level.viewport.shakeS(1.0, 0.3, 0.6);

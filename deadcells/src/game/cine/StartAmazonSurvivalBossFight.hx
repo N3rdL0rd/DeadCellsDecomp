@@ -114,10 +114,8 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         if (servanteAlive) {
             for (e in bossDoors) {
-                var roomAt: Room;
-                roomAt = (e._level == null ? null : ((e._level == null ? null : e._level.map)).getRoomAt(e.cx, e.cy));
-                var servante14: en.mob.AmazonSurvival;
-                servante14 = this.servante;
+                var roomAt: Room = (e._level == null ? null : ((e._level == null ? null : e._level.map)).getRoomAt(e.cx, e.cy));
+                var servante14: en.mob.AmazonSurvival = this.servante;
                 if (roomAt == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
                     this.cm.__add(function(): Void {
         e.closeAndLock(function() {

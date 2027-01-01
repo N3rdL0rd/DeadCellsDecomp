@@ -23,15 +23,12 @@ class BloodShield extends tool.weap.BaseShield {
             if (owner4._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner4._team;
+                var team: tool.Team = owner4._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
-                var owner5: en.Hero;
-                owner5 = this.owner;
+                var e2: Entity = e.next();
+                var owner5: en.Hero = this.owner;
                 var dist: Float;
                 if (e2 == null) {
                     dist = 99999.0;
@@ -42,8 +39,7 @@ class BloodShield extends tool.weap.BaseShield {
                     } else {
                         var heiScale: Float = 0.020833333333333332;
                         var dx: Float = owner5.cx + owner5.xr - (e2.cx + e2.xr);
-                        var ownerCenterY: Float;
-                        ownerCenterY = owner5.cy + owner5.yr - heiScale * owner5.hei - (e2.cy + e2.yr - heiScale * e2.hei);
+                        var ownerCenterY: Float = owner5.cy + owner5.yr - heiScale * owner5.hei - (e2.cy + e2.yr - heiScale * e2.hei);
                         distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
                     dist = Math.sqrt(distSq);
@@ -58,8 +54,7 @@ class BloodShield extends tool.weap.BaseShield {
             }
         } else {
             if (sourceAtk != null && sourceAtk.source != null && Std.is(sourceAtk.source, en.Mob)) {
-                var e: en.Mob;
-                e = (cast sourceAtk.source : en.Mob);
+                var e: en.Mob = (cast sourceAtk.source : en.Mob);
                 if (this.item.hasAffix("BleedPoison")) {
                     e.addReceivedAffix("BleedPoison");
                 }

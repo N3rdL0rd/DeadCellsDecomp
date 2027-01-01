@@ -76,15 +76,10 @@ class Beheaded extends en.Hero {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var n2: Int;
-            var flag2: Bool;
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag) {
-                flag2 = this.affects[3].length > 0 && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5;
-            } else {
-                flag2 = false;
-            }
+            var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool = flag ? this.affects[3].length > 0
+                && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5 : false;
             if(flag2){var value2=this._level==null?null:this._level.map;    var arg0Cx2: Int = this.cx;    var arg0Cy: Int = this.cy;    return !(arg0Cx2 >= 0 && arg0Cx2 < value2.wid && arg0Cy >= 0 && arg0Cy < value2.hei && value2.collisions[arg0Cx2 + arg0Cy * value2.wid] & 64 != 0);}return false;
         });
         this.spr.get_anim().registerStateAnim("dash", 13, null, function(): Bool {
@@ -98,12 +93,11 @@ class Beheaded extends en.Hero {
             var n3: Int;
             var arg0Yr: Float;
             var groundYr: Float;
-            var flag3: Bool;
             var levelMap4: LevelMap;
             var n4: Int;
             var flag4: Bool;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
-                flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag4 = !flag3;
             } else {
                 flag4 = false;
@@ -140,9 +134,8 @@ class Beheaded extends en.Hero {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var n7: Int;
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag) {
                 if (this.affects[8].length > 0) {
                     return this.getHighestAffectDurationS(8) > 0.15;
@@ -161,11 +154,10 @@ class Beheaded extends en.Hero {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag5: Bool;
             if(flag||this.cd.has("forceRunAnim")){var dx=this.dx;flag5=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag5=false;
             if (flag5) {
@@ -186,7 +178,6 @@ class Beheaded extends en.Hero {
                     if(exists){
                         var controller2=this.controller;
                         var value3=Main.ME.options.invertPlayerMovements?-1:1;
-                        var flag6:Bool;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
                         var rpButton = 11;
                         var rpButton2 = 13;
@@ -207,6 +198,7 @@ class Beheaded extends en.Hero {
                             }
                             value4 = rpSum * value3;
                         }
+                        var flag6: Bool;
                         if (!(value4 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -255,13 +247,12 @@ class Beheaded extends en.Hero {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap9: LevelMap;
             var levelMap9: LevelMap;
             var n7: Int;
             var n12: Int;
             var n12: Int;
-            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             return flag && this._level.getEntities(en.Homunculus).length > 0;
         });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
@@ -351,19 +342,12 @@ class Beheaded extends en.Hero {
     }
 
     public override function hasWeaponEquipped(id: String): Bool {
-        var flag: Bool;
         var notFlyingSwordWeapon: tool.Weapon = this.weaponsManager.findInMain(tool.weap.NotFlyingSword);
         if (notFlyingSwordWeapon != null) {
             var notFlyingSword: tool.weap.NotFlyingSword = (cast notFlyingSwordWeapon : tool.weap.NotFlyingSword);
             if (notFlyingSword != null && notFlyingSword.swordPet != null) {
-                var item: tool.InventItem;
-                item = notFlyingSword.swordPet.getStoredWeaponItem();
-                if (item != null) {
-                    flag = item.getKindId() == id;
-                } else {
-                    flag = false;
-                }
-                if (flag) {
+                var item: tool.InventItem = notFlyingSword.swordPet.getStoredWeaponItem();
+                if (item != null && item.getKindId() == id) {
                     return true;
                 }
             }

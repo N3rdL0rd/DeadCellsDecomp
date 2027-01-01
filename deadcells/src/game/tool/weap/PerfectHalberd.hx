@@ -26,18 +26,15 @@ class PerfectHalberd extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -54,8 +51,7 @@ class PerfectHalberd extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -84,10 +80,8 @@ class PerfectHalberd extends tool.Weapon {
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         var propsPrct: Null<Float>;
-        var rand: libs.Rand;
-        rand = null;
-        var flag: Bool;
-        flag = false;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         var propsPrct3: Float;
         var typeof: Type.ValueType;
         var propsPrct4: String;

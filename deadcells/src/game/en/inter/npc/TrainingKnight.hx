@@ -218,8 +218,7 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd3: tool.Cooldown = this.cd;
                                     var cd4: tool.Cooldown = this.cd;
-                                    var frames: Float;
-                                    frames = this.cd.getF("keepSaying");
+                                    var frames: Float = this.cd.getF("keepSaying");
                                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
@@ -232,8 +231,7 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd5: tool.Cooldown = this.cd;
                                     var cd6: tool.Cooldown = this.cd;
-                                    var frames2: Float;
-                                    frames2 = this.cd.getF("keepSaying");
+                                    var frames2: Float = this.cd.getF("keepSaying");
                                     cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
@@ -246,8 +244,7 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd7: tool.Cooldown = this.cd;
                                     var cd8: tool.Cooldown = this.cd;
-                                    var frames3: Float;
-                                    frames3 = this.cd.getF("keepSaying");
+                                    var frames3: Float = this.cd.getF("keepSaying");
                                     cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
@@ -280,8 +277,7 @@ class TrainingKnight extends en.inter.Npc {
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var tooFar: Bool;
             if (dir != this.dir) {
-                var dx: Float;
-                dx = this._level.game.hero.cx - this.cx;
+                var dx: Float = this._level.game.hero.cx - this.cx;
                 tooFar = (dx < 0.0 ? -dx : dx) >= 2.0;
             } else {
                 tooFar = false;

@@ -161,12 +161,9 @@ class Chain {
         firstSegment.updateEndPosition();
         var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
         for (i in 1...nextLastSegmentIndex) {
-            var prevIndex: Int;
-            prevIndex = i - 1;
-            var segment: tool.Chain.ChainSegment;
-            segment = this.chainSegments[i];
-            var prevSegment: tool.Chain.ChainSegment;
-            prevSegment = this.chainSegments[prevIndex];
+            var prevIndex: Int = i - 1;
+            var segment: tool.Chain.ChainSegment = this.chainSegments[i];
+            var prevSegment: tool.Chain.ChainSegment = this.chainSegments[prevIndex];
             segment.attachTo(prevSegment.endX, prevSegment.endY);
             segment.angle = ang;
             segment.updateEndPosition();
@@ -222,15 +219,11 @@ class Chain {
         var lastSegmentIndex: Int = this.lastSegmentIndex;
         var segment: tool.Chain.ChainSegment;
         for (i in 0...lastSegmentIndex) {
-            var index: Int;
-            index = this.lastSegmentIndex - 1 - i;
-            var nextIndex: Int;
-            nextIndex = index + 1;
+            var index: Int = this.lastSegmentIndex - 1 - i;
+            var nextIndex: Int = index + 1;
             segment = this.chainSegments[index];
-            var nextSegment: tool.Chain.ChainSegment;
-            nextSegment = this.chainSegments[nextIndex];
-            var nextSegmentAttachY: Float;
-            nextSegmentAttachY = nextSegment.attachY;
+            var nextSegment: tool.Chain.ChainSegment = this.chainSegments[nextIndex];
+            var nextSegmentAttachY: Float = nextSegment.attachY;
             segment.follow(nextSegment.attachX, nextSegment.attachY);
             if (this.mode == tool.ChainMode.ForwardKinematic) {
                 segment.updatePhysics();
@@ -262,13 +255,10 @@ class Chain {
             firstSegment.updatePhysics();
             var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
             for (i in 1...nextLastSegmentIndex) {
-                var prevIndex: Int;
-                prevIndex = i - 1;
+                var prevIndex: Int = i - 1;
                 segment = this.chainSegments[i];
-                var prevSegment: tool.Chain.ChainSegment;
-                prevSegment = this.chainSegments[prevIndex];
-                var prevSegmentEndY: Float;
-                prevSegmentEndY = prevSegment.endY;
+                var prevSegment: tool.Chain.ChainSegment = this.chainSegments[prevIndex];
+                var prevSegmentEndY: Float = prevSegment.endY;
                 segment.attachTo(prevSegment.endX, prevSegment.endY);
                 segment.updateEndPosition();
                 segment.updatePhysics();

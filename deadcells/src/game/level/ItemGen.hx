@@ -41,7 +41,6 @@ class ItemGen {
     }
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
-        var flag: Bool;
         var ok: Bool = true;
         i.affixes = ([] : Array<String>);
         if (i.hasTag("NoAffix")) {
@@ -90,6 +89,7 @@ class ItemGen {
         }
         var miscAffixes: Int = i.getMiscAffixCount();
         var reqAff: Int = miscAffixes;
+        var flag: Bool;
         if (i.canReceiveAffix("DefensiveItem")) {
             var rseed: Rand = this.rseed;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;

@@ -26,18 +26,15 @@ class Starfury extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -55,8 +52,7 @@ class Starfury extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -90,12 +86,10 @@ class Starfury extends tool.Weapon {
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.addTag(2);
-            var n: Int;
-            n = 1;
+            var n: Int = 1;
             if (this.item.hasAffix("DoubleBullets")) {
                 n++;
-                var atkBaseDmg: Dynamic;
-                atkBaseDmg = atk.baseDmg;
+                var atkBaseDmg: Dynamic = atk.baseDmg;
                 var atkBaseDmg2: Float;
                 var rangeRng: libs.Rand = null;
                 var rangeDeterministic: Bool = false;
@@ -123,12 +117,10 @@ class Starfury extends tool.Weapon {
                                     atkBaseDmg2 = cast(Std.parseInt("0x" + atkBaseDmg3.substr(1, 999)), Int);
                                 }
                             } else {
-                                var atkBaseDmg4: Array<Float>;
-                                atkBaseDmg4 = atkBaseDmg;
+                                var atkBaseDmg4: Array<Float> = atkBaseDmg;
                                 if (atkBaseDmg4.length == 1) {
                                     if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                        var atkBaseDmg5: Float;
-                                        atkBaseDmg5 = atkBaseDmg4[0];
+                                        var atkBaseDmg5: Float = atkBaseDmg4[0];
                                         var value: Float;
                                         if (rangeRng == null) {
                                             value = 0.9 + Math.random() * 0.20000000000000007;
@@ -138,8 +130,7 @@ class Starfury extends tool.Weapon {
                                             rangeRng.seed = seed;
                                             value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value2: Float;
-                                        value2 = atkBaseDmg5 * value;
+                                        var value2: Float = atkBaseDmg5 * value;
                                         var value3: Float;
                                         if (Type.typeof(atkBaseDmg4[0]) == Type.ValueType.TInt) {
                                             value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
@@ -155,15 +146,12 @@ class Starfury extends tool.Weapon {
                                         atkBaseDmg2 = (atkBaseDmg4[0] + atkBaseDmg4[1]) * 0.5;
                                     } else {
                                         if (rangeRng == null) {
-                                            var atkBaseDmg6: Float;
-                                            atkBaseDmg6 = atkBaseDmg4[0];
+                                            var atkBaseDmg6: Float = atkBaseDmg4[0];
                                             var rangeUpper: Float = atkBaseDmg4[1];
                                             atkBaseDmg2 = atkBaseDmg6 + Math.random() * (rangeUpper - atkBaseDmg6);
                                         } else {
-                                            var atkBaseDmg7: Float;
-                                            atkBaseDmg7 = atkBaseDmg4[0];
-                                            var seed2: Float;
-                                            seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                            var atkBaseDmg7: Float = atkBaseDmg4[0];
+                                            var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                             rangeRng.seed = seed2;
                                             atkBaseDmg2 = atkBaseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (atkBaseDmg4[1] - atkBaseDmg7);
                                         }
@@ -176,68 +164,45 @@ class Starfury extends tool.Weapon {
                 }
                 atk.overrideBaseDamage(atkBaseDmg2 * 0.6);
             }
-            var i: Int;
-            i = 0;
+            var i: Int = 0;
             while (i < n) {
                 i++;
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var propsSpeed: Null<Float>;
-                propsSpeed = this.itemInf.props.speed;
-                var itemInfProps: Data.Item_props;
-                itemInfProps = this.itemInf.props;
+                var owner2: en.Hero = this.owner;
+                var propsSpeed: Null<Float> = this.itemInf.props.speed;
+                var itemInfProps: Data.Item_props = this.itemInf.props;
                 var distance: Null<Float>;
                 distance = itemInfProps.distance;
-                var b: en.bu.ShootingStar;
-                b = new en.bu.ShootingStar(owner2, atk, e, propsSpeed, itemInfProps.distance);
+                var b: en.bu.ShootingStar = new en.bu.ShootingStar(owner2, atk, e, propsSpeed, itemInfProps.distance);
                 b.init();
                 b.shootFromWeapon(this);
-                var itemInfProps2: Data.Item_props;
-                itemInfProps2 = this.itemInf.props;
+                var itemInfProps2: Data.Item_props = this.itemInf.props;
                 var offsetX2: Null<Float>;
                 var offsetX: Float;
                 offsetX2 = itemInfProps2.offsetX;
                 offsetX = cast(itemInfProps2.offsetX, Float) * 24.0;
-                var rand: Float;
-                rand = Math.random() * (offsetX - -offsetX);
-                var rndOffsetX: Float;
-                rndOffsetX = -offsetX + rand;
-                var itemInfProps3: Data.Item_props;
-                itemInfProps3 = this.itemInf.props;
+                var rand: Float = Math.random() * (offsetX - -offsetX);
+                var rndOffsetX: Float = -offsetX + rand;
+                var itemInfProps3: Data.Item_props = this.itemInf.props;
                 var offsetY2: Null<Float>;
                 var offsetY: Float;
                 offsetY2 = itemInfProps3.offsetY;
                 offsetY = cast(itemInfProps3.offsetY, Float) * 24.0;
-                var rand2: Float;
-                rand2 = Math.random() * (offsetY - -offsetY);
-                var rndOffsetY: Float;
-                rndOffsetY = -offsetY + rand2;
-                var itemInfProps4: Data.Item_props;
-                itemInfProps4 = this.itemInf.props;
+                var rand2: Float = Math.random() * (offsetY - -offsetY);
+                var rndOffsetY: Float = -offsetY + rand2;
+                var itemInfProps4: Data.Item_props = this.itemInf.props;
                 var height: Null<Float>;
                 height = itemInfProps4.height;
-                var hei: Float;
-                hei = cast(itemInfProps4.height, Float) * 24.0;
-                var owner4: en.Hero;
-                owner4 = this.owner;
-                var cx2: Int;
-                cx2 = owner4.cx;
-                var cx3: Float;
-                cx3 = owner4.cx;
-                var xr2: Float;
-                xr2 = owner4.xr;
-                var x: Float;
-                x = (cx3 + owner4.xr) * 24.0 + rndOffsetX;
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var cy2: Int;
-                cy2 = owner3.cy;
-                var cy3: Float;
-                cy3 = owner3.cy;
-                var yr2: Float;
-                yr2 = owner3.yr;
-                var y: Float;
-                y = (cy3 + owner3.yr) * 24.0 - hei - rndOffsetY;
+                var hei: Float = cast(itemInfProps4.height, Float) * 24.0;
+                var owner4: en.Hero = this.owner;
+                var cx2: Int = owner4.cx;
+                var cx3: Float = owner4.cx;
+                var xr2: Float = owner4.xr;
+                var x: Float = (cx3 + owner4.xr) * 24.0 + rndOffsetX;
+                var owner3: en.Hero = this.owner;
+                var cy2: Int = owner3.cy;
+                var cy3: Float = owner3.cy;
+                var yr2: Float = owner3.yr;
+                var y: Float = (cy3 + owner3.yr) * 24.0 - hei - rndOffsetY;
                 b.initOrigin(x, y);
             }
         }
@@ -288,11 +253,8 @@ class Starfury extends tool.Weapon {
                     var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx3: Int = e.cx;
                     var eCy3: Int = e.cy;
-                    if (eCx3 >= 0 && eCx3 < levelMap.wid && eCy3 >= 0 && eCy3 < levelMap.hei) {
-                        flag3 = levelMap.collisions[eCx3 + eCy3 * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag3 = true;
-                    }
+                    flag3 = !(eCx3 >= 0 && eCx3 < levelMap.wid && eCy3 >= 0 && eCy3 < levelMap.hei)
+                        || levelMap.collisions[eCx3 + eCy3 * levelMap.wid] & 1 != 0;
                 }
                 var flag4: Bool;
                 if (flag3) {
@@ -349,7 +311,7 @@ class Starfury extends tool.Weapon {
                                 flag6 = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag6 = true; } else { flag6 = false; }
+                                flag6 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                             }
                         } else {
                             flag6 = true;
@@ -391,7 +353,7 @@ class Starfury extends tool.Weapon {
                                     flag9 = false;
                                 } else {
                                     var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag9 = true; } else { flag9 = false; }
+                                    flag9 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -467,7 +429,8 @@ class Starfury extends tool.Weapon {
                                             flag13 = false;
                                         } else {
                                             var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag13 = true; } else { flag13 = false; }
+                                            flag13 = fastSpot3 != null
+                                                && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -520,7 +483,8 @@ class Starfury extends tool.Weapon {
                                             flag15 = false;
                                         } else {
                                             var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag15 = true; } else { flag15 = false; }
+                                            flag15 = fastSpot4 != null
+                                                && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0;
                                         }
                                     } else {
                                         flag15 = true;

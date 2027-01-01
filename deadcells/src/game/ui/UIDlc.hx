@@ -88,8 +88,6 @@ class UIDlc extends Process {
         this.inter = new h2d.Interactive(0.0, 0.0, this.mask, null);
         this.inter.propagateEvents = true;
         this.inter.onWheel = function(e: hxd.Event) {
-        var flag: Bool;
-        var flag2: Bool;
         var arg0FMenu: h2d.Flow;
         var x: Float;
         var arg0FMenu2: h2d.Flow;
@@ -102,6 +100,7 @@ class UIDlc extends Process {
         var n: Int;
 
         var fn: ((Float) -> Void);
+        var flag: Bool;
         if (this.controller != null) {
             var arg0Controller: tool.Controller.ControllerAccess = this.controller;
             flag = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -111,12 +110,8 @@ class UIDlc extends Process {
         if (flag) {
             return;
         }
-        if (!(e.wheelDelta > 0.0 && this.fMenu.x > -this.fMenu.get_outerWidth() + this.mask.width - Std.int(this.get_pixelScale() * 10.0))) {
-            flag2 = e.wheelDelta < 1.0 && this.fMenu.x < Std.int(this.get_pixelScale() * 10.0);
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (e.wheelDelta > 0.0 && this.fMenu.x > -this.fMenu.get_outerWidth() + this.mask.width - Std.int(this.get_pixelScale() * 10.0)
+            || e.wheelDelta < 1.0 && this.fMenu.x < Std.int(this.get_pixelScale() * 10.0)) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerX: Float = this.boxScroller.x;
             var arg0BoxScroller: UIBox = this.boxScroller;
@@ -205,31 +200,21 @@ class UIDlc extends Process {
                 newX = -this.fMenu.get_outerWidth() + this.mask.width - Std.int(this.get_pixelScale() * 10.0);
             }
             if (instant) {
-                var fMenu2: h2d.Flow;
-                fMenu2 = this.fMenu;
+                var fMenu2: h2d.Flow = this.fMenu;
                 fMenu2.x = newX;
                 var sliderScroller: HSprite;
                 sliderScroller = this.sliderScroller;
-                var boxScrollerX: Float;
-                boxScrollerX = this.boxScroller.x;
-                var boxScroller2: UIBox;
-                boxScroller2 = this.boxScroller;
-                var n: Int;
-                n = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
-                var value3: Float;
-                value3 = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
+                var boxScrollerX: Float = this.boxScroller.x;
+                var boxScroller2: UIBox = this.boxScroller;
+                var n: Int = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
+                var value3: Float = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
                 sliderScroller.x = boxScrollerX + n * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             } else {
-                var tw2: Tweenie;
-                tw2 = this.tw;
-                var boxScrollerX2: Float;
-                boxScrollerX2 = this.boxScroller.x;
-                var boxScroller3: UIBox;
-                boxScroller3 = this.boxScroller;
-                var n2: Int;
-                n2 = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
-                var value4: Float;
-                value4 = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
+                var tw2: Tweenie = this.tw;
+                var boxScrollerX2: Float = this.boxScroller.x;
+                var boxScroller3: UIBox = this.boxScroller;
+                var n2: Int = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
+                var value4: Float = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
                 var v02: Null<Float>;
                 layoutKey = "ts_speedCursor";
                 v02 = Data.gui.byId.get(layoutKey).v0;
@@ -238,8 +223,7 @@ class UIDlc extends Process {
                 }
 
                 tw2.createS(this.sliderScroller.x, boxScrollerX2 + n2 * (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)), TType.TEaseOut, cast(v02, Float));
-                var tw3: Tweenie;
-                tw3 = this.tw;
+                var tw3: Tweenie = this.tw;
                 var v03: Null<Float>;
                 layoutKey = "ts_speedCursor";
                 v03 = Data.gui.byId.get(layoutKey).v0;
@@ -363,8 +347,7 @@ class UIDlc extends Process {
             var isDownDir: Bool = controller4.isDownDir(13);
             isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
-            var controller5: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir = controller5.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(13);
         }
         if (isPressedDir) {
             this.select(this.curDLCId + 1);
@@ -379,8 +362,7 @@ class UIDlc extends Process {
             var isDownDir2: Bool = controller6.isDownDir(11);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
-            var controller7: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir2 = controller7.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(11);
         }
         if (isPressedDir2) {
             this.select(this.curDLCId - 1);
@@ -409,10 +391,8 @@ class UIDlc extends Process {
             var dlcId: tool.DLCId = this.dlcs[this.curDLCId].dlcId;
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n: Int;
-                n = 1;
+                var installMask: Int = 0;
+                var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n;
@@ -521,8 +501,7 @@ class DLCWindow extends h2d.Layers {
                     inter.onClick = function(event: hxd.Event): Void {
                     };
                 } else {
-                    var getCdObject2: CdInst;
-                    getCdObject2 = screenCd._getCdObject(installMask);
+                    var getCdObject2: CdInst = screenCd._getCdObject(installMask);
                     if (getCdObject2 == null) {
                         throw 'cannot bind onComplete($installMask): cooldown $installMask isn\'t running';
                     }

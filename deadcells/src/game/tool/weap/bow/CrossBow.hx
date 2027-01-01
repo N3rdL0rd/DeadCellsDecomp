@@ -154,8 +154,7 @@ class CrossBow extends tool.weap.BaseBow {
                             initialDmg = cast(Std.parseInt("0x" + ((power == null ? null : Std.string(power))).substr(1, 999)), Int);
                         }
                     } else {
-                        var power3: Array<Float>;
-                        power3 = power;
+                        var power3: Array<Float> = power;
                         if (power3.length == 1) {
                             if (flag || Cdb.NO_RANDOM) {
                                 initialDmg = power3[0];
@@ -167,8 +166,7 @@ class CrossBow extends tool.weap.BaseBow {
                                 } else {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
-                                var value2: Float;
-                                value2 = base * value;
+                                var value2: Float = base * value;
                                 initialDmg = ((Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
                             }
                         } else {
@@ -176,13 +174,11 @@ class CrossBow extends tool.weap.BaseBow {
                                 initialDmg = (power3[0] + power3[1]) * 0.5;
                             } else {
                                 if (rand == null) {
-                                    var power4: Float;
-                                    power4 = power3[0];
+                                    var power4: Float = power3[0];
                                     var power5: Float = power3[1];
                                     initialDmg = power4 + Math.random() * (power5 - power4);
                                 } else {
-                                    var power6: Float;
-                                    power6 = power3[0];
+                                    var power6: Float = power3[0];
                                     initialDmg = power6 + rand.rand() * (power3[1] - power6);
                                 }
                             }
@@ -262,7 +258,6 @@ class CrossBowOffHand extends tool.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var hasSetF: Bool;
         super.onExecute();
         var crossBowWeapon: tool.Weapon = null;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -273,6 +268,7 @@ class CrossBowOffHand extends tool.Weapon {
         }
         if (crossBowWeapon != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
+            var hasSetF: Bool;
             hasSetF = ownerCd.hasSetF("crossBowCrit", 99999.0 * this.owner.cd.baseFps, false);
             if (!hasSetF) {
                 crossBowWeapon.setCritFeedback(null);

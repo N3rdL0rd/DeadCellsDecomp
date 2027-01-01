@@ -118,9 +118,7 @@ class AnathemaProjectile extends Entity {
                         flag = false;
                     } else {
                         var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                        var flag3: Bool;
-                        if (fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0) { flag3 = true; } else { flag3 = false; }
-                        flag = flag3;
+                        flag = fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0;
                     }
                 } else {
                     flag = false;
@@ -169,9 +167,7 @@ class AnathemaProjectile extends Entity {
                             flag5 = false;
                         } else {
                             var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
-                            var flag7: Bool;
-                            if (fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0) { flag7 = true; } else { flag7 = false; }
-                            flag5 = flag7;
+                            flag5 = fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0;
                         }
                     } else {
                         flag5 = false;
@@ -257,9 +253,7 @@ class AnathemaProjectile extends Entity {
                                     flag11 = false;
                                 } else {
                                     var fastSpot3: SpotFlags = levelMap12.fastSpots[cellIdx];
-                                    var flag13: Bool;
-                                    if (fastSpot3 != null && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0) { flag13 = true; } else { flag13 = false; }
-                                    flag11 = flag13;
+                                    flag11 = fastSpot3 != null && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0;
                                 }
                             } else {
                                 flag11 = false;
@@ -319,9 +313,7 @@ class AnathemaProjectile extends Entity {
                                     flag14 = false;
                                 } else {
                                     var fastSpot4: SpotFlags = levelMap16.fastSpots[cellIdx];
-                                    var flag16: Bool;
-                                    if (fastSpot4 != null && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0) { flag16 = true; } else { flag16 = false; }
-                                    flag14 = flag16;
+                                    flag14 = fastSpot4 != null && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0;
                                 }
                             } else {
                                 flag14 = false;
@@ -395,9 +387,7 @@ class AnathemaProjectile extends Entity {
                                 flag = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                var flag3: Bool;
-                                if (fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0) { flag3 = true; } else { flag3 = false; }
-                                flag = flag3;
+                                flag = fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0;
                             }
                         } else {
                             flag = false;
@@ -446,9 +436,7 @@ class AnathemaProjectile extends Entity {
                                     flag5 = false;
                                 } else {
                                     var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
-                                    var flag7: Bool;
-                                    if (fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0) { flag7 = true; } else { flag7 = false; }
-                                    flag5 = flag7;
+                                    flag5 = fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0;
                                 }
                             } else {
                                 flag5 = false;
@@ -534,9 +522,8 @@ class AnathemaProjectile extends Entity {
                                             flag11 = false;
                                         } else {
                                             var fastSpot3: SpotFlags = levelMap12.fastSpots[cellIdx];
-                                            var flag13: Bool;
-                                            if (fastSpot3 != null && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0) { flag13 = true; } else { flag13 = false; }
-                                            flag11 = flag13;
+                                            flag11 = fastSpot3 != null
+                                                && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0;
                                         }
                                     } else {
                                         flag11 = false;
@@ -596,9 +583,8 @@ class AnathemaProjectile extends Entity {
                                             flag14 = false;
                                         } else {
                                             var fastSpot4: SpotFlags = levelMap16.fastSpots[cellIdx];
-                                            var flag16: Bool;
-                                            if (fastSpot4 != null && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0) { flag16 = true; } else { flag16 = false; }
-                                            flag14 = flag16;
+                                            flag14 = fastSpot4 != null
+                                                && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0;
                                         }
                                     } else {
                                         flag14 = false;
@@ -669,7 +655,6 @@ class AnathemaProjectile extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -705,6 +690,7 @@ class AnathemaProjectile extends Entity {
         var n10: Int;
         var n11: Int;
         super.onTouch(e);
+        var flag: Bool;
         if (this.canTouch) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -780,7 +766,7 @@ class AnathemaProjectile extends Entity {
                             flag7 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag7 = true; } else { flag7 = false; }
+                            flag7 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag7 = true;
@@ -833,7 +819,8 @@ class AnathemaProjectile extends Entity {
                                 flag3 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag3 = true; } else { flag3 = false; }
+                                flag3 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag3 = true;
@@ -920,7 +907,8 @@ class AnathemaProjectile extends Entity {
                                         flag12 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -984,7 +972,8 @@ class AnathemaProjectile extends Entity {
                                         flag14 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -1181,8 +1170,7 @@ class AnathemaProjectile extends Entity {
             var spr3: HSprite = this.spr;
             spr3.scaleX = 1.0;
             if (this.dir > 0) {
-                var spr4: HSprite;
-                spr4 = this.spr;
+                var spr4: HSprite = this.spr;
                 spr4.scaleY = -1.0;
             }
         }

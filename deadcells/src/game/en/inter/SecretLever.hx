@@ -119,15 +119,13 @@ class SecretLever extends en.Interactive {
         if (!this.isUsed) {
             var flag: Bool;
             if (this._level.game.hero != null) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 flag = false;
             }
             if (flag) {
-                var heroCd: tool.Cooldown;
-                heroCd = this._level.game.hero.cd;
+                var heroCd: tool.Cooldown = this._level.game.hero.cd;
                 heroCd.unset("sawSecretRecently");
             }
             new SecretExitOpening(by, this, this.portal);
@@ -178,15 +176,12 @@ class SecretLever extends en.Interactive {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (max * max >= distSq) {
-                    var int2: Float;
-                    int2 = this.int;
+                    var int2: Float = this.int;
                     var dist: Float;
                     if (e == null) {
                         dist = 99999.0;
@@ -195,16 +190,13 @@ class SecretLever extends en.Interactive {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (e.cx + e.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value11: Float;
-                    value11 = 1.0 - dist / max;
+                    var value11: Float = 1.0 - dist / max;
                     var int: Float = (value11 < int2 ? int2 : value11);
                     this.int = int;
                 }
@@ -222,15 +214,13 @@ class SecretLever extends en.Interactive {
             this.rune.colorize(color);
             var flag: Bool;
             if (this._level.game.hero != null) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 flag = false;
             }
             if (flag && this.int >= 0.1) {
-                var heroCd: tool.Cooldown;
-                heroCd = this._level.game.hero.cd;
+                var heroCd: tool.Cooldown = this._level.game.hero.cd;
                 heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             if (this.outlineShader != null) {
@@ -250,10 +240,8 @@ class SecretLever extends en.Interactive {
                 if (gameHero2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

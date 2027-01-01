@@ -18,8 +18,7 @@ class RingBuffer {
 
     public function incrementStart(): Void {
         this.indexStart++;
-        var flag: Bool = (this.indexStart : UInt) >= (this.size : UInt);
-        if (flag) {
+        if ((this.indexStart : UInt) >= (this.size : UInt)) {
             this.indexStart = 0;
         }
         this.curIndex = this.indexStart;
@@ -27,23 +26,20 @@ class RingBuffer {
 
     public function incrementEnd(): Void {
         this.indexEnd++;
-        var flag: Bool = (this.indexEnd : UInt) >= (this.size : UInt);
-        if (flag) {
+        if ((this.indexEnd : UInt) >= (this.size : UInt)) {
             this.indexEnd = 0;
         }
     }
 
     public function incrementCurIndex(): Void {
         this.curIndex++;
-        var flag: Bool = (this.curIndex : UInt) >= (this.size : UInt);
-        if (flag) {
+        if ((this.curIndex : UInt) >= (this.size : UInt)) {
             this.curIndex = 0;
         }
     }
 
     public function precedes(a: Int, b: Int): Bool {
-        var flag: Bool = b == 0;
-        if (flag) {
+        if (b == 0) {
             return a == this.size - 1;
         }
         return a == b - 1;
@@ -70,8 +66,7 @@ class RingBuffer {
     public function push(newElement: Dynamic): Void {
         this.vector[this.indexEnd] = newElement;
         this.incrementEnd();
-        var flag: Bool = this.indexEnd == this.indexStart;
-        if (flag) {
+        if (this.indexEnd == this.indexStart) {
             this.incrementStart();
             if (this.onBufferFull != null) {
                 this.onBufferFull();

@@ -74,13 +74,10 @@ class ThrowingSpearBullet extends en.Bullet {
         a.doCustomUpdate = () -> {
         var levelMap2: LevelMap;
         var levelMap: LevelMap;
-        var hasColl: Bool;
         var fastSpot: SpotFlags;
-        var hasColl2: Bool;
         var fastSpot2: SpotFlags;
-        var flag4: Bool;
         var fastSpot3: SpotFlags;
-        var flag5: Bool;
+        var flag4: Bool;
         if (!a.magneting) {
             if (this._level == null) {
                 levelMap2 = null;
@@ -89,6 +86,7 @@ class ThrowingSpearBullet extends en.Bullet {
             }
             var cx2: Int = a.cx;
             var cy2: Int = a.cy;
+            var hasColl: Bool;
             if (levelMap2.hasColl(cx2, cy2)) {
                 if (this._level == null) {
                     levelMap = null;
@@ -101,11 +99,12 @@ class ThrowingSpearBullet extends en.Bullet {
                 } else {
                     fastSpot = levelMap.fastSpots[idx];
                     var spotK: Int = 17;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { hasColl = true; } else { hasColl = false; }
+                    hasColl = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
             } else {
                 hasColl = false;
             }
+            var hasColl2: Bool;
             if (!hasColl) {
                 if (this._level == null) {
                     levelMap = null;
@@ -118,7 +117,7 @@ class ThrowingSpearBullet extends en.Bullet {
                 } else {
                     fastSpot2 = levelMap.fastSpots[cellIdx];
                     var spotK2: Int = 17;
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { hasColl2 = true; } else { hasColl2 = false; }
+                    hasColl2 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
             } else {
                 hasColl2 = true;
@@ -135,8 +134,7 @@ class ThrowingSpearBullet extends en.Bullet {
                 } else {
                     fastSpot3 = levelMap.fastSpots[cellIdx];
                     var spotK3: Int = 27;
-                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
-                    flag4 = flag5;
+                    flag4 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
                 }
             } else {
                 flag4 = true;

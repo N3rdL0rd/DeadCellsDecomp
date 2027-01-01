@@ -193,26 +193,21 @@ class AdeleScythe extends tool.Weapon {
             var dir: Int = (e == null ? owner.dir : ((e.cx + e.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
             var value: Float = dir * 0.15;
             if (e.life > 0 && !e.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (e.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var eCellX: Float;
-                    eCellX = e.cx + e.xr;
+                    var eCellX: Float = e.cx + e.xr;
                     var left: Int;
                     if (n == -1) {
                         left = e.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = e.get_pf();
+                        var pf: Platform = e.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = eCellX - left;
+                    var diff: Float = eCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -257,8 +252,7 @@ class AdeleScythe extends tool.Weapon {
                         if (a.relativeTo == null) {
                             value = a.x;
                         } else {
-                            var aRelativeTo: Entity;
-                            aRelativeTo = a.relativeTo;
+                            var aRelativeTo: Entity = a.relativeTo;
                             value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var flag3: Bool;
@@ -267,8 +261,7 @@ class AdeleScythe extends tool.Weapon {
                             if (a.relativeTo == null) {
                                 value2 = a.x;
                             } else {
-                                var aRelativeTo2: Entity;
-                                aRelativeTo2 = a.relativeTo;
+                                var aRelativeTo2: Entity = a.relativeTo;
                                 value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -282,12 +275,10 @@ class AdeleScythe extends tool.Weapon {
                                 value3 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo3: Entity;
-                                    aRelativeTo3 = a.relativeTo;
+                                    var aRelativeTo3: Entity = a.relativeTo;
                                     value3 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo4: Entity;
-                                    aRelativeTo4 = a.relativeTo;
+                                    var aRelativeTo4: Entity = a.relativeTo;
                                     value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
                                 }
                             }
@@ -301,12 +292,10 @@ class AdeleScythe extends tool.Weapon {
                                 value4 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo5: Entity;
-                                    aRelativeTo5 = a.relativeTo;
+                                    var aRelativeTo5: Entity = a.relativeTo;
                                     value4 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo6: Entity;
-                                    aRelativeTo6 = a.relativeTo;
+                                    var aRelativeTo6: Entity = a.relativeTo;
                                     value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
                                 }
                             }
@@ -319,8 +308,7 @@ class AdeleScythe extends tool.Weapon {
                         if (a.relativeTo == null) {
                             value5 = a.x;
                         } else {
-                            var aRelativeTo7: Entity;
-                            aRelativeTo7 = a.relativeTo;
+                            var aRelativeTo7: Entity = a.relativeTo;
                             value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var flag5: Bool;
@@ -329,8 +317,7 @@ class AdeleScythe extends tool.Weapon {
                             if (a.relativeTo == null) {
                                 value6 = a.x;
                             } else {
-                                var aRelativeTo8: Entity;
-                                aRelativeTo8 = a.relativeTo;
+                                var aRelativeTo8: Entity = a.relativeTo;
                                 value6 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             flag5 = value6 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
@@ -344,12 +331,10 @@ class AdeleScythe extends tool.Weapon {
                                 value7 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo9: Entity;
-                                    aRelativeTo9 = a.relativeTo;
+                                    var aRelativeTo9: Entity = a.relativeTo;
                                     value7 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo10: Entity;
-                                    aRelativeTo10 = a.relativeTo;
+                                    var aRelativeTo10: Entity = a.relativeTo;
                                     value7 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
                                 }
                             }
@@ -363,12 +348,10 @@ class AdeleScythe extends tool.Weapon {
                                 value8 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo11: Entity;
-                                    aRelativeTo11 = a.relativeTo;
+                                    var aRelativeTo11: Entity = a.relativeTo;
                                     value8 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo12: Entity;
-                                    aRelativeTo12 = a.relativeTo;
+                                    var aRelativeTo12: Entity = a.relativeTo;
                                     value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
                                 }
                             }
@@ -383,8 +366,7 @@ class AdeleScythe extends tool.Weapon {
                         if (a.relativeTo == null) {
                             value9 = a.x;
                         } else {
-                            var aRelativeTo13: Entity;
-                            aRelativeTo13 = a.relativeTo;
+                            var aRelativeTo13: Entity = a.relativeTo;
                             value9 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var value10: Float;
@@ -392,27 +374,22 @@ class AdeleScythe extends tool.Weapon {
                             value10 = a.y;
                         } else {
                             if (a.relativeTo.affects[0].length > 0) {
-                                var aRelativeTo14: Entity;
-                                aRelativeTo14 = a.relativeTo;
+                                var aRelativeTo14: Entity = a.relativeTo;
                                 value10 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                             } else {
-                                var aRelativeTo15: Entity;
-                                aRelativeTo15 = a.relativeTo;
+                                var aRelativeTo15: Entity = a.relativeTo;
                                 value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                             }
                         }
-                        var eX: Float;
-                        eX = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var eX: Float = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
                         if (a.relativeTo == null) {
                             value13 = a.x;
                         } else {
-                            var aRelativeTo16: Entity;
-                            aRelativeTo16 = a.relativeTo;
+                            var aRelativeTo16: Entity = a.relativeTo;
                             value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var flag7: Bool;
@@ -421,8 +398,7 @@ class AdeleScythe extends tool.Weapon {
                             if (a.relativeTo == null) {
                                 value14 = a.x;
                             } else {
-                                var aRelativeTo17: Entity;
-                                aRelativeTo17 = a.relativeTo;
+                                var aRelativeTo17: Entity = a.relativeTo;
                                 value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             flag7 = (e.cx + e.xr) * 24.0 < value14 + a.widPx * 0.5 + e.radius * 0.75;
@@ -436,12 +412,10 @@ class AdeleScythe extends tool.Weapon {
                                 value15 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo18: Entity;
-                                    aRelativeTo18 = a.relativeTo;
+                                    var aRelativeTo18: Entity = a.relativeTo;
                                     value15 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo19: Entity;
-                                    aRelativeTo19 = a.relativeTo;
+                                    var aRelativeTo19: Entity = a.relativeTo;
                                     value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
                                 }
                             }
@@ -455,12 +429,10 @@ class AdeleScythe extends tool.Weapon {
                                 value16 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var aRelativeTo20: Entity;
-                                    aRelativeTo20 = a.relativeTo;
+                                    var aRelativeTo20: Entity = a.relativeTo;
                                     value16 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var aRelativeTo21: Entity;
-                                    aRelativeTo21 = a.relativeTo;
+                                    var aRelativeTo21: Entity = a.relativeTo;
                                     value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
                                 }
                             }
@@ -480,18 +452,15 @@ class AdeleScythe extends tool.Weapon {
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
             if (!(levelMap.hasColl(eCx, eCy))) {
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var hasColl: Bool;
+                var owner3: en.Hero = this.owner;
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = owner3;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var eCx2: Int;
-                    eCx2 = e.cx;
-                    var eCy2: Int;
-                    eCy2 = e.cy;
+                    var eCx2: Int = e.cx;
+                    var eCy2: Int = e.cy;
                     hasColl = levelMap.hasColl(eCx2, eCy2);
                 } else {
                     hasColl = false;
@@ -499,23 +468,15 @@ class AdeleScythe extends tool.Weapon {
                 if (hasColl) {
                     flag10 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {
-                    var ownerCx: Int;
-                    ownerCx = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-                    var ownerCenterCy: Int;
-                    ownerCenterCy = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-                    var eCx: Int;
-                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var eCenterCy: Int;
-                    eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+                    var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
-                        var n6: Int;
-                        n6 = ownerCx;
-                        var n7: Int;
-                        n7 = ownerCenterCy;
-                        var n8: Int;
-                        n8 = eCx;
-                        var n: Int;
-                        n = eCenterCy;
+                        var n6: Int = ownerCx;
+                        var n7: Int = ownerCenterCy;
+                        var n8: Int = eCx;
+                        var n: Int = eCenterCy;
                         var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var levelMap3: LevelMap;
                         var flag8: Bool;
@@ -549,16 +510,13 @@ class AdeleScythe extends tool.Weapon {
                         var flag13: Bool;
                         if (!flag8) {
                             var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                            var rtLimit2: Int;
-                            rtLimit2 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                            var rtLimit2: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag13 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag13 = true; } else { flag13 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag13 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag13 = true;
@@ -598,16 +556,14 @@ class AdeleScythe extends tool.Weapon {
                             var flag16: Bool;
                             if (!flag15) {
                                 var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                                var rtLimit3: Int;
-                                rtLimit3 = cast(rtLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                var rtLimit3: Int = cast(rtLimit, Int);
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag16 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag16 = true; } else { flag16 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag16 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag16 = true;
@@ -619,16 +575,11 @@ class AdeleScythe extends tool.Weapon {
                         if (flag14) {
                             flag10 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - ownerCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - ownerCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag17: Bool;
-                            flag17 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - ownerCenterCy;
+                            var diff2: Int = eCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag17: Bool = absDiff > absDiff2;
                             if (flag17) {
                                 n6 = ownerCenterCy;
                                 n7 = ownerCx;
@@ -636,30 +587,22 @@ class AdeleScythe extends tool.Weapon {
                                 n = eCx;
                             }
                             if (n8 < n6) {
-                                var n15: Int;
-                                n15 = n6;
+                                var n15: Int = n6;
                                 n6 = n8;
                                 n8 = n15;
-                                var n16: Int;
-                                n16 = n7;
+                                var n16: Int = n7;
                                 n7 = n;
                                 n = n16;
                             }
-                            var diff3: Int;
-                            diff3 = n8 - n6;
-                            var diff4: Int;
-                            diff4 = n - n7;
+                            var diff3: Int = n8 - n6;
+                            var diff4: Int = n - n7;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n21: Int;
-                            n21 = Math.floor(diff3 / 2.0);
-                            var n22: Int;
-                            n22 = n7;
-                            var n23: Int;
-                            n23 = (n7 < n ? 1 : -1);
-                            var flag18: Bool;
-                            flag18 = true;
+                            var n21: Int = Math.floor(diff3 / 2.0);
+                            var n22: Int = n7;
+                            var n23: Int = (n7 < n ? 1 : -1);
+                            var flag18: Bool = true;
                             if (flag17) {
                                 var n24: Int;
                                 for (i in n6...(n8 + 1)) {
@@ -701,18 +644,16 @@ class AdeleScythe extends tool.Weapon {
                                     var flag12: Bool;
                                     if (!flag11) {
                                         var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                        var rtLimit4: Int;
-                                        rtLimit4 = cast(rtLimit, Int);
+                                        var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n22 + i * levelMap10.wid;
+                                        var cellIdx: Int = n22 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag12 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -721,8 +662,7 @@ class AdeleScythe extends tool.Weapon {
                                         flag18 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n21 - absDiff4;
+                                    var diff: Int = n21 - absDiff4;
                                     n21 = diff;
                                     if (diff < 0) {
                                         n22 += n23;
@@ -770,18 +710,16 @@ class AdeleScythe extends tool.Weapon {
                                     var flag20: Bool;
                                     if (!flag19) {
                                         var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                        var rtLimit5: Int;
-                                        rtLimit5 = cast(rtLimit, Int);
+                                        var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n22 * levelMap13.wid;
+                                        var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag20 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag20 = true; } else { flag20 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag20 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag20 = true;
@@ -790,8 +728,7 @@ class AdeleScythe extends tool.Weapon {
                                         flag18 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n21 - absDiff4;
+                                    var diff: Int = n21 - absDiff4;
                                     n21 = diff;
                                     if (diff < 0) {
                                         n22 += n23;
@@ -802,28 +739,19 @@ class AdeleScythe extends tool.Weapon {
                             flag10 = flag18;
                         }
                     } else {
-                        var n34: Int;
-                        n34 = ownerCx;
-                        var n35: Int;
-                        n35 = ownerCenterCy;
-                        var n36: Int;
-                        n36 = eCx;
-                        var n37: Int;
-                        n37 = eCenterCy;
+                        var n34: Int = ownerCx;
+                        var n35: Int = ownerCenterCy;
+                        var n36: Int = eCx;
+                        var n37: Int = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag10 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - ownerCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - ownerCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag21: Bool;
-                            flag21 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - ownerCenterCy;
+                            var diff2: Int = eCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag21: Bool = absDiff > absDiff2;
                             if (flag21) {
                                 n34 = ownerCenterCy;
                                 n35 = ownerCx;
@@ -831,41 +759,31 @@ class AdeleScythe extends tool.Weapon {
                                 n37 = eCx;
                             }
                             if (n36 < n34) {
-                                var n42: Int;
-                                n42 = n34;
+                                var n42: Int = n34;
                                 n34 = n36;
                                 n36 = n42;
-                                var n43: Int;
-                                n43 = n35;
+                                var n43: Int = n35;
                                 n35 = n37;
                                 n37 = n43;
                             }
-                            var diff3: Int;
-                            diff3 = n36 - n34;
-                            var diff4: Int;
-                            diff4 = n37 - n35;
+                            var diff3: Int = n36 - n34;
+                            var diff4: Int = n37 - n35;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n48: Int;
-                            n48 = Math.floor(diff3 / 2.0);
-                            var n49: Int;
-                            n49 = n35;
-                            var n50: Int;
-                            n50 = (n35 < n37 ? 1 : -1);
-                            var flag22: Bool;
-                            flag22 = true;
+                            var n48: Int = Math.floor(diff3 / 2.0);
+                            var n49: Int = n35;
+                            var n50: Int = (n35 < n37 ? 1 : -1);
+                            var flag22: Bool = true;
                             if (flag21) {
                                 var n51: Int;
                                 for (i3 in n34...(n36 + 1)) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n49, i3);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag22 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff4;
+                                    var diff: Int = n48 - absDiff4;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;
@@ -875,14 +793,12 @@ class AdeleScythe extends tool.Weapon {
                             } else {
                                 var n53: Int;
                                 for (i4 in n34...(n36 + 1)) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n49);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag22 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n48 - absDiff4;
+                                    var diff: Int = n48 - absDiff4;
                                     n48 = diff;
                                     if (diff < 0) {
                                         n49 += n50;

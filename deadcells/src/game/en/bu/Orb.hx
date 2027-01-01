@@ -101,8 +101,7 @@ class Orb extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var dist: Float;
             if (e2 == null) {
                 dist = 99999.0;
@@ -111,10 +110,8 @@ class Orb extends en.Bullet {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e2.cx + e2.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                    var dx: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -131,10 +128,8 @@ class Orb extends en.Bullet {
     public override function fixedUpdate(): Void {
         var enumParam: String;
         var propsDps: Dynamic;
-        var rand: libs.Rand;
-        rand = null;
-        var flag: Bool;
-        flag = false;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         var propsDps2: Float;
         var typeof: Type.ValueType;
         var propsDps3: String;
@@ -152,19 +147,16 @@ class Orb extends en.Bullet {
         var kind3: tool.InventItemKind;
         var a: tool.atk.AttackData;
         var cd3: tool.Cooldown;
-        var flag3: Bool;
         var dist: Float;
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var flag4: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx2: Int;
         var cy3: Int;
-        var hasColl: Bool;
         super.fixedUpdate();
         if (this.cd.has("pause")) {
             this.dx = this.dir * this.speed * 0.02;
@@ -177,13 +169,11 @@ class Orb extends en.Bullet {
             if (parent2._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = parent2._team;
+                var team: tool.Team = parent2._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag2: Bool;
                 if (e2 == null) {
                     flag2 = false;
@@ -192,30 +182,21 @@ class Orb extends en.Bullet {
                     if (e2 == null) {
                         distSq = 99999.0;
                     } else {
-                        var xPx: Float;
-                        xPx = (this.cx + this.xr) * 24.0;
-                        var centerY: Float;
-                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float;
-                        eX = (e2.cx + e2.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        var xPx: Float = (this.cx + this.xr) * 24.0;
+                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var eX: Float = (e2.cx + e2.xr) * 24.0;
+                        var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                         distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                     }
                     flag2 = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);
                 }
                 if (flag2) {
-                    var parent3: Entity;
-                    parent3 = this.parent;
-                    var item2: tool.InventItem;
-                    item2 = this.item;
-                    var item3: tool.InventItem;
-                    item3 = this.item;
+                    var parent3: Entity = this.parent;
+                    var item2: tool.InventItem = this.item;
+                    var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(id):
                                 enumParam = id;
@@ -297,8 +278,7 @@ class Orb extends en.Bullet {
                                         } else {
                                             if (rand == null) {
                                                 propsDp2 = propsDps4[0];
-                                                var propsDp4: Float;
-                                                propsDp4 = propsDps4[1];
+                                                var propsDp4: Float = propsDps4[1];
                                                 propsDps2 = propsDp2 + Math.random() * (propsDp4 - propsDp2);
                                             } else {
                                                 propsDp3 = propsDps4[0];
@@ -362,12 +342,14 @@ class Orb extends en.Bullet {
                 }
             }
         }
+        var flag3: Bool;
         if (this.parent != null) {
             var parent4: Entity = this.parent;
             flag3 = !(parent4.life > 0 && !parent4.destroyed);
         } else {
             flag3 = true;
         }
+        var flag4: Bool;
         if (!flag3) {
             var parent5: Entity = this.parent;
             if (parent5 == null) {
@@ -423,6 +405,7 @@ class Orb extends en.Bullet {
         if (flag4) {
             this.explode();
         }
+        var hasColl: Bool;
         if (!this.ignoreWalls) {
             if (this._level == null) {
                 levelMap = null;

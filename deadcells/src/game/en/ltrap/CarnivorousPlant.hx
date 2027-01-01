@@ -49,30 +49,12 @@ class CarnivorousPlant extends en.LevelTrap {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var belowCy: Int = this.cy + 1;
-        var placedOnGround: Bool;
-        if (cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
-            if (levelMap.hasCollEq(cx2, belowCy, 225, 1)) {
-                var flag: Bool;
-                if (cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
-                    if (levelMap.collisions[cx2 + belowCy * levelMap.wid] & 8 != 0) {
-                        if (levelMap.hasColl(cx2, belowCy + 1)) {
-                            flag = cx2 >= 0 && cx2 < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx2 + (belowCy - 1) * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag = true;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-                placedOnGround = !flag;
-            } else {
-                placedOnGround = false;
-            }
-        } else {
-            placedOnGround = false;
-        }
+        var placedOnGround: Bool = cx2 >= 0
+            && cx2 < levelMap.wid
+            && belowCy >= 0
+            && belowCy < levelMap.hei
+            && levelMap.hasCollEq(cx2, belowCy, 225, 1)
+            && !(cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei && levelMap.collisions[cx2 + belowCy * levelMap.wid] & 8 != 0 && (!levelMap.hasColl(cx2, belowCy + 1) || cx2 >= 0 && cx2 < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx2 + (belowCy - 1) * levelMap.wid] & 512 != 0));
         this.placedOnGround = placedOnGround;
     }
 
@@ -918,8 +900,7 @@ class CarnivorousPlant extends en.LevelTrap {
         c = open ? c | 2 : c & -3;
         open = opened || this.placedOnGround;
         c = open ? c | 1 : c & -2;
-        var levelMap2: Null<LevelMap>;
-        levelMap2 = this._level == null ? null : this._level.map;
+        var levelMap2: Null<LevelMap> = this._level == null ? null : this._level.map;
         levelMap2.collisions[this.cx + this.cy * levelMap2.wid] = c;
         levelMap2 = this._level == null ? null : this._level.map;
         levelMap2.collisions[this.cx + 1 + this.cy * levelMap2.wid] = c;
@@ -1005,10 +986,8 @@ class CarnivorousPlant extends en.LevelTrap {
                     } else {
                         levelMap2 = e._level.map;
                     }
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var belowECy: Int;
-                    belowECy = e.cy + 1;
+                    var eCx: Int = e.cx;
+                    var belowECy: Int = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -1044,8 +1023,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var flag2: Bool;
         if (this.cd.has("open")) {
             var eCd: tool.Cooldown = e.cd;
-            var flag3: Bool = eCd.hasSetF("carnivorousPlantBump" + this.__uid, 0.5 * e.cd.baseFps, false);
-            flag2 = !flag3;
+            flag2 = !eCd.hasSetF("carnivorousPlantBump" + this.__uid, 0.5 * e.cd.baseFps, false);
         } else {
             flag2 = false;
         }
@@ -1085,8 +1063,7 @@ class CarnivorousPlant extends en.LevelTrap {
         super.fixedUpdate();
         if (!this.cd.has("open") && !this.cd.has("delayClosing")) {
             for (e in this._level.getEntities(en.Mob)) {
-                var hitArea2: tool.Area;
-                hitArea2 = this.hitArea;
+                var hitArea2: tool.Area = this.hitArea;
                 var hits: Bool = hitArea2.hits(e);
                 if (hits && e.cy < this.cy) {
                     this.onTouch(e);
@@ -1097,8 +1074,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var hits2: Bool = hitArea3.hits(hero2);
             var flag: Bool;
             if (hits2) {
-                var hero3: en.Hero;
-                hero3 = pr.Game.ME.hero;
+                var hero3: en.Hero = pr.Game.ME.hero;
                 flag = hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null && ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero3._level == null ? null : hero3._level.map); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag = false;
@@ -1146,18 +1122,13 @@ class CarnivorousPlant extends en.LevelTrap {
             var frontSprite2: HSprite = this.frontSprite;
             var iPoint: h2d.col.IPoint;
             if (!frontSprite2.destroyed && frontSprite2.lib != null && frontSprite2.groupName != null && frontSprite2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = frontSprite2.frameData;
+                var frameData2: FrameData = frontSprite2.frameData;
                 frontSprite2.rawTile.setPosition(frameData2.x, frameData2.y);
                 frontSprite2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 if (frontSprite2.pivot.isUsingCoord()) {
                     iPoint.x = -Std.int(frontSprite2.pivot.coordX + realX2);
@@ -1169,10 +1140,8 @@ class CarnivorousPlant extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = frontSprite2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = frontSprite2.rawTile.height;
+                var rawTileWidth: Float = frontSprite2.rawTile.width;
+                var rawTileHeight: Float = frontSprite2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 if (frontSprite2.pivot.isUsingCoord()) {
                     iPoint.x = -Std.int(frontSprite2.pivot.coordX);
@@ -1191,18 +1160,13 @@ class CarnivorousPlant extends en.LevelTrap {
             var backSprite2: HSprite = this.backSprite;
             var iPoint2: h2d.col.IPoint;
             if (!backSprite2.destroyed && backSprite2.lib != null && backSprite2.groupName != null && backSprite2.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = backSprite2.frameData;
+                var frameData3: FrameData = backSprite2.frameData;
                 backSprite2.rawTile.setPosition(frameData3.x, frameData3.y);
                 backSprite2.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 if (backSprite2.pivot.isUsingCoord()) {
                     iPoint2.x = -Std.int(backSprite2.pivot.coordX + realX3);
@@ -1214,10 +1178,8 @@ class CarnivorousPlant extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = backSprite2.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = backSprite2.rawTile.height;
+                var rawTileWidth2: Float = backSprite2.rawTile.width;
+                var rawTileHeight2: Float = backSprite2.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 if (backSprite2.pivot.isUsingCoord()) {
                     iPoint2.x = -Std.int(backSprite2.pivot.coordX);
@@ -1248,22 +1210,16 @@ class CarnivorousPlant extends en.LevelTrap {
             frontSprite4.scaleY = 1.0 + difform;
         } else {
             if (!this.cd.has("close") && !this.cd.has("open")) {
-                var frontSprite8: HSprite;
-                frontSprite8 = this.frontSprite;
+                var frontSprite8: HSprite = this.frontSprite;
                 var iPoint3: h2d.col.IPoint;
                 if (!frontSprite8.destroyed && frontSprite8.lib != null && frontSprite8.groupName != null && frontSprite8.frameData != null) {
-                    var frameData6: FrameData;
-                    frameData6 = frontSprite8.frameData;
+                    var frameData6: FrameData = frontSprite8.frameData;
                     frontSprite8.rawTile.setPosition(frameData6.x, frameData6.y);
                     frontSprite8.rawTile.setSize(frameData6.wid, frameData6.hei);
-                    var realX6: Float;
-                    realX6 = frameData6.realX;
-                    var realY6: Float;
-                    realY6 = frameData6.realY;
-                    var realWid6: Float;
-                    realWid6 = frameData6.realWid;
-                    var realHei6: Float;
-                    realHei6 = frameData6.realHei;
+                    var realX6: Float = frameData6.realX;
+                    var realY6: Float = frameData6.realY;
+                    var realWid6: Float = frameData6.realWid;
+                    var realHei6: Float = frameData6.realHei;
                     iPoint3 = new h2d.col.IPoint();
                     if (frontSprite8.pivot.isUsingCoord()) {
                         iPoint3.x = -Std.int(frontSprite8.pivot.coordX + realX6);
@@ -1275,10 +1231,8 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 } else {
-                    var rawTileWidth5: Float;
-                    rawTileWidth5 = frontSprite8.rawTile.width;
-                    var rawTileHeight5: Float;
-                    rawTileHeight5 = frontSprite8.rawTile.height;
+                    var rawTileWidth5: Float = frontSprite8.rawTile.width;
+                    var rawTileHeight5: Float = frontSprite8.rawTile.height;
                     iPoint3 = new h2d.col.IPoint();
                     if (frontSprite8.pivot.isUsingCoord()) {
                         iPoint3.x = -Std.int(frontSprite8.pivot.coordX);
@@ -1294,22 +1248,16 @@ class CarnivorousPlant extends en.LevelTrap {
                 frontSprite8.rawTile.dy = iPoint3.y;
                 frontSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
                 this.frontSprite.smooth = true;
-                var backSprite8: HSprite;
-                backSprite8 = this.backSprite;
+                var backSprite8: HSprite = this.backSprite;
                 var iPoint4: h2d.col.IPoint;
                 if (!backSprite8.destroyed && backSprite8.lib != null && backSprite8.groupName != null && backSprite8.frameData != null) {
-                    var frameData7: FrameData;
-                    frameData7 = backSprite8.frameData;
+                    var frameData7: FrameData = backSprite8.frameData;
                     backSprite8.rawTile.setPosition(frameData7.x, frameData7.y);
                     backSprite8.rawTile.setSize(frameData7.wid, frameData7.hei);
-                    var realX7: Float;
-                    realX7 = frameData7.realX;
-                    var realY7: Float;
-                    realY7 = frameData7.realY;
-                    var realWid7: Float;
-                    realWid7 = frameData7.realWid;
-                    var realHei7: Float;
-                    realHei7 = frameData7.realHei;
+                    var realX7: Float = frameData7.realX;
+                    var realY7: Float = frameData7.realY;
+                    var realWid7: Float = frameData7.realWid;
+                    var realHei7: Float = frameData7.realHei;
                     iPoint4 = new h2d.col.IPoint();
                     if (backSprite8.pivot.isUsingCoord()) {
                         iPoint4.x = -Std.int(backSprite8.pivot.coordX + realX7);
@@ -1321,10 +1269,8 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 } else {
-                    var rawTileWidth6: Float;
-                    rawTileWidth6 = backSprite8.rawTile.width;
-                    var rawTileHeight6: Float;
-                    rawTileHeight6 = backSprite8.rawTile.height;
+                    var rawTileWidth6: Float = backSprite8.rawTile.width;
+                    var rawTileHeight6: Float = backSprite8.rawTile.height;
                     iPoint4 = new h2d.col.IPoint();
                     if (backSprite8.pivot.isUsingCoord()) {
                         iPoint4.x = -Std.int(backSprite8.pivot.coordX);
@@ -1340,45 +1286,31 @@ class CarnivorousPlant extends en.LevelTrap {
                 backSprite8.rawTile.dy = iPoint4.y;
                 backSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
                 this.backSprite.smooth = true;
-                var rootSprite6: HSprite;
-                rootSprite6 = this.rootSprite;
+                var rootSprite6: HSprite = this.rootSprite;
                 rootSprite6.scaleX = 1.0;
-                var rootSprite7: HSprite;
-                rootSprite7 = this.rootSprite;
+                var rootSprite7: HSprite = this.rootSprite;
                 rootSprite7.scaleY = 1.0;
-                var ratio: Float;
-                ratio = Math.sin(pr.Game.ME.data.gameTimeS);
-                var stretch: Float;
-                stretch = 1.0 + 0.05 * ratio;
-                var backSprite9: HSprite;
-                backSprite9 = this.backSprite;
+                var ratio: Float = Math.sin(pr.Game.ME.data.gameTimeS);
+                var stretch: Float = 1.0 + 0.05 * ratio;
+                var backSprite9: HSprite = this.backSprite;
                 backSprite9.scaleX = 1.0 / stretch;
-                var backSprite10: HSprite;
-                backSprite10 = this.backSprite;
+                var backSprite10: HSprite = this.backSprite;
                 backSprite10.scaleY = stretch;
-                var frontSprite9: HSprite;
-                frontSprite9 = this.frontSprite;
+                var frontSprite9: HSprite = this.frontSprite;
                 frontSprite9.scaleX = 1.0 / stretch;
-                var frontSprite10: HSprite;
-                frontSprite10 = this.frontSprite;
+                var frontSprite10: HSprite = this.frontSprite;
                 frontSprite10.scaleY = stretch;
             } else {
-                var frontSprite5: HSprite;
-                frontSprite5 = this.frontSprite;
+                var frontSprite5: HSprite = this.frontSprite;
                 var iPoint5: h2d.col.IPoint;
                 if (!frontSprite5.destroyed && frontSprite5.lib != null && frontSprite5.groupName != null && frontSprite5.frameData != null) {
-                    var frameData4: FrameData;
-                    frameData4 = frontSprite5.frameData;
+                    var frameData4: FrameData = frontSprite5.frameData;
                     frontSprite5.rawTile.setPosition(frameData4.x, frameData4.y);
                     frontSprite5.rawTile.setSize(frameData4.wid, frameData4.hei);
-                    var realX4: Float;
-                    realX4 = frameData4.realX;
-                    var realY4: Float;
-                    realY4 = frameData4.realY;
-                    var realWid4: Float;
-                    realWid4 = frameData4.realWid;
-                    var realHei4: Float;
-                    realHei4 = frameData4.realHei;
+                    var realX4: Float = frameData4.realX;
+                    var realY4: Float = frameData4.realY;
+                    var realWid4: Float = frameData4.realWid;
+                    var realHei4: Float = frameData4.realHei;
                     iPoint5 = new h2d.col.IPoint();
                     if (frontSprite5.pivot.isUsingCoord()) {
                         iPoint5.x = -Std.int(frontSprite5.pivot.coordX + realX4);
@@ -1390,10 +1322,8 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 } else {
-                    var rawTileWidth3: Float;
-                    rawTileWidth3 = frontSprite5.rawTile.width;
-                    var rawTileHeight3: Float;
-                    rawTileHeight3 = frontSprite5.rawTile.height;
+                    var rawTileWidth3: Float = frontSprite5.rawTile.width;
+                    var rawTileHeight3: Float = frontSprite5.rawTile.height;
                     iPoint5 = new h2d.col.IPoint();
                     if (frontSprite5.pivot.isUsingCoord()) {
                         iPoint5.x = -Std.int(frontSprite5.pivot.coordX);
@@ -1409,22 +1339,16 @@ class CarnivorousPlant extends en.LevelTrap {
                 frontSprite5.rawTile.dy = iPoint5.y;
                 frontSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 this.frontSprite.smooth = false;
-                var backSprite5: HSprite;
-                backSprite5 = this.backSprite;
+                var backSprite5: HSprite = this.backSprite;
                 var iPoint6: h2d.col.IPoint;
                 if (!backSprite5.destroyed && backSprite5.lib != null && backSprite5.groupName != null && backSprite5.frameData != null) {
-                    var frameData5: FrameData;
-                    frameData5 = backSprite5.frameData;
+                    var frameData5: FrameData = backSprite5.frameData;
                     backSprite5.rawTile.setPosition(frameData5.x, frameData5.y);
                     backSprite5.rawTile.setSize(frameData5.wid, frameData5.hei);
-                    var realX5: Float;
-                    realX5 = frameData5.realX;
-                    var realY5: Float;
-                    realY5 = frameData5.realY;
-                    var realWid5: Float;
-                    realWid5 = frameData5.realWid;
-                    var realHei5: Float;
-                    realHei5 = frameData5.realHei;
+                    var realX5: Float = frameData5.realX;
+                    var realY5: Float = frameData5.realY;
+                    var realWid5: Float = frameData5.realWid;
+                    var realHei5: Float = frameData5.realHei;
                     iPoint6 = new h2d.col.IPoint();
                     if (backSprite5.pivot.isUsingCoord()) {
                         iPoint6.x = -Std.int(backSprite5.pivot.coordX + realX5);
@@ -1436,10 +1360,8 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 } else {
-                    var rawTileWidth4: Float;
-                    rawTileWidth4 = backSprite5.rawTile.width;
-                    var rawTileHeight4: Float;
-                    rawTileHeight4 = backSprite5.rawTile.height;
+                    var rawTileWidth4: Float = backSprite5.rawTile.width;
+                    var rawTileHeight4: Float = backSprite5.rawTile.height;
                     iPoint6 = new h2d.col.IPoint();
                     if (backSprite5.pivot.isUsingCoord()) {
                         iPoint6.x = -Std.int(backSprite5.pivot.coordX);
@@ -1455,23 +1377,17 @@ class CarnivorousPlant extends en.LevelTrap {
                 backSprite5.rawTile.dy = iPoint6.y;
                 backSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 this.backSprite.smooth = false;
-                var rootSprite4: HSprite;
-                rootSprite4 = this.rootSprite;
+                var rootSprite4: HSprite = this.rootSprite;
                 rootSprite4.scaleX = 1.0 / this.rootStretch;
-                var rootSprite5: HSprite;
-                rootSprite5 = this.rootSprite;
+                var rootSprite5: HSprite = this.rootSprite;
                 rootSprite5.scaleY = this.rootStretch;
-                var backSprite6: HSprite;
-                backSprite6 = this.backSprite;
+                var backSprite6: HSprite = this.backSprite;
                 backSprite6.scaleX = 1.0 / this.plantStretch;
-                var backSprite7: HSprite;
-                backSprite7 = this.backSprite;
+                var backSprite7: HSprite = this.backSprite;
                 backSprite7.scaleY = this.plantStretch;
-                var frontSprite6: HSprite;
-                frontSprite6 = this.frontSprite;
+                var frontSprite6: HSprite = this.frontSprite;
                 frontSprite6.scaleX = 1.0 / this.plantStretch;
-                var frontSprite7: HSprite;
-                frontSprite7 = this.frontSprite;
+                var frontSprite7: HSprite = this.frontSprite;
                 frontSprite7.scaleY = this.plantStretch;
             }
         }

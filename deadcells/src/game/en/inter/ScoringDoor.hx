@@ -273,8 +273,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint.x = -Std.int(rightDoor2.pivot.coordX + realX2);
                 @:bypassAccessor iPoint.y = -Std.int(rightDoor2.pivot.coordY + realY2);
             } else {
-                var pivot3: libs.heaps.slib.SpritePivot;
-                pivot3 = rightDoor2.pivot;
+                var pivot3: libs.heaps.slib.SpritePivot = rightDoor2.pivot;
                 if (!pivot3.isUndefined && pivot3.usingFactor) {
                     @:bypassAccessor iPoint.x = -Std.int(realWid2 * rightDoor2.pivot.centerFactorX + realX2);
                     @:bypassAccessor iPoint.y = -Std.int(realHei2 * rightDoor2.pivot.centerFactorY + realY2);
@@ -289,8 +288,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint.x = -Std.int(rightDoor2.pivot.coordX);
                 @:bypassAccessor iPoint.y = -Std.int(rightDoor2.pivot.coordY);
             } else {
-                var pivot5: libs.heaps.slib.SpritePivot;
-                pivot5 = rightDoor2.pivot;
+                var pivot5: libs.heaps.slib.SpritePivot = rightDoor2.pivot;
                 if (!pivot5.isUndefined && pivot5.usingFactor) {
                     @:bypassAccessor iPoint.x = -Std.int(rawTileWidth * rightDoor2.pivot.centerFactorX);
                     @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * rightDoor2.pivot.centerFactorY);
@@ -316,8 +314,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint2.x = -Std.int(rightDoor3.pivot.coordX + realX3);
                 @:bypassAccessor iPoint2.y = -Std.int(rightDoor3.pivot.coordY + realY3);
             } else {
-                var pivot7: libs.heaps.slib.SpritePivot;
-                pivot7 = rightDoor3.pivot;
+                var pivot7: libs.heaps.slib.SpritePivot = rightDoor3.pivot;
                 if (!pivot7.isUndefined && pivot7.usingFactor) {
                     @:bypassAccessor iPoint2.x = -Std.int(realWid3 * rightDoor3.pivot.centerFactorX + realX3);
                     @:bypassAccessor iPoint2.y = -Std.int(realHei3 * rightDoor3.pivot.centerFactorY + realY3);
@@ -332,8 +329,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint2.x = -Std.int(rightDoor3.pivot.coordX);
                 @:bypassAccessor iPoint2.y = -Std.int(rightDoor3.pivot.coordY);
             } else {
-                var pivot9: libs.heaps.slib.SpritePivot;
-                pivot9 = rightDoor3.pivot;
+                var pivot9: libs.heaps.slib.SpritePivot = rightDoor3.pivot;
                 if (!pivot9.isUndefined && pivot9.usingFactor) {
                     @:bypassAccessor iPoint2.x = -Std.int(rawTileWidth2 * rightDoor3.pivot.centerFactorX);
                     @:bypassAccessor iPoint2.y = -Std.int(rawTileHeight2 * rightDoor3.pivot.centerFactorY);
@@ -363,8 +359,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint3.x = -Std.int(rightDoor4.pivot.coordX + realX4);
                 @:bypassAccessor iPoint3.y = -Std.int(rightDoor4.pivot.coordY + realY4);
             } else {
-                var pivot11: libs.heaps.slib.SpritePivot;
-                pivot11 = rightDoor4.pivot;
+                var pivot11: libs.heaps.slib.SpritePivot = rightDoor4.pivot;
                 if (!pivot11.isUndefined && pivot11.usingFactor) {
                     @:bypassAccessor iPoint3.x = -Std.int(realWid4 * rightDoor4.pivot.centerFactorX + realX4);
                     @:bypassAccessor iPoint3.y = -Std.int(realHei4 * rightDoor4.pivot.centerFactorY + realY4);
@@ -379,8 +374,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint3.x = -Std.int(rightDoor4.pivot.coordX);
                 @:bypassAccessor iPoint3.y = -Std.int(rightDoor4.pivot.coordY);
             } else {
-                var pivot13: libs.heaps.slib.SpritePivot;
-                pivot13 = rightDoor4.pivot;
+                var pivot13: libs.heaps.slib.SpritePivot = rightDoor4.pivot;
                 if (!pivot13.isUndefined && pivot13.usingFactor) {
                     @:bypassAccessor iPoint3.x = -Std.int(rawTileWidth3 * rightDoor4.pivot.centerFactorX);
                     @:bypassAccessor iPoint3.y = -Std.int(rawTileHeight3 * rightDoor4.pivot.centerFactorY);
@@ -406,8 +400,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint4.x = -Std.int(rightDoor5.pivot.coordX + realX5);
                 @:bypassAccessor iPoint4.y = -Std.int(rightDoor5.pivot.coordY + realY5);
             } else {
-                var pivot15: libs.heaps.slib.SpritePivot;
-                pivot15 = rightDoor5.pivot;
+                var pivot15: libs.heaps.slib.SpritePivot = rightDoor5.pivot;
                 if (!pivot15.isUndefined && pivot15.usingFactor) {
                     @:bypassAccessor iPoint4.x = -Std.int(realWid5 * rightDoor5.pivot.centerFactorX + realX5);
                     @:bypassAccessor iPoint4.y = -Std.int(realHei5 * rightDoor5.pivot.centerFactorY + realY5);
@@ -422,8 +415,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint4.x = -Std.int(rightDoor5.pivot.coordX);
                 @:bypassAccessor iPoint4.y = -Std.int(rightDoor5.pivot.coordY);
             } else {
-                var pivot17: libs.heaps.slib.SpritePivot;
-                pivot17 = rightDoor5.pivot;
+                var pivot17: libs.heaps.slib.SpritePivot = rightDoor5.pivot;
                 if (!pivot17.isUndefined && pivot17.usingFactor) {
                     @:bypassAccessor iPoint4.x = -Std.int(rawTileWidth4 * rightDoor5.pivot.centerFactorX);
                     @:bypassAccessor iPoint4.y = -Std.int(rawTileHeight4 * rightDoor5.pivot.centerFactorY);
@@ -459,8 +451,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint5.x = -Std.int(leftDoor3.pivot.coordX + realX6);
                 @:bypassAccessor iPoint5.y = -Std.int(leftDoor3.pivot.coordY + realY6);
             } else {
-                var pivot19: libs.heaps.slib.SpritePivot;
-                pivot19 = leftDoor3.pivot;
+                var pivot19: libs.heaps.slib.SpritePivot = leftDoor3.pivot;
                 if (!pivot19.isUndefined && pivot19.usingFactor) {
                     @:bypassAccessor iPoint5.x = -Std.int(realWid6 * leftDoor3.pivot.centerFactorX + realX6);
                     @:bypassAccessor iPoint5.y = -Std.int(realHei6 * leftDoor3.pivot.centerFactorY + realY6);
@@ -475,8 +466,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint5.x = -Std.int(leftDoor3.pivot.coordX);
                 @:bypassAccessor iPoint5.y = -Std.int(leftDoor3.pivot.coordY);
             } else {
-                var pivot21: libs.heaps.slib.SpritePivot;
-                pivot21 = leftDoor3.pivot;
+                var pivot21: libs.heaps.slib.SpritePivot = leftDoor3.pivot;
                 if (!pivot21.isUndefined && pivot21.usingFactor) {
                     @:bypassAccessor iPoint5.x = -Std.int(rawTileWidth5 * leftDoor3.pivot.centerFactorX);
                     @:bypassAccessor iPoint5.y = -Std.int(rawTileHeight5 * leftDoor3.pivot.centerFactorY);
@@ -518,8 +508,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint6.x = -Std.int(rightDoor7.pivot.coordX + realX7);
                 @:bypassAccessor iPoint6.y = -Std.int(rightDoor7.pivot.coordY + realY7);
             } else {
-                var pivot23: libs.heaps.slib.SpritePivot;
-                pivot23 = rightDoor7.pivot;
+                var pivot23: libs.heaps.slib.SpritePivot = rightDoor7.pivot;
                 if (!pivot23.isUndefined && pivot23.usingFactor) {
                     @:bypassAccessor iPoint6.x = -Std.int(realWid7 * rightDoor7.pivot.centerFactorX + realX7);
                     @:bypassAccessor iPoint6.y = -Std.int(realHei7 * rightDoor7.pivot.centerFactorY + realY7);
@@ -534,8 +523,7 @@ class ScoringDoor extends en.Interactive {
                 @:bypassAccessor iPoint6.x = -Std.int(rightDoor7.pivot.coordX);
                 @:bypassAccessor iPoint6.y = -Std.int(rightDoor7.pivot.coordY);
             } else {
-                var pivot25: libs.heaps.slib.SpritePivot;
-                pivot25 = rightDoor7.pivot;
+                var pivot25: libs.heaps.slib.SpritePivot = rightDoor7.pivot;
                 if (!pivot25.isUndefined && pivot25.usingFactor) {
                     @:bypassAccessor iPoint6.x = -Std.int(rawTileWidth6 * rightDoor7.pivot.centerFactorX);
                     @:bypassAccessor iPoint6.y = -Std.int(rawTileHeight6 * rightDoor7.pivot.centerFactorY);

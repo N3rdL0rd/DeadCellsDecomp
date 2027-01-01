@@ -27,26 +27,21 @@ class SismicBlade extends tool.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var value: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -64,8 +59,7 @@ class SismicBlade extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -143,41 +137,29 @@ class SismicBlade extends tool.Weapon {
             var countPerTick: Int = this.countPerTick;
             while (i < countPerTick) {
                 i++;
-                var pt2: tool.CPoint;
-                pt2 = this.pt;
-                var cx2: Int;
-                cx2 = pt2.cx;
+                var pt2: tool.CPoint = this.pt;
+                var cx2: Int = pt2.cx;
                 pt2.cx += this.dir;
-                var owner6: en.Hero;
-                owner6 = this.owner;
+                var owner6: en.Hero = this.owner;
                 var levelMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
-                var ptCx: Int;
-                ptCx = this.pt.cx;
-                var ptCy: Int;
-                ptCy = this.pt.cy;
+                var ptCx: Int = this.pt.cx;
+                var ptCy: Int = this.pt.cy;
                 if (levelMap.hasColl(ptCx, ptCy)) {
-                    var owner3: en.Hero;
-                    owner3 = this.owner;
+                    var owner3: en.Hero = this.owner;
                     var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var ptCx2: Int;
-                    ptCx2 = this.pt.cx;
-                    var abovePtCy: Int;
-                    abovePtCy = this.pt.cy - 1;
+                    var ptCx2: Int = this.pt.cx;
+                    var abovePtCy: Int = this.pt.cy - 1;
                     if (!(levelMap2.hasColl(ptCx2, abovePtCy))) {
-                        var pt3: tool.CPoint;
-                        pt3 = this.pt;
+                        var pt3: tool.CPoint = this.pt;
                         pt3.cy -= 1;
                     } else {
-                        var owner4: en.Hero;
-                        owner4 = this.owner;
+                        var owner4: en.Hero = this.owner;
                         var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                        var ptCx3: Int;
-                        ptCx3 = this.pt.cx;
+                        var ptCx3: Int = this.pt.cx;
                         var cy: Int;
                         cy = this.pt.cy - 2;
                         if (!(levelMap3.hasColl(ptCx3, cy))) {
-                            var pt4: tool.CPoint;
-                            pt4 = this.pt;
+                            var pt4: tool.CPoint = this.pt;
                             pt4.cy -= 2;
                         } else {
                             this.remain = 0;
@@ -185,36 +167,27 @@ class SismicBlade extends tool.Weapon {
                         }
                     }
                 }
-                var owner7: en.Hero;
-                owner7 = this.owner;
+                var owner7: en.Hero = this.owner;
                 var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                var ptCx4: Int;
-                ptCx4 = this.pt.cx;
-                var belowPtCy: Int;
-                belowPtCy = this.pt.cy + 1;
+                var ptCx4: Int = this.pt.cx;
+                var belowPtCy: Int = this.pt.cy + 1;
                 if (!(levelMap4.hasColl(ptCx4, belowPtCy))) {
-                    var owner8: en.Hero;
-                    owner8 = this.owner;
+                    var owner8: en.Hero = this.owner;
                     var levelMap5: LevelMap = (owner8._level == null ? null : owner8._level.map);
-                    var ptCx5: Int;
-                    ptCx5 = this.pt.cx;
+                    var ptCx5: Int = this.pt.cx;
                     var cy: Int;
                     cy = this.pt.cy + 2;
                     if (levelMap5.hasColl(ptCx5, cy)) {
-                        var pt5: tool.CPoint;
-                        pt5 = this.pt;
+                        var pt5: tool.CPoint = this.pt;
                         pt5.cy += 1;
                     } else {
-                        var owner5: en.Hero;
-                        owner5 = this.owner;
+                        var owner5: en.Hero = this.owner;
                         var levelMap6: LevelMap = (owner5._level == null ? null : owner5._level.map);
-                        var ptCx6: Int;
-                        ptCx6 = this.pt.cx;
+                        var ptCx6: Int = this.pt.cx;
                         var cy: Int;
                         cy = this.pt.cy + 3;
                         if (levelMap6.hasColl(ptCx6, cy)) {
-                            var pt6: tool.CPoint;
-                            pt6 = this.pt;
+                            var pt6: tool.CPoint = this.pt;
                             pt6.cy += 2;
                         } else {
                             this.remain = 0;
@@ -223,45 +196,38 @@ class SismicBlade extends tool.Weapon {
                     }
                 }
                 this.owner._level.fx.groundExplosionCompact((this.pt.cx + 0.5) * 24.0, (this.pt.cy + 1) * 24, 1997013);
-                var owner9: en.Hero;
-                owner9 = this.owner;
+                var owner9: en.Hero = this.owner;
                 var e: tool.Team.TeamIterator;
                 if (owner9._team == null) {
                     e = null;
                 } else {
-                    var team: tool.Team;
-                    team = owner9._team;
+                    var team: tool.Team = owner9._team;
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e2: Entity;
-                    e2 = e.next();
+                    var e2: Entity = e.next();
                     var flag: Bool;
                     if (e2.life > 0 && !e2.destroyed) {
-                        var value: Float;
-                        value = (this.pt.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        var value: Float = (this.pt.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
                         flag = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag = false;
                     }
                     var flag2: Bool;
                     if (flag) {
-                        var value2: Float;
-                        value2 = (this.pt.cy + 0.5) * 24.0 - (e2.cy + e2.yr) * 24.0;
+                        var value2: Float = (this.pt.cy + 0.5) * 24.0 - (e2.cy + e2.yr) * 24.0;
                         flag2 = (value2 < 0.0 ? -value2 : value2) <= 48.0;
                     } else {
                         flag2 = false;
                     }
                     if (flag2) {
-                        var a: tool.atk.AttackData;
-                        a = tool.atk.AttackUtils.createFromHero(this.owner, this.dmg, null);
+                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.dmg, null);
                         a.addTag(1);
                         a.addTag(7);
                         a.addTag(14);
                         tool.atk.AttackUtils.hit(a, e2);
                         if (a.isSuccess()) {
-                            var sec: Float;
-                            sec = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e2.getDiminishingFactor(47, 8, 20, null));
+                            var sec: Float = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e2.getDiminishingFactor(47, 8, 20, null));
                             e2.setAffectS(15, sec);
                         }
                     }

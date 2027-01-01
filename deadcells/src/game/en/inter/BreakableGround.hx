@@ -32,29 +32,22 @@ class BreakableGround extends en.Interactive {
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
         var n: Int = y + h;
         for (cy in y...n) {
-            var n2: Int;
-            n2 = x + w;
+            var n2: Int = x + w;
             for (cx in x...n2) {
-                var lvlMap: LevelMap;
-                lvlMap = lvl.map;
-                var wid2: Int;
-                wid2 = lvlMap.wid;
-                var cdat: Int;
-                cdat = lvlMap.collisions[cx + cy * lvlMap.wid];
+                var lvlMap: LevelMap = lvl.map;
+                var wid2: Int = lvlMap.wid;
+                var cdat: Int = lvlMap.collisions[cx + cy * lvlMap.wid];
                 cdat = cdat | 1 | 128 | 2;
-                var lvlMap2: LevelMap;
-                lvlMap2 = lvl.map;
+                var lvlMap2: LevelMap = lvl.map;
                 var collisions: Array<Int>;
                 collisions = cast lvlMap2.collisions;
-                var wid3: Int;
-                wid3 = lvlMap2.wid;
+                var wid3: Int = lvlMap2.wid;
                 collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
         var n3: Int = x + w;
         for (cx in x...n3) {
-            var n4: Int;
-            n4 = y + h + 3;
+            var n4: Int = y + h + 3;
             for (cy in y + h...n4) {
                 lvl.map.addSpot(21, cx, cy);
             }
@@ -206,36 +199,26 @@ class BreakableGround extends en.Interactive {
         var ny: Int = 1;
         var n: Int = this.cy + this.chei;
         for (cy in this.cy...n) {
-            var n2: Int;
-            n2 = this.cx + this.cwid;
+            var n2: Int = this.cx + this.cwid;
             for (cx in this.cx...n2) {
-                var levelMap: LevelMap;
-                levelMap = this._level.map;
-                var wid2: Int;
-                wid2 = levelMap.wid;
-                var cdat: Int;
-                cdat = levelMap.collisions[cx + cy * levelMap.wid];
-                var cdat1: Int;
-                cdat1 = cdat & -2 & -129 & -3;
+                var levelMap: LevelMap = this._level.map;
+                var wid2: Int = levelMap.wid;
+                var cdat: Int = levelMap.collisions[cx + cy * levelMap.wid];
+                var cdat1: Int = cdat & -2 & -129 & -3;
                 cdat = cdat1;
-                var levelMap2: LevelMap;
-                levelMap2 = this._level.map;
+                var levelMap2: LevelMap = this._level.map;
                 var collisions: Array<Int>;
                 collisions = cast levelMap2.collisions;
-                var wid3: Int;
-                wid3 = levelMap2.wid;
+                var wid3: Int = levelMap2.wid;
                 collisions[cx + cy * levelMap2.wid] = cdat1;
-                var divX: Int;
-                divX = (nx - 1 > 1 ? nx - 1 : 1);
-                var divY: Int;
-                divY = ny - 1;
+                var divX: Int = (nx - 1 > 1 ? nx - 1 : 1);
+                var divY: Int = ny - 1;
                 if (divY <= 1) {
                     divY = 1;
                 }
                 for (dy in 0...ny) {
                     for (dx in 0...nx) {
-                        var e: en.GroundPart;
-                        e = new en.GroundPart(this._level, cx, cy, null, false, false);
+                        var e: en.GroundPart = new en.GroundPart(this._level, cx, cy, null, false, false);
                         e.init();
                         e.xr = 0.25 + 0.5 * dx / divX;
                         e.yr = 0.5 + 0.5 * dy / divX;
@@ -245,8 +228,7 @@ class BreakableGround extends en.Interactive {
         }
         var n3: Int = this.cx + this.cwid;
         for (cx in this.cx...n3) {
-            var n4: Int;
-            n4 = this.cy + this.chei + 3;
+            var n4: Int = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx, cy);
             }
@@ -314,10 +296,8 @@ class BreakableGround extends en.Interactive {
                     } else {
                         levelMap2 = e._level.map;
                     }
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var belowECy: Int;
-                    belowECy = e.cy + 1;
+                    var eCx: Int = e.cx;
+                    var belowECy: Int = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -350,10 +330,8 @@ class BreakableGround extends en.Interactive {
         var cwid: Int = this.cwid;
         for (x in 0...cwid) {
             if (this.shakes.exists(x)) {
-                var block: HSprite;
-                block = this.blocks[x];
-                var y: Float;
-                y = Math.random() * cast(this.shakes.get(x), Float);
+                var block: HSprite = this.blocks[x];
+                var y: Float = Math.random() * cast(this.shakes.get(x), Float);
                 block.y = y;
             }
         }
@@ -380,15 +358,12 @@ class BreakableGround extends en.Interactive {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (max * max >= distSq) {
-                    var int2: Float;
-                    int2 = this.int;
+                    var int2: Float = this.int;
                     var dist: Float;
                     if (e == null) {
                         dist = 99999.0;
@@ -398,16 +373,13 @@ class BreakableGround extends en.Interactive {
                             distSq = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var dx: Float;
-                            dx = this.cx + this.xr - (e.cx + e.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                            var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var int3: Float;
-                    int3 = 1.0 - dist / max;
+                    var int3: Float = 1.0 - dist / max;
                     var int: Float;
                     if (int3 < int2) {
                         int = int2;
@@ -443,10 +415,8 @@ class BreakableGround extends en.Interactive {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

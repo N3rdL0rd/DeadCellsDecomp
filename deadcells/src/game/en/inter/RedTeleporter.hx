@@ -41,8 +41,8 @@ class RedTeleporter extends en.Interactive {
         var metaBit: Null<Int> = null;
         var visualBit: Null<Int> = null;
         var flags: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var flag: Bool = (genBit != null ? flags.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
+        if ((genBit != null ? flags.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))))
+            || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null) {
                 if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "TeleportGate" || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Corridor") {
                 var value: Float;
@@ -108,17 +108,15 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var hasColl: Bool;
         if (super.canBeActivated(by)) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var by2: Entity = by;
+            var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
             } else {
                 hasColl = false;
@@ -171,16 +169,13 @@ class RedTeleporter extends en.Interactive {
             var flag3: Bool;
             if (!flag2) {
                 var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = byCx + byCenterCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag3 = true;
@@ -220,16 +215,13 @@ class RedTeleporter extends en.Interactive {
                 var flag6: Bool;
                 if (!flag5) {
                     var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = cx + centerCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = cx + centerCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -253,12 +245,10 @@ class RedTeleporter extends en.Interactive {
                 n9 = cx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -306,17 +296,14 @@ class RedTeleporter extends en.Interactive {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap10: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -325,8 +312,7 @@ class RedTeleporter extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -369,17 +355,14 @@ class RedTeleporter extends en.Interactive {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -388,8 +371,7 @@ class RedTeleporter extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -443,8 +425,7 @@ class RedTeleporter extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -457,8 +438,7 @@ class RedTeleporter extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;

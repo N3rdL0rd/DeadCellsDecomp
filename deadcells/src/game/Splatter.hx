@@ -36,34 +36,26 @@ class Splatter {
             n = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 n = (n3 < value ? n3 + 1 : n3);
             } else {
                 n = 0;
             }
         }
         for (i in 0...n) {
-            var a: Float;
-            a = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var d: Float;
-            d = dist * i / n + Math.random() * 10.0;
-            var e: Splatter;
-            e = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+            var a: Float = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+            var d: Float = dist * i / n + Math.random() * 10.0;
+            var e: Splatter = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
                 e.spr.scaleX *= (0.9 + Math.random() * 0.09999999999999998) * (0.9 + 0.1 * (1.0 - i / n));
                 e.spr.scaleY *= (0.6 + Math.random() * 0.30000000000000004) * (0.8 + 0.2 * (1.0 - i / n));
                 e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
-                var rand: Float;
-                rand = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
+                var rand: Float = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
                 e.spr.rotation = a + rand;
-                var value3: Float;
-                value3 = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
+                var value3: Float = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
                 if (!(value3 < 0.0)) {
-                    var eCd: Cooldown;
-                    eCd = e.cd;
-                    var value4: Float;
-                    value4 = value3 * e.cd.baseFps;
+                    var eCd: Cooldown = e.cd;
+                    var value4: Float = value3 * e.cd.baseFps;
                     eCd.setF("delay", value4, true, function(): Void {
                         e.spr.visible = true;
                     });
@@ -87,34 +79,26 @@ class Splatter {
             n = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 n = (n3 < value ? n3 + 1 : n3);
             } else {
                 n = 0;
             }
         }
         for (i in 0...n) {
-            var a: Float;
-            a = ang + (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-            var d: Float;
-            d = dist * i / n + Math.random() * 10.0;
-            var e: Splatter;
-            e = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+            var a: Float = ang + (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
+            var d: Float = dist * i / n + Math.random() * 10.0;
+            var e: Splatter = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
                 e.spr.scaleX *= (0.6 + Math.random() * 0.20000000000000007) * (0.5 + 0.5 * (1.0 - i / n));
                 e.spr.scaleY *= (0.3 + Math.random() * 0.2) * (0.5 + 0.5 * (1.0 - i / n));
                 e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
-                var rand: Float;
-                rand = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
+                var rand: Float = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
                 e.spr.rotation = a + rand;
-                var value3: Float;
-                value3 = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
+                var value3: Float = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
                 if (!(value3 < 0.0)) {
-                    var eCd: Cooldown;
-                    eCd = e.cd;
-                    var value4: Float;
-                    value4 = value3 * e.cd.baseFps;
+                    var eCd: Cooldown = e.cd;
+                    var value4: Float = value3 * e.cd.baseFps;
                     eCd.setF("delay", value4, function(): Void {
                         e.spr.visible = true;
                     });
@@ -136,30 +120,20 @@ class Splatter {
         for (i in 0...n) {
             a = 6.28 * i / n;
             d = 7.0 + Math.random() * 5.0;
-            var level2: pr.Level;
-            level2 = e._level;
-            var offsetX: Float;
-            offsetX = (e.cx + e.xr) * 24.0 + Math.cos(a) * d;
-            var eCenterY: Float;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var sinVal: Float;
-            sinVal = Math.sin(a);
-            var value5: Float;
-            value5 = e.hei * 0.5;
-            var e: Splatter;
-            e = Splatter.create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
+            var level2: pr.Level = e._level;
+            var offsetX: Float = (e.cx + e.xr) * 24.0 + Math.cos(a) * d;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var sinVal: Float = Math.sin(a);
+            var value5: Float = e.hei * 0.5;
+            var e: Splatter = Splatter.create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
             if (e != null) {
                 e.spr.rotation = (Math.random() * 6.28 : Float);
-                var e1Spr: HSpriteBE;
-                e1Spr = e.spr;
+                var e1Spr: HSpriteBE = e.spr;
                 e1Spr.scaleX = e1Spr.scaleY = 1.0 + (Math.random() * 0.5 : Float);
-                var value6: Float;
-                value6 = Math.random() * 0.05;
+                var value6: Float = Math.random() * 0.05;
                 if (!(value6 < 0.0)) {
-                    var e1Cd: Cooldown;
-                    e1Cd = e.cd;
-                    var value7: Float;
-                    value7 = value6 * e.cd.baseFps;
+                    var e1Cd: Cooldown = e.cd;
+                    var value7: Float = value6 * e.cd.baseFps;
                     e1Cd.setF("delay", value7, function(): Void { e.spr.visible = true; });
                     e.spr.visible = false;
                 }
@@ -169,20 +143,15 @@ class Splatter {
         for (i in 0...n) {
             a = 6.28 * i / n;
             d = 20.0 + Math.random() * 30.0;
-            var e2: Splatter;
-            e2 = Splatter.create(e._level, "bloodDots", (e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, null);
+            var e2: Splatter = Splatter.create(e._level, "bloodDots", (e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, null);
             if (e2 != null) {
                 e2.spr.rotation = a + (Math.random() * 0.3 * (Std.random(2) * 2 - 1) : Float);
-                var e2Spr: HSpriteBE;
-                e2Spr = e2.spr;
+                var e2Spr: HSpriteBE = e2.spr;
                 e2Spr.scaleX = e2Spr.scaleY = 0.6 + (Math.random() * 0.4 : Float);
-                var value8: Float;
-                value8 = Math.random() * 0.25;
+                var value8: Float = Math.random() * 0.25;
                 if (!(value8 < 0.0)) {
-                    var e2Cd: Cooldown;
-                    e2Cd = e2.cd;
-                    var value9: Float;
-                    value9 = value8 * e2.cd.baseFps;
+                    var e2Cd: Cooldown = e2.cd;
+                    var value9: Float = value8 * e2.cd.baseFps;
                     e2Cd.setF("delay", value9, function(): Void { e2.spr.visible = true; });
                     e2.spr.visible = false;
                 }
@@ -214,10 +183,8 @@ class Splatter {
             sSpr2.scaleX = sSpr2.scaleY = 0.7 + Math.random() * 0.30000000000000004;
             var rand: Float = 0.2 + Math.random() * 0.09999999999999998;
             if (!(rand < 0.0)) {
-                var sCd: Cooldown;
-                sCd = s.cd;
-                var value2: Float;
-                value2 = rand * s.cd.baseFps;
+                var sCd: Cooldown = s.cd;
+                var value2: Float = rand * s.cd.baseFps;
                 sCd.setF("delay", value2, function(): Void {
                     s.spr.visible = true;
                 });
@@ -248,10 +215,8 @@ class Splatter {
             sSpr2.scaleX = sSpr2.scaleY = 0.8 + Math.random() * 0.3999999999999999;
             var rand: Float = 0.2 + Math.random() * 0.09999999999999998;
             if (!(rand < 0.0)) {
-                var sCd: Cooldown;
-                sCd = s.cd;
-                var value2: Float;
-                value2 = rand * s.cd.baseFps;
+                var sCd: Cooldown = s.cd;
+                var value2: Float = rand * s.cd.baseFps;
                 sCd.setF("delay", value2, function(): Void {
                     s.spr.visible = true;
                 });
@@ -290,8 +255,7 @@ class Splatter {
             if (!(str != null && tFrame >= 0 && assetsGameElements2.groups.exists(str))) {
                 flag = false;
             } else {
-                var group: LibGroup;
-                group = assetsGameElements2.groups.get(str);
+                var group: LibGroup = assetsGameElements2.groups.get(str);
                 flag = tFrame < group.frames.length && group.frames[tFrame] != null;
             }
         } else {
@@ -356,16 +320,14 @@ class Splatter {
             spr5.a -= (this.quickKill ? 0.02 : 0.002);
             var flag: Bool;
             if (!(0.0 >= this.spr.a)) {
-                var sprScaleX: Float;
-                sprScaleX = this.spr.scaleX;
+                var sprScaleX: Float = this.spr.scaleX;
                 flag = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX) <= 0.03;
             } else {
                 flag = true;
             }
             var flag2: Bool;
             if (!flag) {
-                var sprScaleY: Float;
-                sprScaleY = this.spr.scaleY;
+                var sprScaleY: Float = this.spr.scaleY;
                 flag2 = (sprScaleY < 0.0 ? -sprScaleY : sprScaleY) <= 0.03;
             } else {
                 flag2 = true;

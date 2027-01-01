@@ -201,15 +201,12 @@ class TwitchIrc {
         var msg: String = cmd;
         var paramsLength: Int = params.length;
         for (i in 0...paramsLength) {
-            var isLast: Bool;
-            isLast = i == params.length - 1;
-            var p: String;
-            p = params[i];
+            var isLast: Bool = i == params.length - 1;
+            var p: String = params[i];
             if (p.indexOf("\r\n", null) >= 0) {
                 throw "Invalid character sequence in param";
             }
-            var hasSpace: Bool;
-            hasSpace = p.indexOf(" ", null) >= 0;
+            var hasSpace: Bool = p.indexOf(" ", null) >= 0;
             if (hasSpace && !isLast) {
                 throw "Error: only last command param can contains space!";
             }
@@ -234,18 +231,15 @@ class TwitchIrc {
         }
         var ret: Bool = false;
         while (this.bufpos > 0) {
-            var msg: String;
-            msg = null;
-            var found: Bool;
-            found = false;
+            var msg: String = null;
+            var found: Bool = false;
             var prevBufpos: Int = this.bufpos - 1;
             for (i in 0...prevBufpos) {
                 if (this.buf.get(i) == 13 && this.buf.get(i + 1) == 10) {
                     if (i > 0) {
                         msg = this.buf.sub(0, i).toString();
                     }
-                    var j: Int;
-                    j = i + 2;
+                    var j: Int = i + 2;
                     this.buf.blit(0, this.buf, j, this.bufpos - j);
                     this.bufpos -= j;
                     ret = true;
@@ -267,15 +261,12 @@ class TwitchIrc {
                     tags = new haxe.ds.StringMap<String>();
                     p = 1;
                     while (true) {
-                        var kp: Int;
-                        kp = cmd.indexOf("=", p);
+                        var kp: Int = cmd.indexOf("=", p);
                         if (p >= kp) {
                             break;
                         }
-                        var k: String;
-                        k = cmd.substr(p, kp - p);
-                        var vp: Int;
-                        vp = cmd.indexOf(";", kp);
+                        var k: String = cmd.substr(p, kp - p);
+                        var vp: Int = cmd.indexOf(";", kp);
                         var v: String = (vp < 0 ? cmd.substr(kp + 1, null) : cmd.substr(kp + 1, vp - kp - 1));
                         tags.set(k, v);
                         if (vp < 0) {
@@ -294,8 +285,7 @@ class TwitchIrc {
                 }
                 var params: Array<String> = ([] : Array<String>);
                 while (parts.length > 0) {
-                    var p: String;
-                    p = parts[0];
+                    var p: String = parts[0];
                     if (p.charCodeAt(0) == 58) {
                         params.push(parts.join(" ").substr(1, null));
                         break;
@@ -324,8 +314,7 @@ class TwitchIrc {
             case "JOIN":
                 var chan: String = params[0];
                 if (this.channels.exists(chan)) {
-                    var p: { var joined: Bool; var queue: Array<String>; };
-                    p = this.channels.get(chan);
+                    var p: { var joined: Bool; var queue: Array<String>; } = this.channels.get(chan);
                     p.joined = true;
                     while (true) {
                         if (p.queue.length <= 0) {
@@ -385,8 +374,7 @@ class TwitchIrc {
         var t: Float = Sys.time() - (cast 60);
         var k: { function hasNext(): Bool; function next(): String; } = this.recentMessages.keys();
         while (k.hasNext()) {
-            var k2: String;
-            k2 = k.next();
+            var k2: String = k.next();
             if (cast(this.recentMessages.get(k2), Float) >= t) {
                 n++;
             } else {

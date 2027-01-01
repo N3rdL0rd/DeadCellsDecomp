@@ -271,7 +271,8 @@ class Bomber extends en.Mob {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -324,7 +325,8 @@ class Bomber extends en.Mob {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -411,7 +413,8 @@ class Bomber extends en.Mob {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -475,7 +478,8 @@ class Bomber extends en.Mob {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -629,7 +633,6 @@ class Bomber extends en.Mob {
             g.onTrigger = () -> {
                 var e: tool.Team.TeamIterator;
                 var value2: Float;
-                var n: Bool;
                 var str: String;
                 var this6: Array<Float>;
                 var value3: Float;
@@ -651,6 +654,7 @@ class Bomber extends en.Mob {
                 }
                 while (e.hasNext()) {
                     var e: Entity = e.next();
+                    var n: Bool;
                     if (e.canBeHitBy(g)) {
                         var distSq: Float;
                         if (e == null) {
@@ -905,7 +909,8 @@ class Bomber extends en.Mob {
                                 tr1_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                tr1_var40 = fastSpot != null
+                                    && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                             }
                         } else {
                             tr1_var40 = true;
@@ -958,7 +963,8 @@ class Bomber extends en.Mob {
                                     tr1_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    tr1_var45 = fastSpot2 != null
+                                        && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -1045,7 +1051,8 @@ class Bomber extends en.Mob {
                                             tr1_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            tr1_var60 = fastSpot3 != null
+                                                && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -1109,7 +1116,8 @@ class Bomber extends en.Mob {
                                             tr1_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            tr1_var581 = fastSpot4 != null
+                                                && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                         }
                                     } else {
                                         tr1_var581 = true;
@@ -1372,11 +1380,9 @@ class Bomber extends en.Mob {
             }
             var flag: Bool;
             if (!this.cd.hasSetS("jetpackSmoke", 0.03, false)) {
-                var value: Float;
-                value = this.dx + this.bdx;
+                var value: Float = this.dx + this.bdx;
                 if (!((value < 0.0 ? -value : value) >= 0.04)) {
-                    var value2: Float;
-                    value2 = this.dy + this.bdy;
+                    var value2: Float = this.dy + this.bdy;
                     flag = (value2 < 0.0 ? -value2 : value2) >= 0.04;
                 } else {
                     flag = true;
@@ -1422,8 +1428,7 @@ class Bomber extends en.Mob {
         if (!super.inDetectArea(e)) {
             var dx: Float = this.cx - e.cx;
             if ((dx < 0.0 ? -dx : dx) <= 2.0 && e.cy >= this.cy - 8 && this.cy + 8 >= e.cy) {
-                var dy: Float;
-                dy = this.cy - e.cy;
+                var dy: Float = this.cy - e.cy;
                 flag = (dy < 0.0 ? -dy : dy) >= 3.0;
             } else {
                 flag = false;
@@ -1458,10 +1463,8 @@ class Bomber extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -1504,8 +1507,7 @@ class Bomber extends en.Mob {
                 }
                 var cx: Int;
                 cx = this.cx + ox;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cy2: Int = this.cy;
                 var hasColl: Bool;
                 if (!(levelMap.hasColl(cx, cy2))) {
                     var levelMap2: LevelMap;
@@ -1516,8 +1518,7 @@ class Bomber extends en.Mob {
                     }
                     var cx: Int;
                     cx = this.cx + ox;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var belowCy: Int = this.cy + 1;
                     hasColl = levelMap2.hasColl(cx, belowCy);
                 } else {
                     hasColl = false;
@@ -1616,15 +1617,8 @@ class Bomber extends en.Mob {
                         flyTo2.cy = t.y;
                     }
                 }
-                var noColl: Bool;
-                if (super.distToGroundCase() <= 2.0) {
-                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    noColl = !(levelMap3.hasColl(cx2, cy2));
-                } else {
-                    noColl = false;
-                }
+                var noColl: Bool = super.distToGroundCase() <= 2.0
+                    && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
                 if (noColl) {
                     this.stopFlight(true);
                 }
@@ -1639,15 +1633,9 @@ class Bomber extends en.Mob {
                     flyTo3.cy = tcy;
                     this.cd.setF("isTrackingForDive", (cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps, false);
                 }
-                var noColl: Bool;
-                if ((targetIsUndercover || !this.diveSkill.isReady()) && super.distToGroundCase() <= 3.0) {
-                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int = this.cx;
-                    var cy3: Int = this.cy;
-                    noColl = !(levelMap5.hasColl(cx3, cy3));
-                } else {
-                    noColl = false;
-                }
+                var noColl: Bool = (targetIsUndercover || !this.diveSkill.isReady())
+                    && super.distToGroundCase() <= 3.0
+                    && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
                 var flag7: Bool;
                 if (noColl) {
                     var pf: Platform = this.aTarget.get_pf();
@@ -1740,13 +1728,11 @@ class Bomber extends en.Mob {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag: Bool;
                 if (e2.life > 0 && !e2.destroyed) {
                     var diveSkillArea: tool.Area;
@@ -1758,68 +1744,42 @@ class Bomber extends en.Mob {
                                 if (diveSkillArea.relativeTo == null) {
                                     value = diveSkillArea.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = diveSkillArea.relativeTo;
-                                    var cx2: Int;
-                                    cx2 = relativeTo3.cx;
-                                    var cx3: Float;
-                                    cx3 = relativeTo3.cx;
-                                    var xr2: Float;
-                                    xr2 = relativeTo3.xr;
-                                    var value2: Float;
-                                    value2 = (cx3 + relativeTo3.xr) * 24.0;
-                                    var relativeTo2: Entity;
-                                    relativeTo2 = diveSkillArea.relativeTo;
+                                    var relativeTo3: Entity = diveSkillArea.relativeTo;
+                                    var cx2: Int = relativeTo3.cx;
+                                    var cx3: Float = relativeTo3.cx;
+                                    var xr2: Float = relativeTo3.xr;
+                                    var value2: Float = (cx3 + relativeTo3.xr) * 24.0;
+                                    var relativeTo2: Entity = diveSkillArea.relativeTo;
                                     value = value2 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
-                                var e1Cx: Int;
-                                e1Cx = e2.cx;
-                                var e1Cx2: Float;
-                                e1Cx2 = e2.cx;
-                                var e1Xr: Float;
-                                e1Xr = e2.xr;
-                                var value3: Float;
-                                value3 = (e1Cx2 + e2.xr) * 24.0;
-                                var e1Radius: Float;
-                                e1Radius = e2.radius;
-                                var diff: Float;
-                                diff = value3 - e2.radius;
-                                var widPx2: Float;
-                                widPx2 = diveSkillArea.widPx;
+                                var e1Cx: Int = e2.cx;
+                                var e1Cx2: Float = e2.cx;
+                                var e1Xr: Float = e2.xr;
+                                var value3: Float = (e1Cx2 + e2.xr) * 24.0;
+                                var e1Radius: Float = e2.radius;
+                                var diff: Float = value3 - e2.radius;
+                                var widPx2: Float = diveSkillArea.widPx;
                                 var flag2: Bool;
                                 if (value >= diff - diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value5: Float;
                                     if (diveSkillArea.relativeTo == null) {
                                         value5 = diveSkillArea.x;
                                     } else {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = diveSkillArea.relativeTo;
-                                        var cx4: Int;
-                                        cx4 = relativeTo4.cx;
-                                        var cx5: Float;
-                                        cx5 = relativeTo4.cx;
-                                        var xr3: Float;
-                                        xr3 = relativeTo4.xr;
-                                        var value6: Float;
-                                        value6 = (cx5 + relativeTo4.xr) * 24.0;
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = diveSkillArea.relativeTo;
+                                        var relativeTo4: Entity = diveSkillArea.relativeTo;
+                                        var cx4: Int = relativeTo4.cx;
+                                        var cx5: Float = relativeTo4.cx;
+                                        var xr3: Float = relativeTo4.xr;
+                                        var value6: Float = (cx5 + relativeTo4.xr) * 24.0;
+                                        var relativeTo5: Entity = diveSkillArea.relativeTo;
                                         value5 = value6 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
-                                    var e1Cx3: Int;
-                                    e1Cx3 = e2.cx;
-                                    var e1Cx4: Float;
-                                    e1Cx4 = e2.cx;
-                                    var e1Xr2: Float;
-                                    e1Xr2 = e2.xr;
-                                    var value7: Float;
-                                    value7 = (e1Cx4 + e2.xr) * 24.0;
-                                    var e1Radius2: Float;
-                                    e1Radius2 = e2.radius;
-                                    var value8: Float;
-                                    value8 = value7 + e2.radius;
-                                    var widPx3: Float;
-                                    widPx3 = diveSkillArea.widPx;
+                                    var e1Cx3: Int = e2.cx;
+                                    var e1Cx4: Float = e2.cx;
+                                    var e1Xr2: Float = e2.xr;
+                                    var value7: Float = (e1Cx4 + e2.xr) * 24.0;
+                                    var e1Radius2: Float = e2.radius;
+                                    var value8: Float = value7 + e2.radius;
+                                    var widPx3: Float = diveSkillArea.widPx;
                                     flag2 = value5 < value8 + diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
@@ -1830,56 +1790,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value9 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = diveSkillArea.relativeTo;
+                                        var relativeTo6: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo7: Entity;
-                                            relativeTo7 = diveSkillArea.relativeTo;
-                                            var cy2: Int;
-                                            cy2 = relativeTo7.cy;
-                                            var cy3: Float;
-                                            cy3 = relativeTo7.cy;
-                                            var yr2: Float;
-                                            yr2 = relativeTo7.yr;
-                                            var value10: Float;
-                                            value10 = (cy3 + relativeTo7.yr) * 24.0;
-                                            var relativeTo8: Entity;
-                                            relativeTo8 = diveSkillArea.relativeTo;
+                                            var relativeTo7: Entity = diveSkillArea.relativeTo;
+                                            var cy2: Int = relativeTo7.cy;
+                                            var cy3: Float = relativeTo7.cy;
+                                            var yr2: Float = relativeTo7.yr;
+                                            var value10: Float = (cy3 + relativeTo7.yr) * 24.0;
+                                            var relativeTo8: Entity = diveSkillArea.relativeTo;
                                             value9 = value10 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo9: Entity;
-                                            relativeTo9 = diveSkillArea.relativeTo;
-                                            var cy4: Int;
-                                            cy4 = relativeTo9.cy;
-                                            var cy5: Float;
-                                            cy5 = relativeTo9.cy;
-                                            var yr3: Float;
-                                            yr3 = relativeTo9.yr;
-                                            var value11: Float;
-                                            value11 = (cy5 + relativeTo9.yr) * 24.0;
-                                            var hei2: Float;
-                                            hei2 = relativeTo9.hei;
+                                            var relativeTo9: Entity = diveSkillArea.relativeTo;
+                                            var cy4: Int = relativeTo9.cy;
+                                            var cy5: Float = relativeTo9.cy;
+                                            var yr3: Float = relativeTo9.yr;
+                                            var value11: Float = (cy5 + relativeTo9.yr) * 24.0;
+                                            var hei2: Float = relativeTo9.hei;
                                             value9 = value11 - relativeTo9.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy: Int;
-                                    e1Cy = e2.cy;
-                                    var e1Cy2: Float;
-                                    e1Cy2 = e2.cy;
-                                    var e1Yr: Float;
-                                    e1Yr = e2.yr;
-                                    var value12: Float;
-                                    value12 = (e1Cy2 + e2.yr) * 24.0;
-                                    var e1Hei: Float;
-                                    e1Hei = e2.hei;
-                                    var value13: Float;
-                                    value13 = value12 - e2.hei * 0.5;
-                                    var e1Hei2: Float;
-                                    e1Hei2 = e2.hei;
-                                    var value14: Float;
-                                    value14 = value13 - e2.hei * 0.5;
-                                    var widPx4: Float;
-                                    widPx4 = diveSkillArea.widPx;
+                                    var e1Cy: Int = e2.cy;
+                                    var e1Cy2: Float = e2.cy;
+                                    var e1Yr: Float = e2.yr;
+                                    var value12: Float = (e1Cy2 + e2.yr) * 24.0;
+                                    var e1Hei: Float = e2.hei;
+                                    var value13: Float = value12 - e2.hei * 0.5;
+                                    var e1Hei2: Float = e2.hei;
+                                    var value14: Float = value13 - e2.hei * 0.5;
+                                    var widPx4: Float = diveSkillArea.widPx;
                                     flag3 = value9 >= value14 - diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
@@ -1889,56 +1827,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value15 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = diveSkillArea.relativeTo;
+                                        var relativeTo10: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo11: Entity;
-                                            relativeTo11 = diveSkillArea.relativeTo;
-                                            var cy6: Int;
-                                            cy6 = relativeTo11.cy;
-                                            var cy7: Float;
-                                            cy7 = relativeTo11.cy;
-                                            var yr4: Float;
-                                            yr4 = relativeTo11.yr;
-                                            var value16: Float;
-                                            value16 = (cy7 + relativeTo11.yr) * 24.0;
-                                            var relativeTo12: Entity;
-                                            relativeTo12 = diveSkillArea.relativeTo;
+                                            var relativeTo11: Entity = diveSkillArea.relativeTo;
+                                            var cy6: Int = relativeTo11.cy;
+                                            var cy7: Float = relativeTo11.cy;
+                                            var yr4: Float = relativeTo11.yr;
+                                            var value16: Float = (cy7 + relativeTo11.yr) * 24.0;
+                                            var relativeTo12: Entity = diveSkillArea.relativeTo;
                                             value15 = value16 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo13: Entity;
-                                            relativeTo13 = diveSkillArea.relativeTo;
-                                            var cy8: Int;
-                                            cy8 = relativeTo13.cy;
-                                            var cy9: Float;
-                                            cy9 = relativeTo13.cy;
-                                            var yr5: Float;
-                                            yr5 = relativeTo13.yr;
-                                            var value17: Float;
-                                            value17 = (cy9 + relativeTo13.yr) * 24.0;
-                                            var hei3: Float;
-                                            hei3 = relativeTo13.hei;
+                                            var relativeTo13: Entity = diveSkillArea.relativeTo;
+                                            var cy8: Int = relativeTo13.cy;
+                                            var cy9: Float = relativeTo13.cy;
+                                            var yr5: Float = relativeTo13.yr;
+                                            var value17: Float = (cy9 + relativeTo13.yr) * 24.0;
+                                            var hei3: Float = relativeTo13.hei;
                                             value15 = value17 - relativeTo13.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy3: Int;
-                                    e1Cy3 = e2.cy;
-                                    var e1Cy4: Float;
-                                    e1Cy4 = e2.cy;
-                                    var e1Yr2: Float;
-                                    e1Yr2 = e2.yr;
-                                    var value18: Float;
-                                    value18 = (e1Cy4 + e2.yr) * 24.0;
-                                    var e1Hei3: Float;
-                                    e1Hei3 = e2.hei;
-                                    var value19: Float;
-                                    value19 = value18 - e2.hei * 0.5;
-                                    var e1Hei4: Float;
-                                    e1Hei4 = e2.hei;
-                                    var value20: Float;
-                                    value20 = value19 + e2.hei * 0.5;
-                                    var widPx5: Float;
-                                    widPx5 = diveSkillArea.widPx;
+                                    var e1Cy3: Int = e2.cy;
+                                    var e1Cy4: Float = e2.cy;
+                                    var e1Yr2: Float = e2.yr;
+                                    var value18: Float = (e1Cy4 + e2.yr) * 24.0;
+                                    var e1Hei3: Float = e2.hei;
+                                    var value19: Float = value18 - e2.hei * 0.5;
+                                    var e1Hei4: Float = e2.hei;
+                                    var value20: Float = value19 + e2.hei * 0.5;
+                                    var widPx5: Float = diveSkillArea.widPx;
                                     flag = value15 < value20 + diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
@@ -1948,68 +1864,42 @@ class Bomber extends en.Mob {
                                 if (diveSkillArea.relativeTo == null) {
                                     value21 = diveSkillArea.x;
                                 } else {
-                                    var relativeTo14: Entity;
-                                    relativeTo14 = diveSkillArea.relativeTo;
-                                    var cx6: Int;
-                                    cx6 = relativeTo14.cx;
-                                    var cx7: Float;
-                                    cx7 = relativeTo14.cx;
-                                    var xr4: Float;
-                                    xr4 = relativeTo14.xr;
-                                    var value22: Float;
-                                    value22 = (cx7 + relativeTo14.xr) * 24.0;
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = diveSkillArea.relativeTo;
+                                    var relativeTo14: Entity = diveSkillArea.relativeTo;
+                                    var cx6: Int = relativeTo14.cx;
+                                    var cx7: Float = relativeTo14.cx;
+                                    var xr4: Float = relativeTo14.xr;
+                                    var value22: Float = (cx7 + relativeTo14.xr) * 24.0;
+                                    var relativeTo15: Entity = diveSkillArea.relativeTo;
                                     value21 = value22 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
-                                var e1Cx5: Int;
-                                e1Cx5 = e2.cx;
-                                var e1Cx6: Float;
-                                e1Cx6 = e2.cx;
-                                var e1Xr3: Float;
-                                e1Xr3 = e2.xr;
-                                var value23: Float;
-                                value23 = (e1Cx6 + e2.xr) * 24.0;
-                                var e1Radius3: Float;
-                                e1Radius3 = e2.radius;
-                                var diff: Float;
-                                diff = value23 - e2.radius;
-                                var widPx6: Float;
-                                widPx6 = diveSkillArea.widPx;
+                                var e1Cx5: Int = e2.cx;
+                                var e1Cx6: Float = e2.cx;
+                                var e1Xr3: Float = e2.xr;
+                                var value23: Float = (e1Cx6 + e2.xr) * 24.0;
+                                var e1Radius3: Float = e2.radius;
+                                var diff: Float = value23 - e2.radius;
+                                var widPx6: Float = diveSkillArea.widPx;
                                 var flag4: Bool;
                                 if (value21 >= diff - diveSkillArea.widPx * 0.5) {
                                     var value25: Float;
                                     if (diveSkillArea.relativeTo == null) {
                                         value25 = diveSkillArea.x;
                                     } else {
-                                        var relativeTo16: Entity;
-                                        relativeTo16 = diveSkillArea.relativeTo;
-                                        var cx8: Int;
-                                        cx8 = relativeTo16.cx;
-                                        var cx9: Float;
-                                        cx9 = relativeTo16.cx;
-                                        var xr5: Float;
-                                        xr5 = relativeTo16.xr;
-                                        var value26: Float;
-                                        value26 = (cx9 + relativeTo16.xr) * 24.0;
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = diveSkillArea.relativeTo;
+                                        var relativeTo16: Entity = diveSkillArea.relativeTo;
+                                        var cx8: Int = relativeTo16.cx;
+                                        var cx9: Float = relativeTo16.cx;
+                                        var xr5: Float = relativeTo16.xr;
+                                        var value26: Float = (cx9 + relativeTo16.xr) * 24.0;
+                                        var relativeTo17: Entity = diveSkillArea.relativeTo;
                                         value25 = value26 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
-                                    var e1Cx7: Int;
-                                    e1Cx7 = e2.cx;
-                                    var e1Cx8: Float;
-                                    e1Cx8 = e2.cx;
-                                    var e1Xr4: Float;
-                                    e1Xr4 = e2.xr;
-                                    var value27: Float;
-                                    value27 = (e1Cx8 + e2.xr) * 24.0;
-                                    var e1Radius4: Float;
-                                    e1Radius4 = e2.radius;
-                                    var value28: Float;
-                                    value28 = value27 + e2.radius;
-                                    var widPx7: Float;
-                                    widPx7 = diveSkillArea.widPx;
+                                    var e1Cx7: Int = e2.cx;
+                                    var e1Cx8: Float = e2.cx;
+                                    var e1Xr4: Float = e2.xr;
+                                    var value27: Float = (e1Cx8 + e2.xr) * 24.0;
+                                    var e1Radius4: Float = e2.radius;
+                                    var value28: Float = value27 + e2.radius;
+                                    var widPx7: Float = diveSkillArea.widPx;
                                     flag4 = value25 < value28 + diveSkillArea.widPx * 0.5;
                                 } else {
                                     flag4 = false;
@@ -2020,56 +1910,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value29 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo18: Entity;
-                                        relativeTo18 = diveSkillArea.relativeTo;
+                                        var relativeTo18: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity;
-                                            relativeTo19 = diveSkillArea.relativeTo;
-                                            var cy10: Int;
-                                            cy10 = relativeTo19.cy;
-                                            var cy11: Float;
-                                            cy11 = relativeTo19.cy;
-                                            var yr6: Float;
-                                            yr6 = relativeTo19.yr;
-                                            var value30: Float;
-                                            value30 = (cy11 + relativeTo19.yr) * 24.0;
-                                            var relativeTo20: Entity;
-                                            relativeTo20 = diveSkillArea.relativeTo;
+                                            var relativeTo19: Entity = diveSkillArea.relativeTo;
+                                            var cy10: Int = relativeTo19.cy;
+                                            var cy11: Float = relativeTo19.cy;
+                                            var yr6: Float = relativeTo19.yr;
+                                            var value30: Float = (cy11 + relativeTo19.yr) * 24.0;
+                                            var relativeTo20: Entity = diveSkillArea.relativeTo;
                                             value29 = value30 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo21: Entity;
-                                            relativeTo21 = diveSkillArea.relativeTo;
-                                            var cy12: Int;
-                                            cy12 = relativeTo21.cy;
-                                            var cy13: Float;
-                                            cy13 = relativeTo21.cy;
-                                            var yr7: Float;
-                                            yr7 = relativeTo21.yr;
-                                            var value31: Float;
-                                            value31 = (cy13 + relativeTo21.yr) * 24.0;
-                                            var hei4: Float;
-                                            hei4 = relativeTo21.hei;
+                                            var relativeTo21: Entity = diveSkillArea.relativeTo;
+                                            var cy12: Int = relativeTo21.cy;
+                                            var cy13: Float = relativeTo21.cy;
+                                            var yr7: Float = relativeTo21.yr;
+                                            var value31: Float = (cy13 + relativeTo21.yr) * 24.0;
+                                            var hei4: Float = relativeTo21.hei;
                                             value29 = value31 - relativeTo21.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy5: Int;
-                                    e1Cy5 = e2.cy;
-                                    var e1Cy6: Float;
-                                    e1Cy6 = e2.cy;
-                                    var e1Yr3: Float;
-                                    e1Yr3 = e2.yr;
-                                    var value32: Float;
-                                    value32 = (e1Cy6 + e2.yr) * 24.0;
-                                    var e1Hei5: Float;
-                                    e1Hei5 = e2.hei;
-                                    var value33: Float;
-                                    value33 = value32 - e2.hei * 0.5;
-                                    var e1Hei6: Float;
-                                    e1Hei6 = e2.hei;
-                                    var value34: Float;
-                                    value34 = value33 - e2.hei * 0.5;
-                                    var heiPx2: Float;
-                                    heiPx2 = diveSkillArea.heiPx;
+                                    var e1Cy5: Int = e2.cy;
+                                    var e1Cy6: Float = e2.cy;
+                                    var e1Yr3: Float = e2.yr;
+                                    var value32: Float = (e1Cy6 + e2.yr) * 24.0;
+                                    var e1Hei5: Float = e2.hei;
+                                    var value33: Float = value32 - e2.hei * 0.5;
+                                    var e1Hei6: Float = e2.hei;
+                                    var value34: Float = value33 - e2.hei * 0.5;
+                                    var heiPx2: Float = diveSkillArea.heiPx;
                                     flag5 = value29 >= value34 - diveSkillArea.heiPx * 0.5;
                                 } else {
                                     flag5 = false;
@@ -2079,56 +1947,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value35 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = diveSkillArea.relativeTo;
+                                        var relativeTo22: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo23: Entity;
-                                            relativeTo23 = diveSkillArea.relativeTo;
-                                            var cy14: Int;
-                                            cy14 = relativeTo23.cy;
-                                            var cy15: Float;
-                                            cy15 = relativeTo23.cy;
-                                            var yr8: Float;
-                                            yr8 = relativeTo23.yr;
-                                            var value36: Float;
-                                            value36 = (cy15 + relativeTo23.yr) * 24.0;
-                                            var relativeTo24: Entity;
-                                            relativeTo24 = diveSkillArea.relativeTo;
+                                            var relativeTo23: Entity = diveSkillArea.relativeTo;
+                                            var cy14: Int = relativeTo23.cy;
+                                            var cy15: Float = relativeTo23.cy;
+                                            var yr8: Float = relativeTo23.yr;
+                                            var value36: Float = (cy15 + relativeTo23.yr) * 24.0;
+                                            var relativeTo24: Entity = diveSkillArea.relativeTo;
                                             value35 = value36 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo25: Entity;
-                                            relativeTo25 = diveSkillArea.relativeTo;
-                                            var cy16: Int;
-                                            cy16 = relativeTo25.cy;
-                                            var cy17: Float;
-                                            cy17 = relativeTo25.cy;
-                                            var yr9: Float;
-                                            yr9 = relativeTo25.yr;
-                                            var value37: Float;
-                                            value37 = (cy17 + relativeTo25.yr) * 24.0;
-                                            var hei5: Float;
-                                            hei5 = relativeTo25.hei;
+                                            var relativeTo25: Entity = diveSkillArea.relativeTo;
+                                            var cy16: Int = relativeTo25.cy;
+                                            var cy17: Float = relativeTo25.cy;
+                                            var yr9: Float = relativeTo25.yr;
+                                            var value37: Float = (cy17 + relativeTo25.yr) * 24.0;
+                                            var hei5: Float = relativeTo25.hei;
                                             value35 = value37 - relativeTo25.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy7: Int;
-                                    e1Cy7 = e2.cy;
-                                    var e1Cy8: Float;
-                                    e1Cy8 = e2.cy;
-                                    var e1Yr4: Float;
-                                    e1Yr4 = e2.yr;
-                                    var value38: Float;
-                                    value38 = (e1Cy8 + e2.yr) * 24.0;
-                                    var e1Hei7: Float;
-                                    e1Hei7 = e2.hei;
-                                    var value39: Float;
-                                    value39 = value38 - e2.hei * 0.5;
-                                    var e1Hei8: Float;
-                                    e1Hei8 = e2.hei;
-                                    var value40: Float;
-                                    value40 = value39 + e2.hei * 0.5;
-                                    var heiPx3: Float;
-                                    heiPx3 = diveSkillArea.heiPx;
+                                    var e1Cy7: Int = e2.cy;
+                                    var e1Cy8: Float = e2.cy;
+                                    var e1Yr4: Float = e2.yr;
+                                    var value38: Float = (e1Cy8 + e2.yr) * 24.0;
+                                    var e1Hei7: Float = e2.hei;
+                                    var value39: Float = value38 - e2.hei * 0.5;
+                                    var e1Hei8: Float = e2.hei;
+                                    var value40: Float = value39 + e2.hei * 0.5;
+                                    var heiPx3: Float = diveSkillArea.heiPx;
                                     flag = value35 < value40 + diveSkillArea.heiPx * 0.5;
                                 } else {
                                     flag = false;
@@ -2140,158 +1986,96 @@ class Bomber extends en.Mob {
                                 if (diveSkillArea.relativeTo == null) {
                                     value41 = diveSkillArea.x;
                                 } else {
-                                    var relativeTo26: Entity;
-                                    relativeTo26 = diveSkillArea.relativeTo;
-                                    var cx10: Int;
-                                    cx10 = relativeTo26.cx;
-                                    var cx11: Float;
-                                    cx11 = relativeTo26.cx;
-                                    var xr6: Float;
-                                    xr6 = relativeTo26.xr;
-                                    var value42: Float;
-                                    value42 = cx11 + relativeTo26.xr;
-                                    var relativeTo27: Entity;
-                                    relativeTo27 = diveSkillArea.relativeTo;
+                                    var relativeTo26: Entity = diveSkillArea.relativeTo;
+                                    var cx10: Int = relativeTo26.cx;
+                                    var cx11: Float = relativeTo26.cx;
+                                    var xr6: Float = relativeTo26.xr;
+                                    var value42: Float = cx11 + relativeTo26.xr;
+                                    var relativeTo27: Entity = diveSkillArea.relativeTo;
                                     value41 = value42 * 24.0 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
                                 var value43: Float;
                                 if (diveSkillArea.relativeTo == null) {
                                     value43 = diveSkillArea.y;
                                 } else {
-                                    var relativeTo28: Entity;
-                                    relativeTo28 = diveSkillArea.relativeTo;
+                                    var relativeTo28: Entity = diveSkillArea.relativeTo;
                                     if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo29: Entity;
-                                        relativeTo29 = diveSkillArea.relativeTo;
-                                        var cy18: Int;
-                                        cy18 = relativeTo29.cy;
-                                        var cy19: Float;
-                                        cy19 = relativeTo29.cy;
-                                        var yr10: Float;
-                                        yr10 = relativeTo29.yr;
-                                        var value44: Float;
-                                        value44 = cy19 + relativeTo29.yr;
-                                        var relativeTo30: Entity;
-                                        relativeTo30 = diveSkillArea.relativeTo;
+                                        var relativeTo29: Entity = diveSkillArea.relativeTo;
+                                        var cy18: Int = relativeTo29.cy;
+                                        var cy19: Float = relativeTo29.cy;
+                                        var yr10: Float = relativeTo29.yr;
+                                        var value44: Float = cy19 + relativeTo29.yr;
+                                        var relativeTo30: Entity = diveSkillArea.relativeTo;
                                         value43 = value44 * 24.0 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                     } else {
-                                        var relativeTo31: Entity;
-                                        relativeTo31 = diveSkillArea.relativeTo;
-                                        var cy20: Int;
-                                        cy20 = relativeTo31.cy;
-                                        var cy21: Float;
-                                        cy21 = relativeTo31.cy;
-                                        var yr11: Float;
-                                        yr11 = relativeTo31.yr;
-                                        var value45: Float;
-                                        value45 = cy21 + relativeTo31.yr;
-                                        var hei6: Float;
-                                        hei6 = relativeTo31.hei;
+                                        var relativeTo31: Entity = diveSkillArea.relativeTo;
+                                        var cy20: Int = relativeTo31.cy;
+                                        var cy21: Float = relativeTo31.cy;
+                                        var yr11: Float = relativeTo31.yr;
+                                        var value45: Float = cy21 + relativeTo31.yr;
+                                        var hei6: Float = relativeTo31.hei;
                                         value43 = value45 * 24.0 - relativeTo31.hei * 0.5 + diveSkillArea.y;
                                     }
                                 }
-                                var e1Cx9: Int;
-                                e1Cx9 = e2.cx;
-                                var e1Cx10: Float;
-                                e1Cx10 = e2.cx;
-                                var e1Xr5: Float;
-                                e1Xr5 = e2.xr;
-                                var value46: Float;
-                                value46 = (e1Cx10 + e2.xr) * 24.0;
-                                var e1Cy9: Int;
-                                e1Cy9 = e2.cy;
-                                var e1Cy10: Float;
-                                e1Cy10 = e2.cy;
-                                var e1Yr5: Float;
-                                e1Yr5 = e2.yr;
-                                var value47: Float;
-                                value47 = (e1Cy10 + e2.yr) * 24.0;
-                                var e1Hei9: Float;
-                                e1Hei9 = e2.hei;
-                                var value48: Float;
-                                value48 = value47 - e2.hei * 0.5;
-                                var widPx8: Float;
-                                widPx8 = diveSkillArea.widPx;
-                                var value49: Float;
-                                value49 = diveSkillArea.widPx / 24.0 * 24.0 * 0.5;
-                                var e1Radius5: Float;
-                                e1Radius5 = e2.radius;
-                                var value50: Float;
-                                value50 = value49 + e2.radius;
-                                var widPx9: Float;
-                                widPx9 = diveSkillArea.widPx;
-                                var wid: Float;
-                                wid = diveSkillArea.widPx / 24.0;
-                                var e1Radius6: Float;
-                                e1Radius6 = e2.radius;
+                                var e1Cx9: Int = e2.cx;
+                                var e1Cx10: Float = e2.cx;
+                                var e1Xr5: Float = e2.xr;
+                                var value46: Float = (e1Cx10 + e2.xr) * 24.0;
+                                var e1Cy9: Int = e2.cy;
+                                var e1Cy10: Float = e2.cy;
+                                var e1Yr5: Float = e2.yr;
+                                var value47: Float = (e1Cy10 + e2.yr) * 24.0;
+                                var e1Hei9: Float = e2.hei;
+                                var value48: Float = value47 - e2.hei * 0.5;
+                                var widPx8: Float = diveSkillArea.widPx;
+                                var value49: Float = diveSkillArea.widPx / 24.0 * 24.0 * 0.5;
+                                var e1Radius5: Float = e2.radius;
+                                var value50: Float = value49 + e2.radius;
+                                var widPx9: Float = diveSkillArea.widPx;
+                                var wid: Float = diveSkillArea.widPx / 24.0;
+                                var e1Radius6: Float = e2.radius;
                                 flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (diveSkillArea.relativeTo == null) {
                                     value52 = diveSkillArea.x;
                                 } else {
-                                    var relativeTo32: Entity;
-                                    relativeTo32 = diveSkillArea.relativeTo;
-                                    var cx12: Int;
-                                    cx12 = relativeTo32.cx;
-                                    var cx13: Float;
-                                    cx13 = relativeTo32.cx;
-                                    var xr7: Float;
-                                    xr7 = relativeTo32.xr;
-                                    var value53: Float;
-                                    value53 = cx13 + relativeTo32.xr;
-                                    var relativeTo33: Entity;
-                                    relativeTo33 = diveSkillArea.relativeTo;
+                                    var relativeTo32: Entity = diveSkillArea.relativeTo;
+                                    var cx12: Int = relativeTo32.cx;
+                                    var cx13: Float = relativeTo32.cx;
+                                    var xr7: Float = relativeTo32.xr;
+                                    var value53: Float = cx13 + relativeTo32.xr;
+                                    var relativeTo33: Entity = diveSkillArea.relativeTo;
                                     value52 = value53 * 24.0 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
-                                var e1Cx11: Int;
-                                e1Cx11 = e2.cx;
-                                var e1Cx12: Float;
-                                e1Cx12 = e2.cx;
-                                var e1Xr6: Float;
-                                e1Xr6 = e2.xr;
-                                var value54: Float;
-                                value54 = (e1Cx12 + e2.xr) * 24.0;
-                                var widPx10: Float;
-                                widPx10 = diveSkillArea.widPx;
-                                var value55: Float;
-                                value55 = value52 - diveSkillArea.widPx * 0.5;
-                                var e1Radius7: Float;
-                                e1Radius7 = e2.radius;
+                                var e1Cx11: Int = e2.cx;
+                                var e1Cx12: Float = e2.cx;
+                                var e1Xr6: Float = e2.xr;
+                                var value54: Float = (e1Cx12 + e2.xr) * 24.0;
+                                var widPx10: Float = diveSkillArea.widPx;
+                                var value55: Float = value52 - diveSkillArea.widPx * 0.5;
+                                var e1Radius7: Float = e2.radius;
                                 var flag6: Bool;
                                 if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (diveSkillArea.relativeTo == null) {
                                         value56 = diveSkillArea.x;
                                     } else {
-                                        var relativeTo34: Entity;
-                                        relativeTo34 = diveSkillArea.relativeTo;
-                                        var cx14: Int;
-                                        cx14 = relativeTo34.cx;
-                                        var cx15: Float;
-                                        cx15 = relativeTo34.cx;
-                                        var xr8: Float;
-                                        xr8 = relativeTo34.xr;
-                                        var value57: Float;
-                                        value57 = cx15 + relativeTo34.xr;
-                                        var relativeTo35: Entity;
-                                        relativeTo35 = diveSkillArea.relativeTo;
+                                        var relativeTo34: Entity = diveSkillArea.relativeTo;
+                                        var cx14: Int = relativeTo34.cx;
+                                        var cx15: Float = relativeTo34.cx;
+                                        var xr8: Float = relativeTo34.xr;
+                                        var value57: Float = cx15 + relativeTo34.xr;
+                                        var relativeTo35: Entity = diveSkillArea.relativeTo;
                                         value56 = value57 * 24.0 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
-                                    var e1Cx13: Int;
-                                    e1Cx13 = e2.cx;
-                                    var e1Cx14: Float;
-                                    e1Cx14 = e2.cx;
-                                    var e1Xr7: Float;
-                                    e1Xr7 = e2.xr;
-                                    var value58: Float;
-                                    value58 = e1Cx14 + e2.xr;
-                                    var widPx11: Float;
-                                    widPx11 = diveSkillArea.widPx;
-                                    var value59: Float;
-                                    value59 = value56 + diveSkillArea.widPx * 0.5;
-                                    var e1Radius8: Float;
-                                    e1Radius8 = e2.radius;
+                                    var e1Cx13: Int = e2.cx;
+                                    var e1Cx14: Float = e2.cx;
+                                    var e1Xr7: Float = e2.xr;
+                                    var value58: Float = e1Cx14 + e2.xr;
+                                    var widPx11: Float = diveSkillArea.widPx;
+                                    var value59: Float = value56 + diveSkillArea.widPx * 0.5;
+                                    var e1Radius8: Float = e2.radius;
                                     flag6 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
@@ -2302,56 +2086,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value60 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo36: Entity;
-                                        relativeTo36 = diveSkillArea.relativeTo;
+                                        var relativeTo36: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo37: Entity;
-                                            relativeTo37 = diveSkillArea.relativeTo;
-                                            var cy22: Int;
-                                            cy22 = relativeTo37.cy;
-                                            var cy23: Float;
-                                            cy23 = relativeTo37.cy;
-                                            var yr12: Float;
-                                            yr12 = relativeTo37.yr;
-                                            var value61: Float;
-                                            value61 = cy23 + relativeTo37.yr;
-                                            var relativeTo38: Entity;
-                                            relativeTo38 = diveSkillArea.relativeTo;
+                                            var relativeTo37: Entity = diveSkillArea.relativeTo;
+                                            var cy22: Int = relativeTo37.cy;
+                                            var cy23: Float = relativeTo37.cy;
+                                            var yr12: Float = relativeTo37.yr;
+                                            var value61: Float = cy23 + relativeTo37.yr;
+                                            var relativeTo38: Entity = diveSkillArea.relativeTo;
                                             value60 = value61 * 24.0 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo39: Entity;
-                                            relativeTo39 = diveSkillArea.relativeTo;
-                                            var cy24: Int;
-                                            cy24 = relativeTo39.cy;
-                                            var cy25: Float;
-                                            cy25 = relativeTo39.cy;
-                                            var yr13: Float;
-                                            yr13 = relativeTo39.yr;
-                                            var value62: Float;
-                                            value62 = cy25 + relativeTo39.yr;
-                                            var hei7: Float;
-                                            hei7 = relativeTo39.hei;
+                                            var relativeTo39: Entity = diveSkillArea.relativeTo;
+                                            var cy24: Int = relativeTo39.cy;
+                                            var cy25: Float = relativeTo39.cy;
+                                            var yr13: Float = relativeTo39.yr;
+                                            var value62: Float = cy25 + relativeTo39.yr;
+                                            var hei7: Float = relativeTo39.hei;
                                             value60 = value62 * 24.0 - relativeTo39.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy11: Int;
-                                    e1Cy11 = e2.cy;
-                                    var e1Cy12: Float;
-                                    e1Cy12 = e2.cy;
-                                    var e1Yr6: Float;
-                                    e1Yr6 = e2.yr;
-                                    var value63: Float;
-                                    value63 = (e1Cy12 + e2.yr) * 24.0;
-                                    var e1Hei10: Float;
-                                    e1Hei10 = e2.hei;
-                                    var value64: Float;
-                                    value64 = value63 - e2.hei * 0.5;
-                                    var heiPx4: Float;
-                                    heiPx4 = diveSkillArea.heiPx;
-                                    var value65: Float;
-                                    value65 = value60 - diveSkillArea.heiPx * 0.5;
-                                    var e1Radius9: Float;
-                                    e1Radius9 = e2.radius;
+                                    var e1Cy11: Int = e2.cy;
+                                    var e1Cy12: Float = e2.cy;
+                                    var e1Yr6: Float = e2.yr;
+                                    var value63: Float = (e1Cy12 + e2.yr) * 24.0;
+                                    var e1Hei10: Float = e2.hei;
+                                    var value64: Float = value63 - e2.hei * 0.5;
+                                    var heiPx4: Float = diveSkillArea.heiPx;
+                                    var value65: Float = value60 - diveSkillArea.heiPx * 0.5;
+                                    var e1Radius9: Float = e2.radius;
                                     flag7 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
@@ -2361,56 +2123,34 @@ class Bomber extends en.Mob {
                                     if (diveSkillArea.relativeTo == null) {
                                         value66 = diveSkillArea.y;
                                     } else {
-                                        var relativeTo40: Entity;
-                                        relativeTo40 = diveSkillArea.relativeTo;
+                                        var relativeTo40: Entity = diveSkillArea.relativeTo;
                                         if (diveSkillArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo41: Entity;
-                                            relativeTo41 = diveSkillArea.relativeTo;
-                                            var cy26: Int;
-                                            cy26 = relativeTo41.cy;
-                                            var cy27: Float;
-                                            cy27 = relativeTo41.cy;
-                                            var yr14: Float;
-                                            yr14 = relativeTo41.yr;
-                                            var value67: Float;
-                                            value67 = cy27 + relativeTo41.yr;
-                                            var relativeTo42: Entity;
-                                            relativeTo42 = diveSkillArea.relativeTo;
+                                            var relativeTo41: Entity = diveSkillArea.relativeTo;
+                                            var cy26: Int = relativeTo41.cy;
+                                            var cy27: Float = relativeTo41.cy;
+                                            var yr14: Float = relativeTo41.yr;
+                                            var value67: Float = cy27 + relativeTo41.yr;
+                                            var relativeTo42: Entity = diveSkillArea.relativeTo;
                                             value66 = value67 * 24.0 - diveSkillArea.relativeTo.hei * 0.5 + diveSkillArea.y;
                                         } else {
-                                            var relativeTo43: Entity;
-                                            relativeTo43 = diveSkillArea.relativeTo;
-                                            var cy28: Int;
-                                            cy28 = relativeTo43.cy;
-                                            var cy29: Float;
-                                            cy29 = relativeTo43.cy;
-                                            var yr15: Float;
-                                            yr15 = relativeTo43.yr;
-                                            var value68: Float;
-                                            value68 = cy29 + relativeTo43.yr;
-                                            var hei8: Float;
-                                            hei8 = relativeTo43.hei;
+                                            var relativeTo43: Entity = diveSkillArea.relativeTo;
+                                            var cy28: Int = relativeTo43.cy;
+                                            var cy29: Float = relativeTo43.cy;
+                                            var yr15: Float = relativeTo43.yr;
+                                            var value68: Float = cy29 + relativeTo43.yr;
+                                            var hei8: Float = relativeTo43.hei;
                                             value66 = value68 * 24.0 - relativeTo43.hei * 0.5 + diveSkillArea.y;
                                         }
                                     }
-                                    var e1Cy13: Int;
-                                    e1Cy13 = e2.cy;
-                                    var e1Cy14: Float;
-                                    e1Cy14 = e2.cy;
-                                    var e1Yr7: Float;
-                                    e1Yr7 = e2.yr;
-                                    var value69: Float;
-                                    value69 = (e1Cy14 + e2.yr) * 24.0;
-                                    var e1Hei11: Float;
-                                    e1Hei11 = e2.hei;
-                                    var value70: Float;
-                                    value70 = value69 - e2.hei * 0.5;
-                                    var heiPx5: Float;
-                                    heiPx5 = diveSkillArea.heiPx;
-                                    var value71: Float;
-                                    value71 = value66 + diveSkillArea.heiPx * 0.5;
-                                    var e1Radius10: Float;
-                                    e1Radius10 = e2.radius;
+                                    var e1Cy13: Int = e2.cy;
+                                    var e1Cy14: Float = e2.cy;
+                                    var e1Yr7: Float = e2.yr;
+                                    var value69: Float = (e1Cy14 + e2.yr) * 24.0;
+                                    var e1Hei11: Float = e2.hei;
+                                    var value70: Float = value69 - e2.hei * 0.5;
+                                    var heiPx5: Float = diveSkillArea.heiPx;
+                                    var value71: Float = value66 + diveSkillArea.heiPx * 0.5;
+                                    var e1Radius10: Float = e2.radius;
                                     flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
@@ -2426,19 +2166,14 @@ class Bomber extends en.Mob {
                 if (flag && !e2.cd.has("bomberDiveHit" + this.__uid)) {
                     var diveSkillInfos: Data.Mob_skill;
                     diveSkillInfos = this.diveSkillInfos;
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromMob(this, this.diveSkillInfos.power, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.diveSkillInfos.power, null);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var e1Cd: tool.Cooldown;
-                        e1Cd = e2.cd;
-                        var uid: Int;
-                        uid = this.__uid;
-                        var n: Int;
-                        n = -1539309568 | (this.__uid & 2097151);
-                        var e1Cd2: tool.Cooldown;
-                        e1Cd2 = e2.cd;
+                        var e1Cd: tool.Cooldown = e2.cd;
+                        var uid: Int = this.__uid;
+                        var n: Int = -1539309568 | (this.__uid & 2097151);
+                        var e1Cd2: tool.Cooldown = e2.cd;
                         e1Cd._setF(n, e2.cd.baseFps, false);
                     }
                 }
@@ -2447,27 +2182,18 @@ class Bomber extends en.Mob {
         if (this.isFlying) {
             if (!super.aiLocked() && !super.moveBlocked() && !super.hasSkillCharging()) {
                 super.disableRepellingForS(0.3, true);
-                var cellX: Float;
-                cellX = this.cx + this.xr;
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var value74: Float;
-                value74 = this.flyTo.cx + 0.5;
-                var value75: Float;
-                value75 = this.flyTo.cy + 0.5;
+                var cellX: Float = this.cx + this.xr;
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var value74: Float = this.flyTo.cx + 0.5;
+                var value75: Float = this.flyTo.cy + 0.5;
                 if (Math.sqrt((cellX - value74) * (cellX - value74) + (centerY - value75) * (centerY - value75)) > 0.3) {
-                    var a: Float;
-                    a = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var a: Float = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
                     this.dx += Math.cos(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
                     this.dy += Math.sin(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var value78: Float;
-                    value78 = this.flyTo.cx + 0.5;
-                    var value79: Float;
-                    value79 = this.flyTo.cy + 0.5;
+                    var cellX: Float = this.cx + this.xr;
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var value78: Float = this.flyTo.cx + 0.5;
+                    var value79: Float = this.flyTo.cy + 0.5;
                     if (Math.sqrt((cellX - value78) * (cellX - value78) + (centerY - value79) * (centerY - value79)) < 0.7) {
                         this.dx *= 0.7;
                         this.dy *= 0.7;
@@ -2478,8 +2204,7 @@ class Bomber extends en.Mob {
                     if (this.aTarget == null) {
                         dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                     } else {
-                        var aTarget2: Entity;
-                        aTarget2 = this.aTarget;
+                        var aTarget2: Entity = this.aTarget;
                         if (aTarget2 == null) {
                             dir = this.dir;
                         } else {
@@ -2491,8 +2216,7 @@ class Bomber extends en.Mob {
             }
             var flag8: Bool;
             if (this.aTarget != null) {
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+                var aTarget3: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget3 == null) {
                     dist = 99999.0;
@@ -2501,10 +2225,8 @@ class Bomber extends en.Mob {
                     if (aTarget3 == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);

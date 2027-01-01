@@ -103,10 +103,8 @@ class MiniGrenade extends en.Bullet {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;

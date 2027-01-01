@@ -62,31 +62,22 @@ class PointLight extends Light {
         if (!needUpdate) {
             for (w in visibility.dynamicWalls) {
                 if (w.changed && this.visibilityGroup & w.mask != 0) {
-                    var lastPos3: h2d.col.Point;
-                    lastPos3 = this.lastPos;
-                    var dx: Float;
-                    dx = lastPos3.x - w.x;
-                    var dy: Float;
-                    dy = lastPos3.y - w.y;
-                    var value3: Float;
-                    value3 = dx * w.dx + dy * w.dy;
+                    var lastPos3: h2d.col.Point = this.lastPos;
+                    var dx: Float = lastPos3.x - w.x;
+                    var dy: Float = lastPos3.y - w.y;
+                    var value3: Float = dx * w.dx + dy * w.dy;
                     var distSq: Float;
                     if (value3 < 0.0) {
                         distSq = dx * dx + dy * dy;
                     } else {
                         if (w.lenSq < value3) {
-                            var value5: Float;
-                            value5 = lastPos3.x - (w.x + w.dx);
-                            var value6: Float;
-                            value6 = lastPos3.y - (w.y + w.dy);
+                            var value5: Float = lastPos3.x - (w.x + w.dx);
+                            var value6: Float = lastPos3.y - (w.y + w.dy);
                             distSq = value5 * value5 + value6 * value6;
                         } else {
-                            var value7: Float;
-                            value7 = value3 * w.invLenSq;
-                            var value8: Float;
-                            value8 = w.x + value7 * w.dx - lastPos3.x;
-                            var value9: Float;
-                            value9 = w.y + value7 * w.dy - lastPos3.y;
+                            var value7: Float = value3 * w.invLenSq;
+                            var value8: Float = w.x + value7 * w.dx - lastPos3.x;
+                            var value9: Float = w.y + value7 * w.dy - lastPos3.y;
                             distSq = value8 * value8 + value9 * value9;
                         }
                     }

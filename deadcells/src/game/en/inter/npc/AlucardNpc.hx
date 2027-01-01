@@ -77,8 +77,7 @@ class AlucardNpc extends en.inter.Npc {
                 this.hei = 84.0;
                 super.setPosPixel((this.cx + this.xr) * 24.0 - 4.0, (this.cy + this.yr) * 24.0);
                 if (this.coffin == null) {
-                    var alucardCoffin: en.AlucardCoffin;
-                    alucardCoffin = new en.AlucardCoffin(this._level, this.cx, this.cy + 1);
+                    var alucardCoffin: en.AlucardCoffin = new en.AlucardCoffin(this._level, this.cx, this.cy + 1);
                     alucardCoffin.init();
                     this.coffin = alucardCoffin;
                     this.coffin.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 24.0);
@@ -90,11 +89,9 @@ class AlucardNpc extends en.inter.Npc {
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = 0.3;
                     }
-                    var spr2: HSprite;
-                    spr2 = this.spr;
+                    var spr2: HSprite = this.spr;
                     spr2.x += 720.0;
-                    var spr3: HSprite;
-                    spr3 = this.spr;
+                    var spr3: HSprite = this.spr;
                     spr3.y -= 480.0;
                 }
             }
@@ -151,10 +148,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -166,10 +161,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -181,10 +174,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -196,10 +187,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd10: tool.Cooldown;
-                        cd10 = this.cd;
-                        var cd11: tool.Cooldown;
-                        cd11 = this.cd;
+                        var cd10: tool.Cooldown = this.cd;
+                        var cd11: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
@@ -211,10 +200,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text5, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames5: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -235,10 +222,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -250,10 +235,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -265,10 +248,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -280,10 +261,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -304,10 +283,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -319,10 +296,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -334,10 +309,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -349,10 +322,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -373,10 +344,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -388,10 +357,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -403,10 +370,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -418,10 +383,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -442,10 +405,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -457,10 +418,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -472,10 +431,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -487,10 +444,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -511,10 +466,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         var frames: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -526,10 +479,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text2, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -541,10 +492,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text3, null, null, null);
                     if (this.lastSay != null) {
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var cd9: tool.Cooldown;
-                        cd9 = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -556,10 +505,8 @@ class AlucardNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text4, null, null, null);
                     if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
                         var frames4: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
@@ -652,14 +599,10 @@ class AlucardNpc extends en.inter.Npc {
             if (gameHero == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var gameHeroX: Float;
-                gameHeroX = (gameHero.cx + gameHero.xr) * 24.0;
-                var gameHeroCenterY: Float;
-                gameHeroCenterY = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
+                var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
             flag = dist < 240.0;

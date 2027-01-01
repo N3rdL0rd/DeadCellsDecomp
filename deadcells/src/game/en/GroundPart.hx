@@ -81,15 +81,13 @@ class GroundPart extends Entity {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        var flag: Bool;
-        if (this.canDamage) {
-            var cd2: tool.Cooldown = this.cd;
-            var flag2: Bool = cd2.hasSetF("hit" + e.__uid, 0.5 * this.cd.baseFps, false);
-            flag = !flag2;
-        } else {
-            flag = false;
-        }
-        if (flag && e.canBeHitBy(this) && this.canHit && e._team == this._level.teamMob && Std.is(e, en.Mob) && (this.source == null || !Std.is(this.source, en.Mob))) {
+        if (this.canDamage
+            && !this.cd.hasSetF("hit" + e.__uid, 0.5 * this.cd.baseFps, false)
+            && e.canBeHitBy(this)
+            && this.canHit
+            && e._team == this._level.teamMob
+            && Std.is(e, en.Mob)
+            && (this.source == null || !Std.is(this.source, en.Mob))) {
             var values: Array<Float> = [50.0];
             var rand: libs.Rand = null;
             var value2: Float;
@@ -97,8 +95,7 @@ class GroundPart extends Entity {
                 if (Cdb.NO_RANDOM) {
                     value2 = values[0];
                 } else {
-                    var value3: Float;
-                    value3 = values[0];
+                    var value3: Float = values[0];
                     var value4: Float;
                     if (rand == null) {
                         value4 = 0.9 + Math.random() * 0.20000000000000007;
@@ -108,23 +105,18 @@ class GroundPart extends Entity {
                         rand.seed = seed;
                         value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
-                    var value5: Float;
-                    value5 = value3 * value4;
+                    var value5: Float = value3 * value4;
                     var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
                     value2 = value6;
                 }
             } else {
                 if (rand == null) {
-                    var value7: Float;
-                    value7 = values[0];
-                    var value8: Float;
-                    value8 = values[1];
+                    var value7: Float = values[0];
+                    var value8: Float = values[1];
                     value2 = value7 + Math.random() * (value8 - value7);
                 } else {
-                    var value9: Float;
-                    value9 = values[0];
-                    var seed2: Float;
-                    seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                    var value9: Float = values[0];
+                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
                     rand.seed = seed2;
                     value2 = value9 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value9);
                 }
@@ -200,10 +192,8 @@ class GroundPart extends Entity {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;

@@ -14,10 +14,8 @@ class SharedComboWeapon extends tool.Weapon {
     public override function get_cycle(): Int {
         if (this.share) {
             if (this.skills != null) {
-                var sharedComboWeaponSharedCycle: Int;
-                sharedComboWeaponSharedCycle = tool.weap.dual.SharedComboWeapon.sharedCycle;
-                var prevSkillCount: Int;
-                prevSkillCount = this.skills.length - 1;
+                var sharedComboWeaponSharedCycle: Int = tool.weap.dual.SharedComboWeapon.sharedCycle;
+                var prevSkillCount: Int = this.skills.length - 1;
                 return (sharedComboWeaponSharedCycle < prevSkillCount ? sharedComboWeaponSharedCycle : prevSkillCount);
             }
             return 0;

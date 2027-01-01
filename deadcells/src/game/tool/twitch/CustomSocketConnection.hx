@@ -42,8 +42,8 @@ class CustomSocketConnection {
 #if deadcells_no_twitch
         return;
 #end
-        var destroyed: Bool;
         var get2: Dynamic;
+        var destroyed: Bool;
         if (!this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = this.exponentialWait * this.cd.baseFps;

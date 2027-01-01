@@ -295,19 +295,16 @@ class GlowKey extends hxsl.Shader {
         this.colorsCount = glowDatas.length;
         this.animated = false;
         for (i in 0...this.colorsCount) {
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
-            glowData = glowDatas[i];
+            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = glowDatas[i];
             this.applyGlowData(i, glowData);
         }
     }
 
     public function applyGlowData(i: Int, glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Void {
-        var flag: Bool = glowData.key == null;
-        if (flag) {
+        if (glowData.key == null) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }
-        var flag2: Bool = glowData.outer == null;
-        if (flag2) {
+        if (glowData.outer == null) {
             glowData.outer = glowData.inner;
         }
         if (glowData.power == null) {
@@ -353,12 +350,10 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function hasColorData(glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Bool {
-        var flag: Bool = glowData.key == null;
-        if (flag) {
+        if (glowData.key == null) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }
-        var flag2: Bool = glowData.outer == null;
-        if (flag2) {
+        if (glowData.outer == null) {
             glowData.outer = glowData.inner;
         }
         if (glowData.power == null) {
@@ -384,10 +379,8 @@ class GlowKey extends hxsl.Shader {
         glowData.outer = -16777216 | glowDataOuter;
         var colorsCount__2: Int = this.colorsCount;
         for (i in 0...colorsCount__2) {
-            var colorKey: h3d.Vector;
-            colorKey = this.colorKeys[i];
-            var w2: Float;
-            w2 = colorKey.w;
+            var colorKey: h3d.Vector = this.colorKeys[i];
+            var w2: Float = colorKey.w;
             var w2_2: Float;
             if (w2 < 0.0) {
                 w2_2 = 0.0;
@@ -398,10 +391,8 @@ class GlowKey extends hxsl.Shader {
                     w2_2 = w2;
                 }
             }
-            var n: Int;
-            n = Std.int(w2_2 * 255.0 + 0.499);
-            var x2: Float;
-            x2 = colorKey.x;
+            var n: Int = Std.int(w2_2 * 255.0 + 0.499);
+            var x2: Float = colorKey.x;
             var x2_2: Float;
             if (x2 < 0.0) {
                 x2_2 = 0.0;
@@ -412,10 +403,8 @@ class GlowKey extends hxsl.Shader {
                     x2_2 = x2;
                 }
             }
-            var n2: Int;
-            n2 = Std.int(x2_2 * 255.0 + 0.499);
-            var y2: Float;
-            y2 = colorKey.y;
+            var n2: Int = Std.int(x2_2 * 255.0 + 0.499);
+            var y2: Float = colorKey.y;
             var y2_2: Float;
             if (y2 < 0.0) {
                 y2_2 = 0.0;
@@ -426,10 +415,8 @@ class GlowKey extends hxsl.Shader {
                     y2_2 = y2;
                 }
             }
-            var n3: Int;
-            n3 = Std.int(y2_2 * 255.0 + 0.499);
-            var z2: Float;
-            z2 = colorKey.z;
+            var n3: Int = Std.int(y2_2 * 255.0 + 0.499);
+            var z2: Float = colorKey.z;
             var z2_2: Float;
             if (z2 < 0.0) {
                 z2_2 = 0.0;
@@ -440,14 +427,11 @@ class GlowKey extends hxsl.Shader {
                     z2_2 = z2;
                 }
             }
-            var flag3: Bool;
-            flag3 = n << 24 | n2 << 16 | n3 << 8 | Std.int(z2_2 * 255.0 + 0.499) == glowData.key;
+            var flag3: Bool = n << 24 | n2 << 16 | n3 << 8 | Std.int(z2_2 * 255.0 + 0.499) == glowData.key;
             var flag4: Bool;
             if (flag3) {
-                var innerColor: h3d.Vector;
-                innerColor = this.innerColors[i];
-                var w3: Float;
-                w3 = innerColor.w;
+                var innerColor: h3d.Vector = this.innerColors[i];
+                var w3: Float = innerColor.w;
                 var w3_2: Float;
                 if (w3 < 0.0) {
                     w3_2 = 0.0;
@@ -458,10 +442,8 @@ class GlowKey extends hxsl.Shader {
                         w3_2 = w3;
                     }
                 }
-                var n4: Int;
-                n4 = Std.int(w3_2 * 255.0 + 0.499) << 24;
-                var x3: Float;
-                x3 = innerColor.x;
+                var n4: Int = Std.int(w3_2 * 255.0 + 0.499) << 24;
+                var x3: Float = innerColor.x;
                 var x3_2: Float;
                 if (x3 < 0.0) {
                     x3_2 = 0.0;
@@ -472,10 +454,8 @@ class GlowKey extends hxsl.Shader {
                         x3_2 = x3;
                     }
                 }
-                var n5: Int;
-                n5 = n4 | Std.int(x3_2 * 255.0 + 0.499) << 16;
-                var y3: Float;
-                y3 = innerColor.y;
+                var n5: Int = n4 | Std.int(x3_2 * 255.0 + 0.499) << 16;
+                var y3: Float = innerColor.y;
                 var y3_2: Float;
                 if (y3 < 0.0) {
                     y3_2 = 0.0;
@@ -486,10 +466,8 @@ class GlowKey extends hxsl.Shader {
                         y3_2 = y3;
                     }
                 }
-                var n6: Int;
-                n6 = n5 | Std.int(y3_2 * 255.0 + 0.499) << 8;
-                var z3: Float;
-                z3 = innerColor.z;
+                var n6: Int = n5 | Std.int(y3_2 * 255.0 + 0.499) << 8;
+                var z3: Float = innerColor.z;
                 var z3_2: Float;
                 if (z3 < 0.0) {
                     z3_2 = 0.0;
@@ -506,10 +484,8 @@ class GlowKey extends hxsl.Shader {
             }
             var flag5: Bool;
             if (flag4) {
-                var outerColor: h3d.Vector;
-                outerColor = this.outerColors[i];
-                var w4: Float;
-                w4 = outerColor.w;
+                var outerColor: h3d.Vector = this.outerColors[i];
+                var w4: Float = outerColor.w;
                 var w4_2: Float;
                 if (w4 < 0.0) {
                     w4_2 = 0.0;
@@ -520,10 +496,8 @@ class GlowKey extends hxsl.Shader {
                         w4_2 = w4;
                     }
                 }
-                var n7: Int;
-                n7 = Std.int(w4_2 * 255.0 + 0.499) << 24;
-                var x4: Float;
-                x4 = outerColor.x;
+                var n7: Int = Std.int(w4_2 * 255.0 + 0.499) << 24;
+                var x4: Float = outerColor.x;
                 var x4_2: Float;
                 if (x4 < 0.0) {
                     x4_2 = 0.0;
@@ -534,10 +508,8 @@ class GlowKey extends hxsl.Shader {
                         x4_2 = x4;
                     }
                 }
-                var n8: Int;
-                n8 = n7 | Std.int(x4_2 * 255.0 + 0.499) << 16;
-                var y4: Float;
-                y4 = outerColor.y;
+                var n8: Int = n7 | Std.int(x4_2 * 255.0 + 0.499) << 16;
+                var y4: Float = outerColor.y;
                 var y4_2: Float;
                 if (y4 < 0.0) {
                     y4_2 = 0.0;
@@ -548,10 +520,8 @@ class GlowKey extends hxsl.Shader {
                         y4_2 = y4;
                     }
                 }
-                var n9: Int;
-                n9 = n8 | Std.int(y4_2 * 255.0 + 0.499) << 8;
-                var z4: Float;
-                z4 = outerColor.z;
+                var n9: Int = n8 | Std.int(y4_2 * 255.0 + 0.499) << 8;
+                var z4: Float = outerColor.z;
                 var z4_2: Float;
                 if (z4 < 0.0) {
                     z4_2 = 0.0;

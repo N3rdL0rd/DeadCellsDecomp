@@ -45,12 +45,11 @@ class AggressiveZombie extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -65,11 +64,10 @@ class AggressiveZombie extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -152,7 +150,6 @@ class AggressiveZombie extends en.Mob {
         atk.dynOnTouchEntity = (this_) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -279,6 +276,7 @@ class AggressiveZombie extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
         } else {
@@ -337,7 +335,7 @@ class AggressiveZombie extends en.Mob {
                         tr0_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                        tr0_var40 = fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                     }
                 } else {
                     tr0_var40 = true;
@@ -390,7 +388,8 @@ class AggressiveZombie extends en.Mob {
                             tr0_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                            tr0_var45 = fastSpot2 != null
+                                && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                         }
                     } else {
                         tr0_var45 = true;
@@ -477,7 +476,8 @@ class AggressiveZombie extends en.Mob {
                                     tr0_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                    tr0_var60 = fastSpot3 != null
+                                        && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                 }
                             } else {
                                 tr0_var60 = true;
@@ -541,7 +541,8 @@ class AggressiveZombie extends en.Mob {
                                     tr0_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                    tr0_var581 = fastSpot4 != null
+                                        && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                 }
                             } else {
                                 tr0_var581 = true;
@@ -689,7 +690,6 @@ class AggressiveZombie extends en.Mob {
         atk1.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -816,6 +816,7 @@ class AggressiveZombie extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -874,7 +875,7 @@ class AggressiveZombie extends en.Mob {
                         tr1_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                        tr1_var40 = fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                     }
                 } else {
                     tr1_var40 = true;
@@ -927,7 +928,8 @@ class AggressiveZombie extends en.Mob {
                             tr1_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                            tr1_var45 = fastSpot2 != null
+                                && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                         }
                     } else {
                         tr1_var45 = true;
@@ -1014,7 +1016,8 @@ class AggressiveZombie extends en.Mob {
                                     tr1_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                    tr1_var60 = fastSpot3 != null
+                                        && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                 }
                             } else {
                                 tr1_var60 = true;
@@ -1078,7 +1081,8 @@ class AggressiveZombie extends en.Mob {
                                     tr1_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                    tr1_var581 = fastSpot4 != null
+                                        && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                 }
                             } else {
                                 tr1_var581 = true;
@@ -1226,7 +1230,6 @@ class AggressiveZombie extends en.Mob {
         atk2.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -1353,6 +1356,7 @@ class AggressiveZombie extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -1411,7 +1415,7 @@ class AggressiveZombie extends en.Mob {
                         tr2_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                        tr2_var40 = fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0;
                     }
                 } else {
                     tr2_var40 = true;
@@ -1464,7 +1468,8 @@ class AggressiveZombie extends en.Mob {
                             tr2_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                            tr2_var45 = fastSpot2 != null
+                                && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0;
                         }
                     } else {
                         tr2_var45 = true;
@@ -1551,7 +1556,8 @@ class AggressiveZombie extends en.Mob {
                                     tr2_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                    tr2_var60 = fastSpot3 != null
+                                        && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0;
                                 }
                             } else {
                                 tr2_var60 = true;
@@ -1615,7 +1621,8 @@ class AggressiveZombie extends en.Mob {
                                     tr2_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                    tr2_var581 = fastSpot4 != null
+                                        && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0;
                                 }
                             } else {
                                 tr2_var581 = true;
@@ -1765,7 +1772,6 @@ class AggressiveZombie extends en.Mob {
         atk3.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -1892,6 +1898,7 @@ class AggressiveZombie extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -1950,7 +1957,7 @@ class AggressiveZombie extends en.Mob {
                         tr3_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
+                        tr3_var40 = fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0;
                     }
                 } else {
                     tr3_var40 = true;
@@ -2003,7 +2010,8 @@ class AggressiveZombie extends en.Mob {
                             tr3_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
+                            tr3_var45 = fastSpot2 != null
+                                && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0;
                         }
                     } else {
                         tr3_var45 = true;
@@ -2090,7 +2098,8 @@ class AggressiveZombie extends en.Mob {
                                     tr3_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
+                                    tr3_var60 = fastSpot3 != null
+                                        && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0;
                                 }
                             } else {
                                 tr3_var60 = true;
@@ -2154,7 +2163,8 @@ class AggressiveZombie extends en.Mob {
                                     tr3_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
+                                    tr3_var581 = fastSpot4 != null
+                                        && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0;
                                 }
                             } else {
                                 tr3_var581 = true;
@@ -2372,8 +2382,7 @@ class AggressiveZombie extends en.Mob {
                 var levelMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var belowHeroCy: Int;
-                    belowHeroCy = hero2.cy + 1;
+                    var belowHeroCy: Int = hero2.cy + 1;
                     if (levelMap2.hasColl(hero2.cx, belowHeroCy) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag3 = true;
                     } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
@@ -2395,14 +2404,12 @@ class AggressiveZombie extends en.Mob {
             }
             var inRange: Bool;
             if (flag3) {
-                var hero3: en.Hero;
-                hero3 = pr.Game.ME.hero;
+                var hero3: en.Hero = pr.Game.ME.hero;
                 var absDy: Float;
                 if (hero3 == null) {
                     absDy = 99999.0;
                 } else {
-                    var dy: Float;
-                    dy = this.cy + this.yr - (hero3.cy + hero3.yr);
+                    var dy: Float = this.cy + this.yr - (hero3.cy + hero3.yr);
                     absDy = (dy < 0.0 ? -dy : dy);
                 }
                 inRange = absDy < 3.0;
@@ -2410,26 +2417,22 @@ class AggressiveZombie extends en.Mob {
                 inRange = false;
             }
             if (inRange) {
-                var hero4: en.Hero;
-                hero4 = pr.Game.ME.hero;
+                var hero4: en.Hero = pr.Game.ME.hero;
                 var absDx: Float;
                 if (hero4 == null) {
                     absDx = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (hero4.cx + hero4.xr);
+                    var dx: Float = this.cx + this.xr - (hero4.cx + hero4.xr);
                     absDx = (dx < 0.0 ? -dx : dx);
                 }
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var diff: Float;
-                diff = absDx - cast(this._infos.props.near, Float);
+                var diff: Float = absDx - cast(this._infos.props.near, Float);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var propsFar: Float;
-                propsFar = cast(this._infos.props.far, Float);
+                var propsFar: Float = cast(this._infos.props.far, Float);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -2443,10 +2446,8 @@ class AggressiveZombie extends en.Mob {
                         propsFar2 = diff;
                     }
                 }
-                var t: Float;
-                t = propsFar2 / cast(this._infos.props.far, Float);
-                var bumpForce: Float;
-                bumpForce = -1.0 * t + 1.0;
+                var t: Float = propsFar2 / cast(this._infos.props.far, Float);
+                var bumpForce: Float = -1.0 * t + 1.0;
                 this._level.viewport.bumpAng(-1.57, bumpForce);
             }
         }
@@ -2537,8 +2538,7 @@ class AggressiveZombie extends en.Mob {
                                 if (jumpHit.relativeTo == null) {
                                     rpHit0Var17 = jumpHit.x;
                                 } else {
-                                    var rpHit0Relativeto2: Entity;
-                                    rpHit0Relativeto2 = jumpHit.relativeTo;
+                                    var rpHit0Relativeto2: Entity = jumpHit.relativeTo;
                                     rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
@@ -2547,8 +2547,7 @@ class AggressiveZombie extends en.Mob {
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var64 = jumpHit.x;
                                     } else {
-                                        var rpHit0Relativeto3: Entity;
-                                        rpHit0Relativeto3 = jumpHit.relativeTo;
+                                        var rpHit0Relativeto3: Entity = jumpHit.relativeTo;
                                         rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
                                     rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2562,12 +2561,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var95 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto4: Entity;
-                                            rpHit0Relativeto4 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto4: Entity = jumpHit.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto5: Entity;
-                                            rpHit0Relativeto5 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto5: Entity = jumpHit.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2581,12 +2578,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var153 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto6: Entity;
-                                            rpHit0Relativeto6 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto6: Entity = jumpHit.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto7: Entity;
-                                            rpHit0Relativeto7 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto7: Entity = jumpHit.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2599,8 +2594,7 @@ class AggressiveZombie extends en.Mob {
                                 if (jumpHit.relativeTo == null) {
                                     rpHit0Var215 = jumpHit.x;
                                 } else {
-                                    var rpHit0Relativeto8: Entity;
-                                    rpHit0Relativeto8 = jumpHit.relativeTo;
+                                    var rpHit0Relativeto8: Entity = jumpHit.relativeTo;
                                     rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
@@ -2609,8 +2603,7 @@ class AggressiveZombie extends en.Mob {
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var241 = jumpHit.x;
                                     } else {
-                                        var rpHit0Relativeto9: Entity;
-                                        rpHit0Relativeto9 = jumpHit.relativeTo;
+                                        var rpHit0Relativeto9: Entity = jumpHit.relativeTo;
                                         rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
                                     rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + jumpHit.widPx * 0.5;
@@ -2624,12 +2617,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var268 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto10: Entity;
-                                            rpHit0Relativeto10 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto10: Entity = jumpHit.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto11: Entity;
-                                            rpHit0Relativeto11 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto11: Entity = jumpHit.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2643,12 +2634,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var323 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto12: Entity;
-                                            rpHit0Relativeto12 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto12: Entity = jumpHit.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto13: Entity;
-                                            rpHit0Relativeto13 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto13: Entity = jumpHit.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2663,8 +2652,7 @@ class AggressiveZombie extends en.Mob {
                                 if (jumpHit.relativeTo == null) {
                                     rpHit0Var16 = jumpHit.x;
                                 } else {
-                                    var rpHit0Relativeto14: Entity;
-                                    rpHit0Relativeto14 = jumpHit.relativeTo;
+                                    var rpHit0Relativeto14: Entity = jumpHit.relativeTo;
                                     rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var396: Float;
@@ -2672,27 +2660,22 @@ class AggressiveZombie extends en.Mob {
                                     rpHit0Var396 = jumpHit.y;
                                 } else {
                                     if (jumpHit.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto15: Entity;
-                                        rpHit0Relativeto15 = jumpHit.relativeTo;
+                                        var rpHit0Relativeto15: Entity = jumpHit.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                     } else {
-                                        var rpHit0Relativeto16: Entity;
-                                        rpHit0Relativeto16 = jumpHit.relativeTo;
+                                        var rpHit0Relativeto16: Entity = jumpHit.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + jumpHit.y;
                                     }
                                 }
-                                var rpHit0Var438: Float;
-                                rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                                var rpHit0Var448: Float;
-                                rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                                var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                                 flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
                                 if (jumpHit.relativeTo == null) {
                                     rpHit0Var476 = jumpHit.x;
                                 } else {
-                                    var rpHit0Relativeto17: Entity;
-                                    rpHit0Relativeto17 = jumpHit.relativeTo;
+                                    var rpHit0Relativeto17: Entity = jumpHit.relativeTo;
                                     rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
@@ -2701,8 +2684,7 @@ class AggressiveZombie extends en.Mob {
                                     if (jumpHit.relativeTo == null) {
                                         rpHit0Var506 = jumpHit.x;
                                     } else {
-                                        var rpHit0Relativeto18: Entity;
-                                        rpHit0Relativeto18 = jumpHit.relativeTo;
+                                        var rpHit0Relativeto18: Entity = jumpHit.relativeTo;
                                         rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + jumpHit.x * jumpHit.relativeTo.dir;
                                     }
                                     rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + jumpHit.widPx * 0.5 + e.radius * 0.75;
@@ -2716,12 +2698,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var537 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto19: Entity;
-                                            rpHit0Relativeto19 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto19: Entity = jumpHit.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto20: Entity;
-                                            rpHit0Relativeto20 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto20: Entity = jumpHit.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2735,12 +2715,10 @@ class AggressiveZombie extends en.Mob {
                                         rpHit0Var595 = jumpHit.y;
                                     } else {
                                         if (jumpHit.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto21: Entity;
-                                            rpHit0Relativeto21 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto21: Entity = jumpHit.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - jumpHit.relativeTo.hei * 0.5 + jumpHit.y;
                                         } else {
-                                            var rpHit0Relativeto22: Entity;
-                                            rpHit0Relativeto22 = jumpHit.relativeTo;
+                                            var rpHit0Relativeto22: Entity = jumpHit.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + jumpHit.y;
                                         }
                                     }
@@ -2756,16 +2734,9 @@ class AggressiveZombie extends en.Mob {
                 } else {
                     flag = false;
                 }
-                var noSetF: Bool;
-                if (flag) {
-                    var cd4: tool.Cooldown = this.cd;
-                    noSetF = !cd4.hasSetF("jumpAtk" + e.__uid, 2.0 * this.cd.baseFps, false);
-                } else {
-                    noSetF = false;
-                }
+                var noSetF: Bool = flag && !this.cd.hasSetF("jumpAtk" + e.__uid, 2.0 * this.cd.baseFps, false);
                 if (noSetF && !super.moveBlocked()) {
-                    var oldSkillInfos: Data.Mob_skill;
-                    oldSkillInfos = super.getOldSkillInfos("jump");
+                    var oldSkillInfos: Data.Mob_skill = super.getOldSkillInfos("jump");
                     var power: Dynamic = oldSkillInfos.power;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power, null, e);
                     if (a.isSuccess()) {

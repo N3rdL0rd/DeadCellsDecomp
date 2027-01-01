@@ -38,8 +38,8 @@ class Earthquaker extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n));
         this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
-        var flag: Bool;
         var levelMap: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -69,8 +69,8 @@ class Earthquaker extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var flag: Bool;
         var levelMap: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -101,8 +101,8 @@ class Earthquaker extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var flag: Bool;
         var levelMap: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -167,8 +167,7 @@ class Earthquaker extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.has("spikeBlink")) {
-                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
                 var colorsData = hl.types.ArrayObj.alloc(nativeArray);
                 ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast colorsData));
@@ -181,8 +180,7 @@ class Earthquaker extends en.Mob {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-                var aSource: Entity;
-                aSource = a.source;
+                var aSource: Entity = a.source;
                 a.source.bump(((aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1))) * 0.09, 0.0, null);
                 a.source.setAffectS(8, 0.15);
             }
@@ -249,7 +247,6 @@ class Earthquaker extends en.Mob {
         atk.dynOnTouchEntity = (e) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -376,6 +373,7 @@ class Earthquaker extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
@@ -434,7 +432,7 @@ class Earthquaker extends en.Mob {
                         tr0_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                        tr0_var40 = fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                     }
                 } else {
                     tr0_var40 = true;
@@ -487,7 +485,8 @@ class Earthquaker extends en.Mob {
                             tr0_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                            tr0_var45 = fastSpot2 != null
+                                && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                         }
                     } else {
                         tr0_var45 = true;
@@ -574,7 +573,8 @@ class Earthquaker extends en.Mob {
                                     tr0_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                    tr0_var60 = fastSpot3 != null
+                                        && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                 }
                             } else {
                                 tr0_var60 = true;
@@ -638,7 +638,8 @@ class Earthquaker extends en.Mob {
                                     tr0_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                    tr0_var581 = fastSpot4 != null
+                                        && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                 }
                             } else {
                                 tr0_var581 = true;
@@ -789,7 +790,6 @@ class Earthquaker extends en.Mob {
         atk1.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -916,6 +916,7 @@ class Earthquaker extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -974,7 +975,7 @@ class Earthquaker extends en.Mob {
                         tr1_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                        tr1_var40 = fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                     }
                 } else {
                     tr1_var40 = true;
@@ -1027,7 +1028,8 @@ class Earthquaker extends en.Mob {
                             tr1_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                            tr1_var45 = fastSpot2 != null
+                                && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                         }
                     } else {
                         tr1_var45 = true;
@@ -1114,7 +1116,8 @@ class Earthquaker extends en.Mob {
                                     tr1_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                    tr1_var60 = fastSpot3 != null
+                                        && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                 }
                             } else {
                                 tr1_var60 = true;
@@ -1178,7 +1181,8 @@ class Earthquaker extends en.Mob {
                                     tr1_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                    tr1_var581 = fastSpot4 != null
+                                        && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                 }
                             } else {
                                 tr1_var581 = true;
@@ -1329,7 +1333,6 @@ class Earthquaker extends en.Mob {
         atk2.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -1456,6 +1459,7 @@ class Earthquaker extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -1514,7 +1518,7 @@ class Earthquaker extends en.Mob {
                         tr2_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                        tr2_var40 = fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0;
                     }
                 } else {
                     tr2_var40 = true;
@@ -1567,7 +1571,8 @@ class Earthquaker extends en.Mob {
                             tr2_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                            tr2_var45 = fastSpot2 != null
+                                && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0;
                         }
                     } else {
                         tr2_var45 = true;
@@ -1654,7 +1659,8 @@ class Earthquaker extends en.Mob {
                                     tr2_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                    tr2_var60 = fastSpot3 != null
+                                        && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0;
                                 }
                             } else {
                                 tr2_var60 = true;
@@ -1718,7 +1724,8 @@ class Earthquaker extends en.Mob {
                                     tr2_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                    tr2_var581 = fastSpot4 != null
+                                        && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0;
                                 }
                             } else {
                                 tr2_var581 = true;
@@ -1921,7 +1928,6 @@ class Earthquaker extends en.Mob {
         atk3.dynOnTouchEntity = (inf) -> {
         var flag: Bool;
         var levelMap: LevelMap;
-        var tr0_var361_2: Bool;
         var n2: Int;
         var n3: Int;
         var n4: Int;
@@ -2048,6 +2054,7 @@ class Earthquaker extends en.Mob {
         } else {
             hasColl = false;
         }
+        var tr0_var361_2: Bool;
         if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
@@ -2106,7 +2113,7 @@ class Earthquaker extends en.Mob {
                         tr3_var40 = false;
                     } else {
                         fastSpot = levelMap17.fastSpots[cellIdx];
-                        if (fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
+                        tr3_var40 = fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0;
                     }
                 } else {
                     tr3_var40 = true;
@@ -2159,7 +2166,8 @@ class Earthquaker extends en.Mob {
                             tr3_var45 = false;
                         } else {
                             fastSpot2 = levelMap20.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
+                            tr3_var45 = fastSpot2 != null
+                                && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0;
                         }
                     } else {
                         tr3_var45 = true;
@@ -2246,7 +2254,8 @@ class Earthquaker extends en.Mob {
                                     tr3_var60 = false;
                                 } else {
                                     fastSpot3 = levelMap23.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
+                                    tr3_var60 = fastSpot3 != null
+                                        && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0;
                                 }
                             } else {
                                 tr3_var60 = true;
@@ -2310,7 +2319,8 @@ class Earthquaker extends en.Mob {
                                     tr3_var581 = false;
                                 } else {
                                     fastSpot4 = levelMap26.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
+                                    tr3_var581 = fastSpot4 != null
+                                        && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0;
                                 }
                             } else {
                                 tr3_var581 = true;
@@ -2410,7 +2420,6 @@ class Earthquaker extends en.Mob {
         a.setRelativePos(this, 0.0, 0.0);
         atk4.areas.push(a);
         atk4.dynOnChargeStart = () -> {
-        var flag2: Bool;
         var n59: Int;
         var loop: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
@@ -2421,6 +2430,7 @@ class Earthquaker extends en.Mob {
         this.fallCy = this.cy;
         var r: Int = Std.int(inf4.radius);
         for (x in this.cx - r...this.cx + r) {
+            var flag2: Bool;
             if (!((this._level == null ? null : this._level.map).hasColl(x, this.fallCy))) {
                 var value7: Float = this.cy - (this._level == null ? null : this._level.map).getCeilY(x, this.fallCy, null, null);
                 flag2 = (value7 < 0.0 ? -value7 : value7) <= 7.0;
@@ -2485,8 +2495,7 @@ class Earthquaker extends en.Mob {
         if (this.spr.groupName == "walk") {
             var diff: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
             if ((diff < 0 ? -diff : diff) > 1) {
-                var diff: Int;
-                diff = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
+                var diff: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
                 flag = (diff < 0 ? -diff : diff) <= 1;
             } else {
                 flag = true;
@@ -2506,14 +2515,7 @@ class Earthquaker extends en.Mob {
         var hcx: Int = Std.int(x / 24.0);
         var hcy: Int = Std.int((y - 5.0) / 24.0);
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var flag: Bool;
-        if (levelMap.hasColl(hcx, hcy + 1)) {
-            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-            flag = !(levelMap2.hasColl(hcx, hcy));
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (levelMap.hasColl(hcx, hcy + 1) && !((this._level == null ? null : this._level.map).hasColl(hcx, hcy))) {
             this._level.fx.earthquakerLeg(x, y, isHeavy, 1711940, 11376235);
         }
     }
@@ -2523,45 +2525,27 @@ class Earthquaker extends en.Mob {
         for (x in this.fallCxs) {
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-            var b: en.bu.WallFragment;
-            b = new en.bu.WallFragment(this, atk, 1.57, cast(inf.props.speed, Float) * (0.8 + Math.random() * 0.3999999999999999), 4146016);
+            var b: en.bu.WallFragment = new en.bu.WallFragment(this, atk, 1.57, cast(inf.props.speed, Float) * (0.8 + Math.random() * 0.3999999999999999), 4146016);
             b.init();
-            var x2: Float;
-            x2 = (x + (0.3 + Math.random() * 0.5)) * 24.0;
+            var x2: Float = (x + (0.3 + Math.random() * 0.5)) * 24.0;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             b.initOrigin(x2, levelMap.getCeilY(x, this.fallCy, null, null) * 24);
-            var fx2: Fx;
-            fx2 = this._level.fx;
-            var bCx: Int;
-            bCx = b.cx;
-            var bCx2: Float;
-            bCx2 = b.cx;
-            var bXr: Float;
-            bXr = b.xr;
-            var value2: Float;
-            value2 = bCx2 + b.xr;
-            var bCy: Int;
-            bCy = b.cy;
-            var bCy2: Float;
-            bCy2 = b.cy;
-            var bYr: Float;
-            bYr = b.yr;
-            var value3: Float;
-            value3 = (bCy2 + b.yr) * 24.0;
-            var bHei: Float;
-            bHei = b.hei;
-            var y: Float;
-            y = value3 - b.hei * 0.5;
-            var bCy3: Int;
-            bCy3 = b.cy;
-            var bCy4: Float;
-            bCy4 = b.cy;
-            var bYr2: Float;
-            bYr2 = b.yr;
-            var value5: Float;
-            value5 = bCy4 + b.yr;
-            var bHei2: Float;
-            bHei2 = b.hei;
+            var fx2: Fx = this._level.fx;
+            var bCx: Int = b.cx;
+            var bCx2: Float = b.cx;
+            var bXr: Float = b.xr;
+            var value2: Float = bCx2 + b.xr;
+            var bCy: Int = b.cy;
+            var bCy2: Float = b.cy;
+            var bYr: Float = b.yr;
+            var value3: Float = (bCy2 + b.yr) * 24.0;
+            var bHei: Float = b.hei;
+            var y: Float = value3 - b.hei * 0.5;
+            var bCy3: Int = b.cy;
+            var bCy4: Float = b.cy;
+            var bYr2: Float = b.yr;
+            var value5: Float = bCy4 + b.yr;
+            var bHei2: Float = b.hei;
             fx2.wallFragmentExplosion(value2 * 24.0, y, value5 * 24.0 - b.hei * 0.5 - 15.0, b.color);
         }
     }
@@ -2578,10 +2562,8 @@ class Earthquaker extends en.Mob {
                 if (gameHero == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

@@ -26,8 +26,7 @@ class RichterVampireKiller extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, (this.owner.affects[0].length > 0 ? crouchArea : null))) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -51,8 +50,7 @@ class RichterVampireKiller extends tool.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.props.altAnim, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd2 = 1.0;

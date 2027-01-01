@@ -39,8 +39,8 @@ class ClusterGrenader extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -101,8 +101,8 @@ class ClusterGrenader extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap5: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -166,9 +166,8 @@ class ClusterGrenader extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap5: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -221,6 +220,7 @@ class ClusterGrenader extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag2 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -412,14 +412,12 @@ class ClusterGrenader extends en.Mob {
         var levelMap: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag: Bool;
         var cd2: tool.Cooldown;
         var frames: Float;
-        var flag2: Bool;
         var value13: Float;
         var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var flag3: Bool;
+        var flag: Bool;
         if (g._level != null) {
             if (g._level == null) {
                 levelMap5 = null;
@@ -456,11 +454,13 @@ class ClusterGrenader extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var dy3: Float = g.dy;
             if (dy3 == 0.0) {
                 cd2 = g.cd;
                 frames = (cast(inf.props.triggerDelay, Float) + 1.0) * g.cd.baseFps;
+                var flag2: Bool;
                 if (cd2.has("wasTriggered")) {
                     flag2 = true;
                 } else {
@@ -606,22 +606,17 @@ class ClusterGrenader extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2.canBeHitBy(g)) {
                 var dist: Float;
                 if (e2 == null) {
                     dist = 99999.0;
                 } else {
-                    var gX: Float;
-                    gX = (g.cx + g.xr) * 24.0;
-                    var gCenterY: Float;
-                    gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var gX: Float = (g.cx + g.xr) * 24.0;
+                    var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     dist = Math.sqrt((gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY));
                 }
                 flag = dist <= r;
@@ -662,12 +657,10 @@ class ClusterGrenader extends en.Mob {
                             infPower2 = cast(Std.parseInt("0x" + infPower3.substr(1, 999)), Int);
                         }
                     } else {
-                        var infPower4: Array<Float>;
-                        infPower4 = infPower;
+                        var infPower4: Array<Float> = infPower;
                         if (infPower4.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var infPower5: Float;
-                                infPower5 = infPower4[0];
+                                var infPower5: Float = infPower4[0];
                                 var value6: Float;
                                 if (rangeRng == null) {
                                     value6 = 0.9 + Math.random() * 0.20000000000000007;
@@ -677,8 +670,7 @@ class ClusterGrenader extends en.Mob {
                                     rangeRng.seed = seed;
                                     value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var value7: Float;
-                                value7 = infPower5 * value6;
+                                var value7: Float = infPower5 * value6;
                                 var infPower: Float = (Type.typeof(infPower4[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
                                 infPower2 = infPower;
                             } else {
@@ -689,15 +681,12 @@ class ClusterGrenader extends en.Mob {
                                 infPower2 = (infPower4[0] + infPower4[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var infPower6: Float;
-                                    infPower6 = infPower4[0];
+                                    var infPower6: Float = infPower4[0];
                                     var rangeUpper: Float = infPower4[1];
                                     infPower2 = infPower6 + Math.random() * (rangeUpper - infPower6);
                                 } else {
-                                    var infPower7: Float;
-                                    infPower7 = infPower4[0];
-                                    var seed2: Float;
-                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    var infPower7: Float = infPower4[0];
+                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                     rangeRng.seed = seed2;
                                     infPower2 = infPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower4[1] - infPower7);
                                 }
@@ -718,22 +707,18 @@ class ClusterGrenader extends en.Mob {
                     if (listCurrentQuadElement == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var gCenterY: Float;
-                        gCenterY = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                        var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
                         distSq = dx * dx + gCenterY * gCenterY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if (dist < infRadius) {
-                    var baseDmg: Float;
-                    baseDmg = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    var baseDmg: Float = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
                     if (baseDmg <= 0.0) {
                         continue;
                     }
-                    var is2: Bool;
-                    is2 = true;
+                    var is2: Bool = true;
                     if (g.parent != null) {
                         is2 = Std.is(g.parent, en.Hero);
                     }
@@ -750,14 +735,10 @@ class ClusterGrenader extends en.Mob {
             if (e2 == null) {
                 dist = 99999.0;
             } else {
-                var gX: Float;
-                gX = (g.cx + g.xr) * 24.0;
-                var gCenterY: Float;
-                gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                var eX: Float;
-                eX = (e2.cx + e2.xr) * 24.0;
-                var eCenterY: Float;
-                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                var gX: Float = (g.cx + g.xr) * 24.0;
+                var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                var eX: Float = (e2.cx + e2.xr) * 24.0;
+                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                 dist = Math.sqrt((gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY));
             }
             if (r >= dist && g.cy < e2.cy) {

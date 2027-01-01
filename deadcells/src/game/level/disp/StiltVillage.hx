@@ -38,10 +38,8 @@ class StiltVillage extends BiomeDisp {
         for (room in levelMap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "CustomDeco" && marker.customId == "floor") {
-                    var xMin: Int;
-                    xMin = room.x + marker.cx;
-                    var yMin: Int;
-                    yMin = room.y + marker.cy;
+                    var xMin: Int = room.x + marker.cx;
+                    var yMin: Int = room.y + marker.cy;
                     if (flag || xMin < bounds.xMin) {
                         bounds.xMin = xMin;
                     }
@@ -65,10 +63,8 @@ class StiltVillage extends BiomeDisp {
         for (room2 in levelMap2.rooms) {
             for (marker2 in (cast room2.markers : Array<Marker>)) {
                 if (marker2.kind == "ReflectWater") {
-                    var xMin2: Int;
-                    xMin2 = room2.x + marker2.cx;
-                    var yMin2: Int;
-                    yMin2 = room2.y + marker2.cy;
+                    var xMin2: Int = room2.x + marker2.cx;
+                    var yMin2: Int = room2.y + marker2.cy;
                     if (flag2 || xMin2 < bounds2.xMin) {
                         bounds2.xMin = xMin2;
                     }
@@ -163,10 +159,8 @@ class StiltVillage extends BiomeDisp {
             var wid2: Float = e.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var value2: Float;
-                    value2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e.hei;
+                    var value2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e.hei;
                     if (!(y2 + hei2 < value2)) {
                         return true;
                     }
@@ -252,10 +246,8 @@ class StiltVillage extends BiomeDisp {
             var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var value2: Float;
-                    value2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e2.hei;
+                    var value2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e2.hei;
                     if (!(y2 + hei2 < value2)) {
                         return true;
                     }
@@ -297,12 +289,9 @@ class StiltVillage extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
@@ -476,10 +465,8 @@ class StiltVillage extends BiomeDisp {
     public function isTransparent(cx: Int, cy: Int, wid: Int, hei: Int, dir: Null<Int> = 1): Bool {
         for (x in 0...wid) {
             for (y in 0...hei) {
-                var tx: Int;
-                tx = cx + x * cast(dir, Int);
-                var ty: Int;
-                ty = cy + y;
+                var tx: Int = cx + x * cast(dir, Int);
+                var ty: Int = cy + y;
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var decoGrid: Int = (tx >= 0 && tx < lmap.wid && ty >= 0 && ty < lmap.hei ? lmap.decoGrid[tx + ty * lmap.wid] : 0);
@@ -512,12 +499,10 @@ class StiltVillage extends BiomeDisp {
             var cx: Int;
             super.addTile(this.groupFrontWallProps, "roofLeft", pf.cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             super.addTile(this.groupFrontWallProps, "roofRight", pf.cx + pf.wid - 1, pf.cy, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
-            var remainingWid: Int;
-            remainingWid = pf.wid - 4;
+            var remainingWid: Int = pf.wid - 4;
             cx = pf.cx + 2;
             while (remainingWid > 0) {
-                var tsize: Int;
-                tsize = remainingWid;
+                var tsize: Int = remainingWid;
                 if (remainingWid > 3) {
                     tsize = 3;
                 }
@@ -545,8 +530,7 @@ class StiltVillage extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var cosVal: Float;
-            cosVal = Math.cos(this.ftime * b.r + b.s);
+            var cosVal: Float = Math.cos(this.ftime * b.r + b.s);
             b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
     }
@@ -757,8 +741,7 @@ class StiltVillage extends BiomeDisp {
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
-                var cbColor: h3d.Vector;
-                cbColor = cb.color;
+                var cbColor: h3d.Vector = cb.color;
                 var cloudColor: h3d.Vector;
                 cloudColor = this.cloudColor;
                 cbColor.x = cloudColor.x;

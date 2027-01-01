@@ -53,26 +53,20 @@ class UpgradeCell extends h2d.Object {
             e = this.outers[i];
             e.x = x;
             e.y = y;
-            var cellScale3: Float;
-            cellScale3 = this.cellScale;
-            var cosVal: Float;
-            cosVal = Math.cos(this.id + i * 0.5 + this.proc.ftime * 0.1);
+            var cellScale3: Float = this.cellScale;
+            var cosVal: Float = Math.cos(this.id + i * 0.5 + this.proc.ftime * 0.1);
             e.scaleX = cellScale3 + 0.1 * cosVal;
             e.scaleY = this.cellScale * this.cellScale / e.scaleX;
         }
         var coresLength: Int = this.cores.length;
         for (i in 0...coresLength) {
             e = this.cores[i];
-            var cosVal: Float;
-            cosVal = Math.cos(i * 2 + this.proc.ftime * 0.03);
+            var cosVal: Float = Math.cos(i * 2 + this.proc.ftime * 0.03);
             e.x = x + cosVal;
-            var sinVal: Float;
-            sinVal = Math.sin(i * 2 + this.proc.ftime * 0.03);
+            var sinVal: Float = Math.sin(i * 2 + this.proc.ftime * 0.03);
             e.y = y + sinVal;
-            var cellScale4: Float;
-            cellScale4 = this.cellScale;
-            var cosVal2: Float;
-            cosVal2 = Math.cos(this.id + i + this.proc.ftime * 0.1);
+            var cellScale4: Float = this.cellScale;
+            var cosVal2: Float = Math.cos(this.id + i + this.proc.ftime * 0.1);
             e.scaleX = cellScale4 + 0.1 * cosVal2;
             e.scaleY = this.cellScale * this.cellScale / e.scaleX;
         }

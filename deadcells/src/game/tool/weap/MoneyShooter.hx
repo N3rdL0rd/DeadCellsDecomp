@@ -71,18 +71,15 @@ class MoneyShooter extends tool.Weapon {
             if (owner3.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner3.cx + owner3.xr;
+                var ownerCellX: Float = owner3.cx + owner3.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner3.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner3.get_pf();
+                    var pf: Platform = owner3.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {

@@ -45,8 +45,7 @@ class DamageBuff extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             var duration: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
@@ -54,8 +53,7 @@ class DamageBuff extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 itemData2 = (item4.getItemData());
             }
             var dmgPrct: Float = cast(itemData2.props.prct2, Float) * (1.0 + this.item.getDamageBonus());

@@ -60,14 +60,10 @@ class RhythmicBlade extends tool.Weapon {
         }
         if (cinf.fxId != null) {
             if (this.shouldCrit) {
-                var group: String;
-                group = cinf.fxId + "2";
-                var plays: Null<Int>;
-                plays = 1;
-                var flag: Null<Bool>;
-                flag = true;
-                var ownerSpr: h2d.Object;
-                ownerSpr = this.owner.spr;
+                var group: String = cinf.fxId + "2";
+                var plays: Null<Int> = 1;
+                var flag: Null<Bool> = true;
+                var ownerSpr: h2d.Object = this.owner.spr;
                 var smooth: Null<Bool> = null;
                 if (flag == null) {
                     flag = false;
@@ -88,31 +84,26 @@ class RhythmicBlade extends tool.Weapon {
                     y = p.y + cast(cinf.fxProps.fxOffset[1], Float);
                     p.y = y;
                 }
-                var anim: AnimManager;
-                anim = p.get_anim();
+                var anim: AnimManager = p.get_anim();
                 var cinfAnimSpd2: Float;
                 if (cinf.animSpd == null) {
                     cinfAnimSpd2 = 1.0;
                 } else {
-                    var cinfAnimSpd: Float;
-                    cinfAnimSpd = cast(cinf.animSpd, Float);
+                    var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                     cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
                 }
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = 0.5 * cinfAnimSpd2;
                 }
-                var pPivot2: SpritePivot;
-                pPivot2 = p.pivot;
+                var pPivot2: SpritePivot = p.pivot;
                 pPivot2.centerFactorX = 0.5;
                 pPivot2.centerFactorY = 0.5;
                 pPivot2.usingFactor = true;
                 pPivot2.isUndefined = false;
                 if (cinf.fxProps.fxScale != null) {
-                    var dyn: Float;
-                    dyn = cast(cinf.fxProps.fxScale[0], Float);
+                    var dyn: Float = cast(cinf.fxProps.fxScale[0], Float);
                     p.scaleX = dyn;
-                    var dyn2: Float;
-                    dyn2 = cast(cinf.fxProps.fxScale[1], Float);
+                    var dyn2: Float = cast(cinf.fxProps.fxScale[1], Float);
                     p.scaleY = dyn2;
                 }
                 if (cinf.fxProps.fxInnerColor != null) {
@@ -133,22 +124,17 @@ class RhythmicBlade extends tool.Weapon {
             shouldCrit = true;
         } else {
             if (ctrlOk && !this.hasMashedButton) {
-                var chargeF2: Float;
-                chargeF2 = super.get_curSkill().chargeF;
+                var chargeF2: Float = super.get_curSkill().chargeF;
                 var curSkillInf: Data.Weapon_strikeChain = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
                 if (curSkillInf == null) {
                     shouldCrit = false;
                 } else {
-                    var propsCount: Null<Int>;
-                    propsCount = curSkillInf.props.count;
-                    var propsRange: Null<Float>;
-                    propsRange = curSkillInf.props.range;
-                    var anim: AnimManager;
-                    anim = this.owner.spr.get_anim();
+                    var propsCount: Null<Int> = curSkillInf.props.count;
+                    var propsRange: Null<Float> = curSkillInf.props.range;
+                    var anim: AnimManager = this.owner.spr.get_anim();
                     if (!anim.destroyed && anim.stack.length > 0) {
                         if (anim.stack[0].group == curSkillInf.animId) {
-                            var absDiff: Float;
-                            absDiff = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                            var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
                             shouldCrit = cast(propsRange, Float) >= absDiff;
                         } else {
                             shouldCrit = false;
@@ -177,16 +163,12 @@ class RhythmicBlade extends tool.Weapon {
             if (curSkillInf == null) {
                 shouldCritNext = false;
             } else {
-                var propsCount: Null<Int>;
-                propsCount = curSkillInf.props.count;
-                var propsRange: Null<Float>;
-                propsRange = curSkillInf.props.range;
-                var anim: AnimManager;
-                anim = this.owner.spr.get_anim();
+                var propsCount: Null<Int> = curSkillInf.props.count;
+                var propsRange: Null<Float> = curSkillInf.props.range;
+                var anim: AnimManager = this.owner.spr.get_anim();
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group == curSkillInf.animId) {
-                        var absDiff: Float;
-                        absDiff = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                        var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
                         shouldCritNext = cast(propsRange, Float) >= absDiff;
                     } else {
                         shouldCritNext = false;
@@ -255,26 +237,21 @@ class RhythmicBlade extends tool.Weapon {
             var owner2: en.Hero = this.owner;
             var value: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -286,30 +263,24 @@ class RhythmicBlade extends tool.Weapon {
         } else {
             if (super.get_cycle() == 1) {
                 {
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var owner3: en.Hero = this.owner;
                 var value6: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
                 if (owner3.life > 0 && !owner3.destroyed) {
-                    var n2: Int;
-                    n2 = (value6 > 0.0 ? 1 : -1);
-                    var value7: Float;
-                    value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
+                    var n2: Int = (value6 > 0.0 ? 1 : -1);
+                    var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
                     if (owner3.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner3.cx + owner3.xr;
+                        var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
                             left2 = owner3.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = owner3.get_pf();
+                            var pf2: Platform = owner3.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left2;
+                        var diff: Float = ownerCellX - left2;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value7 < absDiff) {
@@ -339,8 +310,7 @@ class RhythmicBlade extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (!super.canHit(e2, this.getRealCurArea())) {
                 continue;
             }
@@ -400,8 +370,7 @@ class RhythmicBlade extends tool.Weapon {
             var anim: AnimManager = this.owner.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == curSkillInf.animId) {
-                    var absDiff: Float;
-                    absDiff = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                    var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
                     flag = cast(propsRange, Float) >= absDiff;
                 } else {
                     flag = false;
@@ -439,8 +408,7 @@ class RhythmicBlade extends tool.Weapon {
             var anim: AnimManager = this.owner.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == curSkillInf.animId) {
-                    var absDiff: Float;
-                    absDiff = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                    var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
                     flag = cast(propsRange, Float) >= absDiff;
                 } else {
                     flag = false;

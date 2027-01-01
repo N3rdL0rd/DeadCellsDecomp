@@ -38,26 +38,18 @@ class PrisonRoof extends BiomeDisp {
             horizonY[lmapWid - 1] = cast(null, Int);
         }
         this.horizonY = horizonY;
-        var found: Bool;
         var cy: Int;
+        var found: Bool;
         if (this.level.map.infos.group == Data.Level_group.Transition) {
             var lmapWid2: Int = this.lmap.wid;
             for (cx in 0...lmapWid2) {
                 found = false;
-                var lmapHei: Int;
-                lmapHei = this.lmap.hei;
+                var lmapHei: Int = this.lmap.hei;
                 for (cy in 0...lmapHei) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
+                    var lmap3: LevelMap = this.lmap;
                     var hasCollBit: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 1 != 0 : true);
                     var hasColl: Bool;
-                    if (!hasCollBit) {
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
-                        hasColl = lmap2.hasColl(cx, cy + 1);
-                    } else {
-                        hasColl = false;
-                    }
+                    hasColl = !hasCollBit && this.lmap.hasColl(cx, cy + 1);
                     if (hasColl) {
                         this.horizonY[cx] = cy;
                         found = true;
@@ -71,27 +63,15 @@ class PrisonRoof extends BiomeDisp {
         } else {
             var lmapWid3: Int = this.lmap.wid;
             for (cx in 0...lmapWid3) {
-                var min: Int;
-                min = 9999;
-                var max: Int;
-                max = -1;
+                var min: Int = 9999;
+                var max: Int = -1;
                 found = false;
-                var lmapHei2: Int;
-                lmapHei2 = this.lmap.hei;
+                var lmapHei2: Int = this.lmap.hei;
                 for (cy in 0...lmapHei2) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var hasColl2: Bool;
-                    if (!(lmap4.hasColl(cx, cy))) {
-                        var lmap5: LevelMap;
-                        lmap5 = this.lmap;
-                        hasColl2 = lmap5.hasColl(cx, cy + 1);
-                    } else {
-                        hasColl2 = false;
-                    }
+                    var lmap4: LevelMap = this.lmap;
+                    var hasColl2: Bool = !(lmap4.hasColl(cx, cy)) && this.lmap.hasColl(cx, cy + 1);
                     if (hasColl2) {
-                        var r: Room;
-                        r = this.lmap.getRoomAt(cx, cy);
+                        var r: Room = this.lmap.getRoomAt(cx, cy);
                         if (r != null && r.flags.toInt() & 8 != 0) {
                             found = true;
                             if (cy < min) {
@@ -399,8 +379,7 @@ class PrisonRoof extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...ndoors) {
-            var doorX: Int;
-            doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var doorX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             this.groupBackWallProps.add(doorX, floorY, tile);
             if (this.isCorrupt()) {
                 super.addDecoLight(doorX - 36, floorY - 72, "PrisonRoof_L2Alcove");
@@ -409,39 +388,25 @@ class PrisonRoof extends BiomeDisp {
                 super.addDecoLight(doorX - 36, floorY - 72, "PrisonRoofAlcove");
                 super.addDecoLight(doorX + 36, floorY - 72, "PrisonRoofAlcove");
             }
-            var cx: Int;
-            cx = Std.int(doorX / 24) - 2;
-            var n: Int;
-            n = cx + 5;
+            var cx: Int = Std.int(doorX / 24) - 2;
+            var n: Int = cx + 5;
             for (x in cx...n) {
-                var zYmax: Int;
-                zYmax = z.ymax;
+                var zYmax: Int = z.ymax;
                 for (y in z.ymax - 5...zYmax) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var wid2: Int;
-                    wid2 = lmap2.wid;
-                    var cellIdx: Int;
-                    cellIdx = x + y * lmap2.wid;
-                    var decoGrid2: Array<Int>;
-                    decoGrid2 = lmap2.decoGrid;
-                    var varrmw: Int;
-                    varrmw = decoGrid2[cellIdx];
+                    var lmap2: LevelMap = this.lmap;
+                    var wid2: Int = lmap2.wid;
+                    var cellIdx: Int = x + y * lmap2.wid;
+                    var decoGrid2: Array<Int> = lmap2.decoGrid;
+                    var varrmw: Int = decoGrid2[cellIdx];
                     decoGrid2[cellIdx] = varrmw | 262144;
                 }
-                var prevYmax: Int;
-                prevYmax = z.ymax - 1;
+                var prevYmax: Int = z.ymax - 1;
                 for (y in z.ymax - 4...prevYmax) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var wid3: Int;
-                    wid3 = lmap3.wid;
-                    var cellIdx: Int;
-                    cellIdx = x + y * lmap3.wid;
-                    var decoGrid3: Array<Int>;
-                    decoGrid3 = lmap3.decoGrid;
-                    var varrmw: Int;
-                    varrmw = decoGrid3[cellIdx];
+                    var lmap3: LevelMap = this.lmap;
+                    var wid3: Int = lmap3.wid;
+                    var cellIdx: Int = x + y * lmap3.wid;
+                    var decoGrid3: Array<Int> = lmap3.decoGrid;
+                    var varrmw: Int = decoGrid3[cellIdx];
                     decoGrid3[cellIdx] = varrmw | 16;
                 }
             }
@@ -451,8 +416,7 @@ class PrisonRoof extends BiomeDisp {
                 super.addTorch(lightX, lightY, null);
             }
             if (ndoors == 1 && z.xmax - z.xmin > 7) {
-                var n5: Int;
-                n5 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var n5: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
                 var rng: Rand;
                 rng = this.rng;
                 var seed: Float;
@@ -926,30 +890,22 @@ class PrisonRoof extends BiomeDisp {
         var px: Float = 0.0;
         var indicesLength: Int = indices.length;
         for (i in 0...indicesLength) {
-            var ti: Int;
-            ti = indices[i];
-            var tc: h2d.Tile;
-            tc = capTiles[ti];
-            var tb: h2d.Tile;
-            tb = botTiles[ti];
+            var ti: Int = indices[i];
+            var tc: h2d.Tile = capTiles[ti];
+            var tb: h2d.Tile = botTiles[ti];
             px += spaces[i] * pscale;
-            var cxMin: Int;
-            cxMin = Math.floor(px / 24.0);
-            var cxMax: Int;
-            cxMax = Math.floor((px + tc.width) / 24.0);
+            var cxMin: Int = Math.floor(px / 24.0);
+            var cxMax: Int = Math.floor((px + tc.width) / 24.0);
             if (cxMin < 0) {
                 cxMin = 0;
             }
             if (this.lmap.wid < cxMax) {
                 cxMax = this.lmap.wid;
             }
-            var py: Float;
-            py = 0.0;
-            var cpt: Int;
-            cpt = 0;
+            var py: Float = 0.0;
+            var cpt: Int = 0;
             for (cx in cxMin...cxMax) {
-                var v: Int;
-                v = this.horizonY[cx];
+                var v: Int = this.horizonY[cx];
                 if (v < 0) {
                     continue;
                 }
@@ -959,15 +915,11 @@ class PrisonRoof extends BiomeDisp {
             if (cpt == 0) {
                 continue;
             }
-            var rng3: Rand;
-            rng3 = this.rng;
-            var seed3: Float;
-            seed3 = rng3.seed;
-            var seed5: Float;
-            seed5 = (rng3.seed * 16807.0) % 2147483647.0;
+            var rng3: Rand = this.rng;
+            var seed3: Float = rng3.seed;
+            var seed5: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed5;
-            var value2: Float;
-            value2 = py * 24.0 / cpt;
+            var value2: Float = py * 24.0 / cpt;
             py = value2 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * (tc.height >> 1) + (tc.height >> 1);
             p.parallaxAdd(px, py, tc);
             p.vfill([tb], px, py, null, null, this.rng.random, null);
@@ -978,10 +930,8 @@ class PrisonRoof extends BiomeDisp {
     public function isTransparent(cx: Int, cy: Int, wid: Int, hei: Int, dir: Null<Int> = 1): Bool {
         for (x in 0...wid) {
             for (y in 0...hei) {
-                var tx: Int;
-                tx = cx + x * cast(dir, Int);
-                var ty: Int;
-                ty = cy + y;
+                var tx: Int = cx + x * cast(dir, Int);
+                var ty: Int = cy + y;
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var decoGrid: Int = (tx >= 0 && tx < lmap.wid && ty >= 0 && ty < lmap.hei ? lmap.decoGrid[tx + ty * lmap.wid] : 0);
@@ -1023,8 +973,7 @@ class PrisonRoof extends BiomeDisp {
                 size = 2;
             }
             cx = pf.cx + size;
-            var xmax: Int;
-            xmax = pf.cx + pf.wid - size;
+            var xmax: Int = pf.cx + pf.wid - size;
             while (cx < xmax) {
                 if (xmax - cx > 2) {
                     super.addTile(this.groupFrontWallProps, "collisionTile3", cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
@@ -1067,11 +1016,8 @@ class PrisonRoof extends BiomeDisp {
                 var lmap5: LevelMap = this.lmap;
                 var pfCx2: Int = pf.cx;
                 var cy = pf.cy;
-                if (pfCx2 >= 0 && pfCx2 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                    seed = (lmap5.collisions[pfCx2 + cy * lmap5.wid] & 1) != 0;
-                } else {
-                    seed = true;
-                }
+                seed = !(pfCx2 >= 0 && pfCx2 < lmap5.wid && cy >= 0 && cy < lmap5.hei)
+                    || (lmap5.collisions[pfCx2 + cy * lmap5.wid] & 1) != 0;
                 notSeed = !seed;
             } else {
                 notSeed = false;
@@ -1205,8 +1151,7 @@ class PrisonRoof extends BiomeDisp {
         var tx: Int = cx;
         var hasNotBroken: Bool = false;
         while (tx < end) {
-            var ty: Int;
-            ty = cy + (end - tx >> 1) - 2;
+            var ty: Int = cy + (end - tx >> 1) - 2;
             if (cy + h - 3 < ty) {
                 tx += 4;
             } else {
@@ -1229,8 +1174,7 @@ class PrisonRoof extends BiomeDisp {
                 while (ty < cy + h - 3) {
                     var flag: Bool;
                     if (!broken && canBreak) {
-                        var rng2: Rand;
-                        rng2 = this.rng;
+                        var rng2: Rand = this.rng;
                         var seed: Float;
                         seed = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = seed;
@@ -1245,10 +1189,8 @@ class PrisonRoof extends BiomeDisp {
                     } else {
                         var flag2: Bool;
                         if (broken) {
-                            var rng3: Rand;
-                            rng3 = this.rng;
-                            var seed2: Float;
-                            seed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                            var rng3: Rand = this.rng;
+                            var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                             rng3.seed = seed2;
                             flag2 = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.4;
                         } else {
@@ -1267,10 +1209,8 @@ class PrisonRoof extends BiomeDisp {
                     ty += 2;
                 }
                 if (broken) {
-                    var rng4: Rand;
-                    rng4 = this.rng;
-                    var seed3: Float;
-                    seed3 = (rng4.seed * 16807.0) % 2147483647.0;
+                    var rng4: Rand = this.rng;
+                    var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                     rng4.seed = seed3;
                     if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.6) {
                         super.addTile(this.groupBackWalls, "bridgeBot", tx + 1, cy + h - 3, 0.0, 0.0, 0.0, 0.0, null, null, null, null, null, null);
@@ -1290,15 +1230,12 @@ class PrisonRoof extends BiomeDisp {
         super.addFloorStamps("floorStamp", null, null);
         var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(10, 512, 34816, 0, 264);
         for (pf in list) {
-            var valid: Bool;
-            valid = true;
-            var n: Int;
-            n = pf.cx + pf.wid;
+            var valid: Bool = true;
+            var n: Int = pf.cx + pf.wid;
             for (cx in pf.cx...n) {
                 var lmap: LevelMap;
                 lmap = this.lmap;
-                var n2: Int;
-                n2 = pf.cy + 2;
+                var n2: Int = pf.cy + 2;
                 var decoGrid: Int = (cx >= 0 && cx < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[cx + n2 * lmap.wid] : 0);
                 if (decoGrid & 192 != 64) {
                     valid = false;
@@ -1310,8 +1247,7 @@ class PrisonRoof extends BiomeDisp {
             }
             super.addTile(this.groupFrontWallProps, "floorExtStampLeft", pf.cx, pf.cy + 1, null, null, null, null, null, null, null, null, null, null);
             super.addTile(this.groupFrontWallProps, "floorExtStampRight", pf.cx + pf.wid - 2, pf.cy + 1, null, null, null, null, null, null, null, null, null, null);
-            var x: Int;
-            x = 2;
+            var x: Int = 2;
             while (x < pf.wid - 2) {
                 if ((pf.wid : Int) % 2 == 1 && x % 2 == 0 && x >= pf.wid >> 1) {
                     super.addTile(this.groupFrontWallProps, "floorExtStampSmall", pf.cx + x, pf.cy + 1, null, null, null, null, null, null, null, null, null, null);
@@ -1328,8 +1264,7 @@ class PrisonRoof extends BiomeDisp {
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
-                var cbColor: h3d.Vector;
-                cbColor = cb.color;
+                var cbColor: h3d.Vector = cb.color;
                 var cloudColor: h3d.Vector;
                 cloudColor = this.cloudColor;
                 cbColor.x = cloudColor.x;

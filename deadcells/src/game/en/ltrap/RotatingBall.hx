@@ -51,8 +51,7 @@ class RotatingBall extends en.LevelTrap {
             n = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 n = (n3 < value ? n3 + 1 : n3);
             } else {
                 n = 0;
@@ -65,18 +64,14 @@ class RotatingBall extends en.LevelTrap {
         this.chains = chains;
         for (i in 0...this.chains.length) {
             var e: HSprite = Assets.gameElements.h_get("chain", 0, 0.0, 0.5);
-            var value2: Float;
-            value2 = this.radius / this.chains.length;
+            var value2: Float = this.radius / this.chains.length;
             var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
-                var eFrameData: FrameData;
-                eFrameData = e.frameData;
+                var eFrameData: FrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
-                var realX2: Float;
-                realX2 = eFrameData.realX;
-                var realY2: Float;
-                realY2 = eFrameData.realY;
+                var realX2: Float = eFrameData.realX;
+                var realY2: Float = eFrameData.realY;
                 var realWid: Float;
                 realWid = eFrameData.realWid;
                 var realHei: Float;
@@ -92,10 +87,8 @@ class RotatingBall extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = e.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = e.rawTile.height;
+                var rawTileWidth: Float = e.rawTile.width;
+                var rawTileHeight: Float = e.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 if (e.pivot.isUsingCoord()) {
                     iPoint.x = -Std.int(e.pivot.coordX);
@@ -109,8 +102,7 @@ class RotatingBall extends en.LevelTrap {
             }
             e.rawTile.dx = iPoint.x;
             e.rawTile.dy = iPoint.y;
-            var scaleX: Float;
-            scaleX = value2 / e.rawTile.width;
+            var scaleX: Float = value2 / e.rawTile.width;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
             this._level.scroller.addChildAt(e, this.curLayer);

@@ -102,7 +102,6 @@ class HolyRain extends Entity {
         var eCd: tool.Cooldown;
         var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-        var flag: Bool;
         var dotDmg: Float;
         super.fixedUpdate();
         if (this.sbRain == null) {
@@ -131,6 +130,7 @@ class HolyRain extends Entity {
             eCd = e.cd;
             frames = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
+            var flag: Bool;
             if (eCd.has("holyDot")) {
                 flag = true;
             } else {
@@ -203,8 +203,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
-                var inf2: Data.Affix;
-                inf2 = Data.affix.byId.get("OilDeploy");
+                var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
@@ -213,8 +212,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf2: Data.Affix;
-                inf2 = Data.affix.byId.get("PoisonDeploy");
+                var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
@@ -226,17 +224,12 @@ class HolyWater extends en.gr.GrenadeSkill {
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
-                var mobData: Data.Mob;
-                mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Data.Affix;
-                affixData = Data.affix.byId.get("MiracleOfLife");
-                var propsPower: Dynamic;
-                propsPower = affixData.props.power;
+                var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
+                var propsPower: Dynamic = affixData.props.power;
                 var propsPower2: Float;
-                var rand: libs.Rand;
-                rand = null;
-                var flag: Bool;
-                flag = false;
+                var rand: libs.Rand = null;
+                var flag: Bool = false;
                 if (propsPower == null) {
                     propsPower2 = 0.0;
                 } else {
@@ -248,8 +241,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                         case TBool:
                             propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsPower3: Array<Float>;
-                            propsPower3 = propsPower;
+                            var propsPower3: Array<Float> = propsPower;
                             if (propsPower3.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     propsPower2 = propsPower3[0];
@@ -288,12 +280,10 @@ class HolyWater extends en.gr.GrenadeSkill {
                             propsPower2 = 0.0;
                     }
                 }
-                var n: Int;
-                n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
+                var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var i: Int;
-                i = 0;
+                var i: Int = 0;
                 var rtBound:Int = n;
                 while (i < rtBound) {
                     i++;
@@ -326,7 +316,6 @@ class HolyWater extends en.gr.GrenadeSkill {
         var str: String;
         var value: Float;
         var propsPower5: Float;
-        var flag: Bool;
         var dist: Float;
         var distSq: Float;
         if (this.item.hasAffix("ItemCrash")) {
@@ -509,8 +498,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            flag = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
-            if (flag) {
+            if (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         dist = 99999.0;
@@ -756,7 +744,6 @@ class HolyFire extends Entity {
         var eCd: tool.Cooldown;
         var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-        var flag: Bool;
         var dotDmg: Float;
         super.fixedUpdate();
         var item: tool.InventItem = this.item;
@@ -780,6 +767,7 @@ class HolyFire extends Entity {
             eCd = e.cd;
             frames = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
+            var flag: Bool;
             if (eCd.has("holyDot")) {
                 flag = true;
             } else {

@@ -34,13 +34,11 @@ class Dash extends Power {
         if (!isBack) {
             dir = o.dir;
             if (dir == 1) {
-                var oCd: tool.Cooldown;
-                oCd = o.cd;
+                var oCd: tool.Cooldown = o.cd;
                 dir = -1975517184 | (id & 2097151);
                 oCd._setF(dir, 5.0 * o.cd.baseFps, false);
             } else {
-                var oCd2: tool.Cooldown;
-                oCd2 = o.cd;
+                var oCd2: tool.Cooldown = o.cd;
                 dir = -1973420032 | (id & 2097151);
                 oCd2._setF(dir, 5.0 * o.cd.baseFps, false);
             }
@@ -83,8 +81,7 @@ class Dash extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     itemData2 = (item4.getItemData());
                 }
                 flag2 = rang_plat >= cast(itemData2.props.limit, Float) * this.range;
@@ -109,27 +106,22 @@ class Dash extends Power {
         }
         this.startCY = o.cy;
         for (i in 1...Std.int(this.range + 1.0)) {
-            var owner5: Entity;
-            owner5 = this.owner;
+            var owner5: Entity = this.owner;
             var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
             var spotK: Int = 3;
-            var idx: Int;
-            idx = o.cx + this.dir * i + o.cy * levelMap.wid;
+            var idx: Int = o.cx + this.dir * i + o.cy * levelMap.wid;
             var flag3: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[idx];
-                                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
+                var fastSpot: SpotFlags = levelMap.fastSpots[idx];
+                                flag3 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             var hasColl: Bool;
             if (!flag3) {
-                var owner2: Entity;
-                owner2 = this.owner;
+                var owner2: Entity = this.owner;
                 if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i), o.cy))) {
-                    var owner3: Entity;
-                    owner3 = this.owner;
+                    var owner3: Entity = this.owner;
                     hasColl = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i), (o.cy - 1));
                 } else {
                     hasColl = true;
@@ -138,24 +130,17 @@ class Dash extends Power {
                 hasColl = false;
             }
             if (hasColl) {
-                var canGoThrough: Bool;
-                canGoThrough = false;
+                var canGoThrough: Bool = false;
                 if (this.owner._level != null) {
                     for (entity in this.owner._level.listCurrentQuadElements) {
                         if (entity.cx == o.cx + this.dir * i && entity.cy == o.cy) {
                             var canGoThrough2: Bool;
                             if (Std.is(entity, en.inter.BreakableTile)) {
-                                var n2: Null<Int>;
-                                n2 = 5;
-                                var infosFlagsProps: Data.Level_flagsProps;
-                                infosFlagsProps = this.owner._level.map.infos.flagsProps;
+                                var n2: Null<Int> = 5;
+                                var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
                                 var omitted24590: Null<Int> = null;
-                                if (omitted24590 != null) {
-                                    canGoThrough2 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var omitted24858: Null<Int> = null;
-                                    canGoThrough2 = (omitted24858 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)));
-                                }
+                                canGoThrough2 = omitted24590 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : omitted == null
+                                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)));
                                 canGoThrough = canGoThrough2;
                             } else {
                                 canGoThrough2 = false;
@@ -170,8 +155,7 @@ class Dash extends Power {
                 if (canGoThrough) {
                     continue;
                 }
-                var i1_2: Float;
-                i1_2 = i;
+                var i1_2: Float = i;
                 i1_2 -= 0.5;
                 this.range = i1_2;
                 break;
@@ -258,8 +242,7 @@ class Dash extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             var commonPropsAutoTransformAfter: Null<Float> = itemData.commonProps.autoTransformAfter;
@@ -267,8 +250,7 @@ class Dash extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 itemData2 = (item4.getItemData());
             }
             me.slowMo(cast(commonPropsAutoTransformAfter, Float), cast(itemData2.props.speed2, Float), true, null);
@@ -278,8 +260,7 @@ class Dash extends Power {
             if (this.item == null) {
                 itemData3 = null;
             } else {
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 itemData3 = (item5.getItemData());
             }
             cd2.setF("enableGravityBack", cast(itemData3.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
@@ -327,8 +308,7 @@ class Dash extends Power {
         }
         var kindId: String;
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2.life > 0 && !e2.destroyed) {
                 if (e2.useRectHitbox) {
@@ -337,68 +317,42 @@ class Dash extends Power {
                         if (dashHitArea.relativeTo == null) {
                             value3 = dashHitArea.x;
                         } else {
-                            var dashHitAreaRelativeTo2: Entity;
-                            dashHitAreaRelativeTo2 = dashHitArea.relativeTo;
-                            var cx2: Int;
-                            cx2 = dashHitAreaRelativeTo2.cx;
-                            var cx3: Float;
-                            cx3 = dashHitAreaRelativeTo2.cx;
-                            var xr2: Float;
-                            xr2 = dashHitAreaRelativeTo2.xr;
-                            var value4: Float;
-                            value4 = (cx3 + dashHitAreaRelativeTo2.xr) * 24.0;
-                            var dashHitAreaRelativeTo: Entity;
-                            dashHitAreaRelativeTo = dashHitArea.relativeTo;
+                            var dashHitAreaRelativeTo2: Entity = dashHitArea.relativeTo;
+                            var cx2: Int = dashHitAreaRelativeTo2.cx;
+                            var cx3: Float = dashHitAreaRelativeTo2.cx;
+                            var xr2: Float = dashHitAreaRelativeTo2.xr;
+                            var value4: Float = (cx3 + dashHitAreaRelativeTo2.xr) * 24.0;
+                            var dashHitAreaRelativeTo: Entity = dashHitArea.relativeTo;
                             value3 = value4 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
-                        var e1Cx: Int;
-                        e1Cx = e2.cx;
-                        var e1Cx2: Float;
-                        e1Cx2 = e2.cx;
-                        var e1Xr: Float;
-                        e1Xr = e2.xr;
-                        var value5: Float;
-                        value5 = (e1Cx2 + e2.xr) * 24.0;
-                        var e1Radius: Float;
-                        e1Radius = e2.radius;
-                        var diff: Float;
-                        diff = value5 - e2.radius;
-                        var dashHitAreaWidPx: Float;
-                        dashHitAreaWidPx = dashHitArea.widPx;
+                        var e1Cx: Int = e2.cx;
+                        var e1Cx2: Float = e2.cx;
+                        var e1Xr: Float = e2.xr;
+                        var value5: Float = (e1Cx2 + e2.xr) * 24.0;
+                        var e1Radius: Float = e2.radius;
+                        var diff: Float = value5 - e2.radius;
+                        var dashHitAreaWidPx: Float = dashHitArea.widPx;
                         var flag2: Bool;
                         if (value3 >= diff - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value7: Float;
                             if (dashHitArea.relativeTo == null) {
                                 value7 = dashHitArea.x;
                             } else {
-                                var dashHitAreaRelativeTo3: Entity;
-                                dashHitAreaRelativeTo3 = dashHitArea.relativeTo;
-                                var cx4: Int;
-                                cx4 = dashHitAreaRelativeTo3.cx;
-                                var cx5: Float;
-                                cx5 = dashHitAreaRelativeTo3.cx;
-                                var xr3: Float;
-                                xr3 = dashHitAreaRelativeTo3.xr;
-                                var value8: Float;
-                                value8 = (cx5 + dashHitAreaRelativeTo3.xr) * 24.0;
-                                var dashHitAreaRelativeTo4: Entity;
-                                dashHitAreaRelativeTo4 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo3: Entity = dashHitArea.relativeTo;
+                                var cx4: Int = dashHitAreaRelativeTo3.cx;
+                                var cx5: Float = dashHitAreaRelativeTo3.cx;
+                                var xr3: Float = dashHitAreaRelativeTo3.xr;
+                                var value8: Float = (cx5 + dashHitAreaRelativeTo3.xr) * 24.0;
+                                var dashHitAreaRelativeTo4: Entity = dashHitArea.relativeTo;
                                 value7 = value8 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
-                            var e1Cx3: Int;
-                            e1Cx3 = e2.cx;
-                            var e1Cx4: Float;
-                            e1Cx4 = e2.cx;
-                            var e1Xr2: Float;
-                            e1Xr2 = e2.xr;
-                            var value9: Float;
-                            value9 = (e1Cx4 + e2.xr) * 24.0;
-                            var e1Radius2: Float;
-                            e1Radius2 = e2.radius;
-                            var value10: Float;
-                            value10 = value9 + e2.radius;
-                            var dashHitAreaWidPx2: Float;
-                            dashHitAreaWidPx2 = dashHitArea.widPx;
+                            var e1Cx3: Int = e2.cx;
+                            var e1Cx4: Float = e2.cx;
+                            var e1Xr2: Float = e2.xr;
+                            var value9: Float = (e1Cx4 + e2.xr) * 24.0;
+                            var e1Radius2: Float = e2.radius;
+                            var value10: Float = value9 + e2.radius;
+                            var dashHitAreaWidPx2: Float = dashHitArea.widPx;
                             flag2 = value7 < value10 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
@@ -409,56 +363,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value11 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo5: Entity;
-                                dashHitAreaRelativeTo5 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo5: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo6: Entity;
-                                    dashHitAreaRelativeTo6 = dashHitArea.relativeTo;
-                                    var cy2: Int;
-                                    cy2 = dashHitAreaRelativeTo6.cy;
-                                    var cy3: Float;
-                                    cy3 = dashHitAreaRelativeTo6.cy;
-                                    var yr2: Float;
-                                    yr2 = dashHitAreaRelativeTo6.yr;
-                                    var value12: Float;
-                                    value12 = (cy3 + dashHitAreaRelativeTo6.yr) * 24.0;
-                                    var dashHitAreaRelativeTo7: Entity;
-                                    dashHitAreaRelativeTo7 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo6: Entity = dashHitArea.relativeTo;
+                                    var cy2: Int = dashHitAreaRelativeTo6.cy;
+                                    var cy3: Float = dashHitAreaRelativeTo6.cy;
+                                    var yr2: Float = dashHitAreaRelativeTo6.yr;
+                                    var value12: Float = (cy3 + dashHitAreaRelativeTo6.yr) * 24.0;
+                                    var dashHitAreaRelativeTo7: Entity = dashHitArea.relativeTo;
                                     value11 = value12 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo8: Entity;
-                                    dashHitAreaRelativeTo8 = dashHitArea.relativeTo;
-                                    var cy4: Int;
-                                    cy4 = dashHitAreaRelativeTo8.cy;
-                                    var cy5: Float;
-                                    cy5 = dashHitAreaRelativeTo8.cy;
-                                    var yr3: Float;
-                                    yr3 = dashHitAreaRelativeTo8.yr;
-                                    var value13: Float;
-                                    value13 = (cy5 + dashHitAreaRelativeTo8.yr) * 24.0;
-                                    var hei2: Float;
-                                    hei2 = dashHitAreaRelativeTo8.hei;
+                                    var dashHitAreaRelativeTo8: Entity = dashHitArea.relativeTo;
+                                    var cy4: Int = dashHitAreaRelativeTo8.cy;
+                                    var cy5: Float = dashHitAreaRelativeTo8.cy;
+                                    var yr3: Float = dashHitAreaRelativeTo8.yr;
+                                    var value13: Float = (cy5 + dashHitAreaRelativeTo8.yr) * 24.0;
+                                    var hei2: Float = dashHitAreaRelativeTo8.hei;
                                     value11 = value13 - dashHitAreaRelativeTo8.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy: Int;
-                            e1Cy = e2.cy;
-                            var e1Cy2: Float;
-                            e1Cy2 = e2.cy;
-                            var e1Yr: Float;
-                            e1Yr = e2.yr;
-                            var value14: Float;
-                            value14 = (e1Cy2 + e2.yr) * 24.0;
-                            var e1Hei: Float;
-                            e1Hei = e2.hei;
-                            var value15: Float;
-                            value15 = value14 - e2.hei * 0.5;
-                            var e1Hei2: Float;
-                            e1Hei2 = e2.hei;
-                            var value16: Float;
-                            value16 = value15 - e2.hei * 0.5;
-                            var dashHitAreaWidPx3: Float;
-                            dashHitAreaWidPx3 = dashHitArea.widPx;
+                            var e1Cy: Int = e2.cy;
+                            var e1Cy2: Float = e2.cy;
+                            var e1Yr: Float = e2.yr;
+                            var value14: Float = (e1Cy2 + e2.yr) * 24.0;
+                            var e1Hei: Float = e2.hei;
+                            var value15: Float = value14 - e2.hei * 0.5;
+                            var e1Hei2: Float = e2.hei;
+                            var value16: Float = value15 - e2.hei * 0.5;
+                            var dashHitAreaWidPx3: Float = dashHitArea.widPx;
                             flag3 = value11 >= value16 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
@@ -468,56 +400,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value17 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo9: Entity;
-                                dashHitAreaRelativeTo9 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo9: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo10: Entity;
-                                    dashHitAreaRelativeTo10 = dashHitArea.relativeTo;
-                                    var cy6: Int;
-                                    cy6 = dashHitAreaRelativeTo10.cy;
-                                    var cy7: Float;
-                                    cy7 = dashHitAreaRelativeTo10.cy;
-                                    var yr4: Float;
-                                    yr4 = dashHitAreaRelativeTo10.yr;
-                                    var value18: Float;
-                                    value18 = (cy7 + dashHitAreaRelativeTo10.yr) * 24.0;
-                                    var dashHitAreaRelativeTo11: Entity;
-                                    dashHitAreaRelativeTo11 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo10: Entity = dashHitArea.relativeTo;
+                                    var cy6: Int = dashHitAreaRelativeTo10.cy;
+                                    var cy7: Float = dashHitAreaRelativeTo10.cy;
+                                    var yr4: Float = dashHitAreaRelativeTo10.yr;
+                                    var value18: Float = (cy7 + dashHitAreaRelativeTo10.yr) * 24.0;
+                                    var dashHitAreaRelativeTo11: Entity = dashHitArea.relativeTo;
                                     value17 = value18 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo12: Entity;
-                                    dashHitAreaRelativeTo12 = dashHitArea.relativeTo;
-                                    var cy8: Int;
-                                    cy8 = dashHitAreaRelativeTo12.cy;
-                                    var cy9: Float;
-                                    cy9 = dashHitAreaRelativeTo12.cy;
-                                    var yr5: Float;
-                                    yr5 = dashHitAreaRelativeTo12.yr;
-                                    var value19: Float;
-                                    value19 = (cy9 + dashHitAreaRelativeTo12.yr) * 24.0;
-                                    var hei3: Float;
-                                    hei3 = dashHitAreaRelativeTo12.hei;
+                                    var dashHitAreaRelativeTo12: Entity = dashHitArea.relativeTo;
+                                    var cy8: Int = dashHitAreaRelativeTo12.cy;
+                                    var cy9: Float = dashHitAreaRelativeTo12.cy;
+                                    var yr5: Float = dashHitAreaRelativeTo12.yr;
+                                    var value19: Float = (cy9 + dashHitAreaRelativeTo12.yr) * 24.0;
+                                    var hei3: Float = dashHitAreaRelativeTo12.hei;
                                     value17 = value19 - dashHitAreaRelativeTo12.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy3: Int;
-                            e1Cy3 = e2.cy;
-                            var e1Cy4: Float;
-                            e1Cy4 = e2.cy;
-                            var e1Yr2: Float;
-                            e1Yr2 = e2.yr;
-                            var value20: Float;
-                            value20 = (e1Cy4 + e2.yr) * 24.0;
-                            var e1Hei3: Float;
-                            e1Hei3 = e2.hei;
-                            var value21: Float;
-                            value21 = value20 - e2.hei * 0.5;
-                            var e1Hei4: Float;
-                            e1Hei4 = e2.hei;
-                            var value22: Float;
-                            value22 = value21 + e2.hei * 0.5;
-                            var dashHitAreaWidPx4: Float;
-                            dashHitAreaWidPx4 = dashHitArea.widPx;
+                            var e1Cy3: Int = e2.cy;
+                            var e1Cy4: Float = e2.cy;
+                            var e1Yr2: Float = e2.yr;
+                            var value20: Float = (e1Cy4 + e2.yr) * 24.0;
+                            var e1Hei3: Float = e2.hei;
+                            var value21: Float = value20 - e2.hei * 0.5;
+                            var e1Hei4: Float = e2.hei;
+                            var value22: Float = value21 + e2.hei * 0.5;
+                            var dashHitAreaWidPx4: Float = dashHitArea.widPx;
                             flag = value17 < value22 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
@@ -527,68 +437,42 @@ class Dash extends Power {
                         if (dashHitArea.relativeTo == null) {
                             value23 = dashHitArea.x;
                         } else {
-                            var dashHitAreaRelativeTo13: Entity;
-                            dashHitAreaRelativeTo13 = dashHitArea.relativeTo;
-                            var cx6: Int;
-                            cx6 = dashHitAreaRelativeTo13.cx;
-                            var cx7: Float;
-                            cx7 = dashHitAreaRelativeTo13.cx;
-                            var xr4: Float;
-                            xr4 = dashHitAreaRelativeTo13.xr;
-                            var value24: Float;
-                            value24 = (cx7 + dashHitAreaRelativeTo13.xr) * 24.0;
-                            var dashHitAreaRelativeTo14: Entity;
-                            dashHitAreaRelativeTo14 = dashHitArea.relativeTo;
+                            var dashHitAreaRelativeTo13: Entity = dashHitArea.relativeTo;
+                            var cx6: Int = dashHitAreaRelativeTo13.cx;
+                            var cx7: Float = dashHitAreaRelativeTo13.cx;
+                            var xr4: Float = dashHitAreaRelativeTo13.xr;
+                            var value24: Float = (cx7 + dashHitAreaRelativeTo13.xr) * 24.0;
+                            var dashHitAreaRelativeTo14: Entity = dashHitArea.relativeTo;
                             value23 = value24 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
-                        var e1Cx5: Int;
-                        e1Cx5 = e2.cx;
-                        var e1Cx6: Float;
-                        e1Cx6 = e2.cx;
-                        var e1Xr3: Float;
-                        e1Xr3 = e2.xr;
-                        var value25: Float;
-                        value25 = (e1Cx6 + e2.xr) * 24.0;
-                        var e1Radius3: Float;
-                        e1Radius3 = e2.radius;
-                        var diff: Float;
-                        diff = value25 - e2.radius;
-                        var dashHitAreaWidPx5: Float;
-                        dashHitAreaWidPx5 = dashHitArea.widPx;
+                        var e1Cx5: Int = e2.cx;
+                        var e1Cx6: Float = e2.cx;
+                        var e1Xr3: Float = e2.xr;
+                        var value25: Float = (e1Cx6 + e2.xr) * 24.0;
+                        var e1Radius3: Float = e2.radius;
+                        var diff: Float = value25 - e2.radius;
+                        var dashHitAreaWidPx5: Float = dashHitArea.widPx;
                         var flag4: Bool;
                         if (value23 >= diff - dashHitArea.widPx * 0.5) {
                             var value27: Float;
                             if (dashHitArea.relativeTo == null) {
                                 value27 = dashHitArea.x;
                             } else {
-                                var dashHitAreaRelativeTo15: Entity;
-                                dashHitAreaRelativeTo15 = dashHitArea.relativeTo;
-                                var cx8: Int;
-                                cx8 = dashHitAreaRelativeTo15.cx;
-                                var cx9: Float;
-                                cx9 = dashHitAreaRelativeTo15.cx;
-                                var xr5: Float;
-                                xr5 = dashHitAreaRelativeTo15.xr;
-                                var value28: Float;
-                                value28 = (cx9 + dashHitAreaRelativeTo15.xr) * 24.0;
-                                var dashHitAreaRelativeTo16: Entity;
-                                dashHitAreaRelativeTo16 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo15: Entity = dashHitArea.relativeTo;
+                                var cx8: Int = dashHitAreaRelativeTo15.cx;
+                                var cx9: Float = dashHitAreaRelativeTo15.cx;
+                                var xr5: Float = dashHitAreaRelativeTo15.xr;
+                                var value28: Float = (cx9 + dashHitAreaRelativeTo15.xr) * 24.0;
+                                var dashHitAreaRelativeTo16: Entity = dashHitArea.relativeTo;
                                 value27 = value28 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
-                            var e1Cx7: Int;
-                            e1Cx7 = e2.cx;
-                            var e1Cx8: Float;
-                            e1Cx8 = e2.cx;
-                            var e1Xr4: Float;
-                            e1Xr4 = e2.xr;
-                            var value29: Float;
-                            value29 = (e1Cx8 + e2.xr) * 24.0;
-                            var e1Radius4: Float;
-                            e1Radius4 = e2.radius;
-                            var value30: Float;
-                            value30 = value29 + e2.radius;
-                            var dashHitAreaWidPx6: Float;
-                            dashHitAreaWidPx6 = dashHitArea.widPx;
+                            var e1Cx7: Int = e2.cx;
+                            var e1Cx8: Float = e2.cx;
+                            var e1Xr4: Float = e2.xr;
+                            var value29: Float = (e1Cx8 + e2.xr) * 24.0;
+                            var e1Radius4: Float = e2.radius;
+                            var value30: Float = value29 + e2.radius;
+                            var dashHitAreaWidPx6: Float = dashHitArea.widPx;
                             flag4 = value27 < value30 + dashHitArea.widPx * 0.5;
                         } else {
                             flag4 = false;
@@ -599,56 +483,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value31 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo17: Entity;
-                                dashHitAreaRelativeTo17 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo17: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo18: Entity;
-                                    dashHitAreaRelativeTo18 = dashHitArea.relativeTo;
-                                    var cy10: Int;
-                                    cy10 = dashHitAreaRelativeTo18.cy;
-                                    var cy11: Float;
-                                    cy11 = dashHitAreaRelativeTo18.cy;
-                                    var yr6: Float;
-                                    yr6 = dashHitAreaRelativeTo18.yr;
-                                    var value32: Float;
-                                    value32 = (cy11 + dashHitAreaRelativeTo18.yr) * 24.0;
-                                    var dashHitAreaRelativeTo19: Entity;
-                                    dashHitAreaRelativeTo19 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo18: Entity = dashHitArea.relativeTo;
+                                    var cy10: Int = dashHitAreaRelativeTo18.cy;
+                                    var cy11: Float = dashHitAreaRelativeTo18.cy;
+                                    var yr6: Float = dashHitAreaRelativeTo18.yr;
+                                    var value32: Float = (cy11 + dashHitAreaRelativeTo18.yr) * 24.0;
+                                    var dashHitAreaRelativeTo19: Entity = dashHitArea.relativeTo;
                                     value31 = value32 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo20: Entity;
-                                    dashHitAreaRelativeTo20 = dashHitArea.relativeTo;
-                                    var cy12: Int;
-                                    cy12 = dashHitAreaRelativeTo20.cy;
-                                    var cy13: Float;
-                                    cy13 = dashHitAreaRelativeTo20.cy;
-                                    var yr7: Float;
-                                    yr7 = dashHitAreaRelativeTo20.yr;
-                                    var value33: Float;
-                                    value33 = (cy13 + dashHitAreaRelativeTo20.yr) * 24.0;
-                                    var hei4: Float;
-                                    hei4 = dashHitAreaRelativeTo20.hei;
+                                    var dashHitAreaRelativeTo20: Entity = dashHitArea.relativeTo;
+                                    var cy12: Int = dashHitAreaRelativeTo20.cy;
+                                    var cy13: Float = dashHitAreaRelativeTo20.cy;
+                                    var yr7: Float = dashHitAreaRelativeTo20.yr;
+                                    var value33: Float = (cy13 + dashHitAreaRelativeTo20.yr) * 24.0;
+                                    var hei4: Float = dashHitAreaRelativeTo20.hei;
                                     value31 = value33 - dashHitAreaRelativeTo20.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy5: Int;
-                            e1Cy5 = e2.cy;
-                            var e1Cy6: Float;
-                            e1Cy6 = e2.cy;
-                            var e1Yr3: Float;
-                            e1Yr3 = e2.yr;
-                            var value34: Float;
-                            value34 = (e1Cy6 + e2.yr) * 24.0;
-                            var e1Hei5: Float;
-                            e1Hei5 = e2.hei;
-                            var value35: Float;
-                            value35 = value34 - e2.hei * 0.5;
-                            var e1Hei6: Float;
-                            e1Hei6 = e2.hei;
-                            var value36: Float;
-                            value36 = value35 - e2.hei * 0.5;
-                            var dashHitAreaHeiPx: Float;
-                            dashHitAreaHeiPx = dashHitArea.heiPx;
+                            var e1Cy5: Int = e2.cy;
+                            var e1Cy6: Float = e2.cy;
+                            var e1Yr3: Float = e2.yr;
+                            var value34: Float = (e1Cy6 + e2.yr) * 24.0;
+                            var e1Hei5: Float = e2.hei;
+                            var value35: Float = value34 - e2.hei * 0.5;
+                            var e1Hei6: Float = e2.hei;
+                            var value36: Float = value35 - e2.hei * 0.5;
+                            var dashHitAreaHeiPx: Float = dashHitArea.heiPx;
                             flag5 = value31 >= value36 - dashHitArea.heiPx * 0.5;
                         } else {
                             flag5 = false;
@@ -658,56 +520,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value37 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo21: Entity;
-                                dashHitAreaRelativeTo21 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo21: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo22: Entity;
-                                    dashHitAreaRelativeTo22 = dashHitArea.relativeTo;
-                                    var cy14: Int;
-                                    cy14 = dashHitAreaRelativeTo22.cy;
-                                    var cy15: Float;
-                                    cy15 = dashHitAreaRelativeTo22.cy;
-                                    var yr8: Float;
-                                    yr8 = dashHitAreaRelativeTo22.yr;
-                                    var value38: Float;
-                                    value38 = (cy15 + dashHitAreaRelativeTo22.yr) * 24.0;
-                                    var dashHitAreaRelativeTo23: Entity;
-                                    dashHitAreaRelativeTo23 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo22: Entity = dashHitArea.relativeTo;
+                                    var cy14: Int = dashHitAreaRelativeTo22.cy;
+                                    var cy15: Float = dashHitAreaRelativeTo22.cy;
+                                    var yr8: Float = dashHitAreaRelativeTo22.yr;
+                                    var value38: Float = (cy15 + dashHitAreaRelativeTo22.yr) * 24.0;
+                                    var dashHitAreaRelativeTo23: Entity = dashHitArea.relativeTo;
                                     value37 = value38 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo24: Entity;
-                                    dashHitAreaRelativeTo24 = dashHitArea.relativeTo;
-                                    var cy16: Int;
-                                    cy16 = dashHitAreaRelativeTo24.cy;
-                                    var cy17: Float;
-                                    cy17 = dashHitAreaRelativeTo24.cy;
-                                    var yr9: Float;
-                                    yr9 = dashHitAreaRelativeTo24.yr;
-                                    var value39: Float;
-                                    value39 = (cy17 + dashHitAreaRelativeTo24.yr) * 24.0;
-                                    var hei5: Float;
-                                    hei5 = dashHitAreaRelativeTo24.hei;
+                                    var dashHitAreaRelativeTo24: Entity = dashHitArea.relativeTo;
+                                    var cy16: Int = dashHitAreaRelativeTo24.cy;
+                                    var cy17: Float = dashHitAreaRelativeTo24.cy;
+                                    var yr9: Float = dashHitAreaRelativeTo24.yr;
+                                    var value39: Float = (cy17 + dashHitAreaRelativeTo24.yr) * 24.0;
+                                    var hei5: Float = dashHitAreaRelativeTo24.hei;
                                     value37 = value39 - dashHitAreaRelativeTo24.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy7: Int;
-                            e1Cy7 = e2.cy;
-                            var e1Cy8: Float;
-                            e1Cy8 = e2.cy;
-                            var e1Yr4: Float;
-                            e1Yr4 = e2.yr;
-                            var value40: Float;
-                            value40 = (e1Cy8 + e2.yr) * 24.0;
-                            var e1Hei7: Float;
-                            e1Hei7 = e2.hei;
-                            var value41: Float;
-                            value41 = value40 - e2.hei * 0.5;
-                            var e1Hei8: Float;
-                            e1Hei8 = e2.hei;
-                            var value42: Float;
-                            value42 = value41 + e2.hei * 0.5;
-                            var dashHitAreaHeiPx2: Float;
-                            dashHitAreaHeiPx2 = dashHitArea.heiPx;
+                            var e1Cy7: Int = e2.cy;
+                            var e1Cy8: Float = e2.cy;
+                            var e1Yr4: Float = e2.yr;
+                            var value40: Float = (e1Cy8 + e2.yr) * 24.0;
+                            var e1Hei7: Float = e2.hei;
+                            var value41: Float = value40 - e2.hei * 0.5;
+                            var e1Hei8: Float = e2.hei;
+                            var value42: Float = value41 + e2.hei * 0.5;
+                            var dashHitAreaHeiPx2: Float = dashHitArea.heiPx;
                             flag = value37 < value42 + dashHitArea.heiPx * 0.5;
                         } else {
                             flag = false;
@@ -719,158 +559,96 @@ class Dash extends Power {
                         if (dashHitArea.relativeTo == null) {
                             value43 = dashHitArea.x;
                         } else {
-                            var dashHitAreaRelativeTo25: Entity;
-                            dashHitAreaRelativeTo25 = dashHitArea.relativeTo;
-                            var cx10: Int;
-                            cx10 = dashHitAreaRelativeTo25.cx;
-                            var cx11: Float;
-                            cx11 = dashHitAreaRelativeTo25.cx;
-                            var xr6: Float;
-                            xr6 = dashHitAreaRelativeTo25.xr;
-                            var value44: Float;
-                            value44 = cx11 + dashHitAreaRelativeTo25.xr;
-                            var dashHitAreaRelativeTo26: Entity;
-                            dashHitAreaRelativeTo26 = dashHitArea.relativeTo;
+                            var dashHitAreaRelativeTo25: Entity = dashHitArea.relativeTo;
+                            var cx10: Int = dashHitAreaRelativeTo25.cx;
+                            var cx11: Float = dashHitAreaRelativeTo25.cx;
+                            var xr6: Float = dashHitAreaRelativeTo25.xr;
+                            var value44: Float = cx11 + dashHitAreaRelativeTo25.xr;
+                            var dashHitAreaRelativeTo26: Entity = dashHitArea.relativeTo;
                             value43 = value44 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var value45: Float;
                         if (dashHitArea.relativeTo == null) {
                             value45 = dashHitArea.y;
                         } else {
-                            var dashHitAreaRelativeTo27: Entity;
-                            dashHitAreaRelativeTo27 = dashHitArea.relativeTo;
+                            var dashHitAreaRelativeTo27: Entity = dashHitArea.relativeTo;
                             if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                var dashHitAreaRelativeTo28: Entity;
-                                dashHitAreaRelativeTo28 = dashHitArea.relativeTo;
-                                var cy18: Int;
-                                cy18 = dashHitAreaRelativeTo28.cy;
-                                var cy19: Float;
-                                cy19 = dashHitAreaRelativeTo28.cy;
-                                var yr10: Float;
-                                yr10 = dashHitAreaRelativeTo28.yr;
-                                var value46: Float;
-                                value46 = cy19 + dashHitAreaRelativeTo28.yr;
-                                var dashHitAreaRelativeTo29: Entity;
-                                dashHitAreaRelativeTo29 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo28: Entity = dashHitArea.relativeTo;
+                                var cy18: Int = dashHitAreaRelativeTo28.cy;
+                                var cy19: Float = dashHitAreaRelativeTo28.cy;
+                                var yr10: Float = dashHitAreaRelativeTo28.yr;
+                                var value46: Float = cy19 + dashHitAreaRelativeTo28.yr;
+                                var dashHitAreaRelativeTo29: Entity = dashHitArea.relativeTo;
                                 value45 = value46 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo30: Entity;
-                                dashHitAreaRelativeTo30 = dashHitArea.relativeTo;
-                                var cy20: Int;
-                                cy20 = dashHitAreaRelativeTo30.cy;
-                                var cy21: Float;
-                                cy21 = dashHitAreaRelativeTo30.cy;
-                                var yr11: Float;
-                                yr11 = dashHitAreaRelativeTo30.yr;
-                                var value47: Float;
-                                value47 = cy21 + dashHitAreaRelativeTo30.yr;
-                                var hei6: Float;
-                                hei6 = dashHitAreaRelativeTo30.hei;
+                                var dashHitAreaRelativeTo30: Entity = dashHitArea.relativeTo;
+                                var cy20: Int = dashHitAreaRelativeTo30.cy;
+                                var cy21: Float = dashHitAreaRelativeTo30.cy;
+                                var yr11: Float = dashHitAreaRelativeTo30.yr;
+                                var value47: Float = cy21 + dashHitAreaRelativeTo30.yr;
+                                var hei6: Float = dashHitAreaRelativeTo30.hei;
                                 value45 = value47 * 24.0 - dashHitAreaRelativeTo30.hei * 0.5 + dashHitArea.y;
                             }
                         }
-                        var e1Cx9: Int;
-                        e1Cx9 = e2.cx;
-                        var e1Cx10: Float;
-                        e1Cx10 = e2.cx;
-                        var e1Xr5: Float;
-                        e1Xr5 = e2.xr;
-                        var value48: Float;
-                        value48 = (e1Cx10 + e2.xr) * 24.0;
-                        var e1Cy9: Int;
-                        e1Cy9 = e2.cy;
-                        var e1Cy10: Float;
-                        e1Cy10 = e2.cy;
-                        var e1Yr5: Float;
-                        e1Yr5 = e2.yr;
-                        var value49: Float;
-                        value49 = (e1Cy10 + e2.yr) * 24.0;
-                        var e1Hei9: Float;
-                        e1Hei9 = e2.hei;
-                        var value50: Float;
-                        value50 = value49 - e2.hei * 0.5;
-                        var dashHitAreaWidPx7: Float;
-                        dashHitAreaWidPx7 = dashHitArea.widPx;
-                        var value51: Float;
-                        value51 = dashHitArea.widPx / 24.0 * 24.0 * 0.5;
-                        var e1Radius5: Float;
-                        e1Radius5 = e2.radius;
-                        var value52: Float;
-                        value52 = value51 + e2.radius;
-                        var dashHitAreaWidPx8: Float;
-                        dashHitAreaWidPx8 = dashHitArea.widPx;
-                        var wid: Float;
-                        wid = dashHitArea.widPx / 24.0;
-                        var e1Radius6: Float;
-                        e1Radius6 = e2.radius;
+                        var e1Cx9: Int = e2.cx;
+                        var e1Cx10: Float = e2.cx;
+                        var e1Xr5: Float = e2.xr;
+                        var value48: Float = (e1Cx10 + e2.xr) * 24.0;
+                        var e1Cy9: Int = e2.cy;
+                        var e1Cy10: Float = e2.cy;
+                        var e1Yr5: Float = e2.yr;
+                        var value49: Float = (e1Cy10 + e2.yr) * 24.0;
+                        var e1Hei9: Float = e2.hei;
+                        var value50: Float = value49 - e2.hei * 0.5;
+                        var dashHitAreaWidPx7: Float = dashHitArea.widPx;
+                        var value51: Float = dashHitArea.widPx / 24.0 * 24.0 * 0.5;
+                        var e1Radius5: Float = e2.radius;
+                        var value52: Float = value51 + e2.radius;
+                        var dashHitAreaWidPx8: Float = dashHitArea.widPx;
+                        var wid: Float = dashHitArea.widPx / 24.0;
+                        var e1Radius6: Float = e2.radius;
                         flag = (value43 - value48) * (value43 - value48) + (value45 - value50) * (value45 - value50) <= value52 * (wid * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value54: Float;
                         if (dashHitArea.relativeTo == null) {
                             value54 = dashHitArea.x;
                         } else {
-                            var dashHitAreaRelativeTo31: Entity;
-                            dashHitAreaRelativeTo31 = dashHitArea.relativeTo;
-                            var cx12: Int;
-                            cx12 = dashHitAreaRelativeTo31.cx;
-                            var cx13: Float;
-                            cx13 = dashHitAreaRelativeTo31.cx;
-                            var xr7: Float;
-                            xr7 = dashHitAreaRelativeTo31.xr;
-                            var value55: Float;
-                            value55 = cx13 + dashHitAreaRelativeTo31.xr;
-                            var dashHitAreaRelativeTo32: Entity;
-                            dashHitAreaRelativeTo32 = dashHitArea.relativeTo;
+                            var dashHitAreaRelativeTo31: Entity = dashHitArea.relativeTo;
+                            var cx12: Int = dashHitAreaRelativeTo31.cx;
+                            var cx13: Float = dashHitAreaRelativeTo31.cx;
+                            var xr7: Float = dashHitAreaRelativeTo31.xr;
+                            var value55: Float = cx13 + dashHitAreaRelativeTo31.xr;
+                            var dashHitAreaRelativeTo32: Entity = dashHitArea.relativeTo;
                             value54 = value55 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
-                        var e1Cx11: Int;
-                        e1Cx11 = e2.cx;
-                        var e1Cx12: Float;
-                        e1Cx12 = e2.cx;
-                        var e1Xr6: Float;
-                        e1Xr6 = e2.xr;
-                        var value56: Float;
-                        value56 = (e1Cx12 + e2.xr) * 24.0;
-                        var dashHitAreaWidPx9: Float;
-                        dashHitAreaWidPx9 = dashHitArea.widPx;
-                        var value57: Float;
-                        value57 = value54 - dashHitArea.widPx * 0.5;
-                        var e1Radius7: Float;
-                        e1Radius7 = e2.radius;
+                        var e1Cx11: Int = e2.cx;
+                        var e1Cx12: Float = e2.cx;
+                        var e1Xr6: Float = e2.xr;
+                        var value56: Float = (e1Cx12 + e2.xr) * 24.0;
+                        var dashHitAreaWidPx9: Float = dashHitArea.widPx;
+                        var value57: Float = value54 - dashHitArea.widPx * 0.5;
+                        var e1Radius7: Float = e2.radius;
                         var flag6: Bool;
                         if (value56 >= value57 - e2.radius * 0.75) {
                             var value58: Float;
                             if (dashHitArea.relativeTo == null) {
                                 value58 = dashHitArea.x;
                             } else {
-                                var dashHitAreaRelativeTo33: Entity;
-                                dashHitAreaRelativeTo33 = dashHitArea.relativeTo;
-                                var cx14: Int;
-                                cx14 = dashHitAreaRelativeTo33.cx;
-                                var cx15: Float;
-                                cx15 = dashHitAreaRelativeTo33.cx;
-                                var xr8: Float;
-                                xr8 = dashHitAreaRelativeTo33.xr;
-                                var value59: Float;
-                                value59 = cx15 + dashHitAreaRelativeTo33.xr;
-                                var dashHitAreaRelativeTo34: Entity;
-                                dashHitAreaRelativeTo34 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo33: Entity = dashHitArea.relativeTo;
+                                var cx14: Int = dashHitAreaRelativeTo33.cx;
+                                var cx15: Float = dashHitAreaRelativeTo33.cx;
+                                var xr8: Float = dashHitAreaRelativeTo33.xr;
+                                var value59: Float = cx15 + dashHitAreaRelativeTo33.xr;
+                                var dashHitAreaRelativeTo34: Entity = dashHitArea.relativeTo;
                                 value58 = value59 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
-                            var e1Cx13: Int;
-                            e1Cx13 = e2.cx;
-                            var e1Cx14: Float;
-                            e1Cx14 = e2.cx;
-                            var e1Xr7: Float;
-                            e1Xr7 = e2.xr;
-                            var value60: Float;
-                            value60 = e1Cx14 + e2.xr;
-                            var dashHitAreaWidPx10: Float;
-                            dashHitAreaWidPx10 = dashHitArea.widPx;
-                            var value61: Float;
-                            value61 = value58 + dashHitArea.widPx * 0.5;
-                            var e1Radius8: Float;
-                            e1Radius8 = e2.radius;
+                            var e1Cx13: Int = e2.cx;
+                            var e1Cx14: Float = e2.cx;
+                            var e1Xr7: Float = e2.xr;
+                            var value60: Float = e1Cx14 + e2.xr;
+                            var dashHitAreaWidPx10: Float = dashHitArea.widPx;
+                            var value61: Float = value58 + dashHitArea.widPx * 0.5;
+                            var e1Radius8: Float = e2.radius;
                             flag6 = value60 * 24.0 < value61 + e2.radius * 0.75;
                         } else {
                             flag6 = false;
@@ -881,56 +659,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value62 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo35: Entity;
-                                dashHitAreaRelativeTo35 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo35: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo36: Entity;
-                                    dashHitAreaRelativeTo36 = dashHitArea.relativeTo;
-                                    var cy22: Int;
-                                    cy22 = dashHitAreaRelativeTo36.cy;
-                                    var cy23: Float;
-                                    cy23 = dashHitAreaRelativeTo36.cy;
-                                    var yr12: Float;
-                                    yr12 = dashHitAreaRelativeTo36.yr;
-                                    var value63: Float;
-                                    value63 = cy23 + dashHitAreaRelativeTo36.yr;
-                                    var dashHitAreaRelativeTo37: Entity;
-                                    dashHitAreaRelativeTo37 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo36: Entity = dashHitArea.relativeTo;
+                                    var cy22: Int = dashHitAreaRelativeTo36.cy;
+                                    var cy23: Float = dashHitAreaRelativeTo36.cy;
+                                    var yr12: Float = dashHitAreaRelativeTo36.yr;
+                                    var value63: Float = cy23 + dashHitAreaRelativeTo36.yr;
+                                    var dashHitAreaRelativeTo37: Entity = dashHitArea.relativeTo;
                                     value62 = value63 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo38: Entity;
-                                    dashHitAreaRelativeTo38 = dashHitArea.relativeTo;
-                                    var cy24: Int;
-                                    cy24 = dashHitAreaRelativeTo38.cy;
-                                    var cy25: Float;
-                                    cy25 = dashHitAreaRelativeTo38.cy;
-                                    var yr13: Float;
-                                    yr13 = dashHitAreaRelativeTo38.yr;
-                                    var value64: Float;
-                                    value64 = cy25 + dashHitAreaRelativeTo38.yr;
-                                    var hei7: Float;
-                                    hei7 = dashHitAreaRelativeTo38.hei;
+                                    var dashHitAreaRelativeTo38: Entity = dashHitArea.relativeTo;
+                                    var cy24: Int = dashHitAreaRelativeTo38.cy;
+                                    var cy25: Float = dashHitAreaRelativeTo38.cy;
+                                    var yr13: Float = dashHitAreaRelativeTo38.yr;
+                                    var value64: Float = cy25 + dashHitAreaRelativeTo38.yr;
+                                    var hei7: Float = dashHitAreaRelativeTo38.hei;
                                     value62 = value64 * 24.0 - dashHitAreaRelativeTo38.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy11: Int;
-                            e1Cy11 = e2.cy;
-                            var e1Cy12: Float;
-                            e1Cy12 = e2.cy;
-                            var e1Yr6: Float;
-                            e1Yr6 = e2.yr;
-                            var value65: Float;
-                            value65 = (e1Cy12 + e2.yr) * 24.0;
-                            var e1Hei10: Float;
-                            e1Hei10 = e2.hei;
-                            var value66: Float;
-                            value66 = value65 - e2.hei * 0.5;
-                            var dashHitAreaHeiPx3: Float;
-                            dashHitAreaHeiPx3 = dashHitArea.heiPx;
-                            var value67: Float;
-                            value67 = value62 - dashHitArea.heiPx * 0.5;
-                            var e1Radius9: Float;
-                            e1Radius9 = e2.radius;
+                            var e1Cy11: Int = e2.cy;
+                            var e1Cy12: Float = e2.cy;
+                            var e1Yr6: Float = e2.yr;
+                            var value65: Float = (e1Cy12 + e2.yr) * 24.0;
+                            var e1Hei10: Float = e2.hei;
+                            var value66: Float = value65 - e2.hei * 0.5;
+                            var dashHitAreaHeiPx3: Float = dashHitArea.heiPx;
+                            var value67: Float = value62 - dashHitArea.heiPx * 0.5;
+                            var e1Radius9: Float = e2.radius;
                             flag7 = value66 >= value67 - e2.radius * 0.75;
                         } else {
                             flag7 = false;
@@ -940,56 +696,34 @@ class Dash extends Power {
                             if (dashHitArea.relativeTo == null) {
                                 value68 = dashHitArea.y;
                             } else {
-                                var dashHitAreaRelativeTo39: Entity;
-                                dashHitAreaRelativeTo39 = dashHitArea.relativeTo;
+                                var dashHitAreaRelativeTo39: Entity = dashHitArea.relativeTo;
                                 if (dashHitArea.relativeTo.affects[0].length > 0) {
-                                    var dashHitAreaRelativeTo40: Entity;
-                                    dashHitAreaRelativeTo40 = dashHitArea.relativeTo;
-                                    var cy26: Int;
-                                    cy26 = dashHitAreaRelativeTo40.cy;
-                                    var cy27: Float;
-                                    cy27 = dashHitAreaRelativeTo40.cy;
-                                    var yr14: Float;
-                                    yr14 = dashHitAreaRelativeTo40.yr;
-                                    var value69: Float;
-                                    value69 = cy27 + dashHitAreaRelativeTo40.yr;
-                                    var dashHitAreaRelativeTo41: Entity;
-                                    dashHitAreaRelativeTo41 = dashHitArea.relativeTo;
+                                    var dashHitAreaRelativeTo40: Entity = dashHitArea.relativeTo;
+                                    var cy26: Int = dashHitAreaRelativeTo40.cy;
+                                    var cy27: Float = dashHitAreaRelativeTo40.cy;
+                                    var yr14: Float = dashHitAreaRelativeTo40.yr;
+                                    var value69: Float = cy27 + dashHitAreaRelativeTo40.yr;
+                                    var dashHitAreaRelativeTo41: Entity = dashHitArea.relativeTo;
                                     value68 = value69 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
-                                    var dashHitAreaRelativeTo42: Entity;
-                                    dashHitAreaRelativeTo42 = dashHitArea.relativeTo;
-                                    var cy28: Int;
-                                    cy28 = dashHitAreaRelativeTo42.cy;
-                                    var cy29: Float;
-                                    cy29 = dashHitAreaRelativeTo42.cy;
-                                    var yr15: Float;
-                                    yr15 = dashHitAreaRelativeTo42.yr;
-                                    var value70: Float;
-                                    value70 = cy29 + dashHitAreaRelativeTo42.yr;
-                                    var hei8: Float;
-                                    hei8 = dashHitAreaRelativeTo42.hei;
+                                    var dashHitAreaRelativeTo42: Entity = dashHitArea.relativeTo;
+                                    var cy28: Int = dashHitAreaRelativeTo42.cy;
+                                    var cy29: Float = dashHitAreaRelativeTo42.cy;
+                                    var yr15: Float = dashHitAreaRelativeTo42.yr;
+                                    var value70: Float = cy29 + dashHitAreaRelativeTo42.yr;
+                                    var hei8: Float = dashHitAreaRelativeTo42.hei;
                                     value68 = value70 * 24.0 - dashHitAreaRelativeTo42.hei * 0.5 + dashHitArea.y;
                                 }
                             }
-                            var e1Cy13: Int;
-                            e1Cy13 = e2.cy;
-                            var e1Cy14: Float;
-                            e1Cy14 = e2.cy;
-                            var e1Yr7: Float;
-                            e1Yr7 = e2.yr;
-                            var value71: Float;
-                            value71 = (e1Cy14 + e2.yr) * 24.0;
-                            var e1Hei11: Float;
-                            e1Hei11 = e2.hei;
-                            var value72: Float;
-                            value72 = value71 - e2.hei * 0.5;
-                            var dashHitAreaHeiPx4: Float;
-                            dashHitAreaHeiPx4 = dashHitArea.heiPx;
-                            var value73: Float;
-                            value73 = value68 + dashHitArea.heiPx * 0.5;
-                            var e1Radius10: Float;
-                            e1Radius10 = e2.radius;
+                            var e1Cy13: Int = e2.cy;
+                            var e1Cy14: Float = e2.cy;
+                            var e1Yr7: Float = e2.yr;
+                            var value71: Float = (e1Cy14 + e2.yr) * 24.0;
+                            var e1Hei11: Float = e2.hei;
+                            var value72: Float = value71 - e2.hei * 0.5;
+                            var dashHitAreaHeiPx4: Float = dashHitArea.heiPx;
+                            var value73: Float = value68 + dashHitArea.heiPx * 0.5;
+                            var e1Radius10: Float = e2.radius;
                             flag = value72 < value73 + e2.radius * 0.75;
                         } else {
                             flag = false;
@@ -1001,24 +735,16 @@ class Dash extends Power {
             }
             if (flag && (!this.isBack && !e2.cd.has("dashedThrough" + this.item.permanentId) || this.isBack && !e2.cd.has("backDashedThrough" + this.item.permanentId))) {
                 if (this.isBack) {
-                    var e1Cd2: tool.Cooldown;
-                    e1Cd2 = e2.cd;
-                    var item3: tool.InventItem;
-                    item3 = this.item;
-                    var n2: Int;
-                    n2 = -1941962752 | (this.item.permanentId & 2097151);
-                    var e1Cd: tool.Cooldown;
-                    e1Cd = e2.cd;
+                    var e1Cd2: tool.Cooldown = e2.cd;
+                    var item3: tool.InventItem = this.item;
+                    var n2: Int = -1941962752 | (this.item.permanentId & 2097151);
+                    var e1Cd: tool.Cooldown = e2.cd;
                     e1Cd2._setF(n2, e2.cd.baseFps, false);
                 } else {
-                    var e1Cd3: tool.Cooldown;
-                    e1Cd3 = e2.cd;
-                    var item4: tool.InventItem;
-                    item4 = this.item;
-                    var n3: Int;
-                    n3 = -1944059904 | (this.item.permanentId & 2097151);
-                    var e1Cd4: tool.Cooldown;
-                    e1Cd4 = e2.cd;
+                    var e1Cd3: tool.Cooldown = e2.cd;
+                    var item4: tool.InventItem = this.item;
+                    var n3: Int = -1944059904 | (this.item.permanentId & 2097151);
+                    var e1Cd4: tool.Cooldown = e2.cd;
                     e1Cd3._setF(n3, e2.cd.baseFps, false);
                 }
                 e2.cancelVelocities();
@@ -1028,13 +754,10 @@ class Dash extends Power {
                 if (this.item == null) {
                     itemData = null;
                 } else {
-                    var item6: tool.InventItem;
-                    item6 = this.item;
+                    var item6: tool.InventItem = this.item;
                     if (item6._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item6.kind;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind2: tool.InventItemKind = item6.kind;
                         switch (kind2) {
                             case Weapon(id):
                                 kindId = id;
@@ -1063,8 +786,7 @@ class Dash extends Power {
                             case BossRushStatueUnlock(id):
                                 kindId = id;
                         }
-                        var byId2: haxe.ds.StringMap<Dynamic>;
-                        byId2 = dataItem.byId;
+                        var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
                         item6._itemData = dataItem.byId.get(kindId);
                     }
                     itemData = (item6._itemData);
@@ -1080,46 +802,25 @@ class Dash extends Power {
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (null != null) {
-                flag8 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag8 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        flag8 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            flag8 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            flag8 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag8 = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag8 = false;
         }
         if (flag8) {
             for (entity in this.owner._level.listCurrentQuadElements) {
-                var owner4: Entity;
-                owner4 = this.owner;
+                var owner4: Entity = this.owner;
                 if (entity.cx == this.owner.cx + this.dir && entity.cy == this.owner.cy) {
-                    var owner7: Entity;
-                    owner7 = this.owner;
-                    var owner8: en.Hero;
-                    owner8 = (cast this.owner : en.Hero);
+                    var owner7: Entity = this.owner;
+                    var owner8: en.Hero = (cast this.owner : en.Hero);
                     var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
-                        var item7: tool.InventItem;
-                        item7 = this.item;
+                        var item7: tool.InventItem = this.item;
                         if (item7._itemData == null) {
-                            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem2 = Data.item;
-                            var kind3: tool.InventItemKind;
-                            kind3 = item7.kind;
+                            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var kind3: tool.InventItemKind = item7.kind;
                             switch (kind3) {
                                 case Weapon(id):
                                     kindId = id;
@@ -1148,14 +849,12 @@ class Dash extends Power {
                                 case BossRushStatueUnlock(id):
                                     kindId = id;
                             }
-                            var byId3: haxe.ds.StringMap<Dynamic>;
-                            byId3 = dataItem2.byId;
+                            var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                             item7._itemData = dataItem2.byId.get(kindId);
                         }
                         itemData2 = (item7._itemData);
                     }
-                    var props3: Data.Item_props;
-                    props3 = itemData2.props;
+                    var props3: Data.Item_props = itemData2.props;
                     tool.atk.AttackUtils.createFromHeroAndHit(owner8, itemData2.props.power, null, entity);
                 }
             }
@@ -1170,10 +869,8 @@ class Dash extends Power {
         } else {
             var item8: tool.InventItem = this.item;
             if (item8._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item8.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = item8.kind;
                 switch (kind4) {
                     case Weapon(id):
                         kindId = id;

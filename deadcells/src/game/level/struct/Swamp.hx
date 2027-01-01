@@ -84,10 +84,8 @@ class Swamp extends level.LevelStruct {
                 }
             default:
                 if (checkAnyway) {
-                    var n: Int;
-                    n = 0;
-                    var nodeChildren: Array<RoomNode>;
-                    nodeChildren = cast node.children;
+                    var n: Int = 0;
+                    var nodeChildren: Array<RoomNode> = cast node.children;
                     while (true) {
                         if (n >= nodeChildren.length) {
                             break;
@@ -103,8 +101,7 @@ class Swamp extends level.LevelStruct {
     public function createBranch(room: RoomNode, treeId: Int = -1): Void {
         if (treeId < 0) {
             if (this.treeIds.length == 0) {
-                var rng2: Rand;
-                rng2 = this.rng;
+                var rng2: Rand = this.rng;
                 var seed: Float;
                 seed = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed;
@@ -129,17 +126,14 @@ class Swamp extends level.LevelStruct {
             var treeTop: RoomNode;
             if (this.nodes.exists("treeTop" + treeId)) {
                 treeTop = super.getId("treeTop" + treeId);
-                var rng3: Rand;
-                rng3 = this.rng;
-                var roomNodes: Array<RoomNode>;
-                roomNodes = ([] : Array<RoomNode>);
+                var rng3: Rand = this.rng;
+                var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
                 for (item in this.all) {
                     if (item.children.length == 0 && !item.isInZBranch() && treeTop.isParentOf(item, null)) {
                         roomNodes.push(item);
                     }
                 }
-                var branch: RoomNode;
-                branch = rng3.arrayPick(cast roomNodes);
+                var branch: RoomNode = rng3.arrayPick(cast roomNodes);
                 while (true) {
                     if (branch.rType != "Exit" && branch.group != 52 || branch.parent == treeTop) {
                         break;
@@ -155,8 +149,7 @@ class Swamp extends level.LevelStruct {
                 } else {
                     cross.setConstraint(LinkConstraint.NeverDown);
                 }
-                var roomNodes2: Array<RoomNode>;
-                roomNodes2 = [cross];
+                var roomNodes2: Array<RoomNode> = [cross];
                 this.branchCrosses.set(treeId, roomNodes2);
             } else {
                 cross = super.createNode("Combat", null, 73, "treeTop" + treeId).setConstraint(LinkConstraint.UpOnly);
@@ -245,8 +238,7 @@ class Swamp extends level.LevelStruct {
         var room: RoomNode = null;
         for (room2 in branches) {
             room = room2;
-            var tp: RoomNode;
-            tp = super.createNode("Teleport", null, null, null);
+            var tp: RoomNode = super.createNode("Teleport", null, null, null);
             var addAfter: ((RoomNode, String) -> RoomNode) = (room.rType == "Combat" ? tp.addAfter : tp.addBefore);
             addAfter(room, null);
             if (room.parentLinkConstraint != LinkConstraint.LeftOnly && room.parentLinkConstraint != LinkConstraint.RightOnly) {

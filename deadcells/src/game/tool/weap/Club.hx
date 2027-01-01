@@ -104,8 +104,7 @@ class Club extends tool.Weapon {
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(chainInf.animSpd, Float);
                 }
-                var preloadTime: Float;
-                preloadTime = this.owner.spr.group.frames.length / 30.0 * cast(chainInf.animSpd, Float);
+                var preloadTime: Float = this.owner.spr.group.frames.length / 30.0 * cast(chainInf.animSpd, Float);
                 if (preloadTime < this.getTrueElapsedChargeS()) {
                     var loop: AnimManager;
                     loop = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).loop(null);
@@ -220,7 +219,7 @@ class Club extends tool.Weapon {
                 flag3 = false;
             } else {
                 var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
+                flag3 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (flag3) {
                 this.owner._level.delayer.addS(null, function(): Void {
@@ -237,7 +236,7 @@ class Club extends tool.Weapon {
                 flag4 = false;
             } else {
                 var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx2];
-                if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
+                flag4 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
             }
             if (flag4) {
                 this.owner._level.delayer.addS(null, function(): Void {
@@ -254,7 +253,7 @@ class Club extends tool.Weapon {
                 flag5 = false;
             } else {
                 var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx3];
-                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
+                flag5 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
             }
             if (flag5) {
                 this.owner._level.delayer.addS(null, () -> self.owner._level.fx.landSmoke(cx3, cy, 20), 0.1);
@@ -323,16 +322,13 @@ class Club extends tool.Weapon {
             this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
-                var ownerDir: Int;
-                ownerDir = this.owner.dir;
-                var propsBump2: Float;
-                propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
+                var ownerDir: Int = this.owner.dir;
+                var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
                 e.bump(ownerDir * propsBump2, -0.15, null);
             }
             var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props.duration != null) {
-                var sec: Float;
-                sec = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
+                var sec: Float = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
                 e.setAffectS(8, sec);
             }
         }
@@ -411,18 +407,15 @@ class ClubBroken extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -439,8 +432,7 @@ class ClubBroken extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -457,20 +449,15 @@ class ClubBroken extends tool.Weapon {
             this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
-                var ownerDir: Int;
-                ownerDir = this.owner.dir;
-                var propsBump2: Float;
-                propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
-                var value: Float;
-                value = ownerDir * propsBump2;
-                var value2: Float;
-                value2 = (super.get_cycle() == 0 ? -0.15 : 0.0);
+                var ownerDir: Int = this.owner.dir;
+                var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
+                var value: Float = ownerDir * propsBump2;
+                var value2: Float = (super.get_cycle() == 0 ? -0.15 : 0.0);
                 e.bump(value, value2, null);
             }
             var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props.duration != null) {
-                var propsDuration: Float;
-                propsDuration = cast(super.get_curSkillInf().props.duration, Float);
+                var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
                 e.setAffectS(8, propsDuration);
             }
         }

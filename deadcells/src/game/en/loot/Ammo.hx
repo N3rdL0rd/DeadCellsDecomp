@@ -14,7 +14,6 @@ import en.Active;
 class Ammo extends en.Loot {
     public static function dropFromEntity(e: Entity, n: Null<Int> = 9999, immediateGrab: Null<Bool> = false): Bool {
         var bSnappedEnt: Entity;
-        var flag: Bool;
         var n2: Int;
         var n3: Null<Int>;
         if (cast(n, Int) < 0) {
@@ -22,6 +21,7 @@ class Ammo extends en.Loot {
         }
         var any: Bool = false;
         for (b in e._level.getEntities(en.loot.Ammo)) {
+            var flag: Bool;
             if (b.snappedEnt != null) {
                 bSnappedEnt = b.snappedEnt;
                 flag = bSnappedEnt.life > 0 && !bSnappedEnt.destroyed;
@@ -244,8 +244,6 @@ class Ammo extends en.Loot {
     }
 
     public function retrieve(h: en.Hero): Void {
-        var flag: Bool;
-        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         if (this.item == null) {
@@ -253,16 +251,9 @@ class Ammo extends en.Loot {
         }
         var item: tool.InventItem = this.item;
         var nextAmmo: Int = item.ammo + 1;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
             if (nextAmmo < 0) {
@@ -381,7 +372,6 @@ class Ammo extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var flag: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
@@ -403,6 +393,7 @@ class Ammo extends en.Loot {
                 var snappedEnt2: Entity = this.snappedEnt;
                 super.setPosPixel(((snappedEnt4.cx + snappedEnt4.xr) * 24.0 + this.snapOff.ox * this.snappedEnt.dir * this.snapOff.dir), ((snappedEnt2.cy + snappedEnt2.yr) * 24.0 + this.snapOff.oy) + ((this.snappedEnt.affects[8].length > 0 ? this.snappedEnt.hei * 0.35 : 0.0)));
                 var movedEnt: Entity = this.snappedEnt;
+                var flag: Bool;
                 if (movedEnt.dx + movedEnt.bdx == 0.0) {
                     var snappedEnt3: Entity = this.snappedEnt;
                     flag = snappedEnt3.dy + snappedEnt3.bdy != 0.0;
@@ -495,10 +486,7 @@ class Ammo extends en.Loot {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
         var snappedEnt3: Entity;
-        var flag2: Bool;
-        var flag3: Bool;
         var dist: Float;
         var distSq: Float;
         var dx: Float;
@@ -508,11 +496,11 @@ class Ammo extends en.Loot {
         var distSq2: Float;
         var dx2: Float;
         var centerY2: Float;
-        var flag4: Bool;
         super.fixedUpdate();
         if (this.destroyed) {
             return;
         }
+        var flag: Bool;
         if (this.snappedEnt != null) {
             var snappedEnt2: Entity = this.snappedEnt;
             flag = snappedEnt2.life <= 0 || snappedEnt2.destroyed || !this.cd.has("snapMaintain");
@@ -523,19 +511,21 @@ class Ammo extends en.Loot {
             this.fallFromEntity(null);
         }
         var homunculusEnts: Array<en.Homunculus> = this._level.getEntities(en.Homunculus);
+        var flag3: Bool;
         if (this.allowManualRecovery) {
             var e: Entity = null;
+            var flag2: Bool;
             if (this.snappedEnt != null) {
                 snappedEnt3 = this.snappedEnt;
                 flag2 = snappedEnt3.life > 0 && !snappedEnt3.destroyed;
             } else {
                 flag2 = false;
             }
-            var flag5: Bool = flag2 && (e == null || this.snappedEnt == e);
-            flag3 = !flag5;
+            flag3 = !(flag2 && (e == null || this.snappedEnt == e));
         } else {
             flag3 = false;
         }
+        var flag4: Bool;
         if (flag3 && !this.magneting) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {

@@ -200,8 +200,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                                 } else {
                                     if (valueRnd1 == null) {
                                         var propsPower6: Float = propsPower4[0];
-                                        var propsPower7: Float;
-                                        propsPower7 = propsPower4[1];
+                                        var propsPower7: Float = propsPower4[1];
                                         propsPower = propsPower6 + Math.random() * (propsPower7 - propsPower6);
                                     } else {
                                         var propsPower8: Float = propsPower4[0];
@@ -383,8 +382,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            var flag: Bool = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
-            if (flag) {
+            if (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         dist = 99999.0;

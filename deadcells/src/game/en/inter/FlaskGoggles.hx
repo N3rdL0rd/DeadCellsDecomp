@@ -83,21 +83,15 @@ class FlaskGoggles extends en.Interactive {
             var axisValue3: Float = controller4.axisValue(30, 32, cameraSticks, controller4.rightDeadZone, scale2);
             var finalTx: Float;
             if (Math.abs(axisValue3) < axisValue2) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks2: Array<Int>;
-                movementSticks2 = controller5.getMovementSticks(null);
+                var controller5: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks2: Array<Int> = controller5.getMovementSticks(null);
                 var axisValue4: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, scale);
                 finalTx = axisValue4;
             } else {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller8.getCameraSticks(null);
+                var controller8: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller8.getCameraSticks(null);
                 var axisValue5: Float = controller8.axisValue(30, 32, cameraSticks2, controller8.rightDeadZone, scale);
                 finalTx = axisValue5;
             }
@@ -112,21 +106,15 @@ class FlaskGoggles extends en.Interactive {
             var axisValue8: Float = controller6.axisValue(31, 29, cameraSticks3, controller6.rightDeadZone, scale4);
             var finalTy: Float;
             if (Math.abs(axisValue8) < axisValue7) {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks4: Array<Int>;
-                movementSticks4 = controller7.getMovementSticks(true);
+                var controller7: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks4: Array<Int> = controller7.getMovementSticks(true);
                 var axisValue9: Float = controller7.axisValue(12, 10, movementSticks4, controller7.leftDeadZone, scale);
                 finalTy = axisValue9;
             } else {
-                var controller10: tool.Controller.ControllerAccess;
-                controller10 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks4: Array<Int>;
-                cameraSticks4 = controller10.getCameraSticks(true);
+                var controller10: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks4: Array<Int> = controller10.getCameraSticks(true);
                 var axisValue10: Float = controller10.axisValue(31, 29, cameraSticks4, controller10.rightDeadZone, scale);
                 finalTy = axisValue10;
             }
@@ -137,8 +125,7 @@ class FlaskGoggles extends en.Interactive {
             if (camBounds2.relativeTo == null) {
                 value = camBounds2.x;
             } else {
-                var relativeTo2: Entity;
-                relativeTo2 = camBounds2.relativeTo;
+                var relativeTo2: Entity = camBounds2.relativeTo;
                 value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
             }
             var leftLimit: Float = value - camBounds2.widPx * 0.5 + this._level.viewport.wid / 2.0 - (cast(this.paddings.get(Direction.Left), Int) : Int) * 24;
@@ -147,8 +134,7 @@ class FlaskGoggles extends en.Interactive {
             if (camBounds3.relativeTo == null) {
                 value2 = camBounds3.x;
             } else {
-                var relativeTo3: Entity;
-                relativeTo3 = camBounds3.relativeTo;
+                var relativeTo3: Entity = camBounds3.relativeTo;
                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + camBounds3.x * camBounds3.relativeTo.dir;
             }
             var rightLimit: Float = value2 + camBounds3.widPx * 0.5 - this._level.viewport.wid / 2.0 + (cast(this.paddings.get(Direction.Right), Int) : Int) * 24;
@@ -165,12 +151,10 @@ class FlaskGoggles extends en.Interactive {
                 value3 = camBounds4.y;
             } else {
                 if (camBounds4.relativeTo.affects[0].length > 0) {
-                    var relativeTo4: Entity;
-                    relativeTo4 = camBounds4.relativeTo;
+                    var relativeTo4: Entity = camBounds4.relativeTo;
                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - camBounds4.relativeTo.hei * 0.5 + camBounds4.y;
                 } else {
-                    var relativeTo5: Entity;
-                    relativeTo5 = camBounds4.relativeTo;
+                    var relativeTo5: Entity = camBounds4.relativeTo;
                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + camBounds4.y;
                 }
             }
@@ -181,12 +165,10 @@ class FlaskGoggles extends en.Interactive {
                 value4 = camBounds5.y;
             } else {
                 if (camBounds5.relativeTo.affects[0].length > 0) {
-                    var relativeTo6: Entity;
-                    relativeTo6 = camBounds5.relativeTo;
+                    var relativeTo6: Entity = camBounds5.relativeTo;
                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
                 } else {
-                    var relativeTo7: Entity;
-                    relativeTo7 = camBounds5.relativeTo;
+                    var relativeTo7: Entity = camBounds5.relativeTo;
                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
                 }
             }
@@ -260,12 +242,10 @@ class FlaskGoggles extends en.Interactive {
             value2 = camBounds3.y;
         } else {
             if (camBounds3.relativeTo.affects[0].length > 0) {
-                var relativeTo3: Entity;
-                relativeTo3 = camBounds3.relativeTo;
+                var relativeTo3: Entity = camBounds3.relativeTo;
                 value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - camBounds3.relativeTo.hei * 0.5 + camBounds3.y;
             } else {
-                var relativeTo4: Entity;
-                relativeTo4 = camBounds3.relativeTo;
+                var relativeTo4: Entity = camBounds3.relativeTo;
                 value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + camBounds3.y;
             }
         }
@@ -284,12 +264,10 @@ class FlaskGoggles extends en.Interactive {
             value4 = camBounds5.y;
         } else {
             if (camBounds5.relativeTo.affects[0].length > 0) {
-                var relativeTo6: Entity;
-                relativeTo6 = camBounds5.relativeTo;
+                var relativeTo6: Entity = camBounds5.relativeTo;
                 value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
             } else {
-                var relativeTo7: Entity;
-                relativeTo7 = camBounds5.relativeTo;
+                var relativeTo7: Entity = camBounds5.relativeTo;
                 value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
             }
         }

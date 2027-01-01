@@ -131,16 +131,14 @@ class HUD extends Process {
         this.topRightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         {
         var topRightFlow2: h2d.Flow = this.topRightFlow;
-        var key0: String;
-        key0 = "hud_ccPaddingTop";
+        var key0: String = "hud_ccPaddingTop";
         var v02: Null<Float> = Data.gui.byId.get(key0).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + key0;
         }
         topRightFlow2.set_paddingTop(Std.int(this.get_pixelScale() * cast(v02, Float)));
         var topRightFlow3: h2d.Flow = this.topRightFlow;
-        var key1: String;
-        key1 = "hud_ccPaddingRight";
+        var key1: String = "hud_ccPaddingRight";
         var v03: Null<Float> = Data.gui.byId.get(key1).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + key1;
@@ -154,8 +152,7 @@ class HUD extends Process {
         this.comboCount.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.comboCount.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var comboCount: ComboCount = this.comboCount;
-        var key2: String;
-        key2 = "hud_ccTextsOverlap";
+        var key2: String = "hud_ccTextsOverlap";
         var v04: Null<Float> = Data.gui.byId.get(key2).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + key2;
@@ -187,8 +184,7 @@ class HUD extends Process {
         var value4: Float = (value3 < value2 ? value2 : value3);
         this.bossCellBG = UIBox.drawBoxHud(n, Std.int(value4), 2, 2, null);
         {
-        var key3: String;
-        key3 = "hud_minimapOpacity";
+        var key3: String = "hud_minimapOpacity";
         var v05: Null<Float> = Data.gui.byId.get(key3).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + key3;
@@ -295,8 +291,7 @@ class HUD extends Process {
         this.skillWeapons = ([] : Array<Skill>);
         if (this.game.hero != null && this.game.hero.weaponsManager.weaponInputs != null) {
             for (input in this.game.hero.weaponsManager.weaponInputs) {
-                var skillWeapon: Skill;
-                skillWeapon = new Skill(input, this.leftFlowT, true, true);
+                var skillWeapon: Skill = new Skill(input, this.leftFlowT, true, true);
                 skillWeapon.get_pixelScale = this.get_pixelScale;
                 this.skillWeapons.push(skillWeapon);
             }
@@ -309,8 +304,7 @@ class HUD extends Process {
             var activeSkills: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = cast this.game.hero.activeSkillsManager.activeSkills.copy();
             activeSkills.reverse();
             for (skill in activeSkills) {
-                var skillPower: Skill;
-                skillPower = new Skill(skill.key, this.leftFlowT, true, true);
+                var skillPower: Skill = new Skill(skill.key, this.leftFlowT, true, true);
                 skillPower.get_pixelScale = this.get_pixelScale;
                 this.skillPowers.push(skillPower);
             }
@@ -365,56 +359,37 @@ class HUD extends Process {
         var i: Int = 0;
         if (this.game.data != null && this.game.user.userStats.speedrunData != null) {
             for (time in this.game.data.gameTimePerLevel) {
-                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataLevel = Data.level;
-                var byId2: haxe.ds.StringMap<Dynamic>;
-                byId2 = dataLevel.byId;
-                var lvl: Data.Level;
-                lvl = byId2.get(time.id);
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
+                var byId2: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
+                var lvl: Data.Level = byId2.get(time.id);
                 if (lvl.group == Data.Level_group.MainLevels) {
-                    var gameUser: User;
-                    gameUser = this.game.user;
-                    var userStats2: UserStats;
-                    userStats2 = gameUser.userStats;
-                    var anchoredDeltaT: Null<Float>;
-                    anchoredDeltaT = userStats2.speedrunData.getAnchoredLevelDelta(time.id);
-                    var gameUser2: User;
-                    gameUser2 = this.game.user;
-                    var userStats3: UserStats;
-                    userStats3 = gameUser2.userStats;
-                    var levelTDelta: Null<Float>;
-                    levelTDelta = userStats3.speedrunData.getLevelDelta(time.id);
-                    var parentFlow: h2d.Flow;
-                    parentFlow = new h2d.Flow(this.speedrunTimer);
+                    var gameUser: User = this.game.user;
+                    var userStats2: UserStats = gameUser.userStats;
+                    var anchoredDeltaT: Null<Float> = userStats2.speedrunData.getAnchoredLevelDelta(time.id);
+                    var gameUser2: User = this.game.user;
+                    var userStats3: UserStats = gameUser2.userStats;
+                    var levelTDelta: Null<Float> = userStats3.speedrunData.getLevelDelta(time.id);
+                    var parentFlow: h2d.Flow = new h2d.Flow(this.speedrunTimer);
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                     parentFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey4736 = "shp_levelParentFlowWidth";
-                    var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui = Data.gui;
-                    var byId3: haxe.ds.StringMap<Dynamic>;
-                    byId3 = dataGui.byId;
-                    var get2: Dynamic;
-                    get2 = byId3.get(ctlKey4736);
-                    var v02: Null<Float>;
-                    v02 = (cast get2 : Data.Gui).v0;
+                    var dataGui: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                    var byId3: haxe.ds.StringMap<Dynamic> = dataGui.byId;
+                    var get2: Dynamic = byId3.get(ctlKey4736);
+                    var v02: Null<Float> = (cast get2 : Data.Gui).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey4736;
                     }
-                    var maxWidth: Null<Int>;
-                    maxWidth = parentFlow.set_maxWidth(Std.int(customStageWidth * cast(v02, Float)));
+                    var maxWidth: Null<Int> = parentFlow.set_maxWidth(Std.int(customStageWidth * cast(v02, Float)));
                     parentFlow.set_minWidth(maxWidth);
                     {
                         var ctlKey5606 = "shp_levelParentFlowVPad";
-                        var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataGui2 = Data.gui;
-                        var byId4: haxe.ds.StringMap<Dynamic>;
-                        byId4 = dataGui2.byId;
-                        var get3: Dynamic;
-                        get3 = byId4.get(ctlKey5606);
-                        var v03: Null<Float>;
-                        v03 = (cast get3 : Data.Gui).v0;
+                        var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                        var byId4: haxe.ds.StringMap<Dynamic> = dataGui2.byId;
+                        var get3: Dynamic = byId4.get(ctlKey5606);
+                        var v03: Null<Float> = (cast get3 : Data.Gui).v0;
                         if (v03 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey5606;
                         }
@@ -424,87 +399,64 @@ class HUD extends Process {
                             parentFlow.set_paddingBottom(value);
                         }
                     }
-                    var textF1: h2d.Flow;
-                    textF1 = new h2d.Flow(parentFlow);
+                    var textF1: h2d.Flow = new h2d.Flow(parentFlow);
                     textF1.set_isVertical(false);
                     textF1.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                     textF1.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     {
                         var ctlKey7074 = "shp_levelNameWidth";
-                        var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataGui3 = Data.gui;
-                        var byId5: haxe.ds.StringMap<Dynamic>;
-                        byId5 = dataGui3.byId;
-                        var get4: Dynamic;
-                        get4 = byId5.get(ctlKey7074);
-                        var v05: Null<Float>;
-                        v05 = (cast get4 : Data.Gui).v0;
+                        var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                        var byId5: haxe.ds.StringMap<Dynamic> = dataGui3.byId;
+                        var get4: Dynamic = byId5.get(ctlKey7074);
+                        var v05: Null<Float> = (cast get4 : Data.Gui).v0;
                         if (v05 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7074;
                         }
-                        var maxWidth2: Null<Int>;
-                        maxWidth2 = textF1.set_maxWidth(Std.int(customStageWidth2 * cast(v05, Float)));
+                        var maxWidth2: Null<Int> = textF1.set_maxWidth(Std.int(customStageWidth2 * cast(v05, Float)));
                         textF1.set_minWidth(maxWidth2);
                         var ctlKey7962 = "shp_levelNameTextSize";
-                        var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataGui4 = Data.gui;
-                        var byId6: haxe.ds.StringMap<Dynamic>;
-                        byId6 = dataGui4.byId;
-                        var get5: Dynamic;
-                        get5 = byId6.get(ctlKey7962);
-                        var v04: Null<Float>;
-                        v04 = (cast get5 : Data.Gui).v0;
+                        var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                        var byId6: haxe.ds.StringMap<Dynamic> = dataGui4.byId;
+                        var get5: Dynamic = byId6.get(ctlKey7962);
+                        var v04: Null<Float> = (cast get5 : Data.Gui).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7962;
                         }
-                        var t: Text;
-                        t = new Text(textF1, null, null, cast(v04, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                        var t: Text = new Text(textF1, null, null, cast(v04, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                         t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
                         var guiColor: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
                         t.set_textColor(guiColor);
                     }
                     {
-                        var textDelta: h2d.Flow;
-                        textDelta = new h2d.Flow(parentFlow);
+                        var textDelta: h2d.Flow = new h2d.Flow(parentFlow);
                         textDelta.set_isVertical(false);
                         textDelta.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                         textDelta.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                         var ctlKey9506 = "shp_levelDeltaTWidth";
-                        var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataGui5 = Data.gui;
-                        var byId7: haxe.ds.StringMap<Dynamic>;
-                        byId7 = dataGui5.byId;
-                        var get6: Dynamic;
-                        get6 = byId7.get(ctlKey9506);
-                        var v06: Null<Float>;
-                        v06 = (cast get6 : Data.Gui).v0;
+                        var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                        var byId7: haxe.ds.StringMap<Dynamic> = dataGui5.byId;
+                        var get6: Dynamic = byId7.get(ctlKey9506);
+                        var v06: Null<Float> = (cast get6 : Data.Gui).v0;
                         if (v06 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey9506;
                         }
                         var value2: Float;
-                        var maxWidth3: Null<Int>;
-                        maxWidth3 = textDelta.set_maxWidth(Std.int(customStageWidth3 * cast(v06, Float)));
+                        var maxWidth3: Null<Int> = textDelta.set_maxWidth(Std.int(customStageWidth3 * cast(v06, Float)));
                         textDelta.set_minWidth(maxWidth3);
                         var ctlKey10438 = "shp_levelDeltaTTextSize";
-                        var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataGui6 = Data.gui;
-                        var byId8: haxe.ds.StringMap<Dynamic>;
-                        byId8 = dataGui6.byId;
-                        var get7: Dynamic;
-                        get7 = byId8.get(ctlKey10438);
-                        var v07: Null<Float>;
-                        v07 = (cast get7 : Data.Gui).v0;
+                        var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                        var byId8: haxe.ds.StringMap<Dynamic> = dataGui6.byId;
+                        var get7: Dynamic = byId8.get(ctlKey10438);
+                        var v07: Null<Float> = (cast get7 : Data.Gui).v0;
                         if (v07 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey10438;
                         }
-                        var tTimeDelta: Text;
-                        tTimeDelta = new Text(textDelta, null, null, cast(v07, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                        var tTimeDelta: Text = new Text(textDelta, null, null, cast(v07, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
 
                         if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
-                            var str: String;
-                            str = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
+                            var str: String = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
 
                             var sprTime: String;
                             sprTime = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
@@ -519,41 +471,30 @@ class HUD extends Process {
                             tTimeDelta.set_text("---");
                         }
                     }
-                    var textF2: h2d.Flow;
-                    textF2 = new h2d.Flow(parentFlow);
+                    var textF2: h2d.Flow = new h2d.Flow(parentFlow);
                     textF2.set_isVertical(false);
                     textF2.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
                     textF2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey12681 = "shp_levelTimeWidth";
-                    var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui7 = Data.gui;
-                    var byId9: haxe.ds.StringMap<Dynamic>;
-                    byId9 = dataGui7.byId;
-                    var get8: Dynamic;
-                    get8 = byId9.get(ctlKey12681);
-                    var v08: Null<Float>;
-                    v08 = (cast get8 : Data.Gui).v0;
+                    var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                    var byId9: haxe.ds.StringMap<Dynamic> = dataGui7.byId;
+                    var get8: Dynamic = byId9.get(ctlKey12681);
+                    var v08: Null<Float> = (cast get8 : Data.Gui).v0;
                     if (v08 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey12681;
                     }
-                    var maxWidth4: Null<Int>;
-                    maxWidth4 = textF2.set_maxWidth(Std.int(customStageWidth4 * cast(v08, Float)));
+                    var maxWidth4: Null<Int> = textF2.set_maxWidth(Std.int(customStageWidth4 * cast(v08, Float)));
                     textF2.set_minWidth(maxWidth4);
                     var ctlKey13569 = "shp_levelTimeTextSize";
-                    var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui8 = Data.gui;
-                    var byId10: haxe.ds.StringMap<Dynamic>;
-                    byId10 = dataGui8.byId;
-                    var get9: Dynamic;
-                    get9 = byId10.get(ctlKey13569);
-                    var v09: Null<Float>;
-                    v09 = (cast get9 : Data.Gui).v0;
+                    var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
+                    var byId10: haxe.ds.StringMap<Dynamic> = dataGui8.byId;
+                    var get9: Dynamic = byId10.get(ctlKey13569);
+                    var v09: Null<Float> = (cast get9 : Data.Gui).v0;
                     if (v09 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey13569;
                     }
-                    var tTime: Text;
-                    tTime = new Text(textF2, null, null, cast(v09, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                    var tTime: Text = new Text(textF2, null, null, cast(v09, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                     tTime.set_text(Lang.sprTime(time.t, true, false));
                     if (cast(levelTDelta, Float) < 0.0) {
                         tTime.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
@@ -914,8 +855,7 @@ class HUD extends Process {
 
     public function updateSkillBgs(): Void {
         for (i in this.game.hero.inventory.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var k: String;
             switch (iKind) {
                 case Weapon(k2):
@@ -1010,7 +950,6 @@ class HUD extends Process {
         var kind6: tool.InventItemKind;
         var createItemIcon: Icon;
         var kind2: tool.InventItemKind;
-        var hasPerkCooldownFor: Bool;
         var value: Float;
         var n: Null<Int>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -1025,8 +964,7 @@ class HUD extends Process {
             s.useItem(null);
         }
         for (i in hero.inventory.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var k: String;
             switch (iKind) {
                 case Weapon(k2):
@@ -1096,8 +1034,7 @@ class HUD extends Process {
         for (item in this.game.hero.inventory.items) {
             var flag: Bool;
             if (!item.hasTag("Key")) {
-                var kind3: tool.InventItemKind;
-                kind3 = item.kind;
+                var kind3: tool.InventItemKind = item.kind;
                 switch (kind3) {
                     case Weapon(id):
                         enumParam2 = id;
@@ -1131,8 +1068,7 @@ class HUD extends Process {
                 flag = true;
             }
             if (flag) {
-                var kind4: tool.InventItemKind;
-                kind4 = item.kind;
+                var kind4: tool.InventItemKind = item.kind;
                 switch (kind4) {
                     case Weapon(var204):
                         enumParam = var204;
@@ -1266,6 +1202,7 @@ class HUD extends Process {
                         enumParam2 = var263;
                 }
                 createItemIcon = Icon.createItemIcon(enumParam2, this.perkStock);
+                var hasPerkCooldownFor: Bool;
                 if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
                     kind2 = item2.kind;
                     switch (kind2) {
@@ -1593,7 +1530,6 @@ class HUD extends Process {
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
             var item2: Data.Item;
-            var flag: Bool;
             if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind2: tool.InventItemKind = item.kind;
@@ -1629,6 +1565,7 @@ class HUD extends Process {
                 item._itemData = (item2);
             }
             var itemData: Data.Item = (item._itemData);
+            var flag: Bool;
             if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                 if (item._itemData == null) {
                     dataItem2 = Data.item;
@@ -1678,16 +1615,13 @@ class HUD extends Process {
             }
         };
         _tween.onEnd = function():Void {
-            var flag2: Bool;
             var inventoryItem: tool.InventItem;
-            var flag3: Bool;
             var inventoryItem2: tool.InventItem;
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
             var enumParam3: String;
             var enumParam4: String;
             var kind9: tool.InventItemKind;
-            var hasPerkCooldownFor: Bool;
             var inventoryItem3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             if (targetSkill != null) {
@@ -1723,12 +1657,7 @@ class HUD extends Process {
                                     }
                                     inventoryItem = inventoryItems2[n2];
                                     n2++;
-                                    if (!inventoryItem.hasTag("Key")) {
-                                        flag3 = inventoryItem.getKindId() == "QuarterUp";
-                                    } else {
-                                        flag3 = true;
-                                    }
-                                    if (flag3) {
+                                    if (inventoryItem.hasTag("Key") || inventoryItem.getKindId() == "QuarterUp") {
                                         Icon.createItemIcon(inventoryItem.getKindId(), this.keyStock);
                                     }
                                 }
@@ -1739,17 +1668,15 @@ class HUD extends Process {
                             default:
                                 if (item.hasTag("Key")) {
                                     this.keyStock.removeChildren();
-                                    var n3: Int;
-                                    n3 = 0;
-                                    var inventoryItems: Array<tool.InventItem>;
-                                    inventoryItems = this.game.hero.inventory.items;
+                                    var n3: Int = 0;
+                                    var inventoryItems: Array<tool.InventItem> = this.game.hero.inventory.items;
                                     while (true) {
                                         if (n3 >= inventoryItems.length) {
                                             break;
                                         }
-                                        var inventoryItem4: tool.InventItem;
-                                        inventoryItem4 = inventoryItems[n3];
+                                        var inventoryItem4: tool.InventItem = inventoryItems[n3];
                                         n3++;
+                                        var flag2: Bool;
                                         if (!inventoryItem4.hasTag("Key")) {
                                             var kind3: tool.InventItemKind;
                                             flag2 = inventoryItem4.getKindId() == "QuarterUp";
@@ -1860,11 +1787,11 @@ class HUD extends Process {
                                         enumParam4 = var270;
                                 }
                                 var createItemIcon = Icon.createItemIcon(enumParam4, this.perkStock);
-                                if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
-                                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, inventoryItem2.getKindId());
-                                } else {
-                                    hasPerkCooldownFor = false;
-                                }
+                                var hasPerkCooldownFor: Bool;
+                                hasPerkCooldownFor = this.game != null
+                                    && this.game.hero != null
+                                    && !this.game.hero.destroyed
+                                    && this.game.hero.hasPerkCooldownFor(null, inventoryItem2.getKindId());
                                 createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.get_maxAlpha();
                             }
                         }
@@ -2013,8 +1940,7 @@ class HUD extends Process {
         } else {
             n2 = 0;
         }
-        var timeWidth: Float;
-        timeWidth = cast(aboveMapFlowMinWidth, Int) - n2;
+        var timeWidth: Float = cast(aboveMapFlowMinWidth, Int) - n2;
         gameTime.maxWidthWanted = timeWidth;
         gameTime.onResize();
         this.gameTime.set_visible(this.minimap != null);
@@ -2026,8 +1952,7 @@ class HUD extends Process {
         this.curSeed.set_visible(this.shouldDisplaySeed());
         if (this.minimap != null) {
             var curSeed: Text = this.curSeed;
-            var seedWidth: Float;
-            seedWidth = this.minimap.get_outerWid();
+            var seedWidth: Float = this.minimap.get_outerWid();
             curSeed.maxWidthWanted = seedWidth;
             curSeed.onResize();
         }
@@ -2169,25 +2094,19 @@ class HUD extends Process {
             }
             var bossLifebar3: LifeBar = this.bossLifebar;
             if (bossLifebar3.curState.life != life) {
-                var oldStateLife: Float;
-                oldStateLife = bossLifebar3.oldState.life;
-                var oldLife: Float;
-                oldLife = (bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife;
+                var oldStateLife: Float = bossLifebar3.oldState.life;
+                var oldLife: Float = (bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife;
                 bossLifebar3.curState.life = life;
                 bossLifebar3.updateContent();
                 if (!bossLifebar3.isInit) {
-                    var oldStateLife2: Float;
-                    oldStateLife2 = bossLifebar3.oldState.life;
+                    var oldStateLife2: Float = bossLifebar3.oldState.life;
                     if (oldLife < (bossLifebar3.curState.life - oldStateLife2) * bossLifebar3.stateFade + oldStateLife2) {
-                        var oldStateLife3: Float;
-                        oldStateLife3 = bossLifebar3.oldState.life;
+                        var oldStateLife3: Float = bossLifebar3.oldState.life;
                         bossLifebar3.onHeal(oldLife, (bossLifebar3.curState.life - oldStateLife3) * bossLifebar3.stateFade + oldStateLife3);
                     }
-                    var oldStateLife4: Float;
-                    oldStateLife4 = bossLifebar3.oldState.life;
+                    var oldStateLife4: Float = bossLifebar3.oldState.life;
                     if ((bossLifebar3.curState.life - oldStateLife4) * bossLifebar3.stateFade + oldStateLife4 < oldLife) {
-                        var oldStateLife5: Float;
-                        oldStateLife5 = bossLifebar3.oldState.life;
+                        var oldStateLife5: Float = bossLifebar3.oldState.life;
                         bossLifebar3.onDamage(oldLife, (bossLifebar3.curState.life - oldStateLife5) * bossLifebar3.stateFade + oldStateLife5);
                     }
                 }
@@ -2212,20 +2131,13 @@ class HUD extends Process {
                 gameTime = this.gameTime;
                 gameTime.set_text(((!this.game.isGameTimeRunning() ? "[" + Lang.t._("Pause") + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
-                    var bossCellBG4: UIBox;
-                    bossCellBG4 = this.bossCellBG;
-                    var outerWidth: Int;
-                    outerWidth = this.aboveMapFlow.get_outerWidth();
-                    var bossCellBG2: UIBox;
-                    bossCellBG2 = this.bossCellBG;
-                    var x: Float;
-                    x = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
-                    var bossCellCountY: Float;
-                    bossCellCountY = this.bossCellCount.y;
-                    var bossCellBG3: UIBox;
-                    bossCellBG3 = this.bossCellBG;
-                    var y: Float;
-                    y = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
+                    var bossCellBG4: UIBox = this.bossCellBG;
+                    var outerWidth: Int = this.aboveMapFlow.get_outerWidth();
+                    var bossCellBG2: UIBox = this.bossCellBG;
+                    var x: Float = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
+                    var bossCellCountY: Float = this.bossCellCount.y;
+                    var bossCellBG3: UIBox = this.bossCellBG;
+                    var y: Float = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
                     bossCellBG4.x = x;
                     bossCellBG4.y = y;
                 }
@@ -2255,20 +2167,17 @@ class HUD extends Process {
                 text = curSeed.text;
                 var game: pr.Game;
                 game = this.game;
-                var str: String;
-                str = "#" + StringTools.lpad(Std.string(game.curLevel.map.seed), "0", 6);
+                var str: String = "#" + StringTools.lpad(Std.string(game.curLevel.map.seed), "0", 6);
                 var flag4: Bool;
                 if (game.hero != null && game.hero.awake) {
-                    var hero2: en.Hero;
-                    hero2 = game.hero;
+                    var hero2: en.Hero = game.hero;
                     flag4 = hero2.life > 0 && !hero2.destroyed;
                 } else {
                     flag4 = false;
                 }
                 var hasRoomAt: Bool;
                 if (flag4) {
-                    var hero3: en.Hero;
-                    hero3 = game.hero;
+                    var hero3: en.Hero = game.hero;
                     var roomAt: Room;
                     if (hero3._level == null) {
                         roomAt = null;
@@ -2297,16 +2206,14 @@ class HUD extends Process {
             var pmin: h2d.col.Point = this.leftFlowT.localToGlobal(this.tmpPoint);
             this.toggleVisibilityLeftUI(this.game.hero.get_globalSprX() < pmin.x + this.leftFlowT.get_outerWidth() && this.game.hero.get_globalSprY() > pmin.y);
             if (this.minimap != null && !this.minimap.destroyed && !this.minimap.isFullscreen) {
-                var tmpPoint3: h2d.col.Point;
-                tmpPoint3 = this.tmpPoint;
+                var tmpPoint3: h2d.col.Point = this.tmpPoint;
                 tmpPoint3.x = 0.0;
                 tmpPoint3.y = 0.0;
                 pmin = this.minimapCont.localToGlobal(this.tmpPoint);
                 this.toggleVisibilityRightUI(this.game.hero.get_globalSprX() > pmin.x && this.game.hero.get_globalSprY() > pmin.y);
             }
             if (this.speedrunLastTime != null) {
-                var timeT: String;
-                timeT = Lang.sprTime(this.game.data.gameTimeS, true);
+                var timeT: String = Lang.sprTime(this.game.data.gameTimeS, true);
                 this.speedrunLastTime.set_text(timeT);
             }
         }

@@ -215,11 +215,9 @@ class EnterDualBehemoth extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                var i: Int;
-                i = 0;
+                var i: Int = 0;
                 while (i < forceFields.length) {
-                    var e: en.inter.ForceField;
-                    e = forceFields[i];
+                    var e: en.inter.ForceField = forceFields[i];
                     i++;
                     this.cm.__add(function(): Void {
         e.close(null);

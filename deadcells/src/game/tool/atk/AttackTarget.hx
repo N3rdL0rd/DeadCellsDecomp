@@ -259,16 +259,14 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("QuadDamage")) {
             n = atk.countAffix("QuadDamage");
             if (n > 0) {
-                var propsPrct: Null<Float>;
-                propsPrct = Data.affix.byId.get("QuadDamage").props.prct;
+                var propsPrct: Null<Float> = Data.affix.byId.get("QuadDamage").props.prct;
                 var propsPrct11: Float;
                 var rangeRng: libs.Rand = null;
                 var rangeDeterministic: Bool = false;
                 if (propsPrct == null) {
                     propsPrct11 = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(propsPrct);
+                    var typeof2: Type.ValueType = Type.typeof(propsPrct);
                     switch (typeof2) {
                         case TInt, TFloat:
                             propsPrct11 = cast(propsPrct, Float);
@@ -283,12 +281,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct11 = cast(Std.parseInt("0x" + propsPrct12.substr(1, 999)), Int);
                                 }
                             } else {
-                                var propsPrct13: Array<Float>;
-                                propsPrct13 = cast cast propsPrct;
+                                var propsPrct13: Array<Float> = cast cast propsPrct;
                                 if (propsPrct13.length == 1) {
                                     if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                        var propsPrct14: Float;
-                                        propsPrct14 = propsPrct13[0];
+                                        var propsPrct14: Float = propsPrct13[0];
                                         var value: Float;
                                         if (rangeRng == null) {
                                             value = 0.9 + Math.random() * 0.20000000000000007;
@@ -298,8 +294,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                             rangeRng.seed = seed;
                                             value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value2: Float;
-                                        value2 = propsPrct14 * value;
+                                        var value2: Float = propsPrct14 * value;
                                         var propsPrct: Float = (Type.typeof(propsPrct13[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                         propsPrct11 = propsPrct;
                                     } else {
@@ -310,15 +305,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         propsPrct11 = (propsPrct13[0] + propsPrct13[1]) * 0.5;
                                     } else {
                                         if (rangeRng == null) {
-                                            var propsPrct15: Float;
-                                            propsPrct15 = propsPrct13[0];
+                                            var propsPrct15: Float = propsPrct13[0];
                                             var rangeUpper: Float = propsPrct13[1];
                                             propsPrct11 = propsPrct15 + Math.random() * (rangeUpper - propsPrct15);
                                         } else {
-                                            var propsPrct16: Float;
-                                            propsPrct16 = propsPrct13[0];
-                                            var seed2: Float;
-                                            seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                            var propsPrct16: Float = propsPrct13[0];
+                                            var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                             rangeRng.seed = seed2;
                                             propsPrct11 = propsPrct16 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct13[1] - propsPrct16);
                                         }
@@ -341,8 +333,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (propsPrct2 == null) {
                 propsPrct17 = 0.0;
             } else {
-                var typeof3: Type.ValueType;
-                typeof3 = Type.typeof(propsPrct2);
+                var typeof3: Type.ValueType = Type.typeof(propsPrct2);
                 switch (typeof3) {
                     case TInt, TFloat:
                         propsPrct17 = cast(propsPrct2, Float);
@@ -357,23 +348,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 propsPrct17 = cast(Std.parseInt("0x" + propsPrct18.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct19: Array<Float>;
-                            propsPrct19 = cast cast propsPrct2;
+                            var propsPrct19: Array<Float> = cast cast propsPrct2;
                             if (propsPrct19.length == 1) {
                                 if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                    var propsPrct20: Float;
-                                    propsPrct20 = propsPrct19[0];
+                                    var propsPrct20: Float = propsPrct19[0];
                                     var value4: Float;
                                     if (rangeRng2 == null) {
                                         value4 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var seed3: Float;
-                                        seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        var seed3: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                         rangeRng2.seed = seed3;
                                         value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value5: Float;
-                                    value5 = propsPrct20 * value4;
+                                    var value5: Float = propsPrct20 * value4;
                                     var propsPrct: Float = (Type.typeof(propsPrct19[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
                                     propsPrct17 = propsPrct;
                                 } else {
@@ -384,15 +371,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct17 = (propsPrct19[0] + propsPrct19[1]) * 0.5;
                                 } else {
                                     if (rangeRng2 == null) {
-                                        var propsPrct21: Float;
-                                        propsPrct21 = propsPrct19[0];
+                                        var propsPrct21: Float = propsPrct19[0];
                                         var rangeUpper2: Float = propsPrct19[1];
                                         propsPrct17 = propsPrct21 + Math.random() * (rangeUpper2 - propsPrct21);
                                     } else {
-                                        var propsPrct22: Float;
-                                        propsPrct22 = propsPrct19[0];
-                                        var seed4: Float;
-                                        seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct22: Float = propsPrct19[0];
+                                        var seed4: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                         rangeRng2.seed = seed4;
                                         propsPrct17 = propsPrct22 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct19[1] - propsPrct22);
                                     }
@@ -408,16 +392,14 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("DoubleDamage")) {
             n = atk.countAffix("DoubleDamage");
             if (n > 0) {
-                var propsPrct3: Null<Float>;
-                propsPrct3 = Data.affix.byId.get("DoubleDamage").props.prct;
+                var propsPrct3: Null<Float> = Data.affix.byId.get("DoubleDamage").props.prct;
                 var propsPrct23: Float;
                 var rangeRng3: libs.Rand = null;
                 var rangeDeterministic3: Bool = false;
                 if (propsPrct3 == null) {
                     propsPrct23 = 0.0;
                 } else {
-                    var typeof4: Type.ValueType;
-                    typeof4 = Type.typeof(propsPrct3);
+                    var typeof4: Type.ValueType = Type.typeof(propsPrct3);
                     switch (typeof4) {
                         case TInt, TFloat:
                             propsPrct23 = cast(propsPrct3, Float);
@@ -432,23 +414,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct23 = cast(Std.parseInt("0x" + propsPrct24.substr(1, 999)), Int);
                                 }
                             } else {
-                                var propsPrct25: Array<Float>;
-                                propsPrct25 = cast cast propsPrct3;
+                                var propsPrct25: Array<Float> = cast cast propsPrct3;
                                 if (propsPrct25.length == 1) {
                                     if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
-                                        var propsPrct26: Float;
-                                        propsPrct26 = propsPrct25[0];
+                                        var propsPrct26: Float = propsPrct25[0];
                                         var value7: Float;
                                         if (rangeRng3 == null) {
                                             value7 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var seed5: Float;
-                                            seed5 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                            var seed5: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
                                             rangeRng3.seed = seed5;
                                             value7 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value8: Float;
-                                        value8 = propsPrct26 * value7;
+                                        var value8: Float = propsPrct26 * value7;
                                         var propsPrct: Float = (Type.typeof(propsPrct25[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
                                         propsPrct23 = propsPrct;
                                     } else {
@@ -459,15 +437,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         propsPrct23 = (propsPrct25[0] + propsPrct25[1]) * 0.5;
                                     } else {
                                         if (rangeRng3 == null) {
-                                            var propsPrct27: Float;
-                                            propsPrct27 = propsPrct25[0];
+                                            var propsPrct27: Float = propsPrct25[0];
                                             var rangeUpper3: Float = propsPrct25[1];
                                             propsPrct23 = propsPrct27 + Math.random() * (rangeUpper3 - propsPrct27);
                                         } else {
-                                            var propsPrct28: Float;
-                                            propsPrct28 = propsPrct25[0];
-                                            var seed6: Float;
-                                            seed6 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                            var propsPrct28: Float = propsPrct25[0];
+                                            var seed6: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
                                             rangeRng3.seed = seed6;
                                             propsPrct23 = propsPrct28 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct25[1] - propsPrct28);
                                         }
@@ -484,16 +459,14 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("DoubleDamageFree")) {
             n = atk.countAffix("DoubleDamageFree");
             if (n > 0) {
-                var propsPrct4: Null<Float>;
-                propsPrct4 = Data.affix.byId.get("DoubleDamageFree").props.prct;
+                var propsPrct4: Null<Float> = Data.affix.byId.get("DoubleDamageFree").props.prct;
                 var propsPrct29: Float;
                 var rangeRng4: libs.Rand = null;
                 var rangeDeterministic4: Bool = false;
                 if (propsPrct4 == null) {
                     propsPrct29 = 0.0;
                 } else {
-                    var typeof5: Type.ValueType;
-                    typeof5 = Type.typeof(propsPrct4);
+                    var typeof5: Type.ValueType = Type.typeof(propsPrct4);
                     switch (typeof5) {
                         case TInt, TFloat:
                             propsPrct29 = cast(propsPrct4, Float);
@@ -508,23 +481,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct29 = cast(Std.parseInt("0x" + propsPrct30.substr(1, 999)), Int);
                                 }
                             } else {
-                                var propsPrct31: Array<Float>;
-                                propsPrct31 = cast cast propsPrct4;
+                                var propsPrct31: Array<Float> = cast cast propsPrct4;
                                 if (propsPrct31.length == 1) {
                                     if (!rangeDeterministic4 && !Cdb.NO_RANDOM) {
-                                        var propsPrct32: Float;
-                                        propsPrct32 = propsPrct31[0];
+                                        var propsPrct32: Float = propsPrct31[0];
                                         var value10: Float;
                                         if (rangeRng4 == null) {
                                             value10 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var seed7: Float;
-                                            seed7 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                            var seed7: Float = (rangeRng4.seed * 16807.0) % 2147483647.0;
                                             rangeRng4.seed = seed7;
                                             value10 = 0.9 + ((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value11: Float;
-                                        value11 = propsPrct32 * value10;
+                                        var value11: Float = propsPrct32 * value10;
                                         var propsPrct: Float = (Type.typeof(propsPrct31[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
                                         propsPrct29 = propsPrct;
                                     } else {
@@ -535,15 +504,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         propsPrct29 = (propsPrct31[0] + propsPrct31[1]) * 0.5;
                                     } else {
                                         if (rangeRng4 == null) {
-                                            var propsPrct33: Float;
-                                            propsPrct33 = propsPrct31[0];
+                                            var propsPrct33: Float = propsPrct31[0];
                                             var rangeUpper4: Float = propsPrct31[1];
                                             propsPrct29 = propsPrct33 + Math.random() * (rangeUpper4 - propsPrct33);
                                         } else {
-                                            var propsPrct34: Float;
-                                            propsPrct34 = propsPrct31[0];
-                                            var seed8: Float;
-                                            seed8 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                            var propsPrct34: Float = propsPrct31[0];
+                                            var seed8: Float = (rangeRng4.seed * 16807.0) % 2147483647.0;
                                             rangeRng4.seed = seed8;
                                             propsPrct29 = propsPrct34 + ((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct31[1] - propsPrct34);
                                         }
@@ -560,16 +526,14 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("QuadDamageFree")) {
             n = atk.countAffix("QuadDamageFree");
             if (n > 0) {
-                var propsPrct5: Null<Float>;
-                propsPrct5 = Data.affix.byId.get("QuadDamageFree").props.prct;
+                var propsPrct5: Null<Float> = Data.affix.byId.get("QuadDamageFree").props.prct;
                 var propsPrct35: Float;
                 var rangeRng5: libs.Rand = null;
                 var rangeDeterministic5: Bool = false;
                 if (propsPrct5 == null) {
                     propsPrct35 = 0.0;
                 } else {
-                    var typeof6: Type.ValueType;
-                    typeof6 = Type.typeof(propsPrct5);
+                    var typeof6: Type.ValueType = Type.typeof(propsPrct5);
                     switch (typeof6) {
                         case TInt, TFloat:
                             propsPrct35 = cast(propsPrct5, Float);
@@ -584,23 +548,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct35 = cast(Std.parseInt("0x" + propsPrct36.substr(1, 999)), Int);
                                 }
                             } else {
-                                var propsPrct37: Array<Float>;
-                                propsPrct37 = cast cast propsPrct5;
+                                var propsPrct37: Array<Float> = cast cast propsPrct5;
                                 if (propsPrct37.length == 1) {
                                     if (!rangeDeterministic5 && !Cdb.NO_RANDOM) {
-                                        var propsPrct38: Float;
-                                        propsPrct38 = propsPrct37[0];
+                                        var propsPrct38: Float = propsPrct37[0];
                                         var value13: Float;
                                         if (rangeRng5 == null) {
                                             value13 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var seed9: Float;
-                                            seed9 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                            var seed9: Float = (rangeRng5.seed * 16807.0) % 2147483647.0;
                                             rangeRng5.seed = seed9;
                                             value13 = 0.9 + ((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var value14: Float;
-                                        value14 = propsPrct38 * value13;
+                                        var value14: Float = propsPrct38 * value13;
                                         var propsPrct: Float = (Type.typeof(propsPrct37[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
                                         propsPrct35 = propsPrct;
                                     } else {
@@ -611,15 +571,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         propsPrct35 = (propsPrct37[0] + propsPrct37[1]) * 0.5;
                                     } else {
                                         if (rangeRng5 == null) {
-                                            var propsPrct39: Float;
-                                            propsPrct39 = propsPrct37[0];
+                                            var propsPrct39: Float = propsPrct37[0];
                                             var rangeUpper5: Float = propsPrct37[1];
                                             propsPrct35 = propsPrct39 + Math.random() * (rangeUpper5 - propsPrct39);
                                         } else {
-                                            var propsPrct40: Float;
-                                            propsPrct40 = propsPrct37[0];
-                                            var seed10: Float;
-                                            seed10 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                            var propsPrct40: Float = propsPrct37[0];
+                                            var seed10: Float = (rangeRng5.seed * 16807.0) % 2147483647.0;
                                             rangeRng5.seed = seed10;
                                             propsPrct35 = propsPrct40 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct37[1] - propsPrct40);
                                         }
@@ -641,8 +598,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (propsPrct6 == null) {
                 propsPrct41 = 0.0;
             } else {
-                var typeof7: Type.ValueType;
-                typeof7 = Type.typeof(propsPrct6);
+                var typeof7: Type.ValueType = Type.typeof(propsPrct6);
                 switch (typeof7) {
                     case TInt, TFloat:
                         propsPrct41 = cast(propsPrct6, Float);
@@ -657,23 +613,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 propsPrct41 = cast(Std.parseInt("0x" + propsPrct42.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct43: Array<Float>;
-                            propsPrct43 = cast cast propsPrct6;
+                            var propsPrct43: Array<Float> = cast cast propsPrct6;
                             if (propsPrct43.length == 1) {
                                 if (!rangeDeterministic6 && !Cdb.NO_RANDOM) {
-                                    var propsPrct44: Float;
-                                    propsPrct44 = propsPrct43[0];
+                                    var propsPrct44: Float = propsPrct43[0];
                                     var value16: Float;
                                     if (rangeRng6 == null) {
                                         value16 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var seed11: Float;
-                                        seed11 = (rangeRng6.seed * 16807.0) % 2147483647.0;
+                                        var seed11: Float = (rangeRng6.seed * 16807.0) % 2147483647.0;
                                         rangeRng6.seed = seed11;
                                         value16 = 0.9 + ((Std.int(seed11) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value17: Float;
-                                    value17 = propsPrct44 * value16;
+                                    var value17: Float = propsPrct44 * value16;
                                     var propsPrct: Float = (Type.typeof(propsPrct43[0]) == Type.ValueType.TInt ? Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) : value17);
                                     propsPrct41 = propsPrct;
                                 } else {
@@ -684,15 +636,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct41 = (propsPrct43[0] + propsPrct43[1]) * 0.5;
                                 } else {
                                     if (rangeRng6 == null) {
-                                        var propsPrct45: Float;
-                                        propsPrct45 = propsPrct43[0];
+                                        var propsPrct45: Float = propsPrct43[0];
                                         var rangeUpper6: Float = propsPrct43[1];
                                         propsPrct41 = propsPrct45 + Math.random() * (rangeUpper6 - propsPrct45);
                                     } else {
-                                        var propsPrct46: Float;
-                                        propsPrct46 = propsPrct43[0];
-                                        var seed12: Float;
-                                        seed12 = (rangeRng6.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct46: Float = propsPrct43[0];
+                                        var seed12: Float = (rangeRng6.seed * 16807.0) % 2147483647.0;
                                         rangeRng6.seed = seed12;
                                         propsPrct41 = propsPrct46 + ((Std.int(seed12) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct43[1] - propsPrct46);
                                     }
@@ -713,8 +662,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (propsPrct7 == null) {
                 propsPrct47 = 0.0;
             } else {
-                var typeof8: Type.ValueType;
-                typeof8 = Type.typeof(propsPrct7);
+                var typeof8: Type.ValueType = Type.typeof(propsPrct7);
                 switch (typeof8) {
                     case TInt, TFloat:
                         propsPrct47 = cast(propsPrct7, Float);
@@ -729,23 +677,19 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 propsPrct47 = cast(Std.parseInt("0x" + propsPrct48.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct49: Array<Float>;
-                            propsPrct49 = cast cast propsPrct7;
+                            var propsPrct49: Array<Float> = cast cast propsPrct7;
                             if (propsPrct49.length == 1) {
                                 if (!rangeDeterministic7 && !Cdb.NO_RANDOM) {
-                                    var propsPrct50: Float;
-                                    propsPrct50 = propsPrct49[0];
+                                    var propsPrct50: Float = propsPrct49[0];
                                     var value19: Float;
                                     if (rangeRng7 == null) {
                                         value19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var seed13: Float;
-                                        seed13 = (rangeRng7.seed * 16807.0) % 2147483647.0;
+                                        var seed13: Float = (rangeRng7.seed * 16807.0) % 2147483647.0;
                                         rangeRng7.seed = seed13;
                                         value19 = 0.9 + ((Std.int(seed13) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value20: Float;
-                                    value20 = propsPrct50 * value19;
+                                    var value20: Float = propsPrct50 * value19;
                                     var propsPrct: Float = (Type.typeof(propsPrct49[0]) == Type.ValueType.TInt ? Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) : value20);
                                     propsPrct47 = propsPrct;
                                 } else {
@@ -756,15 +700,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     propsPrct47 = (propsPrct49[0] + propsPrct49[1]) * 0.5;
                                 } else {
                                     if (rangeRng7 == null) {
-                                        var propsPrct51: Float;
-                                        propsPrct51 = propsPrct49[0];
+                                        var propsPrct51: Float = propsPrct49[0];
                                         var rangeUpper7: Float = propsPrct49[1];
                                         propsPrct47 = propsPrct51 + Math.random() * (rangeUpper7 - propsPrct51);
                                     } else {
-                                        var propsPrct52: Float;
-                                        propsPrct52 = propsPrct49[0];
-                                        var seed14: Float;
-                                        seed14 = (rangeRng7.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct52: Float = propsPrct49[0];
+                                        var seed14: Float = (rangeRng7.seed * 16807.0) % 2147483647.0;
                                         rangeRng7.seed = seed14;
                                         propsPrct47 = propsPrct52 + ((Std.int(seed14) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct49[1] - propsPrct52);
                                     }
@@ -969,8 +910,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 }
             }
             if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
-                var inf: Data.Affix;
-                inf = Data.affix.byId.get("PoisonCloudOnHit");
+                var inf: Data.Affix = Data.affix.byId.get("PoisonCloudOnHit");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int): Void {
                     if (this.parent.sightCheckCase(x, y, false, null)) {
                         this.parent._level.addAreaAffectS(x, y, (0.7 + Math.random() * 0.5) * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, atk.sourceTier) * atk.dmgMultiplier, null);

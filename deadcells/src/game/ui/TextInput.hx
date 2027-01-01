@@ -229,27 +229,22 @@ class TextInput extends Process {
     }
 
     public override function update(): Void {
-        var isPressed: Bool;
-        var isPressed2: Bool;
         var controller2: tool.Controller.ControllerAccess;
-        var isPressed3: Bool;
-        var isPressed4: Bool;
         super.update();
         if (this.controller != null && !this.textInput.hasFocus()) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var __clAction1: Int = 14;
+            var isPressed2: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller3.parent;
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
                     var primary: Int = parent2.get_bindings().primary[__clAction1];
                     var isPressed5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
+                    var isPressed: Bool;
                     if (!isPressed5) {
                         var secondary: Int = parent2.get_bindings().secondary[__clAction1];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isPressed = false;
-                        } else {
-                            isPressed = hxd.Key.isPressed(secondary);
-                        }
+                        isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed = true;
                     }
@@ -270,18 +265,17 @@ class TextInput extends Process {
             } else {
                 controller2 = this.controller;
                 var __clAction2: Int = 16;
+                var isPressed4: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent3: tool.Controller = controller2.parent;
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
                         var primary2: Int = parent3.get_bindings().primary[__clAction2];
                         var isPressed6: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
+                        var isPressed3: Bool;
                         if (!isPressed6) {
                             var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                isPressed3 = false;
-                            } else {
-                                isPressed3 = hxd.Key.isPressed(secondary2);
-                            }
+                            isPressed3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                         } else {
                             isPressed3 = true;
                         }

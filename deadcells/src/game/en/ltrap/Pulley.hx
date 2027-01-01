@@ -80,10 +80,8 @@ class Pulley extends en.LevelTrap {
                 frameData = gearLeft.frameData;
                 gearLeft.rawTile.setPosition(frameData.x, frameData.y);
                 gearLeft.rawTile.setSize(frameData.wid, frameData.hei);
-                var realX2: Float;
-                realX2 = frameData.realX;
-                var realY2: Float;
-                realY2 = frameData.realY;
+                var realX2: Float = frameData.realX;
+                var realY2: Float = frameData.realY;
                 var realWid: Float;
                 realWid = frameData.realWid;
                 var realHei: Float;
@@ -101,10 +99,8 @@ class Pulley extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = gearLeft.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = gearLeft.rawTile.height;
+                var rawTileWidth: Float = gearLeft.rawTile.width;
+                var rawTileHeight: Float = gearLeft.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var piv3: SpritePivot = gearLeft.pivot;
                 if (!piv3.isUndefined && !piv3.usingFactor) {
@@ -518,8 +514,7 @@ class Pulley extends en.LevelTrap {
                         if (hitArea.relativeTo == null) {
                             value = hitArea.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = hitArea.relativeTo;
+                            var relativeTo2: Entity = hitArea.relativeTo;
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -528,8 +523,7 @@ class Pulley extends en.LevelTrap {
                             if (hitArea.relativeTo == null) {
                                 value2 = hitArea.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = hitArea.relativeTo;
+                                var relativeTo3: Entity = hitArea.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             flag2 = value2 < (hero2.cx + hero2.xr) * 24.0 + hero2.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -543,12 +537,10 @@ class Pulley extends en.LevelTrap {
                                 value3 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = hitArea.relativeTo;
+                                    var relativeTo4: Entity = hitArea.relativeTo;
                                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = hitArea.relativeTo;
+                                    var relativeTo5: Entity = hitArea.relativeTo;
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -562,12 +554,10 @@ class Pulley extends en.LevelTrap {
                                 value4 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = hitArea.relativeTo;
+                                    var relativeTo6: Entity = hitArea.relativeTo;
                                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = hitArea.relativeTo;
+                                    var relativeTo7: Entity = hitArea.relativeTo;
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -580,8 +570,7 @@ class Pulley extends en.LevelTrap {
                         if (hitArea.relativeTo == null) {
                             value5 = hitArea.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = hitArea.relativeTo;
+                            var relativeTo8: Entity = hitArea.relativeTo;
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -590,8 +579,7 @@ class Pulley extends en.LevelTrap {
                             if (hitArea.relativeTo == null) {
                                 value6 = hitArea.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = hitArea.relativeTo;
+                                var relativeTo9: Entity = hitArea.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             flag4 = value6 < (hero2.cx + hero2.xr) * 24.0 + hero2.radius + hitArea.widPx * 0.5;
@@ -605,12 +593,10 @@ class Pulley extends en.LevelTrap {
                                 value7 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = hitArea.relativeTo;
+                                    var relativeTo10: Entity = hitArea.relativeTo;
                                     value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = hitArea.relativeTo;
+                                    var relativeTo11: Entity = hitArea.relativeTo;
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -624,12 +610,10 @@ class Pulley extends en.LevelTrap {
                                 value8 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = hitArea.relativeTo;
+                                    var relativeTo12: Entity = hitArea.relativeTo;
                                     value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = hitArea.relativeTo;
+                                    var relativeTo13: Entity = hitArea.relativeTo;
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -644,8 +628,7 @@ class Pulley extends en.LevelTrap {
                         if (hitArea.relativeTo == null) {
                             value9 = hitArea.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = hitArea.relativeTo;
+                            var relativeTo14: Entity = hitArea.relativeTo;
                             value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                         }
                         var value10: Float;
@@ -653,27 +636,22 @@ class Pulley extends en.LevelTrap {
                             value10 = hitArea.y;
                         } else {
                             if (hitArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = hitArea.relativeTo;
+                                var relativeTo15: Entity = hitArea.relativeTo;
                                 value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = hitArea.relativeTo;
+                                var relativeTo16: Entity = hitArea.relativeTo;
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
                             }
                         }
-                        var heroX: Float;
-                        heroX = (hero2.cx + hero2.xr) * 24.0;
-                        var heroCenterY: Float;
-                        heroCenterY = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+                        var heroX: Float = (hero2.cx + hero2.xr) * 24.0;
+                        var heroCenterY: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
                         flag = (value9 - heroX) * (value9 - heroX) + (value10 - heroCenterY) * (value10 - heroCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + hero2.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + hero2.radius);
                     } else {
                         var value13: Float;
                         if (hitArea.relativeTo == null) {
                             value13 = hitArea.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = hitArea.relativeTo;
+                            var relativeTo17: Entity = hitArea.relativeTo;
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                         }
                         var flag7: Bool;
@@ -682,8 +660,7 @@ class Pulley extends en.LevelTrap {
                             if (hitArea.relativeTo == null) {
                                 value14 = hitArea.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = hitArea.relativeTo;
+                                var relativeTo18: Entity = hitArea.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             flag7 = (hero2.cx + hero2.xr) * 24.0 < value14 + hitArea.widPx * 0.5 + hero2.radius * 0.75;
@@ -697,12 +674,10 @@ class Pulley extends en.LevelTrap {
                                 value15 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = hitArea.relativeTo;
+                                    var relativeTo19: Entity = hitArea.relativeTo;
                                     value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = hitArea.relativeTo;
+                                    var relativeTo20: Entity = hitArea.relativeTo;
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -716,12 +691,10 @@ class Pulley extends en.LevelTrap {
                                 value16 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = hitArea.relativeTo;
+                                    var relativeTo21: Entity = hitArea.relativeTo;
                                     value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = hitArea.relativeTo;
+                                    var relativeTo22: Entity = hitArea.relativeTo;
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea.y;
                                 }
                             }
@@ -740,16 +713,14 @@ class Pulley extends en.LevelTrap {
             var flag9: Bool;
         if (flag && this.triggered == false && this.end == false) {
             var hero3: en.Hero = pr.Game.ME.hero;
-            var hasColl: Bool;
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = hero3;
+            var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
             } else {
                 hasColl = false;
@@ -757,23 +728,16 @@ class Pulley extends en.LevelTrap {
             if (hasColl) {
                 flag9 = (cast hero3 : Entity).sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || (cast hero3 : Entity).sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
-                var heroCx: Int;
-                heroCx = Std.int((hero3.cx + hero3.xr) * 24.0 / 24.0);
-                var heroCenterCy: Int;
-                heroCenterCy = Std.int(((hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5) / 24.0);
+                var heroCx: Int = Std.int((hero3.cx + hero3.xr) * 24.0 / 24.0);
+                var heroCenterCy: Int = Std.int(((hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5) / 24.0);
                 var cx: Int;
                 cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int;
-                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n6: Int;
-                    n6 = heroCx;
-                    var n7: Int;
-                    n7 = heroCenterCy;
-                    var n8: Int;
-                    n8 = cx;
-                    var n9: Int;
-                    n9 = centerCy;
+                    var n6: Int = heroCx;
+                    var n7: Int = heroCenterCy;
+                    var n8: Int = cx;
+                    var n9: Int = centerCy;
                     var levelMap2: LevelMap = (hero3._level == null ? null : hero3._level.map);
                     var levelMap3: LevelMap;
                     var flag6: Bool;
@@ -807,16 +771,13 @@ class Pulley extends en.LevelTrap {
                     var flag10: Bool;
                     if (!flag6) {
                         var levelMap4: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                        var rtLimit2: Int;
-                        rtLimit2 = cast(rtLimit, Int);
-                        var cellIdx: Int;
-                        cellIdx = heroCx + heroCenterCy * levelMap4.wid;
+                        var rtLimit2: Int = cast(rtLimit, Int);
+                        var cellIdx: Int = heroCx + heroCenterCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                            flag10 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -856,16 +817,14 @@ class Pulley extends en.LevelTrap {
                         var flag13: Bool;
                         if (!flag12) {
                             var levelMap7: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                            var rtLimit3: Int;
-                            rtLimit3 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = cx + centerCy * levelMap7.wid;
+                            var rtLimit3: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = cx + centerCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag13 = false;
                             } else {
-                                var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag13 = true; } else { flag13 = false; }
+                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                flag13 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag13 = true;
@@ -877,16 +836,11 @@ class Pulley extends en.LevelTrap {
                     if (flag11) {
                         flag9 = false;
                     } else {
-                        var diff: Int;
-                        diff = centerCy - heroCenterCy;
-                        var diff2: Int;
-                        diff2 = cx - heroCx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag14: Bool;
-                        flag14 = absDiff > absDiff2;
+                        var diff: Int = centerCy - heroCenterCy;
+                        var diff2: Int = cx - heroCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag14: Bool = absDiff > absDiff2;
                         if (flag14) {
                             n6 = heroCenterCy;
                             n7 = heroCx;
@@ -894,30 +848,22 @@ class Pulley extends en.LevelTrap {
                             n9 = cx;
                         }
                         if (n8 < n6) {
-                            var n16: Int;
-                            n16 = n6;
+                            var n16: Int = n6;
                             n6 = n8;
                             n8 = n16;
-                            var n17: Int;
-                            n17 = n7;
+                            var n17: Int = n7;
                             n7 = n9;
                             n9 = n17;
                         }
-                        var diff3: Int;
-                        diff3 = n8 - n6;
-                        var diff4: Int;
-                        diff4 = n9 - n7;
+                        var diff3: Int = n8 - n6;
+                        var diff4: Int = n9 - n7;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n22: Int;
-                        n22 = Math.floor(diff3 / 2.0);
-                        var n: Int;
-                        n = n7;
-                        var n23: Int;
-                        n23 = (n7 < n9 ? 1 : -1);
-                        var flag15: Bool;
-                        flag15 = true;
+                        var n22: Int = Math.floor(diff3 / 2.0);
+                        var n: Int = n7;
+                        var n23: Int = (n7 < n9 ? 1 : -1);
+                        var flag15: Bool = true;
                         if (flag14) {
                             var n24: Int;
                             for (i in n6...(n8 + 1)) {
@@ -954,18 +900,16 @@ class Pulley extends en.LevelTrap {
                                 var flag17: Bool;
                                 if (!flag16) {
                                     var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                    var rtLimit4: Int;
-                                    rtLimit4 = cast(rtLimit, Int);
+                                    var rtLimit4: Int = cast(rtLimit, Int);
                                     var wid4: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = n + i * levelMap10.wid;
+                                    var cellIdx: Int = n + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag17 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
-                                        var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag17 = true; } else { flag17 = false; }
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                        flag17 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag17 = true;
@@ -974,8 +918,7 @@ class Pulley extends en.LevelTrap {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n22 - absDiff4;
+                                var diff: Int = n22 - absDiff4;
                                 n22 = diff;
                                 if (diff < 0) {
                                     n += n23;
@@ -1018,18 +961,16 @@ class Pulley extends en.LevelTrap {
                                 var flag19: Bool;
                                 if (!flag18) {
                                     var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                    var rtLimit5: Int;
-                                    rtLimit5 = cast(rtLimit, Int);
+                                    var rtLimit5: Int = cast(rtLimit, Int);
                                     var wid7: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = i2 + n * levelMap13.wid;
+                                    var cellIdx: Int = i2 + n * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag19 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
-                                        var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag19 = true; } else { flag19 = false; }
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                        flag19 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag19 = true;
@@ -1038,8 +979,7 @@ class Pulley extends en.LevelTrap {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n22 - absDiff4;
+                                var diff: Int = n22 - absDiff4;
                                 n22 = diff;
                                 if (diff < 0) {
                                     n += n23;
@@ -1050,28 +990,19 @@ class Pulley extends en.LevelTrap {
                         flag9 = flag15;
                     }
                 } else {
-                    var n30: Int;
-                    n30 = heroCx;
-                    var n31: Int;
-                    n31 = heroCenterCy;
-                    var n32: Int;
-                    n32 = cx;
-                    var n33: Int;
-                    n33 = centerCy;
+                    var n30: Int = heroCx;
+                    var n31: Int = heroCenterCy;
+                    var n32: Int = cx;
+                    var n33: Int = centerCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? hero3.isPositionEmptyWithoutOneWay : hero3.isPositionEmpty);
                     if (!(isPositionEmptyWithoutOneWay(heroCx, heroCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                         flag9 = false;
                     } else {
-                        var diff: Int;
-                        diff = centerCy - heroCenterCy;
-                        var diff2: Int;
-                        diff2 = cx - heroCx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag20: Bool;
-                        flag20 = absDiff > absDiff2;
+                        var diff: Int = centerCy - heroCenterCy;
+                        var diff2: Int = cx - heroCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag20: Bool = absDiff > absDiff2;
                         if (flag20) {
                             n30 = heroCenterCy;
                             n31 = heroCx;
@@ -1079,30 +1010,22 @@ class Pulley extends en.LevelTrap {
                             n33 = cx;
                         }
                         if (n32 < n30) {
-                            var n38: Int;
-                            n38 = n30;
+                            var n38: Int = n30;
                             n30 = n32;
                             n32 = n38;
-                            var n39: Int;
-                            n39 = n31;
+                            var n39: Int = n31;
                             n31 = n33;
                             n33 = n39;
                         }
-                        var diff3: Int;
-                        diff3 = n32 - n30;
-                        var diff4: Int;
-                        diff4 = n33 - n31;
+                        var diff3: Int = n32 - n30;
+                        var diff4: Int = n33 - n31;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n44: Int;
-                        n44 = Math.floor(diff3 / 2.0);
-                        var n45: Int;
-                        n45 = n31;
-                        var n46: Int;
-                        n46 = (n31 < n33 ? 1 : -1);
-                        var flag21: Bool;
-                        flag21 = true;
+                        var n44: Int = Math.floor(diff3 / 2.0);
+                        var n45: Int = n31;
+                        var n46: Int = (n31 < n33 ? 1 : -1);
+                        var flag21: Bool = true;
                         if (flag20) {
                             var n47: Int;
                             for (i3 in n30...(n32 + 1)) {
@@ -1110,8 +1033,7 @@ class Pulley extends en.LevelTrap {
                                     flag21 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n44 - absDiff4;
+                                var diff: Int = n44 - absDiff4;
                                 n44 = diff;
                                 if (diff < 0) {
                                     n45 += n46;
@@ -1125,8 +1047,7 @@ class Pulley extends en.LevelTrap {
                                     flag21 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n44 - absDiff4;
+                                var diff: Int = n44 - absDiff4;
                                 n44 = diff;
                                 if (diff < 0) {
                                     n45 += n46;
@@ -1164,8 +1085,7 @@ class Pulley extends en.LevelTrap {
             }
             var ballDy: Float = this.ball.dy;
             if (0.0 < (ballDy < 0.0 ? -ballDy : ballDy) || !this.initChainRightSegments) {
-                var ballDy2: Float;
-                ballDy2 = this.ball.dy;
+                var ballDy2: Float = this.ball.dy;
                 if ((ballDy2 < 0.0 ? -ballDy2 : ballDy2) > 0.0) {
                     lastSegmentLenght = 0;
                 } else {
@@ -1184,8 +1104,7 @@ class Pulley extends en.LevelTrap {
             }
             var ballDy3: Float = this.ball.dy;
             if (0.0 < (ballDy3 < 0.0 ? -ballDy3 : ballDy3) || !this.initChainLeftSegments) {
-                var ballDy4: Float;
-                ballDy4 = this.ball.dy;
+                var ballDy4: Float = this.ball.dy;
                 if ((ballDy4 < 0.0 ? -ballDy4 : ballDy4) > 0.0) {
                     lastSegmentLenght = 0;
                 } else {
@@ -1208,28 +1127,20 @@ class Pulley extends en.LevelTrap {
             }
         } else {
             if (this.directionPlacement == 1) {
-                var ball2: en.SuspendedWeight;
-                ball2 = this.ball;
+                var ball2: en.SuspendedWeight = this.ball;
                 var value: Float;
                 if (this.directionPlacement == 1) {
-                    var gearRightX: Float;
-                    gearRightX = this.gearRight.x;
-                    var gearRight2: HSprite;
-                    gearRight2 = this.gearRight;
+                    var gearRightX: Float = this.gearRight.x;
+                    var gearRight2: HSprite = this.gearRight;
                     var iPoint: h2d.col.IPoint;
                     if (!gearRight2.destroyed && gearRight2.lib != null && gearRight2.groupName != null && gearRight2.frameData != null) {
-                        var frameData2: FrameData;
-                        frameData2 = gearRight2.frameData;
+                        var frameData2: FrameData = gearRight2.frameData;
                         gearRight2.rawTile.setPosition(frameData2.x, frameData2.y);
                         gearRight2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        var realX2: Float;
-                        realX2 = frameData2.realX;
-                        var realY2: Float;
-                        realY2 = frameData2.realY;
-                        var realWid2: Float;
-                        realWid2 = frameData2.realWid;
-                        var realHei2: Float;
-                        realHei2 = frameData2.realHei;
+                        var realX2: Float = frameData2.realX;
+                        var realY2: Float = frameData2.realY;
+                        var realWid2: Float = frameData2.realWid;
+                        var realHei2: Float = frameData2.realHei;
                         iPoint = new h2d.col.IPoint();
                         var checkedPivot = gearRight2.pivot;
                         if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
@@ -1243,10 +1154,8 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                     } else {
-                        var rawTileWidth: Float;
-                        rawTileWidth = gearRight2.rawTile.width;
-                        var rawTileHeight: Float;
-                        rawTileHeight = gearRight2.rawTile.height;
+                        var rawTileWidth: Float = gearRight2.rawTile.width;
+                        var rawTileHeight: Float = gearRight2.rawTile.height;
                         iPoint = new h2d.col.IPoint();
                         var checkedPivot3 = gearRight2.pivot;
                         if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
@@ -1264,24 +1173,17 @@ class Pulley extends en.LevelTrap {
                     gearRight2.rawTile.dy = iPoint.y;
                     value = gearRightX + gearRight2.rawTile.width / 2.0 - 4.0;
                 } else {
-                    var gearLeftX: Float;
-                    gearLeftX = this.gearLeft.x;
-                    var gearLeft2: HSprite;
-                    gearLeft2 = this.gearLeft;
+                    var gearLeftX: Float = this.gearLeft.x;
+                    var gearLeft2: HSprite = this.gearLeft;
                     var iPoint2: h2d.col.IPoint;
                     if (!gearLeft2.destroyed && gearLeft2.lib != null && gearLeft2.groupName != null && gearLeft2.frameData != null) {
-                        var frameData3: FrameData;
-                        frameData3 = gearLeft2.frameData;
+                        var frameData3: FrameData = gearLeft2.frameData;
                         gearLeft2.rawTile.setPosition(frameData3.x, frameData3.y);
                         gearLeft2.rawTile.setSize(frameData3.wid, frameData3.hei);
-                        var realX3: Float;
-                        realX3 = frameData3.realX;
-                        var realY3: Float;
-                        realY3 = frameData3.realY;
-                        var realWid3: Float;
-                        realWid3 = frameData3.realWid;
-                        var realHei3: Float;
-                        realHei3 = frameData3.realHei;
+                        var realX3: Float = frameData3.realX;
+                        var realY3: Float = frameData3.realY;
+                        var realWid3: Float = frameData3.realWid;
+                        var realHei3: Float = frameData3.realHei;
                         iPoint2 = new h2d.col.IPoint();
                         var checkedPivot5 = gearLeft2.pivot;
                         if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
@@ -1295,10 +1197,8 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                     } else {
-                        var rawTileWidth2: Float;
-                        rawTileWidth2 = gearLeft2.rawTile.width;
-                        var rawTileHeight2: Float;
-                        rawTileHeight2 = gearLeft2.rawTile.height;
+                        var rawTileWidth2: Float = gearLeft2.rawTile.width;
+                        var rawTileHeight2: Float = gearLeft2.rawTile.height;
                         iPoint2 = new h2d.col.IPoint();
                         var checkedPivot7 = gearLeft2.pivot;
                         if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
@@ -1316,32 +1216,23 @@ class Pulley extends en.LevelTrap {
                     gearLeft2.rawTile.dy = iPoint2.y;
                     value = gearLeftX - gearLeft2.rawTile.width / 2.0 + 4.0;
                 }
-                var x: Float;
-                x = value;
+                var x: Float = value;
                 ball2.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             } else {
-                var ball3: en.SuspendedWeight;
-                ball3 = this.ball;
+                var ball3: en.SuspendedWeight = this.ball;
                 var value3: Float;
                 if (this.directionPlacement == 1) {
-                    var gearRightX2: Float;
-                    gearRightX2 = this.gearRight.x;
-                    var gearRight3: HSprite;
-                    gearRight3 = this.gearRight;
+                    var gearRightX2: Float = this.gearRight.x;
+                    var gearRight3: HSprite = this.gearRight;
                     var iPoint3: h2d.col.IPoint;
                     if (!gearRight3.destroyed && gearRight3.lib != null && gearRight3.groupName != null && gearRight3.frameData != null) {
-                        var frameData4: FrameData;
-                        frameData4 = gearRight3.frameData;
+                        var frameData4: FrameData = gearRight3.frameData;
                         gearRight3.rawTile.setPosition(frameData4.x, frameData4.y);
                         gearRight3.rawTile.setSize(frameData4.wid, frameData4.hei);
-                        var realX4: Float;
-                        realX4 = frameData4.realX;
-                        var realY4: Float;
-                        realY4 = frameData4.realY;
-                        var realWid4: Float;
-                        realWid4 = frameData4.realWid;
-                        var realHei4: Float;
-                        realHei4 = frameData4.realHei;
+                        var realX4: Float = frameData4.realX;
+                        var realY4: Float = frameData4.realY;
+                        var realWid4: Float = frameData4.realWid;
+                        var realHei4: Float = frameData4.realHei;
                         iPoint3 = new h2d.col.IPoint();
                         var checkedPivot9 = gearRight3.pivot;
                         if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
@@ -1355,10 +1246,8 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                     } else {
-                        var rawTileWidth3: Float;
-                        rawTileWidth3 = gearRight3.rawTile.width;
-                        var rawTileHeight3: Float;
-                        rawTileHeight3 = gearRight3.rawTile.height;
+                        var rawTileWidth3: Float = gearRight3.rawTile.width;
+                        var rawTileHeight3: Float = gearRight3.rawTile.height;
                         iPoint3 = new h2d.col.IPoint();
                         var checkedPivot11 = gearRight3.pivot;
                         if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
@@ -1376,24 +1265,17 @@ class Pulley extends en.LevelTrap {
                     gearRight3.rawTile.dy = iPoint3.y;
                     value3 = gearRightX2 + gearRight3.rawTile.width / 2.0 - 4.0;
                 } else {
-                    var gearLeftX2: Float;
-                    gearLeftX2 = this.gearLeft.x;
-                    var gearLeft3: HSprite;
-                    gearLeft3 = this.gearLeft;
+                    var gearLeftX2: Float = this.gearLeft.x;
+                    var gearLeft3: HSprite = this.gearLeft;
                     var iPoint4: h2d.col.IPoint;
                     if (!gearLeft3.destroyed && gearLeft3.lib != null && gearLeft3.groupName != null && gearLeft3.frameData != null) {
-                        var frameData5: FrameData;
-                        frameData5 = gearLeft3.frameData;
+                        var frameData5: FrameData = gearLeft3.frameData;
                         gearLeft3.rawTile.setPosition(frameData5.x, frameData5.y);
                         gearLeft3.rawTile.setSize(frameData5.wid, frameData5.hei);
-                        var realX5: Float;
-                        realX5 = frameData5.realX;
-                        var realY5: Float;
-                        realY5 = frameData5.realY;
-                        var realWid5: Float;
-                        realWid5 = frameData5.realWid;
-                        var realHei5: Float;
-                        realHei5 = frameData5.realHei;
+                        var realX5: Float = frameData5.realX;
+                        var realY5: Float = frameData5.realY;
+                        var realWid5: Float = frameData5.realWid;
+                        var realHei5: Float = frameData5.realHei;
                         iPoint4 = new h2d.col.IPoint();
                         var checkedPivot13 = gearLeft3.pivot;
                         if (!checkedPivot13.isUndefined && !checkedPivot13.usingFactor) {
@@ -1407,10 +1289,8 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                     } else {
-                        var rawTileWidth4: Float;
-                        rawTileWidth4 = gearLeft3.rawTile.width;
-                        var rawTileHeight4: Float;
-                        rawTileHeight4 = gearLeft3.rawTile.height;
+                        var rawTileWidth4: Float = gearLeft3.rawTile.width;
+                        var rawTileHeight4: Float = gearLeft3.rawTile.height;
                         iPoint4 = new h2d.col.IPoint();
                         var checkedPivot15 = gearLeft3.pivot;
                         if (!checkedPivot15.isUndefined && !checkedPivot15.usingFactor) {
@@ -1428,8 +1308,7 @@ class Pulley extends en.LevelTrap {
                     gearLeft3.rawTile.dy = iPoint4.y;
                     value3 = gearLeftX2 - gearLeft3.rawTile.width / 2.0 + 4.0;
                 }
-                var x: Float;
-                x = value3;
+                var x: Float = value3;
                 ball3.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             }
         }
@@ -1490,61 +1369,48 @@ class Pulley extends en.LevelTrap {
             var gearRight2: HSprite = this.gearRight;
             gearRight2.rotation += this.aAcceleration;
             if (!this.endHeroPull && this.triggeredFromHero) {
-                var hero2: en.Hero;
-                hero2 = pr.Game.ME.hero;
+                var hero2: en.Hero = pr.Game.ME.hero;
                 hero2.dy -= this.aAcceleration / 5.0;
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var cd2: Cooldown;
-                cd2 = viewport.cd;
+                var cd2: Cooldown = viewport.cd;
                 cd2.setF("turbo", 1.5 * viewport.cd.baseFps, true, null);
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 cd3.setF("playUpFx", 0.2 * this.cd.baseFps, false);
                 if (pr.Game.ME.hero.cd != null) {
-                    var heroCd: tool.Cooldown;
-                    heroCd = pr.Game.ME.hero.cd;
+                    var heroCd: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd.setF("ladderLock", 0.2 * pr.Game.ME.hero.cd.baseFps, false);
-                    var heroCd2: tool.Cooldown;
-                    heroCd2 = pr.Game.ME.hero.cd;
+                    var heroCd2: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd2.setF("dirLocked", 0.2 * pr.Game.ME.hero.cd.baseFps, false);
-                    var heroCd3: tool.Cooldown;
-                    heroCd3 = pr.Game.ME.hero.cd;
+                    var heroCd3: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd3.setF("jumpLock", 0.2 * pr.Game.ME.hero.cd.baseFps, false);
                     pr.Game.ME.hero.setAffectS(5, 0.3);
                 }
-                var hero3: en.Hero;
-                hero3 = pr.Game.ME.hero;
+                var hero3: en.Hero = pr.Game.ME.hero;
                 pr.Game.ME.hero.setPosPixel(this.heroXOnRope, (hero3.cy + hero3.yr) * 24.0);
             }
             if (pr.Game.ME.hero.cy < this.cy && !this.endHeroPull && this.triggeredFromHero) {
                 pr.Game.ME.hero.removeAllAffects(4);
                 pr.Game.ME.hero.removeAllAffects(80);
-                var hero4: en.Hero;
-                hero4 = pr.Game.ME.hero;
-                var heroDy: Float;
-                heroDy = pr.Game.ME.hero.dy;
+                var hero4: en.Hero = pr.Game.ME.hero;
+                var heroDy: Float = pr.Game.ME.hero.dy;
                 hero4.dy = -1.3 + heroDy / 6.0;
                 pr.Game.ME.hero.collisionMode = CollisionMode.Normal;
                 this.spr.get_anim().stopWithStateAnims();
                 this.endHeroPull = true;
                 if (pr.Game.ME.hero.cd != null) {
-                    var heroCd4: tool.Cooldown;
-                    heroCd4 = pr.Game.ME.hero.cd;
+                    var heroCd4: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd4.unset("jumpLock");
-                    var heroCd5: tool.Cooldown;
-                    heroCd5 = pr.Game.ME.hero.cd;
+                    var heroCd5: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd5.unset("dirLocked");
                 }
             }
         } else {
             this.aAcceleration *= 0.975;
             if (this.aAcceleration > 0.01) {
-                var gearLeft3: HSprite;
-                gearLeft3 = this.gearLeft;
+                var gearLeft3: HSprite = this.gearLeft;
                 gearLeft3.rotation += this.aAcceleration;
-                var gearRight3: HSprite;
-                gearRight3 = this.gearRight;
+                var gearRight3: HSprite = this.gearRight;
                 gearRight3.rotation += this.aAcceleration;
             }
         }
@@ -1555,12 +1421,10 @@ class Pulley extends en.LevelTrap {
             var oldHeightChainRight: Float = this.heightChainRight;
             var oldHeightChainLeft: Float = this.heightChainLeft;
             if (this.directionPlacement == 1) {
-                var ball2: en.SuspendedWeight;
-                ball2 = this.ball;
+                var ball2: en.SuspendedWeight = this.ball;
                 this.heightChainRight = Math.min(this.maxLengthChain, (ball2.cy + ball2.yr) * 24.0 - ball2.hei * 0.5 - this.gearRight.y);
             } else {
-                var ball3: en.SuspendedWeight;
-                ball3 = this.ball;
+                var ball3: en.SuspendedWeight = this.ball;
                 this.heightChainLeft = Math.min(this.maxLengthChain, (ball3.cy + ball3.yr) * 24.0 - ball3.hei * 0.5 - this.gearLeft.y);
             }
             var diffChangeHeightRight: Float = this.heightChainRight - oldHeightChainRight;

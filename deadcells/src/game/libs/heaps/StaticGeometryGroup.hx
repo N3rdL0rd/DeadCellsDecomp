@@ -29,13 +29,11 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     public function exists(spriteName: String, frame: Int, useNoBloodIfExist: Bool = false): Bool {
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
-                var noBloodSpriteName: String;
-                noBloodSpriteName = "" + spriteName + "_noblood";
+                var noBloodSpriteName: String = "" + spriteName + "_noblood";
                 var zero: Int = 0;
                 var flag: Bool;
                 if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
-                    var group: LibGroup;
-                    group = spriteLib.groups.get(noBloodSpriteName);
+                    var group: LibGroup = spriteLib.groups.get(noBloodSpriteName);
                     flag = group.frames.length > 0 && group.frames[0] != null;
                 } else {
                     flag = false;
@@ -60,8 +58,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                 if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
                     flag = false;
                 } else {
-                    var group: LibGroup;
-                    group = spriteLib.groups.get(noBloodSpriteName);
+                    var group: LibGroup = spriteLib.groups.get(noBloodSpriteName);
                     flag = zero < group.frames.length && group.frames[zero] != null;
                 }
                 if (flag) {
@@ -79,15 +76,13 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     public function getTileRandom(spriteName: String, pivotX: Float = 0.0, pivotY: Float = 0.0, rndFunc: ((Int) -> Int), flipMode: Null<TileFlipMode> = TileFlipMode.None, useNoBloodIfExist: Bool = false): h2d.Tile {
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
-                var noBloodSpriteName: String;
-                noBloodSpriteName = "" + spriteName + "_noblood";
+                var noBloodSpriteName: String = "" + spriteName + "_noblood";
                 var zero: Int = 0;
                 var flag: Bool;
                 if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
                     flag = false;
                 } else {
-                    var group: LibGroup;
-                    group = spriteLib.groups.get(noBloodSpriteName);
+                    var group: LibGroup = spriteLib.groups.get(noBloodSpriteName);
                     flag = zero < group.frames.length && group.frames[zero] != null;
                 }
                 if (flag) {
@@ -132,8 +127,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     public function dispose(): Void {
         var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.objectsByTextureId.iterator();
         while (tileGroup.hasNext()) {
-            var tileGroup2: h2d.TileGroup;
-            tileGroup2 = tileGroup.next();
+            var tileGroup2: h2d.TileGroup = tileGroup.next();
             if (tileGroup2 != null && tileGroup2.parent != null) {
                 tileGroup2.parent.removeChild(tileGroup2);
             }

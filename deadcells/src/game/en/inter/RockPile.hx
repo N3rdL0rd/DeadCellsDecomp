@@ -31,10 +31,8 @@ class RockPile extends en.Interactive {
         this.blocks = ([] : Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>);
         var n: Int = 10;
         for (i in 0...n) {
-            var a: Float;
-            a = i / (n - 1) * 6.28 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var d: Float;
-            d = 3.0 + Math.random() * 10.0;
+            var a: Float = i / (n - 1) * 6.28 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+            var d: Float = 3.0 + Math.random() * 10.0;
             var slib: SpriteLib;
             slib = this._level.slib;
             var rtSpriteRandom: ((Int) -> Int) = null;
@@ -45,17 +43,13 @@ class RockPile extends en.Interactive {
             }
             e = slib.h_get("gravatsParticle", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length), rtSpriteParent);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
-            var value: Float;
-            value = Math.random() * 0.3;
-            var randSign: Float;
-            randSign = Std.random(2) * 2 - 1;
+            var value: Float = Math.random() * 0.3;
+            var randSign: Float = Std.random(2) * 2 - 1;
             e.rotation = value * randSign;
-            var scaleX: Float;
-            scaleX = 0.9 + Math.random() * 0.20000000000000007;
+            var scaleX: Float = 0.9 + Math.random() * 0.20000000000000007;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
+            var ePivot2: SpritePivot = e.pivot;
             ePivot2.centerFactorX = 0.5;
             ePivot2.centerFactorY = 0.5;
             ePivot2.usingFactor = true;
@@ -65,10 +59,8 @@ class RockPile extends en.Interactive {
                 e.y = this.hole.y;
                                 e.set(null, "gravatsRock");
             } else {
-                var x2: Float;
-                x2 = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
-                var y2: Float;
-                y2 = this.hole.y + Math.sin(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                var x2: Float = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                var y2: Float = this.hole.y + Math.sin(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 e.x = x2;
                 e.y = y2;
             }
@@ -79,8 +71,7 @@ class RockPile extends en.Interactive {
     public override function dispose(): Void {
         super.dispose();
         for (e in this.blocks) {
-            var eE: HSprite;
-            eE = e.e;
+            var eE: HSprite = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
             }
@@ -109,35 +100,25 @@ class RockPile extends en.Interactive {
     } else {
         counter = 0;
     }
-    var visible: Bool;
-    if (counter == 1) {
-        visible = (this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true;
-    } else {
-        visible = false;
-    }
+    var visible: Bool = counter == 1
+        && ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true);
     this.visible = visible;
     super.postUpdate();
     var spr2: HSprite = this.spr;
     spr2.x -= 10.0;
     var i: Int = 0;
     for (e in this.blocks) {
-        var eE: HSprite;
-        eE = e.e;
+        var eE: HSprite = e.e;
         eE.x = e.x;
-        var eE2: HSprite;
-        eE2 = e.e;
+        var eE2: HSprite = e.e;
         eE2.y = e.y;
         e.e.set_visible(this.visible);
         if (this.cd.has("pileShake")) {
-            var eE3: HSprite;
-            eE3 = e.e;
-            var offsetX: Float;
-            offsetX = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
+            var eE3: HSprite = e.e;
+            var offsetX: Float = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
             eE3.x = offsetX;
-            var eE4: HSprite;
-            eE4 = e.e;
-            var value2: Float;
-            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
+            var eE4: HSprite = e.e;
+            var value2: Float = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");
             eE4.y = value2;
         }
         i++;
@@ -156,10 +137,8 @@ class RockPile extends en.Interactive {
                 continue;
             }
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var cellX: Int;
-            cellX = Std.int(e.x / 24.0);
-            var cy: Int;
-            cy = Std.int((e.y + 2.0) / 24.0);
+            var cellX: Int = Std.int(e.x / 24.0);
+            var cy: Int = Std.int((e.y + 2.0) / 24.0);
             if (!(levelMap.hasColl(cellX, cy))) {
                 e.onGround = false;
             }

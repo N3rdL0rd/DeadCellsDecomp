@@ -251,8 +251,7 @@ class BaseSignal {
         } else {
             var j: Int = 0;
             while (j < this.callbacks.length) {
-                var callback2: SignalListener;
-                callback2 = this.callbacks[j];
+                var callback2: SignalListener = this.callbacks[j];
                 if (callback2.callback == callback) {
                     this.callbacks.splice(j, 1);
                 } else {

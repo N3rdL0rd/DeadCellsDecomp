@@ -55,10 +55,8 @@ class BecomeBoss extends tool.TwitchVote {
         var all: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
         while (k.hasNext()) {
-            var k2: String;
-            k2 = k.next();
-            var current: en.tpet.CaptainChicken;
-            current = en.tpet.CaptainChicken.getCurrent();
+            var k2: String = k.next();
+            var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
             if (current != null && current.userNick == k2) {
                 continue;
             }

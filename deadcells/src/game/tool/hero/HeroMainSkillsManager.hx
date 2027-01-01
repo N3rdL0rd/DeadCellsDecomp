@@ -229,8 +229,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
     public function startDoubleJumpTutorial(): Void {
         for (skill in this.skills) {
             if (Std.is(skill, tool.mainSkills.AirJump)) {
-                var jmpSkill: tool.mainSkills.AirJump;
-                jmpSkill = (cast skill : tool.mainSkills.AirJump);
+                var jmpSkill: tool.mainSkills.AirJump = (cast skill : tool.mainSkills.AirJump);
                 jmpSkill.startDoubleJumpTutorial();
                 return;
             }
@@ -242,8 +241,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
             if (!Std.is(skill, tool.mainSkills.Heal)) {
                 continue;
             }
-            var healSkill: tool.mainSkills.Heal;
-            healSkill = (cast skill : tool.mainSkills.Heal);
+            var healSkill: tool.mainSkills.Heal = (cast skill : tool.mainSkills.Heal);
             healSkill.updateHealingTimers();
         }
     }

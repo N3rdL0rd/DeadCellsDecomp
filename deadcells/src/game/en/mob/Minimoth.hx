@@ -140,9 +140,7 @@ class Minimoth extends en.Mob {
         var e: tool.Team.TeamIterator;
         var eX: Float;
         var eCenterY: Float;
-        var flag: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var flag2: Bool;
         this._level.fx.behemothAttack(x2, y, 0.3);
         if (this._team == null) {
             e = null;
@@ -154,10 +152,10 @@ class Minimoth extends en.Mob {
             var e: Entity = e.next();
             eX = (e.cx + e.xr) * 24.0;
             eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var flag2: Bool;
             if ((eX - x2) * (eX - x2) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                flag = e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
-                flag2 = !flag;
+                flag2 = !e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
             } else {
                 flag2 = false;
             }
@@ -179,7 +177,6 @@ class Minimoth extends en.Mob {
         var belowOtherCy: Int;
         var levelMap2: LevelMap;
         var cy3: Int;
-        var hasColl: Bool;
         var this3: en.mob.Minimoth;
         var wave2: tool.skill.OldMobSkill;
         var waveDelayer: Delayer;
@@ -196,7 +193,6 @@ class Minimoth extends en.Mob {
         var belowOtherCy2: Int;
         var levelMap4: LevelMap;
         var cy6: Int;
-        var hasColl2: Bool;
         var this5: en.mob.Minimoth;
         var wave3: tool.skill.OldMobSkill;
         var waveDelayer2: Delayer;
@@ -220,6 +216,7 @@ class Minimoth extends en.Mob {
             }
             this2 = this;
             belowOtherCy = this2.cy + 1;
+            var hasColl: Bool;
             if (levelMap.hasColl(cx, belowOtherCy)) {
                 if (this._level == null) {
                     levelMap2 = null;
@@ -252,6 +249,7 @@ class Minimoth extends en.Mob {
             }
             this4 = this;
             belowOtherCy2 = this4.cy + 1;
+            var hasColl2: Bool;
             if (levelMap3.hasColl(cx, belowOtherCy2)) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -324,19 +322,9 @@ class Minimoth extends en.Mob {
             var noColl: Bool;
             if (super.get_pf() != null) {
                 var pf: Platform = super.get_pf();
-                if (this.dir == -1) {
-                    if (!(pf.lMap.hasColl((pf.left - 1), pf.walkY))) {
-                        noColl = !(pf.lMap.hasColl((pf.left - 1), (pf.walkY + 1)));
-                    } else {
-                        noColl = false;
-                    }
-                } else {
-                    if (!(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), pf.walkY))) {
-                        noColl = !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), (pf.walkY + 1)));
-                    } else {
-                        noColl = false;
-                    }
-                }
+                noColl = this.dir == -1 ? !(pf.lMap.hasColl((pf.left - 1), pf.walkY))
+                    && !(pf.lMap.hasColl((pf.left - 1), (pf.walkY + 1))) : !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), pf.walkY))
+                    && !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), (pf.walkY + 1)));
             } else {
                 noColl = false;
             }

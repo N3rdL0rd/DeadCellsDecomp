@@ -45,9 +45,8 @@ class Hammer extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -102,6 +101,7 @@ class Hammer extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -117,8 +117,8 @@ class Hammer extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -186,9 +186,8 @@ class Hammer extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -243,6 +242,7 @@ class Hammer extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -327,7 +327,6 @@ class Hammer extends en.Mob {
         var e: tool.Team.TeamIterator;
         var dist: Float;
         var distSq: Float;
-        var flag: Bool;
         var power3: Float;
         var value8: Float;
         var value9: Float;
@@ -346,6 +345,7 @@ class Hammer extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var flag: Bool;
             if (e.canBeHitBy(g)) {
                 if (e == null) {
                     dist = 99999.0;
@@ -533,19 +533,17 @@ class Hammer extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
         }
-        var hasColl: Bool;
         if ((cast 15) >= dist) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap;
                 if (this._level == null) {
@@ -553,10 +551,8 @@ class Hammer extends en.Mob {
                 } else {
                     levelMap = this._level.map;
                 }
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 hasColl = levelMap.hasColl(eCx, eCy);
             } else {
                 hasColl = false;
@@ -619,16 +615,13 @@ class Hammer extends en.Mob {
                 } else {
                     levelMap4 = (this : Entity)._level.map;
                 }
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag3 = true;
@@ -678,16 +671,13 @@ class Hammer extends en.Mob {
                     } else {
                         levelMap7 = (this : Entity)._level.map;
                     }
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -711,12 +701,10 @@ class Hammer extends en.Mob {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -774,17 +762,14 @@ class Hammer extends en.Mob {
                         } else {
                             levelMap10 = entity._level.map;
                         }
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -793,8 +778,7 @@ class Hammer extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -847,17 +831,14 @@ class Hammer extends en.Mob {
                         } else {
                             levelMap13 = entity._level.map;
                         }
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -866,8 +847,7 @@ class Hammer extends en.Mob {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -926,8 +906,7 @@ class Hammer extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -940,8 +919,7 @@ class Hammer extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -977,21 +955,18 @@ class Hammer extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
             }
             if (!(10.0 >= dist)) {
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
-                var hasColl: Bool;
+                var aTarget2: Entity = this.aTarget;
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = this;
+                var hasColl: Bool;
                 if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap;
                     if (this._level == null) {
@@ -999,10 +974,8 @@ class Hammer extends en.Mob {
                     } else {
                         levelMap = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = aTarget2.cx;
-                    var cy2: Int;
-                    cy2 = aTarget2.cy;
+                    var cx2: Int = aTarget2.cx;
+                    var cy2: Int = aTarget2.cy;
                     hasColl = levelMap.hasColl(cx2, cy2);
                 } else {
                     hasColl = false;
@@ -1012,21 +985,14 @@ class Hammer extends en.Mob {
                 } else {
                     var cx: Int;
                     cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var centerCy: Int;
-                    centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var aTargetCx: Int;
-                    aTargetCx = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
-                    var aTargetCenterCy: Int;
-                    aTargetCenterCy = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var aTargetCx: Int = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
+                    var aTargetCenterCy: Int = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
-                        var n5: Int;
-                        n5 = cx;
-                        var n6: Int;
-                        n6 = centerCy;
-                        var n7: Int;
-                        n7 = aTargetCx;
-                        var n8: Int;
-                        n8 = aTargetCenterCy;
+                        var n5: Int = cx;
+                        var n6: Int = centerCy;
+                        var n7: Int = aTargetCx;
+                        var n8: Int = aTargetCenterCy;
                         var levelMap2: LevelMap;
                         if ((this : Entity)._level == null) {
                             levelMap2 = null;
@@ -1070,16 +1036,13 @@ class Hammer extends en.Mob {
                             } else {
                                 levelMap4 = (this : Entity)._level.map;
                             }
-                            var rtLimit2: Int;
-                            rtLimit2 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = cx + centerCy * levelMap4.wid;
+                            var rtLimit2: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = cx + centerCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag3 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag3 = true; } else { flag3 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag3 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag3 = true;
@@ -1129,16 +1092,14 @@ class Hammer extends en.Mob {
                                 } else {
                                     levelMap7 = (this : Entity)._level.map;
                                 }
-                                var rtLimit3: Int;
-                                rtLimit3 = cast(rtLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = aTargetCx + aTargetCenterCy * levelMap7.wid;
+                                var rtLimit3: Int = cast(rtLimit, Int);
+                                var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag6 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag6 = true; } else { flag6 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag6 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag6 = true;
@@ -1150,16 +1111,11 @@ class Hammer extends en.Mob {
                         if (flag4) {
                             flag = false;
                         } else {
-                            var diff: Int;
-                            diff = aTargetCenterCy - centerCy;
-                            var diff2: Int;
-                            diff2 = aTargetCx - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag7: Bool;
-                            flag7 = absDiff > absDiff2;
+                            var diff: Int = aTargetCenterCy - centerCy;
+                            var diff2: Int = aTargetCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag7: Bool = absDiff > absDiff2;
                             if (flag7) {
                                 n5 = centerCy;
                                 n6 = cx;
@@ -1167,30 +1123,22 @@ class Hammer extends en.Mob {
                                 n8 = aTargetCx;
                             }
                             if (n7 < n5) {
-                                var n15: Int;
-                                n15 = n5;
+                                var n15: Int = n5;
                                 n5 = n7;
                                 n7 = n15;
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
                             }
-                            var diff3: Int;
-                            diff3 = n7 - n5;
-                            var diff4: Int;
-                            diff4 = n8 - n6;
+                            var diff3: Int = n7 - n5;
+                            var diff4: Int = n8 - n6;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n21: Int;
-                            n21 = Math.floor(diff3 / 2.0);
-                            var n22: Int;
-                            n22 = n6;
-                            var n23: Int;
-                            n23 = (n6 < n8 ? 1 : -1);
-                            var flag8: Bool;
-                            flag8 = true;
+                            var n21: Int = Math.floor(diff3 / 2.0);
+                            var n22: Int = n6;
+                            var n23: Int = (n6 < n8 ? 1 : -1);
+                            var flag8: Bool = true;
                             if (flag7) {
                                 var n24: Int;
                                 for (i in n5...(n7 + 1)) {
@@ -1237,17 +1185,15 @@ class Hammer extends en.Mob {
                                         } else {
                                             levelMap10 = rtOwner._level.map;
                                         }
-                                        var rtLimit4: Int;
-                                        rtLimit4 = cast(rtLimit, Int);
+                                        var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n22 + i * levelMap10.wid;
+                                        var cellIdx: Int = n22 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag10 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag10 = true; } else { flag10 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag10 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag10 = true;
@@ -1308,17 +1254,15 @@ class Hammer extends en.Mob {
                                         } else {
                                             levelMap13 = rtOwner._level.map;
                                         }
-                                        var rtLimit5: Int;
-                                        rtLimit5 = cast(rtLimit, Int);
+                                        var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n22 * levelMap13.wid;
+                                        var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag12 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag12 = true; } else { flag12 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag12 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -1337,14 +1281,10 @@ class Hammer extends en.Mob {
                             flag = flag8;
                         }
                     } else {
-                        var n28: Int;
-                        n28 = cx;
-                        var n29: Int;
-                        n29 = centerCy;
-                        var n30: Int;
-                        n30 = aTargetCx;
-                        var n31: Int;
-                        n31 = aTargetCenterCy;
+                        var n28: Int = cx;
+                        var n29: Int = centerCy;
+                        var n30: Int = aTargetCx;
+                        var n31: Int = aTargetCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                         if (rtFlag) {
                             isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
@@ -1354,16 +1294,11 @@ class Hammer extends en.Mob {
                         if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(aTargetCx, aTargetCenterCy))) {
                             flag = false;
                         } else {
-                            var diff: Int;
-                            diff = aTargetCenterCy - centerCy;
-                            var diff2: Int;
-                            diff2 = aTargetCx - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag13: Bool;
-                            flag13 = absDiff > absDiff2;
+                            var diff: Int = aTargetCenterCy - centerCy;
+                            var diff2: Int = aTargetCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag13: Bool = absDiff > absDiff2;
                             if (flag13) {
                                 n28 = centerCy;
                                 n29 = cx;
@@ -1371,30 +1306,22 @@ class Hammer extends en.Mob {
                                 n31 = aTargetCx;
                             }
                             if (n30 < n28) {
-                                var n36: Int;
-                                n36 = n28;
+                                var n36: Int = n28;
                                 n28 = n30;
                                 n30 = n36;
-                                var n37: Int;
-                                n37 = n29;
+                                var n37: Int = n29;
                                 n29 = n31;
                                 n31 = n37;
                             }
-                            var diff3: Int;
-                            diff3 = n30 - n28;
-                            var diff4: Int;
-                            diff4 = n31 - n29;
+                            var diff3: Int = n30 - n28;
+                            var diff4: Int = n31 - n29;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n42: Int;
-                            n42 = Math.floor(diff3 / 2.0);
-                            var n43: Int;
-                            n43 = n29;
-                            var n44: Int;
-                            n44 = (n29 < n31 ? 1 : -1);
-                            var flag14: Bool;
-                            flag14 = true;
+                            var n42: Int = Math.floor(diff3 / 2.0);
+                            var n43: Int = n29;
+                            var n44: Int = (n29 < n31 ? 1 : -1);
+                            var flag14: Bool = true;
                             if (flag13) {
                                 var n45: Int;
                                 for (i3 in n28...(n30 + 1)) {
@@ -1450,10 +1377,8 @@ class Hammer extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -1461,8 +1386,7 @@ class Hammer extends en.Mob {
             if (dist <= 6.0) {
                 super.lookAtDelayed(this.aTarget);
                 this.move.stop();
-                var aTarget7: Entity;
-                aTarget7 = this.aTarget;
+                var aTarget7: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget7 == null) {
                     dist = 99999.0;
@@ -1472,20 +1396,16 @@ class Hammer extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 var flag15: Bool;
                 if (dist <= 9.0) {
-                    var aTarget8: Entity;
-                    aTarget8 = this.aTarget;
-                    var dir3: Int;
-                    dir3 = this.dir;
+                    var aTarget8: Entity = this.aTarget;
+                    var dir3: Int = this.dir;
                     var dir4: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
                     flag15 = dir3 == dir4;
                 } else {
@@ -1493,24 +1413,20 @@ class Hammer extends en.Mob {
                 }
                 var tooFar: Bool;
                 if (flag15) {
-                    var negDir: Int;
-                    negDir = -this.dir;
+                    var negDir: Int = -this.dir;
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
+                        var cellX: Float = this.cx + this.xr;
                         var left: Int;
                         if (negDir == -1) {
                             left = super.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = super.get_pf();
+                            var pf2: Platform = super.get_pf();
                             left = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = cellX - left;
+                        var diff: Float = cellX - left;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     tooFar = absDiff >= 2.0;
@@ -1528,36 +1444,29 @@ class Hammer extends en.Mob {
             if ((dx < 0.0 ? -dx : dx) <= 4.0) {
                 this.move.stop();
             } else {
-                var aTarget9: Entity;
-                aTarget9 = this.aTarget;
+                var aTarget9: Entity = this.aTarget;
                 var dir5: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left2: Int;
                     if (dir5 == -1) {
                         left2 = super.get_pf().left;
                     } else {
-                        var pf3: Platform;
-                        pf3 = super.get_pf();
+                        var pf3: Platform = super.get_pf();
                         left2 = pf3.left + pf3.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = cellX - left2;
+                    var diff: Float = cellX - left2;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (absDiff <= 1.0) {
                     super.lookAtDelayed(this.aTarget);
                 } else {
-                    var move3: tool.AutoMove;
-                    move3 = this.move;
-                    var pf4: Platform;
-                    pf4 = super.get_pf();
-                    var aTarget10: Entity;
-                    aTarget10 = this.aTarget;
+                    var move3: tool.AutoMove = this.move;
+                    var pf4: Platform = super.get_pf();
+                    var aTarget10: Entity = this.aTarget;
                     move3.goto(((aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                 }
             }

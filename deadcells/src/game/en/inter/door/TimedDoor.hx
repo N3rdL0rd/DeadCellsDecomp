@@ -36,24 +36,8 @@ class TimedDoor extends en.inter.Door {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
@@ -61,8 +45,7 @@ class TimedDoor extends en.inter.Door {
             if (super.get_pf() == null) {
                 value = 0.0;
             } else {
-                var value2: Float;
-                value2 = this.cx + this.xr - super.get_pf().left;
+                var value2: Float = this.cx + this.xr - super.get_pf().left;
                 value = (value2 < 0.0 ? -value2 : value2);
             }
             var perma: Null<Bool> = true;
@@ -116,10 +99,8 @@ class TimedDoor extends en.inter.Door {
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
-                    var byCd: tool.Cooldown;
-                    byCd = by.cd;
-                    var byCd2: tool.Cooldown;
-                    byCd2 = by.cd;
+                    var byCd: tool.Cooldown = by.cd;
+                    var byCd2: tool.Cooldown = by.cd;
                     var frames: Float = by.cd.getF("keepSaying");
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
@@ -199,8 +180,7 @@ class TimedDoor extends en.inter.Door {
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
                 if (!this.cd.hasSetS("close", 99999.0, false)) {
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
+                    var tw2: Tweenie = this.tw;
 
                     tw2.createMs(this.fxOpenFactor, 0.1>0.0, TType.TLinear, 200);
                     this._level.fx.timedDoorCondemned(this);
@@ -232,10 +212,8 @@ class TimedDoor extends en.inter.Door {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (e.cx + e.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -244,14 +222,11 @@ class TimedDoor extends en.inter.Door {
                     this._level.fx.timedDoorReached(this);
                     this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_speed, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
                     cd4.setF("autoOpen", 0.8 * this.cd.baseFps, false);
-                    var cd5: tool.Cooldown;
-                    cd5 = this.cd;
+                    var cd5: tool.Cooldown = this.cd;
                     cd5.setF("announce", 1.2 * this.cd.baseFps, false);
-                    var cd6: tool.Cooldown;
-                    cd6 = this.cd;
+                    var cd6: tool.Cooldown = this.cd;
                     cd6.setF("done", 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                         new tool.vote.Praise(Lang.t._("Porte minutée ouverte !"));

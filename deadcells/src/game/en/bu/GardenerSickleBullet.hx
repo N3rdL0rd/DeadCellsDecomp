@@ -118,8 +118,7 @@ class GardenerSickleBullet extends en.Bullet {
             nativeArray[0] = cast { inner: inner, outer: outer };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             for (retina in this.retinas) {
-                var glowShader: GlowKey;
-                glowShader = (cast retina.getShader(GlowKey) : GlowKey);
+                var glowShader: GlowKey = (cast retina.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
                     (cast retina.addShader(glowShader) : GlowKey);
@@ -350,26 +349,18 @@ class GardenerSickleBullet extends en.Bullet {
             if (this.parent.affects[3].length > 0) {
                 return;
             }
-            var parent6: Entity;
-            parent6 = this.parent;
-            var dx: Float;
-            dx = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
-            var parent2: Entity;
-            parent2 = this.parent;
-            var centerY: Float;
-            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+            var parent6: Entity = this.parent;
+            var dx: Float = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
+            var parent2: Entity = this.parent;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
             if (Math.sqrt(dx * dx + centerY * centerY) < this.parent.radius + this.pickupWidth) {
                 this._level.fx.shieldParryStart(this.parent, this.getAppropriateGlowColor(), (this.dx > 0.0 ? -1 : 1));
                 var lAudio: LevelAudio;
                 lAudio = this._level.lAudio;
-                var loadCache: hxd.res.Sound;
-                loadCache = hxd.Res.sfx.active.active_sickle_grab;
-                var parent8: Entity;
-                parent8 = this.parent;
-                var parent3: Entity;
-                parent3 = this.parent;
-                var parent4: Entity;
-                parent4 = this.parent;
+                var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_sickle_grab;
+                var parent8: Entity = this.parent;
+                var parent3: Entity = this.parent;
+                var parent4: Entity = this.parent;
                 lAudio.playEventAt(loadCache, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
                 super.destroy();
             }

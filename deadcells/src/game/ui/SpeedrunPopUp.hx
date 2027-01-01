@@ -219,8 +219,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW1: Float;
-        lineW1 = customStageWidth * 0.23;
+        var lineW1: Float = customStageWidth * 0.23;
         var fl_leveltext: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW1), Lang.t._("U34_SPEEDRUN_LEVEL"), h2d.Flow.FlowAlign.Left, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -228,8 +227,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW2: Float;
-        lineW2 = customStageWidth * 0.11;
+        var lineW2: Float = customStageWidth * 0.11;
         var fl_bestLevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW2), Lang.t._("U34_SPEEDRUN_BLVLT"), h2d.Flow.FlowAlign.Middle, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -237,8 +235,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW3: Float;
-        lineW3 = customStageWidth * 0.11;
+        var lineW3: Float = customStageWidth * 0.11;
         var fl_LevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW3), Lang.t._("U34_SPEEDRUN_LVLT"), h2d.Flow.FlowAlign.Middle, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -246,8 +243,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW4: Float;
-        lineW4 = customStageWidth * 0.11;
+        var lineW4: Float = customStageWidth * 0.11;
         var fl_textDelta: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW4), Lang.t._("U34_SPEEDRUN_DT"), h2d.Flow.FlowAlign.Middle, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -255,8 +251,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW5: Float;
-        lineW5 = customStageWidth * 0.12;
+        var lineW5: Float = customStageWidth * 0.12;
         var fl_timeBestText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW5), Lang.t._("U34_SPEEDRUN_BTIME"), h2d.Flow.FlowAlign.Middle, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -264,8 +259,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW6: Float;
-        lineW6 = customStageWidth * 0.12;
+        var lineW6: Float = customStageWidth * 0.12;
         var fl_timeText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW6), Lang.t._("U34_SPEEDRUN_TIME"), h2d.Flow.FlowAlign.Right, null);
         fl_title.reflow();
         fl_score.reflow();
@@ -285,8 +279,7 @@ class SpeedrunPopUp extends Process {
             var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var n: Int = Std.int((customStageWidth2) * (this.lineWidth * 1.02));
             var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var maskHei: Float;
-            maskHei = customStageHeight * 0.58;
+            var maskHei: Float = customStageHeight * 0.58;
             this.mask = new h2d.Mask(n, Std.int(maskHei), null);
             fl_scoreLinesContainer.addChild(this.mask);
             var interactive: h2d.Interactive = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
@@ -298,19 +291,15 @@ class SpeedrunPopUp extends Process {
                 if (t.t > 0.0) {
                     var fl_scoreLines: h2d.Flow;
                     fl_scoreLines = this.fl_scoreLines;
-                    var tId: String;
-                    tId = t.id;
-                    var tT: Float;
-                    tT = t.t;
+                    var tId: String = t.id;
+                    var tT: Float = t.t;
                     var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                     var parentFlow: Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine;
-                    var lineHei: Float;
-                    lineHei = customStageHeight2 * 0.075;
+                    var lineHei: Float = customStageHeight2 * 0.075;
                     parentFlow = new Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine(fl_scoreLines, this, tId, idx, tT, Std.int(lineHei));
                     this.lines.push(parentFlow);
                     var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                    var maxWidth: Null<Int>;
-                    maxWidth = parentFlow.set_maxWidth(Std.int(customStageWidth3 * this.lineWidth));
+                    var maxWidth: Null<Int> = parentFlow.set_maxWidth(Std.int(customStageWidth3 * this.lineWidth));
                     parentFlow.set_minWidth(maxWidth);
                     idx++;
                 }
@@ -357,8 +346,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW7: Float;
-        lineW7 = customStageWidth * 0.23;
+        var lineW7: Float = customStageWidth * 0.23;
         fl_leveltext = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW7), Lang.t._("U34_SPEEDRUN_TOTAL"), h2d.Flow.FlowAlign.Left, 1.15);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -366,8 +354,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW8: Float;
-        lineW8 = customStageWidth * 0.11;
+        var lineW8: Float = customStageWidth * 0.11;
         fl_bestLevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW8), Lang.sprTime(pr.Game.ME.user.userStats.speedrunData.getRunSumOfBest(), true, false), h2d.Flow.FlowAlign.Middle, 1.15);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -375,8 +362,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW9: Float;
-        lineW9 = customStageWidth * 0.11;
+        var lineW9: Float = customStageWidth * 0.11;
         fl_LevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW9), " ", h2d.Flow.FlowAlign.Middle, null);
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
@@ -384,8 +370,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW10: Float;
-        lineW10 = customStageWidth * 0.11;
+        var lineW10: Float = customStageWidth * 0.11;
         fl_textDelta = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW10), " ", h2d.Flow.FlowAlign.Middle, null);
         var time: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getBestRunTime(pr.Game.ME.user.br_numActivated());
         customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -402,8 +387,7 @@ class SpeedrunPopUp extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var lineW11: Float;
-        lineW11 = customStageWidth * 0.12;
+        var lineW11: Float = customStageWidth * 0.12;
         fl_timeText = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW11), Lang.sprTime(pr.Game.ME.data.gameTimeS, true, false), h2d.Flow.FlowAlign.Right, 1.15);
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite2;
@@ -588,14 +572,10 @@ class SpeedrunPopUp extends Process {
             var isDown: Bool = controller2.isDown(27);
             var flag: Bool;
             if (!isDown) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks: Array<Int>;
-                cameraSticks = controller3.getCameraSticks(true);
-                var rightDeadZone2: Null<Float>;
-                rightDeadZone2 = controller3.rightDeadZone;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
+                var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
                 var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag = axisValue < 0.0;
             } else {
@@ -609,14 +589,10 @@ class SpeedrunPopUp extends Process {
             var isDown2: Bool = controller6.isDown(26);
             var flag2: Bool;
             if (!isDown2) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller4.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller4.rightDeadZone;
+                var controller4: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
+                var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
                 var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag2 = axisValue2 > 0.0;
             } else {

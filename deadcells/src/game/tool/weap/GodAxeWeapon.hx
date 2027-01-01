@@ -28,16 +28,12 @@ class GodAxeWeapon extends tool.Weapon {
                 e.unlock();
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
-                var loadCache: hxd.res.Sound;
-                loadCache = hxd.Res.sfx.inter.pick_spear;
-                var owner4: en.Hero;
-                owner4 = this.owner;
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var loadCache: hxd.res.Sound = hxd.Res.sfx.inter.pick_spear;
+                var owner4: en.Hero = this.owner;
+                var owner3: en.Hero = this.owner;
                 lAudio.playEventAt(loadCache, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, null, null, null);
                 if (!recalled) {
-                    var propsDuration: Float;
-                    propsDuration = cast(super.get_curSkillInf().props.duration, Float);
+                    var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
                     if (propsDuration > 0.0) {
                         this.owner.lookAt(e);
                         this.owner.lockControlsS(cast(super.get_curSkillInf().props.duration, Float));

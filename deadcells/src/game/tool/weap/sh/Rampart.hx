@@ -39,17 +39,14 @@ class Rampart extends tool.weap.BaseShield {
                 if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
                     aSourceAlive = false;
                 } else {
-                    var aSource: Entity;
-                    aSource = a.source;
+                    var aSource: Entity = a.source;
                     aSourceAlive = aSource.life > 0 && !aSource.destroyed;
                 }
                 if (aSourceAlive) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);
-                    var owner3: en.Hero;
-                    owner3 = this.owner;
-                    var owner2: en.Hero;
-                    owner2 = this.owner;
+                    var owner3: en.Hero = this.owner;
+                    var owner2: en.Hero = this.owner;
                     this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
                     this.playHitSfx(null, null);
                     super.shieldCounterAttack(a, false);

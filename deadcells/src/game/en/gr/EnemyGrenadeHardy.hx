@@ -32,12 +32,12 @@ class EnemyGrenadeHardy extends en.Grenade {
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         var kindId: String;
-        var flag: Bool;
         var tHardy2: en.mob.ThrowableMushroom;
         var tHardy3: Entity;
         var atk: tool.atk.AttackData;
         var hero: en.Hero = pr.Game.ME.hero;
         this.tHardy.finishedLaunchAt(this.cx, this.cy, false, null);
+        var flag: Bool;
         if (hero != null) {
             var itemData: Data.Item = (item.getItemData());
             flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && item.hasTag("Shield");

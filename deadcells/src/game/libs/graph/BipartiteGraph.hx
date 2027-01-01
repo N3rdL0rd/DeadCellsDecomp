@@ -151,10 +151,8 @@ class BipartiteGraph {
         }
         for (e in this.edges) {
             if (matchU[e.u] == e.v) {
-                var eU: Int;
-                eU = e.u;
-                var matchCount2: Int;
-                matchCount2 = matchCount[eU];
+                var eU: Int = e.u;
+                var matchCount2: Int = matchCount[eU];
                 matchCount[eU] = matchCount2 + 1;
                 if (matchCount2 == 0) {
                     continue;
@@ -219,8 +217,7 @@ class BipartiteGraph {
                 }
                 queue.push(u);
             } else {
-                var inf: Int;
-                inf = libs.graph.BipartiteGraph.INF;
+                var inf: Int = libs.graph.BipartiteGraph.INF;
                 if (u < 0) {
                     this._maxDist = inf;
                 } else {
@@ -249,13 +246,10 @@ class BipartiteGraph {
                 pairV = this.pairV[v];
                 var maxDist3: Int = (pairV < 0 ? this._maxDist : this._dist[pairV]);
                 if (maxDist3 == libs.graph.BipartiteGraph.INF) {
-                    var pairV2: Int;
-                    pairV2 = this.pairV[v];
-                    var u1_3: Int;
-                    u1_3 = cast(u, Int);
+                    var pairV2: Int = this.pairV[v];
+                    var u1_3: Int = cast(u, Int);
                     var maxDist4: Int = (u1_3 < 0 ? this._maxDist : this._dist[u1_3]);
-                    var maxDist5: Int;
-                    maxDist5 = maxDist4 + 1;
+                    var maxDist5: Int = maxDist4 + 1;
                     if (pairV2 < 0) {
                         this._maxDist = maxDist5;
                     } else {
@@ -300,15 +294,11 @@ class BipartiteGraph {
         if (!coverL[v] && matchL[v] < 0) {
             while (v >= 0) {
                 coverL[v] = true;
-                var adj: Array<Int>;
-                adj = adjL[v];
-                var next: Int;
-                next = -1;
-                var adjLength: Int;
-                adjLength = adj.length;
+                var adj: Array<Int> = adjL[v];
+                var next: Int = -1;
+                var adjLength: Int = adj.length;
                 for (i in 0...adjLength) {
-                    var u: Int;
-                    u = adj[i];
+                    var u: Int = adj[i];
                     if (coverR[u]) {
                         continue;
                     }

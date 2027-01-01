@@ -49,8 +49,7 @@ class HeavyAxe extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -80,11 +79,9 @@ class HeavyAxe extends tool.Weapon {
         } else {
             if (atk.hitResult == HitResult.Block) {
                 if (e.affects[28].length <= 0) {
-                    var props3: Data.Weapon_strikeChain_props;
-                    props3 = super.get_curSkillInf().props;
+                    var props3: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
                     if (props3.bump != null) {
-                        var value: Float;
-                        value = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+                        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
                         e.bump(value * 0.5, 0.0, null);
                     }
                     e.setAffectS(8, cast(this.itemInf.props.duration, Float));
@@ -132,10 +129,8 @@ class HeavyAxe extends tool.Weapon {
             var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                var cx2: Int;
-                cx2 = owner3.cx;
-                var belowOwnerCy: Int;
-                belowOwnerCy = owner3.cy + 1;
+                var cx2: Int = owner3.cx;
+                var belowOwnerCy: Int = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -162,8 +157,7 @@ class HeavyAxe extends tool.Weapon {
         if (flag) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var owner4: en.Hero = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner4.cy + owner4.yr) * 24.0, null, 0.9);
             }
             this.owner.cancelVelocities();

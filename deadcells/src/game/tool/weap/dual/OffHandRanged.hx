@@ -26,18 +26,9 @@ class OffHandRanged extends tool.weap.BaseBow {
         if (mainItem == null) {
             return false;
         }
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = mainItem.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = mainItem.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && mainItem.getKindId() != null
+            && mainItem.getItemData().commonProps.ammo != null;
         if (!hasAmmo) {
             return true;
         }
@@ -45,18 +36,9 @@ class OffHandRanged extends tool.weap.BaseBow {
             return false;
         }
         var prevAmmo: Int = mainItem.ammo - 1;
-        var flag3: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag3 = false;
-        } else {
-            flag3 = mainItem.getKindId() != null;
-        }
-        var hasAmmo2: Bool;
-        if (flag3) {
-            hasAmmo2 = mainItem.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo2 = false;
-        }
+        var hasAmmo2: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && mainItem.getKindId() != null
+            && mainItem.getItemData().commonProps.ammo != null;
         var ammo: Int;
         if (hasAmmo2) {
             var maxAmmo: Int = mainItem.getMaxAmmo();
@@ -75,46 +57,17 @@ class OffHandRanged extends tool.weap.BaseBow {
             ammo = prevAmmo;
         }
         @:bypassAccessor mainItem.ammo = ammo;
-        var flag5: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag5 = false;
-        } else {
-            flag5 = mainItem.getKindId() != null;
-        }
-        var hasAmmo3: Bool;
-        if (flag5) {
-            hasAmmo3 = mainItem.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo3 = false;
-        }
-        var flag7: Bool;
-        if (hasAmmo3) {
-            flag7 = cast(mainItem.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0;
-        } else {
-            flag7 = false;
-        }
-        if (flag7) {
+        var hasAmmo3: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && mainItem.getKindId() != null
+            && mainItem.getItemData().commonProps.ammo != null;
+        if (hasAmmo3 && cast(mainItem.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var n2: Int = 1109393408 | (mainItem.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var flag8: Bool;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag8 = false;
-            } else {
-                flag8 = mainItem.getKindId() != null;
-            }
-            var hasAmmo: Bool;
-            if (flag8) {
-                hasAmmo = mainItem.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
-            var flag10: Bool;
-            if (hasAmmo) {
-                flag10 = cast(mainItem.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0;
-            } else {
-                flag10 = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && mainItem.getKindId() != null
+                && mainItem.getItemData().commonProps.ammo != null;
+            var flag10: Bool = hasAmmo && cast(mainItem.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0;
             var ammoRecoveryStart: Float;
             if (flag10) {
                 ammoRecoveryStart = cast(mainItem.getItemData().commonProps.ammoRecoveryStart, Float);
@@ -131,18 +84,9 @@ class OffHandRanged extends tool.weap.BaseBow {
         var mainItem: tool.InventItem = this.getMainWeapon().item;
         var flag: Bool;
         if (mainItem != null) {
-            var flag2: Bool;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag2 = false;
-            } else {
-                flag2 = mainItem.getKindId() != null;
-            }
-            var hasAmmo: Bool;
-            if (flag2) {
-                hasAmmo = mainItem.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && mainItem.getKindId() != null
+                && mainItem.getItemData().commonProps.ammo != null;
             flag = !hasAmmo;
         } else {
             flag = true;

@@ -105,15 +105,7 @@ class DeathSickle extends Entity {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        var flag: Bool;
-        if (e._targetable && super.isOpponent(e) && this.canHit(e)) {
-            var cd2: tool.Cooldown = this.cd;
-            var flag2: Bool = cd2.hasSetF("hit" + e.__uid, this.cd.baseFps, false);
-            flag = !flag2;
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (e._targetable && super.isOpponent(e) && this.canHit(e) && !this.cd.hasSetF("hit" + e.__uid, this.cd.baseFps, false)) {
             var baseDmg: Dynamic = 10;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);

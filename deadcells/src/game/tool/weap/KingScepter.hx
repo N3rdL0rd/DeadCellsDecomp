@@ -109,8 +109,7 @@ class KingScepter extends tool.Weapon {
         var flag: Bool;
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var flag2: Bool = ownerCd.hasSetF("spinHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
-            flag = !flag2;
+            flag = !ownerCd.hasSetF("spinHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
         } else {
             flag = false;
         }
@@ -136,10 +135,8 @@ class KingScepter extends tool.Weapon {
     }
 
     public function checkHit(e: Entity): Void {
-        var flag: Bool;
         var distSq: Float;
         var levelMap: LevelMap;
-        var flag2: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -174,6 +171,7 @@ class KingScepter extends tool.Weapon {
         var n11: Int;
         var n12: Int;
         var a: tool.atk.AttackData;
+        var flag: Bool;
         if (e.canBeHitBy(this.owner)) {
             var owner2: en.Hero = this.owner;
             if (e == null) {
@@ -193,6 +191,7 @@ class KingScepter extends tool.Weapon {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var owner3: en.Hero = this.owner;
             var rtFlag:Bool = false;
@@ -269,7 +268,7 @@ class KingScepter extends tool.Weapon {
                             flag5 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                            flag5 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag5 = true;
@@ -322,7 +321,8 @@ class KingScepter extends tool.Weapon {
                                 flag10 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
+                                flag10 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag10 = true;
@@ -409,7 +409,8 @@ class KingScepter extends tool.Weapon {
                                         flag7 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
+                                        flag7 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag7 = true;
@@ -473,7 +474,8 @@ class KingScepter extends tool.Weapon {
                                         flag15 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag15 = true; } else { flag15 = false; }
+                                        flag15 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag15 = true;
@@ -569,8 +571,7 @@ class KingScepter extends tool.Weapon {
                 tool.atk.AttackUtils.hit(a, e);
             } else {
                 var ownerCd: tool.Cooldown = this.owner.cd;
-                var flag18: Bool = ownerCd.hasSetF("dashHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
-                if (!flag18) {
+                if (!ownerCd.hasSetF("dashHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false)) {
                     this.jumpAndStartSpin(e);
                 }
             }
@@ -602,13 +603,11 @@ class KingScepter extends tool.Weapon {
             if (owner3._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner3._team;
+                var team: tool.Team = owner3._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 this.checkHit(e2);
             }
             this.dashingF -= 1.0;

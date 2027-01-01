@@ -154,14 +154,10 @@ class HomonFountain extends en.Interactive {
             if (gameHero == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var gameHeroX: Float;
-                gameHeroX = (gameHero.cx + gameHero.xr) * 24.0;
-                var gameHeroCenterY: Float;
-                gameHeroCenterY = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
+                var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
             flag = dist > 120.0;

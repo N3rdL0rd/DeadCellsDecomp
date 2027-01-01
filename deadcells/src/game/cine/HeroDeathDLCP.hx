@@ -90,8 +90,7 @@ class HeroDeathDLCP extends HeroDeathBase {
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
                 t = Lang.t._("Mort par infection");
             } else {
-                var hero3: en.Hero;
-                hero3 = this.hero;
+                var hero3: en.Hero = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
                         t = Lang.t._("Corps détruit (dégâts x4)");
@@ -139,18 +138,13 @@ class HeroDeathDLCP extends HeroDeathBase {
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
             var iPoint: h2d.col.IPoint;
             if (!titleScreenBgBg.destroyed && titleScreenBgBg.lib != null && titleScreenBgBg.groupName != null && titleScreenBgBg.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = titleScreenBgBg.frameData;
+                var frameData2: FrameData = titleScreenBgBg.frameData;
                 titleScreenBgBg.rawTile.setPosition(frameData2.x, frameData2.y);
                 titleScreenBgBg.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
@@ -164,10 +158,8 @@ class HeroDeathDLCP extends HeroDeathBase {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = titleScreenBgBg.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = titleScreenBgBg.rawTile.height;
+                var rawTileWidth: Float = titleScreenBgBg.rawTile.width;
+                var rawTileHeight: Float = titleScreenBgBg.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
@@ -189,18 +181,13 @@ class HeroDeathDLCP extends HeroDeathBase {
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
             var iPoint2: h2d.col.IPoint;
             if (!titleScreenBgBg2.destroyed && titleScreenBgBg2.lib != null && titleScreenBgBg2.groupName != null && titleScreenBgBg2.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = titleScreenBgBg2.frameData;
+                var frameData3: FrameData = titleScreenBgBg2.frameData;
                 titleScreenBgBg2.rawTile.setPosition(frameData3.x, frameData3.y);
                 titleScreenBgBg2.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg2.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
@@ -214,10 +201,8 @@ class HeroDeathDLCP extends HeroDeathBase {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = titleScreenBgBg2.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = titleScreenBgBg2.rawTile.height;
+                var rawTileWidth2: Float = titleScreenBgBg2.rawTile.width;
+                var rawTileHeight2: Float = titleScreenBgBg2.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg2.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {

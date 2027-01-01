@@ -74,10 +74,8 @@ class BleedAxeBullet extends en.Bullet {
             this.retinas[i] = e;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
             e.blendMode = h2d.BlendMode.Alpha;
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-            colorsData = [ { inner: this.glowColIn, outer: this.glowColOut } ];
-            var s: GlowKey;
-            s = new GlowKey(colorsData);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [ { inner: this.glowColIn, outer: this.glowColOut } ];
+            var s: GlowKey = new GlowKey(colorsData);
             (cast e.addShader(s) : GlowKey);
         }
     }
@@ -106,18 +104,14 @@ class BleedAxeBullet extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var retina: HSprite;
-            retina = this.retinas[i];
+            var retina: HSprite = this.retinas[i];
             retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var retina2: HSprite;
-            retina2 = this.retinas[i];
+            var retina2: HSprite = this.retinas[i];
             retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
-            var retina3: HSprite;
-            retina3 = this.retinas[i];
+            var retina3: HSprite = this.retinas[i];
             retina3.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
-            var retina4: HSprite;
-            retina4 = this.retinas[i];
+            var retina4: HSprite = this.retinas[i];
             retina4.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
         var spr3: HSprite = this.spr;

@@ -56,11 +56,9 @@ class ServerApi {
             h.setParameter("version", GitVersion.HASH + ":" + GitVersion.BUILD_DATE);
             h.setParameter("uniqId", Main.ME.options.uniqId);
             if (params != null) {
-                var k: { function hasNext(): Bool; function next(): String; };
-                k = params.keys();
+                var k: { function hasNext(): Bool; function next(): String; } = params.keys();
                 while (k.hasNext()) {
-                    var k2: String;
-                    k2 = k.next();
+                    var k2: String = k.next();
                     if (k2 == "key_payload") {
                         continue;
                     }
@@ -102,10 +100,8 @@ class ServerApi {
                     h.setParameter("uname", name);
                     h.setParameter("pfId", pfId);
                     if (params != null && params.exists("key_payload")) {
-                        var payload: String;
-                        payload = params.get("key_payload") + ":" + pfId;
-                        var hash: String;
-                        hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
+                        var payload: String = params.get("key_payload") + ":" + pfId;
+                        var hash: String = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
                         h.setParameter("key", hash);
                     }
                 }

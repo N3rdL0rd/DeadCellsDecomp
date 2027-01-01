@@ -50,9 +50,8 @@ class PirateChief extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -105,6 +104,7 @@ class PirateChief extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -118,8 +118,8 @@ class PirateChief extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -183,9 +183,8 @@ class PirateChief extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -238,6 +237,7 @@ class PirateChief extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -265,17 +265,13 @@ class PirateChief extends en.Mob {
         super.onAffectChange(x, isActive);
         if (x == 133 && this.cd.has("slashHit")) {
             if (isActive) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 var frames: Float = this.cd.getF("slashHit");
                 cd3.setF("slashHit", frames / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
+                var cd4: tool.Cooldown = this.cd;
+                var cd5: tool.Cooldown = this.cd;
                 var frames2: Float = this.cd.getF("slashHit");
                 cd4.setF("slashHit", frames2 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
@@ -372,7 +368,6 @@ class PirateChief extends en.Mob {
 
     public override function reduceThreat(source: Entity, loss: Float): Void {
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -407,6 +402,7 @@ class PirateChief extends en.Mob {
         var n10: Int;
         var n11: Int;
         var n12: Int;
+        var flag: Bool;
         if (this.bombAtk != null && this.bombAtk.getTouchingAreaFor(source) != null) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -482,7 +478,7 @@ class PirateChief extends en.Mob {
                             flag8 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag8 = true; } else { flag8 = false; }
+                            flag8 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag8 = true;
@@ -535,7 +531,8 @@ class PirateChief extends en.Mob {
                                 flag4 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag4 = true; } else { flag4 = false; }
+                                flag4 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag4 = true;
@@ -622,7 +619,8 @@ class PirateChief extends en.Mob {
                                         flag7 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
+                                        flag7 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag7 = true;
@@ -686,7 +684,8 @@ class PirateChief extends en.Mob {
                                         flag14 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -785,7 +784,6 @@ class PirateChief extends en.Mob {
         var dist: Float;
         var distSq: Float;
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -834,6 +832,7 @@ class PirateChief extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
+        var flag: Bool;
         if ((cast 15) >= dist) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -909,7 +908,7 @@ class PirateChief extends en.Mob {
                             flag4 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                            flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag4 = true;
@@ -962,7 +961,8 @@ class PirateChief extends en.Mob {
                                 flag9 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                flag9 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag9 = true;
@@ -1049,7 +1049,8 @@ class PirateChief extends en.Mob {
                                         flag6 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag6 = true; } else { flag6 = false; }
+                                        flag6 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag6 = true;
@@ -1113,7 +1114,8 @@ class PirateChief extends en.Mob {
                                         flag14 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -1233,8 +1235,7 @@ class PirateChief extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var dist: Float;
             if (e2 == null) {
                 dist = 99999.0;
@@ -1253,10 +1254,8 @@ class PirateChief extends en.Mob {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (g._level == null ? null : g._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e2.cx;
-                    var e1Cy3: Int;
-                    e1Cy3 = e2.cy;
+                    var e1Cx3: Int = e2.cx;
+                    var e1Cy3: Int = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         var wid2: Int;
                         flag2 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
@@ -1267,23 +1266,15 @@ class PirateChief extends en.Mob {
                 if (flag2) {
                     flag = g.sightCheckCase((e2.cx - 1), e2.cy, (null : Null<Int>)) || g.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var gCx: Int;
-                    gCx = Std.int((g.cx + g.xr) * 24.0 / 24.0);
-                    var gCenterCy: Int;
-                    gCenterCy = Std.int((((g.cy + g.yr) * 24.0) - g.hei * 0.5) / 24.0);
-                    var eCx: Int;
-                    eCx = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
-                    var eCenterCy: Int;
-                    eCenterCy = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
+                    var gCx: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
+                    var gCenterCy: Int = Std.int((((g.cy + g.yr) * 24.0) - g.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n5: Int;
-                        n5 = gCx;
-                        var n6: Int;
-                        n6 = gCenterCy;
-                        var n7: Int;
-                        n7 = eCx;
-                        var n8: Int;
-                        n8 = eCenterCy;
+                        var n5: Int = gCx;
+                        var n6: Int = gCenterCy;
+                        var n7: Int = eCx;
+                        var n8: Int = eCenterCy;
                         var levelMap2: LevelMap = (g._level == null ? null : g._level.map);
                         var levelMap3: LevelMap;
                         var flag3: Bool;
@@ -1317,18 +1308,16 @@ class PirateChief extends en.Mob {
                         var flag4: Bool;
                         if (!flag3) {
                             var levelMap4: LevelMap = (g._level == null ? null : g._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
+                            var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
-                            var cellIdx: Int;
-                            cellIdx = gCx + gCenterCy * levelMap4.wid;
+                            var cellIdx: Int = gCx + gCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag4 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag4 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag4 = true;
@@ -1368,18 +1357,16 @@ class PirateChief extends en.Mob {
                             var flag7: Bool;
                             if (!flag6) {
                                 var levelMap7: LevelMap = (g._level == null ? null : g._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
+                                var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var cellIdx: Int;
-                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag7 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag7 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag7 = true;
@@ -1391,16 +1378,11 @@ class PirateChief extends en.Mob {
                         if (flag5) {
                             flag = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - gCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - gCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag8: Bool;
-                            flag8 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - gCenterCy;
+                            var diff2: Int = eCx - gCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag8: Bool = absDiff > absDiff2;
                             if (flag8) {
                                 n5 = gCenterCy;
                                 n6 = gCx;
@@ -1415,20 +1397,13 @@ class PirateChief extends en.Mob {
                                 n6 = n8;
                                 n8 = swapB;
                             }
-                            var diff3: Int;
-                            diff3 = n7 - n5;
-                            var diff4: Int;
-                            diff4 = n8 - n6;
-                            var absDiff3: Int;
-                            absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
-                            var n18: Int;
-                            n18 = Math.floor(diff3 / 2.0);
-                            var n19: Int;
-                            n19 = n6;
-                            var n20: Int;
-                            n20 = (n6 < n8 ? 1 : -1);
-                            var flag9: Bool;
-                            flag9 = true;
+                            var diff3: Int = n7 - n5;
+                            var diff4: Int = n8 - n6;
+                            var absDiff3: Int = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
+                            var n18: Int = Math.floor(diff3 / 2.0);
+                            var n19: Int = n6;
+                            var n20: Int = (n6 < n8 ? 1 : -1);
+                            var flag9: Bool = true;
                             if (flag8) {
                                 for (i in n5...n7 + 1) {
                                     var levelMap8: LevelMap = (g._level == null ? null : g._level.map);
@@ -1464,18 +1439,16 @@ class PirateChief extends en.Mob {
                                     var flag11: Bool;
                                     if (!flag10) {
                                         var levelMap10: LevelMap = (g._level == null ? null : g._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
+                                        var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n19 + i * levelMap10.wid;
+                                        var cellIdx: Int = n19 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag11 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag11 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag11 = true;
@@ -1484,8 +1457,7 @@ class PirateChief extends en.Mob {
                                         flag9 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n18 - absDiff3;
+                                    var diff: Int = n18 - absDiff3;
                                     n18 = diff;
                                     if (diff < 0) {
                                         n19 += n20;
@@ -1527,18 +1499,16 @@ class PirateChief extends en.Mob {
                                     var flag13: Bool;
                                     if (!flag12) {
                                         var levelMap13: LevelMap = (g._level == null ? null : g._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
+                                        var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n19 * levelMap13.wid;
+                                        var cellIdx: Int = i2 + n19 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag13 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag13 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -1547,8 +1517,7 @@ class PirateChief extends en.Mob {
                                         flag9 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n18 - absDiff3;
+                                    var diff: Int = n18 - absDiff3;
                                     n18 = diff;
                                     if (diff < 0) {
                                         n19 += n20;
@@ -1559,28 +1528,19 @@ class PirateChief extends en.Mob {
                             flag = flag9;
                         }
                     } else {
-                        var n25: Int;
-                        n25 = gCx;
-                        var n26: Int;
-                        n26 = gCenterCy;
-                        var n27: Int;
-                        n27 = eCx;
-                        var n28: Int;
-                        n28 = eCenterCy;
+                        var n25: Int = gCx;
+                        var n26: Int = gCenterCy;
+                        var n27: Int = eCx;
+                        var n28: Int = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(gCx, gCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - gCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - gCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag14: Bool;
-                            flag14 = absDiff > absDiff2;
+                            var diff: Int = eCenterCy - gCenterCy;
+                            var diff2: Int = eCx - gCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag14: Bool = absDiff > absDiff2;
                             if (flag14) {
                                 n25 = gCenterCy;
                                 n26 = gCx;
@@ -1595,28 +1555,20 @@ class PirateChief extends en.Mob {
                                 n26 = n28;
                                 n28 = swapB;
                             }
-                            var diff3: Int;
-                            diff3 = n27 - n25;
-                            var diff4: Int;
-                            diff4 = n28 - n26;
-                            var absDiff3: Int;
-                            absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
-                            var n36: Int;
-                            n36 = Math.floor(diff3 / 2.0);
-                            var n37: Int;
-                            n37 = n26;
-                            var n38: Int;
-                            n38 = (n26 < n28 ? 1 : -1);
-                            var flag15: Bool;
-                            flag15 = true;
+                            var diff3: Int = n27 - n25;
+                            var diff4: Int = n28 - n26;
+                            var absDiff3: Int = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
+                            var n36: Int = Math.floor(diff3 / 2.0);
+                            var n37: Int = n26;
+                            var n38: Int = (n26 < n28 ? 1 : -1);
+                            var flag15: Bool = true;
                             if (flag14) {
                                 for (i3 in n25...n27 + 1) {
                                     if (!isPositionEmptyWithoutOneWay(n37, i3)) {
                                         flag15 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n36 - absDiff3;
+                                    var diff: Int = n36 - absDiff3;
                                     n36 = diff;
                                     if (diff < 0) {
                                         n37 += n38;
@@ -1629,8 +1581,7 @@ class PirateChief extends en.Mob {
                                         flag15 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n36 - absDiff3;
+                                    var diff: Int = n36 - absDiff3;
                                     n36 = diff;
                                     if (diff < 0) {
                                         n37 += n38;
@@ -1682,8 +1633,7 @@ class PirateChief extends en.Mob {
                             infPower3 = cast(Std.parseInt("0x" + ((infPower == null ? null : Std.string(infPower))).substr(1, 999)), Int);
                         }
                     } else {
-                        var infPower4: Array<Float>;
-                        infPower4 = infPower;
+                        var infPower4: Array<Float> = infPower;
                         infPower3 = Cdb.rollTier(infPower4);
                     }
                 default:
@@ -1700,28 +1650,23 @@ class PirateChief extends en.Mob {
                     if (listCurrentQuadElement == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = (g.cx + g.xr) - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var dx: Float = (g.cx + g.xr) - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
                         var gCenterY: Float;
                         var footOffset: Float = 0.020833333333333332;
                         gCenterY = (g.cy + g.yr) - footOffset * g.hei;
-                        var listCurrentQuadElementCenterY: Float;
-                        listCurrentQuadElementCenterY = (listCurrentQuadElement.cy + listCurrentQuadElement.yr) - footOffset * listCurrentQuadElement.hei;
+                        var listCurrentQuadElementCenterY: Float = (listCurrentQuadElement.cy + listCurrentQuadElement.yr) - footOffset * listCurrentQuadElement.hei;
                         var deltaY: Float = gCenterY - listCurrentQuadElementCenterY;
                         distSq = dx * dx + deltaY * deltaY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if (dist < infRadius) {
-                    var intensityFromDist: Float;
-                    intensityFromDist = g.getIntensityFromDist(listCurrentQuadElement, infRadius);
-                    var baseDmg: Float;
-                    baseDmg = infPower3 * intensityFromDist;
+                    var intensityFromDist: Float = g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    var baseDmg: Float = infPower3 * intensityFromDist;
                     if (infPower3 * intensityFromDist <= 0.0) {
                         continue;
                     }
-                    var is2: Bool;
-                    is2 = true;
+                    var is2: Bool = true;
                     if (g.parent != null) {
                         is2 = Std.is(g.parent, en.Hero);
                     }
@@ -1751,8 +1696,7 @@ class PirateChief extends en.Mob {
             if (dir3 == -1) {
                 left = super.get_pf().left;
             } else {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
             var diff: Float = cellX - left;
@@ -1786,68 +1730,42 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value4 = hitArea.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = hitArea.relativeTo;
-                                var cx2: Int;
-                                cx2 = relativeTo3.cx;
-                                var cx3: Float;
-                                cx3 = relativeTo3.cx;
-                                var xr2: Float;
-                                xr2 = relativeTo3.xr;
-                                var value5: Float;
-                                value5 = (cx3 + relativeTo3.xr) * 24.0;
-                                var relativeTo2: Entity;
-                                relativeTo2 = hitArea.relativeTo;
+                                var relativeTo3: Entity = hitArea.relativeTo;
+                                var cx2: Int = relativeTo3.cx;
+                                var cx3: Float = relativeTo3.cx;
+                                var xr2: Float = relativeTo3.xr;
+                                var value5: Float = (cx3 + relativeTo3.xr) * 24.0;
+                                var relativeTo2: Entity = hitArea.relativeTo;
                                 value4 = value5 + hitArea.x * hitArea.relativeTo.dir;
                             }
-                            var e1Cx: Int;
-                            e1Cx = e.cx;
-                            var e1Cx2: Float;
-                            e1Cx2 = e.cx;
-                            var e1Xr: Float;
-                            e1Xr = e.xr;
-                            var value6: Float;
-                            value6 = (e1Cx2 + e.xr) * 24.0;
-                            var e1Radius: Float;
-                            e1Radius = e.radius;
-                            var diff: Float;
-                            diff = value6 - e.radius;
-                            var widPx2: Float;
-                            widPx2 = hitArea.widPx;
+                            var e1Cx: Int = e.cx;
+                            var e1Cx2: Float = e.cx;
+                            var e1Xr: Float = e.xr;
+                            var value6: Float = (e1Cx2 + e.xr) * 24.0;
+                            var e1Radius: Float = e.radius;
+                            var diff: Float = value6 - e.radius;
+                            var widPx2: Float = hitArea.widPx;
                             var flag2: Bool;
                             if (value4 >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value8: Float;
                                 if (hitArea.relativeTo == null) {
                                     value8 = hitArea.x;
                                 } else {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = hitArea.relativeTo;
-                                    var cx4: Int;
-                                    cx4 = relativeTo4.cx;
-                                    var cx5: Float;
-                                    cx5 = relativeTo4.cx;
-                                    var xr3: Float;
-                                    xr3 = relativeTo4.xr;
-                                    var value9: Float;
-                                    value9 = (cx5 + relativeTo4.xr) * 24.0;
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = hitArea.relativeTo;
+                                    var relativeTo4: Entity = hitArea.relativeTo;
+                                    var cx4: Int = relativeTo4.cx;
+                                    var cx5: Float = relativeTo4.cx;
+                                    var xr3: Float = relativeTo4.xr;
+                                    var value9: Float = (cx5 + relativeTo4.xr) * 24.0;
+                                    var relativeTo5: Entity = hitArea.relativeTo;
                                     value8 = value9 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx3: Int;
-                                e1Cx3 = e.cx;
-                                var e1Cx4: Float;
-                                e1Cx4 = e.cx;
-                                var e1Xr2: Float;
-                                e1Xr2 = e.xr;
-                                var value10: Float;
-                                value10 = (e1Cx4 + e.xr) * 24.0;
-                                var e1Radius2: Float;
-                                e1Radius2 = e.radius;
-                                var value11: Float;
-                                value11 = value10 + e.radius;
-                                var widPx3: Float;
-                                widPx3 = hitArea.widPx;
+                                var e1Cx3: Int = e.cx;
+                                var e1Cx4: Float = e.cx;
+                                var e1Xr2: Float = e.xr;
+                                var value10: Float = (e1Cx4 + e.xr) * 24.0;
+                                var e1Radius2: Float = e.radius;
+                                var value11: Float = value10 + e.radius;
+                                var widPx3: Float = hitArea.widPx;
                                 flag2 = value8 < value11 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
@@ -1858,56 +1776,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value12 = hitArea.y;
                                 } else {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = hitArea.relativeTo;
+                                    var relativeTo6: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo7: Entity;
-                                        relativeTo7 = hitArea.relativeTo;
-                                        var cy2: Int;
-                                        cy2 = relativeTo7.cy;
-                                        var cy3: Float;
-                                        cy3 = relativeTo7.cy;
-                                        var yr2: Float;
-                                        yr2 = relativeTo7.yr;
-                                        var value13: Float;
-                                        value13 = (cy3 + relativeTo7.yr) * 24.0;
-                                        var relativeTo8: Entity;
-                                        relativeTo8 = hitArea.relativeTo;
+                                        var relativeTo7: Entity = hitArea.relativeTo;
+                                        var cy2: Int = relativeTo7.cy;
+                                        var cy3: Float = relativeTo7.cy;
+                                        var yr2: Float = relativeTo7.yr;
+                                        var value13: Float = (cy3 + relativeTo7.yr) * 24.0;
+                                        var relativeTo8: Entity = hitArea.relativeTo;
                                         value12 = value13 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo9: Entity;
-                                        relativeTo9 = hitArea.relativeTo;
-                                        var cy4: Int;
-                                        cy4 = relativeTo9.cy;
-                                        var cy5: Float;
-                                        cy5 = relativeTo9.cy;
-                                        var yr3: Float;
-                                        yr3 = relativeTo9.yr;
-                                        var value14: Float;
-                                        value14 = (cy5 + relativeTo9.yr) * 24.0;
-                                        var hei2: Float;
-                                        hei2 = relativeTo9.hei;
+                                        var relativeTo9: Entity = hitArea.relativeTo;
+                                        var cy4: Int = relativeTo9.cy;
+                                        var cy5: Float = relativeTo9.cy;
+                                        var yr3: Float = relativeTo9.yr;
+                                        var value14: Float = (cy5 + relativeTo9.yr) * 24.0;
+                                        var hei2: Float = relativeTo9.hei;
                                         value12 = value14 - relativeTo9.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy: Int;
-                                e1Cy = e.cy;
-                                var e1Cy2: Float;
-                                e1Cy2 = e.cy;
-                                var e1Yr: Float;
-                                e1Yr = e.yr;
-                                var value15: Float;
-                                value15 = (e1Cy2 + e.yr) * 24.0;
-                                var e1Hei: Float;
-                                e1Hei = e.hei;
-                                var value16: Float;
-                                value16 = value15 - e.hei * 0.5;
-                                var e1Hei2: Float;
-                                e1Hei2 = e.hei;
-                                var value17: Float;
-                                value17 = value16 - e.hei * 0.5;
-                                var widPx4: Float;
-                                widPx4 = hitArea.widPx;
+                                var e1Cy: Int = e.cy;
+                                var e1Cy2: Float = e.cy;
+                                var e1Yr: Float = e.yr;
+                                var value15: Float = (e1Cy2 + e.yr) * 24.0;
+                                var e1Hei: Float = e.hei;
+                                var value16: Float = value15 - e.hei * 0.5;
+                                var e1Hei2: Float = e.hei;
+                                var value17: Float = value16 - e.hei * 0.5;
+                                var widPx4: Float = hitArea.widPx;
                                 flag3 = value12 >= value17 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
@@ -1917,56 +1813,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value18 = hitArea.y;
                                 } else {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = hitArea.relativeTo;
+                                    var relativeTo10: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo11: Entity;
-                                        relativeTo11 = hitArea.relativeTo;
-                                        var cy6: Int;
-                                        cy6 = relativeTo11.cy;
-                                        var cy7: Float;
-                                        cy7 = relativeTo11.cy;
-                                        var yr4: Float;
-                                        yr4 = relativeTo11.yr;
-                                        var value19: Float;
-                                        value19 = (cy7 + relativeTo11.yr) * 24.0;
-                                        var relativeTo12: Entity;
-                                        relativeTo12 = hitArea.relativeTo;
+                                        var relativeTo11: Entity = hitArea.relativeTo;
+                                        var cy6: Int = relativeTo11.cy;
+                                        var cy7: Float = relativeTo11.cy;
+                                        var yr4: Float = relativeTo11.yr;
+                                        var value19: Float = (cy7 + relativeTo11.yr) * 24.0;
+                                        var relativeTo12: Entity = hitArea.relativeTo;
                                         value18 = value19 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo13: Entity;
-                                        relativeTo13 = hitArea.relativeTo;
-                                        var cy8: Int;
-                                        cy8 = relativeTo13.cy;
-                                        var cy9: Float;
-                                        cy9 = relativeTo13.cy;
-                                        var yr5: Float;
-                                        yr5 = relativeTo13.yr;
-                                        var value20: Float;
-                                        value20 = (cy9 + relativeTo13.yr) * 24.0;
-                                        var hei3: Float;
-                                        hei3 = relativeTo13.hei;
+                                        var relativeTo13: Entity = hitArea.relativeTo;
+                                        var cy8: Int = relativeTo13.cy;
+                                        var cy9: Float = relativeTo13.cy;
+                                        var yr5: Float = relativeTo13.yr;
+                                        var value20: Float = (cy9 + relativeTo13.yr) * 24.0;
+                                        var hei3: Float = relativeTo13.hei;
                                         value18 = value20 - relativeTo13.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy3: Int;
-                                e1Cy3 = e.cy;
-                                var e1Cy4: Float;
-                                e1Cy4 = e.cy;
-                                var e1Yr2: Float;
-                                e1Yr2 = e.yr;
-                                var value21: Float;
-                                value21 = (e1Cy4 + e.yr) * 24.0;
-                                var e1Hei3: Float;
-                                e1Hei3 = e.hei;
-                                var value22: Float;
-                                value22 = value21 - e.hei * 0.5;
-                                var e1Hei4: Float;
-                                e1Hei4 = e.hei;
-                                var value23: Float;
-                                value23 = value22 + e.hei * 0.5;
-                                var widPx5: Float;
-                                widPx5 = hitArea.widPx;
+                                var e1Cy3: Int = e.cy;
+                                var e1Cy4: Float = e.cy;
+                                var e1Yr2: Float = e.yr;
+                                var value21: Float = (e1Cy4 + e.yr) * 24.0;
+                                var e1Hei3: Float = e.hei;
+                                var value22: Float = value21 - e.hei * 0.5;
+                                var e1Hei4: Float = e.hei;
+                                var value23: Float = value22 + e.hei * 0.5;
+                                var widPx5: Float = hitArea.widPx;
                                 flag = value18 < value23 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
@@ -1976,68 +1850,42 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value24 = hitArea.x;
                             } else {
-                                var relativeTo14: Entity;
-                                relativeTo14 = hitArea.relativeTo;
-                                var cx6: Int;
-                                cx6 = relativeTo14.cx;
-                                var cx7: Float;
-                                cx7 = relativeTo14.cx;
-                                var xr4: Float;
-                                xr4 = relativeTo14.xr;
-                                var value25: Float;
-                                value25 = (cx7 + relativeTo14.xr) * 24.0;
-                                var relativeTo15: Entity;
-                                relativeTo15 = hitArea.relativeTo;
+                                var relativeTo14: Entity = hitArea.relativeTo;
+                                var cx6: Int = relativeTo14.cx;
+                                var cx7: Float = relativeTo14.cx;
+                                var xr4: Float = relativeTo14.xr;
+                                var value25: Float = (cx7 + relativeTo14.xr) * 24.0;
+                                var relativeTo15: Entity = hitArea.relativeTo;
                                 value24 = value25 + hitArea.x * hitArea.relativeTo.dir;
                             }
-                            var e1Cx5: Int;
-                            e1Cx5 = e.cx;
-                            var e1Cx6: Float;
-                            e1Cx6 = e.cx;
-                            var e1Xr3: Float;
-                            e1Xr3 = e.xr;
-                            var value26: Float;
-                            value26 = (e1Cx6 + e.xr) * 24.0;
-                            var e1Radius3: Float;
-                            e1Radius3 = e.radius;
-                            var diff: Float;
-                            diff = value26 - e.radius;
-                            var widPx6: Float;
-                            widPx6 = hitArea.widPx;
+                            var e1Cx5: Int = e.cx;
+                            var e1Cx6: Float = e.cx;
+                            var e1Xr3: Float = e.xr;
+                            var value26: Float = (e1Cx6 + e.xr) * 24.0;
+                            var e1Radius3: Float = e.radius;
+                            var diff: Float = value26 - e.radius;
+                            var widPx6: Float = hitArea.widPx;
                             var flag4: Bool;
                             if (value24 >= diff - hitArea.widPx * 0.5) {
                                 var value28: Float;
                                 if (hitArea.relativeTo == null) {
                                     value28 = hitArea.x;
                                 } else {
-                                    var relativeTo16: Entity;
-                                    relativeTo16 = hitArea.relativeTo;
-                                    var cx8: Int;
-                                    cx8 = relativeTo16.cx;
-                                    var cx9: Float;
-                                    cx9 = relativeTo16.cx;
-                                    var xr5: Float;
-                                    xr5 = relativeTo16.xr;
-                                    var value29: Float;
-                                    value29 = (cx9 + relativeTo16.xr) * 24.0;
-                                    var relativeTo17: Entity;
-                                    relativeTo17 = hitArea.relativeTo;
+                                    var relativeTo16: Entity = hitArea.relativeTo;
+                                    var cx8: Int = relativeTo16.cx;
+                                    var cx9: Float = relativeTo16.cx;
+                                    var xr5: Float = relativeTo16.xr;
+                                    var value29: Float = (cx9 + relativeTo16.xr) * 24.0;
+                                    var relativeTo17: Entity = hitArea.relativeTo;
                                     value28 = value29 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx7: Int;
-                                e1Cx7 = e.cx;
-                                var e1Cx8: Float;
-                                e1Cx8 = e.cx;
-                                var e1Xr4: Float;
-                                e1Xr4 = e.xr;
-                                var value30: Float;
-                                value30 = (e1Cx8 + e.xr) * 24.0;
-                                var e1Radius4: Float;
-                                e1Radius4 = e.radius;
-                                var value31: Float;
-                                value31 = value30 + e.radius;
-                                var widPx7: Float;
-                                widPx7 = hitArea.widPx;
+                                var e1Cx7: Int = e.cx;
+                                var e1Cx8: Float = e.cx;
+                                var e1Xr4: Float = e.xr;
+                                var value30: Float = (e1Cx8 + e.xr) * 24.0;
+                                var e1Radius4: Float = e.radius;
+                                var value31: Float = value30 + e.radius;
+                                var widPx7: Float = hitArea.widPx;
                                 flag4 = value28 < value31 + hitArea.widPx * 0.5;
                             } else {
                                 flag4 = false;
@@ -2048,56 +1896,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value32 = hitArea.y;
                                 } else {
-                                    var relativeTo18: Entity;
-                                    relativeTo18 = hitArea.relativeTo;
+                                    var relativeTo18: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity;
-                                        relativeTo19 = hitArea.relativeTo;
-                                        var cy10: Int;
-                                        cy10 = relativeTo19.cy;
-                                        var cy11: Float;
-                                        cy11 = relativeTo19.cy;
-                                        var yr6: Float;
-                                        yr6 = relativeTo19.yr;
-                                        var value33: Float;
-                                        value33 = (cy11 + relativeTo19.yr) * 24.0;
-                                        var relativeTo20: Entity;
-                                        relativeTo20 = hitArea.relativeTo;
+                                        var relativeTo19: Entity = hitArea.relativeTo;
+                                        var cy10: Int = relativeTo19.cy;
+                                        var cy11: Float = relativeTo19.cy;
+                                        var yr6: Float = relativeTo19.yr;
+                                        var value33: Float = (cy11 + relativeTo19.yr) * 24.0;
+                                        var relativeTo20: Entity = hitArea.relativeTo;
                                         value32 = value33 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo21: Entity;
-                                        relativeTo21 = hitArea.relativeTo;
-                                        var cy12: Int;
-                                        cy12 = relativeTo21.cy;
-                                        var cy13: Float;
-                                        cy13 = relativeTo21.cy;
-                                        var yr7: Float;
-                                        yr7 = relativeTo21.yr;
-                                        var value34: Float;
-                                        value34 = (cy13 + relativeTo21.yr) * 24.0;
-                                        var hei4: Float;
-                                        hei4 = relativeTo21.hei;
+                                        var relativeTo21: Entity = hitArea.relativeTo;
+                                        var cy12: Int = relativeTo21.cy;
+                                        var cy13: Float = relativeTo21.cy;
+                                        var yr7: Float = relativeTo21.yr;
+                                        var value34: Float = (cy13 + relativeTo21.yr) * 24.0;
+                                        var hei4: Float = relativeTo21.hei;
                                         value32 = value34 - relativeTo21.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy5: Int;
-                                e1Cy5 = e.cy;
-                                var e1Cy6: Float;
-                                e1Cy6 = e.cy;
-                                var e1Yr3: Float;
-                                e1Yr3 = e.yr;
-                                var value35: Float;
-                                value35 = (e1Cy6 + e.yr) * 24.0;
-                                var e1Hei5: Float;
-                                e1Hei5 = e.hei;
-                                var value36: Float;
-                                value36 = value35 - e.hei * 0.5;
-                                var e1Hei6: Float;
-                                e1Hei6 = e.hei;
-                                var value37: Float;
-                                value37 = value36 - e.hei * 0.5;
-                                var heiPx2: Float;
-                                heiPx2 = hitArea.heiPx;
+                                var e1Cy5: Int = e.cy;
+                                var e1Cy6: Float = e.cy;
+                                var e1Yr3: Float = e.yr;
+                                var value35: Float = (e1Cy6 + e.yr) * 24.0;
+                                var e1Hei5: Float = e.hei;
+                                var value36: Float = value35 - e.hei * 0.5;
+                                var e1Hei6: Float = e.hei;
+                                var value37: Float = value36 - e.hei * 0.5;
+                                var heiPx2: Float = hitArea.heiPx;
                                 flag5 = value32 >= value37 - hitArea.heiPx * 0.5;
                             } else {
                                 flag5 = false;
@@ -2107,56 +1933,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value38 = hitArea.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = hitArea.relativeTo;
+                                    var relativeTo22: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo23: Entity;
-                                        relativeTo23 = hitArea.relativeTo;
-                                        var cy14: Int;
-                                        cy14 = relativeTo23.cy;
-                                        var cy15: Float;
-                                        cy15 = relativeTo23.cy;
-                                        var yr8: Float;
-                                        yr8 = relativeTo23.yr;
-                                        var value39: Float;
-                                        value39 = (cy15 + relativeTo23.yr) * 24.0;
-                                        var relativeTo24: Entity;
-                                        relativeTo24 = hitArea.relativeTo;
+                                        var relativeTo23: Entity = hitArea.relativeTo;
+                                        var cy14: Int = relativeTo23.cy;
+                                        var cy15: Float = relativeTo23.cy;
+                                        var yr8: Float = relativeTo23.yr;
+                                        var value39: Float = (cy15 + relativeTo23.yr) * 24.0;
+                                        var relativeTo24: Entity = hitArea.relativeTo;
                                         value38 = value39 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo25: Entity;
-                                        relativeTo25 = hitArea.relativeTo;
-                                        var cy16: Int;
-                                        cy16 = relativeTo25.cy;
-                                        var cy17: Float;
-                                        cy17 = relativeTo25.cy;
-                                        var yr9: Float;
-                                        yr9 = relativeTo25.yr;
-                                        var value40: Float;
-                                        value40 = (cy17 + relativeTo25.yr) * 24.0;
-                                        var hei5: Float;
-                                        hei5 = relativeTo25.hei;
+                                        var relativeTo25: Entity = hitArea.relativeTo;
+                                        var cy16: Int = relativeTo25.cy;
+                                        var cy17: Float = relativeTo25.cy;
+                                        var yr9: Float = relativeTo25.yr;
+                                        var value40: Float = (cy17 + relativeTo25.yr) * 24.0;
+                                        var hei5: Float = relativeTo25.hei;
                                         value38 = value40 - relativeTo25.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy7: Int;
-                                e1Cy7 = e.cy;
-                                var e1Cy8: Float;
-                                e1Cy8 = e.cy;
-                                var e1Yr4: Float;
-                                e1Yr4 = e.yr;
-                                var value41: Float;
-                                value41 = (e1Cy8 + e.yr) * 24.0;
-                                var e1Hei7: Float;
-                                e1Hei7 = e.hei;
-                                var value42: Float;
-                                value42 = value41 - e.hei * 0.5;
-                                var e1Hei8: Float;
-                                e1Hei8 = e.hei;
-                                var value43: Float;
-                                value43 = value42 + e.hei * 0.5;
-                                var heiPx3: Float;
-                                heiPx3 = hitArea.heiPx;
+                                var e1Cy7: Int = e.cy;
+                                var e1Cy8: Float = e.cy;
+                                var e1Yr4: Float = e.yr;
+                                var value41: Float = (e1Cy8 + e.yr) * 24.0;
+                                var e1Hei7: Float = e.hei;
+                                var value42: Float = value41 - e.hei * 0.5;
+                                var e1Hei8: Float = e.hei;
+                                var value43: Float = value42 + e.hei * 0.5;
+                                var heiPx3: Float = hitArea.heiPx;
                                 flag = value38 < value43 + hitArea.heiPx * 0.5;
                             } else {
                                 flag = false;
@@ -2168,158 +1972,96 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value44 = hitArea.x;
                             } else {
-                                var relativeTo26: Entity;
-                                relativeTo26 = hitArea.relativeTo;
-                                var cx10: Int;
-                                cx10 = relativeTo26.cx;
-                                var cx11: Float;
-                                cx11 = relativeTo26.cx;
-                                var xr6: Float;
-                                xr6 = relativeTo26.xr;
-                                var value45: Float;
-                                value45 = cx11 + relativeTo26.xr;
-                                var relativeTo27: Entity;
-                                relativeTo27 = hitArea.relativeTo;
+                                var relativeTo26: Entity = hitArea.relativeTo;
+                                var cx10: Int = relativeTo26.cx;
+                                var cx11: Float = relativeTo26.cx;
+                                var xr6: Float = relativeTo26.xr;
+                                var value45: Float = cx11 + relativeTo26.xr;
+                                var relativeTo27: Entity = hitArea.relativeTo;
                                 value44 = value45 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var value46: Float;
                             if (hitArea.relativeTo == null) {
                                 value46 = hitArea.y;
                             } else {
-                                var relativeTo28: Entity;
-                                relativeTo28 = hitArea.relativeTo;
+                                var relativeTo28: Entity = hitArea.relativeTo;
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo29: Entity;
-                                    relativeTo29 = hitArea.relativeTo;
-                                    var cy18: Int;
-                                    cy18 = relativeTo29.cy;
-                                    var cy19: Float;
-                                    cy19 = relativeTo29.cy;
-                                    var yr10: Float;
-                                    yr10 = relativeTo29.yr;
-                                    var value47: Float;
-                                    value47 = cy19 + relativeTo29.yr;
-                                    var relativeTo30: Entity;
-                                    relativeTo30 = hitArea.relativeTo;
+                                    var relativeTo29: Entity = hitArea.relativeTo;
+                                    var cy18: Int = relativeTo29.cy;
+                                    var cy19: Float = relativeTo29.cy;
+                                    var yr10: Float = relativeTo29.yr;
+                                    var value47: Float = cy19 + relativeTo29.yr;
+                                    var relativeTo30: Entity = hitArea.relativeTo;
                                     value46 = value47 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo31: Entity;
-                                    relativeTo31 = hitArea.relativeTo;
-                                    var cy20: Int;
-                                    cy20 = relativeTo31.cy;
-                                    var cy21: Float;
-                                    cy21 = relativeTo31.cy;
-                                    var yr11: Float;
-                                    yr11 = relativeTo31.yr;
-                                    var value48: Float;
-                                    value48 = cy21 + relativeTo31.yr;
-                                    var hei6: Float;
-                                    hei6 = relativeTo31.hei;
+                                    var relativeTo31: Entity = hitArea.relativeTo;
+                                    var cy20: Int = relativeTo31.cy;
+                                    var cy21: Float = relativeTo31.cy;
+                                    var yr11: Float = relativeTo31.yr;
+                                    var value48: Float = cy21 + relativeTo31.yr;
+                                    var hei6: Float = relativeTo31.hei;
                                     value46 = value48 * 24.0 - relativeTo31.hei * 0.5 + hitArea.y;
                                 }
                             }
-                            var e1Cx9: Int;
-                            e1Cx9 = e.cx;
-                            var e1Cx10: Float;
-                            e1Cx10 = e.cx;
-                            var e1Xr5: Float;
-                            e1Xr5 = e.xr;
-                            var value49: Float;
-                            value49 = (e1Cx10 + e.xr) * 24.0;
-                            var e1Cy9: Int;
-                            e1Cy9 = e.cy;
-                            var e1Cy10: Float;
-                            e1Cy10 = e.cy;
-                            var e1Yr5: Float;
-                            e1Yr5 = e.yr;
-                            var value50: Float;
-                            value50 = (e1Cy10 + e.yr) * 24.0;
-                            var e1Hei9: Float;
-                            e1Hei9 = e.hei;
-                            var value51: Float;
-                            value51 = value50 - e.hei * 0.5;
-                            var widPx8: Float;
-                            widPx8 = hitArea.widPx;
-                            var value52: Float;
-                            value52 = hitArea.widPx / 24.0 * 24.0 * 0.5;
-                            var e1Radius5: Float;
-                            e1Radius5 = e.radius;
-                            var value53: Float;
-                            value53 = value52 + e.radius;
-                            var widPx9: Float;
-                            widPx9 = hitArea.widPx;
-                            var wid: Float;
-                            wid = hitArea.widPx / 24.0;
-                            var e1Radius6: Float;
-                            e1Radius6 = e.radius;
+                            var e1Cx9: Int = e.cx;
+                            var e1Cx10: Float = e.cx;
+                            var e1Xr5: Float = e.xr;
+                            var value49: Float = (e1Cx10 + e.xr) * 24.0;
+                            var e1Cy9: Int = e.cy;
+                            var e1Cy10: Float = e.cy;
+                            var e1Yr5: Float = e.yr;
+                            var value50: Float = (e1Cy10 + e.yr) * 24.0;
+                            var e1Hei9: Float = e.hei;
+                            var value51: Float = value50 - e.hei * 0.5;
+                            var widPx8: Float = hitArea.widPx;
+                            var value52: Float = hitArea.widPx / 24.0 * 24.0 * 0.5;
+                            var e1Radius5: Float = e.radius;
+                            var value53: Float = value52 + e.radius;
+                            var widPx9: Float = hitArea.widPx;
+                            var wid: Float = hitArea.widPx / 24.0;
+                            var e1Radius6: Float = e.radius;
                             flag = (value44 - value49) * (value44 - value49) + (value46 - value51) * (value46 - value51) <= value53 * (wid * 24.0 * 0.5 + e.radius);
                         } else {
                             var value55: Float;
                             if (hitArea.relativeTo == null) {
                                 value55 = hitArea.x;
                             } else {
-                                var relativeTo32: Entity;
-                                relativeTo32 = hitArea.relativeTo;
-                                var cx12: Int;
-                                cx12 = relativeTo32.cx;
-                                var cx13: Float;
-                                cx13 = relativeTo32.cx;
-                                var xr7: Float;
-                                xr7 = relativeTo32.xr;
-                                var value56: Float;
-                                value56 = cx13 + relativeTo32.xr;
-                                var relativeTo33: Entity;
-                                relativeTo33 = hitArea.relativeTo;
+                                var relativeTo32: Entity = hitArea.relativeTo;
+                                var cx12: Int = relativeTo32.cx;
+                                var cx13: Float = relativeTo32.cx;
+                                var xr7: Float = relativeTo32.xr;
+                                var value56: Float = cx13 + relativeTo32.xr;
+                                var relativeTo33: Entity = hitArea.relativeTo;
                                 value55 = value56 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
-                            var e1Cx11: Int;
-                            e1Cx11 = e.cx;
-                            var e1Cx12: Float;
-                            e1Cx12 = e.cx;
-                            var e1Xr6: Float;
-                            e1Xr6 = e.xr;
-                            var value57: Float;
-                            value57 = (e1Cx12 + e.xr) * 24.0;
-                            var widPx10: Float;
-                            widPx10 = hitArea.widPx;
-                            var value58: Float;
-                            value58 = value55 - hitArea.widPx * 0.5;
-                            var e1Radius7: Float;
-                            e1Radius7 = e.radius;
+                            var e1Cx11: Int = e.cx;
+                            var e1Cx12: Float = e.cx;
+                            var e1Xr6: Float = e.xr;
+                            var value57: Float = (e1Cx12 + e.xr) * 24.0;
+                            var widPx10: Float = hitArea.widPx;
+                            var value58: Float = value55 - hitArea.widPx * 0.5;
+                            var e1Radius7: Float = e.radius;
                             var flag6: Bool;
                             if (value57 >= value58 - e.radius * 0.75) {
                                 var value59: Float;
                                 if (hitArea.relativeTo == null) {
                                     value59 = hitArea.x;
                                 } else {
-                                    var relativeTo34: Entity;
-                                    relativeTo34 = hitArea.relativeTo;
-                                    var cx14: Int;
-                                    cx14 = relativeTo34.cx;
-                                    var cx15: Float;
-                                    cx15 = relativeTo34.cx;
-                                    var xr8: Float;
-                                    xr8 = relativeTo34.xr;
-                                    var value60: Float;
-                                    value60 = cx15 + relativeTo34.xr;
-                                    var relativeTo35: Entity;
-                                    relativeTo35 = hitArea.relativeTo;
+                                    var relativeTo34: Entity = hitArea.relativeTo;
+                                    var cx14: Int = relativeTo34.cx;
+                                    var cx15: Float = relativeTo34.cx;
+                                    var xr8: Float = relativeTo34.xr;
+                                    var value60: Float = cx15 + relativeTo34.xr;
+                                    var relativeTo35: Entity = hitArea.relativeTo;
                                     value59 = value60 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var e1Cx13: Int;
-                                e1Cx13 = e.cx;
-                                var e1Cx14: Float;
-                                e1Cx14 = e.cx;
-                                var e1Xr7: Float;
-                                e1Xr7 = e.xr;
-                                var value61: Float;
-                                value61 = e1Cx14 + e.xr;
-                                var widPx11: Float;
-                                widPx11 = hitArea.widPx;
-                                var value62: Float;
-                                value62 = value59 + hitArea.widPx * 0.5;
-                                var e1Radius8: Float;
-                                e1Radius8 = e.radius;
+                                var e1Cx13: Int = e.cx;
+                                var e1Cx14: Float = e.cx;
+                                var e1Xr7: Float = e.xr;
+                                var value61: Float = e1Cx14 + e.xr;
+                                var widPx11: Float = hitArea.widPx;
+                                var value62: Float = value59 + hitArea.widPx * 0.5;
+                                var e1Radius8: Float = e.radius;
                                 flag6 = value61 * 24.0 < value62 + e.radius * 0.75;
                             } else {
                                 flag6 = false;
@@ -2330,56 +2072,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value63 = hitArea.y;
                                 } else {
-                                    var relativeTo36: Entity;
-                                    relativeTo36 = hitArea.relativeTo;
+                                    var relativeTo36: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo37: Entity;
-                                        relativeTo37 = hitArea.relativeTo;
-                                        var cy22: Int;
-                                        cy22 = relativeTo37.cy;
-                                        var cy23: Float;
-                                        cy23 = relativeTo37.cy;
-                                        var yr12: Float;
-                                        yr12 = relativeTo37.yr;
-                                        var value64: Float;
-                                        value64 = cy23 + relativeTo37.yr;
-                                        var relativeTo38: Entity;
-                                        relativeTo38 = hitArea.relativeTo;
+                                        var relativeTo37: Entity = hitArea.relativeTo;
+                                        var cy22: Int = relativeTo37.cy;
+                                        var cy23: Float = relativeTo37.cy;
+                                        var yr12: Float = relativeTo37.yr;
+                                        var value64: Float = cy23 + relativeTo37.yr;
+                                        var relativeTo38: Entity = hitArea.relativeTo;
                                         value63 = value64 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo39: Entity;
-                                        relativeTo39 = hitArea.relativeTo;
-                                        var cy24: Int;
-                                        cy24 = relativeTo39.cy;
-                                        var cy25: Float;
-                                        cy25 = relativeTo39.cy;
-                                        var yr13: Float;
-                                        yr13 = relativeTo39.yr;
-                                        var value65: Float;
-                                        value65 = cy25 + relativeTo39.yr;
-                                        var hei7: Float;
-                                        hei7 = relativeTo39.hei;
+                                        var relativeTo39: Entity = hitArea.relativeTo;
+                                        var cy24: Int = relativeTo39.cy;
+                                        var cy25: Float = relativeTo39.cy;
+                                        var yr13: Float = relativeTo39.yr;
+                                        var value65: Float = cy25 + relativeTo39.yr;
+                                        var hei7: Float = relativeTo39.hei;
                                         value63 = value65 * 24.0 - relativeTo39.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy11: Int;
-                                e1Cy11 = e.cy;
-                                var e1Cy12: Float;
-                                e1Cy12 = e.cy;
-                                var e1Yr6: Float;
-                                e1Yr6 = e.yr;
-                                var value66: Float;
-                                value66 = (e1Cy12 + e.yr) * 24.0;
-                                var e1Hei10: Float;
-                                e1Hei10 = e.hei;
-                                var value67: Float;
-                                value67 = value66 - e.hei * 0.5;
-                                var heiPx4: Float;
-                                heiPx4 = hitArea.heiPx;
-                                var value68: Float;
-                                value68 = value63 - hitArea.heiPx * 0.5;
-                                var e1Radius9: Float;
-                                e1Radius9 = e.radius;
+                                var e1Cy11: Int = e.cy;
+                                var e1Cy12: Float = e.cy;
+                                var e1Yr6: Float = e.yr;
+                                var value66: Float = (e1Cy12 + e.yr) * 24.0;
+                                var e1Hei10: Float = e.hei;
+                                var value67: Float = value66 - e.hei * 0.5;
+                                var heiPx4: Float = hitArea.heiPx;
+                                var value68: Float = value63 - hitArea.heiPx * 0.5;
+                                var e1Radius9: Float = e.radius;
                                 flag8 = value67 >= value68 - e.radius * 0.75;
                             } else {
                                 flag8 = false;
@@ -2389,56 +2109,34 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value69 = hitArea.y;
                                 } else {
-                                    var relativeTo40: Entity;
-                                    relativeTo40 = hitArea.relativeTo;
+                                    var relativeTo40: Entity = hitArea.relativeTo;
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo41: Entity;
-                                        relativeTo41 = hitArea.relativeTo;
-                                        var cy26: Int;
-                                        cy26 = relativeTo41.cy;
-                                        var cy27: Float;
-                                        cy27 = relativeTo41.cy;
-                                        var yr14: Float;
-                                        yr14 = relativeTo41.yr;
-                                        var value70: Float;
-                                        value70 = cy27 + relativeTo41.yr;
-                                        var relativeTo42: Entity;
-                                        relativeTo42 = hitArea.relativeTo;
+                                        var relativeTo41: Entity = hitArea.relativeTo;
+                                        var cy26: Int = relativeTo41.cy;
+                                        var cy27: Float = relativeTo41.cy;
+                                        var yr14: Float = relativeTo41.yr;
+                                        var value70: Float = cy27 + relativeTo41.yr;
+                                        var relativeTo42: Entity = hitArea.relativeTo;
                                         value69 = value70 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo43: Entity;
-                                        relativeTo43 = hitArea.relativeTo;
-                                        var cy28: Int;
-                                        cy28 = relativeTo43.cy;
-                                        var cy29: Float;
-                                        cy29 = relativeTo43.cy;
-                                        var yr15: Float;
-                                        yr15 = relativeTo43.yr;
-                                        var value71: Float;
-                                        value71 = cy29 + relativeTo43.yr;
-                                        var hei8: Float;
-                                        hei8 = relativeTo43.hei;
+                                        var relativeTo43: Entity = hitArea.relativeTo;
+                                        var cy28: Int = relativeTo43.cy;
+                                        var cy29: Float = relativeTo43.cy;
+                                        var yr15: Float = relativeTo43.yr;
+                                        var value71: Float = cy29 + relativeTo43.yr;
+                                        var hei8: Float = relativeTo43.hei;
                                         value69 = value71 * 24.0 - relativeTo43.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var e1Cy13: Int;
-                                e1Cy13 = e.cy;
-                                var e1Cy14: Float;
-                                e1Cy14 = e.cy;
-                                var e1Yr7: Float;
-                                e1Yr7 = e.yr;
-                                var value72: Float;
-                                value72 = (e1Cy14 + e.yr) * 24.0;
-                                var e1Hei11: Float;
-                                e1Hei11 = e.hei;
-                                var value73: Float;
-                                value73 = value72 - e.hei * 0.5;
-                                var heiPx5: Float;
-                                heiPx5 = hitArea.heiPx;
-                                var value74: Float;
-                                value74 = value69 + hitArea.heiPx * 0.5;
-                                var e1Radius10: Float;
-                                e1Radius10 = e.radius;
+                                var e1Cy13: Int = e.cy;
+                                var e1Cy14: Float = e.cy;
+                                var e1Yr7: Float = e.yr;
+                                var value72: Float = (e1Cy14 + e.yr) * 24.0;
+                                var e1Hei11: Float = e.hei;
+                                var value73: Float = value72 - e.hei * 0.5;
+                                var heiPx5: Float = hitArea.heiPx;
+                                var value74: Float = value69 + hitArea.heiPx * 0.5;
+                                var e1Radius10: Float = e.radius;
                                 flag = value73 < value74 + e.radius * 0.75;
                             } else {
                                 flag = false;
@@ -2459,76 +2157,46 @@ class PirateChief extends en.Mob {
                     flag13 = false;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var e1Cx15: Int;
-                    e1Cx15 = e.cx;
-                    var e1Cy15: Int;
-                    e1Cy15 = e.cy;
+                    var e1Cx15: Int = e.cx;
+                    var e1Cy15: Int = e.cy;
                     if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
-                        var wid2: Int;
-                        wid2 = levelMap.wid;
+                        var wid2: Int = levelMap.wid;
                         flag13 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                     } else {
                         flag13 = true;
                     }
                 }
                 if (flag13) {
-                    var e1Cx16: Int;
-                    e1Cx16 = e.cx;
-                    var leftECx: Int;
-                    leftECx = e.cx - 1;
-                    var e1Cy16: Int;
-                    e1Cy16 = e.cy;
+                    var e1Cx16: Int = e.cx;
+                    var leftECx: Int = e.cx - 1;
+                    var e1Cy16: Int = e.cy;
                     flag12 = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var cx16: Int;
-                    cx16 = this.cx;
-                    var cx17: Float;
-                    cx17 = this.cx;
-                    var xr9: Float;
-                    xr9 = this.xr;
-                    var n7: Int;
-                    n7 = Std.int((cx17 + this.xr) * 24.0 / 24.0);
-                    var cy30: Int;
-                    cy30 = this.cy;
-                    var cy31: Float;
-                    cy31 = this.cy;
-                    var yr16: Float;
-                    yr16 = this.yr;
-                    var value75: Float;
-                    value75 = (cy31 + this.yr) * 24.0;
-                    var hei9: Float;
-                    hei9 = this.hei;
-                    var y: Int;
-                    y = Std.int((value75 - this.hei * 0.5) / 24.0);
-                    var e1Cx17: Int;
-                    e1Cx17 = e.cx;
-                    var e1Cx18: Float;
-                    e1Cx18 = e.cx;
-                    var e1Xr8: Float;
-                    e1Xr8 = e.xr;
-                    var n9: Int;
-                    n9 = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
-                    var e1Cy17: Int;
-                    e1Cy17 = e.cy;
-                    var e1Cy18: Float;
-                    e1Cy18 = e.cy;
-                    var e1Yr8: Float;
-                    e1Yr8 = e.yr;
-                    var value76: Float;
-                    value76 = (e1Cy18 + e.yr) * 24.0;
-                    var e1Hei12: Float;
-                    e1Hei12 = e.hei;
-                    var y2: Int;
-                    y2 = Std.int((value76 - e.hei * 0.5) / 24.0);
+                    var cx16: Int = this.cx;
+                    var cx17: Float = this.cx;
+                    var xr9: Float = this.xr;
+                    var n7: Int = Std.int((cx17 + this.xr) * 24.0 / 24.0);
+                    var cy30: Int = this.cy;
+                    var cy31: Float = this.cy;
+                    var yr16: Float = this.yr;
+                    var value75: Float = (cy31 + this.yr) * 24.0;
+                    var hei9: Float = this.hei;
+                    var y: Int = Std.int((value75 - this.hei * 0.5) / 24.0);
+                    var e1Cx17: Int = e.cx;
+                    var e1Cx18: Float = e.cx;
+                    var e1Xr8: Float = e.xr;
+                    var n9: Int = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
+                    var e1Cy17: Int = e.cy;
+                    var e1Cy18: Float = e.cy;
+                    var e1Yr8: Float = e.yr;
+                    var value76: Float = (e1Cy18 + e.yr) * 24.0;
+                    var e1Hei12: Float = e.hei;
+                    var y2: Int = Std.int((value76 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n11: Int;
-                        n11 = n7;
-                        var n: Int;
-                        n = y;
-                        var n2: Int;
-                        n2 = n9;
-                        var n3: Int;
-                        n3 = y2;
+                        var n11: Int = n7;
+                        var n: Int = y;
+                        var n2: Int = n9;
+                        var n3: Int = y2;
                         var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap2: LevelMap;
                         var collisions: Array<Int>;
@@ -2539,15 +2207,13 @@ class PirateChief extends en.Mob {
                         if (n7 >= 0 && n7 < levelMap4.wid && y >= 0 && y < levelMap4.hei) {
                             var flag16: Bool;
                             if (n7 >= 0 && n7 < levelMap4.wid && y >= 0 && y < levelMap4.hei) {
-                                var wid3: Int;
-                                wid3 = levelMap4.wid;
+                                var wid3: Int = levelMap4.wid;
                                 flag16 = levelMap4.collisions[n7 + y * levelMap4.wid] & 1 != 0;
                             } else {
                                 flag16 = true;
                             }
                             if (flag16) {
-                                var wid5: Int;
-                                wid5 = levelMap4.wid;
+                                var wid5: Int = levelMap4.wid;
                                 if (levelMap4.collisions[n7 + y * levelMap4.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (this._level == null) {
@@ -2612,20 +2278,16 @@ class PirateChief extends en.Mob {
                         var flag9: Bool;
                         if (!flag7) {
                             var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var wid6: Int;
-                            wid6 = levelMap5.wid;
-                            var cellIdx: Int;
-                            cellIdx = n7 + y * levelMap5.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var wid6: Int = levelMap5.wid;
+                            var cellIdx: Int = n7 + y * levelMap5.wid;
                             if (cellIdx >= levelMap5.fastSpots.length) {
                                 flag9 = false;
                             } else {
-                                var fastSpots2: Array<SpotFlags>;
-                                fastSpots2 = cast levelMap5.fastSpots;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap5.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag9 = true; } else { flag9 = false; }
+                                var fastSpots2: Array<SpotFlags> = cast levelMap5.fastSpots;
+                                var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                                flag9 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag9 = true;
@@ -2642,15 +2304,13 @@ class PirateChief extends en.Mob {
                             if (n9 >= 0 && n9 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                 var flag18: Bool;
                                 if (n9 >= 0 && n9 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
-                                    var wid7: Int;
-                                    wid7 = levelMap6.wid;
+                                    var wid7: Int = levelMap6.wid;
                                     flag18 = levelMap6.collisions[n9 + y2 * levelMap6.wid] & 1 != 0;
                                 } else {
                                     flag18 = true;
                                 }
                                 if (flag18) {
-                                    var wid8: Int;
-                                    wid8 = levelMap6.wid;
+                                    var wid8: Int = levelMap6.wid;
                                     if (levelMap6.collisions[n9 + y2 * levelMap6.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (this._level == null) {
@@ -2715,20 +2375,16 @@ class PirateChief extends en.Mob {
                             var flag11: Bool;
                             if (!flag10) {
                                 var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var wid9: Int;
-                                wid9 = levelMap7.wid;
-                                var cellIdx: Int;
-                                cellIdx = n9 + y2 * levelMap7.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var wid9: Int = levelMap7.wid;
+                                var cellIdx: Int = n9 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag11 = false;
                                 } else {
-                                    var fastSpots3: Array<SpotFlags>;
-                                    fastSpots3 = cast levelMap7.fastSpots;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag11 = true; } else { flag11 = false; }
+                                    var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag11 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag11 = true;
@@ -2740,16 +2396,11 @@ class PirateChief extends en.Mob {
                         if (flag17) {
                             flag12 = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n9 - n7;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag19: Bool;
-                            flag19 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n9 - n7;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag19: Bool = absDy > absDiff;
                             if (flag19) {
                                 n11 = y;
                                 n = n7;
@@ -2757,33 +2408,24 @@ class PirateChief extends en.Mob {
                                 n3 = n9;
                             }
                             if (n2 < n11) {
-                                var n20: Int;
-                                n20 = n11;
+                                var n20: Int = n11;
                                 n11 = n2;
                                 n2 = n20;
-                                var n21: Int;
-                                n21 = n;
+                                var n21: Int = n;
                                 n = n3;
                                 n3 = n21;
                             }
-                            var diff2: Int;
-                            diff2 = n2 - n11;
-                            var diff3: Int;
-                            diff3 = n3 - n;
+                            var diff2: Int = n2 - n11;
+                            var diff3: Int = n3 - n;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n26: Int;
-                            n26 = Math.floor(diff2 / 2.0);
-                            var n27: Int;
-                            n27 = n;
-                            var n4: Int;
-                            n4 = (n < n3 ? 1 : -1);
-                            var flag20: Bool;
-                            flag20 = true;
+                            var n26: Int = Math.floor(diff2 / 2.0);
+                            var n27: Int = n;
+                            var n4: Int = (n < n3 ? 1 : -1);
+                            var flag20: Bool = true;
                             if (flag19) {
-                                var n5: Int;
-                                n5 = n2 + 1;
+                                var n5: Int = n2 + 1;
                                 for (i in n11...n5) {
                                     var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap9: LevelMap;
@@ -2795,15 +2437,13 @@ class PirateChief extends en.Mob {
                                     if (n27 >= 0 && n27 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                         var flag21: Bool;
                                         if (n27 >= 0 && n27 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                            var wid4: Int;
-                                            wid4 = levelMap8.wid;
+                                            var wid4: Int = levelMap8.wid;
                                             flag21 = levelMap8.collisions[n27 + i * levelMap8.wid] & 1 != 0;
                                         } else {
                                             flag21 = true;
                                         }
                                         if (flag21) {
-                                            var wid10: Int;
-                                            wid10 = levelMap8.wid;
+                                            var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n27 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (this._level == null) {
@@ -2868,20 +2508,16 @@ class PirateChief extends en.Mob {
                                     var flag15: Bool;
                                     if (!flag14) {
                                         var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var wid11: Int;
-                                        wid11 = levelMap10.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = n27 + i * levelMap10.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var wid11: Int = levelMap10.wid;
+                                        var cellIdx: Int = n27 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag15 = false;
                                         } else {
-                                            var fastSpots4: Array<SpotFlags>;
-                                            fastSpots4 = cast levelMap10.fastSpots;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag15 = true; } else { flag15 = false; }
+                                            var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag15 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag15 = true;
@@ -2890,8 +2526,7 @@ class PirateChief extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n26 - absDiff3;
+                                    var diff: Int = n26 - absDiff3;
                                     n26 = diff;
                                     if (diff < 0) {
                                         n27 += n4;
@@ -2899,8 +2534,7 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                             } else {
-                                var n31: Int;
-                                n31 = n2 + 1;
+                                var n31: Int = n2 + 1;
                                 for (i2 in n11...n31) {
                                     var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
                                     var levelMap12: LevelMap;
@@ -2912,15 +2546,13 @@ class PirateChief extends en.Mob {
                                     if (i2 >= 0 && i2 < levelMap11.wid && n27 >= 0 && n27 < levelMap11.hei) {
                                         var flag23: Bool;
                                         if (i2 >= 0 && i2 < levelMap11.wid && n27 >= 0 && n27 < levelMap11.hei) {
-                                            var wid12: Int;
-                                            wid12 = levelMap11.wid;
+                                            var wid12: Int = levelMap11.wid;
                                             flag23 = levelMap11.collisions[i2 + n27 * levelMap11.wid] & 1 != 0;
                                         } else {
                                             flag23 = true;
                                         }
                                         if (flag23) {
-                                            var wid13: Int;
-                                            wid13 = levelMap11.wid;
+                                            var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n27 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (this._level == null) {
@@ -2985,20 +2617,16 @@ class PirateChief extends en.Mob {
                                     var flag24: Bool;
                                     if (!flag22) {
                                         var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var wid14: Int;
-                                        wid14 = levelMap13.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n27 * levelMap13.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var wid14: Int = levelMap13.wid;
+                                        var cellIdx: Int = i2 + n27 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag24 = false;
                                         } else {
-                                            var fastSpots5: Array<SpotFlags>;
-                                            fastSpots5 = cast levelMap13.fastSpots;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag24 = true; } else { flag24 = false; }
+                                            var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag24 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag24 = true;
@@ -3007,8 +2635,7 @@ class PirateChief extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n26 - absDiff3;
+                                    var diff: Int = n26 - absDiff3;
                                     n26 = diff;
                                     if (diff < 0) {
                                         n27 += n4;
@@ -3019,26 +2646,17 @@ class PirateChief extends en.Mob {
                             flag12 = flag20;
                         }
                     } else {
-                        var n35: Int;
-                        n35 = n7;
-                        var n36: Int;
-                        n36 = y;
-                        var n37: Int;
-                        n37 = n9;
-                        var n38: Int;
-                        n38 = y2;
+                        var n35: Int = n7;
+                        var n36: Int = y;
+                        var n37: Int = n9;
+                        var n38: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay(n7, y) && isPositionEmptyWithoutOneWay(n9, y2)) {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n9 - n7;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag25: Bool;
-                            flag25 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n9 - n7;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag25: Bool = absDy > absDiff;
                             if (flag25) {
                                 n35 = y;
                                 n36 = n7;
@@ -3046,42 +2664,31 @@ class PirateChief extends en.Mob {
                                 n38 = n9;
                             }
                             if (n37 < n35) {
-                                var n43: Int;
-                                n43 = n35;
+                                var n43: Int = n35;
                                 n35 = n37;
                                 n37 = n43;
-                                var n44: Int;
-                                n44 = n36;
+                                var n44: Int = n36;
                                 n36 = n38;
                                 n38 = n44;
                             }
-                            var diff2: Int;
-                            diff2 = n37 - n35;
-                            var diff3: Int;
-                            diff3 = n38 - n36;
+                            var diff2: Int = n37 - n35;
+                            var diff3: Int = n38 - n36;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n49: Int;
-                            n49 = Math.floor(diff2 / 2.0);
-                            var n50: Int;
-                            n50 = n36;
-                            var n51: Int;
-                            n51 = (n36 < n38 ? 1 : -1);
-                            var flag26: Bool;
-                            flag26 = true;
+                            var n49: Int = Math.floor(diff2 / 2.0);
+                            var n50: Int = n36;
+                            var n51: Int = (n36 < n38 ? 1 : -1);
+                            var flag26: Bool = true;
                             if (flag25) {
-                                var n52: Int;
-                                n52 = n37 + 1;
+                                var n52: Int = n37 + 1;
                                 for (i3 in n35...n52) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n50, i3);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n49 - absDiff3;
+                                    var diff: Int = n49 - absDiff3;
                                     n49 = diff;
                                     if (diff < 0) {
                                         n50 += n51;
@@ -3089,17 +2696,14 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                             } else {
-                                var n54: Int;
-                                n54 = n37 + 1;
+                                var n54: Int = n37 + 1;
                                 for (i4 in n35...n54) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n50);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n49 - absDiff3;
+                                    var diff: Int = n49 - absDiff3;
                                     n49 = diff;
                                     if (diff < 0) {
                                         n50 += n51;
@@ -3119,17 +2723,14 @@ class PirateChief extends en.Mob {
             if (flag12) {
                 tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess()) {
-                    var infProps: Data.Mob_skill_props;
-                    infProps = inf.props;
+                    var infProps: Data.Mob_skill_props = inf.props;
                     e.setAffectS(8, cast(inf.props.stunTime, Float));
-                    var dir4: Int;
-                    dir4 = this.dir;
+                    var dir4: Int = this.dir;
                     e.bump(this.dir * 0.03, 0.0, null);
                 } else {
                     if (atk.hitResult == HitResult.Block) {
                         this.hitCounts = null;
-                        var dir5: Int;
-                        dir5 = this.dir;
+                        var dir5: Int = this.dir;
                         super.bump(-this.dir * 0.03, 0.0, null);
                     }
                 }
@@ -3138,8 +2739,9 @@ class PirateChief extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var flag: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag: Bool = this._level != null
+            && (this._level == null ? null : this._level.map) != null
+            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return;
         }
@@ -3157,18 +2759,15 @@ class PirateChief extends en.Mob {
                     if (aTarget3 == null) {
                         value = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         value = dx * dx + centerY * centerY;
                     }
                     value2 = Math.sqrt(value);
                 }
                 var tr0_var361_2: Bool;
                 if (cast(range, Float) * 0.5 >= value2) {
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
+                    var aTarget2: Entity = this.aTarget;
                     var flag2: Bool;
                     var levelMap: level.LevelMap;
                     var levelMap2: level.LevelMap;
@@ -3263,7 +2862,8 @@ class PirateChief extends en.Mob {
                                     tr0_var40 = false;
                                 } else {
                                     fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -3316,7 +2916,8 @@ class PirateChief extends en.Mob {
                                         tr0_var45 = false;
                                     } else {
                                         fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot2 != null
+                                            && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -3403,7 +3004,8 @@ class PirateChief extends en.Mob {
                                                 tr0_var60 = false;
                                             } else {
                                                 fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot3 != null
+                                                    && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -3467,7 +3069,8 @@ class PirateChief extends en.Mob {
                                                 tr0_var581 = false;
                                             } else {
                                                 fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot4 != null
+                                                    && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -3561,8 +3164,7 @@ class PirateChief extends en.Mob {
                         this.move.stop();
                     }
                 } else {
-                    var aTarget4: Entity;
-                    aTarget4 = this.aTarget;
+                    var aTarget4: Entity = this.aTarget;
                     if (aTarget4 == null) {
                         value = 99999.0;
                     } else {
@@ -3570,34 +3172,28 @@ class PirateChief extends en.Mob {
                         if (aTarget4 == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                            var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         value = Math.sqrt(distSq);
                     }
                     if (cast(range, Float) < value) {
-                        var aTarget5: Entity;
-                        aTarget5 = this.aTarget;
+                        var aTarget5: Entity = this.aTarget;
                         var dir: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left: Int;
                             if (dir == -1) {
                                 left = super.get_pf().left;
                             } else {
-                                var pf2: Platform;
-                                pf2 = super.get_pf();
+                                var pf2: Platform = super.get_pf();
                                 left = pf2.left + pf2.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left;
+                            var diff: Float = cellX - left;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
                         if (absDiff <= 1.0) {
@@ -3606,10 +3202,8 @@ class PirateChief extends en.Mob {
                         } else {
                             var move: tool.AutoMove;
                             move = this.move;
-                            var pf3: Platform;
-                            pf3 = super.get_pf();
-                            var aTarget6: Entity;
-                            aTarget6 = this.aTarget;
+                            var pf3: Platform = super.get_pf();
+                            var aTarget6: Entity = this.aTarget;
                             move.goto(((aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) == -1 ? pf3.left : pf3.left + pf3.wid - 1), super.get_pf().walkY);
                         }
                     }
@@ -3627,8 +3221,7 @@ class PirateChief extends en.Mob {
             if (this.affects[23].length <= 0 && this.aTarget != null) {
                 var hitArea: tool.Area;
                 hitArea = this.hitArea;
-                var aTarget7: Entity;
-                aTarget7 = this.aTarget;
+                var aTarget7: Entity = this.aTarget;
                 if (aTarget7.life > 0 && !aTarget7.destroyed) {
                     if (aTarget7.useRectHitbox) {
                         if (hitArea.isCircle) {
@@ -3636,8 +3229,7 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value11 = hitArea.x;
                             } else {
-                                var relativeTo2: Entity;
-                                relativeTo2 = hitArea.relativeTo;
+                                var relativeTo2: Entity = hitArea.relativeTo;
                                 value11 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag5: Bool;
@@ -3646,8 +3238,7 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value12 = hitArea.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = hitArea.relativeTo;
+                                    var relativeTo3: Entity = hitArea.relativeTo;
                                     value12 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 flag5 = value12 < (aTarget7.cx + aTarget7.xr) * 24.0 + aTarget7.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3661,12 +3252,10 @@ class PirateChief extends en.Mob {
                                     value13 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = hitArea.relativeTo;
+                                        var relativeTo4: Entity = hitArea.relativeTo;
                                         value13 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = hitArea.relativeTo;
+                                        var relativeTo5: Entity = hitArea.relativeTo;
                                         value13 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea.y;
                                     }
                                 }
@@ -3680,12 +3269,10 @@ class PirateChief extends en.Mob {
                                     value14 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = hitArea.relativeTo;
+                                        var relativeTo6: Entity = hitArea.relativeTo;
                                         value14 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo7: Entity;
-                                        relativeTo7 = hitArea.relativeTo;
+                                        var relativeTo7: Entity = hitArea.relativeTo;
                                         value14 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea.y;
                                     }
                                 }
@@ -3698,8 +3285,7 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value15 = hitArea.x;
                             } else {
-                                var relativeTo8: Entity;
-                                relativeTo8 = hitArea.relativeTo;
+                                var relativeTo8: Entity = hitArea.relativeTo;
                                 value15 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag7: Bool;
@@ -3708,8 +3294,7 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value16 = hitArea.x;
                                 } else {
-                                    var relativeTo9: Entity;
-                                    relativeTo9 = hitArea.relativeTo;
+                                    var relativeTo9: Entity = hitArea.relativeTo;
                                     value16 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 flag7 = value16 < (aTarget7.cx + aTarget7.xr) * 24.0 + aTarget7.radius + hitArea.widPx * 0.5;
@@ -3723,12 +3308,10 @@ class PirateChief extends en.Mob {
                                     value17 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = hitArea.relativeTo;
+                                        var relativeTo10: Entity = hitArea.relativeTo;
                                         value17 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo11: Entity;
-                                        relativeTo11 = hitArea.relativeTo;
+                                        var relativeTo11: Entity = hitArea.relativeTo;
                                         value17 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea.y;
                                     }
                                 }
@@ -3742,12 +3325,10 @@ class PirateChief extends en.Mob {
                                     value18 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo12: Entity;
-                                        relativeTo12 = hitArea.relativeTo;
+                                        var relativeTo12: Entity = hitArea.relativeTo;
                                         value18 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo13: Entity;
-                                        relativeTo13 = hitArea.relativeTo;
+                                        var relativeTo13: Entity = hitArea.relativeTo;
                                         value18 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea.y;
                                     }
                                 }
@@ -3762,8 +3343,7 @@ class PirateChief extends en.Mob {
                             if (hitArea.relativeTo == null) {
                                 value19 = hitArea.x;
                             } else {
-                                var relativeTo14: Entity;
-                                relativeTo14 = hitArea.relativeTo;
+                                var relativeTo14: Entity = hitArea.relativeTo;
                                 value19 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var value20: Float;
@@ -3771,27 +3351,22 @@ class PirateChief extends en.Mob {
                                 value20 = hitArea.y;
                             } else {
                                 if (hitArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = hitArea.relativeTo;
+                                    var relativeTo15: Entity = hitArea.relativeTo;
                                     value20 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
-                                    var relativeTo16: Entity;
-                                    relativeTo16 = hitArea.relativeTo;
+                                    var relativeTo16: Entity = hitArea.relativeTo;
                                     value20 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
                                 }
                             }
-                            var aTargetX: Float;
-                            aTargetX = (aTarget7.cx + aTarget7.xr) * 24.0;
-                            var aTargetCenterY: Float;
-                            aTargetCenterY = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5;
+                            var aTargetX: Float = (aTarget7.cx + aTarget7.xr) * 24.0;
+                            var aTargetCenterY: Float = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5;
                             flag4 = (value19 - aTargetX) * (value19 - aTargetX) + (value20 - aTargetCenterY) * (value20 - aTargetCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius);
                         } else {
                             var value23: Float;
                             if (hitArea.relativeTo == null) {
                                 value23 = hitArea.x;
                             } else {
-                                var relativeTo17: Entity;
-                                relativeTo17 = hitArea.relativeTo;
+                                var relativeTo17: Entity = hitArea.relativeTo;
                                 value23 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var flag9: Bool;
@@ -3800,8 +3375,7 @@ class PirateChief extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value24 = hitArea.x;
                                 } else {
-                                    var relativeTo18: Entity;
-                                    relativeTo18 = hitArea.relativeTo;
+                                    var relativeTo18: Entity = hitArea.relativeTo;
                                     value24 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 flag9 = (aTarget7.cx + aTarget7.xr) * 24.0 < value24 + hitArea.widPx * 0.5 + aTarget7.radius * 0.75;
@@ -3815,12 +3389,10 @@ class PirateChief extends en.Mob {
                                     value25 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity;
-                                        relativeTo19 = hitArea.relativeTo;
+                                        var relativeTo19: Entity = hitArea.relativeTo;
                                         value25 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo20: Entity;
-                                        relativeTo20 = hitArea.relativeTo;
+                                        var relativeTo20: Entity = hitArea.relativeTo;
                                         value25 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea.y;
                                     }
                                 }
@@ -3834,12 +3406,10 @@ class PirateChief extends en.Mob {
                                     value26 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo21: Entity;
-                                        relativeTo21 = hitArea.relativeTo;
+                                        var relativeTo21: Entity = hitArea.relativeTo;
                                         value26 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = hitArea.relativeTo;
+                                        var relativeTo22: Entity = hitArea.relativeTo;
                                         value26 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea.y;
                                     }
                                 }

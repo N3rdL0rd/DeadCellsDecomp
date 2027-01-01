@@ -61,14 +61,11 @@ class Paw extends tool.Chain {
                 if (segment.sprite.groupName != this.clawSpriteName) {
                     var sprite: HSpriteBE;
                     sprite = segment.sprite;
-                    var lib2: SpriteLib;
-                    lib2 = this.lib;
+                    var lib2: SpriteLib = this.lib;
                     var clawSpriteName: String;
                     clawSpriteName = this.clawSpriteName;
-                    var frameReset:Int;
-                    frameReset = 0;
-                    var flag: Bool;
-                    flag = false;
+                    var frameReset: Int = 0;
+                    var flag: Bool = false;
                     if (lib2 != null && sprite.lib != lib2) {
                         flag = true;
                         if (clawSpriteName == null) {
@@ -84,8 +81,7 @@ class Paw extends tool.Chain {
                             sprite.lib.addChild(sprite);
                         }
                         if (sprite.pivot.isUndefined) {
-                            var pivot2: SpritePivot;
-                            pivot2 = sprite.pivot;
+                            var pivot2: SpritePivot = sprite.pivot;
                             pivot2.centerFactorX = sprite.lib.defaultCenterX;
                             pivot2.centerFactorY = sprite.lib.defaultCenterY;
                             pivot2.usingFactor = true;
@@ -102,16 +98,12 @@ class Paw extends tool.Chain {
                         sprite.frame = frameReset;
                     }
                     if (!sprite.destroyed && sprite.groupName != null && flag) {
-                        var lib4: SpriteLib;
-                        lib4 = sprite.lib;
-                        var groupName2: String;
-                        groupName2 = sprite.groupName;
+                        var lib4: SpriteLib = sprite.lib;
+                        var groupName2: String = sprite.groupName;
                         var currentGroup: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                         sprite.group = currentGroup;
-                        var lib3: SpriteLib;
-                        lib3 = sprite.lib;
-                        var groupName3: String;
-                        groupName3 = sprite.groupName;
+                        var lib3: SpriteLib = sprite.lib;
+                        var groupName3: String = sprite.groupName;
                         var currentGroup2: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
                         var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frameReset]);
                         sprite.frameData = frame;
@@ -130,14 +122,11 @@ class Paw extends tool.Chain {
             for (i in 0...(this.lastSegmentIndex)) {
                 segment = this.chainSegments[i];
                 if (segment.sprite.groupName != "paw") {
-                    var sprite2: HSpriteBE;
-                    sprite2 = segment.sprite;
-                    var lib5: SpriteLib;
-                    lib5 = this.lib;
+                    var sprite2: HSpriteBE = segment.sprite;
+                    var lib5: SpriteLib = this.lib;
                     var random: Int;
                     random = Std.random(5);
-                    var flag2: Bool;
-                    flag2 = false;
+                    var flag2: Bool = false;
                     if (lib5 != null && sprite2.lib != lib5) {
                         flag2 = true;
                         if (sprite2.allocated && sprite2.lib != null) {
@@ -148,8 +137,7 @@ class Paw extends tool.Chain {
                             sprite2.lib.addChild(sprite2);
                         }
                         if (sprite2.pivot.isUndefined) {
-                            var pivot3: SpritePivot;
-                            pivot3 = sprite2.pivot;
+                            var pivot3: SpritePivot = sprite2.pivot;
                             pivot3.centerFactorX = sprite2.lib.defaultCenterX;
                             pivot3.centerFactorY = sprite2.lib.defaultCenterY;
                             pivot3.usingFactor = true;
@@ -166,16 +154,12 @@ class Paw extends tool.Chain {
                         sprite2.frame = random;
                     }
                     if (!sprite2.destroyed && sprite2.groupName != null && flag2) {
-                        var lib6: SpriteLib;
-                        lib6 = sprite2.lib;
-                        var groupName4: String;
-                        groupName4 = sprite2.groupName;
+                        var lib6: SpriteLib = sprite2.lib;
+                        var groupName4: String = sprite2.groupName;
                         var currentGroup3: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
                         sprite2.group = currentGroup3;
-                        var lib7: SpriteLib;
-                        lib7 = sprite2.lib;
-                        var groupName5: String;
-                        groupName5 = sprite2.groupName;
+                        var lib7: SpriteLib = sprite2.lib;
+                        var groupName5: String = sprite2.groupName;
                         var currentGroup4: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
                         var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[random]);
                         sprite2.frameData = frame2;
@@ -321,21 +305,14 @@ class AnimatedPaw {
                 case 0, 2:
                 case 1:
                     if (this.cd.has("movingCD")) {
-                        var ratio: Float;
-                        ratio = this.cd.getRatio("movingCD");
-                        var moveToX: Float;
-                        moveToX = this.moveTo.x;
-                        var anchoredPoint4: tool.FPoint;
-                        anchoredPoint4 = this.anchoredPoint;
-                        var value: Float;
-                        value = (this.moveFrom.x - moveToX) * ratio;
+                        var ratio: Float = this.cd.getRatio("movingCD");
+                        var moveToX: Float = this.moveTo.x;
+                        var anchoredPoint4: tool.FPoint = this.anchoredPoint;
+                        var value: Float = (this.moveFrom.x - moveToX) * ratio;
                         anchoredPoint4.x = moveToX + value;
-                        var moveToY: Float;
-                        moveToY = this.moveTo.y;
-                        var anchoredPoint5: tool.FPoint;
-                        anchoredPoint5 = this.anchoredPoint;
-                        var value2: Float;
-                        value2 = (this.moveFrom.y - moveToY) * ratio;
+                        var moveToY: Float = this.moveTo.y;
+                        var anchoredPoint5: tool.FPoint = this.anchoredPoint;
+                        var value2: Float = (this.moveFrom.y - moveToY) * ratio;
                         anchoredPoint5.y = moveToY + value2;
                         var offset: Float;
                         if (ratio > 0.5) {
@@ -345,8 +322,7 @@ class AnimatedPaw {
                         } else {
                             offset = this.yStepOffset * ratio;
                         }
-                        var enumIndex2: Int;
-                        enumIndex2 = Type.enumIndex(this.mode);
+                        var enumIndex2: Int = Type.enumIndex(this.mode);
                         var anchoredPoint6: tool.FPoint;
                         var anchoredPoint7: tool.FPoint;
                         switch (enumIndex2) {
@@ -359,8 +335,7 @@ class AnimatedPaw {
                         }
                     } else {
                         this.state = en.mob.PawState.Fixed;
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
                         cd2.setF("fixedCD", this.fixedCD / currentMobSpeed * this.cd.baseFps, false);
                     }
             }

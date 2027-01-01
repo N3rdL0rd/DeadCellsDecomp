@@ -636,9 +636,7 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.fx.tailLineDots(this.hero, 16711680, 1.0, 2.0, cast 1);
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
             var cd3: Cooldown = this.cd;
-            var flag2: Bool;
-            flag2 = cd3._hasSetF(843055104, 0.06 * this.cd.baseFps);
-            if (flag2) {
+            if (cd3._hasSetF(843055104, 0.06 * this.cd.baseFps)) {
                 tool.OnionSkin.fromEntity(this.hero, null, 16711680, 0.15);
                 tool.OnionSkin.fromEntity(this.king, null, 16711680, 0.15);
             }

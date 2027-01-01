@@ -73,10 +73,8 @@ class Katana extends tool.Weapon {
             var owner2: en.Hero = this.owner;
             this.owner._level.fx.leavesBurst((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, this.owner.dir);
             if (this.owner.hasSkin(null, "KatanaZero")) {
-                var owner5: en.Hero;
-                owner5 = this.owner;
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var owner5: en.Hero = this.owner;
+                var owner3: en.Hero = this.owner;
                 this.owner._level.fx.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI));
             }
             this.nextIsChargeAtk = false;
@@ -89,10 +87,8 @@ class Katana extends tool.Weapon {
             super.setCritFeedback(0.7);
         } else {
             if (super.get_cycle() == 2) {
-                var owner6: en.Hero;
-                owner6 = this.owner;
-                var owner7: en.Hero;
-                owner7 = this.owner;
+                var owner6: en.Hero = this.owner;
+                var owner7: en.Hero = this.owner;
                 this.owner._level.fx.stoneExplosion((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 2 * 24, (owner7.cy + owner7.yr) * 24.0, 19.200000000000003, 4940167, null, null);
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.stomp_char3, 0.5, null, null);
                 this.owner._level.viewport.shakeS(0.3, 0.5, 0.3);
@@ -112,46 +108,38 @@ class Katana extends tool.Weapon {
             if (owner9._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner9._team;
+                var team: tool.Team = owner9._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 e2 = e.next();
                 var ownerAlive: Bool;
                 if (Std.is(e2, en.inter.Door) && !this.destroyed) {
-                    var owner10: en.Hero;
-                    owner10 = this.owner;
+                    var owner10: en.Hero = this.owner;
                     ownerAlive = owner10.life > 0 && !owner10.destroyed;
                 } else {
                     ownerAlive = false;
                 }
                 if (ownerAlive && e2.canBeHit() && super.canHit(e2, null)) {
-                    var atkTp: tool.atk.AttackData;
-                    atkTp = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                    var atkTp: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     tool.atk.AttackUtils.hit(atkTp, e2);
                 }
                 var flag2: Bool;
                 if (!this.destroyed && e2.life > 0 && !e2.destroyed) {
-                    var owner11: en.Hero;
-                    owner11 = this.owner;
+                    var owner11: en.Hero = this.owner;
                     flag2 = owner11.life > 0 && !owner11.destroyed;
                 } else {
                     flag2 = false;
                 }
                 if (flag2 && e2.canBeHit()) {
-                    var owner12: en.Hero;
-                    owner12 = this.owner;
-                    var dy: Float;
-                    dy = e2.cy + e2.yr - (owner12.cy + owner12.yr);
+                    var owner12: en.Hero = this.owner;
+                    var dy: Float = e2.cy + e2.yr - (owner12.cy + owner12.yr);
                     if ((dy < 0.0 ? -dy : dy) < 3.0 && e2.cx >= Math.min(this.currentStart - 1, this.currentEnd - 1)) {
-                        var e1Cx: Float;
-                        e1Cx = e2.cx;
+                        var e1Cx: Float = e2.cx;
                         if (Math.max(this.currentEnd + 1, this.currentStart + 1) >= e1Cx) {
                             this.atkTpDmgMul += { var value4 = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float); (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)); };
                             if (Std.is(e2, en.Mob)) {
-                                var e1_2: en.Mob;
-                                e1_2 = (cast e2 : en.Mob);
+                                var e1_2: en.Mob = (cast e2 : en.Mob);
                                 if (e1_2._infos == null) {
                                     e1_2._infos = Data.mob.byId.get(e1_2.type);
                                 }
@@ -197,8 +185,7 @@ class Katana extends tool.Weapon {
             if (owner13._team == null) {
                 e = null;
             } else {
-                var team2: tool.Team;
-                team2 = owner13._team;
+                var team2: tool.Team = owner13._team;
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
@@ -271,15 +258,13 @@ class Katana extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var owner2: en.Hero = this.owner;
             var e1Cx2: Float = e2.cx;
             var value2: Float = e1Cx2 + e2.xr;
             var cx3: Float = owner2.cx;
             var value3: Float = value2 - (cx3 + owner2.xr);
-            var distMobX: Float;
-            distMobX = (value3 < 0.0 ? -value3 : value3);
+            var distMobX: Float = (value3 < 0.0 ? -value3 : value3);
             var flag: Bool;
             if (!this.destroyed && Std.is(e2, en.Mob) && e2.life > 0 && !e2.destroyed) {
                 var owner3: en.Hero = this.owner;
@@ -298,10 +283,8 @@ class Katana extends tool.Weapon {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e2.cx;
-                    var e1Cy: Int;
-                    e1Cy = e2.cy;
+                    var e1Cx3: Int = e2.cx;
+                    var e1Cy: Int = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
                         var wid2: Int;
                         flag3 = levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0;
@@ -310,39 +293,24 @@ class Katana extends tool.Weapon {
                     }
                 }
                 if (flag3) {
-                    var leftECx: Int;
-                    leftECx = e2.cx - 1;
+                    var leftECx: Int = e2.cx - 1;
                     flag2 = owner7.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner7.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var cx5: Float;
-                    cx5 = owner7.cx;
-                    var cx: Int;
-                    cx = Std.int((cx5 + owner7.xr) * 24.0 / 24.0);
-                    var cy3: Float;
-                    cy3 = owner7.cy;
-                    var value4: Float;
-                    value4 = (cy3 + owner7.yr) * 24.0;
-                    var n3: Int;
-                    n3 = Std.int((value4 - owner7.hei * 0.5) / 24.0);
-                    var e1Cx6: Float;
-                    e1Cx6 = e2.cx;
-                    var cx2: Int;
-                    cx2 = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
-                    var e1Cy4: Float;
-                    e1Cy4 = e2.cy;
-                    var value5: Float;
-                    value5 = (e1Cy4 + e2.yr) * 24.0;
-                    var n5: Int;
-                    n5 = Std.int((value5 - e2.hei * 0.5) / 24.0);
+                    var cx5: Float = owner7.cx;
+                    var cx: Int = Std.int((cx5 + owner7.xr) * 24.0 / 24.0);
+                    var cy3: Float = owner7.cy;
+                    var value4: Float = (cy3 + owner7.yr) * 24.0;
+                    var n3: Int = Std.int((value4 - owner7.hei * 0.5) / 24.0);
+                    var e1Cx6: Float = e2.cx;
+                    var cx2: Int = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
+                    var e1Cy4: Float = e2.cy;
+                    var value5: Float = (e1Cy4 + e2.yr) * 24.0;
+                    var n5: Int = Std.int((value5 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = cx;
-                        var n7: Int;
-                        n7 = n3;
-                        var n8: Int;
-                        n8 = cx2;
-                        var n9: Int;
-                        n9 = n5;
+                        var n6: Int = cx;
+                        var n7: Int = n3;
+                        var n8: Int = cx2;
+                        var n9: Int = n5;
                         var levelMap2: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
@@ -376,18 +344,16 @@ class Katana extends tool.Weapon {
                         var flag5: Bool;
                         if (!flag4) {
                             var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
+                            var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
-                            var cellIdx: Int;
-                            cellIdx = cx + n3 * levelMap4.wid;
+                            var cellIdx: Int = cx + n3 * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag5 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -427,18 +393,16 @@ class Katana extends tool.Weapon {
                             var flag8: Bool;
                             if (!flag7) {
                                 var levelMap7: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
+                                var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var cellIdx: Int;
-                                cellIdx = cx2 + n5 * levelMap7.wid;
+                                var cellIdx: Int = cx2 + n5 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag8 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag8 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag8 = true;
@@ -450,16 +414,11 @@ class Katana extends tool.Weapon {
                         if (flag6) {
                             flag2 = false;
                         } else {
-                            var diff: Int;
-                            diff = n5 - n3;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var flag9: Bool;
-                            flag9 = absDiff > absDx;
+                            var diff: Int = n5 - n3;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag9: Bool = absDiff > absDx;
                             if (flag9) {
                                 n6 = n3;
                                 n7 = cx;
@@ -467,30 +426,22 @@ class Katana extends tool.Weapon {
                                 n9 = cx2;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff2: Int;
-                            diff2 = n8 - n6;
-                            var diff3: Int;
-                            diff3 = n9 - n7;
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n22: Int;
-                            n22 = Math.floor(diff2 / 2.0);
-                            var n23: Int;
-                            n23 = n7;
-                            var n24: Int;
-                            n24 = (n7 < n9 ? 1 : -1);
-                            var flag10: Bool;
-                            flag10 = true;
+                            var n22: Int = Math.floor(diff2 / 2.0);
+                            var n23: Int = n7;
+                            var n24: Int = (n7 < n9 ? 1 : -1);
+                            var flag10: Bool = true;
                             if (flag9) {
                                 for (i2 in n6...n8 + 1) {
                                     var levelMap8: LevelMap = (owner7._level == null ? null : owner7._level.map);
@@ -526,18 +477,16 @@ class Katana extends tool.Weapon {
                                     var flag12: Bool;
                                     if (!flag11) {
                                         var levelMap10: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
+                                        var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n23 + i2 * levelMap10.wid;
+                                        var cellIdx: Int = n23 + i2 * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag12 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -546,8 +495,7 @@ class Katana extends tool.Weapon {
                                         flag10 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -589,18 +537,16 @@ class Katana extends tool.Weapon {
                                     var flag14: Bool;
                                     if (!flag13) {
                                         var levelMap13: LevelMap = (owner7._level == null ? null : owner7._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
+                                        var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i3 + n23 * levelMap13.wid;
+                                        var cellIdx: Int = i3 + n23 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag14 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag14 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -609,8 +555,7 @@ class Katana extends tool.Weapon {
                                         flag10 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -621,28 +566,19 @@ class Katana extends tool.Weapon {
                             flag2 = flag10;
                         }
                     } else {
-                        var n29: Int;
-                        n29 = cx;
-                        var n30: Int;
-                        n30 = n3;
-                        var n31: Int;
-                        n31 = cx2;
-                        var n32: Int;
-                        n32 = n5;
+                        var n29: Int = cx;
+                        var n30: Int = n3;
+                        var n31: Int = cx2;
+                        var n32: Int = n5;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(cx2, n5))) {
                             flag2 = false;
                         } else {
-                            var diff: Int;
-                            diff = n5 - n3;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var flag15: Bool;
-                            flag15 = absDiff > absDx;
+                            var diff: Int = n5 - n3;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag15: Bool = absDiff > absDx;
                             if (flag15) {
                                 n29 = n3;
                                 n30 = cx;
@@ -650,38 +586,29 @@ class Katana extends tool.Weapon {
                                 n32 = cx2;
                             }
                             if (n31 < n29) {
-                                var n37: Int;
-                                n37 = n29;
+                                var n37: Int = n29;
                                 n29 = n31;
                                 n31 = n37;
-                                var n38: Int;
-                                n38 = n30;
+                                var n38: Int = n30;
                                 n30 = n32;
                                 n32 = n38;
                             }
-                            var diff2: Int;
-                            diff2 = n31 - n29;
-                            var diff3: Int;
-                            diff3 = n32 - n30;
+                            var diff2: Int = n31 - n29;
+                            var diff3: Int = n32 - n30;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n43: Int;
-                            n43 = Math.floor(diff2 / 2.0);
-                            var n44: Int;
-                            n44 = n30;
-                            var n45: Int;
-                            n45 = (n30 < n32 ? 1 : -1);
-                            var flag16: Bool;
-                            flag16 = true;
+                            var n43: Int = Math.floor(diff2 / 2.0);
+                            var n44: Int = n30;
+                            var n45: Int = (n30 < n32 ? 1 : -1);
+                            var flag16: Bool = true;
                             if (flag15) {
                                 for (i4 in n29...n31 + 1) {
                                     if (!isPositionEmptyWithoutOneWay(n44, i4)) {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n43 - absDiff3;
+                                    var diff: Int = n43 - absDiff3;
                                     n43 = diff;
                                     if (diff < 0) {
                                         n44 += n45;
@@ -694,8 +621,7 @@ class Katana extends tool.Weapon {
                                         flag16 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n43 - absDiff3;
+                                    var diff: Int = n43 - absDiff3;
                                     n43 = diff;
                                     if (diff < 0) {
                                         n44 += n45;
@@ -720,12 +646,9 @@ class Katana extends tool.Weapon {
         }
         var lastPosCx: Int = this.owner.cx;
         for (i in 0...range) {
-            var value6: Float;
-            value6 = this.owner.cx + i * this.owner.dir;
-            var posCx: Int;
-            posCx = Std.int(value6);
-            var levelMap: LevelMap;
-            levelMap = this.owner._level.map;
+            var value6: Float = this.owner.cx + i * this.owner.dir;
+            var posCx: Int = Std.int(value6);
+            var levelMap: LevelMap = this.owner._level.map;
             if (posCx >= 0 && posCx < levelMap.wid && tcy >= 0 && tcy < levelMap.hei) {
                 var wid15: Int;
                 nextIsChargeAtk = levelMap.collisions[posCx + tcy * levelMap.wid] & 1 != 0;
@@ -733,10 +656,8 @@ class Katana extends tool.Weapon {
                 nextIsChargeAtk = true;
             }
             if (nextIsChargeAtk) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var prevTcy: Int;
-                prevTcy = tcy - 1;
+                var levelMap: LevelMap = this.owner._level.map;
+                var prevTcy: Int = tcy - 1;
                 if (posCx >= 0 && posCx < levelMap.wid && tcy - 1 >= 0 && tcy - 1 < levelMap.hei) {
                     var wid16: Int;
                     nextIsChargeAtk = levelMap.collisions[posCx + prevTcy * levelMap.wid] & 1 != 0;
@@ -795,8 +716,7 @@ class Katana extends tool.Weapon {
                 throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
             }
             var onExecute: (Void -> Bool) = this.onExecute;
-            var onExecute3: (Void -> Void);
-            onExecute3 = onExecute;
+            var onExecute3: (Void -> Void) = onExecute;
             getCdObject.cb = onExecute3;
         }
     }
@@ -881,12 +801,9 @@ class Katana extends tool.Weapon {
                 if (m == null) {
                     distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = 0.020833333333333332;
-                    var dx: Float;
-                    dx = owner.cx + owner.xr - (m.cx + m.xr);
-                    var ownerCenterY: Float;
-                    ownerCenterY = owner.cy + owner.yr - value3 * owner.hei - (m.cy + m.yr - value3 * m.hei);
+                    var value3: Float = 0.020833333333333332;
+                    var dx: Float = owner.cx + owner.xr - (m.cx + m.xr);
+                    var ownerCenterY: Float = owner.cy + owner.yr - value3 * owner.hei - (m.cy + m.yr - value3 * m.hei);
                     distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
                 dist = Math.sqrt(distSq);

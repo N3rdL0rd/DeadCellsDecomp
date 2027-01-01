@@ -48,8 +48,7 @@ class GroundSaw extends en.Active {
             var e: HSprite = Assets.gameElements.h_get("saw", 0, 0.5, 0.5);
             this.sawSprites.push(e);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
-            var sS: Float;
-            sS = s.s;
+            var sS: Float = s.s;
             e.scaleX = sS;
             e.scaleY = sS;
         }
@@ -77,13 +76,9 @@ class GroundSaw extends en.Active {
     public override function init(): Void {
         var itemData: Data.Item;
         var levelMap: LevelMap;
-        var noColl: Bool;
         var levelMap2: LevelMap;
-        var hasColl: Bool;
         var levelMap3: LevelMap;
-        var noColl2: Bool;
         var levelMap4: LevelMap;
-        var hasColl2: Bool;
         super.clearActiveCells();
         this.left = this.cx;
         if (this.item == null) {
@@ -95,6 +90,7 @@ class GroundSaw extends en.Active {
         var d: Int = Std.int(cast(itemData.props.distance, Float));
         while (true) {
             var diff: Float = this.left - this.cx;
+            var noColl: Bool;
             if ((diff < 0.0 ? -diff : diff) < (d : Float)) {
                 if (this._level == null) {
                     levelMap = null;
@@ -107,6 +103,7 @@ class GroundSaw extends en.Active {
             } else {
                 noColl = false;
             }
+            var hasColl: Bool;
             if (noColl) {
                 if (this._level == null) {
                     levelMap2 = null;
@@ -127,6 +124,7 @@ class GroundSaw extends en.Active {
         this.right = this.cx;
         while (true) {
             var diff: Float = this.right - this.cx;
+            var noColl2: Bool;
             if ((diff < 0.0 ? -diff : diff) < (d : Float)) {
                 if (this._level == null) {
                     levelMap3 = null;
@@ -139,6 +137,7 @@ class GroundSaw extends en.Active {
             } else {
                 noColl2 = false;
             }
+            var hasColl2: Bool;
             if (noColl2) {
                 if (this._level == null) {
                     levelMap4 = null;

@@ -255,29 +255,21 @@ class DookuArena extends DynamicBiomeDisp {
     public function renderFrise(): Void {
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
+            var lmapWid: Int = this.lmap.wid;
             for (cx in 0...lmapWid) {
-                var lmap5: LevelMap;
-                lmap5 = this.lmap;
+                var lmap5: LevelMap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
                 if (df & 24 == 8) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    var lmap2: LevelMap = this.lmap;
                     if (lmap2.hasCollEq(cx, cy + 1, 225, 1)) {
-                        var tileToAdd: String;
-                        tileToAdd = "frieze";
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
-                        var rightCx: Int;
-                        rightCx = cx + 1;
+                        var tileToAdd: String = "frieze";
+                        var lmap3: LevelMap = this.lmap;
+                        var rightCx: Int = cx + 1;
                         if (!(lmap3.hasCollEq(rightCx, cy + 1, 225, 1))) {
                             tileToAdd = "friezecornerRight";
                         } else {
-                            var lmap4: LevelMap;
-                            lmap4 = this.lmap;
-                            var leftCx: Int;
-                            leftCx = cx - 1;
+                            var lmap4: LevelMap = this.lmap;
+                            var leftCx: Int = cx - 1;
                             if (!(lmap4.hasCollEq(leftCx, cy + 1, 225, 1))) {
                                 tileToAdd = "friezecornerLeft";
                             }
@@ -334,10 +326,8 @@ class DookuArena extends DynamicBiomeDisp {
         this.destroyPhase++;
         for (par in this.destroyedParralaxesPerPhase) {
             if (!par.destroyed && par.phase <= this.destroyPhase) {
-                var p: Parallax;
-                p = this.getParallax(par.pClean);
-                var pDest: Parallax;
-                pDest = null;
+                var p: Parallax = this.getParallax(par.pClean);
+                var pDest: Parallax = null;
                 var parallaxInfo = this.parallaxInfo;
                 var i: Int = 0;
                 while (i < parallaxInfo.length) {
@@ -348,8 +338,7 @@ class DookuArena extends DynamicBiomeDisp {
                     }
                 }
                 if (pDest != null) {
-                    var bmpChild: h2d.Bitmap;
-                    bmpChild = this.getBmpChild(p);
+                    var bmpChild: h2d.Bitmap = this.getBmpChild(p);
                     if (bmpChild != null && bmpChild.parent != null) {
                         bmpChild.parent.removeChild(bmpChild);
                     }
@@ -399,8 +388,7 @@ class DookuArena extends DynamicBiomeDisp {
                 } else {
                     values = truelleData.value0;
                 }
-                var value: Float;
-                value = values[0];
+                var value: Float = values[0];
                 var truelleData2: Data.Truelle;
                 if (Data.truelle == null) {
                     truelleData2 = null;
@@ -413,8 +401,7 @@ class DookuArena extends DynamicBiomeDisp {
                 } else {
                     values2 = truelleData2.value0;
                 }
-                var value2: Float;
-                value2 = values2[1];
+                var value2: Float = values2[1];
                 var seed: Float;
                 seed = (rng.seed * 16807.0) % 2147483647.0;
                 rng.seed = seed;
@@ -433,15 +420,13 @@ class DookuArena extends DynamicBiomeDisp {
     public function destroyAllParallaxes(): Void {
         for (p in this.allParallaxes) {
             if (p.p != null) {
-                var pP: Parallax;
-                pP = p.p;
+                var pP: Parallax = p.p;
                 if (pP != null && pP.parent != null) {
                     pP.parent.removeChild(pP);
                 }
             } else {
                 if (p.pg != null) {
-                    var pPg: ParallaxGroup;
-                    pPg = p.pg;
+                    var pPg: ParallaxGroup = p.pg;
                     if (pPg != null && pPg.parent != null) {
                         pPg.parent.removeChild(pPg);
                     }
@@ -660,17 +645,14 @@ class DookuArena extends DynamicBiomeDisp {
                 }
             }
             if (fallingObjFilter.length > 0) {
-                var depthFactor: Float;
-                depthFactor = 1.0;
+                var depthFactor: Float = 1.0;
                 if (fallingObjFilter[0].randDepth) {
                     depthFactor = 0.45 + Math.random() * 0.6500000000000001;
                     p.scaleX = depthFactor;
                     p.scaleY = depthFactor;
                     if (depthFactor <= 1.0) {
-                        var color2: h3d.Vector;
-                        color2 = this.getBmpChild(p).color;
-                        var color3: h3d.Vector;
-                        color3 = this.getBmpChild(p).color;
+                        var color2: h3d.Vector = this.getBmpChild(p).color;
+                        var color3: h3d.Vector = this.getBmpChild(p).color;
                         var tx: Float = 0.0;
                         var ty: Float = 0.0;
                         var tz: Float = 0.0;
@@ -689,10 +671,8 @@ class DookuArena extends DynamicBiomeDisp {
                         color2.z = nz;
                         color2.w = nw;
                     } else {
-                        var color4: h3d.Vector;
-                        color4 = this.getBmpChild(p).color;
-                        var color5: h3d.Vector;
-                        color5 = this.getBmpChild(p).color;
+                        var color4: h3d.Vector = this.getBmpChild(p).color;
+                        var color5: h3d.Vector = this.getBmpChild(p).color;
                         var tx: Float = 1.0;
                         var ty: Float = 1.0;
                         var tz: Float = 1.0;
@@ -712,16 +692,13 @@ class DookuArena extends DynamicBiomeDisp {
                         color4.w = nw;
                     }
                 }
-                var pX: Float;
-                pX = p.x;
-                var propsRange: Dynamic;
-                propsRange = inf.props.range;
+                var pX: Float = p.x;
+                var propsRange: Dynamic = inf.props.range;
                 var random: Float;
                 random = Math.random();
                 var rng: Rand;
                 rng = this.rng;
-                var x: Float;
-                x = pX + cast(propsRange, Float) * random * (rng.random(2) * 2 - 1);
+                var x: Float = pX + cast(propsRange, Float) * random * (rng.random(2) * 2 - 1);
                 p.x = x;
                 this.fallingObject.push({ p: p, inf: inf, speed: (cast(inf.props.scrollY, Float) + Math.random() / 7.0) * depthFactor, data: fallingObjFilter[0] });
             } else {
@@ -730,8 +707,7 @@ class DookuArena extends DynamicBiomeDisp {
                         return;
                     }
                     this.columnSize = this.getBmpChild(p).tile.height;
-                    var sp: ScrollingParallax;
-                    sp = new ScrollingParallax(this.level, ScrollingDir.BottomToTop, p, inf, p.bounds.yMax - this.columnSize * 4, 4);
+                    var sp: ScrollingParallax = new ScrollingParallax(this.level, ScrollingDir.BottomToTop, p, inf, p.bounds.yMax - this.columnSize * 4, 4);
                 }
             }
         }
@@ -742,10 +718,8 @@ class DookuArena extends DynamicBiomeDisp {
                         var hSprite: HSprite = this.level.slib.h_get("hotelFx");
                         hSprite.get_anim().play("hotelFx", 99999, null);
                         this.dookuCandle = hSprite;
-                        var anim: AnimManager;
-                        anim = this.dookuCandle.get_anim();
-                        var speed2: Float;
-                        speed2 = 0.13 + Math.random() * 0.04999999999999999;
+                        var anim: AnimManager = this.dookuCandle.get_anim();
+                        var speed2: Float = 0.13 + Math.random() * 0.04999999999999999;
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = speed2;
                         }
@@ -776,10 +750,8 @@ class DookuArena extends DynamicBiomeDisp {
         noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
         for (p in this.fallingObject) {
             if (p.data.dissolve == true) {
-                var bmp: h2d.Bitmap;
-                bmp = (cast p.p.children[0] : h2d.Bitmap);
-                var shader: Dissolve;
-                shader = new Dissolve(noiseTex);
+                var bmp: h2d.Bitmap = (cast p.p.children[0] : h2d.Bitmap);
+                var shader: Dissolve = new Dissolve(noiseTex);
                 (cast bmp.addShader(shader) : Dissolve);
             }
         }
@@ -788,8 +760,7 @@ class DookuArena extends DynamicBiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (toRotate in this.parallaxToRotate) {
-            var toRotateP: Parallax;
-            toRotateP = toRotate.p;
+            var toRotateP: Parallax = toRotate.p;
             toRotateP.posChanged = true;
             var rotation: Float;
             rotation = toRotateP.rotation;
@@ -801,21 +772,17 @@ class DookuArena extends DynamicBiomeDisp {
         super.updateAmbianceBlends();
         for (toScroll in this.fallingObject) {
             if (toScroll.p != null) {
-                var toScrollP: Parallax;
-                toScrollP = toScroll.p;
+                var toScrollP: Parallax = toScroll.p;
                 toScrollP.posChanged = true;
                 @:bypassAccessor toScrollP.y += this.tmod * toScroll.speed;
             }
-            var pY: Float;
-            pY = toScroll.p.y;
-            var pBounds: h2d.col.Bounds;
-            pBounds = toScroll.p.bounds;
+            var pY: Float = toScroll.p.y;
+            var pBounds: h2d.col.Bounds = toScroll.p.bounds;
             var yMin: Float;
             yMin = pBounds.yMin;
             if (pY < pBounds.yMin * 1.5) {
                 this.fallingObject.remove(toScroll);
-                var toScrollP2: Parallax;
-                toScrollP2 = toScroll.p;
+                var toScrollP2: Parallax = toScroll.p;
                 if (toScrollP2 != null && toScrollP2.parent != null) {
                     toScrollP2.parent.removeChild(toScrollP2);
                 }
@@ -824,8 +791,7 @@ class DookuArena extends DynamicBiomeDisp {
         if (this.cd.has("dissolveAllFallingObj") && this.fallingObject.length > 0) {
             var fallingObjectLength: Int = this.fallingObject.length;
             for (i in 0...fallingObjectLength) {
-                var shader: Dissolve;
-                shader = (cast ((cast this.fallingObject[i].p.children[0] : h2d.Bitmap).getShader(Dissolve)) : Dissolve);
+                var shader: Dissolve = (cast ((cast this.fallingObject[i].p.children[0] : h2d.Bitmap).getShader(Dissolve)) : Dissolve);
                 if (shader != null) {
                     shader.sTime += this.foDissolveSpeed * this.tmod;
                 }

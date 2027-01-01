@@ -127,8 +127,7 @@ class SkinSelector extends GridSelector {
         var availableSkins: Array<Data.Skin> = skins3;
         for (s in availableSkins) {
             spr = null;
-            var me: pr.Game;
-            me = pr.Game.ME;
+            var me: pr.Game = pr.Game.ME;
             if (me.user.itemMeta.hasUnlockedItem(s.itemId.toString())) {
                 var lib: SpriteLib;
                 lib = Assets.lib.get("atlas/heroSkins.atlas");
@@ -137,23 +136,18 @@ class SkinSelector extends GridSelector {
                 spr.get_anim().play(s.model + "_idle", null, null).loop(null);
                 spr.get_anim().genSpeed = 0.5;
                 (cast spr.addShader(new DirLighted()) : DirLighted);
-                var normalMap: h3d.mat.Texture;
-                normalMap = ImageExtender.toNormalMap(hxd.Res.atlas.heroSkins0_n);
+                var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap(hxd.Res.atlas.heroSkins0_n);
                 normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
-                var normalShader: NormalMap;
-                normalShader = new NormalMap(normalMap);
+                var normalShader: NormalMap = new NormalMap(normalMap);
                 (cast spr.addShader(normalShader) : NormalMap);
-                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                colorsData = tool.CdbTypeConverter.getGlowData(cast s);
-                var glowShader: GlowKey;
-                glowShader = (cast spr.getShader(GlowKey) : GlowKey);
+                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast s);
+                var glowShader: GlowKey = (cast spr.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
                     (cast hSprite2.addShader(glowShader) : GlowKey);
                 }
                 glowShader.setGlowDatas(colorsData);
-                var map: h3d.mat.Texture;
-                map = Assets.getHeroColorMap(s);
+                var map: h3d.mat.Texture = Assets.getHeroColorMap(s);
                 if (map != null) {
                     (cast hSprite2.addShader(new ColorMap(map)) : ColorMap);
                 }

@@ -29,10 +29,8 @@ class VampireKiller extends tool.Weapon {
             var ownerCy: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
             var outOfBounds: Bool = n < 0 || n >= levelMap.wid || ownerCy < 0 || ownerCy >= levelMap.hei || levelMap.collisions[n + ownerCy * levelMap.wid] & 1 != 0;
             if (outOfBounds) {
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var owner3: en.Hero;
-                owner3 = this.owner;
+                var owner2: en.Hero = this.owner;
+                var owner3: en.Hero = this.owner;
                 this.owner._level.fx.stoneExplosion((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 4 * 24, (owner3.cy + owner3.yr) * 24.0, 24.0, 3355443, false, null);
             }
         }
@@ -45,18 +43,15 @@ class VampireKiller extends tool.Weapon {
             if (owner6.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner6.cx + owner6.xr;
+                var ownerCellX: Float = owner6.cx + owner6.xr;
                 var left: Int;
                 if (n3 == -1) {
                     left = owner6.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner6.get_pf();
+                    var pf: Platform = owner6.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -74,8 +69,7 @@ class VampireKiller extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2, super.get_cycle());
                 anyHit = true;
@@ -90,26 +84,21 @@ class VampireKiller extends tool.Weapon {
             var owner: en.Hero = this.owner;
             var value: Float = this.owner.dir * 0.2;
             if (owner.life > 0 && !owner.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner.cx + owner.xr;
+                    var ownerCellX: Float = owner.cx + owner.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner.get_pf();
+                        var pf: Platform = owner.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {

@@ -45,8 +45,7 @@ class ItemPool {
         var tries: Int = this.all.length * 2;
         while (tries > 0) {
             var i: tool.InventItem = this.next();
-            var cond2: Bool;
-            cond2 = cond(i);
+            var cond2: Bool = cond(i);
             if (cond2) {
                 return i.clone(false, null);
             }
@@ -70,8 +69,7 @@ class ItemPool {
         var tries: Int = 10;
         while (true) {
             Lib.shuffleVector(cast this.all, this.rseed.random);
-            var tries2: Int;
-            tries2 = tries;
+            var tries2: Int = tries;
             tries--;
             if (tries2 <= 0) {
                 break;

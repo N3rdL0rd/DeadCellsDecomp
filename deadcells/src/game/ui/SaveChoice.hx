@@ -100,8 +100,7 @@ class SaveChoice extends Process {
         this.inter = new h2d.Interactive(0.0, 0.0, this.saveMask, null);
         this.inter.propagateEvents = true;
         this.inter.onWheel = function(e: hxd.Event) {
-        var flag: Bool;
-        var flag2: Bool;
+                var flag: Bool;
                 if (this.controller != null) {
             var arg0Controller: tool.Controller.ControllerAccess = this.controller;
             flag = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -111,12 +110,8 @@ class SaveChoice extends Process {
         if (flag) {
             return;
         }
-        if (!(e.wheelDelta > 0.0 && this.fSave.x > -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0))) {
-            flag2 = e.wheelDelta < 1.0 && this.fSave.x < Std.int(this.get_pixelScale() * 10.0);
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (e.wheelDelta > 0.0 && this.fSave.x > -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0)
+            || e.wheelDelta < 1.0 && this.fSave.x < Std.int(this.get_pixelScale() * 10.0)) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerX: Float = this.boxScroller.x;
             var arg0BoxScroller: UIBox = this.boxScroller;
@@ -205,31 +200,21 @@ class SaveChoice extends Process {
                 newX = -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0);
             }
             if (instant) {
-                var fSave2: h2d.Flow;
-                fSave2 = this.fSave;
+                var fSave2: h2d.Flow = this.fSave;
                 fSave2.x = newX;
                 var sliderScroller: HSprite;
                 sliderScroller = this.sliderScroller;
-                var boxScrollerX: Float;
-                boxScrollerX = this.boxScroller.x;
-                var boxScroller2: UIBox;
-                boxScroller2 = this.boxScroller;
-                var n: Int;
-                n = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
-                var value3: Float;
-                value3 = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
+                var boxScrollerX: Float = this.boxScroller.x;
+                var boxScroller2: UIBox = this.boxScroller;
+                var n: Int = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
+                var value3: Float = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
                 sliderScroller.x = boxScrollerX + n * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             } else {
-                var tw2: Tweenie;
-                tw2 = this.tw;
-                var boxScrollerX2: Float;
-                boxScrollerX2 = this.boxScroller.x;
-                var boxScroller3: UIBox;
-                boxScroller3 = this.boxScroller;
-                var n2: Int;
-                n2 = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
-                var value4: Float;
-                value4 = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
+                var tw2: Tweenie = this.tw;
+                var boxScrollerX2: Float = this.boxScroller.x;
+                var boxScroller3: UIBox = this.boxScroller;
+                var n2: Int = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
+                var value4: Float = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
                 var v02: Null<Float>;
                 layoutKey = "ts_speedCursor";
                 v02 = Data.gui.byId.get(layoutKey).v0;
@@ -238,8 +223,7 @@ class SaveChoice extends Process {
                 }
 
                 tw2.createS(this.sliderScroller.x, boxScrollerX2 + n2 * (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)), TType.TEaseOut, cast(v02, Float));
-                var tw3: Tweenie;
-                tw3 = this.tw;
+                var tw3: Tweenie = this.tw;
                 var v03: Null<Float>;
                 layoutKey = "ts_speedCursor";
                 v03 = Data.gui.byId.get(layoutKey).v0;
@@ -338,8 +322,7 @@ class SaveChoice extends Process {
         this.fSave.reflow();
     };
         var visible: (Void -> Bool) = () -> this.fControlLabel.set_visible(true);
-        var visible2: (Void -> Void);
-        visible2 = visible;
+        var visible2: (Void -> Void) = visible;
         new Confirmation(this, text, onValidate, visible2, null, null, null);
     }
 
@@ -502,8 +485,7 @@ class SaveChoice extends Process {
             var isDownDir: Bool = controller6.isDownDir(13);
             isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
-            var controller7: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir = controller7.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(13);
         }
         if (isPressedDir) {
             this.select(this.curSaveId + 1);
@@ -518,8 +500,7 @@ class SaveChoice extends Process {
             var isDownDir2: Bool = controller8.isDownDir(11);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
-            var controller9: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir2 = controller9.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(11);
         }
         if (isPressedDir2) {
             this.select(this.curSaveId - 1);
@@ -551,14 +532,12 @@ class SaveChoice extends Process {
             if (isPressed2) {
                 this.onDelete();
             } else {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
+                var controller4: tool.Controller.ControllerAccess = this.controller;
                 var isPressed3: Bool = controller4.isPressed(20);
                 if (isPressed3) {
                     this.onCopy();
                 } else {
-                    var controller5: tool.Controller.ControllerAccess;
-                    controller5 = this.controller;
+                    var controller5: tool.Controller.ControllerAccess = this.controller;
                     var isPressed4: Bool = controller5.isPressed(16);
                     if (isPressed4) {
                         this.onCancel();

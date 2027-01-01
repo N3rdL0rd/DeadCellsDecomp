@@ -10,8 +10,7 @@ class TwitchTools {
         }
         var tags: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         for (field in Reflect.fields(jsonObject.tags)) {
-            var field2: Dynamic;
-            field2 = Reflect.field(jsonObject.tags, field);
+            var field2: Dynamic = Reflect.field(jsonObject.tags, field);
             var d: String = (field2 == null ? null : Std.string(field2));
             if (Std.is(d, String)) {
                 tags.set(field, d);

@@ -30,10 +30,8 @@ class LogUtils {
             if (outputData == null || !tool.log.LogUtils.registeredOutputs.exists(outputData.kind)) {
                 continue;
             }
-            var type: Class<Dynamic>;
-            type = tool.log.LogUtils.registeredOutputs.get(outputData.kind);
-            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; };
-            output = Type.createInstance(type, [outputData.configData]);
+            var type: Class<Dynamic> = tool.log.LogUtils.registeredOutputs.get(outputData.kind);
+            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; } = Type.createInstance(type, [outputData.configData]);
             tool.log.LogUtils.outputs.set(tool.log.LogUtils.getShortClassName(Type.getClassName(type)), output);
         }
     }

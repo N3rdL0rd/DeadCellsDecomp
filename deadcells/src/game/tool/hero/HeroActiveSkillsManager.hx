@@ -182,14 +182,11 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         this.hero.inventory.nbActives = this.activeSkills.length;
         var f: (Int, Float) -> Void = this.onActiveSkill;
         for (id in 0...this.activeSkills.length) {
-            var onActiveSkill2: ((Float) -> Void);
-            onActiveSkill2 = (r: Float) -> f(id, r);
-            var s: OldSkill;
-            s = new OldSkill("active" + id, this.hero, onActiveSkill2);
+            var onActiveSkill2: ((Float) -> Void) = (r: Float) -> f(id, r);
+            var s: OldSkill = new OldSkill("active" + id, this.hero, onActiveSkill2);
             s.dynOnCharging = function(r): Void { this.hero._level.fx.chargeCaster(this.hero, r, 65535); };
             s.startCooldownAutomatically = false;
-            var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-            activeSkill = this.activeSkills[id];
+            var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[id];
             activeSkill.init(s);
         }
         for (i in 0...this.passivePowers.length) {
@@ -230,12 +227,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock2: Array<String>;
-                lock2 = cast lock.next();
-                var n: Int;
-                n = -1;
-                var n2: Int;
-                n2 = -1;
+                var lock2: Array<String> = cast lock.next();
+                var n: Int = -1;
+                var n2: Int = -1;
                 for (item in lock2) {
                     n2++;
                     if (item == str) {
@@ -271,8 +265,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock2: Array<String>;
-                lock2 = lock.next();
+                var lock2: Array<String> = lock.next();
                 lock2.remove(str);
                 HUD.ME.setPowerFade(id, false);
                 id++;
@@ -302,8 +295,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
             if (skill != null && this.hero.cd.has("cooldownBeforeTransform" + new_item.permanentId)) {
                 var frames: Float = this.hero.cd.getF("cooldownBeforeTransform" + new_item.permanentId);
-                var cdSkill: Float;
-                cdSkill = frames / this.hero.cd.baseFps;
+                var cdSkill: Float = frames / this.hero.cd.baseFps;
                 this.hero.cd.unset("cooldownBeforeTransform" + new_item.permanentId);
                 skill.startCooldown(cdSkill);
             }
@@ -318,17 +310,14 @@ class HeroActiveSkillsManager extends tool.HeroManager {
 
     public function updateSkills(): Void {
         for (slot in 0...this.activeSkills.length) {
-            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-            as = this.activeSkills[slot];
-            var heroController: tool.Controller.ControllerAccess;
-            heroController = this.hero.controller;
+            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[slot];
+            var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var isPressed: Bool = heroController.isPressed(as.key);
             if (isPressed && this.canUseActiveSkill(slot)) {
                 var flag: Bool;
                 if (!this.hero.cd.has("activeSkill") && as.skill.isReady()) {
                     if (this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
-                        var activeOn: tool.InventItem;
-                        activeOn = this.hero.inventory.getActiveOn(slot);
+                        var activeOn: tool.InventItem = this.hero.inventory.getActiveOn(slot);
                         flag = this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, activeOn, cast this.__atkRunningPowers).length > 0;
                     } else {
                         flag = true;
@@ -409,8 +398,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             }
         }
         for (as in this.activeSkills) {
-            var asSkill: OldSkill;
-            asSkill = as.skill;
+            var asSkill: OldSkill = as.skill;
             if (asSkill.coolDownF > 0.0) {
                 asSkill.coolDownF -= asSkill.secToFrames(sec);
                 if (asSkill.coolDownF <= 0.0) {
@@ -480,8 +468,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         }
         var activeSkillsLength: Int = this.activeSkills.length;
         for (posId in 0...activeSkillsLength) {
-            var activeItem: tool.InventItem;
-            activeItem = this.hero.inventory.getActiveOn(posId);
+            var activeItem: tool.InventItem = this.hero.inventory.getActiveOn(posId);
             if (activeItem != null) {
                 this._saveItemCooldown(activeItem, this.activeSkills[posId].skill);
             }
@@ -498,10 +485,8 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if (0 >= 1) {
                 value = Std.int((framesToSec > 0.0 ? framesToSec + 0.5 : (framesToSec < 0.0 ? framesToSec - 0.5 : 0.0)));
             } else {
-                var value2: Float;
-                value2 = Math.pow(10.0, cast 1);
-                var value3: Float;
-                value3 = framesToSec * value2;
+                var value2: Float = Math.pow(10.0, cast 1);
+                var value3: Float = framesToSec * value2;
                 value = Std.int((framesToSec * value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / value2;
             }
             me.log(str + value + "s", 16758272);
@@ -621,8 +606,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if (skill != null) {
                 if (this.hero.cd.has("cooldownBeforeTransform" + newItem.permanentId)) {
                     var frames: Float = this.hero.cd.getF("cooldownBeforeTransform" + newItem.permanentId);
-                    var cdSkill: Float;
-                    cdSkill = frames / this.hero.cd.baseFps;
+                    var cdSkill: Float = frames / this.hero.cd.baseFps;
                     this.hero.cd.unset("cooldownBeforeTransform" + newItem.permanentId);
                     skill.startCooldown(cdSkill);
                 } else {
@@ -637,12 +621,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             heroCd4._setF(n, cast(newItem.getItemData().commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
             var s: OldSkill = this.getOldSkill(newItem);
             if (s != null) {
-                var heroCd5: tool.Cooldown;
-                heroCd5 = this.hero.cd;
-                var n2: Int;
-                n2 = 253755392 | (newItem.permanentId & 2097151);
-                var heroCd6: tool.Cooldown;
-                heroCd6 = this.hero.cd;
+                var heroCd5: tool.Cooldown = this.hero.cd;
+                var n2: Int = 253755392 | (newItem.permanentId & 2097151);
+                var heroCd6: tool.Cooldown = this.hero.cd;
                 heroCd5._setF(n2, s.framesToSec(s.coolDownF) * heroCd6.baseFps, false);
                 s.resetCoolDown();
             }
@@ -718,10 +699,8 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if (0 >= 1) {
                 value = Std.int((framesToSec > 0.0 ? framesToSec + 0.5 : (framesToSec < 0.0 ? framesToSec - 0.5 : 0.0)));
             } else {
-                var value2: Float;
-                value2 = Math.pow(10.0, cast 1);
-                var value3: Float;
-                value3 = framesToSec * value2;
+                var value2: Float = Math.pow(10.0, cast 1);
+                var value3: Float = framesToSec * value2;
                 value = Std.int((framesToSec * value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / value2;
             }
             me.log(str + value + "s", 65462);
@@ -731,8 +710,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function resetPetItems(): Void {
         for (i in this.hero.inventory.items.copy()) {
             if (i.hasTag("PetBuff")) {
-                var ni: tool.InventItem;
-                ni = this.hero.transformInventoryItem(i, null);
+                var ni: tool.InventItem = this.hero.transformInventoryItem(i, null);
                 this.getOldSkill(ni).resetCoolDown();
             }
         }
@@ -782,14 +760,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
             for (j in 0...n) {
-                var a: tool.atk.AttackData;
-                a = tool.atk.AttackUtils.createFromHero(this.hero, inf.props.power, this.hero.getRelevantTierFor(i));
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.hero, inf.props.power, this.hero.getRelevantTierFor(i));
                 a.breachBonus = -1.0;
                 a.addTag(12);
                 var hero: Entity;
                 hero = this.hero;
-                var ang: Float;
-                ang = (this.hero.dir == 1 ? 0.0 : 3.14);
+                var ang: Float = (this.hero.dir == 1 ? 0.0 : 3.14);
                 var rand2: Null<Float>;
                 {
                     var rand: Float;
@@ -803,25 +779,20 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (rand2 == null) {
                     rand2 = 1.0;
                 }
-                var b: en.Bullet;
-                b = new en.Bullet(hero, a, ang, rand2, "smallArrow");
+                var b: en.Bullet = new en.Bullet(hero, a, ang, rand2, "smallArrow");
                 b.init();
         {
-                    var bSpr: HSprite;
-                    bSpr = b.spr;
+                    var bSpr: HSprite = b.spr;
                     var rpPage: SpriteLib = null;
                     var rpFrame = 0;
                     bSpr.set(rpPage, "magicArrow", rpFrame);
         }
-                var rand: Float;
-                rand = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
-                var value5: Float;
-                value5 = h;
+                var rand: Float = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                var value5: Float = h;
                 var rpOff = cast((null : Null<Bool>), Bool) ? Math.random() * 0.5 * (Std.random(2) * 2 - 1) : Math.random() * 0.5;
                 b.offsetOrigin(rand, value5 * rpOff * (j % 2 == 0 ? -1 : 1));
                 b.tail = en.BulletTail.Line(33023, 0.7, null);
-                var value6: Float;
-                value6 = 0.4 * j / cast(n, Int);
+                var value6: Float = 0.4 * j / cast(n, Int);
                 var value7 = value6 + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
             }
@@ -830,8 +801,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
                 inf = Data.item.byId.get("P_DmgSkl");
-                var propsPower: Dynamic;
-                propsPower = inf.props.power;
+                var propsPower: Dynamic = inf.props.power;
                 var propsPower3: Float;
                 var trR0_var2: libs.Rand = null;
                 var trR0_var3: Bool = false;
@@ -845,8 +815,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                         case TBool:
                             propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var trR0_var15: Array<Float>;
-                            trR0_var15 = propsPower;
+                            var trR0_var15: Array<Float> = propsPower;
                             if (trR0_var15.length == 1) {
                                 if (trR0_var3 || Cdb.NO_RANDOM) {
                                     propsPower3 = trR0_var15[0];
@@ -892,8 +861,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (this.hero.inventory.hasItem("P_DmgSkillRanged")) {
             if (this.hero.affects[122].length <= 0) {
                 inf = Data.item.byId.get("P_DmgSkillRanged");
-                var propsPower2: Dynamic;
-                propsPower2 = inf.props.power;
+                var propsPower2: Dynamic = inf.props.power;
                 var propsPower4: Float;
                 var trR1_var2: libs.Rand = null;
                 var trR1_var3: Bool = false;
@@ -907,8 +875,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                         case TBool:
                             propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var trR1_var15: Array<Float>;
-                            trR1_var15 = propsPower2;
+                            var trR1_var15: Array<Float> = propsPower2;
                             if (trR1_var15.length == 1) {
                                 if (trR1_var3 || Cdb.NO_RANDOM) {
                                     propsPower4 = trR1_var15[0];

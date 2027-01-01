@@ -49,18 +49,15 @@ class GoldDigger extends tool.Weapon {
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -85,19 +82,13 @@ class GoldDigger extends tool.Weapon {
                     throw "cycle exceed";
             }
             if (super.isLastCycle()) {
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var owner3: en.Hero = this.owner;
+                var owner4: en.Hero = this.owner;
                 this.owner._level.fx.radiusExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * 3, (owner4.cy + owner4.yr) * 24.0, 3.5, 12292352, 0.25);
-                var owner5: en.Hero;
-                owner5 = this.owner;
-                var item3: tool.InventItem;
-                item3 = this.item;
-                var offsetCx: Int;
-                offsetCx = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
-                var assetsFxTile: tool.FxTileCache;
-                assetsFxTile = Assets.fxTile;
+                var owner5: en.Hero = this.owner;
+                var item3: tool.InventItem = this.item;
+                var offsetCx: Int = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 new pow.SeismicStomp(owner5, item3, false, true, offsetCx, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
             }
             var owner6: en.Hero = this.owner;
@@ -116,8 +107,7 @@ class GoldDigger extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -281,18 +271,15 @@ class GoldDigger extends tool.Weapon {
         if (this.evolved) {
             var evolvedAnim: String = cinf.props.altAnim;
             if (evolvedAnim != null) {
-                var a: AnimManager;
-                a = this.owner.spr.get_anim().play(evolvedAnim, null, null).stopOnLastFrame();
+                var a: AnimManager = this.owner.spr.get_anim().play(evolvedAnim, null, null).stopOnLastFrame();
                 var cinfAnimSpd2: Float;
                 if (cinf.animSpd != null) {
-                    var cinfAnimSpd: Float;
-                    cinfAnimSpd = cast(cinf.animSpd, Float);
+                    var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                     cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
                 } else {
                     cinfAnimSpd2 = 1.0;
                 }
-                var speed: Float;
-                speed = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
+                var speed: Float = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
                 if (!a.destroyed && a.stack.length > 0) {
                     a.stack[a.stack.length - 1].speed = speed;
                 }

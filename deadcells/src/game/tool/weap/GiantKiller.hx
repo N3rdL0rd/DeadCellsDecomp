@@ -26,26 +26,21 @@ class GiantKiller extends tool.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var value: Float = ownerDir * propsBump;
             if (owner.life > 0 && !owner.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner.cx + owner.xr;
+                    var ownerCellX: Float = owner.cx + owner.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner.get_pf();
+                        var pf: Platform = owner.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -65,26 +60,21 @@ class GiantKiller extends tool.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var value: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -102,8 +92,7 @@ class GiantKiller extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -118,8 +107,7 @@ class GiantKiller extends tool.Weapon {
         var flag: Bool;
         if (Std.is(e, en.Mob)) {
             if (!(cast e : en.Mob).elite) {
-                var mob: en.Mob;
-                mob = (cast e : en.Mob);
+                var mob: en.Mob = (cast e : en.Mob);
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }

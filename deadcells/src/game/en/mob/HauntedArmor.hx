@@ -90,8 +90,8 @@ class HauntedArmor extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -153,8 +153,8 @@ class HauntedArmor extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap5: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -285,10 +285,8 @@ class HauntedArmor extends en.Mob {
                 if (gameHero == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -305,39 +303,27 @@ class HauntedArmor extends en.Mob {
     public override function inDetectArea(e: Entity): Bool {
         var dist: Float;
         var distSq: Float;
-        var hasColl: Bool;
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
-        var flag2: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
         var n: Int;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag4: Bool;
         var levelMap7: LevelMap;
-        var flag5: Bool;
         var n2: Int;
-        var flag6: Bool;
         var levelMap8: LevelMap;
         var flag7: Bool;
         var levelMap9: LevelMap;
-        var flag8: Bool;
         var levelMap10: LevelMap;
-        var flag9: Bool;
         var n3: Int;
         var levelMap11: LevelMap;
         var flag10: Bool;
         var levelMap12: LevelMap;
-        var flag11: Bool;
         var levelMap13: LevelMap;
-        var flag12: Bool;
         var n5: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var levelMap14: LevelMap;
-        var noColl: Bool;
         var absDx: Float;
         var d: Float = (super.isFacing(e) ? cast 15 : cast 7);
         if (e == null) {
@@ -352,10 +338,12 @@ class HauntedArmor extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
+        var flag: Bool;
         if (d >= dist) {
             var seeThroughOneWays: Bool = super.seeThroughOneWays(e);
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = this;
+            var hasColl: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
                     levelMap = null;
@@ -385,6 +373,7 @@ class HauntedArmor extends en.Mob {
                     } else {
                         levelMap2 = (this : Entity)._level.map;
                     }
+                    var flag2: Bool;
                     if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (seeThroughOneWays) {
                             if ((this : Entity)._level == null) {
@@ -412,6 +401,7 @@ class HauntedArmor extends en.Mob {
                     } else {
                         flag2 = true;
                     }
+                    var flag3: Bool;
                     if (!flag2) {
                         if ((this : Entity)._level == null) {
                             levelMap4 = null;
@@ -424,17 +414,19 @@ class HauntedArmor extends en.Mob {
                             flag3 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag3 = true; } else { flag3 = false; }
+                            flag3 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag3 = true;
                     }
+                    var flag6: Bool;
                     if (flag3) {
                         if ((this : Entity)._level == null) {
                             levelMap5 = null;
                         } else {
                             levelMap5 = (this : Entity)._level.map;
                         }
+                        var flag4: Bool;
                         if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (seeThroughOneWays) {
                                 if ((this : Entity)._level == null) {
@@ -462,6 +454,7 @@ class HauntedArmor extends en.Mob {
                         } else {
                             flag4 = true;
                         }
+                        var flag5: Bool;
                         if (!flag4) {
                             if ((this : Entity)._level == null) {
                                 levelMap7 = null;
@@ -474,7 +467,8 @@ class HauntedArmor extends en.Mob {
                                 flag5 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag5 = true; } else { flag5 = false; }
+                                flag5 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -520,6 +514,7 @@ class HauntedArmor extends en.Mob {
                                 } else {
                                     levelMap8 = rtOwner._level.map;
                                 }
+                                var flag8: Bool;
                                 if (!(n4 >= 0 && n4 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n4 >= 0 && n4 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n4 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n4 + i * levelMap8.wid] & 4 == 0) {
                                     if (seeThroughOneWays) {
                                         if (rtOwner._level == null) {
@@ -547,6 +542,7 @@ class HauntedArmor extends en.Mob {
                                 } else {
                                     flag8 = true;
                                 }
+                                var flag9: Bool;
                                 if (!flag8) {
                                     if (rtOwner._level == null) {
                                         levelMap10 = null;
@@ -560,7 +556,8 @@ class HauntedArmor extends en.Mob {
                                         flag9 = false;
                                     } else {
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag9 = true; } else { flag9 = false; }
+                                        flag9 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag9 = true;
@@ -583,6 +580,7 @@ class HauntedArmor extends en.Mob {
                                 } else {
                                     levelMap11 = rtOwner._level.map;
                                 }
+                                var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n4 >= 0 && n4 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n4 >= 0 && n4 < levelMap11.hei ? levelMap11.collisions[i2 + n4 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n4 * levelMap11.wid] & 4 == 0) {
                                     if (seeThroughOneWays) {
                                         if (rtOwner._level == null) {
@@ -610,6 +608,7 @@ class HauntedArmor extends en.Mob {
                                 } else {
                                     flag11 = true;
                                 }
+                                var flag12: Bool;
                                 if (!flag11) {
                                     if (rtOwner._level == null) {
                                         levelMap13 = null;
@@ -623,7 +622,8 @@ class HauntedArmor extends en.Mob {
                                         flag12 = false;
                                     } else {
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -716,6 +716,7 @@ class HauntedArmor extends en.Mob {
         } else {
             flag = false;
         }
+        var noColl: Bool;
         if (flag) {
             if (this._level == null) {
                 levelMap14 = null;
@@ -753,7 +754,6 @@ class HauntedArmor extends en.Mob {
     public override function behaviourAi(): Void {
         var aTarget2: Entity;
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -794,6 +794,7 @@ class HauntedArmor extends en.Mob {
         if (super.moveBlocked()) {
             return;
         }
+        var flag: Bool;
         if (this.aTarget != null && this.threatList.length != 0 && this.isOnScreen) {
             if (this.aTarget.canBeDetected()) {
                 aTarget2 = this.aTarget;
@@ -871,7 +872,7 @@ class HauntedArmor extends en.Mob {
                                 flag4 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag4 = true;
@@ -924,7 +925,8 @@ class HauntedArmor extends en.Mob {
                                     flag10 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
+                                    flag10 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag10 = true;
@@ -1011,7 +1013,8 @@ class HauntedArmor extends en.Mob {
                                             flag7 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
+                                            flag7 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag7 = true;
@@ -1075,7 +1078,8 @@ class HauntedArmor extends en.Mob {
                                             flag14 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                            flag14 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -1249,12 +1253,9 @@ class HauntedArmor extends en.Mob {
             if (aTarget == null) {
                 distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (aTarget.cx + aTarget.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - value3 * this.hei - (aTarget.cy + aTarget.yr - value3 * aTarget.hei);
+                var value3: Float = 0.020833333333333332;
+                var dx: Float = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                var centerY: Float = this.cy + this.yr - value3 * this.hei - (aTarget.cy + aTarget.yr - value3 * aTarget.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist2 = Math.sqrt(distSq);
@@ -1275,8 +1276,7 @@ class HauntedArmor extends en.Mob {
                 case TBool:
                     throwInfPower2 = (cast(throwInfPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var throwInfPower3: Array<Float>;
-                    throwInfPower3 = throwInfPower;
+                    var throwInfPower3: Array<Float> = throwInfPower;
                     if (throwInfPower3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             throwInfPower2 = throwInfPower3[0];

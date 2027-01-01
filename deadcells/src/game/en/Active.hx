@@ -100,11 +100,9 @@ class Active extends Entity {
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
         var itemData: Data.Item;
         var item4: tool.InventItem;
-        var targetable: Bool;
         var itemData2: Data.Item;
         var itemData3: Data.Item;
         var item6: tool.InventItem;
-        var flag: Bool;
         var itemData4: Data.Item;
         var item7: tool.InventItem;
         var scaleHeroLifeToTier: Float;
@@ -125,6 +123,7 @@ class Active extends Entity {
             var item3: tool.InventItem = this.item;
             itemData5 = (item3.getItemData());
         }
+        var targetable: Bool;
         if (itemData5 != null) {
             if (this.item == null) {
                 itemData = null;
@@ -143,6 +142,7 @@ class Active extends Entity {
             var item5: tool.InventItem = this.item;
             itemData2 = (item5.getItemData());
         }
+        var flag: Bool;
         if (itemData2 != null) {
             if (this.item == null) {
                 itemData3 = null;
@@ -329,7 +329,8 @@ class Active extends Entity {
                                         tr0_var40 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        tr0_var40 = fastSpot != null
+                                            && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -385,7 +386,8 @@ class Active extends Entity {
                                             tr0_var45 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            tr0_var45 = fastSpot != null
+                                                && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -476,7 +478,8 @@ class Active extends Entity {
                                                     tr0_var60 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    tr0_var60 = fastSpot != null
+                                                        && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -543,7 +546,8 @@ class Active extends Entity {
                                                     tr0_var581 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    tr0_var581 = fastSpot != null
+                                                        && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -696,24 +700,8 @@ class Active extends Entity {
                     var n2: Null<Int> = 5;
                     var rpMeta:Null<Int>=null;var rpVisual:Null<Int>=null;
                     var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
-                    var hasFlag: Bool;
-                    if (rpGen != null) {
-                        hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
-                    } else {
-                        if (rpLoot != null) {
-                            hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
-                        } else {
-                            if (n2 != null) {
-                                hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
-                            } else {
-                                if (rpMeta != null) {
-                                    hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
-                                } else {
-                                    hasFlag = rpVisual == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
-                                }
-                            }
-                        }
-                    }
+                    var hasFlag: Bool = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
+                        || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                     if (hasFlag) {
                         var dist: Float;
                         for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
@@ -904,7 +892,8 @@ class Active extends Entity {
                                     tr1_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                    tr1_var40 = fastSpot != null
+                                        && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                                 }
                             } else {
                                 tr1_var40 = true;
@@ -960,7 +949,8 @@ class Active extends Entity {
                                         tr1_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                        tr1_var45 = fastSpot != null
+                                            && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                     }
                                 } else {
                                     tr1_var45 = true;
@@ -1051,7 +1041,8 @@ class Active extends Entity {
                                                 tr1_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                tr1_var60 = fastSpot != null
+                                                    && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                             }
                                         } else {
                                             tr1_var60 = true;
@@ -1118,7 +1109,8 @@ class Active extends Entity {
                                                 tr1_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                tr1_var581 = fastSpot != null
+                                                    && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                             }
                                         } else {
                                             tr1_var581 = true;
@@ -1271,8 +1263,7 @@ class Active extends Entity {
         if (ui.Console.ME.flags.exists("active")) {
             var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
             while (c.hasNext()) {
-                var c2: en.Active.DeltaCell;
-                c2 = c.next();
+                var c2: en.Active.DeltaCell = c.next();
                 this._level.fx.markerCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, 65535, 0.03);
             }
         }

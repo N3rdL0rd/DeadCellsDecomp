@@ -22,15 +22,13 @@ class Shockwave extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 itemData2 = (item4.getItemData());
             }
             if (!play.destroyed && play.stack.length > 0) {
                 var stack: AnimInstance;
                 stack = play.stack[play.stack.length - 1];
-                var propsSpeed: Null<Float>;
-                propsSpeed = itemData2.props.speed;
+                var propsSpeed: Null<Float> = itemData2.props.speed;
                 stack.speed = cast(propsSpeed, Float);
             }
         }
@@ -152,11 +150,8 @@ class Shockwave extends Power {
                 var levelMap: LevelMap = this.owner._level.map;
                 var e11Cx3: Int = e.cx;
                 var e11Cy3: Int = e.cy;
-                if (e11Cx3 >= 0 && e11Cx3 < levelMap.wid && e11Cy3 >= 0 && e11Cy3 < levelMap.hei) {
-                    isSuccess = levelMap.collisions[e11Cx3 + e11Cy3 * levelMap.wid] & 1 != 0;
-                } else {
-                    isSuccess = true;
-                }
+                isSuccess = !(e11Cx3 >= 0 && e11Cx3 < levelMap.wid && e11Cy3 >= 0 && e11Cy3 < levelMap.hei)
+                    || levelMap.collisions[e11Cx3 + e11Cy3 * levelMap.wid] & 1 != 0;
                 if (!isSuccess) {
                     var owner11: Entity = this.owner;
                     var levelMap: level.LevelMap;
@@ -252,7 +247,8 @@ class Shockwave extends Power {
                                     tr0_var40 = false;
                                 } else {
                                     fastSpot = levelMap4.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -305,7 +301,8 @@ class Shockwave extends Power {
                                         tr0_var45 = false;
                                     } else {
                                         fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot2 != null
+                                            && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -392,7 +389,8 @@ class Shockwave extends Power {
                                                 tr0_var60 = false;
                                             } else {
                                                 fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot3 != null
+                                                    && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -456,7 +454,8 @@ class Shockwave extends Power {
                                                 tr0_var581 = false;
                                             } else {
                                                 fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot4 != null
+                                                    && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -648,14 +647,12 @@ class Shockwave extends Power {
                         var value7: Float = dir * cast(itemData8.props.bump, Float);
                         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                         var get2: Dynamic = dataAffix.byId.get("SuperBump");
-                        var affix: Data.Affix;
-                        affix = get2;
+                        var affix: Data.Affix = get2;
                         var value8: Float = value7 * cast(affix.props.multiplier, Float) * 1.3;
                         var negRand: Float = -(0.2 + Math.random() * 0.2);
                         var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                         var get3: Dynamic = dataAffix2.byId.get("SuperBump");
-                        var affix2: Data.Affix;
-                        affix2 = get3;
+                        var affix2: Data.Affix = get3;
                         e.bump(value8, negRand * cast(affix2.props.radius, Float) * 1.1, null);
                     } else {
                         var owner14: Entity = this.owner;
@@ -683,27 +680,8 @@ class Shockwave extends Power {
             var meta: Null<Int> = null;
             var visual: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (gen != null) {
-                isSuccess = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
-            } else {
-                if (loot != null) {
-                    isSuccess = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
-                } else {
-                    if (n != null) {
-                        isSuccess = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (meta != null) {
-                            isSuccess = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
-                        } else {
-                            if (visual != null) {
-                                isSuccess = infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
-                            } else {
-                                isSuccess = true;
-                            }
-                        }
-                    }
-                }
-            }
+            isSuccess = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
         } else {
             isSuccess = false;
         }

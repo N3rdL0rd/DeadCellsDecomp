@@ -109,10 +109,8 @@ class FireflyElite extends en.Interactive {
         var dist: Float;
         var distSq: Float;
         var a: Float;
-        var flag: Bool;
         var value3: Float;
         var distSq2: Float;
-        var flag2: Bool;
         super.fixedUpdate();
         this._level.fx.markerFreeDot(this.get_shootX(), this.get_shootY(), 2415519, 0.06);
         var parent: Entity = this.parent;
@@ -207,6 +205,7 @@ class FireflyElite extends en.Interactive {
                 this.dy += Math.sin(a) * cast(this.skillInf.props.speed, Float);
             } else {
                 var value12: Float = this.dx + this.bdx;
+                var flag: Bool;
                 if (!((value12 < 0.0 ? -value12 : value12) >= 0.02)) {
                     var value13: Float = this.dy + this.bdy;
                     flag = (value13 < 0.0 ? -value13 : value13) >= 0.02;
@@ -222,6 +221,7 @@ class FireflyElite extends en.Interactive {
             var ty3: Float = this.ty;
             var xPx2: Float = (this.cx + this.xr) * 24.0;
             var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var flag2: Bool;
             if (Math.sqrt((xPx2 - tx3) * (xPx2 - tx3) + (centerY2 - ty3) * (centerY2 - ty3)) <= 40.0 && ownerAtRange) {
                 var parentMobATarget6: Entity = this.parentMob.aTarget;
                 if (parentMobATarget6 == null) {

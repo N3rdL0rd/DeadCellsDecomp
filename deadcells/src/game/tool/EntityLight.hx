@@ -185,9 +185,9 @@ class EntityLight {
         var flag2: Bool;
         if (levelMap.hasColl(cellX, cellY)) {
             var levelMap2: LevelMap = this.level.map;
-            var flag3: Bool;
             var rpBit2 = 0;
             var idx: Int = Std.int(this.l.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap2.wid;
+            var flag3: Bool;
             if (idx >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {

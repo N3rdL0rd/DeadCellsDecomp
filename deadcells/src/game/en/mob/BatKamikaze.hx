@@ -39,46 +39,26 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var sourceCx2: Int;
-                    sourceCx2 = source.cx;
-                    var sourceCx: Float;
-                    sourceCx = source.cx;
-                    var sourceXr: Float;
-                    sourceXr = source.xr;
-                    var value3: Float;
-                    value3 = sourceCx + source.xr;
-                    var e1Cx: Int;
-                    e1Cx = e.cx;
-                    var e1Cx2: Float;
-                    e1Cx2 = e.cx;
-                    var e1Xr: Float;
-                    e1Xr = e.xr;
-                    var value4: Float;
-                    value4 = value3 - (e1Cx2 + e.xr);
-                    var sourceCy: Int;
-                    sourceCy = source.cy;
-                    var sourceCy2: Float;
-                    sourceCy2 = source.cy;
-                    var sourceYr: Float;
-                    sourceYr = source.yr;
-                    var value5: Float;
-                    value5 = sourceCy2 + source.yr;
-                    var sourceHei: Float;
-                    sourceHei = source.hei;
-                    var value6: Float;
-                    value6 = value5 - 0.020833333333333332 * source.hei;
-                    var e1Cy2: Int;
-                    e1Cy2 = e.cy;
-                    var e1Cy3: Float;
-                    e1Cy3 = e.cy;
-                    var e1Yr: Float;
-                    e1Yr = e.yr;
-                    var value7: Float;
-                    value7 = e1Cy3 + e.yr;
-                    var e1Hei: Float;
-                    e1Hei = e.hei;
-                    var value8: Float;
-                    value8 = value7 - 0.020833333333333332 * e.hei;
+                    var sourceCx2: Int = source.cx;
+                    var sourceCx: Float = source.cx;
+                    var sourceXr: Float = source.xr;
+                    var value3: Float = sourceCx + source.xr;
+                    var e1Cx: Int = e.cx;
+                    var e1Cx2: Float = e.cx;
+                    var e1Xr: Float = e.xr;
+                    var value4: Float = value3 - (e1Cx2 + e.xr);
+                    var sourceCy: Int = source.cy;
+                    var sourceCy2: Float = source.cy;
+                    var sourceYr: Float = source.yr;
+                    var value5: Float = sourceCy2 + source.yr;
+                    var sourceHei: Float = source.hei;
+                    var value6: Float = value5 - 0.020833333333333332 * source.hei;
+                    var e1Cy2: Int = e.cy;
+                    var e1Cy3: Float = e.cy;
+                    var e1Yr: Float = e.yr;
+                    var value7: Float = e1Cy3 + e.yr;
+                    var e1Hei: Float = e.hei;
+                    var value8: Float = value7 - 0.020833333333333332 * e.hei;
                     distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                 }
                 dist = Math.sqrt(distSq);
@@ -91,91 +71,59 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (source._level == null ? null : source._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e.cx;
-                    var e1Cy: Int;
-                    e1Cy = e.cy;
+                    var e1Cx3: Int = e.cx;
+                    var e1Cy: Int = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
-                        var wid2: Int;
-                        wid2 = levelMap.wid;
+                        var wid2: Int = levelMap.wid;
                         flag2 = levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0;
                     } else {
                         flag2 = true;
                     }
                 }
                 if (flag2) {
-                    var e1Cx4: Int;
-                    e1Cx4 = e.cx;
-                    var leftECx: Int;
-                    leftECx = e.cx - 1;
-                    var e1Cy4: Int;
-                    e1Cy4 = e.cy;
+                    var e1Cx4: Int = e.cx;
+                    var leftECx: Int = e.cx - 1;
+                    var e1Cy4: Int = e.cy;
                     flag = source.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || source.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var sourceCx3: Int;
-                    sourceCx3 = source.cx;
-                    var sourceCx4: Float;
-                    sourceCx4 = source.cx;
-                    var sourceXr2: Float;
-                    sourceXr2 = source.xr;
-                    var n2: Int;
-                    n2 = Std.int((sourceCx4 + source.xr) * 24.0 / 24.0);
-                    var sourceCy3: Int;
-                    sourceCy3 = source.cy;
-                    var sourceCy4: Float;
-                    sourceCy4 = source.cy;
-                    var sourceYr2: Float;
-                    sourceYr2 = source.yr;
-                    var value9: Float;
-                    value9 = (sourceCy4 + source.yr) * 24.0;
-                    var sourceHei2: Float;
-                    sourceHei2 = source.hei;
-                    var y: Int;
-                    y = Std.int((value9 - source.hei * 0.5) / 24.0);
-                    var e1Cx5: Int;
-                    e1Cx5 = e.cx;
-                    var e1Cx6: Float;
-                    e1Cx6 = e.cx;
-                    var e1Xr2: Float;
-                    e1Xr2 = e.xr;
-                    var n4: Int;
-                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
-                    var e1Cy5: Int;
-                    e1Cy5 = e.cy;
-                    var e1Cy6: Float;
-                    e1Cy6 = e.cy;
-                    var e1Yr2: Float;
-                    e1Yr2 = e.yr;
-                    var value10: Float;
-                    value10 = (e1Cy6 + e.yr) * 24.0;
-                    var e1Hei2: Float;
-                    e1Hei2 = e.hei;
-                    var y2: Int;
-                    y2 = Std.int((value10 - e.hei * 0.5) / 24.0);
+                    var sourceCx3: Int = source.cx;
+                    var sourceCx4: Float = source.cx;
+                    var sourceXr2: Float = source.xr;
+                    var n2: Int = Std.int((sourceCx4 + source.xr) * 24.0 / 24.0);
+                    var sourceCy3: Int = source.cy;
+                    var sourceCy4: Float = source.cy;
+                    var sourceYr2: Float = source.yr;
+                    var value9: Float = (sourceCy4 + source.yr) * 24.0;
+                    var sourceHei2: Float = source.hei;
+                    var y: Int = Std.int((value9 - source.hei * 0.5) / 24.0);
+                    var e1Cx5: Int = e.cx;
+                    var e1Cx6: Float = e.cx;
+                    var e1Xr2: Float = e.xr;
+                    var n4: Int = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
+                    var e1Cy5: Int = e.cy;
+                    var e1Cy6: Float = e.cy;
+                    var e1Yr2: Float = e.yr;
+                    var value10: Float = (e1Cy6 + e.yr) * 24.0;
+                    var e1Hei2: Float = e.hei;
+                    var y2: Int = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = n2;
-                        var n7: Int;
-                        n7 = y;
-                        var n8: Int;
-                        n8 = n4;
-                        var n9: Int;
-                        n9 = y2;
+                        var n6: Int = n2;
+                        var n7: Int = y;
+                        var n8: Int = n4;
+                        var n9: Int = y2;
                         var levelMap2: LevelMap = (source._level == null ? null : source._level.map);
                         var levelMap3: LevelMap;
                         var flag3: Bool;
                         if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                             var flag4: Bool;
                             if (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
-                                var wid3: Int;
-                                wid3 = levelMap2.wid;
+                                var wid3: Int = levelMap2.wid;
                                 flag4 = levelMap2.collisions[n2 + y * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag4 = true;
                             }
                             if (flag4) {
-                                var wid5: Int;
-                                wid5 = levelMap2.wid;
+                                var wid5: Int = levelMap2.wid;
                                 if (levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (source._level == null) {
@@ -224,20 +172,16 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         var flag5: Bool;
                         if (!flag3) {
                             var levelMap4: LevelMap = (source._level == null ? null : source._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var wid6: Int;
-                            wid6 = levelMap4.wid;
-                            var cellIdx: Int;
-                            cellIdx = n2 + y * levelMap4.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var wid6: Int = levelMap4.wid;
+                            var cellIdx: Int = n2 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
-                                var fastSpots2: Array<SpotFlags>;
-                                fastSpots2 = cast levelMap4.fastSpots;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                                var fastSpots2: Array<SpotFlags> = cast levelMap4.fastSpots;
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag5 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag5 = true;
@@ -250,15 +194,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                 var flag8: Bool;
                                 if (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
-                                    var wid7: Int;
-                                    wid7 = levelMap5.wid;
+                                    var wid7: Int = levelMap5.wid;
                                     flag8 = levelMap5.collisions[n4 + y2 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag8 = true;
                                 }
                                 if (flag8) {
-                                    var wid8: Int;
-                                    wid8 = levelMap5.wid;
+                                    var wid8: Int = levelMap5.wid;
                                     if (levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (source._level == null) {
@@ -307,20 +249,16 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             var flag9: Bool;
                             if (!flag7) {
                                 var levelMap7: LevelMap = (source._level == null ? null : source._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var wid9: Int;
-                                wid9 = levelMap7.wid;
-                                var cellIdx: Int;
-                                cellIdx = n4 + y2 * levelMap7.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var wid9: Int = levelMap7.wid;
+                                var cellIdx: Int = n4 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpots3: Array<SpotFlags>;
-                                    fastSpots3 = cast levelMap7.fastSpots;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                    var fastSpots3: Array<SpotFlags> = cast levelMap7.fastSpots;
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag9 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -332,16 +270,11 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         if (flag6) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag10: Bool;
-                            flag10 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag10: Bool = absDy > absDiff;
                             if (flag10) {
                                 n6 = y;
                                 n7 = n2;
@@ -349,33 +282,24 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 n9 = n4;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff2: Int;
-                            diff2 = n8 - n6;
-                            var diff3: Int;
-                            diff3 = n9 - n7;
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n22: Int;
-                            n22 = Math.floor(diff2 / 2.0);
-                            var n23: Int;
-                            n23 = n7;
-                            var n24: Int;
-                            n24 = (n7 < n9 ? 1 : -1);
-                            var flag11: Bool;
-                            flag11 = true;
+                            var n22: Int = Math.floor(diff2 / 2.0);
+                            var n23: Int = n7;
+                            var n24: Int = (n7 < n9 ? 1 : -1);
+                            var flag11: Bool = true;
                             if (flag10) {
-                                var n25: Int;
-                                n25 = n8 + 1;
+                                var n25: Int = n8 + 1;
                                 for (i in n6...n25) {
                                     var levelMap8: LevelMap = (source._level == null ? null : source._level.map);
                                     var levelMap9: LevelMap;
@@ -383,15 +307,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                         var flag13: Bool;
                                         if (n23 >= 0 && n23 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
-                                            var wid4: Int;
-                                            wid4 = levelMap8.wid;
+                                            var wid4: Int = levelMap8.wid;
                                             flag13 = levelMap8.collisions[n23 + i * levelMap8.wid] & 1 != 0;
                                         } else {
                                             flag13 = true;
                                         }
                                         if (flag13) {
-                                            var wid10: Int;
-                                            wid10 = levelMap8.wid;
+                                            var wid10: Int = levelMap8.wid;
                                             if (levelMap8.collisions[n23 + i * levelMap8.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (source._level == null) {
@@ -440,20 +362,16 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     var flag14: Bool;
                                     if (!flag12) {
                                         var levelMap10: LevelMap = (source._level == null ? null : source._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var wid11: Int;
-                                        wid11 = levelMap10.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = n23 + i * levelMap10.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var wid11: Int = levelMap10.wid;
+                                        var cellIdx: Int = n23 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag14 = false;
                                         } else {
-                                            var fastSpots4: Array<SpotFlags>;
-                                            fastSpots4 = cast levelMap10.fastSpots;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag14 = true; } else { flag14 = false; }
+                                            var fastSpots4: Array<SpotFlags> = cast levelMap10.fastSpots;
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag14 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag14 = true;
@@ -462,8 +380,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -471,8 +388,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     }
                                 }
                             } else {
-                                var n28: Int;
-                                n28 = n8 + 1;
+                                var n28: Int = n8 + 1;
                                 for (i2 in n6...n28) {
                                     var levelMap11: LevelMap = (source._level == null ? null : source._level.map);
                                     var levelMap12: LevelMap;
@@ -480,15 +396,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
                                         var flag16: Bool;
                                         if (i2 >= 0 && i2 < levelMap11.wid && n23 >= 0 && n23 < levelMap11.hei) {
-                                            var wid12: Int;
-                                            wid12 = levelMap11.wid;
+                                            var wid12: Int = levelMap11.wid;
                                             flag16 = levelMap11.collisions[i2 + n23 * levelMap11.wid] & 1 != 0;
                                         } else {
                                             flag16 = true;
                                         }
                                         if (flag16) {
-                                            var wid13: Int;
-                                            wid13 = levelMap11.wid;
+                                            var wid13: Int = levelMap11.wid;
                                             if (levelMap11.collisions[i2 + n23 * levelMap11.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (source._level == null) {
@@ -537,20 +451,16 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     var flag17: Bool;
                                     if (!flag15) {
                                         var levelMap13: LevelMap = (source._level == null ? null : source._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var wid14: Int;
-                                        wid14 = levelMap13.wid;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var wid14: Int = levelMap13.wid;
+                                        var cellIdx: Int = i2 + n23 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag17 = false;
                                         } else {
-                                            var fastSpots5: Array<SpotFlags>;
-                                            fastSpots5 = cast levelMap13.fastSpots;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag17 = true; } else { flag17 = false; }
+                                            var fastSpots5: Array<SpotFlags> = cast levelMap13.fastSpots;
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag17 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag17 = true;
@@ -559,8 +469,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -571,26 +480,17 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             flag = flag11;
                         }
                     } else {
-                        var n31: Int;
-                        n31 = n2;
-                        var n32: Int;
-                        n32 = y;
-                        var n33: Int;
-                        n33 = n4;
-                        var n34: Int;
-                        n34 = y2;
+                        var n31: Int = n2;
+                        var n32: Int = y;
+                        var n33: Int = n4;
+                        var n34: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? source.isPositionEmptyWithoutOneWay : source.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay(n2, y) && isPositionEmptyWithoutOneWay(n4, y2)) {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag18: Bool;
-                            flag18 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag18: Bool = absDy > absDiff;
                             if (flag18) {
                                 n31 = y;
                                 n32 = n2;
@@ -598,40 +498,30 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 n34 = n4;
                             }
                             if (n33 < n31) {
-                                var n39: Int;
-                                n39 = n31;
+                                var n39: Int = n31;
                                 n31 = n33;
                                 n33 = n39;
-                                var n40: Int;
-                                n40 = n32;
+                                var n40: Int = n32;
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var diff2: Int;
-                            diff2 = n33 - n31;
-                            var diff3: Int;
-                            diff3 = n34 - n32;
+                            var diff2: Int = n33 - n31;
+                            var diff3: Int = n34 - n32;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n45: Int;
-                            n45 = Math.floor(diff2 / 2.0);
-                            var n46: Int;
-                            n46 = n32;
-                            var n47: Int;
-                            n47 = (n32 < n34 ? 1 : -1);
-                            var flag19: Bool;
-                            flag19 = true;
+                            var n45: Int = Math.floor(diff2 / 2.0);
+                            var n46: Int = n32;
+                            var n47: Int = (n32 < n34 ? 1 : -1);
+                            var flag19: Bool = true;
                             if (flag18) {
-                                var n48: Int;
-                                n48 = n33 + 1;
+                                var n48: Int = n33 + 1;
                                 for (i3 in n31...n48) {
                                     if (!isPositionEmptyWithoutOneWay(n46, i3)) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -639,15 +529,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     }
                                 }
                             } else {
-                                var n50: Int;
-                                n50 = n33 + 1;
+                                var n50: Int = n33 + 1;
                                 for (i4 in n31...n50) {
                                     if (!isPositionEmptyWithoutOneWay(i4, n46)) {
                                         flag19 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -674,20 +562,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 if (e == null) {
                     dir = source.dir;
                 } else {
-                    var sourceCx5: Int;
-                    sourceCx5 = source.cx;
-                    var sourceCx6: Float;
-                    sourceCx6 = source.cx;
-                    var sourceXr3: Float;
-                    sourceXr3 = source.xr;
-                    var value11: Float;
-                    value11 = sourceCx6 + source.xr;
-                    var e1Cx7: Int;
-                    e1Cx7 = e.cx;
-                    var e1Cx8: Float;
-                    e1Cx8 = e.cx;
-                    var e1Xr3: Float;
-                    e1Xr3 = e.xr;
+                    var sourceCx5: Int = source.cx;
+                    var sourceCx6: Float = source.cx;
+                    var sourceXr3: Float = source.xr;
+                    var value11: Float = sourceCx6 + source.xr;
+                    var e1Cx7: Int = e.cx;
+                    var e1Cx8: Float = e.cx;
+                    var e1Xr3: Float = e.xr;
                     if ((e1Cx8 + e.xr) * 24.0 < value11 * 24.0) {
                         dir = -1;
                     } else {
@@ -724,52 +605,31 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 if (entity == null) {
                     distSq = 99999.0;
                 } else {
-                    var sourceCx7: Int;
-                    sourceCx7 = source.cx;
-                    var sourceCx8: Float;
-                    sourceCx8 = source.cx;
-                    var sourceXr4: Float;
-                    sourceXr4 = source.xr;
-                    var value19: Float;
-                    value19 = sourceCx8 + source.xr;
-                    var entityCx: Int;
-                    entityCx = entity.cx;
-                    var entityCx2: Float;
-                    entityCx2 = entity.cx;
-                    var entityXr: Float;
-                    entityXr = entity.xr;
-                    var value20: Float;
-                    value20 = value19 - (entityCx2 + entity.xr);
-                    var sourceCy7: Int;
-                    sourceCy7 = source.cy;
-                    var sourceCy8: Float;
-                    sourceCy8 = source.cy;
-                    var sourceYr4: Float;
-                    sourceYr4 = source.yr;
-                    var value21: Float;
-                    value21 = sourceCy8 + source.yr;
-                    var sourceHei4: Float;
-                    sourceHei4 = source.hei;
-                    var value22: Float;
-                    value22 = value21 - 0.020833333333333332 * source.hei;
-                    var entityCy: Int;
-                    entityCy = entity.cy;
-                    var entityCy2: Float;
-                    entityCy2 = entity.cy;
-                    var entityYr: Float;
-                    entityYr = entity.yr;
-                    var value23: Float;
-                    value23 = entityCy2 + entity.yr;
-                    var entityHei: Float;
-                    entityHei = entity.hei;
-                    var value24: Float;
-                    value24 = value23 - 0.020833333333333332 * entity.hei;
+                    var sourceCx7: Int = source.cx;
+                    var sourceCx8: Float = source.cx;
+                    var sourceXr4: Float = source.xr;
+                    var value19: Float = sourceCx8 + source.xr;
+                    var entityCx: Int = entity.cx;
+                    var entityCx2: Float = entity.cx;
+                    var entityXr: Float = entity.xr;
+                    var value20: Float = value19 - (entityCx2 + entity.xr);
+                    var sourceCy7: Int = source.cy;
+                    var sourceCy8: Float = source.cy;
+                    var sourceYr4: Float = source.yr;
+                    var value21: Float = sourceCy8 + source.yr;
+                    var sourceHei4: Float = source.hei;
+                    var value22: Float = value21 - 0.020833333333333332 * source.hei;
+                    var entityCy: Int = entity.cy;
+                    var entityCy2: Float = entity.cy;
+                    var entityYr: Float = entity.yr;
+                    var value23: Float = entityCy2 + entity.yr;
+                    var entityHei: Float = entity.hei;
+                    var value24: Float = value23 - 0.020833333333333332 * entity.hei;
                     distSq = value20 * value20 + (value22 - value24) * (value22 - value24);
                 }
                 dist = Math.sqrt(distSq);
             }
-            var infProps2: Data.Mob_skill_props;
-            infProps2 = inf.props;
+            var infProps2: Data.Mob_skill_props = inf.props;
             if (dist < cast(inf.props.distance, Float)) {
                 tool.atk.AttackUtils.createFromMobAndHit(source, inf.power, null, entity);
             }
@@ -824,10 +684,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 var base: Float = 6.28 / cast(n, Int);
                 var s: Null<Float> = inf2.props.speed;
                 for (i in 0...n) {
-                    var a: Float;
-                    a = base + 6.28 * i / cast(n, Int);
-                    var e: en.gr.EnemyFloatingGrenade;
-                    e = new en.gr.EnemyFloatingGrenade(this);
+                    var a: Float = base + 6.28 * i / cast(n, Int);
+                    var e: en.gr.EnemyFloatingGrenade = new en.gr.EnemyFloatingGrenade(this);
                     e.init();
                     e.cd.setF("gTimer", (inf2.charge + 0.3 * i / (cast(n, Int) - 1) : Float) * e.cd.baseFps, false);
                     e.throwFree(Math.cos(a) * cast(s, Float), Math.sin(a) * cast(s, Float));

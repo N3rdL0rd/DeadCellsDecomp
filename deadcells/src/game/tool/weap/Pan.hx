@@ -26,8 +26,7 @@ class Pan extends tool.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd2 = 1.0;
@@ -59,12 +58,10 @@ class Pan extends tool.Weapon {
                 if (bumpSign == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = pfX - left;
+                var diff: Float = pfX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -83,8 +80,7 @@ class Pan extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (this.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;

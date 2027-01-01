@@ -349,11 +349,9 @@ class BeholderPit extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 48;
         for (i in 0...ndoors) {
-            var doorX: Int;
-            doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var doorX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             if (i < ndoors - 1) {
-                var lightX: Int;
-                lightX = doorX + (Std.int(tile.width + margin) >> 1);
+                var lightX: Int = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
             super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
@@ -444,8 +442,7 @@ class BeholderPit extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         for (i in 0...n) {
-            var candleX: Int;
-            candleX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var candleX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupMainProps, tile, candleX, floorY, 786432, null, null, null, null, null);
             if (fxLevelCandle != null) {
                 var sbAlcovesTorches: HSpriteBatch;
@@ -461,8 +458,7 @@ class BeholderPit extends BiomeDisp {
                     }
                 }
                 fx._animManager.play("fxCandleBones", 99999, null);
-                var fxPivot2: SpritePivot;
-                fxPivot2 = fx.pivot;
+                var fxPivot2: SpritePivot = fx.pivot;
                 fxPivot2.centerFactorX = 0.5;
                 fxPivot2.centerFactorY = 1.0;
                 fxPivot2.usingFactor = true;
@@ -479,8 +475,7 @@ class BeholderPit extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var animManager: AnimManager;
-                animManager = fx._animManager;
+                var animManager: AnimManager = fx._animManager;
                 if (!animManager.destroyed && animManager.stack.length > 0) {
                     animManager.stack[animManager.stack.length - 1].speed = 0.25;
                 }
@@ -500,8 +495,7 @@ class BeholderPit extends BiomeDisp {
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length: Int = sbAlcovesTorchesChildren.length;
             for (i in 0...length) {
-                var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[i];
+                var e: h2d.Object = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }

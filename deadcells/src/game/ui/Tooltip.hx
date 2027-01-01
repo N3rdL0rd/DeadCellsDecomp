@@ -234,8 +234,7 @@ class Tooltip extends Window {
             var value6: Float = customStageWidth5 * 0.01;
             if (customStageWidth4 - value6 < value5) {
                 var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var customStageWidth7: Float;
-                customStageWidth7 = customStageWidth6;
+                var customStageWidth7: Float = customStageWidth6;
                 var customStageWidth8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 clampOffX = customStageWidth7 - customStageWidth8 * 0.01 - (this.win.x + wid);
             }
@@ -246,8 +245,7 @@ class Tooltip extends Window {
             var value8: Float = customStageHeight5 * 0.01;
             if (customStageHeight4 - value8 < value7) {
                 var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                var customStageHeight7: Float;
-                customStageHeight7 = customStageHeight6;
+                var customStageHeight7: Float = customStageHeight6;
                 var customStageHeight8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 clampOffY = customStageHeight7 - customStageHeight8 * 0.01 - (this.win.y + hei);
             }
@@ -280,13 +278,10 @@ class Tooltip extends Window {
                     pointer5.y = 0.0;
             }
             if (this.trackedEnt != null) {
-                var pointer6: HSprite;
-                pointer6 = this.pointer;
-                var x3: Float;
-                x3 = pointer6.x + (this.getTrackedX() - this.x);
+                var pointer6: HSprite = this.pointer;
+                var x3: Float = pointer6.x + (this.getTrackedX() - this.x);
                 pointer6.x = x3;
-                var pointer7: HSprite;
-                pointer7 = this.pointer;
+                var pointer7: HSprite = this.pointer;
                 var y: Float;
                 y = pointer7.y + (this.getTrackedY() - this.y);
                 pointer7.y = y;

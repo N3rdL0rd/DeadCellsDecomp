@@ -112,20 +112,17 @@ class Magnet extends en.Interactive {
                 flag = false;
             }
             if (flag) {
-                var p: Float;
-                p = pow * (0.7 / e.frict);
+                var p: Float = pow * (0.7 / e.frict);
                 var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
-                var is2: Bool;
-                is2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var is2: Bool = e._level != null
+                    && (e._level == null ? null : e._level.map) != null
+                    && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (is2) {
-                    var dx: Float;
-                    dx = Math.cos(a) * p;
+                    var dx: Float = Math.cos(a) * p;
                     e.bump(dx, 0.0, null);
                 } else {
-                    var dx: Float;
-                    dx = Math.cos(a) * p;
-                    var dy: Float;
-                    dy = Math.sin(a) * p;
+                    var dx: Float = Math.cos(a) * p;
+                    var dy: Float = Math.sin(a) * p;
                     e.bump(dx, dy, null);
                 }
                 is2 = Std.is(e, en.Grenade);
@@ -165,18 +162,14 @@ class Magnet extends en.Interactive {
         }
         var targets: Array<Entity> = entitys;
         for (e in targets) {
-            var infosProps: Data.Item_props;
-            infosProps = this.infos.props;
-            var power: Dynamic;
-            power = infosProps.power2;
-            var a: tool.atk.AttackData;
-            a = tool.atk.AttackUtils.createFromHeroItem(this, this.item, infosProps.power2);
+            var infosProps: Data.Item_props = this.infos.props;
+            var power: Dynamic = infosProps.power2;
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, this.item, infosProps.power2);
             a.setTag(14, this.item.hasTag("Ranged"));
             a.setTag(24, true);
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess() && this._level.game.hero != null) {
-                var dotDmg: Float;
-                dotDmg = this._level.game.hero.getDoTValue(this.item, this.infos.props.dps, e, null);
+                var dotDmg: Float = this._level.game.hero.getDoTValue(this.item, this.infos.props.dps, e, null);
                 e.setAffectS(91, cast(this.infos.props.duration2, Float), dotDmg, null);
             }
         }

@@ -13,13 +13,11 @@ class ThrowableStuff extends tool.Weapon {
                 this.gainAmmo();
             }
             if (this.item.hasAffix("DeepPockets") && (atk.sourceItem == this.item || atk.sourceWeapon == this)) {
-                var i: Int;
-                i = 0;
+                var i: Int = 0;
                 var item: tool.InventItem;
                 item = this.item;
                 item.getItemData();
-                var prevAmmo: Int;
-                prevAmmo = (cast(item._itemData.commonProps.ammo, Int) : Int) - 1;
+                var prevAmmo: Int = (cast(item._itemData.commonProps.ammo, Int) : Int) - 1;
                 while (i < prevAmmo) {
                     i++;
                     this.gainAmmo();
@@ -35,18 +33,9 @@ class ThrowableStuff extends tool.Weapon {
         pr.Game.ME.hud.highlightItem(this.item);
         var item: tool.InventItem = this.item;
         var nextAmmo: Int = item.ammo + 1;
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var ammo: Int;
         if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();

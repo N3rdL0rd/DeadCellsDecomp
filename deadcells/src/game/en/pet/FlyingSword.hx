@@ -541,8 +541,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit0Var17 = area.x;
                                 } else {
-                                    var rpHit0Relativeto2: Entity;
-                                    rpHit0Relativeto2 = area.relativeTo;
+                                    var rpHit0Relativeto2: Entity = area.relativeTo;
                                     rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
@@ -551,8 +550,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit0Var64 = area.x;
                                     } else {
-                                        var rpHit0Relativeto3: Entity;
-                                        rpHit0Relativeto3 = area.relativeTo;
+                                        var rpHit0Relativeto3: Entity = area.relativeTo;
                                         rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -566,12 +564,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var95 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto4: Entity;
-                                            rpHit0Relativeto4 = area.relativeTo;
+                                            var rpHit0Relativeto4: Entity = area.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto5: Entity;
-                                            rpHit0Relativeto5 = area.relativeTo;
+                                            var rpHit0Relativeto5: Entity = area.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area.y;
                                         }
                                     }
@@ -585,12 +581,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var153 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto6: Entity;
-                                            rpHit0Relativeto6 = area.relativeTo;
+                                            var rpHit0Relativeto6: Entity = area.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto7: Entity;
-                                            rpHit0Relativeto7 = area.relativeTo;
+                                            var rpHit0Relativeto7: Entity = area.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area.y;
                                         }
                                     }
@@ -603,8 +597,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit0Var215 = area.x;
                                 } else {
-                                    var rpHit0Relativeto8: Entity;
-                                    rpHit0Relativeto8 = area.relativeTo;
+                                    var rpHit0Relativeto8: Entity = area.relativeTo;
                                     rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
@@ -613,8 +606,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit0Var241 = area.x;
                                     } else {
-                                        var rpHit0Relativeto9: Entity;
-                                        rpHit0Relativeto9 = area.relativeTo;
+                                        var rpHit0Relativeto9: Entity = area.relativeTo;
                                         rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
@@ -628,12 +620,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var268 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto10: Entity;
-                                            rpHit0Relativeto10 = area.relativeTo;
+                                            var rpHit0Relativeto10: Entity = area.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto11: Entity;
-                                            rpHit0Relativeto11 = area.relativeTo;
+                                            var rpHit0Relativeto11: Entity = area.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area.y;
                                         }
                                     }
@@ -647,12 +637,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var323 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto12: Entity;
-                                            rpHit0Relativeto12 = area.relativeTo;
+                                            var rpHit0Relativeto12: Entity = area.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto13: Entity;
-                                            rpHit0Relativeto13 = area.relativeTo;
+                                            var rpHit0Relativeto13: Entity = area.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area.y;
                                         }
                                     }
@@ -667,8 +655,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit0Var16 = area.x;
                                 } else {
-                                    var rpHit0Relativeto14: Entity;
-                                    rpHit0Relativeto14 = area.relativeTo;
+                                    var rpHit0Relativeto14: Entity = area.relativeTo;
                                     rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var396: Float;
@@ -676,27 +663,22 @@ class FlyingSword extends en.Pet {
                                     rpHit0Var396 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto15: Entity;
-                                        rpHit0Relativeto15 = area.relativeTo;
+                                        var rpHit0Relativeto15: Entity = area.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto16: Entity;
-                                        rpHit0Relativeto16 = area.relativeTo;
+                                        var rpHit0Relativeto16: Entity = area.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + area.y;
                                     }
                                 }
-                                var rpHit0Var438: Float;
-                                rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                                var rpHit0Var448: Float;
-                                rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                                var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                                 touched = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
                                 if (area.relativeTo == null) {
                                     rpHit0Var476 = area.x;
                                 } else {
-                                    var rpHit0Relativeto17: Entity;
-                                    rpHit0Relativeto17 = area.relativeTo;
+                                    var rpHit0Relativeto17: Entity = area.relativeTo;
                                     rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
@@ -705,8 +687,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit0Var506 = area.x;
                                     } else {
-                                        var rpHit0Relativeto18: Entity;
-                                        rpHit0Relativeto18 = area.relativeTo;
+                                        var rpHit0Relativeto18: Entity = area.relativeTo;
                                         rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area.widPx * 0.5 + e.radius * 0.75;
@@ -720,12 +701,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var537 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto19: Entity;
-                                            rpHit0Relativeto19 = area.relativeTo;
+                                            var rpHit0Relativeto19: Entity = area.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto20: Entity;
-                                            rpHit0Relativeto20 = area.relativeTo;
+                                            var rpHit0Relativeto20: Entity = area.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area.y;
                                         }
                                     }
@@ -739,12 +718,10 @@ class FlyingSword extends en.Pet {
                                         rpHit0Var595 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto21: Entity;
-                                            rpHit0Relativeto21 = area.relativeTo;
+                                            var rpHit0Relativeto21: Entity = area.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit0Relativeto22: Entity;
-                                            rpHit0Relativeto22 = area.relativeTo;
+                                            var rpHit0Relativeto22: Entity = area.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1008,27 +985,8 @@ class FlyingSword extends en.Pet {
             var rpMeta:Null<Int> = null;
             var rpVis:Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            if (rpGen != null) {
-                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
-            } else {
-                if (rpLoot != null) {
-                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
-                } else {
-                    if (n != null) {
-                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (rpMeta != null) {
-                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
-                        } else {
-                            if (rpVis != null) {
-                                flag = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVis, Int) != 0;
-                            } else {
-                                flag = true;
-                            }
-                        }
-                    }
-                }
-            }
+            flag = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVis == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVis, Int) != 0;
         } else {
             flag = false;
         }
@@ -1047,8 +1005,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit1Var17 = area.x;
                                 } else {
-                                    var rpHit1Relativeto2: Entity;
-                                    rpHit1Relativeto2 = area.relativeTo;
+                                    var rpHit1Relativeto2: Entity = area.relativeTo;
                                     rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
@@ -1057,8 +1014,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit1Var64 = area.x;
                                     } else {
-                                        var rpHit1Relativeto3: Entity;
-                                        rpHit1Relativeto3 = area.relativeTo;
+                                        var rpHit1Relativeto3: Entity = area.relativeTo;
                                         rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit1Var22 = rpHit1Var64 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1072,12 +1028,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var95 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto4: Entity;
-                                            rpHit1Relativeto4 = area.relativeTo;
+                                            var rpHit1Relativeto4: Entity = area.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto5: Entity;
-                                            rpHit1Relativeto5 = area.relativeTo;
+                                            var rpHit1Relativeto5: Entity = area.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1091,12 +1045,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var153 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto6: Entity;
-                                            rpHit1Relativeto6 = area.relativeTo;
+                                            var rpHit1Relativeto6: Entity = area.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto7: Entity;
-                                            rpHit1Relativeto7 = area.relativeTo;
+                                            var rpHit1Relativeto7: Entity = area.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1109,8 +1061,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit1Var215 = area.x;
                                 } else {
-                                    var rpHit1Relativeto8: Entity;
-                                    rpHit1Relativeto8 = area.relativeTo;
+                                    var rpHit1Relativeto8: Entity = area.relativeTo;
                                     rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
@@ -1119,8 +1070,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit1Var241 = area.x;
                                     } else {
-                                        var rpHit1Relativeto9: Entity;
-                                        rpHit1Relativeto9 = area.relativeTo;
+                                        var rpHit1Relativeto9: Entity = area.relativeTo;
                                         rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit1Var266 = rpHit1Var241 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
@@ -1134,12 +1084,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var268 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto10: Entity;
-                                            rpHit1Relativeto10 = area.relativeTo;
+                                            var rpHit1Relativeto10: Entity = area.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto11: Entity;
-                                            rpHit1Relativeto11 = area.relativeTo;
+                                            var rpHit1Relativeto11: Entity = area.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1153,12 +1101,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var323 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto12: Entity;
-                                            rpHit1Relativeto12 = area.relativeTo;
+                                            var rpHit1Relativeto12: Entity = area.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto13: Entity;
-                                            rpHit1Relativeto13 = area.relativeTo;
+                                            var rpHit1Relativeto13: Entity = area.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1173,8 +1119,7 @@ class FlyingSword extends en.Pet {
                                 if (area.relativeTo == null) {
                                     rpHit1Var16 = area.x;
                                 } else {
-                                    var rpHit1Relativeto14: Entity;
-                                    rpHit1Relativeto14 = area.relativeTo;
+                                    var rpHit1Relativeto14: Entity = area.relativeTo;
                                     rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var396: Float;
@@ -1182,27 +1127,22 @@ class FlyingSword extends en.Pet {
                                     rpHit1Var396 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto15: Entity;
-                                        rpHit1Relativeto15 = area.relativeTo;
+                                        var rpHit1Relativeto15: Entity = area.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit1Relativeto16: Entity;
-                                        rpHit1Relativeto16 = area.relativeTo;
+                                        var rpHit1Relativeto16: Entity = area.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + area.y;
                                     }
                                 }
-                                var rpHit1Var438: Float;
-                                rpHit1Var438 = (e.cx + e.xr) * 24.0;
-                                var rpHit1Var448: Float;
-                                rpHit1Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit1Var438: Float = (e.cx + e.xr) * 24.0;
+                                var rpHit1Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                                 flag2 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit1Var476: Float;
                                 if (area.relativeTo == null) {
                                     rpHit1Var476 = area.x;
                                 } else {
-                                    var rpHit1Relativeto17: Entity;
-                                    rpHit1Relativeto17 = area.relativeTo;
+                                    var rpHit1Relativeto17: Entity = area.relativeTo;
                                     rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
@@ -1211,8 +1151,7 @@ class FlyingSword extends en.Pet {
                                     if (area.relativeTo == null) {
                                         rpHit1Var506 = area.x;
                                     } else {
-                                        var rpHit1Relativeto18: Entity;
-                                        rpHit1Relativeto18 = area.relativeTo;
+                                        var rpHit1Relativeto18: Entity = area.relativeTo;
                                         rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     rpHit1Var534 = (e.cx + e.xr) * 24.0 < rpHit1Var506 + area.widPx * 0.5 + e.radius * 0.75;
@@ -1226,12 +1165,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var537 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto19: Entity;
-                                            rpHit1Relativeto19 = area.relativeTo;
+                                            var rpHit1Relativeto19: Entity = area.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto20: Entity;
-                                            rpHit1Relativeto20 = area.relativeTo;
+                                            var rpHit1Relativeto20: Entity = area.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1245,12 +1182,10 @@ class FlyingSword extends en.Pet {
                                         rpHit1Var595 = area.y;
                                     } else {
                                         if (area.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto21: Entity;
-                                            rpHit1Relativeto21 = area.relativeTo;
+                                            var rpHit1Relativeto21: Entity = area.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var rpHit1Relativeto22: Entity;
-                                            rpHit1Relativeto22 = area.relativeTo;
+                                            var rpHit1Relativeto22: Entity = area.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + area.y;
                                         }
                                     }
@@ -1297,29 +1232,21 @@ class FlyingSword extends en.Pet {
             this.move.gotoPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5);
         } else {
             if (this.isImpatient()) {
-                var parent4: Entity;
-                parent4 = this.parent;
-                var newY: Float;
-                newY = (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY;
+                var parent4: Entity = this.parent;
+                var newY: Float = (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY;
                 newY += 12.0 * (this.backOrForth ? 1 : -1);
                 this.move.speed = 0.3;
-                var parent5: Entity;
-                parent5 = this.parent;
+                var parent5: Entity = this.parent;
                 this.move.gotoPixel((parent5.cx + parent5.xr) * 24.0 - this.parent.dir * this.offsetX, newY);
-                var backOrForth2: Bool;
-                backOrForth2 = this.backOrForth;
+                var backOrForth2: Bool = this.backOrForth;
                 this.backOrForth = !backOrForth2;
             } else {
-                var parent6: Entity;
-                parent6 = this.parent;
-                var newX: Float;
-                newX = (parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX + 12.0 * (this.backOrForth ? 1 : -1);
+                var parent6: Entity = this.parent;
+                var newX: Float = (parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX + 12.0 * (this.backOrForth ? 1 : -1);
                 this.move.speed = 0.65;
-                var parent7: Entity;
-                parent7 = this.parent;
+                var parent7: Entity = this.parent;
                 this.move.gotoPixel(newX, (parent7.cy + parent7.yr) * 24.0 - parent7.hei * 0.5 + this.offsetY * (0.75 + Math.random() * 0.5));
-                var backOrForth3: Bool;
-                backOrForth3 = this.backOrForth;
+                var backOrForth3: Bool = this.backOrForth;
                 this.backOrForth = !backOrForth3;
             }
         }
@@ -1351,13 +1278,12 @@ class FlyingSword extends en.Pet {
     public function isImpatient(): Bool {
         var item3: tool.InventItem;
         var itemData: Data.Item;
-        var flag: Bool;
         var item4: tool.InventItem;
         var itemData2: Data.Item;
-        var flag2: Bool;
         var remainingTime: Float;
         var item5: tool.InventItem;
         var itemData3: Data.Item;
+        var flag: Bool;
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item3 = this.item;
@@ -1370,6 +1296,7 @@ class FlyingSword extends en.Pet {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
@@ -1400,12 +1327,11 @@ class FlyingSword extends en.Pet {
     public function parentHitTarget(crit: Bool, fullMark: Bool): Void {
         var item3: tool.InventItem;
         var itemData: Data.Item;
-        var flag: Bool;
         var item4: tool.InventItem;
         var itemData2: Data.Item;
-        var flag2: Bool;
         var item5: tool.InventItem;
         var itemData3: Data.Item;
+        var flag: Bool;
         if (crit) {
             if (this._baseInfCache == null) {
                 item3 = this.item;
@@ -1418,6 +1344,7 @@ class FlyingSword extends en.Pet {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
@@ -1455,10 +1382,8 @@ class FlyingSword extends en.Pet {
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 var frames: Float = this.cd.getF("keepSaying");
                 cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
@@ -1492,8 +1417,7 @@ class FlyingSword extends en.Pet {
                     var parent: en.Hero;
                     parent = (cast this.parent : en.Hero);
                     var dir: Int = (parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1));
-                    var dir2: Int;
-                    dir2 = (dir >= 0 ? 1 : -1);
+                    var dir2: Int = (dir >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != dir2) {
                         this.onDirChange(dir2);
                     }
@@ -1517,43 +1441,33 @@ class FlyingSword extends en.Pet {
                             this.currentPetToKill.kill();
                             var lAudio: LevelAudio;
                             lAudio = this._level.lAudio;
-                            var loadCache: hxd.res.Sound;
-                            loadCache = hxd.Res.sfx.enm.enm_zmb_die;
-                            var currentPetToKill3: Entity;
-                            currentPetToKill3 = this.currentPetToKill;
-                            var currentPetToKill2: Entity;
-                            currentPetToKill2 = this.currentPetToKill;
+                            var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_zmb_die;
+                            var currentPetToKill3: Entity = this.currentPetToKill;
+                            var currentPetToKill2: Entity = this.currentPetToKill;
                             lAudio.playEventAt(loadCache, (currentPetToKill3.cx + currentPetToKill3.xr) * 24.0, (currentPetToKill2.cy + currentPetToKill2.yr) * 24.0 - currentPetToKill2.hei * 0.5, null, null, null);
                         } else {
                             if (Std.is(this.currentPetToKill, en.mob.S_Cat)) {
-                                var cat: en.mob.S_Cat;
-                                cat = (cast this.currentPetToKill : en.mob.S_Cat);
+                                var cat: en.mob.S_Cat = (cast this.currentPetToKill : en.mob.S_Cat);
                                 if (cat.attached) {
                                     cat.detach();
                                 } else {
-                                    var value: Float;
-                                    value = 0.2 * this.dir;
+                                    var value: Float = 0.2 * this.dir;
                                     if (cat.life > 0 && !cat.destroyed) {
-                                        var n: Int;
-                                        n = (value > 0.0 ? 1 : -1);
-                                        var value2: Float;
-                                        value2 = 0.5 + (cat.dx + cat.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                                        var n: Int = (value > 0.0 ? 1 : -1);
+                                        var value2: Float = 0.5 + (cat.dx + cat.bdx + (value < 0.0 ? -value : value)) * 5.0;
                                         var absDiff: Float;
                                         if (cat.get_pf() == null) {
                                             absDiff = 0.0;
                                         } else {
-                                            var catCellX: Float;
-                                            catCellX = cat.cx + cat.xr;
+                                            var catCellX: Float = cat.cx + cat.xr;
                                             var left: Int;
                                             if (n == -1) {
                                                 left = cat.get_pf().left;
                                             } else {
-                                                var pf: Platform;
-                                                pf = cat.get_pf();
+                                                var pf: Platform = cat.get_pf();
                                                 left = pf.left + pf.wid - 1 + 1;
                                             }
-                                            var diff: Float;
-                                            diff = catCellX - left;
+                                            var diff: Float = catCellX - left;
                                             absDiff = (diff < 0.0 ? -diff : diff);
                                         }
                                         if (value2 < absDiff) {
@@ -1577,7 +1491,6 @@ class FlyingSword extends en.Pet {
         var kindId: String;
         var itemData: Data.Item;
         var item4: en.Mob;
-        var flag: Bool;
         var item7: en.Mob;
         var life: Int;
         var item9: en.Mob;
@@ -1605,7 +1518,6 @@ class FlyingSword extends en.Pet {
         var value7: Float;
         var item11: en.Mob;
         var parent3: Entity;
-        var tr0_var361_2: Bool;
         var item13: en.Mob;
         var level2: pr.Level;
         var viewport: Viewport;
@@ -1633,7 +1545,6 @@ class FlyingSword extends en.Pet {
         var diff: Float;
         var absDiff: Float;
         var hei7: Int;
-        var flag26: Bool;
         var item16: en.Mob;
         var item17: Dynamic;
         var item18: Dynamic;
@@ -1648,16 +1559,11 @@ class FlyingSword extends en.Pet {
         var range: Null<Float> = itemData.props.range;
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this._level.teamMob.asMobs : Array<en.Mob>));
         dh.remove(function(item4) {
-            if (item4.life > 0 && !item4.destroyed && item4.canBeHitBy(this.parent)) {
-                if (item4.affects[28].length <= 0) {
-                    flag = item4.affects[76].length <= 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            return !flag;
+            return !(item4.life > 0
+                && !item4.destroyed
+                && item4.canBeHitBy(this.parent)
+                && item4.affects[28].length <= 0
+                && item4.affects[76].length <= 0);
         });
         dh.remove(function(item7) {
             life = item7.life;
@@ -1729,6 +1635,7 @@ class FlyingSword extends en.Pet {
             } else {
                 hasColl = false;
             }
+            var tr0_var361_2: Bool;
             if (hasColl) {
                 tr0_var361_2 = parent3.sightCheckCase(item11.cx - 1, item11.cy, (null : Null<Int>)) || parent3.sightCheckCase(item11.cx + 1, item11.cy, (null : Null<Int>));
             } else {
@@ -1787,7 +1694,8 @@ class FlyingSword extends en.Pet {
                             tr0_var40 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            tr0_var40 = fastSpot != null
+                                && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                         }
                     } else {
                         tr0_var40 = true;
@@ -1840,7 +1748,8 @@ class FlyingSword extends en.Pet {
                                 tr0_var45 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                tr0_var45 = fastSpot2 != null
+                                    && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                             }
                         } else {
                             tr0_var45 = true;
@@ -1927,7 +1836,8 @@ class FlyingSword extends en.Pet {
                                         tr0_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        tr0_var60 = fastSpot3 != null
+                                            && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -1991,7 +1901,8 @@ class FlyingSword extends en.Pet {
                                         tr0_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        tr0_var581 = fastSpot4 != null
+                                            && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -2111,6 +2022,7 @@ class FlyingSword extends en.Pet {
             value13 = value10 * 24.0 - viewport.x;
             value14 = (value13 < 0.0 ? -value13 : value13);
             wid15 = viewport.wid;
+            var flag26: Bool;
             if ((viewport.wid >> 1) + propsLimit >= value14) {
                 y2 = viewport.y;
                 diff = value12 - viewport.y;
@@ -2304,7 +2216,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function initReplacedWeapon(): Void {
-        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         if (this.replacedWeaponItem == null) {
@@ -2319,17 +2230,9 @@ class FlyingSword extends en.Pet {
         this.replacedWeaponItem.restoreAmmoOnReload(this._level);
         var replacedWeaponItem: tool.InventItem = this.replacedWeaponItem;
         var ammo: Int = replacedWeaponItem.ammo;
-        var flag2: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag2 = false;
-        } else {
-            flag2 = replacedWeaponItem.getKindId() != null;
-        }
-        if (flag2) {
-            hasAmmo = replacedWeaponItem.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && replacedWeaponItem.getKindId() != null
+            && replacedWeaponItem.getItemData().commonProps.ammo != null;
         if (hasAmmo) {
             var maxAmmo: Int = replacedWeaponItem.getMaxAmmo();
             if (ammo < 0) {
@@ -2459,10 +2362,8 @@ class FlyingSword extends en.Pet {
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
@@ -2479,10 +2380,8 @@ class FlyingSword extends en.Pet {
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
@@ -2491,15 +2390,12 @@ class FlyingSword extends en.Pet {
             }
         } else {
             if (this.petCount == 1) {
-                var text: String;
-                text = Lang.t._("U30_SERENADE_PAT_2");
+                var text: String = Lang.t._("U30_SERENADE_PAT_2");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
                         var frames2: Float = this.cd.getF("keepSaying");
                         cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
@@ -2507,15 +2403,12 @@ class FlyingSword extends en.Pet {
                     }
                 }
             } else {
-                var text: String;
-                text = Lang.t._("U30_SERENADE_PAT_3");
+                var text: String = Lang.t._("U30_SERENADE_PAT_3");
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
+                        var cd8: tool.Cooldown = this.cd;
                         var frames3: Float = this.cd.getF("keepSaying");
                         cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
@@ -2525,8 +2418,7 @@ class FlyingSword extends en.Pet {
                 var parent: Entity;
                 parent = this.parent;
                 var dir: Int = (parent == null ? this.dir : ((parent.cx + parent.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var dir2: Int;
-                dir2 = (dir >= 0 ? 1 : -1);
+                var dir2: Int = (dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir2) {
                     this.onDirChange(dir2);
                 }

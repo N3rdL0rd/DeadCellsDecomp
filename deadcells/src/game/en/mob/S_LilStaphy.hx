@@ -163,8 +163,7 @@ class S_LilStaphy extends en.pet.PetMob {
         if (super.hasSkillCharging() || super.aiLocked()) {
             return super.get_headY();
         }
-        var headY2: Float;
-        headY2 = super.get_headY();
+        var headY2: Float = super.get_headY();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -418,8 +417,7 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             var atk: tool.atk.AttackData;
             while (opponent.hasNext()) {
-                var opponent2: Entity;
-                opponent2 = opponent.next();
+                var opponent2: Entity = opponent.next();
                 var this2: en.mob.S_LilStaphy = this;
                 var superbite1Area2: tool.Area = this2.superbite1Area;
                 var value9: Float;
@@ -431,8 +429,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 rpHit0Var17 = superbite1Area2.x;
                             } else {
-                                var rpHit0Relativeto2: Entity;
-                                rpHit0Relativeto2 = superbite1Area2.relativeTo;
+                                var rpHit0Relativeto2: Entity = superbite1Area2.relativeTo;
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
@@ -441,8 +438,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var64 = superbite1Area2.x;
                                 } else {
-                                    var rpHit0Relativeto3: Entity;
-                                    rpHit0Relativeto3 = superbite1Area2.relativeTo;
+                                    var rpHit0Relativeto3: Entity = superbite1Area2.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 rpHit0Var22 = rpHit0Var64 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -456,12 +452,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var95 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto4: Entity;
-                                        rpHit0Relativeto4 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto4: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto5: Entity;
-                                        rpHit0Relativeto5 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto5: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -475,12 +469,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var153 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto6: Entity;
-                                        rpHit0Relativeto6 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto6: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto7: Entity;
-                                        rpHit0Relativeto7 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto7: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -493,8 +485,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 rpHit0Var215 = superbite1Area2.x;
                             } else {
-                                var rpHit0Relativeto8: Entity;
-                                rpHit0Relativeto8 = superbite1Area2.relativeTo;
+                                var rpHit0Relativeto8: Entity = superbite1Area2.relativeTo;
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
@@ -503,8 +494,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var241 = superbite1Area2.x;
                                 } else {
-                                    var rpHit0Relativeto9: Entity;
-                                    rpHit0Relativeto9 = superbite1Area2.relativeTo;
+                                    var rpHit0Relativeto9: Entity = superbite1Area2.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 rpHit0Var266 = rpHit0Var241 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite1Area2.widPx * 0.5;
@@ -518,12 +508,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var268 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto10: Entity;
-                                        rpHit0Relativeto10 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto10: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto11: Entity;
-                                        rpHit0Relativeto11 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto11: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -537,12 +525,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var323 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto12: Entity;
-                                        rpHit0Relativeto12 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto12: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto13: Entity;
-                                        rpHit0Relativeto13 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto13: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -557,8 +543,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 rpHit0Var16 = superbite1Area2.x;
                             } else {
-                                var rpHit0Relativeto14: Entity;
-                                rpHit0Relativeto14 = superbite1Area2.relativeTo;
+                                var rpHit0Relativeto14: Entity = superbite1Area2.relativeTo;
                                 rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var396: Float;
@@ -566,27 +551,22 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var396 = superbite1Area2.y;
                             } else {
                                 if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto15: Entity;
-                                    rpHit0Relativeto15 = superbite1Area2.relativeTo;
+                                    var rpHit0Relativeto15: Entity = superbite1Area2.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                 } else {
-                                    var rpHit0Relativeto16: Entity;
-                                    rpHit0Relativeto16 = superbite1Area2.relativeTo;
+                                    var rpHit0Relativeto16: Entity = superbite1Area2.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + superbite1Area2.y;
                                 }
                             }
-                            var rpHit0Var438: Float;
-                            rpHit0Var438 = (opponent2.cx + opponent2.xr) * 24.0;
-                            var rpHit0Var448: Float;
-                            rpHit0Var448 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                            var rpHit0Var438: Float = (opponent2.cx + opponent2.xr) * 24.0;
+                            var rpHit0Var448: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
                             flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                         } else {
                             var rpHit0Var476: Float;
                             if (superbite1Area2.relativeTo == null) {
                                 rpHit0Var476 = superbite1Area2.x;
                             } else {
-                                var rpHit0Relativeto17: Entity;
-                                rpHit0Relativeto17 = superbite1Area2.relativeTo;
+                                var rpHit0Relativeto17: Entity = superbite1Area2.relativeTo;
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
@@ -595,8 +575,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var506 = superbite1Area2.x;
                                 } else {
-                                    var rpHit0Relativeto18: Entity;
-                                    rpHit0Relativeto18 = superbite1Area2.relativeTo;
+                                    var rpHit0Relativeto18: Entity = superbite1Area2.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 rpHit0Var534 = (opponent2.cx + opponent2.xr) * 24.0 < rpHit0Var506 + superbite1Area2.widPx * 0.5 + opponent2.radius * 0.75;
@@ -610,12 +589,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var537 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto19: Entity;
-                                        rpHit0Relativeto19 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto19: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto20: Entity;
-                                        rpHit0Relativeto20 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto20: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -629,12 +606,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var595 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto21: Entity;
-                                        rpHit0Relativeto21 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto21: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var rpHit0Relativeto22: Entity;
-                                        rpHit0Relativeto22 = superbite1Area2.relativeTo;
+                                        var rpHit0Relativeto22: Entity = superbite1Area2.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -663,8 +638,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             case TBool:
                                 power = (cast(power3, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var trR0_var15: Array<Float>;
-                                trR0_var15 = power3;
+                                var trR0_var15: Array<Float> = power3;
                                 if (trR0_var15.length == 1) {
                                     if (trR0_var3 || Cdb.NO_RANDOM) {
                                         power = trR0_var15[0];
@@ -718,32 +692,15 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this._level != null) {
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var n:Null<Int>=5;var meta:Null<Int>=null;var vis:Null<Int>=null;
                 var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-                if (gen != null) {
-                    flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
-                } else {
-                    if (loot != null) {
-                        flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
-                    } else {
-                        if (n != null) {
-                            flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                        } else {
-                            if (meta != null) {
-                                flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
-                            } else {
-                                if(vis != null) flag2 = infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0; else flag2=true;
-                            }
-                        }
-                    }
-                }
+                flag2 = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : vis == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0;
             } else {
                 flag2 = false;
             }
             if (flag2) {
                 for (entity in this._level.listCurrentQuadElements) {
-                    var this5: en.mob.S_LilStaphy;
-                    this5 = this;
-                    var superbite1Area3: tool.Area;
-                    superbite1Area3 = this5.superbite1Area;
+                    var this5: en.mob.S_LilStaphy = this;
+                    var superbite1Area3: tool.Area = this5.superbite1Area;
                     var flag3: Bool;
                     if(entity.life<=0 || entity.destroyed) flag3=false; else {
                         if (entity.useRectHitbox) {
@@ -752,8 +709,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area3.relativeTo == null) {
                                     rpHit1Var17 = superbite1Area3.x;
                                 } else {
-                                    var rpHit1Relativeto2: Entity;
-                                    rpHit1Relativeto2 = superbite1Area3.relativeTo;
+                                    var rpHit1Relativeto2: Entity = superbite1Area3.relativeTo;
                                     rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
@@ -762,8 +718,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite1Area3.relativeTo == null) {
                                         rpHit1Var64 = superbite1Area3.x;
                                     } else {
-                                        var rpHit1Relativeto3: Entity;
-                                        rpHit1Relativeto3 = superbite1Area3.relativeTo;
+                                        var rpHit1Relativeto3: Entity = superbite1Area3.relativeTo;
                                         rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                     }
                                     rpHit1Var22 = rpHit1Var64 < (entity.cx + entity.xr) * 24.0 + entity.radius + superbite1Area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -777,12 +732,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var95 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto4: Entity;
-                                            rpHit1Relativeto4 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto4: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto5: Entity;
-                                            rpHit1Relativeto5 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto5: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -796,12 +749,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var153 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto6: Entity;
-                                            rpHit1Relativeto6 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto6: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto7: Entity;
-                                            rpHit1Relativeto7 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto7: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -814,8 +765,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area3.relativeTo == null) {
                                     rpHit1Var215 = superbite1Area3.x;
                                 } else {
-                                    var rpHit1Relativeto8: Entity;
-                                    rpHit1Relativeto8 = superbite1Area3.relativeTo;
+                                    var rpHit1Relativeto8: Entity = superbite1Area3.relativeTo;
                                     rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
@@ -824,8 +774,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite1Area3.relativeTo == null) {
                                         rpHit1Var241 = superbite1Area3.x;
                                     } else {
-                                        var rpHit1Relativeto9: Entity;
-                                        rpHit1Relativeto9 = superbite1Area3.relativeTo;
+                                        var rpHit1Relativeto9: Entity = superbite1Area3.relativeTo;
                                         rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                     }
                                     rpHit1Var266 = rpHit1Var241 < (entity.cx + entity.xr) * 24.0 + entity.radius + superbite1Area3.widPx * 0.5;
@@ -839,12 +788,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var268 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto10: Entity;
-                                            rpHit1Relativeto10 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto10: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto11: Entity;
-                                            rpHit1Relativeto11 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto11: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -858,12 +805,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var323 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto12: Entity;
-                                            rpHit1Relativeto12 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto12: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto13: Entity;
-                                            rpHit1Relativeto13 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto13: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -878,8 +823,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area3.relativeTo == null) {
                                     rpHit1Var16 = superbite1Area3.x;
                                 } else {
-                                    var rpHit1Relativeto14: Entity;
-                                    rpHit1Relativeto14 = superbite1Area3.relativeTo;
+                                    var rpHit1Relativeto14: Entity = superbite1Area3.relativeTo;
                                     rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var396: Float;
@@ -887,27 +831,22 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit1Var396 = superbite1Area3.y;
                                 } else {
                                     if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto15: Entity;
-                                        rpHit1Relativeto15 = superbite1Area3.relativeTo;
+                                        var rpHit1Relativeto15: Entity = superbite1Area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                     } else {
-                                        var rpHit1Relativeto16: Entity;
-                                        rpHit1Relativeto16 = superbite1Area3.relativeTo;
+                                        var rpHit1Relativeto16: Entity = superbite1Area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + superbite1Area3.y;
                                     }
                                 }
-                                var rpHit1Var438: Float;
-                                rpHit1Var438 = (entity.cx + entity.xr) * 24.0;
-                                var rpHit1Var448: Float;
-                                rpHit1Var448 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                                var rpHit1Var438: Float = (entity.cx + entity.xr) * 24.0;
+                                var rpHit1Var448: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
                                 flag3 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (superbite1Area3.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (superbite1Area3.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                             } else {
                                 var rpHit1Var476: Float;
                                 if (superbite1Area3.relativeTo == null) {
                                     rpHit1Var476 = superbite1Area3.x;
                                 } else {
-                                    var rpHit1Relativeto17: Entity;
-                                    rpHit1Relativeto17 = superbite1Area3.relativeTo;
+                                    var rpHit1Relativeto17: Entity = superbite1Area3.relativeTo;
                                     rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
@@ -916,8 +855,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite1Area3.relativeTo == null) {
                                         rpHit1Var506 = superbite1Area3.x;
                                     } else {
-                                        var rpHit1Relativeto18: Entity;
-                                        rpHit1Relativeto18 = superbite1Area3.relativeTo;
+                                        var rpHit1Relativeto18: Entity = superbite1Area3.relativeTo;
                                         rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + superbite1Area3.x * superbite1Area3.relativeTo.dir;
                                     }
                                     rpHit1Var534 = (entity.cx + entity.xr) * 24.0 < rpHit1Var506 + superbite1Area3.widPx * 0.5 + entity.radius * 0.75;
@@ -931,12 +869,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var537 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto19: Entity;
-                                            rpHit1Relativeto19 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto19: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto20: Entity;
-                                            rpHit1Relativeto20 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto20: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -950,12 +886,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var595 = superbite1Area3.y;
                                     } else {
                                         if (superbite1Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto21: Entity;
-                                            rpHit1Relativeto21 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto21: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - superbite1Area3.relativeTo.hei * 0.5 + superbite1Area3.y;
                                         } else {
-                                            var rpHit1Relativeto22: Entity;
-                                            rpHit1Relativeto22 = superbite1Area3.relativeTo;
+                                            var rpHit1Relativeto22: Entity = superbite1Area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + superbite1Area3.y;
                                         }
                                     }
@@ -967,14 +901,11 @@ class S_LilStaphy extends en.pet.PetMob {
                         }
                     }
                     if (flag3) {
-                        var this6: en.mob.S_LilStaphy;
-                        this6 = this;
+                        var this6: en.mob.S_LilStaphy = this;
                         var item: tool.InventItem;
                         item = this6.item;
-                        var inf5: Data.Mob_skill;
-                        inf5 = inf;
-                        var power4: Dynamic;
-                        power4 = inf5.power;
+                        var inf5: Data.Mob_skill = inf;
+                        var power4: Dynamic = inf5.power;
                         var power5: Float;
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;
@@ -988,8 +919,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 case TBool:
                                     power5 = (cast(power4, Bool) == true ? 1.0 : 0.0);
                                 case TClass(Array):
-                                    var trR1_var15: Array<Float>;
-                                    trR1_var15 = power4;
+                                    var trR1_var15: Array<Float> = power4;
                                     if (trR1_var15.length == 1) {
                                         if (trR1_var3 || Cdb.NO_RANDOM) {
                                             power5 = trR1_var15[0];
@@ -1028,8 +958,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     power5 = 0.0;
                             }
                         }
-                        var this7: en.mob.S_LilStaphy;
-                        this7 = this;
+                        var this7: en.mob.S_LilStaphy = this;
                         atk = tool.atk.AttackUtils.createFromHeroItem(this7, item, power5);
                         tool.atk.AttackUtils.hit(atk, entity);
                     }
@@ -1061,8 +990,7 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             var atk: tool.atk.AttackData;
             while (opponent.hasNext()) {
-                var opponent2: Entity;
-                opponent2 = opponent.next();
+                var opponent2: Entity = opponent.next();
                 var this2: en.mob.S_LilStaphy = this;
                 var superbite2Area2: tool.Area = this2.superbite2Area;
                 var value9: Float;
@@ -1074,8 +1002,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 rpHit0Var17 = superbite2Area2.x;
                             } else {
-                                var rpHit0Relativeto2: Entity;
-                                rpHit0Relativeto2 = superbite2Area2.relativeTo;
+                                var rpHit0Relativeto2: Entity = superbite2Area2.relativeTo;
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
@@ -1084,8 +1011,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var64 = superbite2Area2.x;
                                 } else {
-                                    var rpHit0Relativeto3: Entity;
-                                    rpHit0Relativeto3 = superbite2Area2.relativeTo;
+                                    var rpHit0Relativeto3: Entity = superbite2Area2.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
                                 rpHit0Var22 = rpHit0Var64 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1099,12 +1025,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var95 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto4: Entity;
-                                        rpHit0Relativeto4 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto4: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto5: Entity;
-                                        rpHit0Relativeto5 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto5: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1118,12 +1042,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var153 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto6: Entity;
-                                        rpHit0Relativeto6 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto6: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto7: Entity;
-                                        rpHit0Relativeto7 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto7: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1136,8 +1058,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 rpHit0Var215 = superbite2Area2.x;
                             } else {
-                                var rpHit0Relativeto8: Entity;
-                                rpHit0Relativeto8 = superbite2Area2.relativeTo;
+                                var rpHit0Relativeto8: Entity = superbite2Area2.relativeTo;
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
@@ -1146,8 +1067,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var241 = superbite2Area2.x;
                                 } else {
-                                    var rpHit0Relativeto9: Entity;
-                                    rpHit0Relativeto9 = superbite2Area2.relativeTo;
+                                    var rpHit0Relativeto9: Entity = superbite2Area2.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
                                 rpHit0Var266 = rpHit0Var241 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite2Area2.widPx * 0.5;
@@ -1161,12 +1081,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var268 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto10: Entity;
-                                        rpHit0Relativeto10 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto10: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto11: Entity;
-                                        rpHit0Relativeto11 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto11: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1180,12 +1098,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var323 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto12: Entity;
-                                        rpHit0Relativeto12 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto12: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto13: Entity;
-                                        rpHit0Relativeto13 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto13: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1200,8 +1116,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 rpHit0Var16 = superbite2Area2.x;
                             } else {
-                                var rpHit0Relativeto14: Entity;
-                                rpHit0Relativeto14 = superbite2Area2.relativeTo;
+                                var rpHit0Relativeto14: Entity = superbite2Area2.relativeTo;
                                 rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var396: Float;
@@ -1209,27 +1124,22 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var396 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto15: Entity;
-                                    rpHit0Relativeto15 = superbite2Area2.relativeTo;
+                                    var rpHit0Relativeto15: Entity = superbite2Area2.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var rpHit0Relativeto16: Entity;
-                                    rpHit0Relativeto16 = superbite2Area2.relativeTo;
+                                    var rpHit0Relativeto16: Entity = superbite2Area2.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
-                            var rpHit0Var438: Float;
-                            rpHit0Var438 = (opponent2.cx + opponent2.xr) * 24.0;
-                            var rpHit0Var448: Float;
-                            rpHit0Var448 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                            var rpHit0Var438: Float = (opponent2.cx + opponent2.xr) * 24.0;
+                            var rpHit0Var448: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
                             flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                         } else {
                             var rpHit0Var476: Float;
                             if (superbite2Area2.relativeTo == null) {
                                 rpHit0Var476 = superbite2Area2.x;
                             } else {
-                                var rpHit0Relativeto17: Entity;
-                                rpHit0Relativeto17 = superbite2Area2.relativeTo;
+                                var rpHit0Relativeto17: Entity = superbite2Area2.relativeTo;
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
@@ -1238,8 +1148,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var506 = superbite2Area2.x;
                                 } else {
-                                    var rpHit0Relativeto18: Entity;
-                                    rpHit0Relativeto18 = superbite2Area2.relativeTo;
+                                    var rpHit0Relativeto18: Entity = superbite2Area2.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
                                 rpHit0Var534 = (opponent2.cx + opponent2.xr) * 24.0 < rpHit0Var506 + superbite2Area2.widPx * 0.5 + opponent2.radius * 0.75;
@@ -1253,12 +1162,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var537 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto19: Entity;
-                                        rpHit0Relativeto19 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto19: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto20: Entity;
-                                        rpHit0Relativeto20 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto20: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1272,12 +1179,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Var595 = superbite2Area2.y;
                                 } else {
                                     if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto21: Entity;
-                                        rpHit0Relativeto21 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto21: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                     } else {
-                                        var rpHit0Relativeto22: Entity;
-                                        rpHit0Relativeto22 = superbite2Area2.relativeTo;
+                                        var rpHit0Relativeto22: Entity = superbite2Area2.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
@@ -1306,8 +1211,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             case TBool:
                                 power = (cast(power3, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var trR0_var15: Array<Float>;
-                                trR0_var15 = power3;
+                                var trR0_var15: Array<Float> = power3;
                                 if (trR0_var15.length == 1) {
                                     if (trR0_var3 || Cdb.NO_RANDOM) {
                                         power = trR0_var15[0];
@@ -1361,32 +1265,15 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this._level != null) {
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var n:Null<Int>=5;var meta:Null<Int>=null;var vis:Null<Int>=null;
                 var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-                if (gen != null) {
-                    flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
-                } else {
-                    if (loot != null) {
-                        flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
-                    } else {
-                        if (n != null) {
-                            flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                        } else {
-                            if (meta != null) {
-                                flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
-                            } else {
-                                if(vis != null) flag2 = infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0; else flag2=true;
-                            }
-                        }
-                    }
-                }
+                flag2 = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : vis == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0;
             } else {
                 flag2 = false;
             }
             if (flag2) {
                 for (entity in this._level.listCurrentQuadElements) {
-                    var this5: en.mob.S_LilStaphy;
-                    this5 = this;
-                    var superbite2Area3: tool.Area;
-                    superbite2Area3 = this5.superbite1Area;
+                    var this5: en.mob.S_LilStaphy = this;
+                    var superbite2Area3: tool.Area = this5.superbite1Area;
                     var flag3: Bool;
                     if(entity.life<=0 || entity.destroyed) flag3=false; else {
                         if (entity.useRectHitbox) {
@@ -1395,8 +1282,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area3.relativeTo == null) {
                                     rpHit1Var17 = superbite2Area3.x;
                                 } else {
-                                    var rpHit1Relativeto2: Entity;
-                                    rpHit1Relativeto2 = superbite2Area3.relativeTo;
+                                    var rpHit1Relativeto2: Entity = superbite2Area3.relativeTo;
                                     rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
@@ -1405,8 +1291,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite2Area3.relativeTo == null) {
                                         rpHit1Var64 = superbite2Area3.x;
                                     } else {
-                                        var rpHit1Relativeto3: Entity;
-                                        rpHit1Relativeto3 = superbite2Area3.relativeTo;
+                                        var rpHit1Relativeto3: Entity = superbite2Area3.relativeTo;
                                         rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                     }
                                     rpHit1Var22 = rpHit1Var64 < (entity.cx + entity.xr) * 24.0 + entity.radius + superbite2Area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1420,12 +1305,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var95 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto4: Entity;
-                                            rpHit1Relativeto4 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto4: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto5: Entity;
-                                            rpHit1Relativeto5 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto5: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1439,12 +1322,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var153 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto6: Entity;
-                                            rpHit1Relativeto6 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto6: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto7: Entity;
-                                            rpHit1Relativeto7 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto7: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1457,8 +1338,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area3.relativeTo == null) {
                                     rpHit1Var215 = superbite2Area3.x;
                                 } else {
-                                    var rpHit1Relativeto8: Entity;
-                                    rpHit1Relativeto8 = superbite2Area3.relativeTo;
+                                    var rpHit1Relativeto8: Entity = superbite2Area3.relativeTo;
                                     rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
@@ -1467,8 +1347,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite2Area3.relativeTo == null) {
                                         rpHit1Var241 = superbite2Area3.x;
                                     } else {
-                                        var rpHit1Relativeto9: Entity;
-                                        rpHit1Relativeto9 = superbite2Area3.relativeTo;
+                                        var rpHit1Relativeto9: Entity = superbite2Area3.relativeTo;
                                         rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                     }
                                     rpHit1Var266 = rpHit1Var241 < (entity.cx + entity.xr) * 24.0 + entity.radius + superbite2Area3.widPx * 0.5;
@@ -1482,12 +1361,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var268 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto10: Entity;
-                                            rpHit1Relativeto10 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto10: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto11: Entity;
-                                            rpHit1Relativeto11 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto11: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1501,12 +1378,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var323 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto12: Entity;
-                                            rpHit1Relativeto12 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto12: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto13: Entity;
-                                            rpHit1Relativeto13 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto13: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1521,8 +1396,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite2Area3.relativeTo == null) {
                                     rpHit1Var16 = superbite2Area3.x;
                                 } else {
-                                    var rpHit1Relativeto14: Entity;
-                                    rpHit1Relativeto14 = superbite2Area3.relativeTo;
+                                    var rpHit1Relativeto14: Entity = superbite2Area3.relativeTo;
                                     rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var396: Float;
@@ -1530,27 +1404,22 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit1Var396 = superbite2Area3.y;
                                 } else {
                                     if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto15: Entity;
-                                        rpHit1Relativeto15 = superbite2Area3.relativeTo;
+                                        var rpHit1Relativeto15: Entity = superbite2Area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                     } else {
-                                        var rpHit1Relativeto16: Entity;
-                                        rpHit1Relativeto16 = superbite2Area3.relativeTo;
+                                        var rpHit1Relativeto16: Entity = superbite2Area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + superbite2Area3.y;
                                     }
                                 }
-                                var rpHit1Var438: Float;
-                                rpHit1Var438 = (entity.cx + entity.xr) * 24.0;
-                                var rpHit1Var448: Float;
-                                rpHit1Var448 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                                var rpHit1Var438: Float = (entity.cx + entity.xr) * 24.0;
+                                var rpHit1Var448: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
                                 flag3 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (superbite2Area3.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (superbite2Area3.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                             } else {
                                 var rpHit1Var476: Float;
                                 if (superbite2Area3.relativeTo == null) {
                                     rpHit1Var476 = superbite2Area3.x;
                                 } else {
-                                    var rpHit1Relativeto17: Entity;
-                                    rpHit1Relativeto17 = superbite2Area3.relativeTo;
+                                    var rpHit1Relativeto17: Entity = superbite2Area3.relativeTo;
                                     rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
@@ -1559,8 +1428,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (superbite2Area3.relativeTo == null) {
                                         rpHit1Var506 = superbite2Area3.x;
                                     } else {
-                                        var rpHit1Relativeto18: Entity;
-                                        rpHit1Relativeto18 = superbite2Area3.relativeTo;
+                                        var rpHit1Relativeto18: Entity = superbite2Area3.relativeTo;
                                         rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + superbite2Area3.x * superbite2Area3.relativeTo.dir;
                                     }
                                     rpHit1Var534 = (entity.cx + entity.xr) * 24.0 < rpHit1Var506 + superbite2Area3.widPx * 0.5 + entity.radius * 0.75;
@@ -1574,12 +1442,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var537 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto19: Entity;
-                                            rpHit1Relativeto19 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto19: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto20: Entity;
-                                            rpHit1Relativeto20 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto20: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1593,12 +1459,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit1Var595 = superbite2Area3.y;
                                     } else {
                                         if (superbite2Area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto21: Entity;
-                                            rpHit1Relativeto21 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto21: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - superbite2Area3.relativeTo.hei * 0.5 + superbite2Area3.y;
                                         } else {
-                                            var rpHit1Relativeto22: Entity;
-                                            rpHit1Relativeto22 = superbite2Area3.relativeTo;
+                                            var rpHit1Relativeto22: Entity = superbite2Area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + superbite2Area3.y;
                                         }
                                     }
@@ -1610,14 +1474,11 @@ class S_LilStaphy extends en.pet.PetMob {
                         }
                     }
                     if (flag3) {
-                        var this6: en.mob.S_LilStaphy;
-                        this6 = this;
+                        var this6: en.mob.S_LilStaphy = this;
                         var item: tool.InventItem;
                         item = this6.item;
-                        var inf5: Data.Mob_skill;
-                        inf5 = inf1;
-                        var power4: Dynamic;
-                        power4 = inf5.power;
+                        var inf5: Data.Mob_skill = inf1;
+                        var power4: Dynamic = inf5.power;
                         var power5: Float;
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;
@@ -1631,8 +1492,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 case TBool:
                                     power5 = (cast(power4, Bool) == true ? 1.0 : 0.0);
                                 case TClass(Array):
-                                    var trR1_var15: Array<Float>;
-                                    trR1_var15 = power4;
+                                    var trR1_var15: Array<Float> = power4;
                                     if (trR1_var15.length == 1) {
                                         if (trR1_var3 || Cdb.NO_RANDOM) {
                                             power5 = trR1_var15[0];
@@ -1671,8 +1531,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     power5 = 0.0;
                             }
                         }
-                        var this7: en.mob.S_LilStaphy;
-                        this7 = this;
+                        var this7: en.mob.S_LilStaphy = this;
                         atk = tool.atk.AttackUtils.createFromHeroItem(this7, item, power5);
                         tool.atk.AttackUtils.hit(atk, entity);
                     }
@@ -1725,8 +1584,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         case TBool:
                             power6 = (cast(power2, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var trR4_var15: Array<Float>;
-                            trR4_var15 = power2;
+                            var trR4_var15: Array<Float> = power2;
                             if (trR4_var15.length == 1) {
                                 if (trR4_var3 || Cdb.NO_RANDOM) {
                                     power6 = trR4_var15[0];
@@ -1823,8 +1681,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         case TBool:
                             power6 = (cast(power2, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var trR5_var15: Array<Float>;
-                            trR5_var15 = power2;
+                            var trR5_var15: Array<Float> = power2;
                             if (trR5_var15.length == 1) {
                                 if (trR5_var3 || Cdb.NO_RANDOM) {
                                     power6 = trR5_var15[0];
@@ -1876,22 +1733,18 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function setPawsForJumping(): Void {
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.Paw.AnimatedPaw;
-            paw = this.paws[i];
+            var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
             paw.setRelativeToParent();
         }
     }
 
     public function setPawsForWalking(): Void {
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.Paw.AnimatedPaw;
-            paw = this.paws[i];
+            var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
             paw.unsetRelativeToParent();
             paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
-            var pawMoveTo: tool.FPoint;
-            pawMoveTo = paw.moveTo;
-            var x2: Float;
-            x2 = pawMoveTo.x;
+            var pawMoveTo: tool.FPoint = paw.moveTo;
+            var x2: Float = pawMoveTo.x;
             pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
             paw.moveFrom = paw.anchoredPoint;
             paw.state = en.mob.PawState.Moving;
@@ -1916,8 +1769,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         if (superbite2Area2.relativeTo == null) {
                             value = superbite2Area2.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = superbite2Area2.relativeTo;
+                            var relativeTo2: Entity = superbite2Area2.relativeTo;
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -1926,8 +1778,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 value2 = superbite2Area2.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = superbite2Area2.relativeTo;
+                                var relativeTo3: Entity = superbite2Area2.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             flag2 = value2 < (aTarget2.cx + aTarget2.xr) * 24.0 + aTarget2.radius + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1941,12 +1792,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value3 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = superbite2Area2.relativeTo;
+                                    var relativeTo4: Entity = superbite2Area2.relativeTo;
                                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = superbite2Area2.relativeTo;
+                                    var relativeTo5: Entity = superbite2Area2.relativeTo;
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -1960,12 +1809,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value4 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = superbite2Area2.relativeTo;
+                                    var relativeTo6: Entity = superbite2Area2.relativeTo;
                                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = superbite2Area2.relativeTo;
+                                    var relativeTo7: Entity = superbite2Area2.relativeTo;
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -1978,8 +1825,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         if (superbite2Area2.relativeTo == null) {
                             value5 = superbite2Area2.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = superbite2Area2.relativeTo;
+                            var relativeTo8: Entity = superbite2Area2.relativeTo;
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -1988,8 +1834,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 value6 = superbite2Area2.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = superbite2Area2.relativeTo;
+                                var relativeTo9: Entity = superbite2Area2.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             flag4 = value6 < (aTarget2.cx + aTarget2.xr) * 24.0 + aTarget2.radius + superbite2Area2.widPx * 0.5;
@@ -2003,12 +1848,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value7 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = superbite2Area2.relativeTo;
+                                    var relativeTo10: Entity = superbite2Area2.relativeTo;
                                     value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = superbite2Area2.relativeTo;
+                                    var relativeTo11: Entity = superbite2Area2.relativeTo;
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -2022,12 +1865,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value8 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = superbite2Area2.relativeTo;
+                                    var relativeTo12: Entity = superbite2Area2.relativeTo;
                                     value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = superbite2Area2.relativeTo;
+                                    var relativeTo13: Entity = superbite2Area2.relativeTo;
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -2042,8 +1883,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         if (superbite2Area2.relativeTo == null) {
                             value9 = superbite2Area2.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = superbite2Area2.relativeTo;
+                            var relativeTo14: Entity = superbite2Area2.relativeTo;
                             value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                         }
                         var value10: Float;
@@ -2051,27 +1891,22 @@ class S_LilStaphy extends en.pet.PetMob {
                             value10 = superbite2Area2.y;
                         } else {
                             if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = superbite2Area2.relativeTo;
+                                var relativeTo15: Entity = superbite2Area2.relativeTo;
                                 value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = superbite2Area2.relativeTo;
+                                var relativeTo16: Entity = superbite2Area2.relativeTo;
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + superbite2Area2.y;
                             }
                         }
-                        var aTargetX: Float;
-                        aTargetX = (aTarget2.cx + aTarget2.xr) * 24.0;
-                        var aTargetCenterY: Float;
-                        aTargetCenterY = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
+                        var aTargetX: Float = (aTarget2.cx + aTarget2.xr) * 24.0;
+                        var aTargetCenterY: Float = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
                         flag = (value9 - aTargetX) * (value9 - aTargetX) + (value10 - aTargetCenterY) * (value10 - aTargetCenterY) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius);
                     } else {
                         var value13: Float;
                         if (superbite2Area2.relativeTo == null) {
                             value13 = superbite2Area2.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = superbite2Area2.relativeTo;
+                            var relativeTo17: Entity = superbite2Area2.relativeTo;
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                         }
                         var flag7: Bool;
@@ -2080,8 +1915,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite2Area2.relativeTo == null) {
                                 value14 = superbite2Area2.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = superbite2Area2.relativeTo;
+                                var relativeTo18: Entity = superbite2Area2.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             flag7 = (aTarget2.cx + aTarget2.xr) * 24.0 < value14 + superbite2Area2.widPx * 0.5 + aTarget2.radius * 0.75;
@@ -2095,12 +1929,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value15 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = superbite2Area2.relativeTo;
+                                    var relativeTo19: Entity = superbite2Area2.relativeTo;
                                     value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = superbite2Area2.relativeTo;
+                                    var relativeTo20: Entity = superbite2Area2.relativeTo;
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -2114,12 +1946,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value16 = superbite2Area2.y;
                             } else {
                                 if (superbite2Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = superbite2Area2.relativeTo;
+                                    var relativeTo21: Entity = superbite2Area2.relativeTo;
                                     value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - superbite2Area2.relativeTo.hei * 0.5 + superbite2Area2.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = superbite2Area2.relativeTo;
+                                    var relativeTo22: Entity = superbite2Area2.relativeTo;
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + superbite2Area2.y;
                                 }
                             }
@@ -2140,10 +1970,8 @@ class S_LilStaphy extends en.pet.PetMob {
         } else {
             var flag9: Bool;
             if (!this.get_isGrownUp()) {
-                var superbite1Area2: tool.Area;
-                superbite1Area2 = this.superbite1Area;
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+                var superbite1Area2: tool.Area = this.superbite1Area;
+                var aTarget3: Entity = this.aTarget;
                 if (aTarget3.life > 0 && !aTarget3.destroyed) {
                     if (aTarget3.useRectHitbox) {
                         if (superbite1Area2.isCircle) {
@@ -2151,8 +1979,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 value17 = superbite1Area2.x;
                             } else {
-                                var relativeTo23: Entity;
-                                relativeTo23 = superbite1Area2.relativeTo;
+                                var relativeTo23: Entity = superbite1Area2.relativeTo;
                                 value17 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var flag10: Bool;
@@ -2161,8 +1988,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     value18 = superbite1Area2.x;
                                 } else {
-                                    var relativeTo24: Entity;
-                                    relativeTo24 = superbite1Area2.relativeTo;
+                                    var relativeTo24: Entity = superbite1Area2.relativeTo;
                                     value18 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 flag10 = value18 < (aTarget3.cx + aTarget3.xr) * 24.0 + aTarget3.radius + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2176,12 +2002,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value19 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo25: Entity;
-                                        relativeTo25 = superbite1Area2.relativeTo;
+                                        var relativeTo25: Entity = superbite1Area2.relativeTo;
                                         value19 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo26: Entity;
-                                        relativeTo26 = superbite1Area2.relativeTo;
+                                        var relativeTo26: Entity = superbite1Area2.relativeTo;
                                         value19 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2195,12 +2019,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value20 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo27: Entity;
-                                        relativeTo27 = superbite1Area2.relativeTo;
+                                        var relativeTo27: Entity = superbite1Area2.relativeTo;
                                         value20 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo28: Entity;
-                                        relativeTo28 = superbite1Area2.relativeTo;
+                                        var relativeTo28: Entity = superbite1Area2.relativeTo;
                                         value20 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2213,8 +2035,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 value21 = superbite1Area2.x;
                             } else {
-                                var relativeTo29: Entity;
-                                relativeTo29 = superbite1Area2.relativeTo;
+                                var relativeTo29: Entity = superbite1Area2.relativeTo;
                                 value21 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var flag11: Bool;
@@ -2223,8 +2044,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     value22 = superbite1Area2.x;
                                 } else {
-                                    var relativeTo30: Entity;
-                                    relativeTo30 = superbite1Area2.relativeTo;
+                                    var relativeTo30: Entity = superbite1Area2.relativeTo;
                                     value22 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 flag11 = value22 < (aTarget3.cx + aTarget3.xr) * 24.0 + aTarget3.radius + superbite1Area2.widPx * 0.5;
@@ -2238,12 +2058,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value23 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo31: Entity;
-                                        relativeTo31 = superbite1Area2.relativeTo;
+                                        var relativeTo31: Entity = superbite1Area2.relativeTo;
                                         value23 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo32: Entity;
-                                        relativeTo32 = superbite1Area2.relativeTo;
+                                        var relativeTo32: Entity = superbite1Area2.relativeTo;
                                         value23 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2257,12 +2075,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value24 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo33: Entity;
-                                        relativeTo33 = superbite1Area2.relativeTo;
+                                        var relativeTo33: Entity = superbite1Area2.relativeTo;
                                         value24 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo34: Entity;
-                                        relativeTo34 = superbite1Area2.relativeTo;
+                                        var relativeTo34: Entity = superbite1Area2.relativeTo;
                                         value24 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2277,8 +2093,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             if (superbite1Area2.relativeTo == null) {
                                 value25 = superbite1Area2.x;
                             } else {
-                                var relativeTo35: Entity;
-                                relativeTo35 = superbite1Area2.relativeTo;
+                                var relativeTo35: Entity = superbite1Area2.relativeTo;
                                 value25 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var value26: Float;
@@ -2286,27 +2101,22 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value26 = superbite1Area2.y;
                             } else {
                                 if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo36: Entity;
-                                    relativeTo36 = superbite1Area2.relativeTo;
+                                    var relativeTo36: Entity = superbite1Area2.relativeTo;
                                     value26 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                 } else {
-                                    var relativeTo37: Entity;
-                                    relativeTo37 = superbite1Area2.relativeTo;
+                                    var relativeTo37: Entity = superbite1Area2.relativeTo;
                                     value26 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + superbite1Area2.y;
                                 }
                             }
-                            var aTargetX: Float;
-                            aTargetX = (aTarget3.cx + aTarget3.xr) * 24.0;
-                            var aTargetCenterY: Float;
-                            aTargetCenterY = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                            var aTargetX: Float = (aTarget3.cx + aTarget3.xr) * 24.0;
+                            var aTargetCenterY: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
                             flag9 = (value25 - aTargetX) * (value25 - aTargetX) + (value26 - aTargetCenterY) * (value26 - aTargetCenterY) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius);
                         } else {
                             var value29: Float;
                             if (superbite1Area2.relativeTo == null) {
                                 value29 = superbite1Area2.x;
                             } else {
-                                var relativeTo38: Entity;
-                                relativeTo38 = superbite1Area2.relativeTo;
+                                var relativeTo38: Entity = superbite1Area2.relativeTo;
                                 value29 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var flag13: Bool;
@@ -2315,8 +2125,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (superbite1Area2.relativeTo == null) {
                                     value30 = superbite1Area2.x;
                                 } else {
-                                    var relativeTo39: Entity;
-                                    relativeTo39 = superbite1Area2.relativeTo;
+                                    var relativeTo39: Entity = superbite1Area2.relativeTo;
                                     value30 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
                                 flag13 = (aTarget3.cx + aTarget3.xr) * 24.0 < value30 + superbite1Area2.widPx * 0.5 + aTarget3.radius * 0.75;
@@ -2330,12 +2139,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value31 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo40: Entity;
-                                        relativeTo40 = superbite1Area2.relativeTo;
+                                        var relativeTo40: Entity = superbite1Area2.relativeTo;
                                         value31 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo41: Entity;
-                                        relativeTo41 = superbite1Area2.relativeTo;
+                                        var relativeTo41: Entity = superbite1Area2.relativeTo;
                                         value31 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2349,12 +2156,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value32 = superbite1Area2.y;
                                 } else {
                                     if (superbite1Area2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo42: Entity;
-                                        relativeTo42 = superbite1Area2.relativeTo;
+                                        var relativeTo42: Entity = superbite1Area2.relativeTo;
                                         value32 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - superbite1Area2.relativeTo.hei * 0.5 + superbite1Area2.y;
                                     } else {
-                                        var relativeTo43: Entity;
-                                        relativeTo43 = superbite1Area2.relativeTo;
+                                        var relativeTo43: Entity = superbite1Area2.relativeTo;
                                         value32 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
@@ -2512,30 +2317,24 @@ class S_LilStaphy extends en.pet.PetMob {
         if (flag && !super.hasSkillCharging() && !super.aiLocked()) {
             var offset: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
             for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-                var paw: en.mob.Paw.AnimatedPaw;
-                paw = this.paws[i];
+                var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
                 if (paw != null) {
-                    var pt: tool.FPoint;
-                    pt = paw.anchoredPoint;
+                    var pt: tool.FPoint = paw.anchoredPoint;
                     if (this.cd.has("stopPaws") || paw.cd.has("movingCD") || paw.cd.has("fixedCD")) {
-                        var distSq: Float;
-                        distSq = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
+                        var distSq: Float = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
                         if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < distSq)) {
                             continue;
                         }
                     }
                     paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, offset);
-                    var pawMoveTo: tool.FPoint;
-                    pawMoveTo = paw.moveTo;
+                    var pawMoveTo: tool.FPoint = paw.moveTo;
                     pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
                     paw.moveFrom = paw.anchoredPoint;
                     paw.state = en.mob.PawState.Moving;
                     var pawCooldown = paw.cd;
                     pawCooldown.setF("movingCD", paw.moveCD * paw.cd.baseFps, false);
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
@@ -2562,8 +2361,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         if (!flag && !super.hasSkillCharging() && !super.aiLocked()) {
             if (this.get_isGrownUp()) {
-                var play2: AnimManager;
-                play2 = this.spr.get_anim().play("staphy_2_idleB", null, null);
+                var play2: AnimManager = this.spr.get_anim().play("staphy_2_idleB", null, null);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -2571,8 +2369,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     play2.stack[play2.stack.length - 1].speed = cast(this._infos.props.idleAnimSpeed, Float);
                 }
             } else {
-                var play3: AnimManager;
-                play3 = this.spr.get_anim().play("staphy_1_idleB", null, null);
+                var play3: AnimManager = this.spr.get_anim().play("staphy_1_idleB", null, null);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -2586,11 +2383,9 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.Paw.AnimatedPaw;
-            paw = this.paws[i];
+            var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
             paw.anchoredPoint = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
-            var pawAnchoredPoint: tool.FPoint;
-            pawAnchoredPoint = paw.anchoredPoint;
+            var pawAnchoredPoint: tool.FPoint = paw.anchoredPoint;
             pawAnchoredPoint.x += Std.random(13) * (Std.random(2) * 2 - 1);
         }
     }
@@ -2636,8 +2431,7 @@ class S_LilStaphy extends en.pet.PetMob {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            var o2: Entity;
-            o2 = o.next();
+            var o2: Entity = o.next();
             var distSq: Float;
             if (o2 == null) {
                 distSq = 99999.0;
@@ -2672,10 +2466,8 @@ class S_LilStaphy extends en.pet.PetMob {
         if (parent.life > 0 && !parent.destroyed) {
             parent.say(text, null, null, null);
             if (parent.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = parent.cd;
-                var cd3: tool.Cooldown;
-                cd3 = parent.cd;
+                var cd2: tool.Cooldown = parent.cd;
+                var cd3: tool.Cooldown = parent.cd;
                 var frames: Float = parent.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
@@ -2690,10 +2482,8 @@ class S_LilStaphy extends en.pet.PetMob {
         if (parent.life > 0 && !parent.destroyed) {
             parent.say(text, null, null, null);
             if (parent.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = parent.cd;
-                var cd3: tool.Cooldown;
-                cd3 = parent.cd;
+                var cd2: tool.Cooldown = parent.cd;
+                var cd3: tool.Cooldown = parent.cd;
                 var frames: Float = parent.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();

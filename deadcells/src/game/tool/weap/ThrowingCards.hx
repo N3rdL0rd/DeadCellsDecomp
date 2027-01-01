@@ -66,12 +66,9 @@ class ThrowingCards extends tool.Weapon {
                 for (i in 0...super.get_curSkillInf().props.count) {
                     ang = startingAng + i * stepAng;
                     b = this.createCardBullet(ang);
-                    var curSkillInf: Data.Weapon_strikeChain;
-                    curSkillInf = super.get_curSkillInf();
-                    var glowColor4: Int;
-                    glowColor4 = cast(curSkillInf.glowColor, Int);
-                    var value3: Null<Float>;
-                    value3 = cast 2;
+                    var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
+                    var glowColor4: Int = cast(curSkillInf.glowColor, Int);
+                    var value3: Null<Float> = cast 2;
                     if (value3 == null) {
                         value3 = 1.0;
                     }
@@ -87,38 +84,28 @@ class ThrowingCards extends tool.Weapon {
                     if (n2 >= cardAmmoList2.length) {
                         break;
                     }
-                    var ammo: en.bu.CardAmmo;
-                    ammo = cardAmmoList2[n2];
+                    var ammo: en.bu.CardAmmo = cardAmmoList2[n2];
                     n2++;
                     var item: tool.InventItem;
                     item = this.item;
                     var inf = item.getItemData();
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                    var owner3: en.Hero;
-                    owner3 = this.owner;
-                    var owner2: en.Hero;
-                    owner2 = this.owner;
-                    var cy3: Float;
-                    cy3 = owner3.cy;
-                    var value4: Float;
-                    value4 = (cy3 + owner3.yr) * 24.0;
-                    var y: Float;
-                    y = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
-                    var cx3: Float;
-                    cx3 = owner2.cx;
+                    var owner3: en.Hero = this.owner;
+                    var owner2: en.Hero = this.owner;
+                    var cy3: Float = owner3.cy;
+                    var value4: Float = (cy3 + owner3.yr) * 24.0;
+                    var y: Float = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
+                    var cx3: Float = owner2.cx;
                     var ang: Float = Math.atan2(y, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
                     b = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
                     b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));
                     b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
                     b.enableHeroFalling(null);
-                    var curSkillInf3: Data.Weapon_strikeChain;
-                    curSkillInf3 = super.get_curSkillInf();
-                    var glowColor6: Int;
-                    glowColor6 = cast(curSkillInf3.glowColor, Int);
-                    var value6: Null<Float>;
-                    value6 = cast 2;
+                    var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();
+                    var glowColor6: Int = cast(curSkillInf3.glowColor, Int);
+                    var value6: Null<Float> = cast 2;
                     if (value6 == null) {
                         value6 = 1.0;
                     }
@@ -126,12 +113,9 @@ class ThrowingCards extends tool.Weapon {
                     b.createLight(glowColor6, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
                     b.hitLightIntensity = 1.0 / n;
                     b.ignoreWalls = true;
-                    var curSkillInf4: Data.Weapon_strikeChain;
-                    curSkillInf4 = super.get_curSkillInf();
-                    var glowColor8: Int;
-                    glowColor8 = cast(curSkillInf4.glowColor, Int);
-                    var line: en.BulletTail;
-                    line = en.BulletTail.Line(glowColor8, 0.7, null);
+                    var curSkillInf4: Data.Weapon_strikeChain = super.get_curSkillInf();
+                    var glowColor8: Int = cast(curSkillInf4.glowColor, Int);
+                    var line: en.BulletTail = en.BulletTail.Line(glowColor8, 0.7, null);
                     b.tail = line;
                     this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
                     ammo.destroy();

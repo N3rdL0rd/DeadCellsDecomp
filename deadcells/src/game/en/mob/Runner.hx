@@ -46,9 +46,8 @@ class Runner extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -101,6 +100,7 @@ class Runner extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -115,8 +115,8 @@ class Runner extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -180,9 +180,8 @@ class Runner extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -235,6 +234,7 @@ class Runner extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -249,9 +249,8 @@ class Runner extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -304,6 +303,7 @@ class Runner extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -417,20 +417,13 @@ class Runner extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var isReady: Bool;
-        var canUse: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
-        var hasColl: Bool;
         var levelMap3: LevelMap;
-        var flag: Bool;
         var n: Int;
-        var flag2: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag4: Bool;
         if (this.aTarget != null && this.aTarget.get_pf() != null) {
             if (this.pfHistory[0] != this.aTarget.get_pf()) {
                 var i: Int = this.pfHistory.length - 1;
@@ -448,6 +441,7 @@ class Runner extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
+            var isReady: Bool;
             if (super.canTeleportNow()) {
                 var oldSkill: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -457,6 +451,7 @@ class Runner extends en.Mob {
             } else {
                 isReady = false;
             }
+            var canUse: Bool;
             if (isReady) {
                 var oldSkill2: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
@@ -478,6 +473,7 @@ class Runner extends en.Mob {
                     }
                     var x2: Int = item.x;
                     var y2: Int = item.y;
+                    var hasColl: Bool;
                     if (!(levelMap.hasColl(x2, y2))) {
                         if (self._level == null) {
                             levelMap2 = null;
@@ -490,6 +486,7 @@ class Runner extends en.Mob {
                     } else {
                         hasColl = false;
                     }
+                    var flag2: Bool;
                     if (hasColl) {
                         if (self._level == null) {
                             levelMap3 = null;
@@ -497,17 +494,19 @@ class Runner extends en.Mob {
                             levelMap3 = self._level.map;
                         }
                         var cellIdx: Int = item.x + item.y * levelMap3.wid;
+                        var flag: Bool;
                         if (cellIdx >= levelMap3.fastSpots.length) {
                             flag = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
                             var spotK: Int = 17;
-                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                            flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                         }
                         flag2 = !flag;
                     } else {
                         flag2 = false;
                     }
+                    var flag3: Bool;
                     if (flag2) {
                         if (self._level == null) {
                             levelMap4 = null;
@@ -567,6 +566,7 @@ class Runner extends en.Mob {
                     return x4 >= pf2.left && pf2.left + pf2.wid - 1 >= x4 && element5.y >= pf2.walkY && pf2.collY >= element5.y ? 0.0 : 0.25;
                 });
                 h.score(function(element6) {
+                    var flag4: Bool;
                     if (this.aTarget.get_pf() != null) {
                         var pf3: Platform = this.aTarget.get_pf();
                         var x5: Int = element6.x;

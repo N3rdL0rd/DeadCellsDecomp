@@ -41,16 +41,11 @@ class DookuCastleMapGenerator extends MapGenerator {
                 }
             }
             if (startRoom != null && endRoom != null) {
-                var startX: Int;
-                startX = startRoom.x + startRoom.template.wid;
-                var startY: Int;
-                startY = startRoom.y;
-                var width: Int;
-                width = endRoom.x - startX;
-                var height: Int;
-                height = startRoom.template.hei;
-                var rect: RoomRect;
-                rect = new RoomRect(curRoom, startX, startY, width, height);
+                var startX: Int = startRoom.x + startRoom.template.wid;
+                var startY: Int = startRoom.y;
+                var width: Int = endRoom.x - startX;
+                var height: Int = startRoom.template.hei;
+                var rect: RoomRect = new RoomRect(curRoom, startX, startY, width, height);
                 if (!rect.checkFit(this.rects, 0, 0)) {
                     return false;
                 }

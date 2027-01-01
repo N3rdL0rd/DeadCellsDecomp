@@ -556,8 +556,8 @@ class Options extends OptionsBase {
             tool.DLC.installMask = installMask;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var flag: Bool;
         var purple: tool.DLCId = tool.DLCId.Purple;
+        var flag: Bool;
         switch (purple) {
             case RiseOfTheGiant:
                 flag = tool.DLC.installMask & 1 != 0;
@@ -646,18 +646,15 @@ class Options extends OptionsBase {
         super.addToggleWidget(Lang.t._("Place le sac à dos à côté des armes"), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
         var text3: String = Lang.t._("Pourcentage de transparence de l'icone backpack");
         var backpackAlphaChanged: ((Float) -> Float) = this.backpackAlphaChanged;
-        var backpackAlphaChanged3: ((Float) -> Void);
-        backpackAlphaChanged3 = backpackAlphaChanged;
+        var backpackAlphaChanged3: ((Float) -> Void) = backpackAlphaChanged;
         super.addSliderWidget(text3, backpackAlphaChanged3, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true);
         var text4: String = Lang.t._("U29_HUD_ALPHA_NAME");
         var hudAlphaChanged: ((Float) -> Float) = this.hudAlphaChanged;
-        var hudAlphaChanged3: ((Float) -> Void);
-        hudAlphaChanged3 = hudAlphaChanged;
+        var hudAlphaChanged3: ((Float) -> Void) = hudAlphaChanged;
         super.addSliderWidget(text4, hudAlphaChanged3, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
         var text5: String = Lang.t._("U29_HUD_SIZE_NAME");
         var hudSizeChanged: ((Float) -> Float) = this.hudSizeChanged;
-        var hudSizeChanged3: ((Float) -> Void);
-        hudSizeChanged3 = hudSizeChanged;
+        var hudSizeChanged3: ((Float) -> Void) = hudSizeChanged;
         super.addSliderWidget(text5, hudSizeChanged3, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
         super.addSeparator(Lang.t._("U29_VIDEO_SEPARATOR_HUD_ELEMENTS"), this.scrollerFlow);
         var hideControlsDesc: String = Lang.t._("Masque les touches de l'interface. || XBox terminology");
@@ -1135,7 +1132,6 @@ class Options extends OptionsBase {
     public function showMusic(): Void {
         var customStageWidth: Int;
         var customStageWidth2: Int;
-        var flag: Bool;
         var get2: String;
         var get3: String;
         var fn: (Void -> Void);
@@ -1197,6 +1193,7 @@ class Options extends OptionsBase {
         while (rtIterator2813Index < rtIterator2813Rows.length) {
             var pack = rtIterator2813Rows[rtIterator2813Index++];
             var packDlc: String = pack.dlcId.toString();
+            var flag: Bool;
             if (packDlc != null) {
                 var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(packDlc);
                 if (tool.DLC.installMaskCacheDirty) {
@@ -1406,15 +1403,12 @@ class Options extends OptionsBase {
         text.set_textAlign(h2d.Text.Align.Center);
         super.addRadioWidget(Lang.t._("Aucun"), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
-            var index: Int;
-            index = 0;
+            var index: Int = 0;
             while (true) {
                 var flag: Bool;
                 if (index < this.activatedMods.length) {
-                    var activatedMod: haxe.Int64;
-                    activatedMod = this.activatedMods[index];
-                    var int: haxe.Int64;
-                    int = (modState.item.id : UID).getInt64();
+                    var activatedMod: haxe.Int64 = this.activatedMods[index];
+                    var int: haxe.Int64 = (modState.item.id : UID).getInt64();
                     flag = activatedMod.high != int.high || activatedMod.low != int.low;
                 } else {
                     flag = false;
@@ -1424,19 +1418,17 @@ class Options extends OptionsBase {
                 }
                 index++;
             }
-            var enable: Bool;
-            enable = index < this.activatedMods.length;
+            var enable: Bool = index < this.activatedMods.length;
             var untranslated: String;
             untranslated = Lang.t.untranslated(modState.name);
             var text: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t._("Attention, ce mod peut débloquer certains objets automatiquement.") : null) : Lang.t._("Ce mod n'est pas compatible avec ceux déjà activés");
-            var onVal: (Void -> Bool);
-            onVal = () -> {
+            var onVal: (Void -> Bool) = () -> {
         var activatedMods2: Array<haxe.Int64>;
-        var flag2: Bool;
         if (enable) {
             var index: Int = 0;
             while (true) {
                 activatedMods2 = this.activatedMods;
+                var flag2: Bool;
                 if (index < activatedMods2.length) {
                     var activatedMod2 = this.activatedMods[index];
                     var int64 = (modState.item.id : UID).getInt64();
@@ -1463,8 +1455,7 @@ class Options extends OptionsBase {
         this.onResize();
         return false;
     };
-            var tw: OptionWidget;
-            tw = super.addToggleWidget(untranslated, text, onVal, enable, this.scrollerFlow);
+            var tw: OptionWidget = super.addToggleWidget(untranslated, text, onVal, enable, this.scrollerFlow);
             if (!this.cd.has("firstTimeMod") && modState.activated) {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
             }
@@ -2003,10 +1994,9 @@ class Options extends OptionsBase {
         if (!this.cd.has("waitingForMapping")) {
             if (this.curSection == OptionsSection.S_Credits && this.creditsFlow != null && this.cbmpScroller != null) {
                 if (this.creditsFlow.get_outerHeight() > this.cbmpScroller.height) {
-                    var controller2: tool.Controller.ControllerAccess;
-                    controller2 = this.controller;
-                    var flag: Bool;
+                    var controller2: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction568: Int = 12;
+                    var flag: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent2: tool.Controller = controller2.parent;
                         var isDown: Bool;
@@ -2015,11 +2005,8 @@ class Options extends OptionsBase {
                             var isDown2: Bool;
                             if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
                                 var secondary: Int = parent2.get_bindings().secondary[rtInputAction568];
-                                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                    isDown2 = false;
-                                } else {
-                                    isDown2 = hxd.Key.isDown(secondary);
-                                }
+                                isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                                    || secondary < 0 ? false : hxd.Key.isDown(secondary);
                             } else {
                                 isDown2 = true;
                             }
@@ -2037,18 +2024,14 @@ class Options extends OptionsBase {
                         flag = false;
                     }
                     if (flag) {
-                        var creditsFlow2: h2d.Flow;
-                        creditsFlow2 = this.creditsFlow;
-                        var value: Float;
-                        value = this.creditsFlow.y - Std.int(this.get_pixelScale() * 2.0);
-                        var value2: Float;
-                        value2 = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
+                        var creditsFlow2: h2d.Flow = this.creditsFlow;
+                        var value: Float = this.creditsFlow.y - Std.int(this.get_pixelScale() * 2.0);
+                        var value2: Float = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
                         creditsFlow2.y = ((value < value2 ? value2 : value));
                     }
-                    var controller3: tool.Controller.ControllerAccess;
-                    controller3 = this.controller;
-                    var flag2: Bool;
+                    var controller3: tool.Controller.ControllerAccess = this.controller;
                     var rtInputAction3625: Int = 10;
+                    var flag2: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
                         var isDown3: Bool;
@@ -2057,11 +2040,8 @@ class Options extends OptionsBase {
                             var isDown4: Bool;
                             if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
                                 var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3625];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                    isDown4 = false;
-                                } else {
-                                    isDown4 = hxd.Key.isDown(secondary2);
-                                }
+                                isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                    || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                             } else {
                                 isDown4 = true;
                             }
@@ -2079,10 +2059,8 @@ class Options extends OptionsBase {
                         flag2 = false;
                     }
                     if (flag2) {
-                        var creditsFlow3: h2d.Flow;
-                        creditsFlow3 = this.creditsFlow;
-                        var value3: Float;
-                        value3 = this.creditsFlow.y + Std.int(this.get_pixelScale() * 2.0);
+                        var creditsFlow3: h2d.Flow = this.creditsFlow;
+                        var value3: Float = this.creditsFlow.y + Std.int(this.get_pixelScale() * 2.0);
                         creditsFlow3.y = (value3 > 0.0 ? 0.0 : value3);
                     }
                     var sliderScroller: HSprite;
@@ -2091,8 +2069,8 @@ class Options extends OptionsBase {
                 }
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool;
             var rtInputAction7225: Int = 9;
+            var isPressed: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
                 var parent4: tool.Controller = controller4.parent;
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[rtInputAction7225]) && !parent4.padIsPressed(parent4.get_bindings().padB[rtInputAction7225]) && !parent4.padIsPressed(parent4.get_bindings().padC[rtInputAction7225])) {
@@ -2100,11 +2078,8 @@ class Options extends OptionsBase {
                     var isPressed2: Bool;
                     if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
                         var secondary3: Int = parent4.get_bindings().secondary[rtInputAction7225];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(secondary3);
-                        }
+                        isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                     } else {
                         isPressed2 = true;
                     }
@@ -2124,8 +2099,7 @@ class Options extends OptionsBase {
                 this.destroyed = true;
                 Main.ME.options.save();
                 Pkg_libs_Process.resizeAll();
-                var titleScreen: TitleScreen;
-                titleScreen = TitleScreen.ME;
+                var titleScreen: TitleScreen = TitleScreen.ME;
                 switch (this.curSection) {
                     case S_Mods(isCustomMode):
                         this.onCloseFromMods(cast(isCustomMode, Bool));

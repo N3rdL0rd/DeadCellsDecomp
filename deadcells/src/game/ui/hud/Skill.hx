@@ -78,14 +78,12 @@ class Skill extends h2d.Layers {
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
-        var flag: Bool;
         var ii2: tool.InventItem;
         var id3: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
-        var flag2: Bool;
         this.onSkillReady = null;
         this.allowPartialAmmo = false;
         super(p);
@@ -98,20 +96,14 @@ class Skill extends h2d.Layers {
             var tierAll: Array<Data.Tier> = ((Data.tier.all));
             var i: Int = 0;
             while (i < tierAll.length) {
-                var idx: Int;
-                idx = i;
+                var idx: Int = i;
                 i++;
-                var tierAll2: Data.Tier;
-                tierAll2 = tierAll[idx];
-                var ii3: tool.InventItem;
-                ii3 = this.ii;
-                var id2: String;
-                id2 = tierAll2.id.toString();
+                var tierAll2: Data.Tier = tierAll[idx];
+                var ii3: tool.InventItem = this.ii;
+                var id2: String = tierAll2.id.toString();
                 if (ii3._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = ii3.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind2: tool.InventItemKind = ii3.kind;
                     switch (kind2) {
                         case Weapon(var31):
                             enumParam = var31;
@@ -157,6 +149,7 @@ class Skill extends h2d.Layers {
                 itemData = (ii3._itemData);
                 tier12 = ii3._itemData.tier1Id.toString();
                 id2_2 = id2;
+                var flag: Bool;
                 if (tier12 != id2) {
                     if (ii3._itemData == null) {
                         dataItem2 = Data.item;
@@ -212,6 +205,7 @@ class Skill extends h2d.Layers {
                 if (flag) {
                     this.availableTiers.push(tierAll2);
                 }
+                var flag2: Bool;
                 if (pr.Game.ME == null) {
                     ii2 = this.ii;
                     id3 = tierAll2.id.toString();
@@ -485,8 +479,7 @@ class Skill extends h2d.Layers {
                 }
                 this.ammoIcons = ([] : Array<h2d.Bitmap>);
                 j = 0;
-                var maxAmmo: Int;
-                maxAmmo = this.getMaxAmmo();
+                var maxAmmo: Int = this.getMaxAmmo();
                 while (j < maxAmmo) {
                     j++;
                     e = new h2d.Bitmap(h2d.Tile.fromColor(16777215, 1, 1, null, null), null);
@@ -502,8 +495,7 @@ class Skill extends h2d.Layers {
                 }
             } else {
                 if (this.partialAmmoIcon != null) {
-                    var partialAmmoIcon2: h2d.Bitmap;
-                    partialAmmoIcon2 = this.partialAmmoIcon;
+                    var partialAmmoIcon2: h2d.Bitmap = this.partialAmmoIcon;
                     if (partialAmmoIcon2 != null && partialAmmoIcon2.parent != null) {
                         partialAmmoIcon2.parent.removeChild(partialAmmoIcon2);
                     }
@@ -517,8 +509,7 @@ class Skill extends h2d.Layers {
                 this.partialAmmoIcon.alpha = 0.0;
             }
             for (e in this.ammoIcons) {
-                var curAmmoIsUnavailable: Bool;
-                curAmmoIsUnavailable = ammo < this.ammoIcons.length - j;
+                var curAmmoIsUnavailable: Bool = ammo < this.ammoIcons.length - j;
                 e.alpha = (curAmmoIsUnavailable ? 0.2 : 1.0);
                 color = 8635452;
                 if (r < 1.0) {
@@ -528,35 +519,26 @@ class Skill extends h2d.Layers {
                         color = 13386334;
                     }
                 }
-                var e1Color: h3d.Vector;
-                e1Color = e.color;
-                var color2: Int;
-                color2 = Std.int(255.0) << 24 | color;
+                var e1Color: h3d.Vector = e.color;
+                var color2: Int = Std.int(255.0) << 24 | color;
                 e1Color.x = (color2 >> 16 & 255) / 255.0;
                 e1Color.y = (color2 >> 8 & 255) / 255.0;
                 e1Color.z = (color2 & 255) / 255.0;
                 e1Color.w = (color2 >>> 24) / 255.0;
                 if (this.allowPartialAmmo && curAmmoIsUnavailable) {
-                    var leftOver: Float;
-                    leftOver = ammo - (this.ammoIcons.length - (j + 1));
+                    var leftOver: Float = ammo - (this.ammoIcons.length - (j + 1));
                     if (leftOver > 0.0 && leftOver < 1.0) {
                         this.partialAmmoIcon.alpha = 1.0;
-                        var partialAmmoIcon3: h2d.Bitmap;
-                        partialAmmoIcon3 = this.partialAmmoIcon;
+                        var partialAmmoIcon3: h2d.Bitmap = this.partialAmmoIcon;
                         partialAmmoIcon3.x = e.x;
-                        var partialAmmoIcon4: h2d.Bitmap;
-                        partialAmmoIcon4 = this.partialAmmoIcon;
+                        var partialAmmoIcon4: h2d.Bitmap = this.partialAmmoIcon;
                         partialAmmoIcon4.y = e.y + e.scaleY;
-                        var partialAmmoIcon5: h2d.Bitmap;
-                        partialAmmoIcon5 = this.partialAmmoIcon;
+                        var partialAmmoIcon5: h2d.Bitmap = this.partialAmmoIcon;
                         partialAmmoIcon5.scaleY = e.scaleY * leftOver * -1.0;
-                        var partialAmmoIcon6: h2d.Bitmap;
-                        partialAmmoIcon6 = this.partialAmmoIcon;
+                        var partialAmmoIcon6: h2d.Bitmap = this.partialAmmoIcon;
                         partialAmmoIcon6.scaleX = e.scaleX;
-                        var partialAmmoIconColor: h3d.Vector;
-                        partialAmmoIconColor = this.partialAmmoIcon.color;
-                        var color2: Int;
-                        color2 = Std.int(255.0) << 24 | color;
+                        var partialAmmoIconColor: h3d.Vector = this.partialAmmoIcon.color;
+                        var color2: Int = Std.int(255.0) << 24 | color;
                         partialAmmoIconColor.x = (color2 >> 16 & 255) / 255.0;
                         partialAmmoIconColor.y = (color2 >> 8 & 255) / 255.0;
                         partialAmmoIconColor.z = (color2 & 255) / 255.0;
@@ -621,7 +603,6 @@ class Skill extends h2d.Layers {
         var enumParam: String;
         var item: Data.Item;
         var item2: Data.Item;
-        var flag: Bool;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
@@ -681,6 +662,7 @@ class Skill extends h2d.Layers {
         var rtIterator8916Index: Int = 0;
         while (rtIterator8916Index < rtIterator8916Rows.length) {
             var t = rtIterator8916Rows[rtIterator8916Index++];
+            var flag: Bool;
             if (pr.Game.ME == null) {
                 var ii2: tool.InventItem = this.ii;
                 var tId: String = t.id.toString();
@@ -986,7 +968,6 @@ class Skill extends h2d.Layers {
                     var rpTier = rpTiers[rpIdx++];
                     var ii3: tool.InventItem = this.ii;
                     var id2: String = rpTier.id.toString();
-                var rpHasTier:Bool;
                     if (ii3._itemData == null) {
                         var rpKey:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -994,6 +975,7 @@ class Skill extends h2d.Layers {
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
                         ii3._itemData = byId2.get(rpKey);
                     }
+                    var rpHasTier: Bool;
                     if (ii3._itemData.tier1Id.toString() != id2) {
                         if (ii3._itemData == null) {
                             var rpKey:String;
@@ -1092,8 +1074,7 @@ class Skill extends h2d.Layers {
         if (this.ii != null && this.icon != null) {
                 var kindId:String; var enumParam:String;
             kindId = i.getKindId();
-                var kindId2:String;
-            kindId2 = this.ii.getKindId();
+                var kindId2: String = this.ii.getKindId();
             flag3 = kindId != kindId2;
         } else {
             flag3 = true;
@@ -1435,12 +1416,9 @@ class Skill extends h2d.Layers {
         }
         if (l > 0 && l < 4) {
             if (this.upIcon == null) {
-                var n: Null<Int>;
-                n = l - 1;
-                var pivotX: Null<Float>;
-                pivotX = 0.5;
-                var pivotY: Null<Float>;
-                pivotY = 0.5;
+                var n: Null<Int> = l - 1;
+                var pivotX: Null<Float> = 0.5;
+                var pivotY: Null<Float> = 0.5;
                 if (pivotY == null) {
                     pivotY = 0.0;
                 }

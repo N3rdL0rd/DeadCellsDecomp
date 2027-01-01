@@ -39,8 +39,7 @@ class MariaRoom extends LoreManager {
             }
             var activeItem: tool.InventItem = h.inventory.getActiveOn(0);
             if (activeItem != null) {
-                var e: en.inter.ItemDrop;
-                e = new en.inter.ItemDrop(this.level, h.cx, h.cy, activeItem, false, false);
+                var e: en.inter.ItemDrop = new en.inter.ItemDrop(this.level, h.cx, h.cy, activeItem, false, false);
                 e.init();
                 e.dx = this.hero.dir * 0.2;
                 e.dy = -0.2;
@@ -53,8 +52,7 @@ class MariaRoom extends LoreManager {
             this.level.lAudio.playEvent(hxd.Res.sfx.inter.pick_active, null, null, null);
             h.activeSkillsManager.onActiveSkill(0, 0.0);
             for (catEntity in this.level.getEntities(en.mob.S_Cat)) {
-                var catEntityCd: tool.Cooldown;
-                catEntityCd = catEntity.cd;
+                var catEntityCd: tool.Cooldown = catEntity.cd;
                 catEntityCd.setF("tpToHero", 0.5 * catEntity.cd.baseFps, false);
                 catEntity.mariaCineEnd();
             }

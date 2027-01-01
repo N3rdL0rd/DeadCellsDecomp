@@ -58,8 +58,7 @@ class MagicBowArrow extends en.Bullet {
                 var target: Entity;
                 target = this.target;
                 var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-                var diffAng: Float;
-                diffAng = (en.bu.MagicBowArrow.mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
+                var diffAng: Float = (en.bu.MagicBowArrow.mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
                 if (this.homingAngleThreshold < diffAng) {
                     this.currAng += this.homingAngleThreshold;
                 } else {
@@ -85,12 +84,10 @@ class MagicBowArrow extends en.Bullet {
                 if (parent._team == null) {
                     reset = null;
                 } else {
-                    var team: tool.Team;
-                    team = parent._team;
+                    var team: tool.Team = parent._team;
                     reset = team.opponentsIterator.reset(team);
                 }
-                var entitys: Array<Entity>;
-                entitys = ([] : Array<Entity>);
+                var entitys: Array<Entity> = ([] : Array<Entity>);
                 for (item in reset.toArray()) {
                     if (!Std.is(item, en.Mob) && !Std.is(item, en.Hero)) {
                         continue;
@@ -111,7 +108,6 @@ class MagicBowArrow extends en.Bullet {
         for (entity in candidates) {
             var flag: Bool;
             if (entity.life > 0 && entity.canBeDetected()) {
-                var ray0Var397_2: Bool;
                 var ray0Var165: LevelMap;
                 var ray0Var27: LevelMap;
                 var ray0Var251: LevelMap;
@@ -132,6 +128,7 @@ class MagicBowArrow extends en.Bullet {
                 } else {
                     ray0Var24 = false;
                 }
+                var ray0Var397_2: Bool;
                 if (ray0Var24) {
                     ray0Var397_2 = super.sightCheckCase(entity.cx - 1, entity.cy, (null : Null<Int>)) || super.sightCheckCase(entity.cx + 1, entity.cy, (null : Null<Int>));
                 } else {
@@ -190,7 +187,8 @@ class MagicBowArrow extends en.Bullet {
                                 ray0Var45 = false;
                             } else {
                                 var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
-                                if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
+                                ray0Var45 = ray0Var46 != null
+                                    && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0;
                             }
                         } else {
                             ray0Var45 = true;
@@ -243,7 +241,8 @@ class MagicBowArrow extends en.Bullet {
                                     ray0Var50 = false;
                                 } else {
                                     var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
-                                    if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
+                                    ray0Var50 = ray0Var368 != null
+                                        && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0;
                                 }
                             } else {
                                 ray0Var50 = true;
@@ -318,7 +317,8 @@ class MagicBowArrow extends en.Bullet {
                                             ray0Var65 = false;
                                         } else {
                                             var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
-                                            if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
+                                            ray0Var65 = ray0Var497 != null
+                                                && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0;
                                         }
                                     } else {
                                         ray0Var65 = true;
@@ -369,7 +369,8 @@ class MagicBowArrow extends en.Bullet {
                                             ray0Var617 = false;
                                         } else {
                                             var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
-                                            if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
+                                            ray0Var617 = ray0Var620 != null
+                                                && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0;
                                         }
                                     } else {
                                         ray0Var617 = true;
@@ -467,46 +468,26 @@ class MagicBowArrow extends en.Bullet {
                 if (entity == null) {
                     distSq = 99999.0;
                 } else {
-                    var cx4: Int;
-                    cx4 = this.cx;
-                    var cx5: Float;
-                    cx5 = this.cx;
-                    var xr3: Float;
-                    xr3 = this.xr;
-                    var value2: Float;
-                    value2 = cx5 + this.xr;
-                    var entityCx5: Int;
-                    entityCx5 = entity.cx;
-                    var entityCx6: Float;
-                    entityCx6 = entity.cx;
-                    var entityXr2: Float;
-                    entityXr2 = entity.xr;
-                    var value3: Float;
-                    value3 = value2 - (entityCx6 + entity.xr);
-                    var cy4: Int;
-                    cy4 = this.cy;
-                    var cy5: Float;
-                    cy5 = this.cy;
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var value4: Float;
-                    value4 = cy5 + this.yr;
-                    var hei2: Float;
-                    hei2 = this.hei;
-                    var value5: Float;
-                    value5 = value4 - 0.020833333333333332 * this.hei;
-                    var entityCy5: Int;
-                    entityCy5 = entity.cy;
-                    var entityCy6: Float;
-                    entityCy6 = entity.cy;
-                    var entityYr2: Float;
-                    entityYr2 = entity.yr;
-                    var value6: Float;
-                    value6 = entityCy6 + entity.yr;
-                    var entityHei: Float;
-                    entityHei = entity.hei;
-                    var value7: Float;
-                    value7 = value6 - 0.020833333333333332 * entity.hei;
+                    var cx4: Int = this.cx;
+                    var cx5: Float = this.cx;
+                    var xr3: Float = this.xr;
+                    var value2: Float = cx5 + this.xr;
+                    var entityCx5: Int = entity.cx;
+                    var entityCx6: Float = entity.cx;
+                    var entityXr2: Float = entity.xr;
+                    var value3: Float = value2 - (entityCx6 + entity.xr);
+                    var cy4: Int = this.cy;
+                    var cy5: Float = this.cy;
+                    var yr3: Float = this.yr;
+                    var value4: Float = cy5 + this.yr;
+                    var hei2: Float = this.hei;
+                    var value5: Float = value4 - 0.020833333333333332 * this.hei;
+                    var entityCy5: Int = entity.cy;
+                    var entityCy6: Float = entity.cy;
+                    var entityYr2: Float = entity.yr;
+                    var value6: Float = entityCy6 + entity.yr;
+                    var entityHei: Float = entity.hei;
+                    var value7: Float = value6 - 0.020833333333333332 * entity.hei;
                     distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
                 }
                 entityDistance = Math.sqrt(distSq);
@@ -521,58 +502,36 @@ class MagicBowArrow extends en.Bullet {
                     if (isFacing) {
                         var bdy: Float;
                         bdy = this.bdy;
-                        var y: Float;
-                        y = this.dy + this.bdy;
+                        var y: Float = this.dy + this.bdy;
                         var bdx: Float;
                         bdx = this.bdx;
-                        var ang: Float;
-                        ang = Math.atan2(y, this.dx + this.bdx);
+                        var ang: Float = Math.atan2(y, this.dx + this.bdx);
                         var ang2: Float;
                         if (entity == null) {
                             ang2 = 0.0;
                         } else {
-                            var entityCy7: Int;
-                            entityCy7 = entity.cy;
-                            var entityCy8: Float;
-                            entityCy8 = entity.cy;
-                            var entityYr3: Float;
-                            entityYr3 = entity.yr;
-                            var value10: Float;
-                            value10 = (entityCy8 + entity.yr) * 24.0;
-                            var entityHei3: Float;
-                            entityHei3 = entity.hei;
-                            var value11: Float;
-                            value11 = value10 - entity.hei * 0.5;
-                            var cy6: Int;
-                            cy6 = this.cy;
-                            var cy7: Float;
-                            cy7 = this.cy;
-                            var yr4: Float;
-                            yr4 = this.yr;
-                            var value12: Float;
-                            value12 = cy7 + this.yr;
-                            var hei4: Float;
-                            hei4 = this.hei;
-                            var y: Float;
-                            y = value11 - (value12 * 24.0 - this.hei * 0.5);
-                            var entityCx7: Int;
-                            entityCx7 = entity.cx;
-                            var entityCx8: Float;
-                            entityCx8 = entity.cx;
-                            var entityXr3: Float;
-                            entityXr3 = entity.xr;
-                            var value14: Float;
-                            value14 = entityCx8 + entity.xr;
-                            var cx6: Int;
-                            cx6 = this.cx;
-                            var cx7: Float;
-                            cx7 = this.cx;
-                            var xr4: Float;
-                            xr4 = this.xr;
+                            var entityCy7: Int = entity.cy;
+                            var entityCy8: Float = entity.cy;
+                            var entityYr3: Float = entity.yr;
+                            var value10: Float = (entityCy8 + entity.yr) * 24.0;
+                            var entityHei3: Float = entity.hei;
+                            var value11: Float = value10 - entity.hei * 0.5;
+                            var cy6: Int = this.cy;
+                            var cy7: Float = this.cy;
+                            var yr4: Float = this.yr;
+                            var value12: Float = cy7 + this.yr;
+                            var hei4: Float = this.hei;
+                            var y: Float = value11 - (value12 * 24.0 - this.hei * 0.5);
+                            var entityCx7: Int = entity.cx;
+                            var entityCx8: Float = entity.cx;
+                            var entityXr3: Float = entity.xr;
+                            var value14: Float = entityCx8 + entity.xr;
+                            var cx6: Int = this.cx;
+                            var cx7: Float = this.cx;
+                            var xr4: Float = this.xr;
                             ang2 = Math.atan2(y, value14 * 24.0 - (cx7 + this.xr) * 24.0);
                         }
-                        var angToEntity: Float;
-                        angToEntity = ang2 - ang;
+                        var angToEntity: Float = ang2 - ang;
                         if (Math.PI < angToEntity) {
                             angToEntity -= 2.0 * Math.PI;
                         } else {
@@ -584,48 +543,28 @@ class MagicBowArrow extends en.Bullet {
                         if (target == null) {
                             ang3 = 0.0;
                         } else {
-                            var targetCy: Int;
-                            targetCy = target.cy;
-                            var targetCy2: Float;
-                            targetCy2 = target.cy;
-                            var targetYr: Float;
-                            targetYr = target.yr;
-                            var value16: Float;
-                            value16 = (targetCy2 + target.yr) * 24.0;
-                            var targetHei: Float;
-                            targetHei = target.hei;
-                            var value17: Float;
-                            value17 = value16 - target.hei * 0.5;
-                            var cy8: Int;
-                            cy8 = this.cy;
-                            var cy9: Float;
-                            cy9 = this.cy;
-                            var yr5: Float;
-                            yr5 = this.yr;
-                            var value18: Float;
-                            value18 = cy9 + this.yr;
-                            var hei5: Float;
-                            hei5 = this.hei;
-                            var y: Float;
-                            y = value17 - (value18 * 24.0 - this.hei * 0.5);
-                            var targetCx: Int;
-                            targetCx = target.cx;
-                            var targetCx2: Float;
-                            targetCx2 = target.cx;
-                            var targetXr: Float;
-                            targetXr = target.xr;
-                            var value20: Float;
-                            value20 = targetCx2 + target.xr;
-                            var cx8: Int;
-                            cx8 = this.cx;
-                            var cx9: Float;
-                            cx9 = this.cx;
-                            var xr5: Float;
-                            xr5 = this.xr;
+                            var targetCy: Int = target.cy;
+                            var targetCy2: Float = target.cy;
+                            var targetYr: Float = target.yr;
+                            var value16: Float = (targetCy2 + target.yr) * 24.0;
+                            var targetHei: Float = target.hei;
+                            var value17: Float = value16 - target.hei * 0.5;
+                            var cy8: Int = this.cy;
+                            var cy9: Float = this.cy;
+                            var yr5: Float = this.yr;
+                            var value18: Float = cy9 + this.yr;
+                            var hei5: Float = this.hei;
+                            var y: Float = value17 - (value18 * 24.0 - this.hei * 0.5);
+                            var targetCx: Int = target.cx;
+                            var targetCx2: Float = target.cx;
+                            var targetXr: Float = target.xr;
+                            var value20: Float = targetCx2 + target.xr;
+                            var cx8: Int = this.cx;
+                            var cx9: Float = this.cx;
+                            var xr5: Float = this.xr;
                             ang3 = Math.atan2(y, value20 * 24.0 - (cx9 + this.xr) * 24.0);
                         }
-                        var angToTarget: Float;
-                        angToTarget = ang3 - ang;
+                        var angToTarget: Float = ang3 - ang;
                         if (Math.PI < angToTarget) {
                             angToTarget -= 2.0 * Math.PI;
                         } else {

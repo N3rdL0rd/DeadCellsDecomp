@@ -308,10 +308,8 @@ class Fountain extends en.Interactive {
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
-                    var byCd: tool.Cooldown;
-                    byCd = by.cd;
-                    var byCd2: tool.Cooldown;
-                    byCd2 = by.cd;
+                    var byCd: tool.Cooldown = by.cd;
+                    var byCd2: tool.Cooldown = by.cd;
                     var frames: Float = by.cd.getF("keepSaying");
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
@@ -348,8 +346,7 @@ class Fountain extends en.Interactive {
         } else {
             var flag2: Bool;
             if (!this._level.game.hero.canUseInteractive(this)) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 flag2 = gameHero.life < gameHero.maxLife;
             } else {
                 flag2 = true;

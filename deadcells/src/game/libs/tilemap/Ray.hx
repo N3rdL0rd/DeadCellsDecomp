@@ -102,8 +102,7 @@ class Ray {
         var tempInter: RayIntersection = new RayIntersection();
         var found: Bool = false;
         for (s in segments) {
-            var inter: RayIntersection;
-            inter = this.intersects(s, tempInter);
+            var inter: RayIntersection = this.intersects(s, tempInter);
             if (inter == null || inter.dist >= bestInter.dist && found) {
                 continue;
             }

@@ -62,7 +62,6 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var flag: Bool;
         var user: User;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var item: tool.InventItem = this.item;
@@ -77,6 +76,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
             this.dropItem(this.item);
         } else {
             var t: en.Mob = (cast t : en.Mob);
+            var flag: Bool;
             if (!t.elite) {
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);

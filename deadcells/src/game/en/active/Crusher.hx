@@ -67,8 +67,7 @@ class Crusher extends en.Active {
         this._level.viewport.shakeS(0.2, 0.75, 0.5);
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
         while (c.hasNext()) {
-            var c2: en.Active.DeltaCell;
-            c2 = c.next();
+            var c2: en.Active.DeltaCell = c.next();
             var hasColl: Bool;
             if (c2.dy == 0 && super.sightCheckCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, false, null)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -151,17 +150,15 @@ class Crusher extends en.Active {
         } else {
             hasColl = false;
         }
-        var hasColl2: Bool;
         if (hasColl) {
             var flag: Bool = false;
             var n2: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl2: Bool;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var eCx2: Int;
-                eCx2 = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx2: Int = e.cx;
+                var eCy: Int = e.cy;
                 hasColl2 = levelMap2.hasColl(eCx2, eCy);
             } else {
                 hasColl2 = false;
@@ -198,16 +195,13 @@ class Crusher extends en.Active {
             var flag3: Bool;
             if (!flag2) {
                 var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                var n11: Int;
-                n11 = cast(n2, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap5.wid;
+                var n11: Int = cast(n2, Int);
+                var cellIdx: Int = cx + centerCy * levelMap5.wid;
                 if (cellIdx >= levelMap5.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap5.fastSpots[cellIdx];
-                    if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap5.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0;
                 }
             } else {
                 flag3 = true;
@@ -231,16 +225,13 @@ class Crusher extends en.Active {
                 var flag6: Bool;
                 if (!flag5) {
                     var levelMap8: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var n13: Int;
-                    n13 = cast(n2, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap8.wid;
+                    var n13: Int = cast(n2, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap8.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap8.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -264,12 +255,10 @@ class Crusher extends en.Active {
                 n10 = eCx;
             }
             if (n9 < n7) {
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
-                var n20: Int;
-                n20 = n8;
+                var n20: Int = n8;
                 n8 = n10;
                 n10 = n20;
             }
@@ -300,17 +289,14 @@ class Crusher extends en.Active {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap11: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n28: Int;
-                        n28 = cast(n2, Int);
+                        var n28: Int = cast(n2, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n26 + i * levelMap11.wid;
+                        var cellIdx: Int = n26 + i * levelMap11.wid;
                         if (cellIdx >= levelMap11.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap11.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap11.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -319,8 +305,7 @@ class Crusher extends en.Active {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n25 - absDiff4;
+                    var diff: Int = n25 - absDiff4;
                     n25 = diff;
                     if (diff < 0) {
                         n26 += n27;
@@ -346,17 +331,14 @@ class Crusher extends en.Active {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap14: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n31: Int;
-                        n31 = cast(n2, Int);
+                        var n31: Int = cast(n2, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n26 * levelMap14.wid;
+                        var cellIdx: Int = i2 + n26 * levelMap14.wid;
                         if (cellIdx >= levelMap14.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap14.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap14.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -365,8 +347,7 @@ class Crusher extends en.Active {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n25 - absDiff4;
+                    var diff: Int = n25 - absDiff4;
                     n25 = diff;
                     if (diff < 0) {
                         n26 += n27;
@@ -420,8 +401,7 @@ class Crusher extends en.Active {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n48 - absDiff3;
+                var diff: Int = n48 - absDiff3;
                 n48 = diff;
                 if (diff < 0) {
                     n49 += n50;
@@ -434,8 +414,7 @@ class Crusher extends en.Active {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n48 - absDiff3;
+                var diff: Int = n48 - absDiff3;
                 n48 = diff;
                 if (diff < 0) {
                     n49 += n50;
@@ -449,7 +428,6 @@ class Crusher extends en.Active {
 }
 
     public override function fixedUpdate(): Void {
-        var flag2: Bool;
         var itemData: Data.Item;
         var itemData2: Data.Item;
         var itemData3: Data.Item;
@@ -457,7 +435,6 @@ class Crusher extends en.Active {
         var itemData4: Data.Item;
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; };
         var levelMap: LevelMap;
-        var hasColl: Bool;
         super.fixedUpdate();
         if (this.cd.has("charging")) {
             if (this.affects[37].length > 0) {
@@ -476,6 +453,7 @@ class Crusher extends en.Active {
         var e2: Entity;
         while (e.hasNext()) {
             e2 = e.next();
+            var flag2: Bool;
             if (this.canAttack(e2)) {
                 var e1Cd2: tool.Cooldown = e2.cd;
                 var e1Cd: tool.Cooldown = e2.cd;
@@ -549,6 +527,7 @@ class Crusher extends en.Active {
                 c = this.activeCells.iterator();
                 while (c.hasNext()) {
                     var c: en.Active.DeltaCell = c.next();
+                    var hasColl: Bool;
                     if (c.dy == 0 && super.sightCheckCase(c.dx + c.e.cx, c.dy + c.e.cy, (null : Null<Int>))) {
                         if (this._level == null) {
                             levelMap = null;

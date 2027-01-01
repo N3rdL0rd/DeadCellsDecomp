@@ -39,8 +39,7 @@ class TwitchMessage {
             this.cmdId = parts[0].substr(1, null).toLowerCase();
             var partsLength: Int = parts.length;
             for (i in 1...partsLength) {
-                var c: String;
-                c = StringTools.trim(parts[i]);
+                var c: String = StringTools.trim(parts[i]);
                 if (c.length > 0) {
                     this.cmdParams.push(c);
                 }

@@ -40,9 +40,8 @@ class Curser extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -75,6 +74,7 @@ class Curser extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -89,8 +89,8 @@ class Curser extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -186,10 +186,8 @@ class Curser extends en.Mob {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
+                    var cx2: Int = this.cx;
+                    var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -198,10 +196,8 @@ class Curser extends en.Mob {
                     cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -222,10 +218,8 @@ class Curser extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

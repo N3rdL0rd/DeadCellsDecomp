@@ -56,8 +56,7 @@ class BecomeChicken extends tool.TwitchVote {
         var all: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
         while (k.hasNext()) {
-            var k2: String;
-            k2 = k.next();
+            var k2: String = k.next();
             if (pr.Game.ME.data.twitchBossUser != k2) {
                 all.push(k2);
             }

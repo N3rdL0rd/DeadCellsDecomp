@@ -43,11 +43,10 @@ class Bull extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -84,6 +83,7 @@ class Bull extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -99,10 +99,10 @@ class Bull extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -152,11 +152,10 @@ class Bull extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -193,6 +192,7 @@ class Bull extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -268,13 +268,11 @@ class Bull extends en.Mob {
         super.fixedUpdate();
         if (this.cd.has("charging")) {
             if (this.dx >= -0.1 && this.dx <= 0.1) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("charging");
                 if (this.currentTarget != null) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var colData: Int;
-                    colData = levelMap.collisions[this.cx + this.dir + this.cy * levelMap.wid];
+                    var colData: Int = levelMap.collisions[this.cx + this.dir + this.cy * levelMap.wid];
                     if (colData & 1 != 0) {
                         tool.atk.AttackUtils.createFromMobAndHit(this, this.infCharge.power, null, this.currentTarget);
                         this.currentTarget.bump(0.75 * -this.dir, -0.75, null);

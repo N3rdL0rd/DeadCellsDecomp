@@ -55,8 +55,7 @@ class BossRushZone extends BiomeDisp {
         if (pr.Game.ME != null && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentStageBosses != null) {
             for (r in this.lmap.rooms) {
                 if (r.rTemplate == "BossRushUpChoice") {
-                    var array: Array<Data.Mob>;
-                    array = ([] : Array<Data.Mob>);
+                    var array: Array<Data.Mob> = ([] : Array<Data.Mob>);
                     if (pr.Game.ME.bossRush.currentBossRushData != null) {
                         array.push(pr.Game.ME.bossRush.currentBossRushData.bossData.boss);
                     }
@@ -78,10 +77,8 @@ class BossRushZone extends BiomeDisp {
         for (x in z.xmin...z.xmax) {
             var flag: Bool;
             if (z.hasCeiling) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var prevYmin: Int;
-                prevYmin = z.ymin - 1;
+                var lmap2: LevelMap = this.lmap;
+                var prevYmin: Int = z.ymin - 1;
                 var decoGrid: Int = (x >= 0 && x < lmap2.wid && prevYmin >= 0 && prevYmin < lmap2.hei ? lmap2.decoGrid[x + prevYmin * lmap2.wid] : 0);
                 flag = decoGrid & 128 != 0;
             } else {
@@ -89,16 +86,13 @@ class BossRushZone extends BiomeDisp {
             }
             var flag2: Bool;
             if (!flag) {
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
+                var lmap4: LevelMap = this.lmap;
                 var spotK: Int = 17;
-                var cellIdx: Int;
-                cellIdx = x + z.ymin * lmap4.wid;
+                var cellIdx: Int = x + z.ymin * lmap4.wid;
                 if (cellIdx >= lmap4.fastSpots.length) {
                     flag2 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = lmap4.fastSpots[cellIdx];
+                    var fastSpot: SpotFlags = lmap4.fastSpots[cellIdx];
                     flag2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
             } else {
@@ -121,17 +115,13 @@ class BossRushZone extends BiomeDisp {
         if (flag3) {
             var can3: Bool = true;
             for (x in z.xmin...z.xmax) {
-                var lmap5: LevelMap;
-                lmap5 = this.lmap;
-                var prevYmin: Int;
-                prevYmin = z.ymin - 1;
+                var lmap5: LevelMap = this.lmap;
+                var prevYmin: Int = z.ymin - 1;
                 var decoGrid2: Int = (x >= 0 && x < lmap5.wid && prevYmin >= 0 && prevYmin < lmap5.hei ? lmap5.decoGrid[x + prevYmin * lmap5.wid] : 0);
                 var flag4: Bool;
                 if (decoGrid2 & 64 != 0) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var n4: Int;
-                    n4 = z.ymin - 2;
+                    var lmap3: LevelMap = this.lmap;
+                    var n4: Int = z.ymin - 2;
                     var decoGrid3: Int = (x >= 0 && x < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[x + n4 * lmap3.wid] : 0);
                     flag4 = decoGrid3 & 64 == 0;
                 } else {
@@ -177,14 +167,10 @@ class BossRushZone extends BiomeDisp {
                     if (z.xmax - z.xmin == 1) {
                         px = (z.xmax + z.xmin) * 0.5;
                     } else {
-                        var rng6: Rand;
-                        rng6 = this.rng;
-                        var value5: Float;
-                        value5 = z.xmin + 0.5;
-                        var value6: Float;
-                        value6 = z.xmax - 0.5;
-                        var seed4: Float;
-                        seed4 = (rng6.seed * 16807.0) % 2147483647.0;
+                        var rng6: Rand = this.rng;
+                        var value5: Float = z.xmin + 0.5;
+                        var value6: Float = z.xmax - 0.5;
+                        var seed4: Float = (rng6.seed * 16807.0) % 2147483647.0;
                         rng6.seed = seed4;
                         px = value5 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (value6 - value5);
                     }
@@ -248,16 +234,13 @@ class BossRushZone extends BiomeDisp {
             rng = this.rng;
             var seed: Float;
             seed = rng.seed;
-            var seed3: Float;
-            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed3;
             if (((Std.int(seed3) & 1073741823) : Int) % 100 < 50) {
                 continue;
             }
-            var cx: Float;
-            cx = (margin + tile.width) * (i + 1) - (tile.width >> 1);
-            var doorX: Int;
-            doorX = Std.int(z.xmin * 24 + cx);
+            var cx: Float = (margin + tile.width) * (i + 1) - (tile.width >> 1);
+            var doorX: Int = Std.int(z.xmin * 24 + cx);
             this.groupBackWallProps.add(doorX, floorY, tile);
         }
         var lmap: LevelMap = this.lmap;
@@ -268,14 +251,11 @@ class BossRushZone extends BiomeDisp {
         var diff2: Int = z.ymax - z.ymin;
         for (i2 in 0...diff2) {
             for (i3 in 0...diff) {
-                var idx: Int;
-                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var idx: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
-                var n4: Int;
-                n4 = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int;
-                varrmw = decoGrid[idx];
+                var n4: Int = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int = decoGrid[idx];
                 decoGrid[idx] = varrmw | n4;
             }
         }
@@ -356,8 +336,7 @@ class BossRushZone extends BiomeDisp {
                 wid = lmap.wid;
                 idx = cx + cy * wid;
                 decoGrid = lmap.decoGrid;
-                var varrmw: Int;
-                varrmw = decoGrid[idx];
+                var varrmw: Int = decoGrid[idx];
                 decoGrid[idx] = varrmw | 16;
             }
         }

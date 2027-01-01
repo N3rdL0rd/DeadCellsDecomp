@@ -34,7 +34,6 @@ class NewItemDesc extends h2d.Layers {
     public var hei: Int;
 
     public function new(process: Process, ii: tool.InventItem, askedWid: Float = -1.0, p: h2d.Object, includeSynergy: Bool = false, _useNeutralName: Bool = false) {
-        var isAffectedByTier: Bool;
         super(p);
         this.buyValue = null;
         this.sellValue = null;
@@ -43,6 +42,7 @@ class NewItemDesc extends h2d.Layers {
         this.pprocess = process;
         this.ii = ii;
         if (ii != null) {
+            var isAffectedByTier: Bool;
             if (pr.Game.ME != null) {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
@@ -68,9 +68,9 @@ class NewItemDesc extends h2d.Layers {
 
     public function setItem(ii: tool.InventItem): Void {
         var hero: en.Hero;
-        var isAffectedByTier: Bool;
         this.ii = ii;
         if (ii != null) {
+            var isAffectedByTier: Bool;
             if (pr.Game.ME != null) {
                 hero = pr.Game.ME.hero;
                 isAffectedByTier = ii.isAffectedByTier(hero, ii.getItemData().tier1Id.toString());
@@ -92,7 +92,6 @@ class NewItemDesc extends h2d.Layers {
         var ii10: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var flag: Bool;
         var drawBoxLegendaryOutline: UIBox;
         var realX: Float;
         var frameData2: FrameData;
@@ -109,7 +108,6 @@ class NewItemDesc extends h2d.Layers {
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var itemData2: Data.Item;
-        var flag2: Bool;
         var value: Int;
         var frameData3: FrameData;
         var realY4: Float;
@@ -299,10 +297,8 @@ class NewItemDesc extends h2d.Layers {
         var value3: Int;
         var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind24: tool.InventItemKind;
-        var flag5: Bool;
         var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind25: tool.InventItemKind;
-        var flag6: Bool;
         var n: Int;
         var frameData5: FrameData;
         var realX2: Float;
@@ -316,7 +312,6 @@ class NewItemDesc extends h2d.Layers {
         var realHei7: Float;
         var iPoint5: h2d.col.IPoint;
         var rawTileHeight4: Float;
-        var hasAffix: Bool;
         var ii5: tool.InventItem;
         var value4: Int;
         var affixesLength: Int;
@@ -408,7 +403,6 @@ class NewItemDesc extends h2d.Layers {
         var t2: String;
         var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind27: tool.InventItemKind;
-        var flag7: Bool;
         var affixBgFrameData: FrameData;
         var realWid11: Float;
         var realHei12: Float;
@@ -444,7 +438,6 @@ class NewItemDesc extends h2d.Layers {
         var str128: String;
         var str129: String;
         var fn: ((Dynamic, Dynamic) -> Int);
-        var isLegendaryAffix: Bool;
         var scrollableContent5: h2d.Layers;
         var flag8: Null<Bool>;
         var main: Main;
@@ -454,7 +447,6 @@ class NewItemDesc extends h2d.Layers {
         var get5: Dynamic;
         var wid4: Int;
         var pixelScale3: Float;
-        var hasSynergyIcon: Bool;
         var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
         var get6: Data.Affix;
@@ -484,7 +476,6 @@ class NewItemDesc extends h2d.Layers {
         var value17: Int;
         var value18: Int;
         var value19: Int;
-        var flag9: Bool;
         var clScroll: ControlLabel;
         var value20: Float;
         var hei2: Int;
@@ -499,7 +490,6 @@ class NewItemDesc extends h2d.Layers {
         var pprocess: Process;
         var wid5: Float;
         var customStageWidth: Int;
-        var flag10: Bool;
         super.removeChildren();
         var askedWid2: Float = (askedWid == -1.0 ? Std.int(this.get_pixelScale() * 214.0) : askedWid);
         this.wid = Std.int(askedWid2);
@@ -512,6 +502,7 @@ class NewItemDesc extends h2d.Layers {
             }
             v02_2 = cast(v02, Float);
         } else {
+            var flag: Bool;
             var flag:Bool;        if (this.ii != null) {
                 var ii10 = this.ii;
                 if (ii10._itemData == null) {
@@ -689,6 +680,7 @@ class NewItemDesc extends h2d.Layers {
                 titleBg.posChanged = true;
                 var rpPos3: Float = n5 / titleBg.rawTile.width;
                 @:bypassAccessor titleBg.scaleX = rpPos3; }
+            var flag2: Bool;
             var flag2:Bool;        var ii2: tool.InventItem = this.ii;
             if (ii2._itemData == null) {
                 var dataItem4 = Data.item;
@@ -2582,6 +2574,7 @@ class NewItemDesc extends h2d.Layers {
             ii13._itemData = dataItem10.byId.get(mainTier3);
         }
         var itemData4: Data.Item = (cast ii13._itemData);
+        var flag5: Bool;
         if (itemData4.group != Data.Item_group.Melee && itemData4.group != Data.Item_group.Ranged && itemData4.group != Data.Item_group.Shield) {
             var ii4: tool.InventItem = this.ii;
             if (ii4._itemData == null) {
@@ -2634,6 +2627,7 @@ class NewItemDesc extends h2d.Layers {
         } else {
             flag5 = true;
         }
+        var flag6: Bool;
         if (!flag5) {
             var ii14: tool.InventItem = this.ii;
             if (ii14._itemData == null) {
@@ -2803,19 +2797,8 @@ class NewItemDesc extends h2d.Layers {
             flowTierInfo.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flowTierInfo.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
             var ii15: tool.InventItem = this.ii;
-            if (ii15.hasAffix("BrutalityUp")) {
-                hasAffix = true;
-            } else {
-                if (ii15.hasAffix("SurvivalUp")) {
-                    hasAffix = true;
-                } else {
-                    if (ii15.hasAffix("TacticUp")) {
-                        hasAffix = true;
-                    } else {
-                        hasAffix = ii15.hasAffix("ColorlessUp");
-                    }
-                }
-            }
+            var hasAffix: Bool;
+            hasAffix = ii15.hasAffix("BrutalityUp") ? true : ii15.hasAffix("SurvivalUp") ? true : ii15.hasAffix("TacticUp") ? true : ii15.hasAffix("ColorlessUp");
             if (hasAffix) {
                 var ii5 = this.ii; var key2830="ColorlessUp";
                 var value4 = 0;
@@ -3355,6 +3338,7 @@ class NewItemDesc extends h2d.Layers {
             lastScrollableY += Std.int(descInfo.get_textHeight() * descInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
         }
         var affixBg: HSprite=null;
+        var flag7: Bool;
         if (!this.isIngame) {
             var ii20: tool.InventItem = this.ii;
             if (ii20._itemData == null) {
@@ -3641,6 +3625,7 @@ class NewItemDesc extends h2d.Layers {
                 mainTier3 = affixInfo.set_text(t2);
                 lastScrollableY += Std.int(affixInfo.get_textHeight() * affixInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
             }
+            var isLegendaryAffix: Bool;
             var isLegendaryAffix: ((String) -> Bool) = function(k: String): Bool {
                 var kindId: String;
                 if (!this.ii.hasAffix("Legendary")) {
@@ -3714,6 +3699,7 @@ class NewItemDesc extends h2d.Layers {
                     affixInfo.posChanged = true;
                     @:bypassAccessor affixInfo.y = rpPos53; }
                 var t = "";
+                var hasSynergyIcon: Bool;
                 var hasSynergyIcon = false;
                 if (Main.ME.options.synergyFeedback) {
                     var dataAffix2 = Data.affix;
@@ -3785,11 +3771,7 @@ class NewItemDesc extends h2d.Layers {
             }
             this.scrollableMask.height = value18;
         } else {
-            if (this.scrollableMask == null) {
-                flag9 = false;
-            } else {
-                flag9 = this.scrollableContentHeight > this.scrollableMask.height;
-            }
+            var flag9: Bool = this.scrollableMask == null ? false : this.scrollableContentHeight > this.scrollableMask.height;
             if (flag9) {
                 clScroll = new ControlLabel([10, 12, 26, 27], Lang.t.untranslated(""), null, null, null, null);
                 var rpPos:Float = this.wid - clScroll.get_outerWidth() >> 1;
@@ -3844,6 +3826,7 @@ class NewItemDesc extends h2d.Layers {
             }
             this.box.onResize(this.wid, this.hei);
             outlineBox.onResize(this.wid, this.hei);
+            var flag10: Bool;
             if (!valid) {
                 pprocess = this.pprocess;
                 var wid5:Float=this.wid;
@@ -3892,7 +3875,6 @@ class NewItemDesc extends h2d.Layers {
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
         var itemData2: Data.Item;
-        var flag: Bool;
         var text4: String;
         var text5: String;
         var t: String = "";
@@ -3923,8 +3905,7 @@ class NewItemDesc extends h2d.Layers {
                     case TBool:
                         v = (cast(_value, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var str: Array<Float>;
-                        str = _value;
+                        var str: Array<Float> = _value;
                         if (str.length == 1) {
                             if (flag2 || Cdb.NO_RANDOM) {
                                 v = str[0];
@@ -4327,6 +4308,7 @@ class NewItemDesc extends h2d.Layers {
                     }
                     str6 = str5;
                     t = t + str5;
+                    var flag: Bool;
                     if (!this.ii.activeHasDamage() && !this.ii.activeHasDPS()) {
                         ii9 = this.ii;
                         if (ii9._itemData == null) {
@@ -4418,46 +4400,36 @@ class NewItemDesc extends h2d.Layers {
             spr.colorize(colLegend);
         } else {
             if (this.ii.hasAffix("Colorless")) {
-                var sprColor2: h3d.Vector;
-                sprColor2 = spr.color;
-                var value2: Null<Float>;
-                value2 = 1.0;
+                var sprColor2: h3d.Vector = spr.color;
+                var value2: Null<Float> = 1.0;
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var color: Int;
-                color = Std.int(cast(value2, Float) * 255.0) << 24 | colorless;
+                var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | colorless;
                 sprColor2.x = (color >> 16 & 255) / 255.0;
                 sprColor2.y = (color >> 8 & 255) / 255.0;
                 sprColor2.z = (color & 255) / 255.0;
                 sprColor2.w = (color >>> 24) / 255.0;
             } else {
                 if (this.mainTier != null) {
-                    var tierColor: Int;
-                    tierColor = Main.ME.options.getTierColor(this.mainTier);
-                    var sprColor3: h3d.Vector;
-                    sprColor3 = spr.color;
-                    var value3: Null<Float>;
-                    value3 = 1.0;
+                    var tierColor: Int = Main.ME.options.getTierColor(this.mainTier);
+                    var sprColor3: h3d.Vector = spr.color;
+                    var value3: Null<Float> = 1.0;
                     if (value3 == null) {
                         value3 = 1.0;
                     }
-                    var color: Int;
-                    color = Std.int(cast(value3, Float) * 255.0) << 24 | tierColor;
+                    var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | tierColor;
                     sprColor3.x = (color >> 16 & 255) / 255.0;
                     sprColor3.y = (color >> 8 & 255) / 255.0;
                     sprColor3.z = (color & 255) / 255.0;
                     sprColor3.w = (color >>> 24) / 255.0;
                 } else {
-                    var sprColor4: h3d.Vector;
-                    sprColor4 = spr.color;
-                    var value4: Null<Float>;
-                    value4 = 1.0;
+                    var sprColor4: h3d.Vector = spr.color;
+                    var value4: Null<Float> = 1.0;
                     if (value4 == null) {
                         value4 = 1.0;
                     }
-                    var color: Int;
-                    color = Std.int(cast(value4, Float) * 255.0) << 24 | defCol;
+                    var color: Int = Std.int(cast(value4, Float) * 255.0) << 24 | defCol;
                     sprColor4.x = (color >> 16 & 255) / 255.0;
                     sprColor4.y = (color >> 8 & 255) / 255.0;
                     sprColor4.z = (color & 255) / 255.0;

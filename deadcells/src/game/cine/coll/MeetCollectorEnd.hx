@@ -947,10 +947,8 @@ class MeetCollectorEnd extends GameCinematic {
             var collector5: en.inter.npc.Collector;
             var collector6: en.inter.npc.Collector;
             if ((!anim.destroyed && anim.stack.length > 0) && (anim.stack[0].group == "npcCollectorIdlePotion")) {
-                var collector3: en.inter.npc.Collector;
-                collector3 = this.collector;
-                var collector2: en.inter.npc.Collector;
-                collector2 = this.collector;
+                var collector3: en.inter.npc.Collector = this.collector;
+                var collector2: en.inter.npc.Collector = this.collector;
                 p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector3.cx + collector3.xr) * 24.0 + this.collector.dir * 35, (collector2.cy + collector2.yr) * 24.0 - collector2.hei * 0.5 + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                 p.rotation = Math.random() * 6.28;
             } else {

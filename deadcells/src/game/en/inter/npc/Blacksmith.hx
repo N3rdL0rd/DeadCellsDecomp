@@ -95,7 +95,6 @@ class Blacksmith extends en.inter.Npc {
         var levelMap: LevelMap;
         var cx2: Int;
         var cy2: Int;
-        var tr0_var361_2: Bool;
         var n: Int;
         var n2: Int;
         var n3: Int;
@@ -215,7 +214,6 @@ class Blacksmith extends en.inter.Npc {
         var levelMap18: LevelMap;
         var cx4: Int;
         var cy3: Int;
-        var tr1_var361_2: Bool;
         var n66: Int;
         var n67: Int;
         var n68: Int;
@@ -323,6 +321,7 @@ class Blacksmith extends en.inter.Npc {
         var flag36: Bool;
         var n127: Int;
         super.fixedUpdate();
+        var tr0_var361_2: Bool;
         if (!this.cd.has("talked") && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
             var levelMap: level.LevelMap;
@@ -418,7 +417,8 @@ class Blacksmith extends en.inter.Npc {
                             tr0_var40 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            tr0_var40 = fastSpot != null
+                                && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                         }
                     } else {
                         tr0_var40 = true;
@@ -471,7 +471,8 @@ class Blacksmith extends en.inter.Npc {
                                 tr0_var45 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                tr0_var45 = fastSpot2 != null
+                                    && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                             }
                         } else {
                             tr0_var45 = true;
@@ -558,7 +559,8 @@ class Blacksmith extends en.inter.Npc {
                                         tr0_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        tr0_var60 = fastSpot3 != null
+                                            && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -622,7 +624,8 @@ class Blacksmith extends en.inter.Npc {
                                         tr0_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        tr0_var581 = fastSpot4 != null
+                                            && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -757,6 +760,7 @@ class Blacksmith extends en.inter.Npc {
         } else {
             flag39 = false;
         }
+        var tr1_var361_2: Bool;
         if (flag39) {
             var gameHero5: en.Hero = this._level.game.hero;
             var levelMap: level.LevelMap;
@@ -852,7 +856,8 @@ class Blacksmith extends en.inter.Npc {
                             tr1_var40 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                            tr1_var40 = fastSpot != null
+                                && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                         }
                     } else {
                         tr1_var40 = true;
@@ -905,7 +910,8 @@ class Blacksmith extends en.inter.Npc {
                                 tr1_var45 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                tr1_var45 = fastSpot2 != null
+                                    && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                             }
                         } else {
                             tr1_var45 = true;
@@ -992,7 +998,8 @@ class Blacksmith extends en.inter.Npc {
                                         tr1_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                        tr1_var60 = fastSpot3 != null
+                                            && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                     }
                                 } else {
                                     tr1_var60 = true;
@@ -1056,7 +1063,8 @@ class Blacksmith extends en.inter.Npc {
                                         tr1_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                        tr1_var581 = fastSpot4 != null
+                                            && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                     }
                                 } else {
                                     tr1_var581 = true;

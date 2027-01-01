@@ -84,8 +84,7 @@ class DualBow extends tool.weap.BaseBow {
                                 } else {
                                     dmgFactor = 0.9 + dmgRng.rand() * 0.20000000000000007;
                                 }
-                                var dmgVal: Float;
-                                dmgVal = dmgBase * dmgFactor;
+                                var dmgVal: Float = dmgBase * dmgFactor;
                                 dmgPower2 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
                             }
                         } else {
@@ -93,13 +92,11 @@ class DualBow extends tool.weap.BaseBow {
                                 dmgPower2 = (dmgArr[0] + dmgArr[1]) * 0.5;
                             } else {
                                 if (dmgRng == null) {
-                                    var dmgLo: Float;
-                                    dmgLo = dmgArr[0];
+                                    var dmgLo: Float = dmgArr[0];
                                     var dmgHi: Float = dmgArr[1];
                                     dmgPower2 = dmgLo + Math.random() * (dmgHi - dmgLo);
                                 } else {
-                                    var dmgLow: Float;
-                                    dmgLow = dmgArr[0];
+                                    var dmgLow: Float = dmgArr[0];
                                     dmgPower2 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
                                 }
                             }
@@ -203,15 +200,12 @@ class DualBow extends tool.weap.BaseBow {
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
-                var currentGroup2: LibGroup;
-                currentGroup2 = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
+                var currentGroup2: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                 bSpr.group = currentGroup2;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
-                var currentGroup3: LibGroup;
-                currentGroup3 = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                var frame: FrameData;
-                frame = (currentGroup3 == null ? null : currentGroup3.frames[n2]);
+                var currentGroup3: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[n2]);
                 bSpr.frameData = frame;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}($n2)';

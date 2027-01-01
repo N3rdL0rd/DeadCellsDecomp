@@ -93,8 +93,7 @@ class FireWall extends Entity {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = area.relativeTo;
+                            var relativeTo2: Entity = area.relativeTo;
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -103,8 +102,7 @@ class FireWall extends Entity {
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = area.relativeTo;
+                                var relativeTo3: Entity = area.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -118,12 +116,10 @@ class FireWall extends Entity {
                                 value3 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = area.relativeTo;
+                                    var relativeTo4: Entity = area.relativeTo;
                                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = area.relativeTo;
+                                    var relativeTo5: Entity = area.relativeTo;
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                 }
                             }
@@ -137,12 +133,10 @@ class FireWall extends Entity {
                                 value4 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = area.relativeTo;
+                                    var relativeTo6: Entity = area.relativeTo;
                                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = area.relativeTo;
+                                    var relativeTo7: Entity = area.relativeTo;
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                 }
                             }
@@ -155,8 +149,7 @@ class FireWall extends Entity {
                         if (area.relativeTo == null) {
                             value5 = area.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = area.relativeTo;
+                            var relativeTo8: Entity = area.relativeTo;
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -165,8 +158,7 @@ class FireWall extends Entity {
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = area.relativeTo;
+                                var relativeTo9: Entity = area.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag4 = value6 < (o.cx + o.xr) * 24.0 + o.radius + area.widPx * 0.5;
@@ -180,12 +172,10 @@ class FireWall extends Entity {
                                 value7 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = area.relativeTo;
+                                    var relativeTo10: Entity = area.relativeTo;
                                     value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = area.relativeTo;
+                                    var relativeTo11: Entity = area.relativeTo;
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                 }
                             }
@@ -199,12 +189,10 @@ class FireWall extends Entity {
                                 value8 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = area.relativeTo;
+                                    var relativeTo12: Entity = area.relativeTo;
                                     value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = area.relativeTo;
+                                    var relativeTo13: Entity = area.relativeTo;
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                 }
                             }
@@ -219,8 +207,7 @@ class FireWall extends Entity {
                         if (area.relativeTo == null) {
                             value9 = area.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = area.relativeTo;
+                            var relativeTo14: Entity = area.relativeTo;
                             value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
@@ -228,27 +215,22 @@ class FireWall extends Entity {
                             value10 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = area.relativeTo;
+                                var relativeTo15: Entity = area.relativeTo;
                                 value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = area.relativeTo;
+                                var relativeTo16: Entity = area.relativeTo;
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var oX: Float;
-                        oX = (o.cx + o.xr) * 24.0;
-                        var oCenterY: Float;
-                        oCenterY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        var oX: Float = (o.cx + o.xr) * 24.0;
+                        var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
                         flag = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
                             value13 = area.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = area.relativeTo;
+                            var relativeTo17: Entity = area.relativeTo;
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
@@ -257,8 +239,7 @@ class FireWall extends Entity {
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = area.relativeTo;
+                                var relativeTo18: Entity = area.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag6 = (o.cx + o.xr) * 24.0 < value14 + area.widPx * 0.5 + o.radius * 0.75;
@@ -272,12 +253,10 @@ class FireWall extends Entity {
                                 value15 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = area.relativeTo;
+                                    var relativeTo19: Entity = area.relativeTo;
                                     value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = area.relativeTo;
+                                    var relativeTo20: Entity = area.relativeTo;
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                 }
                             }
@@ -291,12 +270,10 @@ class FireWall extends Entity {
                                 value16 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = area.relativeTo;
+                                    var relativeTo21: Entity = area.relativeTo;
                                     value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = area.relativeTo;
+                                    var relativeTo22: Entity = area.relativeTo;
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                 }
                             }

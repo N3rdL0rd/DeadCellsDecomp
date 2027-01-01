@@ -175,7 +175,6 @@ class CustomItemChooser extends Process {
             var kind2: tool.InventItemKind;
             var lSkill: String;
             var lSkill4: String;
-            var flag: Bool;
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
@@ -190,21 +189,18 @@ class CustomItemChooser extends Process {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
             var itemData4: Data.Item;
-            var flag2: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
             var itemData5: Data.Item;
-            var flag3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon3: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
             var lSkill3: Data.Item;
-            var flag4: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
             var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -261,6 +257,7 @@ class CustomItemChooser extends Process {
             var value20: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
             var label6: String;
             var fn6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                 if (ii2._itemData == null) {
@@ -450,6 +447,7 @@ class CustomItemChooser extends Process {
                         }
                     } else {
                         var curSkillSelectedIi = this.curSkillSelected.ii;
+                        var flag2: Bool;
                         if (curSkillSelectedIi != null) {
                             if (curSkillSelectedIi._itemData == null) {
                                 dataItem4 = Data.item;
@@ -511,6 +509,7 @@ class CustomItemChooser extends Process {
                             if (this.curSkillSelected == this.rSkill) {
                                 this.cg.cgData.forcedRightSkill = null;
                             }
+                            var flag3: Bool;
                             if (curSkillSelectedIi2 != null) {
                                 if (curSkillSelectedIi2._itemData == null) {
                                     dataItem5 = Data.item;
@@ -552,11 +551,7 @@ class CustomItemChooser extends Process {
                             }
                             if (flag3) {
                                 var arg0CurSkillSelected2 = this.curSkillSelected;
-                                if (arg0CurSkillSelected2 == this.lWeapon) {
-                                    rWeapon3 = this.rWeapon;
-                                } else {
-                                    rWeapon3 = this.lWeapon;
-                                }
+                                rWeapon3 = arg0CurSkillSelected2 == this.lWeapon ? this.rWeapon : this.lWeapon;
                                 this.curSkillSelected = rWeapon3;
                                 var curSkillSelectedIi3 = this.curSkillSelected.ii;
                                 this.curSkillSelected.useItem(null);
@@ -572,6 +567,7 @@ class CustomItemChooser extends Process {
                                 if (this.curSkillSelected == this.rSkill) {
                                     this.cg.cgData.forcedRightSkill = null;
                                 }
+                                var flag4: Bool;
                                 if (curSkillSelectedIi3 != null) {
                                     if (curSkillSelectedIi3._itemData == null) {
                                         dataItem6 = Data.item;
@@ -613,11 +609,7 @@ class CustomItemChooser extends Process {
                                 }
                                 if (flag4) {
                                     var arg0CurSkillSelected3 = this.curSkillSelected;
-                                    if (arg0CurSkillSelected3 == this.lWeapon) {
-                                        rWeapon5 = this.rWeapon;
-                                    } else {
-                                        rWeapon5 = this.lWeapon;
-                                    }
+                                    rWeapon5 = arg0CurSkillSelected3 == this.lWeapon ? this.rWeapon : this.lWeapon;
                                     this.curSkillSelected = rWeapon5;
                                     this.onReset();
                                     this.curSkillSelected = arg0CurSkillSelected3;
@@ -1019,7 +1011,6 @@ class CustomItemChooser extends Process {
             var kind2: tool.InventItemKind;
             var lSkill: String;
             var lSkill4: String;
-            var flag: Bool;
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
@@ -1034,21 +1025,18 @@ class CustomItemChooser extends Process {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
             var itemData4: Data.Item;
-            var flag2: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
             var itemData5: Data.Item;
-            var flag3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon3: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
             var lSkill3: Data.Item;
-            var flag4: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
             var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -1105,6 +1093,7 @@ class CustomItemChooser extends Process {
             var value20: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
             var label6: String;
             var fn6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                 if (ii2._itemData == null) {
@@ -1294,6 +1283,7 @@ class CustomItemChooser extends Process {
                         }
                     } else {
                         var curSkillSelectedIi = this.curSkillSelected.ii;
+                        var flag2: Bool;
                         if (curSkillSelectedIi != null) {
                             if (curSkillSelectedIi._itemData == null) {
                                 dataItem4 = Data.item;
@@ -1355,6 +1345,7 @@ class CustomItemChooser extends Process {
                             if (this.curSkillSelected == this.rSkill) {
                                 this.cg.cgData.forcedRightSkill = null;
                             }
+                            var flag3: Bool;
                             if (curSkillSelectedIi2 != null) {
                                 if (curSkillSelectedIi2._itemData == null) {
                                     dataItem5 = Data.item;
@@ -1396,11 +1387,7 @@ class CustomItemChooser extends Process {
                             }
                             if (flag3) {
                                 var arg0CurSkillSelected2 = this.curSkillSelected;
-                                if (arg0CurSkillSelected2 == this.lWeapon) {
-                                    rWeapon3 = this.rWeapon;
-                                } else {
-                                    rWeapon3 = this.lWeapon;
-                                }
+                                rWeapon3 = arg0CurSkillSelected2 == this.lWeapon ? this.rWeapon : this.lWeapon;
                                 this.curSkillSelected = rWeapon3;
                                 var curSkillSelectedIi3 = this.curSkillSelected.ii;
                                 this.curSkillSelected.useItem(null);
@@ -1416,6 +1403,7 @@ class CustomItemChooser extends Process {
                                 if (this.curSkillSelected == this.rSkill) {
                                     this.cg.cgData.forcedRightSkill = null;
                                 }
+                                var flag4: Bool;
                                 if (curSkillSelectedIi3 != null) {
                                     if (curSkillSelectedIi3._itemData == null) {
                                         dataItem6 = Data.item;
@@ -1457,11 +1445,7 @@ class CustomItemChooser extends Process {
                                 }
                                 if (flag4) {
                                     var arg0CurSkillSelected3 = this.curSkillSelected;
-                                    if (arg0CurSkillSelected3 == this.lWeapon) {
-                                        rWeapon5 = this.rWeapon;
-                                    } else {
-                                        rWeapon5 = this.lWeapon;
-                                    }
+                                    rWeapon5 = arg0CurSkillSelected3 == this.lWeapon ? this.rWeapon : this.lWeapon;
                                     this.curSkillSelected = rWeapon5;
                                     this.onReset();
                                     this.curSkillSelected = arg0CurSkillSelected3;
@@ -1864,7 +1848,6 @@ class CustomItemChooser extends Process {
             var kind2: tool.InventItemKind;
             var lSkill: String;
             var lSkill4: String;
-            var flag: Bool;
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
@@ -1879,21 +1862,18 @@ class CustomItemChooser extends Process {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
             var itemData10: Data.Item;
-            var flag5: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
             var itemData11: Data.Item;
-            var rWeapon3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon7: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
             var itemData12: Data.Item;
-            var rWeapon5: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
             var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -1950,6 +1930,7 @@ class CustomItemChooser extends Process {
             var value38: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
             var label6: String;
             var fn11: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                 if (ii2._itemData == null) {
@@ -2139,6 +2120,7 @@ class CustomItemChooser extends Process {
                         }
                     } else {
                         var curSkillSelectedIi = this.curSkillSelected.ii;
+                        var flag5: Bool;
                         if (curSkillSelectedIi != null) {
                             if (curSkillSelectedIi._itemData == null) {
                                 dataItem4 = Data.item;
@@ -2200,6 +2182,7 @@ class CustomItemChooser extends Process {
                             if (this.curSkillSelected == this.rSkill) {
                                 this.cg.cgData.forcedRightSkill = null;
                             }
+                            var rWeapon3: Bool;
                             if (curSkillSelectedIi2 != null) {
                                 if (curSkillSelectedIi2._itemData == null) {
                                     dataItem5 = Data.item;
@@ -2261,6 +2244,7 @@ class CustomItemChooser extends Process {
                                 if (this.curSkillSelected == this.rSkill) {
                                     this.cg.cgData.forcedRightSkill = null;
                                 }
+                                var rWeapon5: Bool;
                                 if (curSkillSelectedIi3 != null) {
                                     if (curSkillSelectedIi3._itemData == null) {
                                         dataItem6 = Data.item;
@@ -2709,7 +2693,6 @@ class CustomItemChooser extends Process {
             var kind2: tool.InventItemKind;
             var lSkill: String;
             var lSkill4: String;
-            var flag: Bool;
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
@@ -2724,21 +2707,18 @@ class CustomItemChooser extends Process {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
             var itemData10: Data.Item;
-            var flag5: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
             var itemData11: Data.Item;
-            var rWeapon3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon7: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
             var itemData12: Data.Item;
-            var rWeapon5: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
             var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -2795,6 +2775,7 @@ class CustomItemChooser extends Process {
             var value38: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
             var label6: String;
             var fn11: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                 if (ii2._itemData == null) {
@@ -2984,6 +2965,7 @@ class CustomItemChooser extends Process {
                         }
                     } else {
                         var curSkillSelectedIi = this.curSkillSelected.ii;
+                        var flag5: Bool;
                         if (curSkillSelectedIi != null) {
                             if (curSkillSelectedIi._itemData == null) {
                                 dataItem4 = Data.item;
@@ -3045,6 +3027,7 @@ class CustomItemChooser extends Process {
                             if (this.curSkillSelected == this.rSkill) {
                                 this.cg.cgData.forcedRightSkill = null;
                             }
+                            var rWeapon3: Bool;
                             if (curSkillSelectedIi2 != null) {
                                 if (curSkillSelectedIi2._itemData == null) {
                                     dataItem5 = Data.item;
@@ -3106,6 +3089,7 @@ class CustomItemChooser extends Process {
                                 if (this.curSkillSelected == this.rSkill) {
                                     this.cg.cgData.forcedRightSkill = null;
                                 }
+                                var rWeapon5: Bool;
                                 if (curSkillSelectedIi3 != null) {
                                     if (curSkillSelectedIi3._itemData == null) {
                                         dataItem6 = Data.item;
@@ -3524,8 +3508,7 @@ class CustomItemChooser extends Process {
         var ctlRead: Array<Data.Item> = Data.item.all;
         var all: Array<Data.Item> = ctlRead.copy();
         var fn: ((Data.Item, Data.Item) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a.id.toString()) && !this.cg.user.itemMeta.hasUnlockedItem(b.id.toString()) ? -1 : 1);
-        var fn2: ((Dynamic, Dynamic) -> Int);
-        fn2 = fn;
+        var fn2: ((Dynamic, Dynamic) -> Int) = fn;
         all.sort(fn2);
         for (s in all) {
             if (s.group.toInt() == this.curGroup && s.droppable && !tool.DLC.itemIsPressHidden(s.id.toString())) {
@@ -4447,7 +4430,6 @@ class CustomItemChooser extends Process {
     }
 
     public function onReset(): Void {
-        var flag: Bool;
         var rWeapon: Skill;
         var ii: tool.InventItem = this.curSkillSelected.ii;
         this.curSkillSelected.useItem(null);
@@ -4463,6 +4445,7 @@ class CustomItemChooser extends Process {
         if (this.curSkillSelected == this.rSkill) {
             this.cg.cgData.forcedRightSkill = null;
         }
+        var flag: Bool;
         if (ii != null) {
             var itemData: Data.Item = (ii.getItemData());
             flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (ii.hasTag("DualWeaponBase") || ii.hasTag("DualWeaponOffhand"));
@@ -4536,12 +4519,9 @@ class CustomItemChooser extends Process {
         selectionSG2.scaleY = pixelScale3;
         for (i in this.items) {
             i.f.reflow();
-            var iF: h2d.Flow;
-            iF = i.f;
-            var x: Float;
-            x = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
-            var y: Float;
-            y = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
+            var iF: h2d.Flow = i.f;
+            var x: Float = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
+            var y: Float = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
             iF.x = x;
             iF.y = y;
         }
@@ -5408,13 +5388,7 @@ class CustomItemChooser extends Process {
         } else {
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir5: Bool = controller12.isPressedDir(13);
-            var isPressedDir6: Bool;
-            if (!isPressedDir5) {
-                var controller13: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir6 = controller13.isPressedDir(11);
-            } else {
-                isPressedDir6 = true;
-            }
+            var isPressedDir6: Bool = isPressedDir5 || this.controller.isPressedDir(11);
             if (isPressedDir6) {
                 this.selectSkill();
             }
@@ -6263,8 +6237,6 @@ class CustomItemChooser extends Process {
     }
 
     public override function postUpdate(): Void {
-        var flag: Bool;
-        var flag2: Bool;
         var otherWeaponSkill: Skill;
         var alpha: Float;
         super.postUpdate();
@@ -6282,6 +6254,7 @@ class CustomItemChooser extends Process {
             curSkillArrow.y = y;
         }
         var dualSkillArrow3: HSprite = this.dualSkillArrow;
+        var flag: Bool;
         if (this.curSkillSelected != null) {
             var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
             var itemData: Data.Item = (ii2.getItemData());
@@ -6290,6 +6263,7 @@ class CustomItemChooser extends Process {
             flag = false;
         }
         dualSkillArrow3.set_visible(flag);
+        var flag2: Bool;
         if (this.curSkillSelected != null) {
             var ii3: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
             var itemData2: Data.Item = (ii3.getItemData());

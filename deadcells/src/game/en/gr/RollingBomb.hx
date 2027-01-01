@@ -64,11 +64,10 @@ class RollingBomb extends en.Grenade {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         var target: Float = (flag ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
     });
@@ -125,8 +124,7 @@ class RollingBomb extends en.Grenade {
             cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
-                var inf2: Data.Affix;
-                inf2 = Data.affix.byId.get("OilDeploy");
+                var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
@@ -135,8 +133,7 @@ class RollingBomb extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf2: Data.Affix;
-                inf2 = Data.affix.byId.get("PoisonDeploy");
+                var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
@@ -148,17 +145,12 @@ class RollingBomb extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
-                var mobData: Data.Mob;
-                mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Data.Affix;
-                affixData = Data.affix.byId.get("MiracleOfLife");
-                var propsPower: Dynamic;
-                propsPower = affixData.props.power;
+                var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
+                var propsPower: Dynamic = affixData.props.power;
                 var propsPower2: Float;
-                var rand: libs.Rand;
-                rand = null;
-                var flag: Bool;
-                flag = false;
+                var rand: libs.Rand = null;
+                var flag: Bool = false;
                 if (propsPower == null) {
                     propsPower2 = 0.0;
                 } else {
@@ -170,8 +162,7 @@ class RollingBomb extends en.Grenade {
                         case TBool:
                             propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsPower3: Array<Float>;
-                            propsPower3 = propsPower;
+                            var propsPower3: Array<Float> = propsPower;
                             if (propsPower3.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     propsPower2 = propsPower3[0];
@@ -210,12 +201,10 @@ class RollingBomb extends en.Grenade {
                             propsPower2 = 0.0;
                     }
                 }
-                var n: Int;
-                n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
+                var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var i: Int;
-                i = 0;
+                var i: Int = 0;
                 var rtBound:Int = n;
                 while (i < rtBound) {
                     i++;
@@ -365,13 +354,11 @@ class RollingBomb extends en.Grenade {
         if (!this.isOnScreen) {
             this.isAlwaysUpdated = true;
             if (this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
                 this.onTrigger();
                 if (super.hasReceivedAffix("OilDeploy")) {
-                    var inf2: Data.Affix;
-                    inf2 = Data.affix.byId.get("OilDeploy");
+                    var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                     Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
@@ -380,8 +367,7 @@ class RollingBomb extends en.Grenade {
     });
                 }
                 if (super.hasReceivedAffix("PoisonDeploy")) {
-                    var inf2: Data.Affix;
-                    inf2 = Data.affix.byId.get("PoisonDeploy");
+                    var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                     Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
@@ -393,17 +379,12 @@ class RollingBomb extends en.Grenade {
     });
                 }
                 if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
-                    var mobData: Data.Mob;
-                    mobData = Data.mob.byId.get("S_HeroChicken");
-                    var affixData: Data.Affix;
-                    affixData = Data.affix.byId.get("MiracleOfLife");
-                    var propsPower: Dynamic;
-                    propsPower = affixData.props.power;
+                    var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
+                    var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
+                    var propsPower: Dynamic = affixData.props.power;
                     var propsPower2: Float;
-                    var rand: libs.Rand;
-                    rand = null;
-                    var flag: Bool;
-                    flag = false;
+                    var rand: libs.Rand = null;
+                    var flag: Bool = false;
                     if (propsPower == null) {
                         propsPower2 = 0.0;
                     } else {
@@ -415,8 +396,7 @@ class RollingBomb extends en.Grenade {
                             case TBool:
                                 propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsPower3: Array<Float>;
-                                propsPower3 = propsPower;
+                                var propsPower3: Array<Float> = propsPower;
                                 if (propsPower3.length == 1) {
                                     if (flag || Cdb.NO_RANDOM) {
                                         propsPower2 = propsPower3[0];
@@ -455,12 +435,10 @@ class RollingBomb extends en.Grenade {
                                 propsPower2 = 0.0;
                         }
                     }
-                    var n: Int;
-                    n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
+                    var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero: en.Hero;
                     hero = pr.Game.ME.hero;
-                    var i: Int;
-                    i = 0;
+                    var i: Int = 0;
                     var rtBound:Int = n;
                     while (i < rtBound) {
                         i++;

@@ -53,10 +53,8 @@ class BossCell extends Pkg_libs_Process {
         for (i in 0...this.backSmoke.length) {
             e = Assets.fx.h_get("fxBlurrySmoke", 0, 0.5, 0.5, this.root);
             this.backSmoke[i] = e;
-            var eColor: h3d.Vector;
-            eColor = e.color;
-            var value: Null<Float>;
-            value = 1.0;
+            var eColor: h3d.Vector = e.color;
+            var value: Null<Float> = 1.0;
             if (value == null) {
                 value = 1.0;
             }
@@ -68,10 +66,8 @@ class BossCell extends Pkg_libs_Process {
         for (i in 0...this.cores.length) {
             e = Assets.gameElements.h_get("nucleus", 0, 0.5, 0.5, this.root);
             this.cores[i] = e;
-            var eColor2: h3d.Vector;
-            eColor2 = e.color;
-            var value2: Null<Float>;
-            value2 = 1.0;
+            var eColor2: h3d.Vector = e.color;
+            var value2: Null<Float> = 1.0;
             if (value2 == null) {
                 value2 = 1.0;
             }
@@ -215,8 +211,7 @@ class BossCell extends Pkg_libs_Process {
             e = this.backSmoke[i];
             e.x = x;
             e.y = y;
-            var scaleX3: Float;
-            scaleX3 = (this.inTube ? 0.7 : 0.85) + 0.1 * Math.cos(this.id + this.ftime * 0.02);
+            var scaleX3: Float = (this.inTube ? 0.7 : 0.85) + 0.1 * Math.cos(this.id + this.ftime * 0.02);
             e.scaleX = scaleX3;
             e.scaleY = scaleX3;
             e.rotation += 0.001 + 0.003 * i;
@@ -224,14 +219,11 @@ class BossCell extends Pkg_libs_Process {
         }
         for (i in 0...this.cores.length) {
             e = this.cores[i];
-            var cosVal: Float;
-            cosVal = Math.cos(i * 2 + this.ftime * 0.03);
+            var cosVal: Float = Math.cos(i * 2 + this.ftime * 0.03);
             e.x = x + cosVal;
-            var sinVal: Float;
-            sinVal = Math.sin(i * 2 + this.ftime * 0.03);
+            var sinVal: Float = Math.sin(i * 2 + this.ftime * 0.03);
             e.y = y + sinVal;
-            var cosVal2: Float;
-            cosVal2 = Math.cos(this.id + i + this.ftime * 0.1);
+            var cosVal2: Float = Math.cos(this.id + i + this.ftime * 0.1);
             e.scaleX = 1.0 + 0.1 * cosVal2;
             e.scaleY = 0.4 / e.scaleX;
         }

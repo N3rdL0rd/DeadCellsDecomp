@@ -339,8 +339,7 @@ class WreckingBall extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             if (super.get_cycle() == 2 && e.life > 0 && !e.destroyed) {
-                var eCd: tool.Cooldown;
-                eCd = e.cd;
+                var eCd: tool.Cooldown = e.cd;
                 eCd.setF("hitByWreckingBallDirectStrike", 0.5 * e.cd.baseFps, false);
             }
             var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
@@ -350,15 +349,12 @@ class WreckingBall extends tool.Weapon {
         } else {
             if (atk.hitResult == HitResult.Block) {
                 if (e.affects[28].length <= 0) {
-                    var props3: Data.Weapon_strikeChain_props;
-                    props3 = super.get_curSkillInf().props;
+                    var props3: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
                     if (props3.bump != null) {
-                        var propsBump: Null<Float>;
-                        propsBump = super.get_curSkillInf().props.bump;
+                        var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
                         var owner: en.Hero;
                         owner = this.owner;
-                        var propsBump2: Float;
-                        propsBump2 = cast(propsBump, Float);
+                        var propsBump2: Float = cast(propsBump, Float);
                         var dir: Int = (e == null ? owner.dir : ((e.cx + e.xr) * 24.0 < (owner.cx + owner.xr) * 24.0 ? -1 : 1));
                         e.bump(propsBump2 * dir * 0.5, 0.0, null);
                     }
@@ -400,10 +396,8 @@ class WreckingBall extends tool.Weapon {
             var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                var cx2: Int;
-                cx2 = owner3.cx;
-                var belowOwnerCy: Int;
-                belowOwnerCy = owner3.cy + 1;
+                var cx2: Int = owner3.cx;
+                var belowOwnerCy: Int = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -430,8 +424,7 @@ class WreckingBall extends tool.Weapon {
         if (flag) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
-                var owner4: en.Hero;
-                owner4 = this.owner;
+                var owner4: en.Hero = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner4.cy + owner4.yr) * 24.0, null, 0.9);
             }
             this.owner.cancelVelocities();

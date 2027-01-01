@@ -59,18 +59,10 @@ class ImpAltar extends en.Interactive {
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var noColl: Bool;
-            if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                noColl = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
-            } else {
-                noColl = false;
-            }
+            var noColl: Bool = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))
+                && !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             var hasColl: Bool;
-            if (noColl) {
-                hasColl = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
-            } else {
-                hasColl = false;
-            }
+            hasColl = noColl && ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
             return hasColl;
         });
         dh.score(function(element2) {

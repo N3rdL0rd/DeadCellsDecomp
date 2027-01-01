@@ -20,10 +20,8 @@ class SynergyUIHandler {
         for (i in inventoryItems) {
             var flag: Bool;
             if (i.canHaveSynergy()) {
-                var n: Int;
-                n = -1;
-                var n2: Int;
-                n2 = -1;
+                var n: Int = -1;
+                var n2: Int = -1;
                 for (excludedItem in ui.SynergyUIHandler.excludedItems) {
                     n2++;
                     if (excludedItem == i) {

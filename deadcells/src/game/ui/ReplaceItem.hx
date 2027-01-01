@@ -72,11 +72,9 @@ class ReplaceItem extends Process {
         }
         this.line.alpha = cast(v02, Float);
         var itemData: Data.Item = (item.getItemData());
-        if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
-            equippedWeaponOn = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
-        } else {
-            equippedWeaponOn = pr.Game.ME.hero.inventory.getActiveOn(1);
-        }
+        equippedWeaponOn = itemData.group == Data.Item_group.Melee
+            || itemData.group == Data.Item_group.Ranged
+            || itemData.group == Data.Item_group.Shield ? pr.Game.ME.hero.inventory.getEquippedWeaponOn(0) : pr.Game.ME.hero.inventory.getActiveOn(1);
         this.iiLeft = equippedWeaponOn;
         var itemData2: Data.Item = (item.getItemData());
         if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
@@ -138,15 +136,12 @@ class ReplaceItem extends Process {
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
-        var equippedWeaponOn: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
+        var equippedWeaponOn: Bool;
         if (!((arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height))) {
             var arg0RiDesc: NewItemDesc = this.riDesc;
-            if (arg0RiDesc.scrollableMask == null) {
-                equippedWeaponOn = false;
-            } else {
-                equippedWeaponOn = arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
-            }
+            equippedWeaponOn = arg0RiDesc.scrollableMask != null
+                && arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
         } else {
             equippedWeaponOn = true;
         }
@@ -305,8 +300,7 @@ class ReplaceItem extends Process {
         } else {
             var tw1 = this.tw;
             var to1: Float = this.curDesc.x;
-            var key: String;
-            key = "ts_speedCursor";
+            var key: String = "ts_speedCursor";
             var v1: Null<Float> = Data.gui.byId.get(key).v0;
             if (v1 == null) {
                 throw "Castle - GUI : there is no float value for " + key;
@@ -645,13 +639,7 @@ class ReplaceItem extends Process {
         if (!this.cd.has("lock") && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller7.isDown(27);
-            var isDown2: Bool;
-            if (!isDown) {
-                var controller2: tool.Controller.ControllerAccess = this.controller;
-                isDown2 = controller2.isDown(12);
-            } else {
-                isDown2 = true;
-            }
+            var isDown2: Bool = isDown || this.controller.isDown(12);
             var flag4: Bool;
             if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
@@ -712,13 +700,7 @@ class ReplaceItem extends Process {
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDown3: Bool = controller9.isDown(26);
-            var isDown4: Bool;
-            if (!isDown3) {
-                var controller3: tool.Controller.ControllerAccess = this.controller;
-                isDown4 = controller3.isDown(10);
-            } else {
-                isDown4 = true;
-            }
+            var isDown4: Bool = isDown3 || this.controller.isDown(10);
             var flag5: Bool;
             if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
@@ -779,13 +761,7 @@ class ReplaceItem extends Process {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir: Bool = controller11.isPressedDir(11);
-            var isPressedDir2: Bool;
-            if (!isPressedDir) {
-                var controller4: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = controller4.isPressedDir(13);
-            } else {
-                isPressedDir2 = true;
-            }
+            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
             if (isPressedDir2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
@@ -796,13 +772,7 @@ class ReplaceItem extends Process {
                     if (this.curDesc == this.liDesc && this.controller.isPressedDir(13)) {
                         this.select(this.riDesc, false);
                     } else {
-                        var isPressedDir3: Bool;
-                        if (this.curDesc == this.riDesc) {
-                            var controller14: tool.Controller.ControllerAccess = this.controller;
-                            isPressedDir3 = controller14.isPressedDir(11);
-                        } else {
-                            isPressedDir3 = false;
-                        }
+                        var isPressedDir3: Bool = this.curDesc == this.riDesc && this.controller.isPressedDir(11);
                         if (isPressedDir3) {
                             this.select(this.liDesc, false);
                         }
@@ -894,12 +864,8 @@ class ReplaceItem extends Process {
                         }
                         itemData2 = (item4._itemData);
                         var isPressed: Bool;
-                        if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
-                            var controller6: tool.Controller.ControllerAccess = this.controller;
-                            isPressed = controller6.isPressed(21);
-                        } else {
-                            isPressed = false;
-                        }
+                        isPressed = (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield)
+                            && this.controller.isPressed(21);
                         if (isPressed) {
                             if (pr.Game.ME.hero.inventory.canPutInBackpack(this.item)) {
                                 this.showUIonDispose = false;

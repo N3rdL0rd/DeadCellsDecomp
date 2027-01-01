@@ -249,8 +249,7 @@ class KillQueenCinem extends KeyframesCinematic {
             var fxPool: ParticlePool = this.fxPool;
             var busyList_DontKillEarly: HParticleList = fxPool.busyList_DontKillEarly;
             while (!busyList_DontKillEarly.isEmpty()) {
-                var p2: HParticle;
-                p2 = busyList_DontKillEarly.first().p;
+                var p2: HParticle = busyList_DontKillEarly.first().p;
                 if (p2.onKill != null) {
                     p2.onKill();
                 }
@@ -260,8 +259,7 @@ class KillQueenCinem extends KeyframesCinematic {
             }
             var busyList_Killable: HParticleList = fxPool.busyList_Killable;
             while (!busyList_Killable.isEmpty()) {
-                var p3: HParticle;
-                p3 = busyList_Killable.first().p;
+                var p3: HParticle = busyList_Killable.first().p;
                 if (p3.onKill != null) {
                     p3.onKill();
                 }

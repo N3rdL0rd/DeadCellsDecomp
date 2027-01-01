@@ -80,7 +80,6 @@ class AlchemicGun extends tool.weap.BaseBow {
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (x2, y) -> {
-        var clear2: Bool;
         var sightOneWay: Bool = false;
         var sightSpot: Null<Int> = null;
         var entity: Entity = b;
@@ -88,8 +87,8 @@ class AlchemicGun extends tool.weap.BaseBow {
         var cy: Int = b.lastStablePt.cy;
         var this2: Int = x2;
         var n5: Int = y;
-        var sightA: Bool;
         var sightAMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightA: Bool;
         if (sightAMap == null) {
             sightA = true;
         } else {
@@ -114,11 +113,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         sightA = false;
                     } else {
                         var sightAF: SpotFlags = sightAS.fastSpots[sightAI];
-                        if (sightAF != null && (sightABit > 31 ? sightAF.high : sightAF.low) & 1 << sightABit != 0) {
-                            sightA = true;
-                        } else {
-                            sightA = false;
-                        }
+                        sightA = sightAF != null && (sightABit > 31 ? sightAF.high : sightAF.low) & 1 << sightABit != 0;
                     }
                 } else {
                     sightA = false;
@@ -129,8 +124,8 @@ class AlchemicGun extends tool.weap.BaseBow {
         }
         var sightBad: Bool;
         if (sightA) {
-        var sightB: Bool;
         var sightBMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightB: Bool;
         if (sightBMap == null) {
             sightB = true;
         } else {
@@ -155,11 +150,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         sightB = false;
                     } else {
                         var sightBF: SpotFlags = sightBS.fastSpots[sightBI];
-                        if (sightBF != null && (sightBBit > 31 ? sightBF.high : sightBF.low) & 1 << sightBBit != 0) {
-                            sightB = true;
-                        } else {
-                            sightB = false;
-                        }
+                        sightB = sightBF != null && (sightBBit > 31 ? sightBF.high : sightBF.low) & 1 << sightBBit != 0;
                     }
                 } else {
                     sightB = false;
@@ -172,6 +163,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         } else {
             sightBad = true;
         }
+        var clear2: Bool;
         var clear2: Bool;
         if (sightBad) {
             clear2 = false;
@@ -206,8 +198,8 @@ class AlchemicGun extends tool.weap.BaseBow {
             var clear: Bool = true;
             if (steep) {
                 for (i in cx...this2 + 1) {
-        var sightP: Bool;
         var sightPMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightP: Bool;
         if (sightPMap == null) {
             sightP = true;
         } else {
@@ -232,11 +224,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         sightP = false;
                     } else {
                         var sightPF: SpotFlags = sightPS.fastSpots[sightPI];
-                        if (sightPF != null && (sightPBit > 31 ? sightPF.high : sightPF.low) & 1 << sightPBit != 0) {
-                            sightP = true;
-                        } else {
-                            sightP = false;
-                        }
+                        sightP = sightPF != null && (sightPBit > 31 ? sightPF.high : sightPF.low) & 1 << sightPBit != 0;
                     }
                 } else {
                     sightP = false;
@@ -257,8 +245,8 @@ class AlchemicGun extends tool.weap.BaseBow {
                 }
             } else {
                 for (i in cx...this2 + 1) {
-        var sightQ: Bool;
         var sightQMap: LevelMap = (entity._level == null ? null : entity._level.map);
+        var sightQ: Bool;
         if (sightQMap == null) {
             sightQ = true;
         } else {
@@ -283,11 +271,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         sightQ = false;
                     } else {
                         var sightQF: SpotFlags = sightQS.fastSpots[sightQI];
-                        if (sightQF != null && (sightQBit > 31 ? sightQF.high : sightQF.low) & 1 << sightQBit != 0) {
-                            sightQ = true;
-                        } else {
-                            sightQ = false;
-                        }
+                        sightQ = sightQF != null && (sightQBit > 31 ? sightQF.high : sightQF.low) & 1 << sightQBit != 0;
                     }
                 } else {
                     sightQ = false;

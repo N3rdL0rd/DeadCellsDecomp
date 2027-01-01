@@ -12,10 +12,8 @@ class JumpBeheaded extends tool.mainSkills.Jump {
     }
 
     public override function passiveFixedUpdate(): Void {
-        var isDown: Bool;
-        var jumpKeyDown: Bool;
-        var flag: Bool;
         super.passiveFixedUpdate();
+        var jumpKeyDown: Bool;
         if (!this.hero.controlsLocked()) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var rtInputAction: Int = 0;
@@ -24,13 +22,11 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 if (!parent.padIsDown(parent.get_bindings().padA[rtInputAction]) && !parent.padIsDown(parent.get_bindings().padB[rtInputAction]) && !parent.padIsDown(parent.get_bindings().padC[rtInputAction])) {
                     var primary: Int = parent.get_bindings().primary[rtInputAction];
                     var isDown2: Bool = (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
+                    var isDown: Bool;
                     if (!isDown2) {
                         var secondary: Int = parent.get_bindings().secondary[rtInputAction];
-                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isDown = false;
-                        } else {
-                            isDown = hxd.Key.isDown(secondary);
-                        }
+                        isDown = parent.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown = true;
                     }
@@ -54,6 +50,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var hero2: en.Hero = this.hero;
             hero2.dy -= cast(this.skillInfos.props.buff, Float);
         }
+        var flag: Bool;
         if (this.jumpExtra > 0) {
             var hero3: en.Hero = this.hero;
             if (hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null) {

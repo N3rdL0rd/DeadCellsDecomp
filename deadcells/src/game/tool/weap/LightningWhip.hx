@@ -55,23 +55,18 @@ class LightningWhip extends tool.Weapon {
             while (true) {
                 var flag: Bool;
                 if (d < cast(range, Float)) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var n: Int;
-                    n = this.owner.cx + this.owner.dir * d;
-                    var shootCy: Int;
-                    shootCy = Std.int(this.get_shootY() / 24.0);
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var n: Int = this.owner.cx + this.owner.dir * d;
+                    var shootCy: Int = Std.int(this.get_shootY() / 24.0);
                     if (n >= 0 && n < levelMap.wid && shootCy >= 0 && shootCy < levelMap.hei ? levelMap.collisions[n + shootCy * levelMap.wid] & 1 != 0 : true) {
-                        var levelMap: LevelMap;
-                        levelMap = this.owner._level.map;
+                        var levelMap: LevelMap = this.owner._level.map;
                         var idx: Int;
                         var spotBit: Int = 30;
                         idx = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * levelMap.wid;
                         if (idx >= levelMap.fastSpots.length) {
                             flag = false;
                         } else {
-                            var fastSpot: SpotFlags;
-                            fastSpot = levelMap.fastSpots[idx];
+                            var fastSpot: SpotFlags = levelMap.fastSpots[idx];
                             flag = fastSpot != null && ((31 < spotBit ? fastSpot.high : fastSpot.low)) & 1 << spotBit != 0;
                         }
                     } else {
@@ -112,8 +107,7 @@ class LightningWhip extends tool.Weapon {
                 distSq = 99999.0;
             } else {
                 var dx: Float = owner4.cx + owner4.xr - (e.cx + e.xr);
-                var ownerCenterY: Float;
-                ownerCenterY = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var ownerCenterY: Float = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 distSq = dx * dx + ownerCenterY * ownerCenterY;
             }
             dist = Math.sqrt(distSq);
@@ -152,25 +146,20 @@ class LightningWhip extends tool.Weapon {
             while (i < cast(count, Int)) {
                 i++;
                 targets.push(e);
-                var next: Entity;
-                next = this.getNextTarget(targets, cast(this.itemInf.props.range, Float));
+                var next: Entity = this.getNextTarget(targets, cast(this.itemInf.props.range, Float));
                 if (next == null) {
                     break;
                 }
-                var fx4: Fx;
-                fx4 = this.owner._level.fx;
+                var fx4: Fx = this.owner._level.fx;
                 fx4.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, ((next.cy + next.yr) * 24.0) - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
-                var eCellX: Float;
-                eCellX = e.cx + e.xr;
+                var eCellX: Float = e.cx + e.xr;
                 this.checkForQuadTreeElementsOnWay(eCellX * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, (next.cy + next.yr) * 24.0 - next.hei * 0.5);
                 e = next;
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var power: Dynamic;
                 power = super.get_curSkillInf().power;
-                var rand: libs.Rand;
-                rand = null;
-                var flag2: Bool;
-                flag2 = false;
+                var rand: libs.Rand = null;
+                var flag2: Bool = false;
                 var power2: Float;
                 if (power == null) {
                     power2 = 0.0;
@@ -188,8 +177,7 @@ class LightningWhip extends tool.Weapon {
                                     power2 = cast(Std.parseInt("0x" + ((power == null ? null : Std.string(power))).substr(1, 999)), Int);
                                 }
                             } else {
-                                var power3: Array<Float>;
-                                power3 = power;
+                                var power3: Array<Float> = power;
                                 if (power3.length == 1) {
                                     if (flag2 || Cdb.NO_RANDOM) {
                                         power2 = power3[0];
@@ -201,8 +189,7 @@ class LightningWhip extends tool.Weapon {
                                         } else {
                                             value6 = 0.9 + rand.rand() * 0.20000000000000007;
                                         }
-                                        var value7: Float;
-                                        value7 = base * value6;
+                                        var value7: Float = base * value6;
                                         power2 = ((Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7));
                                     }
                                 } else {
@@ -210,14 +197,11 @@ class LightningWhip extends tool.Weapon {
                                         power2 = (power3[0] + power3[1]) * 0.5;
                                     } else {
                                         if (rand == null) {
-                                            var power5: Float;
-                                            power5 = power3[0];
-                                            var power6: Float;
-                                            power6 = power3[1];
+                                            var power5: Float = power3[0];
+                                            var power6: Float = power3[1];
                                             power2 = power5 + Math.random() * (power6 - power5);
                                         } else {
-                                            var power7: Float;
-                                            power7 = power3[0];
+                                            var power7: Float = power3[0];
                                             power2 = power7 + rand.rand() * (power3[1] - power7);
                                         }
                                     }
@@ -244,24 +228,8 @@ class LightningWhip extends tool.Weapon {
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            var hasFlag: Bool;
-            if (null != null) {
-                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             flag = !hasFlag;
         } else {
             flag = true;
@@ -277,8 +245,7 @@ class LightningWhip extends tool.Weapon {
         for (checkCase in casesOnWay) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == checkCase.x && entity.cy == checkCase.y) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var power: Dynamic;
                     power = super.get_curSkillInf().power;
                     var power3: Float;
@@ -308,12 +275,10 @@ class LightningWhip extends tool.Weapon {
                                         power3 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
                                     }
                                 } else {
-                                    var power5: Array<Float>;
-                                    power5 = power;
+                                    var power5: Array<Float> = power;
                                     if (power5.length == 1) {
                                         if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                            var power6: Float;
-                                            power6 = power5[0];
+                                            var power6: Float = power5[0];
                                             var value: Float;
                                             if (rangeRng == null) {
                                                 value = 0.9 + Math.random() * 0.20000000000000007;
@@ -323,8 +288,7 @@ class LightningWhip extends tool.Weapon {
                                                 rangeRng.seed = seed;
                                                 value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
-                                            var value2: Float;
-                                            value2 = power6 * value;
+                                            var value2: Float = power6 * value;
                                             var value3: Float;
                                             if (Type.typeof(power5[0]) == Type.ValueType.TInt) {
                                                 value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
@@ -340,15 +304,12 @@ class LightningWhip extends tool.Weapon {
                                             power3 = (power5[0] + power5[1]) * 0.5;
                                         } else {
                                             if (rangeRng == null) {
-                                                var power7: Float;
-                                                power7 = power5[0];
+                                                var power7: Float = power5[0];
                                                 var rangeUpper: Float = power5[1];
                                                 power3 = power7 + Math.random() * (rangeUpper - power7);
                                             } else {
-                                                var power8: Float;
-                                                power8 = power5[0];
-                                                var seed2: Float;
-                                                seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                var power8: Float = power5[0];
+                                                var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                                 rangeRng.seed = seed2;
                                                 power3 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
                                             }

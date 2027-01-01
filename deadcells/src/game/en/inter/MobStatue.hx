@@ -71,8 +71,7 @@ class MobStatue extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = spr2.pivot;
+                    var pivot2: SpritePivot = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
                     pivot2.usingFactor = true;
@@ -83,16 +82,12 @@ class MobStatue extends Entity {
                 spr2.groupName = "atkA";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = spr2.lib;
-                var groupName2: String;
-                groupName2 = spr2.groupName;
+                var lib3: SpriteLib = spr2.lib;
+                var groupName2: String = spr2.groupName;
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = currentGroup;
-                var lib2: SpriteLib;
-                lib2 = spr2.lib;
-                var groupName3: String;
-                groupName3 = spr2.groupName;
+                var lib2: SpriteLib = spr2.lib;
+                var groupName3: String = spr2.groupName;
                 var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtFrameA]);
                 spr2.frameData = frame;
@@ -143,8 +138,7 @@ class MobStatue extends Entity {
                     spr3.lib.addChild(spr3);
                 }
                 if (spr3.pivot.isUndefined) {
-                    var pivot3: SpritePivot;
-                    pivot3 = spr3.pivot;
+                    var pivot3: SpritePivot = spr3.pivot;
                     pivot3.centerFactorX = spr3.lib.defaultCenterX;
                     pivot3.centerFactorY = spr3.lib.defaultCenterY;
                     pivot3.usingFactor = true;
@@ -155,16 +149,12 @@ class MobStatue extends Entity {
                 spr3.groupName = groupName4;
             }
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
-                var lib5: SpriteLib;
-                lib5 = spr3.lib;
-                var groupName5: String;
-                groupName5 = spr3.groupName;
+                var lib5: SpriteLib = spr3.lib;
+                var groupName5: String = spr3.groupName;
                 var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
                 spr3.group = currentGroup4;
-                var lib6: SpriteLib;
-                lib6 = spr3.lib;
-                var groupName6: String;
-                groupName6 = spr3.groupName;
+                var lib6: SpriteLib = spr3.lib;
+                var groupName6: String = spr3.groupName;
                 var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 var frame2: FrameData = (currentGroup5 == null ? null : currentGroup5.frames[idx]);
                 spr3.frameData = frame2;

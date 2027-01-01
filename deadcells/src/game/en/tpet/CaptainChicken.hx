@@ -555,7 +555,8 @@ class CaptainChicken extends en.TwitchPet {
                                         tr0_var40 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        tr0_var40 = fastSpot != null
+                                            && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -611,7 +612,8 @@ class CaptainChicken extends en.TwitchPet {
                                             tr0_var45 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            tr0_var45 = fastSpot != null
+                                                && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -702,7 +704,8 @@ class CaptainChicken extends en.TwitchPet {
                                                     tr0_var60 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    tr0_var60 = fastSpot != null
+                                                        && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -769,7 +772,8 @@ class CaptainChicken extends en.TwitchPet {
                                                     tr0_var581 = false;
                                                 } else {
                                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                    if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    tr0_var581 = fastSpot != null
+                                                        && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                                 }
                                             } else {
                                                 tr0_var581 = true;

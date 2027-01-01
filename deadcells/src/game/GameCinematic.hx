@@ -257,22 +257,16 @@ class GameCinematic extends Process {
             if (!dh.all[i].out) {
                 var item: Float;
                 item = cast(dh.all[i].item, Float);
-                var cx: Int;
-                cx = Std.int(item / 24.0);
+                var cx: Int = Std.int(item / 24.0);
                 item3 = (item - cx * 24) / 24.0;
                 var hasColl: Bool;
                 if (!(lMap.hasColl(cx, cy))) {
-                    var cx2: Int;
-                    cx2 = (item3 > 0.5 ? cx + 1 : cx - 1);
+                    var cx2: Int = (item3 > 0.5 ? cx + 1 : cx - 1);
                     hasColl = lMap.hasColl(cx2, cy);
                 } else {
                     hasColl = true;
                 }
-                if (!hasColl) {
-                    flag = !(lMap.hasColl(cx, cy + 1));
-                } else {
-                    flag = true;
-                }
+                flag = hasColl || !(lMap.hasColl(cx, cy + 1));
             } else {
                 flag = false;
             }
@@ -464,12 +458,7 @@ class GameCinematic extends Process {
                 if (!this.cd.has("skipBlock")) {
                     var controller6: tool.Controller.ControllerAccess = pr.Game.ME.controller;
                     var isPressed5: Bool = controller6.isPressed(14);
-                    if (!isPressed5) {
-                        var controller7: tool.Controller.ControllerAccess = pr.Game.ME.controller;
-                        isPressed4 = controller7.isPressed(16);
-                    } else {
-                        isPressed4 = true;
-                    }
+                    isPressed4 = isPressed5 || pr.Game.ME.controller.isPressed(16);
                 } else {
                     isPressed4 = false;
                 }

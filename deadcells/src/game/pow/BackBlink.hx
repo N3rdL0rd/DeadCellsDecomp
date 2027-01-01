@@ -15,8 +15,7 @@ class BackBlink extends Power {
         var distance: Float;
         for (e2 in this.owner._level.getEntities(en.Mob)) {
             e = e2;
-            var owner3: Entity;
-            owner3 = this.owner;
+            var owner3: Entity = this.owner;
             var dist: Float;
             if (e == null) {
                 dist = 99999.0;
@@ -25,46 +24,26 @@ class BackBlink extends Power {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var cx4: Int;
-                    cx4 = owner3.cx;
-                    var cx2: Float;
-                    cx2 = owner3.cx;
-                    var xr2: Float;
-                    xr2 = owner3.xr;
-                    var value3: Float;
-                    value3 = cx2 + owner3.xr;
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCx2: Float;
-                    eCx2 = e.cx;
-                    var eXr: Float;
-                    eXr = e.xr;
-                    var value4: Float;
-                    value4 = value3 - (eCx2 + e.xr);
-                    var cy2: Int;
-                    cy2 = owner3.cy;
-                    var cy3: Float;
-                    cy3 = owner3.cy;
-                    var yr2: Float;
-                    yr2 = owner3.yr;
-                    var value5: Float;
-                    value5 = cy3 + owner3.yr;
-                    var hei2: Float;
-                    hei2 = owner3.hei;
-                    var value6: Float;
-                    value6 = value5 - 0.020833333333333332 * owner3.hei;
-                    var eCy: Int;
-                    eCy = e.cy;
-                    var eCy2: Float;
-                    eCy2 = e.cy;
-                    var eYr: Float;
-                    eYr = e.yr;
-                    var value7: Float;
-                    value7 = eCy2 + e.yr;
-                    var eHei: Float;
-                    eHei = e.hei;
-                    var value8: Float;
-                    value8 = value7 - 0.020833333333333332 * e.hei;
+                    var cx4: Int = owner3.cx;
+                    var cx2: Float = owner3.cx;
+                    var xr2: Float = owner3.xr;
+                    var value3: Float = cx2 + owner3.xr;
+                    var eCx: Int = e.cx;
+                    var eCx2: Float = e.cx;
+                    var eXr: Float = e.xr;
+                    var value4: Float = value3 - (eCx2 + e.xr);
+                    var cy2: Int = owner3.cy;
+                    var cy3: Float = owner3.cy;
+                    var yr2: Float = owner3.yr;
+                    var value5: Float = cy3 + owner3.yr;
+                    var hei2: Float = owner3.hei;
+                    var value6: Float = value5 - 0.020833333333333332 * owner3.hei;
+                    var eCy: Int = e.cy;
+                    var eCy2: Float = e.cy;
+                    var eYr: Float = e.yr;
+                    var value7: Float = eCy2 + e.yr;
+                    var eHei: Float = e.hei;
+                    var value8: Float = value7 - 0.020833333333333332 * e.hei;
                     distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                 }
                 dist = Math.sqrt(distSq);
@@ -73,13 +52,10 @@ class BackBlink extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = item4.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind2: tool.InventItemKind = item4.kind;
                     switch (kind2) {
                         case Weapon(id):
                             kindId = id;
@@ -123,22 +99,16 @@ class BackBlink extends Power {
         }
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast all : Array<en.Mob>));
         dh.remove(function(item3) {
-            var owner4: Entity;
-            owner4 = this.owner;
-            var levelMap: LevelMap;
-            levelMap = this.owner._level.map;
-            var cx3: Int;
-            cx3 = item3.cx;
+            var owner4: Entity = this.owner;
+            var levelMap: LevelMap = this.owner._level.map;
+            var cx3: Int = item3.cx;
             var dir: Int;
             dir = item3.dir;
             var radius: Float;
             radius = item3.radius;
-            var n: Int;
-            n = Math.floor(item3.radius / 24.0);
-            var n2: Int;
-            n2 = cx3 - dir * n;
-            var cy4: Int;
-            cy4 = item3.cy;
+            var n: Int = Math.floor(item3.radius / 24.0);
+            var n2: Int = cx3 - dir * n;
+            var cy4: Int = item3.cy;
             var flag: Bool;
             if (n2 >= 0 && n2 < levelMap.wid && cy4 >= 0 && cy4 < levelMap.hei) {
                 var wid: Int;
@@ -148,10 +118,8 @@ class BackBlink extends Power {
                 flag = true;
             }
             if (!flag) {
-                var owner5: Entity;
-                owner5 = this.owner;
+                var owner5: Entity = this.owner;
                 var is2: Bool;
-                var tr0_var361_2: Bool;
                 var levelMap: level.LevelMap;
                 var levelMap2: level.LevelMap;
                 var levelMap3: level.LevelMap;
@@ -187,6 +155,7 @@ class BackBlink extends Power {
                 } else {
                     hasColl = false;
                 }
+                var tr0_var361_2: Bool;
                 if (hasColl) {
                     tr0_var361_2 = owner5.sightCheckCase(item3.cx - 1, item3.cy, (null : Null<Int>)) || owner5.sightCheckCase(item3.cx + 1, item3.cy, (null : Null<Int>));
                 } else {
@@ -245,7 +214,8 @@ class BackBlink extends Power {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -298,7 +268,8 @@ class BackBlink extends Power {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -385,7 +356,8 @@ class BackBlink extends Power {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -449,7 +421,8 @@ class BackBlink extends Power {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -550,15 +523,13 @@ class BackBlink extends Power {
         });
         dh.score(function(element3) {
             distance = element3.getLifeRatio();
-            var value9: Float;
-            value9 = 1.0 - distance;
+            var value9: Float = 1.0 - distance;
             distance = 3.0;
             return value9 * 3.0;
         });
         dh.score(function(element4) return element4.isSideKick() ? -5.0 : 0.0);
         dh.score(function(item13) {
-            var owner8: Entity;
-                owner8 = this.owner;
+            var owner8: Entity = this.owner;
                 var value10: Float;
                 var trDistanceSq: Float;
                 if (item13 == null) {
@@ -567,46 +538,26 @@ class BackBlink extends Power {
                     if (item13 == null) {
                         trDistanceSq = 99999.0;
                     } else {
-                        var cx16: Int;
-                        cx16 = owner8.cx;
-                        var cx17: Float;
-                        cx17 = owner8.cx;
-                        var xr7: Float;
-                        xr7 = owner8.xr;
-                        var value11: Float;
-                        value11 = cx17 + owner8.xr;
-                        var cx18: Int;
-                        cx18 = item13.cx;
-                        var cx19: Float;
-                        cx19 = item13.cx;
-                        var xr8: Float;
-                        xr8 = item13.xr;
-                        var value12: Float;
-                        value12 = value11 - (cx19 + item13.xr);
-                        var cy11: Int;
-                        cy11 = owner8.cy;
-                        var cy12: Float;
-                        cy12 = owner8.cy;
-                        var yr4: Float;
-                        yr4 = owner8.yr;
-                        var value13: Float;
-                        value13 = cy12 + owner8.yr;
-                        var hei5: Float;
-                        hei5 = owner8.hei;
-                        var value14: Float;
-                        value14 = value13 - 0.020833333333333332 * owner8.hei;
-                        var cy13: Int;
-                        cy13 = item13.cy;
-                        var cy14: Float;
-                        cy14 = item13.cy;
-                        var yr5: Float;
-                        yr5 = item13.yr;
-                        var value15: Float;
-                        value15 = cy14 + item13.yr;
-                        var hei3: Float;
-                        hei3 = item13.hei;
-                        var value16: Float;
-                        value16 = value15 - 0.020833333333333332 * item13.hei;
+                        var cx16: Int = owner8.cx;
+                        var cx17: Float = owner8.cx;
+                        var xr7: Float = owner8.xr;
+                        var value11: Float = cx17 + owner8.xr;
+                        var cx18: Int = item13.cx;
+                        var cx19: Float = item13.cx;
+                        var xr8: Float = item13.xr;
+                        var value12: Float = value11 - (cx19 + item13.xr);
+                        var cy11: Int = owner8.cy;
+                        var cy12: Float = owner8.cy;
+                        var yr4: Float = owner8.yr;
+                        var value13: Float = cy12 + owner8.yr;
+                        var hei5: Float = owner8.hei;
+                        var value14: Float = value13 - 0.020833333333333332 * owner8.hei;
+                        var cy13: Int = item13.cy;
+                        var cy14: Float = item13.cy;
+                        var yr5: Float = item13.yr;
+                        var value15: Float = cy14 + item13.yr;
+                        var hei3: Float = item13.hei;
+                        var value16: Float = value15 - 0.020833333333333332 * item13.hei;
                         trDistanceSq = value12 * value12 + (value14 - value16) * (value14 - value16);
                     }
                     value10 = Math.sqrt(trDistanceSq);
@@ -634,13 +585,10 @@ class BackBlink extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item14: tool.InventItem;
-                item14 = this.item;
+                var item14: tool.InventItem = this.item;
                 if (item14._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
-                    var kind3: tool.InventItemKind;
-                    kind3 = item14.kind;
+                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = item14.kind;
                     switch (kind3) {
                         case Weapon(id):
                             kindId = id;
@@ -692,59 +640,37 @@ class BackBlink extends Power {
             if (owner11._team == null) {
                 other = null;
             } else {
-                var team: tool.Team;
-                team = owner11._team;
+                var team: tool.Team = owner11._team;
                 other = team.opponentsIterator.reset(team);
             }
             while (other.hasNext()) {
-                var other2: Entity;
-                other2 = other.next();
+                var other2: Entity = other.next();
                 var flag2: Bool;
                 if (other2 != e) {
                     var distSq: Float;
                     if (other2 == null) {
                         distSq = 99999.0;
                     } else {
-                        var eCx3: Int;
-                        eCx3 = e.cx;
-                        var eCx4: Float;
-                        eCx4 = e.cx;
-                        var eXr2: Float;
-                        eXr2 = e.xr;
-                        var value18: Float;
-                        value18 = eCx4 + e.xr;
-                        var other1Cx: Int;
-                        other1Cx = other2.cx;
-                        var other1Cx2: Float;
-                        other1Cx2 = other2.cx;
-                        var other1Xr: Float;
-                        other1Xr = other2.xr;
-                        var value19: Float;
-                        value19 = value18 - (other1Cx2 + other2.xr);
-                        var eCy3: Int;
-                        eCy3 = e.cy;
-                        var eCy4: Float;
-                        eCy4 = e.cy;
-                        var eYr2: Float;
-                        eYr2 = e.yr;
-                        var value20: Float;
-                        value20 = eCy4 + e.yr;
-                        var eHei2: Float;
-                        eHei2 = e.hei;
-                        var value21: Float;
-                        value21 = value20 - 0.020833333333333332 * e.hei;
-                        var other1Cy: Int;
-                        other1Cy = other2.cy;
-                        var other1Cy2: Float;
-                        other1Cy2 = other2.cy;
-                        var other1Yr: Float;
-                        other1Yr = other2.yr;
-                        var value22: Float;
-                        value22 = other1Cy2 + other2.yr;
-                        var other1Hei: Float;
-                        other1Hei = other2.hei;
-                        var value23: Float;
-                        value23 = value22 - 0.020833333333333332 * other2.hei;
+                        var eCx3: Int = e.cx;
+                        var eCx4: Float = e.cx;
+                        var eXr2: Float = e.xr;
+                        var value18: Float = eCx4 + e.xr;
+                        var other1Cx: Int = other2.cx;
+                        var other1Cx2: Float = other2.cx;
+                        var other1Xr: Float = other2.xr;
+                        var value19: Float = value18 - (other1Cx2 + other2.xr);
+                        var eCy3: Int = e.cy;
+                        var eCy4: Float = e.cy;
+                        var eYr2: Float = e.yr;
+                        var value20: Float = eCy4 + e.yr;
+                        var eHei2: Float = e.hei;
+                        var value21: Float = value20 - 0.020833333333333332 * e.hei;
+                        var other1Cy: Int = other2.cy;
+                        var other1Cy2: Float = other2.cy;
+                        var other1Yr: Float = other2.yr;
+                        var value22: Float = other1Cy2 + other2.yr;
+                        var other1Hei: Float = other2.hei;
+                        var value23: Float = value22 - 0.020833333333333332 * other2.hei;
                         distSq = value19 * value19 + (value21 - value23) * (value21 - value23);
                     }
                     flag2 = distSq <= 64.0;
@@ -778,10 +704,8 @@ class BackBlink extends Power {
                 flag3 = false;
             }
             if (!flag3) {
-                var owner14: Entity;
-                owner14 = this.owner;
-                var owner15: Entity;
-                owner15 = this.owner;
+                var owner14: Entity = this.owner;
+                var owner15: Entity = this.owner;
                 this.owner._level.fx.smokeBomb((owner14.cx + owner14.xr) * 24.0, (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5, 48.0, 13319224, null, null);
             }
             var oCd2: tool.Cooldown = o.cd;

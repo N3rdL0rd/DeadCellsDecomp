@@ -72,40 +72,25 @@ class TopClockTower extends BiomeDisp {
             super.createHoles(r, false);
             var s_src = [-10, 10];
             for (s in s_src) {
-                var ceil: Int;
-                ceil = this.lmap.getCeilY(this.bossRoom.x + this.clockX, this.bossRoom.y + this.clockY, null, null);
-                var startX: Int;
-                startX = this.bossRoom.x + this.clockX + s;
+                var ceil: Int = this.lmap.getCeilY(this.bossRoom.x + this.clockX, this.bossRoom.y + this.clockY, null, null);
+                var startX: Int = this.bossRoom.x + this.clockX + s;
                 while (true) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
+                    var lmap3: LevelMap = this.lmap;
                     var flag: Bool;
                     if (!(lmap3.hasColl(startX - 1, ceil))) {
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
-                        var leftStartX: Int;
-                        leftStartX = startX - 1;
-                        var prevCeil: Int;
-                        prevCeil = ceil - 1;
-                        var flag2: Bool;
-                        if (leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil >= 0 && prevCeil < lmap2.hei) {
-                            if (leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil >= 0 && prevCeil < lmap2.hei) {
-                                if (lmap2.collisions[leftStartX + prevCeil * lmap2.wid] & 8 != 0) {
-                                    if (lmap2.hasColl(leftStartX, prevCeil + 1)) {
-                                        flag2 = leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap2.hei && lmap2.collisions[leftStartX + (prevCeil - 1) * lmap2.wid] & 512 != 0;
-                                    } else {
-                                        flag2 = true;
-                                    }
-                                } else {
-                                    flag2 = false;
-                                }
-                            } else {
-                                flag2 = false;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
-                        flag = !flag2;
+                        var lmap2: LevelMap = this.lmap;
+                        var leftStartX: Int = startX - 1;
+                        var prevCeil: Int = ceil - 1;
+                        flag = !(leftStartX >= 0
+                            && leftStartX < lmap2.wid
+                            && prevCeil >= 0
+                            && prevCeil < lmap2.hei
+                            && leftStartX >= 0
+                            && leftStartX < lmap2.wid
+                            && prevCeil >= 0
+                            && prevCeil < lmap2.hei
+                            && lmap2.collisions[leftStartX + prevCeil * lmap2.wid] & 8 != 0
+                            && (!lmap2.hasColl(leftStartX, prevCeil + 1) || leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap2.hei && lmap2.collisions[leftStartX + (prevCeil - 1) * lmap2.wid] & 512 != 0));
                     } else {
                         flag = false;
                     }
@@ -114,38 +99,24 @@ class TopClockTower extends BiomeDisp {
                     }
                     startX--;
                 }
-                var endX: Int;
-                endX = this.bossRoom.x + this.clockX + s;
+                var endX: Int = this.bossRoom.x + this.clockX + s;
                 while (true) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
+                    var lmap4: LevelMap = this.lmap;
                     var flag3: Bool;
                     if (!(lmap4.hasColl(endX + 1, ceil))) {
-                        var lmap5: LevelMap;
-                        lmap5 = this.lmap;
-                        var rightEndX: Int;
-                        rightEndX = endX + 1;
-                        var prevCeil: Int;
-                        prevCeil = ceil - 1;
-                        var flag4: Bool;
-                        if (rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil >= 0 && prevCeil < lmap5.hei) {
-                            if (rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil >= 0 && prevCeil < lmap5.hei) {
-                                if (lmap5.collisions[rightEndX + prevCeil * lmap5.wid] & 8 != 0) {
-                                    if (lmap5.hasColl(rightEndX, prevCeil + 1)) {
-                                        flag4 = rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap5.hei && lmap5.collisions[rightEndX + (prevCeil - 1) * lmap5.wid] & 512 != 0;
-                                    } else {
-                                        flag4 = true;
-                                    }
-                                } else {
-                                    flag4 = false;
-                                }
-                            } else {
-                                flag4 = false;
-                            }
-                        } else {
-                            flag4 = false;
-                        }
-                        flag3 = !flag4;
+                        var lmap5: LevelMap = this.lmap;
+                        var rightEndX: Int = endX + 1;
+                        var prevCeil: Int = ceil - 1;
+                        flag3 = !(rightEndX >= 0
+                            && rightEndX < lmap5.wid
+                            && prevCeil >= 0
+                            && prevCeil < lmap5.hei
+                            && rightEndX >= 0
+                            && rightEndX < lmap5.wid
+                            && prevCeil >= 0
+                            && prevCeil < lmap5.hei
+                            && lmap5.collisions[rightEndX + prevCeil * lmap5.wid] & 8 != 0
+                            && (!lmap5.hasColl(rightEndX, prevCeil + 1) || rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap5.hei && lmap5.collisions[rightEndX + (prevCeil - 1) * lmap5.wid] & 512 != 0));
                     } else {
                         flag3 = false;
                     }
@@ -155,20 +126,16 @@ class TopClockTower extends BiomeDisp {
                     endX++;
                 }
                 while (endX >= startX) {
-                    var offsetX: Int;
-                    offsetX = endX - startX;
-                    var ids: Array<String>;
-                    ids = ["engrenageSmall"];
+                    var offsetX: Int = endX - startX;
+                    var ids: Array<String> = ["engrenageSmall"];
                     if (offsetX >= 2) {
                         ids.push("engrenageMedium");
                     }
                     if (offsetX >= 3) {
                         ids.push("engrenageBig");
                     }
-                    var id: String;
-                    id = this.rng.arrayPick(cast ids);
-                    var levelSlib: SpriteLib;
-                    levelSlib = this.level.slib;
+                    var id: String = this.rng.arrayPick(cast ids);
+                    var levelSlib: SpriteLib = this.level.slib;
                     var sbLevelPropsFront: HSpriteBatch;
                     sbLevelPropsFront = this.sbLevelPropsFront;
                     var hbe: HSpriteBE = levelSlib.hbe_get(sbLevelPropsFront, id);
@@ -182,8 +149,7 @@ class TopClockTower extends BiomeDisp {
                         }
                     }
                     hbe._animManager.genSpeed = 0.25;
-                    var hbePivot2: SpritePivot;
-                    hbePivot2 = hbe.pivot;
+                    var hbePivot2: SpritePivot = hbe.pivot;
                     hbePivot2.centerFactorX = 0.5;
                     hbePivot2.centerFactorY = 0.5;
                     hbePivot2.usingFactor = true;
@@ -370,10 +336,8 @@ class TopClockTower extends BiomeDisp {
         @:bypassAccessor circleClockRotating.y = n7 * 24;
         this.level.scroller.addChildAt(this.circleClockRotating, Const.DP_ROOM_WALLS_BG);
         for (m in this.bossRoom.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = this.bossRoom.x + m.cx;
-            var mcy: Int;
-            mcy = this.bossRoom.y + m.cy;
+            var mcx: Int = this.bossRoom.x + m.cx;
+            var mcy: Int = this.bossRoom.y + m.cy;
             if (m.customId == "clockRock") {
                 for (i in 0...Std.int(m.width / 9.0)) {
                     super.addTile(this.groupBackProps, "clockRocks", mcx + i * 9, mcy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
@@ -608,28 +572,23 @@ class TopClockTower extends BiomeDisp {
         var circleClockRotating3: HSprite = this.circleClockRotating;
         circleClockRotating3.rotation -= this.tmod * 0.01 * this.speedMult;
         for (r in this.runes) {
-            var minutePointerRotation: Float;
-            minutePointerRotation = this.minutePointer.rotation;
-            var value4: Float;
-            value4 = r.ang - 1.57;
-            var minutePointerRotation2: Float;
-            minutePointerRotation2 = minutePointerRotation;
+            var minutePointerRotation: Float = this.minutePointer.rotation;
+            var value4: Float = r.ang - 1.57;
+            var minutePointerRotation2: Float = minutePointerRotation;
             while (minutePointerRotation2 < -3.141592653589793) {
                 minutePointerRotation2 += 6.283185307179586;
             }
             while (minutePointerRotation2 > 3.141592653589793) {
                 minutePointerRotation2 -= 6.283185307179586;
             }
-            var value5: Float;
-            value5 = value4;
+            var value5: Float = value4;
             while (value5 < -3.141592653589793) {
                 value5 += 6.283185307179586;
             }
             while (value5 > 3.141592653589793) {
                 value5 -= 6.283185307179586;
             }
-            var value6: Float;
-            value6 = minutePointerRotation2 - value5;
+            var value6: Float = minutePointerRotation2 - value5;
             while (value6 < -3.141592653589793) {
                 value6 += 6.283185307179586;
             }
@@ -639,19 +598,14 @@ class TopClockTower extends BiomeDisp {
             r.hs.alpha = 0.2 + (value6 < 0.0 ? -value6 : value6) / 3.14 * 0.8;
         }
         for (i in 0...this.gears.length) {
-            var g: { var delay: Float; var hbe: HSpriteBE; };
-            g = this.gears[i];
-            var cd3: Cooldown;
-            cd3 = this.cd;
-            var n3: Int;
-            n3 = i & 4194303;
-            var n4: Int;
-            n4 = 411041792 | n3;
+            var g: { var delay: Float; var hbe: HSpriteBE; } = this.gears[i];
+            var cd3: Cooldown = this.cd;
+            var n3: Int = i & 4194303;
+            var n4: Int = 411041792 | n3;
             var flag3: Bool = cd3._hasSetF(n4, g.delay * this.cd.baseFps);
             var flag4: Bool;
             if (!flag3) {
-                var gHbe: HSpriteBE;
-                gHbe = g.hbe;
+                var gHbe: HSpriteBE = g.hbe;
                 if (gHbe._animManager == null) {
                     gHbe._animManager = new AnimManager(gHbe);
                     if (gHbe.batch != null) {
@@ -661,8 +615,7 @@ class TopClockTower extends BiomeDisp {
                         gHbe.onAnimManAlloc(gHbe._animManager);
                     }
                 }
-                var animManager: AnimManager;
-                animManager = gHbe._animManager;
+                var animManager: AnimManager = gHbe._animManager;
                 flag4 = !(!animManager.destroyed && animManager.stack.length > 0);
             } else {
                 flag4 = false;
@@ -680,8 +633,7 @@ class TopClockTower extends BiomeDisp {
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length: Int = sbAlcovesTorchesChildren.length;
             for (i in 0...length) {
-                var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[i];
+                var e: h2d.Object = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }

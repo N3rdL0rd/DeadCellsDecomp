@@ -26,8 +26,7 @@ class ItemUtils {
         var ig: ItemGen = new ItemGen(game.curLevel.map.seed, isScoring());
         var rseed: Rand = new Rand(game.curLevel.map.seed);
         for (up in 1...game.user.itemMeta.f_getMaxUpgradeLevel() + 1) {
-            var r: Float;
-            r = (isCustomMode() ? ((cgData().prctForge[up - 1]) >= 0.0 ? cgData().prctForge[up - 1] : (game.user != null ? game.user.itemMeta.f_getIngameLootRatio(up) : 0.0)) : (game.user != null ? game.user.itemMeta.f_getIngameLootRatio(up) : 0.0));
+            var r: Float = (isCustomMode() ? ((cgData().prctForge[up - 1]) >= 0.0 ? cgData().prctForge[up - 1] : (game.user != null ? game.user.itemMeta.f_getIngameLootRatio(up) : 0.0)) : (game.user != null ? game.user.itemMeta.f_getIngameLootRatio(up) : 0.0));
             if (r <= 0.0) {
                 continue;
             }

@@ -50,13 +50,11 @@ class Heal extends Power {
             var value2: Float = this.hps * this.tick;
             var n: Int;
             if (value2 > 0.0) {
-                var n2: Int;
-                n2 = Std.int(value2 + 0.5);
+                var n2: Int = Std.int(value2 + 0.5);
                 n = (n2 < value2 ? n2 + 1 : n2);
             } else {
                 if (value2 < 0.0) {
-                    var n3: Int;
-                    n3 = Std.int(value2 - 0.5);
+                    var n3: Int = Std.int(value2 - 0.5);
                     n = (n3 < value2 ? n3 + 1 : n3);
                 } else {
                     n = 0;

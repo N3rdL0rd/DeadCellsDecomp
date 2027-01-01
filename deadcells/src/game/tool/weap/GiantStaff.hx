@@ -62,13 +62,11 @@ class GiantStaff extends tool.Weapon {
             if (owner4._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner4._team;
+                var team: tool.Team = owner4._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 if (super.canHit(e2, null)) {
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -98,18 +96,15 @@ class GiantStaff extends tool.Weapon {
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -124,10 +119,8 @@ class GiantStaff extends tool.Weapon {
                 var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var cx2: Int;
-                    cx2 = owner3.cx;
-                    var belowOwnerCy: Int;
-                    belowOwnerCy = owner3.cy + 1;
+                    var cx2: Int = owner3.cx;
+                    var belowOwnerCy: Int = owner3.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -154,10 +147,8 @@ class GiantStaff extends tool.Weapon {
                 flag = false;
             }
             if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
-                var owner4: en.Hero;
-                owner4 = this.owner;
-                var owner5: en.Hero;
-                owner5 = this.owner;
+                var owner4: en.Hero = this.owner;
+                var owner5: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 5, (owner5.cy + owner5.yr) * 24.0, null, 0.7);
             }
         }
@@ -171,8 +162,7 @@ class GiantStaff extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;

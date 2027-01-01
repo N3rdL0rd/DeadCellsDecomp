@@ -311,95 +311,72 @@ class LootGen {
 
     public function initHiddenBlocks(): Void {
         for (pf in this.platforms) {
-            var pfLMap: LevelMap;
-            pfLMap = pf.lMap;
-            var prevLeft: Int;
-            prevLeft = (pf.left : Int) - 1;
-            var pfWalkY: Int;
-            pfWalkY = pf.walkY;
+            var pfLMap: LevelMap = pf.lMap;
+            var prevLeft: Int = (pf.left : Int) - 1;
+            var pfWalkY: Int = pf.walkY;
             var flag: Bool;
             if (!(pfLMap.hasColl(prevLeft, pfWalkY))) {
-                var pfLMap2: LevelMap;
-                pfLMap2 = pf.lMap;
-                var n2: Int;
-                n2 = pf.left + pf.wid - 1 + 1;
-                var pfWalkY2: Int;
-                pfWalkY2 = pf.walkY;
-                var flag2: Bool;
-                if (n2 >= 0 && n2 < pfLMap2.wid && pfWalkY2 >= 0 && pfWalkY2 < pfLMap2.hei) {
-                    flag2 = pfLMap2.collisions[n2 + pfWalkY2 * pfLMap2.wid] & 1 != 0;
-                } else {
-                    flag2 = true;
-                }
-                flag = !flag2;
+                var pfLMap2: LevelMap = pf.lMap;
+                var n2: Int = pf.left + pf.wid - 1 + 1;
+                var pfWalkY2: Int = pf.walkY;
+                flag = !(!(n2 >= 0 && n2 < pfLMap2.wid && pfWalkY2 >= 0 && pfWalkY2 < pfLMap2.hei)
+                    || pfLMap2.collisions[n2 + pfWalkY2 * pfLMap2.wid] & 1 != 0);
             } else {
                 flag = false;
             }
             if (flag || !pf.hasRoomType("Combat") && !pf.hasRoomType("Corridor")) {
                 continue;
             }
-            var pfLMap6: LevelMap;
-            pfLMap6 = pf.lMap;
+            var pfLMap6: LevelMap = pf.lMap;
             var wid: Int;
             wid = pfLMap6.wid;
-            var cellIdx: Int;
-            cellIdx = pf.left + (pf.walkY : Int) * pfLMap6.wid;
+            var cellIdx: Int = pf.left + (pf.walkY : Int) * pfLMap6.wid;
             var flag3: Bool;
             if (cellIdx >= pfLMap6.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = pfLMap6.fastSpots[cellIdx];
+                var fastSpot: SpotFlags = pfLMap6.fastSpots[cellIdx];
                 var spotK: Int = 5;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
+                flag3 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             var flag4: Bool;
             if (!flag3) {
-                var pfLMap3: LevelMap;
-                pfLMap3 = pf.lMap;
-                var idx: Int;
-                idx = (pf.left : Int) - 2 + (pf.walkY : Int) * pfLMap3.wid;
+                var pfLMap3: LevelMap = pf.lMap;
+                var idx: Int = (pf.left : Int) - 2 + (pf.walkY : Int) * pfLMap3.wid;
                 if (idx >= pfLMap3.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot2: SpotFlags;
-                    fastSpot2 = pfLMap3.fastSpots[idx];
+                    var fastSpot2: SpotFlags = pfLMap3.fastSpots[idx];
                     var spotK2: Int = 5;
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
+                    flag4 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
             } else {
                 flag4 = true;
             }
             var flag5: Bool;
             if (!flag4) {
-                var pfLMap7: LevelMap;
-                pfLMap7 = pf.lMap;
-                var idx: Int;
-                idx = pf.left + pf.wid - 1 + (pf.walkY : Int) * pfLMap7.wid;
+                var pfLMap7: LevelMap = pf.lMap;
+                var idx: Int = pf.left + pf.wid - 1 + (pf.walkY : Int) * pfLMap7.wid;
                 if (idx >= pfLMap7.fastSpots.length) {
                     flag5 = false;
                 } else {
-                    var fastSpot3: SpotFlags;
-                    fastSpot3 = pfLMap7.fastSpots[idx];
+                    var fastSpot3: SpotFlags = pfLMap7.fastSpots[idx];
                     var spotK3: Int = 5;
-                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
+                    flag5 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
                 }
             } else {
                 flag5 = true;
             }
             var flag6: Bool;
             if (!flag5) {
-                var pfLMap8: LevelMap;
-                pfLMap8 = pf.lMap;
-                var idx: Int;
-                idx = pf.left + pf.wid - 1 + 2 + (pf.walkY : Int) * pfLMap8.wid;
+                var pfLMap8: LevelMap = pf.lMap;
+                var idx: Int = pf.left + pf.wid - 1 + 2 + (pf.walkY : Int) * pfLMap8.wid;
                 if (idx >= pfLMap8.fastSpots.length) {
                     flag6 = false;
                 } else {
-                    var fastSpot4: SpotFlags;
-                    fastSpot4 = pfLMap8.fastSpots[idx];
+                    var fastSpot4: SpotFlags = pfLMap8.fastSpots[idx];
                     var spotK4: Int = 5;
-                    if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag6 = true; } else { flag6 = false; }
+                    flag6 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
                 }
             } else {
                 flag6 = true;
@@ -413,11 +390,9 @@ class LootGen {
             if (this.canPlaceHiddenWallBlock(pf, 1)) {
                 this.hiddenBlockSpots.push({ pf: pf, pt: new tool.CPoint(pf.left + pf.wid - 1 + 1, pf.walkY) });
             }
-            var cx: { function hasNext(): Bool; function next(): Int; };
-            cx = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var cx: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (cx.hasNext()) {
-                var cx2: Int;
-                cx2 = cx.next();
+                var cx2: Int = cx.next();
                 var flag7: Bool;
                 if (pf.lMap.checkCollRect(cx2 - 1, pf.collY, 3, 2, true)) {
                     var rseed: Rand;
@@ -430,52 +405,42 @@ class LootGen {
                     flag7 = false;
                 }
                 if (flag7) {
-                    var ceilY: Int;
-                    ceilY = pf.lMap.getCeilY(cx2, pf.walkY, null, null);
+                    var ceilY: Int = pf.lMap.getCeilY(cx2, pf.walkY, null, null);
                     if ((pf.collY : Int) - ceilY >= 4 && (pf.collY : Int) - ceilY <= 6) {
-                        var pfLMap9: LevelMap;
-                        pfLMap9 = pf.lMap;
-                        var cellIdx: Int;
-                        cellIdx = cx2 + (pf.walkY : Int) * pfLMap9.wid;
+                        var pfLMap9: LevelMap = pf.lMap;
+                        var cellIdx: Int = cx2 + (pf.walkY : Int) * pfLMap9.wid;
                         var flag8: Bool;
                         if (cellIdx >= pfLMap9.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            var fastSpot5: SpotFlags;
-                            fastSpot5 = pfLMap9.fastSpots[cellIdx];
+                            var fastSpot5: SpotFlags = pfLMap9.fastSpots[cellIdx];
                             var spotK5: Int = 25;
-                            if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag8 = true; } else { flag8 = false; }
+                            flag8 = fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0;
                         }
                         var flag9: Bool;
                         if (!flag8) {
-                            var pfLMap4: LevelMap;
-                            pfLMap4 = pf.lMap;
-                            var cellIdx: Int;
-                            cellIdx = cx2 + (pf.walkY : Int) * pfLMap4.wid;
+                            var pfLMap4: LevelMap = pf.lMap;
+                            var cellIdx: Int = cx2 + (pf.walkY : Int) * pfLMap4.wid;
                             if (cellIdx >= pfLMap4.fastSpots.length) {
                                 flag9 = false;
                             } else {
-                                var fastSpot6: SpotFlags;
-                                fastSpot6 = pfLMap4.fastSpots[cellIdx];
+                                var fastSpot6: SpotFlags = pfLMap4.fastSpots[cellIdx];
                                 var spotK6: Int = 17;
-                                if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag9 = true; } else { flag9 = false; }
+                                flag9 = fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0;
                             }
                         } else {
                             flag9 = true;
                         }
                         var flag10: Bool;
                         if (!flag9) {
-                            var pfLMap10: LevelMap;
-                            pfLMap10 = pf.lMap;
-                            var cellIdx: Int;
-                            cellIdx = cx2 + (pf.walkY : Int) * pfLMap10.wid;
+                            var pfLMap10: LevelMap = pf.lMap;
+                            var cellIdx: Int = cx2 + (pf.walkY : Int) * pfLMap10.wid;
                             if (cellIdx >= pfLMap10.fastSpots.length) {
                                 flag10 = false;
                             } else {
-                                var fastSpot7: SpotFlags;
-                                fastSpot7 = pfLMap10.fastSpots[cellIdx];
+                                var fastSpot7: SpotFlags = pfLMap10.fastSpots[cellIdx];
                                 var spotK7: Int = 27;
-                                if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { flag10 = true; } else { flag10 = false; }
+                                flag10 = fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0;
                             }
                         } else {
                             flag10 = true;
@@ -483,10 +448,8 @@ class LootGen {
                         if (flag10) {
                             continue;
                         }
-                        var pfLMap11: LevelMap;
-                        pfLMap11 = pf.lMap;
-                        var aboveCeilY: Int;
-                        aboveCeilY = ceilY - 1;
+                        var pfLMap11: LevelMap = pf.lMap;
+                        var aboveCeilY: Int = ceilY - 1;
                         var flag11: Bool;
                         if ((cx2 >= 0 && cx2 < pfLMap11.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap11.hei) && (pfLMap11.collisions[cx2 + aboveCeilY * pfLMap11.wid] & 8 != 0)) {
                             if (pfLMap11.hasColl(cx2, aboveCeilY + 1)) {
@@ -499,12 +462,9 @@ class LootGen {
                         }
                         var flag12: Bool;
                         if (!flag11) {
-                            var pfLMap5: LevelMap;
-                            pfLMap5 = pf.lMap;
-                            var leftCx: Int;
-                            leftCx = cx2 - 1;
-                            var aboveCeilY: Int;
-                            aboveCeilY = ceilY - 1;
+                            var pfLMap5: LevelMap = pf.lMap;
+                            var leftCx: Int = cx2 - 1;
+                            var aboveCeilY: Int = ceilY - 1;
                             if ((leftCx >= 0 && leftCx < pfLMap5.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap5.hei) && (pfLMap5.collisions[leftCx + aboveCeilY * pfLMap5.wid] & 8 != 0)) {
                                 if (pfLMap5.hasColl(leftCx, aboveCeilY + 1)) {
                                     flag12 = ({ var probeY: Int = aboveCeilY - 1; leftCx >= 0 && leftCx < pfLMap5.wid && probeY >= 0 && probeY < pfLMap5.hei && pfLMap5.collisions[leftCx + probeY * pfLMap5.wid] & 512 != 0; });
@@ -519,12 +479,9 @@ class LootGen {
                         }
                         var flag13: Bool;
                         if (!flag12) {
-                            var pfLMap12: LevelMap;
-                            pfLMap12 = pf.lMap;
-                            var rightCx: Int;
-                            rightCx = cx2 + 1;
-                            var aboveCeilY: Int;
-                            aboveCeilY = ceilY - 1;
+                            var pfLMap12: LevelMap = pf.lMap;
+                            var rightCx: Int = cx2 + 1;
+                            var aboveCeilY: Int = ceilY - 1;
                             if ((rightCx >= 0 && rightCx < pfLMap12.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap12.hei) && (pfLMap12.collisions[rightCx + aboveCeilY * pfLMap12.wid] & 8 != 0)) {
                                 if (pfLMap12.hasColl(rightCx, aboveCeilY + 1)) {
                                     flag13 = ({ var probeY: Int = aboveCeilY - 1; rightCx >= 0 && rightCx < pfLMap12.wid && probeY >= 0 && probeY < pfLMap12.hei && pfLMap12.collisions[rightCx + probeY * pfLMap12.wid] & 512 != 0; });
@@ -540,10 +497,8 @@ class LootGen {
                         if (flag13) {
                             continue;
                         }
-                        var pfLMap13: LevelMap;
-                        pfLMap13 = pf.lMap;
-                        var pfWalkY3: Int;
-                        pfWalkY3 = pf.walkY;
+                        var pfLMap13: LevelMap = pf.lMap;
+                        var pfWalkY3: Int = pf.walkY;
                         var lMap: LevelMap;
                         var leftCx: Int;
                         var walkY: Int;
@@ -558,12 +513,9 @@ class LootGen {
                         }
                         var flag15: Bool;
                         if (!tileTest) {
-                            var pfLMap14: LevelMap;
-                            pfLMap14 = pf.lMap;
-                            var rightCx: Int;
-                            rightCx = cx2 + 1;
-                            var pfWalkY4: Int;
-                            pfWalkY4 = pf.walkY;
+                            var pfLMap14: LevelMap = pf.lMap;
+                            var rightCx: Int = cx2 + 1;
+                            var pfWalkY4: Int = pf.walkY;
                             flag15 = rightCx >= 0 && rightCx < pfLMap14.wid && pfWalkY4 >= 0 && pfWalkY4 < pfLMap14.hei && pfLMap14.collisions[rightCx + pfWalkY4 * pfLMap14.wid] & 16 != 0;
                         } else {
                             flag15 = true;
@@ -637,8 +589,7 @@ class LootGen {
                     var seed: Float;
                     seed = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed;
-                    var pickGood: Bool;
-                    pickGood = ((Std.int(seed) & 1073741823) : Int) % ((goodChance + badChance) : Int) < goodChance;
+                    var pickGood: Bool = ((Std.int(seed) & 1073741823) : Int) % ((goodChance + badChance) : Int) < goodChance;
                     if (pickGood) {
                         scroll = this.rseed.arrayPick(cast goodUps);
                         badChance *= mul;
@@ -655,8 +606,6 @@ class LootGen {
 
     public function initUps(): Array<tool.InventItem> {
         var tripleUpsCnt: Int;
-        var hasFlag: Bool;
-        var flag2: Bool;
         var ups: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         if (this.isBank) {
             var prevTripleUps: Int = this.lInfos.tripleUps - 1;
@@ -678,27 +627,13 @@ class LootGen {
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
         var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-        if (n2 != null) {
-            hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
-        } else {
-            if (lootFlag != null) {
-                hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
-            } else {
-                if (gameplayFlag != null) {
-                    hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
-                } else {
-                    if (metaFlag != null) {
-                        hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
-                    } else {
-                        hasFlag = visualFlag == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = n2 != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : lootFlag != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+            || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
         if (hasFlag) {
             return concat;
         }
         var quarterUpsCount: Int = this.lInfos.quarterUpsBC3 + this.lInfos.quarterUpsBC4;
+        var flag2: Bool;
         if (pr.Game.ME != null) {
             var me: pr.Game = pr.Game.ME;
             flag2 = me.bonusQuarterScrollLevels != null && cast((cast me.bonusQuarterScrollLevels : haxe.Constraints.IMap<Dynamic, Null<Bool>>).get(this.lInfos.id.toString()), Bool);
@@ -721,45 +656,23 @@ class LootGen {
         }
         var item: tool.InventItem;
         for (elite in elites) {
-            var mLoots: Array<LootType>;
-            mLoots = cast elite.m.loots;
+            var mLoots: Array<LootType> = cast elite.m.loots;
             var length: Int;
             length = mLoots.length;
-            var hasLoot: Bool;
-            hasLoot = mLoots.length > 0;
+            var hasLoot: Bool = mLoots.length > 0;
             var noFlag: Bool;
             if (this.lInfos.group != Data.Level_group.Scoring) {
-                var n: Null<Int>;
-                n = 3;
-                var lInfosFlagsProps: Data.Level_flagsProps;
-                lInfosFlagsProps = this.lInfos.flagsProps;
-                var hasFlag: Bool;
-                if (null != null) {
-                    hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                            } else {
-                                hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var n: Null<Int> = 3;
+                var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
+                var hasFlag: Bool = null != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 noFlag = !hasFlag;
             } else {
                 noFlag = false;
             }
             if (noFlag) {
-                var count: Null<Int>;
-                count = Data.mob.byId.get("GenericEliteInfos").props.cellLoot;
-                var i: Int;
-                i = 0;
+                var count: Null<Int> = Data.mob.byId.get("GenericEliteInfos").props.cellLoot;
+                var i: Int = 0;
                 while (i < cast(count, Int)) {
                     i++;
                     elite.m.loots.push(LootType.GenericCell);
@@ -833,8 +746,8 @@ class LootGen {
                 default: this.brutalityPool;
             }
             var weaponLoot: tool.InventItem = pool.drawCond(function(i: tool.InventItem): Bool {
-        var flag: Bool;
         var iKind: tool.InventItemKind = i.kind;
+        var flag: Bool;
         switch (iKind) {
             case Weapon(_):
                 flag = true;
@@ -847,8 +760,8 @@ class LootGen {
         return false;
     });
             var activeLoot: tool.InventItem = pool.drawCond(function(i: tool.InventItem): Bool {
-        var flag: Bool;
         var iKind: tool.InventItemKind = i.kind;
+        var flag: Bool;
         switch (iKind) {
             case Active(_):
                 flag = true;
@@ -930,8 +843,7 @@ class LootGen {
                 }
                 if (!room.isInZBranch() && (Data.mob.byId.get(mob.kind).metaItems.length > 0 || Data.mob.byId.get(mob.kind).blueprints.length > 0 || mob.kind == "Earthquaker")) {
                     if (!mobByKind.exists(mob.kind)) {
-                        var list: Array<{ var m: Mob; var r: Room; }>;
-                        list = ([] : Array<{ var m: Mob; var r: Room; }>);
+                        var list: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
                         mobByKind.set(mob.kind, list);
                     }
                     var mob1001Kind2: String = mob.kind;
@@ -955,15 +867,12 @@ class LootGen {
         if (flag) {
             this.rseed = new Rand(this.baseSeed);
             for(i in 0...this.user.br_getCellMultiplier()){
-                var mobPool: Array<{ var m: Mob; var r: Room; }>;
-                mobPool = cast normies.copy();
+                var mobPool: Array<{ var m: Mob; var r: Room; }> = cast normies.copy();
                 var total: Float = 0.0;
                 for(mob in mobPool) {
                     var mobById: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
-                    var mob2: Data.Mob;
-                    mob2 = mobById.get(mob.m.kind);
-                    var props2: Data.Mob_props;
-                    props2 = mob2.props;
+                    var mob2: Data.Mob = mobById.get(mob.m.kind);
+                    var props2: Data.Mob_props = mob2.props;
                     var cellCount: Null<Float> = props2.cellRatioCount;
                     var cellCount2:Null<Float> = cellCount == null ? cast 1 : cellCount;
                     total += cast(cellCount2, Float);
@@ -1047,11 +956,9 @@ class LootGen {
             this.rseed = new Rand(this.baseSeed + 6);
             for (mob in this.mobs) {
                 var mobById2: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
-                var inf: Data.Mob;
-                inf = mobById2.get(mob.m.kind);
+                var inf: Data.Mob = mobById2.get(mob.m.kind);
                 if (inf.props.cellLoot != null) {
-                    var infProps: Data.Mob_props;
-                    infProps = inf.props;
+                    var infProps: Data.Mob_props = inf.props;
                     var total: Int = cast(infProps.cellLoot, Int);
                     if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
                         var total2: Float = total;
@@ -1095,8 +1002,7 @@ class LootGen {
             }
             for (i in 0...count) {
                 var rseed4: Rand = this.rseed;
-                var list2: Array<{ var m: Mob; var r: Room; }>;
-                list2 = ([] : Array<{ var m: Mob; var r: Room; }>);
+                var list2: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
                 for (item2 in (cast normies:Array<{var m:Mob;var r:Room;}>)) {
                     if (!item2.m.inShrine && item2.m.loots.length == 0 && !item2.r.isInZBranch()) {
                         list2.push(item2);
@@ -1127,8 +1033,7 @@ class LootGen {
             extra.add(2, 3);
             for(i in 0...(extra.draw(null):Null<Int>)) {
                 var rseed5: Rand = this.rseed;
-                var list3: Array<{ var m: Mob; var r: Room; }>;
-                list3 = ([] : Array<{ var m: Mob; var r: Room; }>);
+                var list3: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
                 for (item3 in (cast normies:Array<{var m:Mob;var r:Room;}>)) {
                     if (!item3.m.inShrine && item3.m.loots.length == 0) {
                         list3.push(item3);
@@ -1228,29 +1133,21 @@ class LootGen {
 
     public function addBlueprintOnBoss(bosses: Array<{ var m: Mob; var r: Room; }>): Void {
         for (boss in bosses) {
-            var dataMob: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataMob = Data.mob;
-            var id2: String;
-            id2 = Data.mob.byId.get(boss.m.kind).id.toString();
-            var data: Data.Mob;
-            data = dataMob.byId.get(id2);
+            var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
+            var id2: String = Data.mob.byId.get(boss.m.kind).id.toString();
+            var data: Data.Mob = dataMob.byId.get(id2);
             if (!data.genTags.has(Data.Mob_genTags.WorldBoss)) {
                 continue;
             }
-            var blueprintAddedCount: Int;
-            blueprintAddedCount = 0;
+            var blueprintAddedCount: Int = 0;
             for (blueprint in data.blueprints.castArray()) {
-                var dlc: String;
-                dlc = blueprint.item.dlcId.toString();
+                var dlc: String = blueprint.item.dlcId.toString();
                 var hasDlc: Bool;
                 if (dlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
                     if (tool.DLC.installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -1276,8 +1173,7 @@ class LootGen {
                     hasDlc = true;
                 }
                 if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.itemId.toString()) && this.user.br_getDifficulty() >= blueprint.minDifficulty) {
-                    var id3: String;
-                    id3 = blueprint.rarity.id.toString();
+                    var id3: String = blueprint.rarity.id.toString();
                     if (id3 == "OverrideLimit") {
                         this.pushBlueprintInLists(boss, blueprint.itemId.toString());
                     } else {
@@ -1299,8 +1195,7 @@ class LootGen {
         var mobEntry: { var m: Mob; var r: Room; };
         while (kind.hasNext()) {
             var kind: String = kind.next();
-            var data: Data.Mob;
-            data = Data.mob.byId.get(kind);
+            var data: Data.Mob = Data.mob.byId.get(kind);
             if (data.genTags.has(Data.Mob_genTags.WorldBoss)) {
                 continue;
             }
@@ -1624,8 +1519,11 @@ class LootGen {
         var ups: Array<tool.InventItem> = this.initUps();
         this.generateLootOnMobs();
         this.rseed = new Rand(this.baseSeed + 12);
-        var flag:Bool;if(this.lFlags & (1 << ((0:Int)))==0)flag=this.rseed.rand()<0.2;else flag=false;
-        if (flag && this.lInfos.group != Data.Level_group.Challenge && this.lInfos.group != Data.Level_group.Scoring && (pr.Game.ME == null || !pr.Game.ME.isBossRush())) {
+        if (this.lFlags & (1 << ((0:Int)))==0
+            && this.rseed.rand()<0.2
+            && this.lInfos.group != Data.Level_group.Challenge
+            && this.lInfos.group != Data.Level_group.Scoring
+            && (pr.Game.ME == null || !pr.Game.ME.isBossRush())) {
             var dh=new tool.DecisionHelper<Room>(this.rooms);dh.remove(function(r)return r.spawnDistance<=1);dh.keepOnly(function(r)return r.rType=="Combat"||r.rType=="Corridor");dh.score(function(r)return this.rseed.rand()*3.0);var room=dh.getBest();
             if (room != null) {
                 var item:tool.InventItem;            if (pr.Game.ME != null && pr.Game.ME.data._twitchMode && Std.int((0:Float)) > 0 && pr.Game.ME != null && pr.Game.ME.data.twitchTalismanAffix) {
@@ -2433,8 +2331,7 @@ class LootGen {
                         }
                         var lastLog9=level.LootGen.LAST_LOG;
                         if(noItem!=null){
-                            var kind2: tool.InventItemKind;
-                            kind2=noItem.kind;
+                            var kind2: tool.InventItemKind = noItem.kind;
                             switch (kind2) {
                                 case Weapon(id):
                                     item15 = Assets.getItem(id);
@@ -2767,7 +2664,7 @@ class LootGen {
                             }}
                     case "StartCC":
                         if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomCC"))&&(this.user.itemMeta.hasUnlockedItem("RandomCC")||this.lInfos.group==Data.Level_group.Scoring)&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)&&armoryCheck){
-                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { var iKind: tool.InventItemKind; iKind = regLoot.i.kind; switch (iKind) { case Weapon(id): kindId = id; case Active(id): kindId = id; case Talisman(id): kindId = id; case BagItem(id): kindId = id; case __D_Passive: kindId = null; case Consumable(id): kindId = id; case PreciousLoot(id): kindId = id; case Meta(id): kindId = id; case Perk(id): kindId = id; case Skin(id): kindId = id; case Head(id): kindId = id; case Aspect(id): kindId = id; case BossRushStatueUnlock(id): kindId = id; } if (kindId == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { var iKind: tool.InventItemKind = regLoot.i.kind; switch (iKind) { case Weapon(id): kindId = id; case Active(id): kindId = id; case Talisman(id): kindId = id; case BagItem(id): kindId = id; case __D_Passive: kindId = null; case Consumable(id): kindId = id; case PreciousLoot(id): kindId = id; case Meta(id): kindId = id; case Perk(id): kindId = id; case Skin(id): kindId = id; case Head(id): kindId = id; case Aspect(id): kindId = id; case BossRushStatueUnlock(id): kindId = id; } if (kindId == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
@@ -2889,24 +2786,8 @@ class LootGen {
         if(this.lFlags & (1 << (4:Int)) == 0){
             var gen:Null<Int>=null;var loot:Null<Int>=null;var game:Null<Int>=null;var n26:Null<Int>=0;var visual:Null<Int>=null;
             var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            var flag7: Bool;
-            if (gen != null) {
-                flag7 = lInfosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
-            } else {
-                if (loot != null) {
-                    flag7 = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
-                } else {
-                    if (game != null) {
-                        flag7 = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(game, Int) != 0;
-                    } else {
-                        if (n26 != null) {
-                            flag7 = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n26, Int) != 0;
-                        } else {
-                            if(visual!=null)flag7=lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visual,Int) != 0;else flag7=true;
-                        }
-                    }
-                }
-            }
+            var flag7: Bool = gen != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : game != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(game, Int) != 0 : n26 != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n26, Int) != 0 : visual==null
+                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visual,Int) != 0;
             if (flag7) {
                 this.initBossLevelGold();
             } else {
@@ -3038,8 +2919,7 @@ class LootGen {
                 room.loots.push(RoomLoot.Chest(items, true));
             } else {
                 items = ([] : Array<tool.InventItem>);
-                var item: tool.InventItem;
-                item = this.pickAny(1, 1, 0);
+                var item: tool.InventItem = this.pickAny(1, 1, 0);
                 var c: Data.Truelle;
                 if (item == null && bonusItems == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available for this chest", c: 16711680 });
@@ -3086,10 +2966,8 @@ class LootGen {
                 if (bonusItems != null) {
                     items = cast items.concat(bonusItems);
                 }
-                var rseed3: Rand;
-                rseed3 = this.rseed;
-                var seed2: Float;
-                seed2 = (rseed3.seed * 16807.0) % 2147483647.0;
+                var rseed3: Rand = this.rseed;
+                var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
                 rseed3.seed = seed2;
                 if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.15 && this.lInfos.group != Data.Level_group.Scoring || this.isBank) {
                     if (this.isBank) {
@@ -3102,8 +2980,7 @@ class LootGen {
                         if (c == null) {
                             cValue2 = 0.0;
                         } else {
-                            var cValue: Dynamic;
-                            cValue = c.value1;
+                            var cValue: Dynamic = c.value1;
                             if (cValue == null) {
                                 cValue2 = 0.0;
                             } else {
@@ -3123,40 +3000,33 @@ class LootGen {
                                                 cValue2 = cast(Std.parseInt("0x" + cValue3.substr(1, 999)), Int);
                                             }
                                         } else {
-                                            var cValue4: Array<Float>;
-                                            cValue4 = cValue;
+                                            var cValue4: Array<Float> = cValue;
                                             var rangeRng: libs.Rand = null;
                                             if (cValue4.length == 1) {
                                                 if (Cdb.NO_RANDOM) {
                                                     cValue2 = cValue4[0];
                                                 } else {
-                                                    var cValue5: Float;
-                                                    cValue5 = cValue4[0];
+                                                    var cValue5: Float = cValue4[0];
                                                     var value: Float;
                                                     if (rangeRng == null) {
                                                         value = 0.9 + Math.random() * 0.20000000000000007;
                                                     } else {
-                                                        var seed3: Float;
-                                                        seed3 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                        var seed3: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                                         rangeRng.seed = seed3;
                                                         value = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                     }
-                                                    var value2: Float;
-                                                    value2 = cValue5 * value;
+                                                    var value2: Float = cValue5 * value;
                                                     var cValue: Float = (Type.typeof(cValue4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                                     cValue2 = cValue;
                                                 }
                                             } else {
                                                 if (rangeRng == null) {
-                                                    var cValue6: Float;
-                                                    cValue6 = cValue4[0];
+                                                    var cValue6: Float = cValue4[0];
                                                     var rangeUpper: Float = cValue4[1];
                                                     cValue2 = cValue6 + Math.random() * (rangeUpper - cValue6);
                                                 } else {
-                                                    var cValue7: Float;
-                                                    cValue7 = cValue4[0];
-                                                    var seed4: Float;
-                                                    seed4 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                    var cValue7: Float = cValue4[0];
+                                                    var seed4: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                                     rangeRng.seed = seed4;
                                                     cValue2 = cValue7 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (cValue4[1] - cValue7);
                                                 }
@@ -3188,8 +3058,7 @@ class LootGen {
         }
         var keptAffixes: Array<String> = ([] : Array<String>);
         for (k in (cast i.affixes : Array<String>)) {
-            var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataAffix = Data.affix;
+            var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
             var byId: haxe.ds.StringMap<Dynamic>;
             byId = dataAffix.byId;
             if ((cast byId.get(k) : Data.Affix).keepOnReroll) {
@@ -3210,8 +3079,7 @@ class LootGen {
         for (s in this.shops) {
             for (mi in (cast s.m.items : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>)) {
                 if (mi.i == i) {
-                    var old: Int;
-                    old = mi.p;
+                    var old: Int = mi.p;
                     mi.p = mi.i.getDefaultPriceWithAffixes();
                 }
             }
@@ -3261,8 +3129,7 @@ class LootGen {
                 var seed: Float;
                 seed = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed;
-                var value: Float;
-                value = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
+                var value: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
                 var cgData: CustomGameData;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
                     cgData = pr.Game.ME.data.cgData;
@@ -3276,8 +3143,7 @@ class LootGen {
             if (flag) {
                 i.addAffix("InfectedFood", true);
             } else {
-                var propsPrct: Float;
-                propsPrct = cast(Data.affix.byId.get("CleanFood").props.prct, Float);
+                var propsPrct: Float = cast(Data.affix.byId.get("CleanFood").props.prct, Float);
                 if (propsPrct > 0.0) {
                     i.addAffix("CleanFood", true);
                 }
@@ -3470,8 +3336,7 @@ class LootGen {
         if (r != null && gold > 0) {
             var pt: tool.CPoint = this.pickLootPointIn(r);
             if (pt == null) {
-                var obj: Dynamic;
-                obj = "Failed to add gold nugget in " + Std.string(r);
+                var obj: Dynamic = "Failed to add gold nugget in " + Std.string(r);
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                 if (null == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
@@ -3504,12 +3369,9 @@ class LootGen {
     public function addItemInHiddenBlockInRoom(i: tool.InventItem, r: Room): Bool {
         var rBlockSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
         for (hiddenBlockSpot in this.hiddenBlockSpots) {
-            var pfLMap: LevelMap;
-            pfLMap = hiddenBlockSpot.pf.lMap;
-            var ptCx: Int;
-            ptCx = hiddenBlockSpot.pt.cx;
-            var ptCy: Int;
-            ptCy = hiddenBlockSpot.pt.cy;
+            var pfLMap: LevelMap = hiddenBlockSpot.pf.lMap;
+            var ptCx: Int = hiddenBlockSpot.pt.cx;
+            var ptCy: Int = hiddenBlockSpot.pt.cy;
             var cellToRoom: Int = (ptCx >= 0 && ptCx < pfLMap.wid && ptCy >= 0 && ptCy < pfLMap.hei ? pfLMap.cellToRoom[ptCx + ptCy * pfLMap.wid] : -1);
             if (cellToRoom == r.id) {
                 rBlockSpots.push(hiddenBlockSpot);
@@ -3533,8 +3395,7 @@ class LootGen {
             if (sPf2.occupations != null && sPf2.occupations.exists(ptCx2 + n - sPf2.left)) {
                 continue;
             }
-            var r: Room;
-            r = lMap.getRoomAt(s.pt.cx, s.pt.cy);
+            var r: Room = lMap.getRoomAt(s.pt.cx, s.pt.cy);
             if (r == null) {
                 var obj: Dynamic = 'invalid hiddenBlock spot ${s.pt.cx},${s.pt.cy} for ${Std.string(i)}';
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
@@ -3545,12 +3406,9 @@ class LootGen {
                 var hasCollBit: Bool = (leftPtCx >= 0 && leftPtCx < pfLMap.wid && ptCy >= 0 && ptCy < pfLMap.hei ? pfLMap.collisions[leftPtCx + ptCy * pfLMap.wid] & 1 != 0 : true);
                 var inGround: Bool;
                 if (hasCollBit) {
-                    var pfLMap2: LevelMap;
-                    pfLMap2 = s.pf.lMap;
-                    var rightPtCx: Int;
-                    rightPtCx = s.pt.cx + 1;
-                    var ptCy2: Int;
-                    ptCy2 = s.pt.cy;
+                    var pfLMap2: LevelMap = s.pf.lMap;
+                    var rightPtCx: Int = s.pt.cx + 1;
+                    var ptCy2: Int = s.pt.cy;
                     inGround = pfLMap2.hasColl(rightPtCx, ptCy2);
                 } else {
                     inGround = false;
@@ -3559,8 +3417,7 @@ class LootGen {
                 if (inGround) {
                     dir = 0;
                 } else {
-                    var sPf3: Platform;
-                    sPf3 = s.pf;
+                    var sPf3: Platform = s.pf;
                     dir = (s.pt.cx < Std.int(sPf3.left + sPf3.wid * 0.5) ? 1 : -1);
                 }
                 var x: Int = s.pt.cx;
@@ -3596,24 +3453,16 @@ class LootGen {
                         var ptCx: Null<Float> = (s.pt.cx : Float);
                         var dist: Float;
                         if (otherPt != null) {
-                            var cx2: Float;
-                            cx2 = pt2.cx;
-                            var cy3: Float;
-                            cy3 = pt2.cy;
-                            var cx3: Float;
-                            cx3 = otherPt.cx;
-                            var cy2: Float;
-                            cy2 = otherPt.cy;
+                            var cx2: Float = pt2.cx;
+                            var cy3: Float = pt2.cy;
+                            var cx3: Float = otherPt.cx;
+                            var cy2: Float = otherPt.cy;
                             dist = Math.sqrt((cx2 - cx3) * (cx2 - cx3) + (cy3 - cy2) * (cy3 - cy2));
                         } else {
-                            var cx4: Float;
-                            cx4 = pt2.cx;
-                            var cy4: Float;
-                            cy4 = pt2.cy;
-                            var ptCx4: Float;
-                            ptCx4 = cast(ptCx, Float);
-                            var value2: Float;
-                            value2 = y;
+                            var cx4: Float = pt2.cx;
+                            var cy4: Float = pt2.cy;
+                            var ptCx4: Float = cast(ptCx, Float);
+                            var value2: Float = y;
                             dist = Math.sqrt((cx4 - ptCx4) * (cx4 - ptCx4) + (cy4 - value2) * (cy4 - value2));
                         }
                         tooFar = dist > 7.0;
@@ -3636,24 +3485,16 @@ class LootGen {
                             var ptCx3: Null<Float> = (s.pt.cx : Float);
                             var dist: Float;
                             if (otherPt2 != null) {
-                                var cx5: Float;
-                                cx5 = pt3.cx;
-                                var cy5: Float;
-                                cy5 = pt3.cy;
-                                var cx6: Float;
-                                cx6 = otherPt2.cx;
-                                var cy6: Float;
-                                cy6 = otherPt2.cy;
+                                var cx5: Float = pt3.cx;
+                                var cy5: Float = pt3.cy;
+                                var cx6: Float = otherPt2.cx;
+                                var cy6: Float = otherPt2.cy;
                                 dist = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
                             } else {
-                                var cx7: Float;
-                                cx7 = pt3.cx;
-                                var cy7: Float;
-                                cy7 = pt3.cy;
-                                var ptCx5: Float;
-                                ptCx5 = cast(ptCx3, Float);
-                                var value4: Float;
-                                value4 = y;
+                                var cx7: Float = pt3.cx;
+                                var cy7: Float = pt3.cy;
+                                var ptCx5: Float = cast(ptCx3, Float);
+                                var value4: Float = y;
                                 dist = Math.sqrt((cx7 - ptCx5) * (cx7 - ptCx5) + (cy7 - value4) * (cy7 - value4));
                             }
                             tooFar = dist > 3.0;
@@ -3709,8 +3550,7 @@ class LootGen {
                 pickAny = this.pickAny(3, 4, 0);
                 alt = pickAny;
             } else {
-                var gems: RandList<String>;
-                gems = new RandList(this.rseed.random, cast null);
+                var gems: RandList<String> = new RandList(this.rseed.random, cast null);
                 gems.add("SmallGem", 5);
                 gems.add("MediumGem", 10);
                 pickAny = tool.InventItem.fromItem(gems.draw(null), null);
@@ -3821,7 +3661,6 @@ class LootGen {
     }
 
     public function addFreeItemAt(r: Room, cx: Int, cy: Int, i: tool.InventItem, onAltar: Null<Bool> = false): Void {
-        var hasTier: Bool;
         var tierColor: Int;
         var tier: Data.Tier;
         var options: Options;
@@ -3856,11 +3695,7 @@ class LootGen {
         r.map.addPlatformOccupation(cx, cy, 1);
         var obj3: Dynamic = i.toString();
         var noIcon: h2d.Tile = null;
-        if (i.getItemData().tier1Id == null) {
-            hasTier = i.getItemData().tier2Id != null;
-        } else {
-            hasTier = true;
-        }
+        var hasTier: Bool = i.getItemData().tier1Id != null || i.getItemData().tier2Id != null;
         if (hasTier) {
             if (i.getItemData().tier1Id == null) {
                 tierColor = 11648214;
@@ -3960,8 +3795,7 @@ class LootGen {
         for (pf in pfs) {
             var flag: Bool;
             if (pf.wid >= 2) {
-                var diff: Int;
-                diff = pf.wid - pf.occupiedCount;
+                var diff: Int = pf.wid - pf.occupiedCount;
                 flag = (diff < 0 ? 0 : diff) < 2;
             } else {
                 flag = true;
@@ -3969,58 +3803,46 @@ class LootGen {
             if (flag) {
                 continue;
             }
-            var xs: Array<Int>;
-            xs = pf.listFreeXs(1, null, null);
+            var xs: Array<Int> = pf.listFreeXs(1, null, null);
             if (xs.length == 0) {
                 continue;
             }
             for (cx in xs) {
-                var rMap6: LevelMap;
-                rMap6 = r.map;
-                var wid2: Int;
-                wid2 = rMap6.wid;
-                var cellIdx: Int;
-                cellIdx = cx + pf.walkY * rMap6.wid;
+                var rMap6: LevelMap = r.map;
+                var wid2: Int = rMap6.wid;
+                var cellIdx: Int = cx + pf.walkY * rMap6.wid;
                 var flag2: Bool;
                 if (cellIdx >= rMap6.fastSpots.length) {
                     flag2 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = rMap6.fastSpots[cellIdx];
+                    var fastSpot: SpotFlags = rMap6.fastSpots[cellIdx];
                     var spotK8: Int = 17;
-                    if (fastSpot != null && (spotK8 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK8 != 0) { flag2 = true; } else { flag2 = false; }
+                    flag2 = fastSpot != null && (spotK8 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK8 != 0;
                 }
                 if (flag2) {
                     continue;
                 }
-                var rMap: LevelMap;
-                rMap = r.map;
-                var wid3: Int;
-                wid3 = rMap.wid;
-                var cellIdx2: Int;
-                cellIdx2 = cx + pf.walkY * rMap.wid;
+                var rMap: LevelMap = r.map;
+                var wid3: Int = rMap.wid;
+                var cellIdx2: Int = cx + pf.walkY * rMap.wid;
                 var flag3: Bool;
                 if (cellIdx2 >= rMap.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot2: SpotFlags;
-                    fastSpot2 = rMap.fastSpots[cellIdx2];
+                    var fastSpot2: SpotFlags = rMap.fastSpots[cellIdx2];
                     var spotK9: Int = 23;
-                    if (fastSpot2 != null && (spotK9 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK9 != 0) { flag3 = true; } else { flag3 = false; }
+                    flag3 = fastSpot2 != null && (spotK9 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK9 != 0;
                 }
                 var flag4: Bool;
                 if (!flag3) {
-                    var rMap2: LevelMap;
-                    rMap2 = r.map;
-                    var cellIdx: Int;
-                    cellIdx = cx + pf.collY * rMap2.wid;
+                    var rMap2: LevelMap = r.map;
+                    var cellIdx: Int = cx + pf.collY * rMap2.wid;
                     if (cellIdx >= rMap2.fastSpots.length) {
                         flag4 = false;
                     } else {
-                        var fastSpot3: SpotFlags;
-                        fastSpot3 = rMap2.fastSpots[cellIdx];
+                        var fastSpot3: SpotFlags = rMap2.fastSpots[cellIdx];
                         var spotK10: Int = 23;
-                        if (fastSpot3 != null && (spotK10 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK10 != 0) { flag4 = true; } else { flag4 = false; }
+                        flag4 = fastSpot3 != null && (spotK10 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK10 != 0;
                     }
                 } else {
                     flag4 = true;
@@ -4028,48 +3850,39 @@ class LootGen {
                 if (flag4) {
                     continue;
                 }
-                var rMap7: LevelMap;
-                rMap7 = r.map;
-                var cellIdx3: Int;
-                cellIdx3 = cx + pf.collY * rMap7.wid;
+                var rMap7: LevelMap = r.map;
+                var cellIdx3: Int = cx + pf.collY * rMap7.wid;
                 var flag5: Bool;
                 if (cellIdx3 >= rMap7.fastSpots.length) {
                     flag5 = false;
                 } else {
-                    var fastSpot4: SpotFlags;
-                    fastSpot4 = rMap7.fastSpots[cellIdx3];
+                    var fastSpot4: SpotFlags = rMap7.fastSpots[cellIdx3];
                     var spotK11: Int = 22;
-                    if (fastSpot4 != null && (spotK11 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK11 != 0) { flag5 = true; } else { flag5 = false; }
+                    flag5 = fastSpot4 != null && (spotK11 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK11 != 0;
                 }
                 if (flag5) {
                     continue;
                 }
-                var rMap3: LevelMap;
-                rMap3 = r.map;
-                var cellIdx4: Int;
-                cellIdx4 = cx + pf.walkY * rMap3.wid;
+                var rMap3: LevelMap = r.map;
+                var cellIdx4: Int = cx + pf.walkY * rMap3.wid;
                 var flag6: Bool;
                 if (cellIdx4 >= rMap3.fastSpots.length) {
                     flag6 = false;
                 } else {
-                    var fastSpot5: SpotFlags;
-                    fastSpot5 = rMap3.fastSpots[cellIdx4];
+                    var fastSpot5: SpotFlags = rMap3.fastSpots[cellIdx4];
                     var spotK12: Int = 25;
-                    if (fastSpot5 != null && (spotK12 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK12 != 0) { flag6 = true; } else { flag6 = false; }
+                    flag6 = fastSpot5 != null && (spotK12 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK12 != 0;
                 }
                 var flag7: Bool;
                 if (!flag6) {
-                    var rMap4: LevelMap;
-                    rMap4 = r.map;
-                    var cellIdx: Int;
-                    cellIdx = cx + pf.collY * rMap4.wid;
+                    var rMap4: LevelMap = r.map;
+                    var cellIdx: Int = cx + pf.collY * rMap4.wid;
                     if (cellIdx >= rMap4.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot6: SpotFlags;
-                        fastSpot6 = rMap4.fastSpots[cellIdx];
+                        var fastSpot6: SpotFlags = rMap4.fastSpots[cellIdx];
                         var spotK13: Int = 25;
-                        if (fastSpot6 != null && (spotK13 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK13 != 0) { flag7 = true; } else { flag7 = false; }
+                        flag7 = fastSpot6 != null && (spotK13 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK13 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -4077,32 +3890,26 @@ class LootGen {
                 if (flag7) {
                     continue;
                 }
-                var rMap8: LevelMap;
-                rMap8 = r.map;
-                var cellIdx5: Int;
-                cellIdx5 = cx + pf.walkY * rMap8.wid;
+                var rMap8: LevelMap = r.map;
+                var cellIdx5: Int = cx + pf.walkY * rMap8.wid;
                 var flag8: Bool;
                 if (cellIdx5 >= rMap8.fastSpots.length) {
                     flag8 = false;
                 } else {
-                    var fastSpot7: SpotFlags;
-                    fastSpot7 = rMap8.fastSpots[cellIdx5];
+                    var fastSpot7: SpotFlags = rMap8.fastSpots[cellIdx5];
                     var spotK14: Int = 2;
-                    if (fastSpot7 != null && (spotK14 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK14 != 0) { flag8 = true; } else { flag8 = false; }
+                    flag8 = fastSpot7 != null && (spotK14 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK14 != 0;
                 }
                 var flag9: Bool;
                 if (!flag8) {
-                    var rMap5: LevelMap;
-                    rMap5 = r.map;
-                    var cellIdx: Int;
-                    cellIdx = cx + pf.walkY * rMap5.wid;
+                    var rMap5: LevelMap = r.map;
+                    var cellIdx: Int = cx + pf.walkY * rMap5.wid;
                     if (cellIdx >= rMap5.fastSpots.length) {
                         flag9 = false;
                     } else {
-                        var fastSpot8: SpotFlags;
-                        fastSpot8 = rMap5.fastSpots[cellIdx];
+                        var fastSpot8: SpotFlags = rMap5.fastSpots[cellIdx];
                         var spotK15: Int = 1;
-                        if (fastSpot8 != null && (spotK15 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK15 != 0) { flag9 = true; } else { flag9 = false; }
+                        flag9 = fastSpot8 != null && (spotK15 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK15 != 0;
                     }
                 } else {
                     flag9 = true;
@@ -4119,12 +3926,9 @@ class LootGen {
             if (!dh.all[i].out) {
                 var item: { var pf: Platform; var pt: tool.CPoint; };
                 item = dh.all[i].item;
-                var rMap9: LevelMap;
-                rMap9 = r.map;
-                var ptCx: Int;
-                ptCx = item.pt.cx;
-                var ptCy: Int;
-                ptCy = item.pt.cy;
+                var rMap9: LevelMap = r.map;
+                var ptCx: Int = item.pt.cx;
+                var ptCy: Int = item.pt.cy;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i];
                 var score: Float;
@@ -4136,32 +3940,28 @@ class LootGen {
         var dhElementsCount2: Int = dh.elementsCount;
         for (i2 in 0...dhElementsCount2) {
             if (!dh.all[i2].out) {
-                var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all2 = dh.all[i2];
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i2];
                 all2.score += -(cast dh.all[i2].item : { var pf: Platform; var pt: tool.CPoint; }).pf.occupiedCount * 10;
             }
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (i3 in 0...dhElementsCount3) {
             if (!dh.all[i3].out) {
-                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all3 = dh.all[i3];
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                 all3.score += ((cast dh.all[i3].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 3 ? 1.0 : 0.0);
             }
         }
         var dhElementsCount4: Int = dh.elementsCount;
         for (i4 in 0...dhElementsCount4) {
             if (!dh.all[i4].out) {
-                var all4: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all4 = dh.all[i4];
+                var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                 all4.score += ((cast dh.all[i4].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 4 ? 1.0 : 0.0);
             }
         }
         var dhElementsCount5: Int = dh.elementsCount;
         for (i5 in 0...dhElementsCount5) {
             if (!dh.all[i5].out) {
-                var all5: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all5 = dh.all[i5];
+                var all5: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
                 all5.score += ((cast dh.all[i5].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 6 ? 1.0 : 0.0);
             }
         }
@@ -4207,8 +4007,7 @@ class LootGen {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
-            var tries2: Int;
-            tries2 = tries;
+            var tries2: Int = tries;
             tries--;
             if (tries2 > 0 && !this.isUnique(i)) {
                 continue;
@@ -4266,7 +4065,6 @@ class LootGen {
             i.addAffix("Legendary", true);
         }
         var hasTag: ((String) -> Bool) = (tag) -> tags != null && tags.indexOf(tag, null) >= 0;
-        var colorless: Bool;
         if (i.canReceiveAffixes()) {
             var tries: Int = 50;
             var forceAdvanced: Bool;
@@ -4281,6 +4079,7 @@ class LootGen {
             } else {
                 forceAdvanced = false;
             }
+            var colorless: Bool;
             if (hasTag("colorless")) {
                 itemData3 = (i.getItemData());
                 if (itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield) {
@@ -4324,12 +4123,7 @@ class LootGen {
             i.addAffix("Colorless");
         }
         i.getItemData();
-        var hasTier: Bool;
-        if (i._itemData.tier1Id == null) {
-            hasTier = i.getItemData().tier2Id != null;
-        } else {
-            hasTier = true;
-        }
+        var hasTier: Bool = i._itemData.tier1Id != null || i.getItemData().tier2Id != null;
         var flag2: Bool;
         if (!hasTier) {
             var itemData7: Data.Item = (i.getItemData());
@@ -4380,12 +4174,10 @@ class LootGen {
         var bossRushMainTier2: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind2: tool.InventItemKind;
-        var flag: Bool;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind3: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind4: tool.InventItemKind;
-        var hasTier: Bool;
         var stay: Bool = true;
         if (!noFilterFunc && pr.Game.ME.bossRush.mainTier != null) {
             if (stay) {
@@ -4425,6 +4217,7 @@ class LootGen {
                 }
                 tier = i._itemData.tier1Id.toString();
                 bossRushMainTier2 = bossRushMainTier;
+                var flag: Bool;
                 if (tier != bossRushMainTier) {
                     if (i._itemData == null) {
                         dataItem2 = Data.item;
@@ -4500,6 +4293,7 @@ class LootGen {
                         i._itemData = dataItem3.byId.get(bossRushMainTier2);
                     }
                     tier = i._itemData.tier1Id.toString();
+                    var hasTier: Bool;
                     if (tier == null) {
                         if (i._itemData == null) {
                             dataItem4 = Data.item;
@@ -4640,8 +4434,7 @@ class LootGen {
         }
         var gems: Array<tool.InventItem> = inventItems;
         for (i in gems) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var prettifyPrice4: Int;
             switch (iKind) {
                 case PreciousLoot(_):
@@ -4771,8 +4564,7 @@ class LootGen {
 		var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
 		rseed.seed = seed2;
 		var n6: Int = ((Std.int(seed2) & 1073741823) : Int) % stacksLength2;
-		var varrmw: Int;
-		varrmw = stacks[n6];
+		var varrmw: Int = stacks[n6];
 		stacks[n6] = varrmw + n;
 		total -= n;
 	}
@@ -4785,15 +4577,13 @@ class LootGen {
 		var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
 		rseed.seed = seed3;
 		var n: Int = n7 + ((Std.int(seed3) & 1073741823) : Int) % ((n8 - n7 + 1) : Int);
-		var varrmw: Int;
-		varrmw = stacks[i];
+		var varrmw: Int = stacks[i];
 		stacks[i] = varrmw - n;
 		var stacksLength4: Int = stacks.length;
 		var seed4: Float = (rseed.seed * 16807.0) % 2147483647.0;
 		rseed.seed = seed4;
 		var n9: Int = ((Std.int(seed4) & 1073741823) : Int) % stacksLength4;
-		var varrmw: Int;
-		varrmw = stacks[n9];
+		var varrmw: Int = stacks[n9];
 		stacks[n9] = varrmw + n;
 	}
 	return stacks;
@@ -4818,18 +4608,15 @@ class LootGen {
     public function specificGemOnMobs(): Int {
         var totalValue: Int = 0;
         for (e in this.mobs) {
-            var inf: Data.Mob;
-            inf = Data.mob.byId.get(e.m.kind);
+            var inf: Data.Mob = Data.mob.byId.get(e.m.kind);
             if (inf.props.gemDropSize != null) {
                 var gemKind: String;
                 if (this.lInfos.group == Data.Level_group.Scoring) {
-                    var propsGemDropSize: Null<Int>;
-                    propsGemDropSize = inf.props.gemDropSize;
+                    var propsGemDropSize: Null<Int> = inf.props.gemDropSize;
                     if (propsGemDropSize == null) {
                         gemKind = "SmallGemScore";
                     } else {
-                        var propsGemDropSize3: Int;
-                        propsGemDropSize3 = cast(propsGemDropSize, Int);
+                        var propsGemDropSize3: Int = cast(propsGemDropSize, Int);
                         gemKind = switch (propsGemDropSize3) {
                             case 1: "MediumGemScore";
                             case 2: "BigGemScore";
@@ -4837,13 +4624,11 @@ class LootGen {
                         }
                     }
                 } else {
-                    var propsGemDropSize2: Null<Int>;
-                    propsGemDropSize2 = inf.props.gemDropSize;
+                    var propsGemDropSize2: Null<Int> = inf.props.gemDropSize;
                     if (propsGemDropSize2 == null) {
                         gemKind = "SmallGem";
                     } else {
-                        var propsGemDropSize4: Int;
-                        propsGemDropSize4 = cast(propsGemDropSize2, Int);
+                        var propsGemDropSize4: Int = cast(propsGemDropSize2, Int);
                         gemKind = switch (propsGemDropSize4) {
                             case 1: "MediumGem";
                             case 2: "BigGem";
@@ -4851,10 +4636,8 @@ class LootGen {
                         }
                     }
                 }
-                var i: tool.InventItem;
-                i = this.addGemToMob(e, gemKind);
-                var iKind: tool.InventItemKind;
-                iKind = i.kind;
+                var i: tool.InventItem = this.addGemToMob(e, gemKind);
+                var iKind: tool.InventItemKind = i.kind;
                 var prettifyPrice: Int;
                 switch (iKind) {
                     case PreciousLoot(_):
@@ -4986,12 +4769,12 @@ class LootGen {
                 case "BuyableCellBonus":
                     moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast 2500), Std.int(cast 25), null);
                 case "BuyableTreasure":
-                    var neverCompensateCost: Bool;
                     var value: Float;
                     var item: cdb.Types.IndexId<Dynamic, Dynamic>;
                     var kind: tool.InventItemKind;
                     if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).chargedObjectDisabled)) {
                         i = this.getFirstFreeItemDataIn(room);
+                        var neverCompensateCost: Bool;
                         if (i != null) {
                             if (i._itemData == null) {
                                 item = Data.item;
@@ -5198,40 +4981,32 @@ class LootGen {
         for (mob2 in this.mobs) {
             mob = mob2;
             if (mob.m.elite && !Data.mob.byId.get(mob.m.kind).genTags.has(Data.Mob_genTags.NoGold)) {
-                var mobM: Mob;
-                mobM = mob.m;
-                var values: Array<Float>;
-                values = [500.0];
-                var rseed4: Rand;
-                rseed4 = this.rseed;
+                var mobM: Mob = mob.m;
+                var values: Array<Float> = [500.0];
+                var rseed4: Rand = this.rseed;
                 var value2: Float;
                 if (values.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         value2 = values[0];
                     } else {
-                        var value3: Float;
-                        value3 = values[0];
+                        var value3: Float = values[0];
                         var value4: Float;
                         if (rseed4 == null) {
                             value4 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
                             value4 = 0.9 + rseed4.rand() * 0.20000000000000007;
                         }
-                        var value5: Float;
-                        value5 = value3 * value4;
+                        var value5: Float = value3 * value4;
                         var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
                         value2 = value6;
                     }
                 } else {
                     if (rseed4 == null) {
-                        var value7: Float;
-                        value7 = values[0];
-                        var value8: Float;
-                        value8 = values[1];
+                        var value7: Float = values[0];
+                        var value8: Float = values[1];
                         value2 = value7 + Math.random() * (value8 - value7);
                     } else {
-                        var value9: Float;
-                        value9 = values[0];
+                        var value9: Float = values[0];
                         value2 = value9 + rseed4.rand() * (values[1] - value9);
                     }
                 }
@@ -5246,10 +5021,8 @@ class LootGen {
         avg = avg2;
         for (mob in this.mobs) {
             if (!mob.m.elite && !Data.mob.byId.get(mob.m.kind).genTags.has(Data.Mob_genTags.NoGold)) {
-                var mobM2: Mob;
-                mobM2 = mob.m;
-                var rseed3: Rand;
-                rseed3 = this.rseed;
+                var mobM2: Mob = mob.m;
+                var rseed3: Rand = this.rseed;
                 addMoneyToMob(mobM2, libs.MLib.round(avg * (0.95 + rseed3.rand() * 0.10000000000000009)));
             }
         }
@@ -5261,29 +5034,24 @@ class LootGen {
             if (Cdb.NO_RANDOM) {
                 value10 = values2[0];
             } else {
-                var value11: Float;
-                value11 = values2[0];
+                var value11: Float = values2[0];
                 var value12: Float;
                 if (rseed6 == null) {
                     value12 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     value12 = 0.9 + rseed6.rand() * 0.20000000000000007;
                 }
-                var value13: Float;
-                value13 = value11 * value12;
+                var value13: Float = value11 * value12;
                 var value14: Float = (Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) : value13);
                 value10 = value14;
             }
         } else {
             if (rseed6 == null) {
-                var value15: Float;
-                value15 = values2[0];
-                var value16: Float;
-                value16 = values2[1];
+                var value15: Float = values2[0];
+                var value16: Float = values2[1];
                 value10 = value15 + Math.random() * (value16 - value15);
             } else {
-                var value17: Float;
-                value17 = values2[0];
+                var value17: Float = values2[0];
                 value10 = value17 + rseed6.rand() * (values2[1] - value17);
             }
         }
@@ -5293,8 +5061,7 @@ class LootGen {
             var stacks: Array<Int> = this.randomSpread(minimumGold, nbStacks, this.rseed);
             var crooms: Array<Room> = cast lootRooms.copy();
             for (value in stacks) {
-                var room: Room;
-                room = this.rseed.arraySplice(cast crooms);
+                var room: Room = this.rseed.arraySplice(cast crooms);
                 if (this.addGoldChestIn(room, value)) {
                     minimumGold = minimumGold - value;
                 }
@@ -5412,9 +5179,7 @@ class LootGen {
                 var bonus: Int = Math.round(cast 1);
                 var item = this.createLegendaryItem(bonus);
                 var pfs: Array<Platform> = room.map.getRoomPlatforms(room.id, true);
-                var pts: Array<{ var pf: Platform; var x: Int; }>;
-
-                pts = ([] : Array<{ var pf: Platform; var x: Int; }>);
+                var pts: Array<{ var pf: Platform; var x: Int; }> = ([] : Array<{ var pf: Platform; var x: Int; }>);
                 for (pf in pfs) {
                     if (pf.wid < 3) {
                         continue;
@@ -5438,7 +5203,8 @@ class LootGen {
                                 flag2 = false;
                             } else {
                                 var fastSpot: SpotFlags = pfLMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (spotK16 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK16 != 0) { flag2 = true; } else { flag2 = false; }
+                                        flag2 = fastSpot != null
+                                            && (spotK16 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK16 != 0;
                             }
                         } else {
                             flag2 = true;
@@ -5453,16 +5219,14 @@ class LootGen {
                     var dh: tool.DecisionHelper<{ var pf: Platform; var x: Int; }> = new tool.DecisionHelper<{ var pf: Platform; var x: Int; }>((cast pts : Array<{ var pf: Platform; var x: Int; }>));
                     for (i5 in 0...dh.elementsCount) {
                         if (!dh.all[i5].out) {
-                            var item4: { var pf: Platform; var x: Int; };
-                            item4 = dh.all[i5].item;
+                            var item4: { var pf: Platform; var x: Int; } = dh.all[i5].item;
                             var all4: tool.DecisionHelper.DecisionElement<{ var pf: Platform; var x: Int; }> = dh.all[i5];
                             all4.score += (item4.pf.wid >= 6 && item4.pf.wid <= 15 ? 5.0 : 0.0);
                         }
                     }
                     for (i6 in 0...dh.elementsCount) {
                         if (!dh.all[i6].out) {
-                            var item5: { var pf: Platform; var x: Int; };
-                            item5 = dh.all[i6].item;
+                            var item5: { var pf: Platform; var x: Int; } = dh.all[i6].item;
                             var pf2: Platform = item5.pf;
                             var x2: Int = item5.x;
                             var diff: Int = x2 - pf2.left;
@@ -5483,8 +5247,7 @@ class LootGen {
                             all6.score += ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
                         }
                     }
-                    var pt: { var pf: Platform; var x: Int; };
-                    pt = dh.getBest();
+                    var pt: { var pf: Platform; var x: Int; } = dh.getBest();
                     room.loots.push(RoomLoot.LegendaryAltar(item, pt.x, pt.pf.walkY));
                     altarPlaced = true;
                     if (pr.Game.ME != null) {
@@ -5520,8 +5283,7 @@ class LootGen {
                 }
             }
             if (legendMobs.length > 0) {
-                var mob: { var m: Mob; var r: Room; };
-                mob = this.rseed.arraySplice(cast legendMobs);
+                var mob: { var m: Mob; var r: Room; } = this.rseed.arraySplice(cast legendMobs);
                 var levelBonus: Null<Int> = (mob.m.elite ? 2 : 0);
                 var item = this.createLegendaryItem(levelBonus);
                 mob.m.loots.push(LootType.InvItem(item));
@@ -6120,17 +5882,14 @@ class LootGen {
             Lib.shuffleArray((cast mItems : Array<Dynamic>), this.rseed.random);
             var i: Int = mItems.length - 1;
             while (i >= 0) {
-                var idx: Int;
-                idx = i;
+                var idx: Int = i;
                 i--;
-                var item: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-                item = mItems[idx];
+                var item: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; } = mItems[idx];
                 if (item != null && item.i != null) {
                     this.finalizeItem(item.i, iLevelBonus, room, ["shop"]);
                     item.p = item.i.getDefaultPriceWithAffixes();
                 } else {
-                    var obj: Dynamic;
-                    obj = "Null item in shop " + Std.string(room);
+                    var obj: Dynamic = "Null item in shop " + Std.string(room);
                     level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                     if (null == null) {
                         level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });

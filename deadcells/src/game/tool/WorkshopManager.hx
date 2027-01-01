@@ -240,7 +240,6 @@ class WorkshopManager {
                         tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
                         tool.mod.CDBManager.instance.parseOverloadedCDB(function(rpFolder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
                             var cellCost: Dynamic;
-                            var warn3: Bool;
                             var toLowerCase: String = rpFolder.toLowerCase();
                             var rpItem = toLowerCase == "item/";
                             warn = rpItem;
@@ -250,7 +249,7 @@ class WorkshopManager {
                                 var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
                                 try {
                                     cellCost = (newData : Dynamic).cellCost;
-                                    warn3 = cast(cellCost, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
+                                    var warn3: Bool = cast(cellCost, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
                                     warn = warn3;
                                 } catch (cellCost:Dynamic) {
                                     warn = true;
@@ -383,8 +382,7 @@ class WorkshopManager {
     });
         var promptList: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
         var fn3: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
-        var fn4: ((Dynamic) -> Bool);
-        fn4 = fn3;
+        var fn4: ((Dynamic) -> Bool) = fn3;
         e = Lambda.find(promptList, fn4);
         this.promptList = null;
         return e.val;
@@ -508,8 +506,7 @@ class LangMod {
                 }
                 if (!srcTags.remove(t)) {
                     if (t.substr(0, 3) == "img") {
-                        var str2: String;
-                        str2 = 'Unknown image "${t.substr(4, null)}" in "${str}".';
+                        var str2: String = 'Unknown image "${t.substr(4, null)}" in "${str}".';
                         warnings.push(str2);
                     } else {
                         warnings.push('Invalid TAG "$t" in "${str}".');
@@ -518,28 +515,26 @@ class LangMod {
                     var inLeft: Bool = (new EReg("^\\s", "")).match(e.matched(1));
                     var inRight: Bool = (new EReg("\\s$", "")).match(e.matched(1));
                     if (inLeft || inRight) {
-                        var str3: String;
-                        str3 = "Space in tag content: " + e.matched(0);
+                        var str3: String = "Space in tag content: " + e.matched(0);
                         warnings.push(str3);
                     }
                     if (!isCJK) {
-                        var outLeft: Bool;
-                        outLeft = e.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(e.matchedLeft()) || t == "img";
-                        var outRight: Bool;
-                        outRight = e.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(e.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(e.matchedRight());
+                        var outLeft: Bool = e.matchedLeft().length == 0
+                            || (new EReg("(\\s|\"|\\(| |')$", "")).match(e.matchedLeft())
+                            || t == "img";
+                        var outRight: Bool = e.matchedRight().length == 0
+                            || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(e.matchedRight())
+                            || (new EReg("^\\{.*?@img\\}", "")).match(e.matchedRight());
                         if (!outLeft && !outRight) {
-                            var str4: String;
-                            str4 = "Missing space around tag: " + e.matched(0);
+                            var str4: String = "Missing space around tag: " + e.matched(0);
                             warnings.push(str4 + " in \"" + str + "\".");
                         } else {
                             if (!outLeft) {
-                                var str5: String;
-                                str5 = "Missing space before tag: " + e.matched(0);
+                                var str5: String = "Missing space before tag: " + e.matched(0);
                                 warnings.push(str5 + " in \"" + str + "\".");
                             } else {
                                 if (!outRight) {
-                                    var str6: String;
-                                    str6 = "Missing space after tag: " + e.matched(0);
+                                    var str6: String = "Missing space after tag: " + e.matched(0);
                                     warnings.push(str6 + " in \"" + str + "\".");
                                 }
                             }

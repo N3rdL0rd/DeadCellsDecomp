@@ -39,10 +39,10 @@ class Chicken extends en.Pet {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
-        var flag: Bool;
         var levelMap: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
@@ -64,10 +64,10 @@ class Chicken extends en.Pet {
         return !flag && this.delayedDirVal != 0;
     });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
-        var flag: Bool;
         var levelMap: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
@@ -1027,9 +1027,6 @@ class Chicken extends en.Pet {
         var kindId: String;
         var byId: haxe.ds.StringMap<Dynamic>;
         var itemData: Data.Item;
-        var flag: Bool;
-        var ray0Var397_2: Bool;
-        var flag2: Bool;
         super.initTarget();
         var parent2: Entity = this.parent;
         var e: tool.Team.TeamIterator;
@@ -1041,6 +1038,7 @@ class Chicken extends en.Pet {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var flag: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.parent) && Std.is(e, en.Mob)) {
                 var parent3: Entity = this.parent;
                 var dist: Float;
@@ -1051,46 +1049,27 @@ class Chicken extends en.Pet {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx3: Int;
-                        cx3 = parent3.cx;
-                        var cx2: Float;
-                        cx2 = parent3.cx;
-                        var xr2: Float;
-                        xr2 = parent3.xr;
-                        var value3: Float;
-                        value3 = cx2 + parent3.xr;
-                        var e1Cx: Int;
-                        e1Cx = e.cx;
-                        var e1Cx2: Float;
-                        e1Cx2 = e.cx;
-                        var e1Xr: Float;
-                        e1Xr = e.xr;
-                        var value4: Float;
-                        value4 = value3 - (e1Cx2 + e.xr);
-                        var cy2: Int;
-                        cy2 = parent3.cy;
-                        var cy3: Float;
-                        cy3 = parent3.cy;
-                        var yr2: Float;
-                        yr2 = parent3.yr;
-                        var value5: Float;
-                        value5 = cy3 + parent3.yr;
+                        var cx3: Int = parent3.cx;
+                        var cx2: Float = parent3.cx;
+                        var xr2: Float = parent3.xr;
+                        var value3: Float = cx2 + parent3.xr;
+                        var e1Cx: Int = e.cx;
+                        var e1Cx2: Float = e.cx;
+                        var e1Xr: Float = e.xr;
+                        var value4: Float = value3 - (e1Cx2 + e.xr);
+                        var cy2: Int = parent3.cy;
+                        var cy3: Float = parent3.cy;
+                        var yr2: Float = parent3.yr;
+                        var value5: Float = cy3 + parent3.yr;
                         var hei: Float;
                         hei = parent3.hei;
-                        var value6: Float;
-                        value6 = value5 - 0.020833333333333332 * parent3.hei;
-                        var e1Cy: Int;
-                        e1Cy = e.cy;
-                        var e1Cy2: Float;
-                        e1Cy2 = e.cy;
-                        var e1Yr: Float;
-                        e1Yr = e.yr;
-                        var value7: Float;
-                        value7 = e1Cy2 + e.yr;
-                        var e1Hei: Float;
-                        e1Hei = e.hei;
-                        var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        var value6: Float = value5 - 0.020833333333333332 * parent3.hei;
+                        var e1Cy: Int = e.cy;
+                        var e1Cy2: Float = e.cy;
+                        var e1Yr: Float = e.yr;
+                        var value7: Float = e1Cy2 + e.yr;
+                        var e1Hei: Float = e.hei;
+                        var value8: Float = value6 - (value7 - 0.020833333333333332 * e.hei);
                         distSq = value4 * value4 + value8 * value8;
                     }
                     dist = Math.sqrt(distSq);
@@ -1099,8 +1078,7 @@ class Chicken extends en.Pet {
                     var item: tool.InventItem;
                     item = this.item;
                     if (item._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         kindId = item.getKindId();
                         byId = dataItem.byId;
                         item._itemData = dataItem.byId.get(kindId);
@@ -1115,6 +1093,7 @@ class Chicken extends en.Pet {
             } else {
                 flag = true;
             }
+            var flag2: Bool;
             if (!flag) {
                 var parent4: Entity = this.parent;
                 var ray0Var165: LevelMap;
@@ -1137,6 +1116,7 @@ class Chicken extends en.Pet {
                 } else {
                     ray0Var24 = false;
                 }
+                var ray0Var397_2: Bool;
                 if (ray0Var24) {
                     ray0Var397_2 = (cast parent4 : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast parent4 : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
@@ -1195,7 +1175,8 @@ class Chicken extends en.Pet {
                                 ray0Var45 = false;
                             } else {
                                 var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
-                                if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
+                                ray0Var45 = ray0Var46 != null
+                                    && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0;
                             }
                         } else {
                             ray0Var45 = true;
@@ -1248,7 +1229,8 @@ class Chicken extends en.Pet {
                                     ray0Var50 = false;
                                 } else {
                                     var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
-                                    if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
+                                    ray0Var50 = ray0Var368 != null
+                                        && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0;
                                 }
                             } else {
                                 ray0Var50 = true;
@@ -1323,7 +1305,8 @@ class Chicken extends en.Pet {
                                             ray0Var65 = false;
                                         } else {
                                             var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
-                                            if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
+                                            ray0Var65 = ray0Var497 != null
+                                                && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0;
                                         }
                                     } else {
                                         ray0Var65 = true;
@@ -1374,7 +1357,8 @@ class Chicken extends en.Pet {
                                             ray0Var617 = false;
                                         } else {
                                             var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
-                                            if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
+                                            ray0Var617 = ray0Var620 != null
+                                                && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0;
                                         }
                                     } else {
                                         ray0Var617 = true;
@@ -2124,7 +2108,8 @@ class Chicken extends en.Pet {
                                 tr0_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -2180,7 +2165,8 @@ class Chicken extends en.Pet {
                                     tr0_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot != null
+                                        && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -2271,7 +2257,8 @@ class Chicken extends en.Pet {
                                             tr0_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot != null
+                                                && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -2338,7 +2325,8 @@ class Chicken extends en.Pet {
                                             tr0_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot != null
+                                                && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -2462,15 +2450,10 @@ class Chicken extends en.Pet {
                         }
                         value19 = Math.sqrt(ty);
                     }
-                    var noColl: Bool;
-                    if (value19 <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
-                        var levelMap31: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx5: Int = this.cx;
-                        var cy5: Int = this.cy;
-                        noColl = !(levelMap31.hasColl(cx5, cy5));
-                    } else {
-                        noColl = false;
-                    }
+                    var noColl: Bool = value19 <= 7.0
+                        && bpf != null
+                        && bpf == this.parent.get_pf()
+                        && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
                     if (noColl) {
                         this.stopFlight();
                     } else {
@@ -3188,7 +3171,8 @@ class Chicken extends en.Pet {
                                 tr1_var40 = false;
                             } else {
                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                tr1_var40 = fastSpot != null
+                                    && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                             }
                         } else {
                             tr1_var40 = true;
@@ -3244,7 +3228,8 @@ class Chicken extends en.Pet {
                                     tr1_var45 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    tr1_var45 = fastSpot != null
+                                        && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -3335,7 +3320,8 @@ class Chicken extends en.Pet {
                                             tr1_var60 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            tr1_var60 = fastSpot != null
+                                                && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -3402,7 +3388,8 @@ class Chicken extends en.Pet {
                                             tr1_var581 = false;
                                         } else {
                                             var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                            if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            tr1_var581 = fastSpot != null
+                                                && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                         }
                                     } else {
                                         tr1_var581 = true;

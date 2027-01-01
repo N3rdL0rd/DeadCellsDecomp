@@ -2390,10 +2390,8 @@ class DefaultPause extends Pause {
         var maxPerksPerPage: Int = this.getMaxPerksPerPage();
         maxPerksPerPage *= this.perkPage;
         for (i in maxPerksPerPage...maxI) {
-            var item: tool.InventItem;
-            item = allList[i];
-            var line: HSprite;
-            line = null;
+            var item: tool.InventItem = allList[i];
+            var line: HSprite = null;
             if (!first) {
                 var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.flowPerks);
                 line = hSprite;
@@ -2401,19 +2399,15 @@ class DefaultPause extends Pause {
                 this.flowPerks.getProperties(line).horizontalAlign = h2d.Flow.FlowAlign.Middle;
             }
             first = false;
-            var flow: h2d.Flow;
-            flow = new h2d.Flow(this.flowPerks);
+            var flow: h2d.Flow = new h2d.Flow(this.flowPerks);
             flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-            var flowIcon: h2d.Flow;
-            flowIcon = new h2d.Flow(flow);
+            var flowIcon: h2d.Flow = new h2d.Flow(flow);
             flowIcon.set_isVertical(true);
             flowIcon.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (Main.ME.options.tierIcons) {
                 if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var itemKind: tool.InventItemKind;
-                    itemKind = item.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var itemKind: tool.InventItemKind = item.kind;
                     switch (itemKind) {
                         case Weapon(id):
                             enumParam = id;
@@ -2936,13 +2930,8 @@ class DefaultPause extends Pause {
         }
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            if (this.curOptionId < this.options.length - 1) {
-                var controller12: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = ((controller12.isDownDir(13)) : Bool) && !this.cd.has("moveLock");
-            } else {
-                var controller13: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = controller13.isPressedDir(13);
-            }
+            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(13)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(13);
             if (isPressedDir) {
                 {
                     var curOptionId: Int = this.curOptionId + 1;
@@ -2977,14 +2966,8 @@ class DefaultPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool;
-            if (this.curOptionId > 0) {
-                var controller14: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = ((controller14.isDownDir(11)) : Bool) && !this.cd.has("moveLock");
-            } else {
-                var controller15: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = controller15.isPressedDir(11);
-            }
+            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(11)) : Bool)
+                && !this.cd.has("moveLock") : this.controller.isPressedDir(11);
             if (isPressedDir2) {
                 {
                     var curOptionId2: Int = this.curOptionId - 1;
@@ -3021,25 +3004,13 @@ class DefaultPause extends Pause {
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller16.isDownDir(12);
-            var notIsDownDir: Bool;
-            if (!isDownDir) {
-                var controller2: tool.Controller.ControllerAccess = this.controller;
-                notIsDownDir = !((controller2.isDownDir(10)) : Bool);
-            } else {
-                notIsDownDir = false;
-            }
+            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(10)) : Bool);
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
             var controller17: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller17.isDown(27);
-            var isDown2: Bool;
-            if (!isDown) {
-                var controller3: tool.Controller.ControllerAccess = this.controller;
-                isDown2 = controller3.isDown(12);
-            } else {
-                isDown2 = true;
-            }
+            var isDown2: Bool = isDown || this.controller.isDown(12);
             var flag2: Bool;
             if (!isDown2) {
                 var controller18: tool.Controller.ControllerAccess = this.controller;
@@ -3135,13 +3106,7 @@ class DefaultPause extends Pause {
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
             var isDown3: Bool = controller19.isDown(26);
-            var isDown4: Bool;
-            if (!isDown3) {
-                var controller4: tool.Controller.ControllerAccess = this.controller;
-                isDown4 = controller4.isDown(10);
-            } else {
-                isDown4 = true;
-            }
+            var isDown4: Bool = isDown3 || this.controller.isDown(10);
             var flag3: Bool;
             if (!isDown4) {
                 var controller20: tool.Controller.ControllerAccess = this.controller;
@@ -3365,13 +3330,7 @@ class DefaultPause extends Pause {
                     } else {
                         var controller10: tool.Controller.ControllerAccess = this.controller;
                         var isPressed6: Bool = controller10.isPressed(16);
-                        var isPressed7: Bool;
-                        if (!isPressed6) {
-                            var controller11: tool.Controller.ControllerAccess = this.controller;
-                            isPressed7 = controller11.isPressed(8);
-                        } else {
-                            isPressed7 = true;
-                        }
+                        var isPressed7: Bool = isPressed6 || this.controller.isPressed(8);
                         if (isPressed7) {
                             this.shouldClose = true;
                         }

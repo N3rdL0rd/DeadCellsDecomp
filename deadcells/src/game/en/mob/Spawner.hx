@@ -207,8 +207,7 @@ class Spawner extends en.Mob {
             var dr: Float = damped.dr * Math.pow(0.9, super.get_tmod());
             damped.dr = dr;
             if ((dr < 0.0 ? -dr : dr) <= 0.01) {
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                 spr2.posChanged = true;
                 @:bypassAccessor spr2.rotation = 0.0;
                 this.dr = 0.0;
@@ -360,16 +359,15 @@ class Spawner extends en.Mob {
             if (this.dh == null && super.get_pf() != null) {
                 var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                 var pf: Platform = super.get_pf();
-                var x: { function hasNext(): Bool; function next(): Int; };
-                x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+                var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
                     var x: Int = x.next();
                     var walkY2: Float = super.get_pf().walkY;
                     var cellX: Float = this.cx + this.xr;
                     var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                     var value3: Float = x + 0.5;
-                    var flag2: Bool;
                     var ty2: Float = walkY2 + 0.5;
+                    var flag2: Bool;
                     if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - ty2) * (centerY - ty2)) >= 2.0) {
                         var walkY3: Float = super.get_pf().walkY;
                         var ty3: Float;

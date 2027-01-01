@@ -352,12 +352,9 @@ class CustomItemManager extends Process {
         selectionSG2.scaleY = pixelScale;
         for (i in this.items) {
             i.f.reflow();
-            var iF: h2d.Flow;
-            iF = i.f;
-            var x: Float;
-            x = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
-            var y: Float;
-            y = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
+            var iF: h2d.Flow = i.f;
+            var x: Float = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
+            var y: Float = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
             iF.x = x;
             iF.y = y;
         }
@@ -513,7 +510,6 @@ class CustomItemManager extends Process {
         var n2: Int;
         var flag3: Bool;
         var flag4: Bool;
-        var isPressedDir: Bool;
         var n3: Int;
         var flag5: Bool;
         var n4: Int;
@@ -560,7 +556,6 @@ class CustomItemManager extends Process {
         var flag27: Bool;
         var n23: Int;
         var flag28: Bool;
-        var isPressed: Bool;
         var controller10: tool.Controller.ControllerAccess;
         var parent10: tool.Controller;
         var n24: Int;
@@ -569,7 +564,6 @@ class CustomItemManager extends Process {
         var flag30: Bool;
         var n26: Int;
         var flag31: Bool;
-        var isPressed2: Bool;
         var n27: Int;
         var flag32: Bool;
         var n28: Int;
@@ -578,6 +572,7 @@ class CustomItemManager extends Process {
         var flag34: Bool;
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var isPressedDir: Bool;
         isPressedDir = controller2.isPressedDir(13);
         if (isPressedDir) {
             this.selectItem(1, 0);
@@ -614,6 +609,7 @@ class CustomItemManager extends Process {
         }
         if (this.group != null) {
             var controller9: tool.Controller.ControllerAccess = this.controller;
+            var isPressed: Bool;
             isPressed = controller9.isPressed(22);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
@@ -621,7 +617,7 @@ class CustomItemManager extends Process {
                 this.cg.openPrevGroup(cast(this.group, Int));
             } else {
                 controller10 = this.controller;
-                isPressed2 = controller10.isPressed(23);
+                var isPressed2: Bool = controller10.isPressed(23);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.destroyed = true;

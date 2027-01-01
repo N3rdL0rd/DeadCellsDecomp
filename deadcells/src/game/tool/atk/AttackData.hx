@@ -173,8 +173,7 @@ class AttackData {
                             baseDmg3 = cast(Std.parseInt("0x" + baseDmg4.substr(1, 999)), Int);
                         }
                     } else {
-                        var baseDmg5: Array<Float>;
-                        baseDmg5 = baseDmg;
+                        var baseDmg5: Array<Float> = baseDmg;
                         if (baseDmg5.length == 1) {
                             baseDmg3 = baseDmg5[0];
                         } else {

@@ -85,26 +85,21 @@ class QuickFists extends tool.Weapon {
             var owner3: en.Hero = this.owner;
             var value: Float = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * (super.isLastCycle() ? 0.8 : 1.0);
             if (owner3.life > 0 && !owner3.destroyed) {
-                var n2: Int;
-                n2 = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n2: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner3.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner3.cx + owner3.xr;
+                    var ownerCellX: Float = owner3.cx + owner3.xr;
                     var left: Int;
                     if (n2 == -1) {
                         left = owner3.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner3.get_pf();
+                        var pf: Platform = owner3.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -122,8 +117,7 @@ class QuickFists extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -157,35 +151,24 @@ class QuickFists extends tool.Weapon {
         var canHitEntity: ((Entity) -> Bool) = (e) -> {
         var dist: Float;
         var distSq: Float;
-        var hasColl: Bool;
         var levelMap: LevelMap;
-        var sightCheck: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var typeof: Bool;
         var n: Int;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag2: Bool;
         var levelMap7: LevelMap;
-        var flag3: Bool;
         var n3: Int;
-        var flag4: Bool;
         var levelMap8: LevelMap;
         var flag5: Bool;
         var levelMap9: LevelMap;
-        var flag6: Bool;
         var levelMap10: LevelMap;
-        var flag7: Bool;
         var n5: Int;
         var levelMap11: LevelMap;
         var flag8: Bool;
         var levelMap12: LevelMap;
-        var flag9: Bool;
         var levelMap13: LevelMap;
-        var flag10: Bool;
         var n7: Int;
         var owner2: en.Hero = this.owner;
         if (e == null) {
@@ -205,6 +188,7 @@ class QuickFists extends tool.Weapon {
         var owner3: en.Hero = this.owner;
         var rtLimit:Null<Int> = null;
         var rtOwner:Entity = owner3;
+        var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             if (owner3._level == null) {
                 levelMap = null;
@@ -217,6 +201,7 @@ class QuickFists extends tool.Weapon {
         } else {
             hasColl = false;
         }
+        var sightCheck: Bool;
         if (hasColl) {
             sightCheck = owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
@@ -234,6 +219,7 @@ class QuickFists extends tool.Weapon {
                 } else {
                     levelMap2 = owner3._level.map;
                 }
+                var flag: Bool;
                 if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                     if (owner3._level == null) {
                         levelMap3 = null;
@@ -257,6 +243,7 @@ class QuickFists extends tool.Weapon {
                 } else {
                     flag = true;
                 }
+                var typeof: Bool;
                 if (!flag) {
                     if (owner3._level == null) {
                         levelMap4 = null;
@@ -269,17 +256,19 @@ class QuickFists extends tool.Weapon {
                         typeof = false;
                     } else {
                         var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                        if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { typeof = true; } else { typeof = false; }
+                        typeof = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                     }
                 } else {
                     typeof = true;
                 }
+                var flag4: Bool;
                 if (typeof) {
                     if (owner3._level == null) {
                         levelMap5 = null;
                     } else {
                         levelMap5 = owner3._level.map;
                     }
+                    var flag2: Bool;
                     if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                         if (owner3._level == null) {
                             levelMap6 = null;
@@ -303,6 +292,7 @@ class QuickFists extends tool.Weapon {
                     } else {
                         flag2 = true;
                     }
+                    var flag3: Bool;
                     if (!flag2) {
                         if (owner3._level == null) {
                             levelMap7 = null;
@@ -315,7 +305,7 @@ class QuickFists extends tool.Weapon {
                             flag3 = false;
                         } else {
                             var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag3 = true; } else { flag3 = false; }
+                            flag3 = fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                         }
                     } else {
                         flag3 = true;
@@ -361,6 +351,7 @@ class QuickFists extends tool.Weapon {
                             } else {
                                 levelMap8 = rtOwner._level.map;
                             }
+                            var flag6: Bool;
                             if (!(n6 >= 0 && n6 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n6 >= 0 && n6 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n6 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n6 + i * levelMap8.wid] & 4 == 0) {
                                 if (rtOwner._level == null) {
                                     levelMap9 = null;
@@ -384,6 +375,7 @@ class QuickFists extends tool.Weapon {
                             } else {
                                 flag6 = true;
                             }
+                            var flag7: Bool;
                             if (!flag6) {
                                 if (rtOwner._level == null) {
                                     levelMap10 = null;
@@ -397,7 +389,8 @@ class QuickFists extends tool.Weapon {
                                     flag7 = false;
                                 } else {
                                     var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
+                                    flag7 = fastSpot3 != null
+                                        && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                 }
                             } else {
                                 flag7 = true;
@@ -420,6 +413,7 @@ class QuickFists extends tool.Weapon {
                             } else {
                                 levelMap11 = rtOwner._level.map;
                             }
+                            var flag9: Bool;
                             if (!(i2 >= 0 && i2 < levelMap11.wid && n6 >= 0 && n6 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n6 >= 0 && n6 < levelMap11.hei ? levelMap11.collisions[i2 + n6 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n6 * levelMap11.wid] & 4 == 0) {
                                 if (rtOwner._level == null) {
                                     levelMap12 = null;
@@ -443,6 +437,7 @@ class QuickFists extends tool.Weapon {
                             } else {
                                 flag9 = true;
                             }
+                            var flag10: Bool;
                             if (!flag9) {
                                 if (rtOwner._level == null) {
                                     levelMap13 = null;
@@ -456,7 +451,8 @@ class QuickFists extends tool.Weapon {
                                     flag10 = false;
                                 } else {
                                     var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag10 = true; } else { flag10 = false; }
+                                    flag10 = fastSpot4 != null
+                                        && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                 }
                             } else {
                                 flag10 = true;
@@ -560,24 +556,8 @@ class QuickFists extends tool.Weapon {
         }
         var n13: Null<Int> = 5;
         var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n13 != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n13, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n13 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n13, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (canHitEntity(entity)) {
@@ -587,10 +567,8 @@ class QuickFists extends tool.Weapon {
         }
         for (target in entitiesToHit) {
             var propsPower: Dynamic = affInf.props.power;
-            var rand: libs.Rand;
-            rand = null;
-            var flag16: Bool;
-            flag16 = false;
+            var rand: libs.Rand = null;
+            var flag16: Bool = false;
             var dmg: Float;
             if (propsPower == null) {
                 dmg = 0.0;
@@ -632,8 +610,7 @@ class QuickFists extends tool.Weapon {
                                 } else {
                                     if (rand == null) {
                                         var propsPower5: Float = propsPower3[0];
-                                        var propsPower6: Float;
-                                        propsPower6 = propsPower3[1];
+                                        var propsPower6: Float = propsPower3[1];
                                         dmg = propsPower5 + Math.random() * (propsPower6 - propsPower5);
                                     } else {
                                         var propsPower7: Float = propsPower3[0];

@@ -42,10 +42,8 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
                 if (hero == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (hero.cx + hero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                    var dx: Float = this.cx + this.xr - (hero.cx + hero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -67,10 +65,8 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
                     if (hero == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = this.cx + this.xr - (hero.cx + hero.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                        var dx: Float = this.cx + this.xr - (hero.cx + hero.xr);
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -91,8 +87,7 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
         this.shouldReset = true;
         return true;
     };
-        var fn2: (Void -> Void);
-        fn2 = fn;
+        var fn2: (Void -> Void) = fn;
         stopOnLastFrame.onEnd(fn2);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {

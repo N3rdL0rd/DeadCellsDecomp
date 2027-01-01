@@ -158,8 +158,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 iPoint.x = -Std.int(spr2.pivot.coordX + realX2);
                 iPoint.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                var pivot4: libs.heaps.slib.SpritePivot;
-                pivot4 = spr2.pivot;
+                var pivot4: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
                     iPoint.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
@@ -174,8 +173,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 iPoint.x = -Std.int(spr2.pivot.coordX);
                 iPoint.y = -Std.int(spr2.pivot.coordY);
             } else {
-                var pivot6: libs.heaps.slib.SpritePivot;
-                pivot6 = spr2.pivot;
+                var pivot6: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivot6.isUndefined && pivot6.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
@@ -201,8 +199,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 iPoint2.x = -Std.int(spr3.pivot.coordX + realX3);
                 iPoint2.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
-                var pivot8: libs.heaps.slib.SpritePivot;
-                pivot8 = spr3.pivot;
+                var pivot8: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivot8.isUndefined && pivot8.usingFactor) {
                     iPoint2.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                     iPoint2.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
@@ -217,8 +214,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 iPoint2.x = -Std.int(spr3.pivot.coordX);
                 iPoint2.y = -Std.int(spr3.pivot.coordY);
             } else {
-                var pivot10: libs.heaps.slib.SpritePivot;
-                pivot10 = spr3.pivot;
+                var pivot10: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivot10.isUndefined && pivot10.usingFactor) {
                     iPoint2.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                     iPoint2.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);

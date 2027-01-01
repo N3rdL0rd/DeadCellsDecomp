@@ -23,18 +23,15 @@ class NotFlyingSword extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -51,8 +48,7 @@ class NotFlyingSword extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 anyHit = true;
                 this.hitFromWeapon(e2);
@@ -69,8 +65,7 @@ class NotFlyingSword extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && Std.is(e, en.Mob)) {
             if (isCritical) {
-                var affectInfoToRemove: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                affectInfoToRemove = e.getShortestAffect(126, null);
+                var affectInfoToRemove: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = e.getShortestAffect(126, null);
                 if (affectInfoToRemove != null) {
                     e.removeAffects(affectInfoToRemove);
                 }

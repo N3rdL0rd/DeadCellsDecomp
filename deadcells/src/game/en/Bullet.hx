@@ -109,28 +109,13 @@ class Bullet extends Entity {
     }
 
     public function hasAmmoToRetrieve(): Bool {
-        var flag: Bool;
-        var hasAmmo: Bool;
-        var flag3: Bool;
         var flag4: Bool;
         if (!this.ammoDropped && this.itemAmmoRef != null) {
             var itemAmmoRef: tool.InventItem = this.itemAmmoRef;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag = false;
-            } else {
-                flag = itemAmmoRef.getKindId() != null;
-            }
-            if (flag) {
-                hasAmmo = itemAmmoRef.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
-            if (hasAmmo) {
-                flag3 = cast(itemAmmoRef.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0;
-            } else {
-                flag3 = false;
-            }
-            flag4 = !flag3;
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && itemAmmoRef.getKindId() != null
+                && itemAmmoRef.getItemData().commonProps.ammo != null;
+            flag4 = !(hasAmmo && cast(itemAmmoRef.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0);
         } else {
             flag4 = false;
         }
@@ -169,31 +154,21 @@ class Bullet extends Entity {
         } else {
             var sprGroupName: String = this.spr.groupName;
             if (sprGroupName == null) {
-                var aSpr2: HSprite;
-                aSpr2 = a.spr;
-                var sprLib2: SpriteLib;
-                sprLib2 = this.spr.lib;
-                var sprGroupName2: String;
-                sprGroupName2 = this.spr.groupName;
-                var sprFrame: Int;
-                sprFrame = this.spr.frame;
+                var aSpr2: HSprite = a.spr;
+                var sprLib2: SpriteLib = this.spr.lib;
+                var sprGroupName2: String = this.spr.groupName;
+                var sprFrame: Int = this.spr.frame;
                                 aSpr2.set(sprLib2, sprGroupName2, sprFrame);
             } else {
                 if (sprGroupName == "ballArrow") {
-                    var aSpr3: HSprite;
-                    aSpr3 = a.spr;
-                    var assetsGameElements: SpriteLib;
-                    assetsGameElements = Assets.gameElements;
+                    var aSpr3: HSprite = a.spr;
+                    var assetsGameElements: SpriteLib = Assets.gameElements;
                                         aSpr3.set(assetsGameElements, "tinyArrow");
                 } else {
-                    var aSpr4: HSprite;
-                    aSpr4 = a.spr;
-                    var sprLib3: SpriteLib;
-                    sprLib3 = this.spr.lib;
-                    var sprGroupName3: String;
-                    sprGroupName3 = this.spr.groupName;
-                    var sprFrame2: Int;
-                    sprFrame2 = this.spr.frame;
+                    var aSpr4: HSprite = a.spr;
+                    var sprLib3: SpriteLib = this.spr.lib;
+                    var sprGroupName3: String = this.spr.groupName;
+                    var sprFrame2: Int = this.spr.frame;
                                         aSpr4.set(sprLib3, sprGroupName3, sprFrame2);
                 }
             }
@@ -210,23 +185,17 @@ class Bullet extends Entity {
             pivot6.isUndefined = false;
         } else {
             if (sprGroupName4 == "auraShard") {
-                var aSpr6: HSprite;
-                aSpr6 = a.spr;
-                var centerFactorX2: Float;
-                centerFactorX2 = 0.9 + Math.random() * 0.09999999999999998;
-                var pivot7: SpritePivot;
-                pivot7 = aSpr6.pivot;
+                var aSpr6: HSprite = a.spr;
+                var centerFactorX2: Float = 0.9 + Math.random() * 0.09999999999999998;
+                var pivot7: SpritePivot = aSpr6.pivot;
                 pivot7.centerFactorX = centerFactorX2;
                 pivot7.centerFactorY = 0.5;
                 pivot7.usingFactor = true;
                 pivot7.isUndefined = false;
             } else {
-                var aSpr7: HSprite;
-                aSpr7 = a.spr;
-                var centerFactorX3: Float;
-                centerFactorX3 = 0.7 + Math.random() * 0.10000000000000009;
-                var pivot8: SpritePivot;
-                pivot8 = aSpr7.pivot;
+                var aSpr7: HSprite = a.spr;
+                var centerFactorX3: Float = 0.7 + Math.random() * 0.10000000000000009;
+                var pivot8: SpritePivot = aSpr7.pivot;
                 pivot8.centerFactorX = centerFactorX3;
                 pivot8.centerFactorY = 0.5;
                 pivot8.usingFactor = true;
@@ -288,22 +257,9 @@ class Bullet extends Entity {
                 }
                 flag2 = kindId != null;
             }
-            var hasAmmo: Bool;
-            if (flag2) {
-                hasAmmo = wItem.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
-            if (!hasAmmo && !w.item.hasTag("ForceAmmoDrop")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.unlimitedAmmo) {
-                    var wItem2: tool.InventItem = w.item;
-                    flag = cast(wItem2.getItemData().commonProps.ammo, Int) > 0;
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = true;
-            }
+            var hasAmmo: Bool = flag2 && wItem.getItemData().commonProps.ammo != null;
+            flag = !(!hasAmmo && !w.item.hasTag("ForceAmmoDrop"))
+                || this._level.game.data.cgData != null && this._level.game.data.cgData.unlimitedAmmo && cast(w.item.getItemData().commonProps.ammo, Int) > 0;
         } else {
             flag = false;
         }
@@ -475,11 +431,8 @@ class Bullet extends Entity {
     public override function onStep(): Void {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
         super.onStep();
         if (this._level == null) {
             levelMap = null;
@@ -505,6 +458,7 @@ class Bullet extends Entity {
             return;
         }
         var hasQuadElementOnSpot: Bool = false;
+        var flag: Bool;
         if (this._level != null) {
             var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;
@@ -540,6 +494,7 @@ class Bullet extends Entity {
                 }
             }
         }
+        var flag2: Bool;
         if (!this.destroyed && !this.ignoreWalls && hasCollOnSpot) {
             if (this.ignoreOneWays) {
                 if (this._level == null) {
@@ -573,6 +528,7 @@ class Bullet extends Entity {
         } else {
             flag2 = false;
         }
+        var flag3: Bool;
         if (flag2) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -947,8 +903,7 @@ if (t <= 0.0) {
         if (flag) {
             this.onBlock(byEntity);
             if (this.hasAmmoToRetrieve()) {
-                var a: en.loot.Ammo;
-                a = this.createAmmoDrop();
+                var a: en.loot.Ammo = this.createAmmoDrop();
                 a.bulletBlocked(this);
             }
         }
@@ -972,8 +927,7 @@ if (t <= 0.0) {
                 this.playHitSound();
                 if (!e.dontStopBullets) {
                     if (this.hasAmmoToRetrieve() && this.stickAmmoOnVictims()) {
-                        var a: en.loot.Ammo;
-                        a = this.createAmmoDrop();
+                        var a: en.loot.Ammo = this.createAmmoDrop();
                         a.stickToEntity(this, e);
                     }
                     if (e.life <= 0 || e.destroyed) {
@@ -994,8 +948,7 @@ if (t <= 0.0) {
         if (this.switchToMagicOnPierce && !this.cd.hasSetS("magicSwitch", 99999.0, false)) {
             var flag: Bool;
             if (this.spr != null) {
-                var sprLib: SpriteLib;
-                sprLib = this.spr.lib;
+                var sprLib: SpriteLib = this.spr.lib;
                 flag = 0 >= 0 && sprLib.groups.exists("magicArrow") && (sprLib.groups.get("magicArrow") : LibGroup).frames.length > 0;
             } else {
                 flag = false;
@@ -1044,7 +997,7 @@ if (t <= 0.0) {
                                 var spot:Int=spot;
                                 var index=cx+cy*spots.wid;
                                 if(index>=spots.fastSpots.length)matches2=false;
-                                else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches2=matches;}
+                                else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches2=matches;}
                             }else matches2=false;
                         }else matches2=true;
                     }
@@ -1071,7 +1024,7 @@ if (t <= 0.0) {
                                     var spot:Int=spot;
                                     var index=n+n2*spots.wid;
                                     if(index>=spots.fastSpots.length)matches3=false;
-                                    else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches3=matches;}
+                                    else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches3=matches;}
                                 }else matches3=false;
                             }else matches3=true;
                         }
@@ -1135,7 +1088,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=cy3+i*spots.wid;
                                             if(index>=spots.fastSpots.length)matches4=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches4=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches4=matches;}
                                         }else matches4=false;
                                     }else matches4=true;
                                 }
@@ -1174,7 +1127,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=i2+cy3*spots.wid;
                                             if(index>=spots.fastSpots.length)matches5=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches5=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches5=matches;}
                                         }else matches5=false;
                                     }else matches5=true;
                                 }
@@ -1224,7 +1177,7 @@ if (t <= 0.0) {
                                 var spot:Int=spot;
                                 var index=cx+cy*spots.wid;
                                 if(index>=spots.fastSpots.length)matches2=false;
-                                else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches2=matches;}
+                                else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches2=matches;}
                             }else matches2=false;
                         }else matches2=true;
                     }
@@ -1251,7 +1204,7 @@ if (t <= 0.0) {
                                     var spot:Int=spot;
                                     var index=n+n2*spots.wid;
                                     if(index>=spots.fastSpots.length)matches3=false;
-                                    else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches3=matches;}
+                                    else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches3=matches;}
                                 }else matches3=false;
                             }else matches3=true;
                         }
@@ -1315,7 +1268,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=cy3+i*spots.wid;
                                             if(index>=spots.fastSpots.length)matches4=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches4=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches4=matches;}
                                         }else matches4=false;
                                     }else matches4=true;
                                 }
@@ -1354,7 +1307,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=i2+cy3*spots.wid;
                                             if(index>=spots.fastSpots.length)matches5=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches5=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches5=matches;}
                                         }else matches5=false;
                                     }else matches5=true;
                                 }
@@ -1404,7 +1357,7 @@ if (t <= 0.0) {
                                 var spot:Int=spot;
                                 var index=cx+cy*spots.wid;
                                 if(index>=spots.fastSpots.length)matches2=false;
-                                else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches2=matches;}
+                                else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches2=matches;}
                             }else matches2=false;
                         }else matches2=true;
                     }
@@ -1431,7 +1384,7 @@ if (t <= 0.0) {
                                     var spot:Int=spot;
                                     var index=n+n2*spots.wid;
                                     if(index>=spots.fastSpots.length)matches3=false;
-                                    else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches3=matches;}
+                                    else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches3=matches;}
                                 }else matches3=false;
                             }else matches3=true;
                         }
@@ -1495,7 +1448,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=cy3+i*spots.wid;
                                             if(index>=spots.fastSpots.length)matches4=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches4=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches4=matches;}
                                         }else matches4=false;
                                     }else matches4=true;
                                 }
@@ -1534,7 +1487,7 @@ if (t <= 0.0) {
                                             var spot:Int=spot;
                                             var index=i2+cy3*spots.wid;
                                             if(index>=spots.fastSpots.length)matches5=false;
-                                            else{var item=spots.fastSpots[index]; var matches:Bool; if(item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0)matches=true;else matches=false;matches5=matches;}
+                                            else{var item=spots.fastSpots[index]; var matches: Bool = item!=null && ((spot>31?item.high:item.low)&(1<<spot))!=0;matches5=matches;}
                                         }else matches5=false;
                                     }else matches5=true;
                                 }
@@ -1584,14 +1537,10 @@ if (t <= 0.0) {
         if (this.disabled || this.cd.has("ignore" + e.__uid)) {
             return;
         }
-        var flag: Bool;
-        if (e._targetable && super.isOpponent(e)) {
-            var cd2: tool.Cooldown = this.cd;
-            flag = cd2.hasSetF("hit_" + e.__uid, this.hitFrequency * this.cd.baseFps, false);
-        } else {
-            flag = true;
-        }
-        if (flag || !this.canHit(e) || this.ignoreTrashMobs && Std.is(e, en.Mob) && (cast e : en.Mob).isTrashMob()) {
+        if (!(e._targetable && super.isOpponent(e))
+            || this.cd.hasSetF("hit_" + e.__uid, this.hitFrequency * this.cd.baseFps, false)
+            || !this.canHit(e)
+            || this.ignoreTrashMobs && Std.is(e, en.Mob) && (cast e : en.Mob).isTrashMob()) {
             return;
         }
         if (e.affects[6].length > 0) {
@@ -1683,8 +1632,7 @@ if (t <= 0.0) {
         }
         var hasColl: Bool;
         if (!this.ignoreWalls) {
-            var levelMap: LevelMap;
-            levelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             hasColl = levelMap.hasColl(cx2, cy2);
@@ -1694,14 +1642,14 @@ if (t <= 0.0) {
         var flag: Bool;
         if (hasColl) {
             if (this.ignoreOneWays) {
-                var levelMap2: LevelMap;
-                levelMap2 = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
-                var tileTest: Bool;
-                tileTest = cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei && (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei && (levelMap2.collisions[cx3 + cy3 * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx3, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; cx3 >= 0 && cx3 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx3 + probeY * levelMap2.wid] & 512 != 0; }))));
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var cx3: Int = this.cx;
+                var cy3: Int = this.cy;
+                var tileTest: Bool = cx3 >= 0
+                    && cx3 < levelMap2.wid
+                    && cy3 >= 0
+                    && cy3 < levelMap2.hei
+                    && (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei && (levelMap2.collisions[cx3 + cy3 * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx3, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; cx3 >= 0 && cx3 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx3 + probeY * levelMap2.wid] & 512 != 0; }))));
                 flag = !tileTest;
             } else {
                 flag = true;
@@ -1711,8 +1659,7 @@ if (t <= 0.0) {
         }
         var flag3: Bool;
         if (flag) {
-            var levelMap3: LevelMap;
-            levelMap3 = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
             var aboveCy: Int = this.cy - 1;
             var tileTest: Bool = cx4 >= 0 && cx4 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx4 + aboveCy * levelMap3.wid] & 512 != 0;

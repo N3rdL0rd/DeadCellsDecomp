@@ -62,10 +62,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (e._level == null ? null : e._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
                 cellToRoom2 = cellToRoom;
             }
@@ -74,10 +72,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
@@ -204,8 +200,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -247,8 +243,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap6: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -329,8 +325,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.scarf = tool.ScarfSegment.ScarfManager.create(this, "KingsHandBoss");
         for (s in this.scarf.scarfs) {
             for (seg in (cast s.segs : Array<tool.ScarfSegment>)) {
-                var segSpr: HSpriteBE;
-                segSpr = seg.spr;
+                var segSpr: HSpriteBE = seg.spr;
                 var pivot: SpritePivot;
                 pivot = segSpr.pivot;
                 pivot.centerFactorX = 0.2;
@@ -640,12 +635,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk8.dynOnCharging = function(r: Float) {
-            var flag: Bool;
-            var value3: Bool;
             var cdInst2: tool.Cooldown.ToolCdInst;
+            var value3: Bool;
             if (r <= 0.6) {
                 var arg0Cd: tool.Cooldown = this.cd;
                 var value4: Float = 0.09 * this.cd.baseFps;
+                var flag: Bool;
                 if (arg0Cd.has("stompRaising")) {
                     flag = true;
                 } else {
@@ -727,8 +722,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.shieldChargeCpt = (this.combatPhase >= 2 ? 2 : 1);
             this.cd.setF("charging", 3.0 * this.cd.baseFps, false);
             this.cd.setS("chargingRootResist", 0.9, false);
-            var frames4: Float;
-            frames4 = this.cd.getF("charging");
+            var frames4: Float = this.cd.getF("charging");
             this.lockAiS(frames4 / this.cd.baseFps);
             this.removeAllAffects(15);
         };
@@ -1011,11 +1005,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         s.dynOnCharging = function(r: Float) {
-            var flag: Bool;
             var n2: LevelMap;
             var cdInst2: tool.Cooldown.ToolCdInst;
             var arg0Cd: tool.Cooldown = this.cd;
             var value4: Float = 0.06 * this.cd.baseFps;
+            var flag: Bool;
             if (arg0Cd.has("fxStones")) {
                 flag = true;
             } else {
@@ -1175,19 +1169,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onReload();
         if (this.action == en.mob.boss.KHAction.KH_NextPhase) {
             if (this.playZone == null) {
-                var markers: Array<Marker>;
-                markers = ([] : Array<Marker>);
+                var markers: Array<Marker> = ([] : Array<Marker>);
                 for (item in this.bossRoom.getMarkersOfType("CustomSpot")) {
                     if (item.customId == "playZone") {
                         markers.push(item);
                     }
                 }
-                var marker: Marker;
-                marker = markers[0];
+                var marker: Marker = markers[0];
                 hxbit.Serializer.SEQ << 24;
                 hxbit.Serializer.UID++;
-                var left: Int;
-                left = marker.cx + this.bossRoom.x;
+                var left: Int = marker.cx + this.bossRoom.x;
                 var y: Int;
                 y = marker.cy + this.bossRoom.y;
                 var width: Int;
@@ -1235,8 +1226,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag: Bool;
                 if (e2.life > 0 && !e2.destroyed) {
                     var this2: en.mob.boss.KingsHand = this;
@@ -1248,8 +1238,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (area.relativeTo == null) {
                                         value = area.x;
                                     } else {
-                                        var relativeTo2: Entity;
-                                        relativeTo2 = area.relativeTo;
+                                        var relativeTo2: Entity = area.relativeTo;
                                         value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var flag2: Bool;
@@ -1258,8 +1247,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value2 = area.x;
                                         } else {
-                                            var relativeTo3: Entity;
-                                            relativeTo3 = area.relativeTo;
+                                            var relativeTo3: Entity = area.relativeTo;
                                             value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1272,15 +1260,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value3 = area.y;
                                         } else {
-                                            var length2: Int;
-                                            length2 = area.relativeTo.affects[0].length;
+                                            var length2: Int = area.relativeTo.affects[0].length;
                                             if (length2 > 0) {
-                                                var relativeTo4: Entity;
-                                                relativeTo4 = area.relativeTo;
+                                                var relativeTo4: Entity = area.relativeTo;
                                                 value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo5: Entity;
-                                                relativeTo5 = area.relativeTo;
+                                                var relativeTo5: Entity = area.relativeTo;
                                                 value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1293,15 +1278,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value4 = area.y;
                                         } else {
-                                            var length3: Int;
-                                            length3 = area.relativeTo.affects[0].length;
+                                            var length3: Int = area.relativeTo.affects[0].length;
                                             if (length3 > 0) {
-                                                var relativeTo6: Entity;
-                                                relativeTo6 = area.relativeTo;
+                                                var relativeTo6: Entity = area.relativeTo;
                                                 value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo7: Entity;
-                                                relativeTo7 = area.relativeTo;
+                                                var relativeTo7: Entity = area.relativeTo;
                                                 value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1314,8 +1296,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (area.relativeTo == null) {
                                         value5 = area.x;
                                     } else {
-                                        var relativeTo8: Entity;
-                                        relativeTo8 = area.relativeTo;
+                                        var relativeTo8: Entity = area.relativeTo;
                                         value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var flag4: Bool;
@@ -1324,8 +1305,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value6 = area.x;
                                         } else {
-                                            var relativeTo9: Entity;
-                                            relativeTo9 = area.relativeTo;
+                                            var relativeTo9: Entity = area.relativeTo;
                                             value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + area.widPx * 0.5;
@@ -1338,15 +1318,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value7 = area.y;
                                         } else {
-                                            var length4: Int;
-                                            length4 = area.relativeTo.affects[0].length;
+                                            var length4: Int = area.relativeTo.affects[0].length;
                                             if (length4 > 0) {
-                                                var relativeTo10: Entity;
-                                                relativeTo10 = area.relativeTo;
+                                                var relativeTo10: Entity = area.relativeTo;
                                                 value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo11: Entity;
-                                                relativeTo11 = area.relativeTo;
+                                                var relativeTo11: Entity = area.relativeTo;
                                                 value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1359,15 +1336,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value8 = area.y;
                                         } else {
-                                            var length5: Int;
-                                            length5 = area.relativeTo.affects[0].length;
+                                            var length5: Int = area.relativeTo.affects[0].length;
                                             if (length5 > 0) {
-                                                var relativeTo12: Entity;
-                                                relativeTo12 = area.relativeTo;
+                                                var relativeTo12: Entity = area.relativeTo;
                                                 value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo13: Entity;
-                                                relativeTo13 = area.relativeTo;
+                                                var relativeTo13: Entity = area.relativeTo;
                                                 value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1382,38 +1356,31 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (area.relativeTo == null) {
                                         value9 = area.x;
                                     } else {
-                                        var relativeTo14: Entity;
-                                        relativeTo14 = area.relativeTo;
+                                        var relativeTo14: Entity = area.relativeTo;
                                         value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var value10: Float;
                                     if (area.relativeTo == null) {
                                         value10 = area.y;
                                     } else {
-                                        var length6: Int;
-                                        length6 = area.relativeTo.affects[0].length;
+                                        var length6: Int = area.relativeTo.affects[0].length;
                                         if (length6 > 0) {
-                                            var relativeTo15: Entity;
-                                            relativeTo15 = area.relativeTo;
+                                            var relativeTo15: Entity = area.relativeTo;
                                             value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
-                                            var relativeTo16: Entity;
-                                            relativeTo16 = area.relativeTo;
+                                            var relativeTo16: Entity = area.relativeTo;
                                             value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var eX: Float;
-                                    eX = (e2.cx + e2.xr) * 24.0;
-                                    var eCenterY: Float;
-                                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                                     flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                                 } else {
                                     var value13: Float;
                                     if (area.relativeTo == null) {
                                         value13 = area.x;
                                     } else {
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = area.relativeTo;
+                                        var relativeTo17: Entity = area.relativeTo;
                                         value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var flag6: Bool;
@@ -1422,8 +1389,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value14 = area.x;
                                         } else {
-                                            var relativeTo18: Entity;
-                                            relativeTo18 = area.relativeTo;
+                                            var relativeTo18: Entity = area.relativeTo;
                                             value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
                                         flag6 = (e2.cx + e2.xr) * 24.0 < value14 + area.widPx * 0.5 + e2.radius * 0.75;
@@ -1436,15 +1402,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value15 = area.y;
                                         } else {
-                                            var length7: Int;
-                                            length7 = area.relativeTo.affects[0].length;
+                                            var length7: Int = area.relativeTo.affects[0].length;
                                             if (length7 > 0) {
-                                                var relativeTo19: Entity;
-                                                relativeTo19 = area.relativeTo;
+                                                var relativeTo19: Entity = area.relativeTo;
                                                 value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo20: Entity;
-                                                relativeTo20 = area.relativeTo;
+                                                var relativeTo20: Entity = area.relativeTo;
                                                 value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1457,15 +1420,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (area.relativeTo == null) {
                                             value16 = area.y;
                                         } else {
-                                            var length8: Int;
-                                            length8 = area.relativeTo.affects[0].length;
+                                            var length8: Int = area.relativeTo.affects[0].length;
                                             if (length8 > 0) {
-                                                var relativeTo21: Entity;
-                                                relativeTo21 = area.relativeTo;
+                                                var relativeTo21: Entity = area.relativeTo;
                                                 value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
-                                                var relativeTo22: Entity;
-                                                relativeTo22 = area.relativeTo;
+                                                var relativeTo22: Entity = area.relativeTo;
                                                 value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                             }
                                         }
@@ -1536,10 +1496,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
+                    var cx2: Int = this.cx;
+                    var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -1548,10 +1506,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -1562,10 +1518,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (flag && e.cy >= cy && cy + height - 1 >= e.cy) {
                 for (i3 in 0...dh.elementsCount) {
                     if (!dh.all[i3].out) {
-                        var diff: Float;
-                        diff = (cast(dh.all[i3].item, Int) : Int) - (e.cx : Int);
-                        var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        all2 = dh.all[i3];
+                        var diff: Float = (cast(dh.all[i3].item, Int) : Int) - (e.cx : Int);
+                        var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                         var score: Float;
                         score = all2.score;
                         score = all2.score + ((diff < 0.0 ? -diff : diff) <= 4.0 ? -5.0 : 0.0);
@@ -1758,10 +1712,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
+                    var cx2: Int = this.cx;
+                    var cy2: Int = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -1770,10 +1722,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -1787,10 +1737,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var cy3: Int;
-                    cy3 = this.cy;
+                    var cx3: Int = this.cx;
+                    var cy3: Int = this.cy;
                     var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
                     cellToRoom = cellToRoom3;
                 }
@@ -1799,10 +1747,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
-                    var e1Cx: Int;
-                    e1Cx = e.cx;
-                    var e1Cy: Int;
-                    e1Cy = e.cy;
+                    var e1Cx: Int = e.cx;
+                    var e1Cy: Int = e.cy;
                     var cellToRoom4: Int = (e1Cx >= 0 && e1Cx < levelMap4.wid && e1Cy >= 0 && e1Cy < levelMap4.hei ? levelMap4.cellToRoom[e1Cx + e1Cy * levelMap4.wid] : -1);
                     cellToRoom2 = cellToRoom4;
                 }
@@ -1818,10 +1764,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom = -1;
             } else {
                 var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Int;
-                cx4 = this.cx;
-                var cy4: Int;
-                cy4 = this.cy;
+                var cx4: Int = this.cx;
+                var cy4: Int = this.cy;
                 var cellToRoom5: Int = (cx4 >= 0 && cx4 < levelMap5.wid && cy4 >= 0 && cy4 < levelMap5.hei ? levelMap5.cellToRoom[cx4 + cy4 * levelMap5.wid] : -1);
                 cellToRoom = cellToRoom5;
             }
@@ -1830,10 +1774,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom2 = -1;
             } else {
                 var levelMap6: LevelMap = (e._level == null ? null : e._level.map);
-                var e2Cx: Int;
-                e2Cx = e.cx;
-                var e2Cy: Int;
-                e2Cy = e.cy;
+                var e2Cx: Int = e.cx;
+                var e2Cy: Int = e.cy;
                 var cellToRoom6: Int = (e2Cx >= 0 && e2Cx < levelMap6.wid && e2Cy >= 0 && e2Cy < levelMap6.hei ? levelMap6.cellToRoom[e2Cx + e2Cy * levelMap6.wid] : -1);
                 cellToRoom2 = cellToRoom6;
             }
@@ -1873,12 +1815,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (br_numActivated == 4) {
                 var user2: User = (this._level == null ? null : this._level.game.user);
                 if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
-                    var spawnX: Int;
-                    spawnX = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var spawnY: Int;
-                    spawnY = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var gameHero: en.Hero;
-                    gameHero = this._level.game.hero;
+                    var spawnX: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var spawnY: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var gameHero: en.Hero = this._level.game.hero;
                     (new en.inter.HotkBossCellNote(this._level, spawnX, spawnY, (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)))).init();
                 }
             }
@@ -1892,10 +1831,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                 cellToRoom2 = cellToRoom;
             }
@@ -1904,10 +1841,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
@@ -1928,10 +1863,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                 cellToRoom2 = cellToRoom;
             }
@@ -1940,10 +1873,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
@@ -1964,10 +1895,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                 cellToRoom2 = cellToRoom;
             }
@@ -1976,10 +1905,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }
@@ -2020,22 +1947,17 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2.canBeHitBy(g)) {
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var gX: Float;
-                    gX = (g.cx + g.xr) * 24.0;
-                    var gCenterY: Float;
-                    gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var gX: Float = (g.cx + g.xr) * 24.0;
+                    var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     distSq = (gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY);
                 }
                 flag = distSq <= r * r;
@@ -2073,8 +1995,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 case TBool:
                     infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var infPower3: Array<Float>;
-                    infPower3 = infPower;
+                    var infPower3: Array<Float> = infPower;
                     if (infPower3.length == 1) {
                         if (flag2 || Cdb.NO_RANDOM) {
                             infPower2 = infPower3[0];
@@ -2123,24 +2044,19 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (listCurrentQuadElement == null) {
                         distSq = 99999.0;
                     } else {
-                        var value10: Float;
-                        value10 = 0.020833333333333332;
-                        var dx: Float;
-                        dx = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var gCenterY: Float;
-                        gCenterY = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
+                        var value10: Float = 0.020833333333333332;
+                        var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
                         distSq = dx * dx + gCenterY * gCenterY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if (dist < infRadius) {
-                    var baseDmg: Float;
-                    baseDmg = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    var baseDmg: Float = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
                     if (baseDmg <= 0.0) {
                         continue;
                     }
-                    var is2: Bool;
-                    is2 = true;
+                    var is2: Bool = true;
                     if (g.parent != null) {
                         is2 = Std.is(g.parent, en.Hero);
                     }
@@ -2161,8 +2077,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.move.goto(this.nemesisTarget.cx, this.cy);
             } else {
                 if (this.aTarget == null || !this.move.goto(this.aTarget.cx, this.cy)) {
-                    var doorSocle: en.active.EtheralDoorSocle;
-                    doorSocle = super.getNearestEtheralDoor();
+                    var doorSocle: en.active.EtheralDoorSocle = super.getNearestEtheralDoor();
                     if (doorSocle != null) {
                         super.setAttackTarget(doorSocle);
                         this.move.goto(doorSocle.cx, this.cy);
@@ -2180,8 +2095,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var flag: Bool;
         if (super.getOldSkill("parry").isReady()) {
             var queuedSkill: tool.skill.OldMobSkill = null;
-            var flag2: Bool = (this.queuedOldSkill == null ? false : queuedSkill == null || this.queuedOldSkill.a == queuedSkill);
-            flag = !flag2;
+            flag = !(this.queuedOldSkill == null ? false : queuedSkill == null || this.queuedOldSkill.a == queuedSkill);
         } else {
             flag = false;
         }
@@ -2221,10 +2135,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget.cx + aTarget.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget.cy + aTarget.yr - roundtripScale * aTarget.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget.cy + aTarget.yr - roundtripScale * aTarget.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -2250,10 +2162,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 distSq = 99999.0;
                             } else {
                                 var roundtripScale:Float = 0.020833333333333332;
-                                var dx: Float;
-                                dx = this.cx + this.xr - (e.cx + e.xr);
-                                var centerY: Float;
-                                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                                 distSq = dx * dx + centerY * centerY;
                             }
                             dist = Math.sqrt(distSq);
@@ -2267,8 +2177,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var flag6: Bool;
                 if (flag5) {
-                    var eDx: Float;
-                    eDx = e.dx;
+                    var eDx: Float = e.dx;
                     flag6 = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) == ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                 } else {
                     flag6 = false;
@@ -2822,13 +2731,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this) && !(e2.cy + this.yr < scy)) {
                 var value3: Float = (e2.cx + e2.xr) * 24.0 - scx * 24.0;
                 if ((value3 < 0.0 ? -value3 : value3) <= 48.0 && !e2.cd.hasSetF("stompHit", cast(inf.props.effectCD, Float) * e2.cd.baseFps, false)) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e2);
@@ -2979,8 +2886,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var playZone3: Platform = this.playZone;
             if (playZone3.left + playZone3.wid - 1 < this.cx) {
-                var playZone2: Platform;
-                playZone2 = this.playZone;
+                var playZone2: Platform = this.playZone;
                 super.setPosCase(playZone2.left + playZone2.wid - 1, this.playZone.walkY, null, null);
             }
         }

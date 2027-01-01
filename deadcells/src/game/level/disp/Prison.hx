@@ -89,30 +89,24 @@ class Prison extends BiomeDisp {
         var flags: Int = 16777216;
         for (y in 0...(this.lmap.hei >> 1)) {
             for (x in 0...(this.lmap.wid >> 1)) {
-                var cx: Int;
-                cx = x << 1;
-                var cy: Int;
-                cy = y << 1;
-                var v: Float;
-                v = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
+                var cx: Int = x << 1;
+                var cy: Int = y << 1;
+                var v: Float = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
                 if (v <= 0.1) {
                     continue;
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var flag: Bool;
+                var lmap3: LevelMap = this.lmap;
                 var rtSolid = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1 : true;
+                var flag: Bool;
                 if (rtSolid) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    var lmap2: LevelMap = this.lmap;
                     flag = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
                 } else {
                     flag = false;
                 }
                 var flag2: Bool;
                 if (flag) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
+                    var lmap4: LevelMap = this.lmap;
                     var rtcx = cx + 1;
                     flag2 = rtcx >= 0 && rtcx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rtcx + cy * lmap4.wid] & 225 == 1 : true;
                 } else {
@@ -120,8 +114,7 @@ class Prison extends BiomeDisp {
                 }
                 var flag3: Bool;
                 if (flag2) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
+                    var lmap5: LevelMap = this.lmap;
                     var rtcx = cx + 1;
                     flag3 = !(rtcx >= 0 && rtcx < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[rtcx + cy * lmap5.wid] & 64 != 0);
                 } else {
@@ -129,8 +122,7 @@ class Prison extends BiomeDisp {
                 }
                 var flag4: Bool;
                 if (flag3) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
+                    var lmap6: LevelMap = this.lmap;
                     var rtcy = cy + 1;
                     flag4 = cx >= 0 && cx < lmap6.wid && rtcy >= 0 && rtcy < lmap6.hei ? lmap6.collisions[cx + rtcy * lmap6.wid] & 225 == 1 : true;
                 } else {
@@ -138,8 +130,7 @@ class Prison extends BiomeDisp {
                 }
                 var flag5: Bool;
                 if (flag4) {
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
+                    var lmap7: LevelMap = this.lmap;
                     var rtcy = cy + 1;
                     flag5 = !(cx >= 0 && cx < lmap7.wid && rtcy >= 0 && rtcy < lmap7.hei && lmap7.collisions[cx + rtcy * lmap7.wid] & 64 != 0);
                 } else {
@@ -147,10 +138,8 @@ class Prison extends BiomeDisp {
                 }
                 var flag6: Bool;
                 if (flag5) {
-                    var lmap8: LevelMap;
-                    lmap8 = this.lmap;
-                    var rightCx: Int;
-                    rightCx = cx + 1;
+                    var lmap8: LevelMap = this.lmap;
+                    var rightCx: Int = cx + 1;
                     var rtcy = cy + 1;
                     flag6 = rightCx >= 0 && rightCx < lmap8.wid && rtcy >= 0 && rtcy < lmap8.hei ? lmap8.collisions[rightCx + rtcy * lmap8.wid] & 225 == 1 : true;
                 } else {
@@ -158,10 +147,8 @@ class Prison extends BiomeDisp {
                 }
                 var flag7: Bool;
                 if (flag6) {
-                    var lmap9: LevelMap;
-                    lmap9 = this.lmap;
-                    var rightCx: Int;
-                    rightCx = cx + 1;
+                    var lmap9: LevelMap = this.lmap;
+                    var rightCx: Int = cx + 1;
                     var rtcy = cy + 1;
                     flag7 = !(rightCx >= 0 && rightCx < lmap9.wid && rtcy >= 0 && rtcy < lmap9.hei && lmap9.collisions[rightCx + rtcy * lmap9.wid] & 64 != 0);
                 } else {
@@ -170,8 +157,7 @@ class Prison extends BiomeDisp {
                 if (flag7) {
                     var p = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
                     if (threshold < p) {
-                        var t: h2d.Tile;
-                        t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
+                        var t: h2d.Tile = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
                         var rng: Rand;
                         rng = this.rng;
                         var seed: Float;
@@ -200,10 +186,8 @@ class Prison extends BiomeDisp {
         if (r.rType == "FlaskRoom") {
             var up: Marker = r.getMarker("FlaskAlcove", null, false);
             if (up != null) {
-                var gx: Int;
-                gx = (r.x + up.cx) * 24;
-                var gy: Int;
-                gy = (r.y + up.cy) * 24 - 2;
+                var gx: Int = (r.x + up.cx) * 24;
+                var gy: Int = (r.y + up.cy) * 24 - 2;
                 super.addPixelTile(this.groupFrontWallProps, this.level.slib.getTile("groundCells", 0, 0.5, 0.0, null), gx, gy, 16777216, null, null, null, null, null);
                 var fx: HSprite = this.level.slib.h_get("groundCellsAdd", 0.5, 0.0);
                 fx.blendMode = h2d.BlendMode.Add;
@@ -217,8 +201,7 @@ class Prison extends BiomeDisp {
         var flag: Bool;
         if (r.rTemplate == "GardenerCorridor" && pr.Game.ME != null && pr.Game.ME.user != null) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
-            var counter: Null<Int>;
-            counter = (userStory.counters.exists("greenhouseReached") ? userStory.counters.get("greenhouseReached") : 0);
+            var counter: Null<Int> = (userStory.counters.exists("greenhouseReached") ? userStory.counters.get("greenhouseReached") : 0);
             flag = counter == 1;
         } else {
             flag = false;
@@ -226,47 +209,38 @@ class Prison extends BiomeDisp {
         if (flag && pr.Game.ME.user.itemMeta.hasRevealedItem("RoyalGardener")) {
             var marker: Marker = r.getMarker("CustomDeco", "gardenerGoneTrace");
             if (marker != null) {
-                var posX: Int;
-                posX = (r.x + marker.cx) * 24;
-                var posY: Int;
-                posY = (r.y + marker.cy + 1) * 24;
-                var tile: h2d.Tile;
-                tile = this.level.slib.getTile("gardenerGonePathSprite", 0, 0.0, 1.0, null);
+                var posX: Int = (r.x + marker.cx) * 24;
+                var posY: Int = (r.y + marker.cy + 1) * 24;
+                var tile: h2d.Tile = this.level.slib.getTile("gardenerGonePathSprite", 0, 0.0, 1.0, null);
                 super.addPixelTile(this.groupMainProps, tile, posX, posY, 786432, null, null, null, null, null);
             }
         }
         for (cx in r.x...r.x + r.wid) {
             for (cy in r.y...r.y + r.hei) {
-                var lmap5: LevelMap;
-                lmap5 = this.lmap;
-                var df: Int;
-                df = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
+                var lmap5: LevelMap = this.lmap;
+                var df: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
                 if (df & 512 == 0 || df & 49152 == 0 || df & 2097152 != 0) {
                     continue;
                 }
                 {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    var lmap2: LevelMap = this.lmap;
                     var x_var248: Int = cx - 1;
                     var decoGrid: Int = (x_var248 >= 0 && x_var248 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[x_var248 + cy * lmap2.wid] : 0);
                     var hasLeftSpace: Bool;
                     if (decoGrid & 512 != 0) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
+                        var lmap3: LevelMap = this.lmap;
                         var x_var265: Int = cx - 1;
                     var decoGrid2: Int = (x_var265 >= 0 && x_var265 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[x_var265 + cy * lmap3.wid] : 0);
                         hasLeftSpace = decoGrid2 & 131072 == 0;
                     } else {
                         hasLeftSpace = false;
                     }
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
+                    var lmap6: LevelMap = this.lmap;
                     var x_var285: Int = cx + 1;
                     var decoGrid3: Int = (x_var285 >= 0 && x_var285 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[x_var285 + cy * lmap6.wid] : 0);
                     var hasRightSpace: Bool;
                     if (decoGrid3 & 512 != 0) {
-                        var lmap4: LevelMap;
-                        lmap4 = this.lmap;
+                        var lmap4: LevelMap = this.lmap;
                         var x_var302: Int = cx + 1;
                     var decoGrid4: Int = (x_var302 >= 0 && x_var302 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[x_var302 + cy * lmap4.wid] : 0);
                         hasRightSpace = decoGrid4 & 131072 == 0;
@@ -278,27 +252,20 @@ class Prison extends BiomeDisp {
                     }
                     var n3: Int;
                     if (hasLeftSpace && hasRightSpace) {
-                        var rng2: Rand;
-                        rng2 = this.rng;
+                        var rng2: Rand = this.rng;
                         n3 = rng2.random(2) * 2 - 1;
                     } else {
                         n3 = (hasLeftSpace ? -1 : 1);
                     }
-                    var px: Float;
-                    px = cx + n3 + 0.5;
+                    var px: Float = cx + n3 + 0.5;
                     px *= 24.0;
-                    var py: Int;
-                    py = (cy + 1) * 24;
-                    var mdist: Int;
-                    mdist = 96;
+                    var py: Int = (cy + 1) * 24;
+                    var mdist: Int = 96;
                     mdist *= mdist;
-                    var skip: Bool;
-                    skip = false;
+                    var skip: Bool = false;
                     for (p in this.lightPoints) {
-                        var pCx: Float;
-                        pCx = p.cx;
-                        var pCy: Float;
-                        pCy = p.cy;
+                        var pCx: Float = p.cx;
+                        var pCy: Float = p.cy;
                         if ((pCx - px) * (pCx - px) + (pCy - py) * (pCy - py) < mdist) {
                             skip = true;
                             break;
@@ -307,10 +274,8 @@ class Prison extends BiomeDisp {
                     if (skip) {
                         continue;
                     }
-                    var lp: tool.CPoint;
-                    lp = new tool.CPoint(Std.int(px), Std.int(py));
-                    var rng3: Rand;
-                    rng3 = this.rng;
+                    var lp: tool.CPoint = new tool.CPoint(Std.int(px), Std.int(py));
+                    var rng3: Rand = this.rng;
                     if (rng3.random(2) > 0 && this.biome == "PrisonDepths") {
                         this.addMushroom(lp.cx, lp.cy);
                     } else {
@@ -346,17 +311,14 @@ class Prison extends BiomeDisp {
         }
         if (z.flags & 16 == 0 && z.hasGround && z.xmax - z.xmin >= 3) {
             if (z.xmax - z.xmin < z.ymax - z.ymin && z.xmax - z.xmin < 6 && z.ymax - z.ymin < 12) {
-                var rng2: Rand;
-                rng2 = this.rng;
-                var seed3: Float;
-                seed3 = (rng2.seed * 16807.0) % 2147483647.0;
+                var rng2: Rand = this.rng;
+                var seed3: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed3;
                 if (((Std.int(seed3) & 1073741823) : Int) % 2 * 2 - 1 > 0) {
                     this.addShelves(z);
                 }
             } else {
-                var big: Bool;
-                big = z.ymax - z.ymin > 4 && z.xmax - z.xmin > 6;
+                var big: Bool = z.ymax - z.ymin > 4 && z.xmax - z.xmin > 6;
                 if (big) {
                     if (this.smallHoleBgTex != null && z.xmax - z.xmin < 12 && this.smallHoleBgTex.length > 0) {
                         this.addSmallArch(z);
@@ -374,10 +336,8 @@ class Prison extends BiomeDisp {
                 var flag: Bool;
                 if (z.hasCeiling && z.flags & 262144 == 0) {
                     if (z.flags & 16 == 0) {
-                        var rng3: Rand;
-                        rng3 = this.rng;
-                        var seed4: Float;
-                        seed4 = (rng3.seed * 16807.0) % 2147483647.0;
+                        var rng3: Rand = this.rng;
+                        var seed4: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed4;
                         flag = ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < 0.75;
                     } else {
@@ -387,33 +347,25 @@ class Prison extends BiomeDisp {
                     flag = false;
                 }
                 if (flag) {
-                    var n: Int;
-                    n = z.xmax - z.xmin - 1;
+                    var n: Int = z.xmax - z.xmin - 1;
                     if (n == 0) {
                         n = 1;
                     }
-                    var dx: Float;
-                    dx = (z.xmax - z.xmin) * 24 / (n + 1);
-                    var dy: Float;
-                    dy = (z.ymax - z.ymin) * 24 / (n + 1);
-                    var heights2: Array<Int>;
-                    heights2 = ([] : Array<Int>);
+                    var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
+                    var dy: Float = (z.ymax - z.ymin) * 24 / (n + 1);
+                    var heights2: Array<Int> = ([] : Array<Int>);
                     for (i in 0...n) {
-                        var rng4: Rand;
-                        rng4 = this.rng;
+                        var rng4: Rand = this.rng;
                         var seed: Float;
                         seed = rng4.seed;
-                        var seed5: Float;
-                        seed5 = (rng4.seed * 16807.0) % 2147483647.0;
+                        var seed5: Float = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = seed5;
                         heights2.push(Std.int((i + 1) * dy + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
                     }
-                    var heights: Array<Int>;
-                    heights = heights2;
+                    var heights: Array<Int> = heights2;
                     Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
                     for (i in 0...n) {
-                        var px: Int;
-                        px = Std.int(z.xmin * 24 + dx * (i + 1));
+                        var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
                         this.addSuspendedCage(px, z.ymin * 24, cast(heights.pop(), Int));
                     }
                 } else {
@@ -502,8 +454,7 @@ class Prison extends BiomeDisp {
         var margin: Float = ((z.xmax - z.xmin) * 24 - ndoors * tile.width) / (ndoors + 1);
         var floorY: Int = z.ymax * 24;
         for (i in 0...ndoors) {
-            var doorX: Int;
-            doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var doorX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
         }
     }
@@ -543,12 +494,10 @@ class Prison extends BiomeDisp {
                 groupBackWallProps = this.groupBackWallProps;
                 var rng: Rand;
                 rng = this.rng;
-                var tilesLength: Int;
-                tilesLength = tiles.length;
+                var tilesLength: Int = tiles.length;
                 var seed: Float;
                 seed = rng.seed;
-                var seed3: Float;
-                seed3 = (rng.seed * 16807.0) % 2147483647.0;
+                var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
                 rng.seed = seed3;
                 super.addPixelTile(groupBackWallProps, tiles[((Std.int(seed3) & 1073741823) : Int) % tilesLength], Std.int(z.xmin * 24 + (i + 0.5) * twid), Std.int(z.ymin * 24 + (j + 1.5) * thei), 262144, 262144, null, null, null, null);
             }
@@ -595,8 +544,7 @@ class Prison extends BiomeDisp {
         var dy: Float = (z.ymax - z.ymin) * 24 / n;
         var flags: Int = 262144;
         for (i in 0...n) {
-            var py: Int;
-            py = Std.int(z.ymin * 24 + dy * (i + 0.5));
+            var py: Int = Std.int(z.ymin * 24 + dy * (i + 0.5));
             super.addPixelTile(this.groupBackWallProps, tile, px, py, flags, flags, null, null, null, null);
         }
     }
@@ -684,32 +632,22 @@ class Prison extends BiomeDisp {
         super.postUpdate();
         var vp: Viewport = this.level.viewport;
         for (gr in this.godRays) {
-            var levelViewport: Viewport;
-            levelViewport = this.level.viewport;
-            var roomX: Float;
-            roomX = (gr.room.x : Int) * 24;
-            var roomY: Float;
-            roomY = (gr.room.y : Int) * 24;
+            var levelViewport: Viewport = this.level.viewport;
+            var roomX: Float = (gr.room.x : Int) * 24;
+            var roomY: Float = (gr.room.y : Int) * 24;
             var wid: Int;
             wid = levelViewport.wid;
             gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
-                var grRoom: Room;
-                grRoom = gr.room;
-                var xmid: Float;
-                xmid = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
-                var grRoom2: Room;
-                grRoom2 = gr.room;
-                var ymid: Float;
-                ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
+                var grRoom: Room = gr.room;
+                var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
+                var grRoom2: Room = gr.room;
+                var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var cosVal: Float;
-                    cosVal = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
-                    var dx: Float;
-                    dx = (vp.x - xmid) * (1.0 - e.z);
-                    var dy: Float;
-                    dy = (vp.y - ymid) * (1.0 - e.z);
+                    var dx: Float = (vp.x - xmid) * (1.0 - e.z);
+                    var dy: Float = (vp.y - ymid) * (1.0 - e.z);
                     e.be.x = e.x + dx;
                     e.be.y = e.y + dy;
                 }
@@ -725,13 +663,11 @@ class Prison extends BiomeDisp {
                 var spotK:Int = 5;
                 var lmap:LevelMap;
                 lmap = this.lmap;
-                var cellIdx:Int;
-                cellIdx = cx + cy * lmap.wid;
+                var cellIdx: Int = cx + cy * lmap.wid;
                 if (cellIdx >= lmap.fastSpots.length) {
                     flag = false;
                 } else {
-                    var fastSpot:SpotFlags;
-                    fastSpot = lmap.fastSpots[cellIdx];
+                    var fastSpot: SpotFlags = lmap.fastSpots[cellIdx];
                     flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
             } else {

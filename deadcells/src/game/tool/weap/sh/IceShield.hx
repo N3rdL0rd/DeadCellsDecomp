@@ -69,10 +69,8 @@ class IceShield extends tool.weap.BaseShield {
             if (target == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = owner.cx + owner.xr - (target.cx + target.xr);
-                var ownerCenterY: Float;
-                ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                var dx: Float = owner.cx + owner.xr - (target.cx + target.xr);
+                var ownerCenterY: Float = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
                 distSq = dx * dx + ownerCenterY * ownerCenterY;
             }
             dist = Math.sqrt(distSq);
@@ -116,18 +114,13 @@ class IceShield extends tool.weap.BaseShield {
             entitys.push(sourceAtk.source);
         }
         for (e in targets) {
-            var ratio: Float;
-            ratio = this.getIntensityFromDist(e, cast(range, Float));
-            var owner6: en.Hero;
-            owner6 = this.owner;
+            var ratio: Float = this.getIntensityFromDist(e, cast(range, Float));
+            var owner6: en.Hero = this.owner;
             var item: tool.InventItem;
             item = this.item;
-            var propsPower: Dynamic;
-            propsPower = this.itemInf.props.power;
-            var rand: libs.Rand;
-            rand = null;
-            var flag2: Bool;
-            flag2 = false;
+            var propsPower: Dynamic = this.itemInf.props.power;
+            var rand: libs.Rand = null;
+            var flag2: Bool = false;
             var propsPower2: Float;
             if (propsPower == null) {
                 propsPower2 = 0.0;
@@ -140,14 +133,12 @@ class IceShield extends tool.weap.BaseShield {
                     case TBool:
                         propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var propsPower3: Array<Float>;
-                        propsPower3 = propsPower;
+                        var propsPower3: Array<Float> = propsPower;
                         if (propsPower3.length == 1) {
                             if (flag2 || Cdb.NO_RANDOM) {
                                 propsPower2 = propsPower3[0];
                             } else {
-                                var propsPower4: Float;
-                                propsPower4 = propsPower3[0];
+                                var propsPower4: Float = propsPower3[0];
                                 var value: Float;
                                 if (rand == null) {
                                     value = 0.9 + Math.random() * 0.20000000000000007;
@@ -157,8 +148,7 @@ class IceShield extends tool.weap.BaseShield {
                                     rand.seed = seed;
                                     value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var value2: Float;
-                                value2 = propsPower4 * value;
+                                var value2: Float = propsPower4 * value;
                                 propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                             }
                         } else {
@@ -166,16 +156,12 @@ class IceShield extends tool.weap.BaseShield {
                                 propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
                             } else {
                                 if (rand == null) {
-                                    var propsPower5: Float;
-                                    propsPower5 = propsPower3[0];
-                                    var propsPower6: Float;
-                                    propsPower6 = propsPower3[1];
+                                    var propsPower5: Float = propsPower3[0];
+                                    var propsPower6: Float = propsPower3[1];
                                     propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
                                 } else {
-                                    var propsPower7: Float;
-                                    propsPower7 = propsPower3[0];
-                                    var seed2: Float;
-                                    seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                                    var propsPower7: Float = propsPower3[0];
+                                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
                                     rand.seed = seed2;
                                     propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
                                 }
@@ -195,8 +181,7 @@ class IceShield extends tool.weap.BaseShield {
             if (atk.isSuccess()) {
                 e.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
                 if (e.hasGravity) {
-                    var owner3: en.Hero;
-                    owner3 = this.owner;
+                    var owner3: en.Hero = this.owner;
                     var dir: Int;
                     if (e == null) {
                         dir = owner3.dir;

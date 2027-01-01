@@ -21,8 +21,7 @@ class Comb extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -70,8 +69,7 @@ class Comb extends tool.Weapon {
                         case TBool:
                             propsPrct3 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsPrct4: Array<Float>;
-                            propsPrct4 = propsPrct2;
+                            var propsPrct4: Array<Float> = propsPrct2;
                             if (propsPrct4.length == 1) {
                                 if (flag6 || Cdb.NO_RANDOM) {
                                     propsPrct3 = propsPrct4[0];
@@ -135,8 +133,7 @@ class Comb extends tool.Weapon {
                             case TBool:
                                 propsPrct6 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsPrct10: Array<Float>;
-                                propsPrct10 = propsPrct;
+                                var propsPrct10: Array<Float> = propsPrct;
                                 if (propsPrct10.length == 1) {
                                     if (flag9 || Cdb.NO_RANDOM) {
                                         propsPrct6 = propsPrct10[0];

@@ -197,8 +197,7 @@ class Inventory implements hxbit.Serializable {
 
     public function removeOne(k: String): Bool {
         for (i in this.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
             switch (iKind) {
                 case Weapon(id):
@@ -384,11 +383,9 @@ class Inventory implements hxbit.Serializable {
         for (i in 0...nbWeapons) {
             var flag: Bool;
             if (this.getEquippedWeaponOn(i) != null) {
-                var equippedWeaponOn: tool.InventItem;
-                equippedWeaponOn = this.getEquippedWeaponOn(i);
+                var equippedWeaponOn: tool.InventItem = this.getEquippedWeaponOn(i);
                 equippedWeaponOn.getItemData();
-                var itemData: Data.Item;
-                itemData = equippedWeaponOn._itemData;
+                var itemData: Data.Item = equippedWeaponOn._itemData;
                 flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (equippedWeaponOn.hasTag("DualWeaponBase") || equippedWeaponOn.hasTag("DualWeaponOffhand"));
             } else {
                 flag = false;
@@ -451,8 +448,7 @@ class Inventory implements hxbit.Serializable {
     public function countItemKind(ik: String): Int {
         var n: Int = 0;
         for (i in this.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
             switch (iKind) {
                 case Weapon(id):
@@ -514,8 +510,7 @@ class Inventory implements hxbit.Serializable {
     public function countItemGroup(g: Int): Int {
         var n: Int = 0;
         for (i in this.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var ik: String;
             switch (iKind) {
                 case Weapon(id):
@@ -555,8 +550,7 @@ class Inventory implements hxbit.Serializable {
     public function getItemGroup(g: Int): Array<tool.InventItem> {
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (i in this.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var ik: String;
             switch (iKind) {
                 case Weapon(id):
@@ -600,12 +594,9 @@ class Inventory implements hxbit.Serializable {
             var nbWeapons2: Int = this.nbWeapons;
             for (i in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(i) != null) {
-                    var equippedWeaponOn: tool.InventItem;
-                    equippedWeaponOn = this.getEquippedWeaponOn(i);
-                    var n2: Int;
-                    n2 = 0;
-                    var affixesLength: Int;
-                    affixesLength = equippedWeaponOn.affixes.length;
+                    var equippedWeaponOn: tool.InventItem = this.getEquippedWeaponOn(i);
+                    var n2: Int = 0;
+                    var affixesLength: Int = equippedWeaponOn.affixes.length;
                     for (i2 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[i2] == "TacticUp") {
                             n2++;
@@ -617,12 +608,9 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (i3 in 0...nbActives2) {
                 if (this.getActiveOn(i3) != null) {
-                    var activeOn: tool.InventItem;
-                    activeOn = this.getActiveOn(i3);
-                    var n3: Int;
-                    n3 = 0;
-                    var affixesLength3: Int;
-                    affixesLength3 = activeOn.affixes.length;
+                    var activeOn: tool.InventItem = this.getActiveOn(i3);
+                    var n3: Int = 0;
+                    var affixesLength3: Int = activeOn.affixes.length;
                     for (i4 in 0...affixesLength3) {
                         if (activeOn.affixes[i4] == "TacticUp") {
                             n3++;
@@ -633,12 +621,9 @@ class Inventory implements hxbit.Serializable {
             }
             var n4: Int;
             if (this.hasTalisman()) {
-                var talisman: tool.InventItem;
-                talisman = this.getTalisman();
-                var n5: Int;
-                n5 = 0;
-                var affixesLength4: Int;
-                affixesLength4 = talisman.affixes.length;
+                var talisman: tool.InventItem = this.getTalisman();
+                var n5: Int = 0;
+                var affixesLength4: Int = talisman.affixes.length;
                 for (i5 in 0...affixesLength4) {
                     if (talisman.affixes[i5] == "TacticUp") {
                         n5++;
@@ -650,18 +635,13 @@ class Inventory implements hxbit.Serializable {
             }
             ret += n + n4;
             if (this.getMainTier(false) == "Tactic") {
-                var n6: Int;
-                n6 = 0;
-                var nbWeapons3: Int;
-                nbWeapons3 = this.nbWeapons;
+                var n6: Int = 0;
+                var nbWeapons3: Int = this.nbWeapons;
                 for (i6 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(i6) != null) {
-                        var equippedWeaponOn2: tool.InventItem;
-                        equippedWeaponOn2 = this.getEquippedWeaponOn(i6);
-                        var n7: Int;
-                        n7 = 0;
-                        var affixesLength2: Int;
-                        affixesLength2 = equippedWeaponOn2.affixes.length;
+                        var equippedWeaponOn2: tool.InventItem = this.getEquippedWeaponOn(i6);
+                        var n7: Int = 0;
+                        var affixesLength2: Int = equippedWeaponOn2.affixes.length;
                         for (i7 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[i7] == "ColorlessUp") {
                                 n7++;
@@ -670,16 +650,12 @@ class Inventory implements hxbit.Serializable {
                         n6 += n7;
                     }
                 }
-                var nbActives3: Int;
-                nbActives3 = this.nbActives;
+                var nbActives3: Int = this.nbActives;
                 for (i8 in 0...nbActives3) {
                     if (this.getActiveOn(i8) != null) {
-                        var activeOn2: tool.InventItem;
-                        activeOn2 = this.getActiveOn(i8);
-                        var n8: Int;
-                        n8 = 0;
-                        var affixesLength5: Int;
-                        affixesLength5 = activeOn2.affixes.length;
+                        var activeOn2: tool.InventItem = this.getActiveOn(i8);
+                        var n8: Int = 0;
+                        var affixesLength5: Int = activeOn2.affixes.length;
                         for (i9 in 0...affixesLength5) {
                             if (activeOn2.affixes[i9] == "ColorlessUp") {
                                 n8++;
@@ -690,12 +666,9 @@ class Inventory implements hxbit.Serializable {
                 }
                 var n9: Int;
                 if (this.hasTalisman()) {
-                    var talisman2: tool.InventItem;
-                    talisman2 = this.getTalisman();
-                    var n10: Int;
-                    n10 = 0;
-                    var affixesLength6: Int;
-                    affixesLength6 = talisman2.affixes.length;
+                    var talisman2: tool.InventItem = this.getTalisman();
+                    var n10: Int = 0;
+                    var affixesLength6: Int = talisman2.affixes.length;
                     for (i10 in 0...affixesLength6) {
                         if (talisman2.affixes[i10] == "ColorlessUp") {
                             n10++;
@@ -718,12 +691,9 @@ class Inventory implements hxbit.Serializable {
             var nbWeapons2: Int = this.nbWeapons;
             for (i in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(i) != null) {
-                    var equippedWeaponOn: tool.InventItem;
-                    equippedWeaponOn = this.getEquippedWeaponOn(i);
-                    var n2: Int;
-                    n2 = 0;
-                    var affixesLength: Int;
-                    affixesLength = equippedWeaponOn.affixes.length;
+                    var equippedWeaponOn: tool.InventItem = this.getEquippedWeaponOn(i);
+                    var n2: Int = 0;
+                    var affixesLength: Int = equippedWeaponOn.affixes.length;
                     for (i2 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[i2] == "SurvivalUp") {
                             n2++;
@@ -735,12 +705,9 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (i3 in 0...nbActives2) {
                 if (this.getActiveOn(i3) != null) {
-                    var activeOn: tool.InventItem;
-                    activeOn = this.getActiveOn(i3);
-                    var n3: Int;
-                    n3 = 0;
-                    var affixesLength3: Int;
-                    affixesLength3 = activeOn.affixes.length;
+                    var activeOn: tool.InventItem = this.getActiveOn(i3);
+                    var n3: Int = 0;
+                    var affixesLength3: Int = activeOn.affixes.length;
                     for (i4 in 0...affixesLength3) {
                         if (activeOn.affixes[i4] == "SurvivalUp") {
                             n3++;
@@ -751,12 +718,9 @@ class Inventory implements hxbit.Serializable {
             }
             var n4: Int;
             if (this.hasTalisman()) {
-                var talisman: tool.InventItem;
-                talisman = this.getTalisman();
-                var n5: Int;
-                n5 = 0;
-                var affixesLength4: Int;
-                affixesLength4 = talisman.affixes.length;
+                var talisman: tool.InventItem = this.getTalisman();
+                var n5: Int = 0;
+                var affixesLength4: Int = talisman.affixes.length;
                 for (i5 in 0...affixesLength4) {
                     if (talisman.affixes[i5] == "SurvivalUp") {
                         n5++;
@@ -768,18 +732,13 @@ class Inventory implements hxbit.Serializable {
             }
             ret += n + n4;
             if (this.getMainTier(false) == "Survival") {
-                var n6: Int;
-                n6 = 0;
-                var nbWeapons3: Int;
-                nbWeapons3 = this.nbWeapons;
+                var n6: Int = 0;
+                var nbWeapons3: Int = this.nbWeapons;
                 for (i6 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(i6) != null) {
-                        var equippedWeaponOn2: tool.InventItem;
-                        equippedWeaponOn2 = this.getEquippedWeaponOn(i6);
-                        var n7: Int;
-                        n7 = 0;
-                        var affixesLength2: Int;
-                        affixesLength2 = equippedWeaponOn2.affixes.length;
+                        var equippedWeaponOn2: tool.InventItem = this.getEquippedWeaponOn(i6);
+                        var n7: Int = 0;
+                        var affixesLength2: Int = equippedWeaponOn2.affixes.length;
                         for (i7 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[i7] == "ColorlessUp") {
                                 n7++;
@@ -788,16 +747,12 @@ class Inventory implements hxbit.Serializable {
                         n6 += n7;
                     }
                 }
-                var nbActives3: Int;
-                nbActives3 = this.nbActives;
+                var nbActives3: Int = this.nbActives;
                 for (i8 in 0...nbActives3) {
                     if (this.getActiveOn(i8) != null) {
-                        var activeOn2: tool.InventItem;
-                        activeOn2 = this.getActiveOn(i8);
-                        var n8: Int;
-                        n8 = 0;
-                        var affixesLength5: Int;
-                        affixesLength5 = activeOn2.affixes.length;
+                        var activeOn2: tool.InventItem = this.getActiveOn(i8);
+                        var n8: Int = 0;
+                        var affixesLength5: Int = activeOn2.affixes.length;
                         for (i9 in 0...affixesLength5) {
                             if (activeOn2.affixes[i9] == "ColorlessUp") {
                                 n8++;
@@ -808,12 +763,9 @@ class Inventory implements hxbit.Serializable {
                 }
                 var n9: Int;
                 if (this.hasTalisman()) {
-                    var talisman2: tool.InventItem;
-                    talisman2 = this.getTalisman();
-                    var n10: Int;
-                    n10 = 0;
-                    var affixesLength6: Int;
-                    affixesLength6 = talisman2.affixes.length;
+                    var talisman2: tool.InventItem = this.getTalisman();
+                    var n10: Int = 0;
+                    var affixesLength6: Int = talisman2.affixes.length;
                     for (i10 in 0...affixesLength6) {
                         if (talisman2.affixes[i10] == "ColorlessUp") {
                             n10++;
@@ -836,12 +788,9 @@ class Inventory implements hxbit.Serializable {
             var nbWeapons2: Int = this.nbWeapons;
             for (i in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(i) != null) {
-                    var equippedWeaponOn: tool.InventItem;
-                    equippedWeaponOn = this.getEquippedWeaponOn(i);
-                    var n2: Int;
-                    n2 = 0;
-                    var affixesLength: Int;
-                    affixesLength = equippedWeaponOn.affixes.length;
+                    var equippedWeaponOn: tool.InventItem = this.getEquippedWeaponOn(i);
+                    var n2: Int = 0;
+                    var affixesLength: Int = equippedWeaponOn.affixes.length;
                     for (i2 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[i2] == "BrutalityUp") {
                             n2++;
@@ -853,12 +802,9 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (i3 in 0...nbActives2) {
                 if (this.getActiveOn(i3) != null) {
-                    var activeOn: tool.InventItem;
-                    activeOn = this.getActiveOn(i3);
-                    var n3: Int;
-                    n3 = 0;
-                    var affixesLength3: Int;
-                    affixesLength3 = activeOn.affixes.length;
+                    var activeOn: tool.InventItem = this.getActiveOn(i3);
+                    var n3: Int = 0;
+                    var affixesLength3: Int = activeOn.affixes.length;
                     for (i4 in 0...affixesLength3) {
                         if (activeOn.affixes[i4] == "BrutalityUp") {
                             n3++;
@@ -869,12 +815,9 @@ class Inventory implements hxbit.Serializable {
             }
             var n4: Int;
             if (this.hasTalisman()) {
-                var talisman: tool.InventItem;
-                talisman = this.getTalisman();
-                var n5: Int;
-                n5 = 0;
-                var affixesLength4: Int;
-                affixesLength4 = talisman.affixes.length;
+                var talisman: tool.InventItem = this.getTalisman();
+                var n5: Int = 0;
+                var affixesLength4: Int = talisman.affixes.length;
                 for (i5 in 0...affixesLength4) {
                     if (talisman.affixes[i5] == "BrutalityUp") {
                         n5++;
@@ -886,18 +829,13 @@ class Inventory implements hxbit.Serializable {
             }
             ret += n + n4;
             if (this.getMainTier(false) == "Brutality") {
-                var n6: Int;
-                n6 = 0;
-                var nbWeapons3: Int;
-                nbWeapons3 = this.nbWeapons;
+                var n6: Int = 0;
+                var nbWeapons3: Int = this.nbWeapons;
                 for (i6 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(i6) != null) {
-                        var equippedWeaponOn2: tool.InventItem;
-                        equippedWeaponOn2 = this.getEquippedWeaponOn(i6);
-                        var n7: Int;
-                        n7 = 0;
-                        var affixesLength2: Int;
-                        affixesLength2 = equippedWeaponOn2.affixes.length;
+                        var equippedWeaponOn2: tool.InventItem = this.getEquippedWeaponOn(i6);
+                        var n7: Int = 0;
+                        var affixesLength2: Int = equippedWeaponOn2.affixes.length;
                         for (i7 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[i7] == "ColorlessUp") {
                                 n7++;
@@ -906,16 +844,12 @@ class Inventory implements hxbit.Serializable {
                         n6 += n7;
                     }
                 }
-                var nbActives3: Int;
-                nbActives3 = this.nbActives;
+                var nbActives3: Int = this.nbActives;
                 for (i8 in 0...nbActives3) {
                     if (this.getActiveOn(i8) != null) {
-                        var activeOn2: tool.InventItem;
-                        activeOn2 = this.getActiveOn(i8);
-                        var n8: Int;
-                        n8 = 0;
-                        var affixesLength5: Int;
-                        affixesLength5 = activeOn2.affixes.length;
+                        var activeOn2: tool.InventItem = this.getActiveOn(i8);
+                        var n8: Int = 0;
+                        var affixesLength5: Int = activeOn2.affixes.length;
                         for (i9 in 0...affixesLength5) {
                             if (activeOn2.affixes[i9] == "ColorlessUp") {
                                 n8++;
@@ -926,12 +860,9 @@ class Inventory implements hxbit.Serializable {
                 }
                 var n9: Int;
                 if (this.hasTalisman()) {
-                    var talisman2: tool.InventItem;
-                    talisman2 = this.getTalisman();
-                    var n10: Int;
-                    n10 = 0;
-                    var affixesLength6: Int;
-                    affixesLength6 = talisman2.affixes.length;
+                    var talisman2: tool.InventItem = this.getTalisman();
+                    var n10: Int = 0;
+                    var affixesLength6: Int = talisman2.affixes.length;
                     for (i10 in 0...affixesLength6) {
                         if (talisman2.affixes[i10] == "ColorlessUp") {
                             n10++;
@@ -1009,8 +940,7 @@ class Inventory implements hxbit.Serializable {
 
     public function hasItem(k: String): Bool {
         for (i in this.items) {
-            var iKind: tool.InventItemKind;
-            iKind = i.kind;
+            var iKind: tool.InventItemKind = i.kind;
             var kindId: String;
             switch (iKind) {
                 case Weapon(id):
@@ -1067,8 +997,7 @@ class Inventory implements hxbit.Serializable {
                 continue;
             }
             kindId = i.getKindId();
-            var str: String;
-            str = k;
+            var str: String = k;
             var flag: Bool;
             if (kindId != k) {
                 altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
@@ -1088,8 +1017,7 @@ class Inventory implements hxbit.Serializable {
                         continue;
                     }
                     kindId = i.getKindId();
-                    var item2: String;
-                    item2 = links.itemId.toString();
+                    var item2: String = links.itemId.toString();
                     var flag2: Bool;
                     if (kindId != item2) {
                         altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
@@ -1252,10 +1180,8 @@ class Inventory implements hxbit.Serializable {
         var flag2: Bool;
         if (!flag) {
             if (item._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var itemKind3: tool.InventItemKind;
-                itemKind3 = item.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var itemKind3: tool.InventItemKind = item.kind;
                 switch (itemKind3) {
                     case Weapon(id):
                         enumParam = id;
@@ -1294,10 +1220,8 @@ class Inventory implements hxbit.Serializable {
         var flag3: Bool;
         if (!flag2) {
             if (item._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var itemKind4: tool.InventItemKind;
-                itemKind4 = item.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var itemKind4: tool.InventItemKind = item.kind;
                 switch (itemKind4) {
                     case Weapon(id):
                         enumParam = id;
@@ -1335,10 +1259,8 @@ class Inventory implements hxbit.Serializable {
         }
         if (!flag3) {
             if (item._itemData == null) {
-                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem4 = Data.item;
-                var itemKind5: tool.InventItemKind;
-                itemKind5 = item.kind;
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var itemKind5: tool.InventItemKind = item.kind;
                 switch (itemKind5) {
                     case Weapon(id):
                         enumParam = id;
@@ -1387,21 +1309,15 @@ class Inventory implements hxbit.Serializable {
         if (pr.Game.ME != null) {
             i = 0;
             while (i < this.items.length) {
-                var curItem: tool.InventItem;
-                curItem = this.items[i];
-                var curId: Int;
-                curId = curItem.permanentId;
-                var j: Int;
-                j = i + 1;
+                var curItem: tool.InventItem = this.items[i];
+                var curId: Int = curItem.permanentId;
+                var j: Int = i + 1;
                 while (j < this.items.length) {
-                    var otherItem: tool.InventItem;
-                    otherItem = this.items[j];
-                    var otherId: Int;
-                    otherId = otherItem.permanentId;
+                    var otherItem: tool.InventItem = this.items[j];
+                    var otherId: Int = otherItem.permanentId;
                     if (curId == otherId) {
                         otherItem.permanentId = pr.Game.ME.data.getNextItemPermanentId();
-                        var curPermId: Int;
-                        curPermId = otherItem.permanentId;
+                        var curPermId: Int = otherItem.permanentId;
                     }
                     j++;
                 }
@@ -1410,8 +1326,7 @@ class Inventory implements hxbit.Serializable {
         }
         i = 0;
         while (i < this.items.length) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataItem = Data.item;
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind: tool.InventItemKind = this.items[i].kind;
             var kindId: String;
             switch (kind) {

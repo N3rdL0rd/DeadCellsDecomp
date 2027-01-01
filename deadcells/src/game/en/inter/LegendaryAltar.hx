@@ -25,20 +25,15 @@ class LegendaryAltar extends en.Interactive {
         super(lvl, x, y);
         for (z in lvl.getEntities(en.inter.ZDoor)) {
             if (z.get_pf() == super.get_pf() && z.cx + 1 >= this.cx && this.cx >= z.cx - 1) {
-                var wantedDir: Int;
-                wantedDir = (z.cx < this.cx ? 1 : -1);
-                var pf: Platform;
-                pf = super.get_pf();
-                var cx2: Int;
-                cx2 = this.cx;
+                var wantedDir: Int = (z.cx < this.cx ? 1 : -1);
+                var pf: Platform = super.get_pf();
+                var cx2: Int = this.cx;
                 var n: Int = (wantedDir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
                 if (n > 3) {
                     this.cx += 3 * wantedDir;
                 } else {
-                    var pf2: Platform;
-                    pf2 = super.get_pf();
-                    var cx3: Int;
-                    cx3 = this.cx;
+                    var pf2: Platform = super.get_pf();
+                    var cx3: Int = this.cx;
                     var n2: Int = (-wantedDir == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
                     if (n2 > 3) {
                         this.cx -= 3 * wantedDir;
@@ -59,8 +54,6 @@ class LegendaryAltar extends en.Interactive {
 
     public override function initGfx(): Void {
         var itemData: Data.Item;
-        var flag: Bool;
-        var flag2: Bool;
         var affix: Data.Affix;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -112,6 +105,7 @@ class LegendaryAltar extends en.Interactive {
             this.icon.setCenterRatio(0.5, 0.5);
             var item4: tool.InventItem = this.item;
             var itemData2: Data.Item = (item4.getItemData());
+            var flag: Bool;
             if (itemData2.group != Data.Item_group.Melee && itemData2.group != Data.Item_group.Ranged && itemData2.group != Data.Item_group.Shield) {
                 var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
@@ -119,13 +113,7 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 flag = true;
             }
-            if (!flag) {
-                var item5: tool.InventItem = this.item;
-                flag2 = item5.getItemData().group == Data.Item_group.Talisman;
-            } else {
-                flag2 = true;
-            }
-            if (flag2) {
+            if (flag || this.item.getItemData().group == Data.Item_group.Talisman) {
                 var bmp: h2d.Bitmap = null;
                 if (this.item.hasAffix("QuadDamage")) {
                     bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad"), null);
@@ -254,10 +242,8 @@ class LegendaryAltar extends en.Interactive {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -286,21 +272,13 @@ class LegendaryAltar extends en.Interactive {
         } else {
             flag = false;
         }
-        var hasColl: Bool;
         if (flag) {
             var flag2: Bool = false;
             var n2: Null<Int> = null;
             var by2: Entity = by;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
-                hasColl = levelMap4.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            var hasColl: Bool;
+            hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && (by._level == null ? null : by._level.map).hasColl(this.cx, this.cy);
         var flag3: Bool;
         if (hasColl) {
             flag3 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
@@ -310,14 +288,10 @@ class LegendaryAltar extends en.Interactive {
             var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
             if (n2 != null) {
-                var n7: Int;
-                n7 = byCx;
-                var n8: Int;
-                n8 = byCenterCy;
-                var n9: Int;
-                n9 = cx;
-                var n10: Int;
-                n10 = centerCy;
+                var n7: Int = byCx;
+                var n8: Int = byCenterCy;
+                var n9: Int = cx;
+                var n10: Int = centerCy;
                 var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
                 var levelMap6: LevelMap;
                 var flag4: Bool;
@@ -351,16 +325,13 @@ class LegendaryAltar extends en.Interactive {
                 var flag5: Bool;
                 if (!flag4) {
                     var levelMap8: LevelMap = (by._level == null ? null : by._level.map);
-                    var n11: Int;
-                    n11 = cast(n2, Int);
-                    var cellIdx: Int;
-                    cellIdx = byCx + byCenterCy * levelMap8.wid;
+                    var n11: Int = cast(n2, Int);
+                    var cellIdx: Int = byCx + byCenterCy * levelMap8.wid;
                     if (cellIdx >= levelMap8.fastSpots.length) {
                         flag5 = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap8.fastSpots[cellIdx];
-                        if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag5 = true; } else { flag5 = false; }
+                        var fastSpot: SpotFlags = levelMap8.fastSpots[cellIdx];
+                        flag5 = fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0;
                     }
                 } else {
                     flag5 = true;
@@ -400,16 +371,13 @@ class LegendaryAltar extends en.Interactive {
                     var flag8: Bool;
                     if (!flag7) {
                         var levelMap10: LevelMap = (by._level == null ? null : by._level.map);
-                        var n13: Int;
-                        n13 = cast(n2, Int);
-                        var cellIdx: Int;
-                        cellIdx = cx + centerCy * levelMap10.wid;
+                        var n13: Int = cast(n2, Int);
+                        var cellIdx: Int = cx + centerCy * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag8 = true; } else { flag8 = false; }
+                            var fastSpot2: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag8 = fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0;
                         }
                     } else {
                         flag8 = true;
@@ -421,16 +389,11 @@ class LegendaryAltar extends en.Interactive {
                 if (flag6) {
                     flag3 = false;
                 } else {
-                    var diff: Int;
-                    diff = centerCy - byCenterCy;
-                    var diff2: Int;
-                    diff2 = cx - byCx;
-                    var absDiff: Int;
-                    absDiff = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int;
-                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                    var flag9: Bool;
-                    flag9 = absDiff > absDiff2;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag9: Bool = absDiff > absDiff2;
                     if (flag9) {
                         n7 = byCenterCy;
                         n8 = byCx;
@@ -438,30 +401,22 @@ class LegendaryAltar extends en.Interactive {
                         n10 = cx;
                     }
                     if (n9 < n7) {
-                        var n19: Int;
-                        n19 = n7;
+                        var n19: Int = n7;
                         n7 = n9;
                         n9 = n19;
-                        var n20: Int;
-                        n20 = n8;
+                        var n20: Int = n8;
                         n8 = n10;
                         n10 = n20;
                     }
-                    var diff3: Int;
-                    diff3 = n9 - n7;
-                    var diff4: Int;
-                    diff4 = n10 - n8;
+                    var diff3: Int = n9 - n7;
+                    var diff4: Int = n10 - n8;
                     var absDiff4: Int;
                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                     absDiff4 = Math.floor(absDiff3);
-                    var n25: Int;
-                    n25 = Math.floor(diff3 / 2.0);
-                    var n26: Int;
-                    n26 = n8;
-                    var n27: Int;
-                    n27 = (n8 < n10 ? 1 : -1);
-                    var flag10: Bool;
-                    flag10 = true;
+                    var n25: Int = Math.floor(diff3 / 2.0);
+                    var n26: Int = n8;
+                    var n27: Int = (n8 < n10 ? 1 : -1);
+                    var flag10: Bool = true;
                     if (flag9) {
                         var n28: Int;
                         for (i in n7...(n9 + 1)) {
@@ -498,17 +453,14 @@ class LegendaryAltar extends en.Interactive {
                             var flag12: Bool;
                             if (!flag11) {
                                 var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
-                                var n29: Int;
-                                n29 = cast(n2, Int);
+                                var n29: Int = cast(n2, Int);
                                 var wid4: Int;
-                                var cellIdx: Int;
-                                cellIdx = n26 + i * levelMap13.wid;
+                                var cellIdx: Int = n26 + i * levelMap13.wid;
                                 if (cellIdx >= levelMap13.fastSpots.length) {
                                     flag12 = false;
                                 } else {
-                                    var fastSpot3: SpotFlags;
-                                    fastSpot3 = levelMap13.fastSpots[cellIdx];
-                                    if (fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0) { flag12 = true; } else { flag12 = false; }
+                                    var fastSpot3: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                    flag12 = fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0;
                                 }
                             } else {
                                 flag12 = true;
@@ -517,8 +469,7 @@ class LegendaryAltar extends en.Interactive {
                                 flag10 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n25 - absDiff4;
+                            var diff: Int = n25 - absDiff4;
                             n25 = diff;
                             if (diff < 0) {
                                 n26 += n27;
@@ -561,17 +512,14 @@ class LegendaryAltar extends en.Interactive {
                             var flag14: Bool;
                             if (!flag13) {
                                 var levelMap16: LevelMap = (by2._level == null ? null : by2._level.map);
-                                var n33: Int;
-                                n33 = cast(n2, Int);
+                                var n33: Int = cast(n2, Int);
                                 var wid7: Int;
-                                var cellIdx: Int;
-                                cellIdx = i2 + n26 * levelMap16.wid;
+                                var cellIdx: Int = i2 + n26 * levelMap16.wid;
                                 if (cellIdx >= levelMap16.fastSpots.length) {
                                     flag14 = false;
                                 } else {
-                                    var fastSpot4: SpotFlags;
-                                    fastSpot4 = levelMap16.fastSpots[cellIdx];
-                                    if (fastSpot4 != null && (n33 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n33 != 0) { flag14 = true; } else { flag14 = false; }
+                                    var fastSpot4: SpotFlags = levelMap16.fastSpots[cellIdx];
+                                    flag14 = fastSpot4 != null && (n33 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n33 != 0;
                                 }
                             } else {
                                 flag14 = true;
@@ -580,8 +528,7 @@ class LegendaryAltar extends en.Interactive {
                                 flag10 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n25 - absDiff4;
+                            var diff: Int = n25 - absDiff4;
                             n25 = diff;
                             if (diff < 0) {
                                 n26 += n27;
@@ -592,28 +539,19 @@ class LegendaryAltar extends en.Interactive {
                     flag3 = flag10;
                 }
             } else {
-                var n36: Int;
-                n36 = byCx;
-                var n37: Int;
-                n37 = byCenterCy;
-                var n38: Int;
-                n38 = cx;
-                var n39: Int;
-                n39 = centerCy;
+                var n36: Int = byCx;
+                var n37: Int = byCenterCy;
+                var n38: Int = cx;
+                var n39: Int = centerCy;
                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag2 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
                 if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                     flag3 = false;
                 } else {
-                    var diff: Int;
-                    diff = centerCy - byCenterCy;
-                    var diff2: Int;
-                    diff2 = cx - byCx;
-                    var absDiff: Int;
-                    absDiff = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int;
-                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                    var flag15: Bool;
-                    flag15 = absDiff > absDiff2;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag15: Bool = absDiff > absDiff2;
                     if (flag15) {
                         n36 = byCenterCy;
                         n37 = byCx;
@@ -621,30 +559,22 @@ class LegendaryAltar extends en.Interactive {
                         n39 = cx;
                     }
                     if (n38 < n36) {
-                        var n44: Int;
-                        n44 = n36;
+                        var n44: Int = n36;
                         n36 = n38;
                         n38 = n44;
-                        var n45: Int;
-                        n45 = n37;
+                        var n45: Int = n37;
                         n37 = n39;
                         n39 = n45;
                     }
-                    var diff3: Int;
-                    diff3 = n38 - n36;
-                    var diff4: Int;
-                    diff4 = n39 - n37;
+                    var diff3: Int = n38 - n36;
+                    var diff4: Int = n39 - n37;
                     var absDiff4: Int;
                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                     absDiff4 = Math.floor(absDiff3);
-                    var n50: Int;
-                    n50 = Math.floor(diff3 / 2.0);
-                    var n51: Int;
-                    n51 = n37;
-                    var n52: Int;
-                    n52 = (n37 < n39 ? 1 : -1);
-                    var flag16: Bool;
-                    flag16 = true;
+                    var n50: Int = Math.floor(diff3 / 2.0);
+                    var n51: Int = n37;
+                    var n52: Int = (n37 < n39 ? 1 : -1);
+                    var flag16: Bool = true;
                     if (flag15) {
                         var n53: Int;
                         for (i3 in n36...(n38 + 1)) {
@@ -652,8 +582,7 @@ class LegendaryAltar extends en.Interactive {
                                 flag16 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n50 - absDiff4;
+                            var diff: Int = n50 - absDiff4;
                             n50 = diff;
                             if (diff < 0) {
                                 n51 += n52;
@@ -667,8 +596,7 @@ class LegendaryAltar extends en.Interactive {
                                 flag16 = false;
                                 break;
                             }
-                            var diff: Int;
-                            diff = n50 - absDiff4;
+                            var diff: Int = n50 - absDiff4;
                             n50 = diff;
                             if (diff < 0) {
                                 n51 += n52;
@@ -730,8 +658,7 @@ class LegendaryAltar extends en.Interactive {
                 var stack: Int = Const.getIdealMobTier(Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))));
                 while (v > 0) {
                     _createMoney(v < stack ? v : stack);
-                    var diff: Int;
-                    diff = v - stack;
+                    var diff: Int = v - stack;
                     v = diff;
                     if (diff <= 0) {
                         break;
@@ -768,10 +695,8 @@ class LegendaryAltar extends en.Interactive {
                 cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                 cellToRoom2 = cellToRoom;
             }
@@ -780,10 +705,8 @@ class LegendaryAltar extends en.Interactive {
                 cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (is._level == null ? null : is._level.map);
-                var isCx: Int;
-                isCx = is.cx;
-                var isCy: Int;
-                isCy = is.cy;
+                var isCx: Int = is.cx;
+                var isCy: Int = is.cy;
                 var cellToRoom2: Int = (isCx >= 0 && isCx < levelMap2.wid && isCy >= 0 && isCy < levelMap2.hei ? levelMap2.cellToRoom[isCx + isCy * levelMap2.wid] : -1);
                 cellToRoom = cellToRoom2;
             }

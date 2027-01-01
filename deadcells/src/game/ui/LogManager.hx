@@ -619,23 +619,18 @@ class LogManager extends Process {
         var n6: Int = 0;
         for (e in this.content) {
             if (n6 == 0) {
-                var e2: h2d.Flow;
-                e2 = e.e;
-                var value7: Float;
-                value7 = Std.int(value6);
+                var e2: h2d.Flow = e.e;
+                var value7: Float = Std.int(value6);
                 e2.y = value7;
             } else {
-                var value8: Float;
-                value8 = value6 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
+                var value8: Float = value6 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value6 = value8;
 
                 this.tw.createMs(e.e.y, Std.int(value8), TType.TEaseIn, 300.0);
             }
-            var tw3: Tweenie;
-            tw3 = this.tw;
+            var tw3: Tweenie = this.tw;
             var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var value9: Float;
-            value9 = customStageWidth - e.e.get_outerWidth();
+            var value9: Float = customStageWidth - e.e.get_outerWidth();
 
             tw3.createMs(e.e.x, (Std.int(value9) >> 1), TType.TEaseOut, 400.0);
 
@@ -1527,17 +1522,14 @@ class LogManager extends Process {
         var i: Int = 0;
         for (c in this.content) {
             c.e.reflow();
-            var cE: h2d.Flow;
-            cE = c.e;
+            var cE: h2d.Flow = c.e;
             var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var x: Float;
-            x = Std.int(customStageWidth - c.e.get_outerWidth()) >> 1;
+            var x: Float = Std.int(customStageWidth - c.e.get_outerWidth()) >> 1;
             cE.x = x;
             if (i > 0) {
                 y -= c.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0);
             }
-            var cE2: h2d.Flow;
-            cE2 = c.e;
+            var cE2: h2d.Flow = c.e;
             cE2.y = y;
             i++;
         }
@@ -1554,8 +1546,7 @@ class LogManager extends Process {
     public function clearAll(): Void {
         this.tw.completeAll();
         for (e in this.content) {
-            var eE: h2d.Flow;
-            eE = e.e;
+            var eE: h2d.Flow = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
             }
@@ -1584,12 +1575,10 @@ class LogManager extends Process {
             e = e2;
             e.t -= this.tmod;
             if (e.t <= 0.0) {
-                var eE: h2d.Flow;
-                eE = e.e;
+                var eE: h2d.Flow = e.e;
                 eE.alpha -= 0.03 * this.tmod;
                 if (e.e.alpha <= 0.0) {
-                    var eE2: h2d.Flow;
-                    eE2 = e.e;
+                    var eE2: h2d.Flow = e.e;
                     if (eE2 != null && eE2.parent != null) {
                         eE2.parent.removeChild(eE2);
                     }
@@ -1601,12 +1590,10 @@ class LogManager extends Process {
         for (e in this.taunts) {
             e.t -= this.tmod * (this.taunts.length > 20 && i <= 10 ? 2.5 : 1.0);
             if (e.t <= 0.0) {
-                var eE3: h2d.Flow;
-                eE3 = e.e;
+                var eE3: h2d.Flow = e.e;
                 eE3.alpha -= 0.03 * this.tmod;
                 if (e.e.alpha <= 0.0) {
-                    var eE4: h2d.Flow;
-                    eE4 = e.e;
+                    var eE4: h2d.Flow = e.e;
                     if (eE4 != null && eE4.parent != null) {
                         eE4.parent.removeChild(eE4);
                     }

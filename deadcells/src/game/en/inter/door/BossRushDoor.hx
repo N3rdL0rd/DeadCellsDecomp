@@ -263,9 +263,9 @@ class BossRushDoor extends en.Interactive {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        var flag: Bool;
         super.fixedUpdate();
         var test: Array<en.inter.door.BossRushDoor> = this._level.getEntities(en.inter.door.BossRushDoor);
+        var flag: Bool;
         if (this.locked) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {

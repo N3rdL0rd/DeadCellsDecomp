@@ -88,8 +88,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
 
     public function getLevelUndone(): pr.Level {
         for (le in pr.Game.ME.subLevels) {
-            var b: Bool;
-            b = true;
+            var b: Bool = true;
             for (ld in this.levelsDone) {
                 if (ld == le) {
                     b = false;

@@ -113,10 +113,8 @@ class DiverseDeckBase extends PassivePower {
                 element8._infos = Data.mob.byId.get(element8.type);
             }
             var life: Dynamic = element8._infos.life;
-            var rand: libs.Rand;
-            rand = null;
-            var flag3: Bool;
-            flag3 = false;
+            var rand: libs.Rand = null;
+            var flag3: Bool = false;
             var life3: Float;
             if (life == null) {
                 life3 = 0.0;
@@ -148,8 +146,7 @@ class DiverseDeckBase extends PassivePower {
                                 } else {
                                     if (rand == null) {
                                         var life5: Float = life4[0];
-                                        var life6: Float;
-                                        life6 = life4[1];
+                                        var life6: Float = life4[1];
                                         life3 = life5 + Math.random() * (life6 - life5);
                                     } else {
                                         var life7: Float = life4[0];
@@ -258,10 +255,8 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(id):
                         enumParam = id;
@@ -304,13 +299,10 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem2 = Data.item;
-                        var kind3: tool.InventItemKind;
-                        kind3 = item4.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind3: tool.InventItemKind = item4.kind;
                         switch (kind3) {
                             case Weapon(id):
                                 enumParam = id;
@@ -391,12 +383,10 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                             aBaseDmg2 = cast(Std.parseInt("0x" + enumParam), Int);
                         }
                     } else {
-                        var aBaseDmg4: Array<Float>;
-                        aBaseDmg4 = aBaseDmg;
+                        var aBaseDmg4: Array<Float> = aBaseDmg;
                         if (aBaseDmg4.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var aBaseDmg5: Float;
-                                aBaseDmg5 = aBaseDmg4[0];
+                                var aBaseDmg5: Float = aBaseDmg4[0];
                                 var value: Float;
                                 if (rangeRng == null) {
                                     value = 0.9 + Math.random() * 0.20000000000000007;
@@ -406,8 +396,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                                     rangeRng.seed = seed;
                                     value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var value2: Float;
-                                value2 = aBaseDmg5 * value;
+                                var value2: Float = aBaseDmg5 * value;
                                 var aBaseDmg: Float = (Type.typeof(aBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                 aBaseDmg2 = aBaseDmg;
                             } else {
@@ -418,15 +407,12 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                                 aBaseDmg2 = (aBaseDmg4[0] + aBaseDmg4[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var aBaseDmg6: Float;
-                                    aBaseDmg6 = aBaseDmg4[0];
+                                    var aBaseDmg6: Float = aBaseDmg4[0];
                                     var rangeUpper: Float = aBaseDmg4[1];
                                     aBaseDmg2 = aBaseDmg6 + Math.random() * (rangeUpper - aBaseDmg6);
                                 } else {
-                                    var aBaseDmg7: Float;
-                                    aBaseDmg7 = aBaseDmg4[0];
-                                    var seed2: Float;
-                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    var aBaseDmg7: Float = aBaseDmg4[0];
+                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                     rangeRng.seed = seed2;
                                     aBaseDmg2 = aBaseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (aBaseDmg4[1] - aBaseDmg7);
                                 }
@@ -443,10 +429,8 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
         } else {
             var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item5.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = item5.kind;
                 switch (kind4) {
                     case Weapon(id):
                         enumParam = id;
@@ -542,10 +526,8 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var dx: Float;
-                    dx = owner.cx + owner.xr - (mob.cx + mob.xr);
-                    var ownerCenterY: Float;
-                    ownerCenterY = owner.cy + owner.yr - rpHalf * owner.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
+                    var dx: Float = owner.cx + owner.xr - (mob.cx + mob.xr);
+                    var ownerCenterY: Float = owner.cy + owner.yr - rpHalf * owner.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
                     distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
                 dist = Math.sqrt(distSq);
@@ -554,23 +536,19 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             if (cast(itemData.props.distance, Float) >= dist) {
                 var paramEffects = mob.getAllAffects();
-                var higherDamageType: Null<Int>;
-                higherDamageType = null;
-                var higherDamage: Float;
-                higherDamage = 0.0;
+                var higherDamageType: Null<Int> = null;
+                var higherDamage: Float = 0.0;
                 if (paramEffects != null) {
                     for (effectList in paramEffects) {
                         if (effectList.length > 0) {
                             if (effectList[0].a == 89 || effectList[0].a == 90 || effectList[0].a == 88 || effectList[0].a == 91) {
                                 for (aff in effectList) {
-                                    var effectTotDmg: Float;
-                                    effectTotDmg = aff.val * super.framesToSec(aff.t);
+                                    var effectTotDmg: Float = aff.val * super.framesToSec(aff.t);
                                     totalDamage += effectTotDmg;
                                     if (higherDamage < effectTotDmg) {
                                         higherDamage = effectTotDmg;
@@ -582,14 +560,12 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     }
                 }
                 if (totalDamage > 0.0 && higherDamageType != null) {
-                    var gameHero: en.Hero;
-                    gameHero = this.owner._level.game.hero;
+                    var gameHero: en.Hero = this.owner._level.game.hero;
                     var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
-                        var item4: tool.InventItem;
-                        item4 = this.item;
+                        var item4: tool.InventItem = this.item;
                         itemData2 = (item4.getItemData());
                     }
                     var atk: tool.atk.AttackData;
@@ -723,8 +699,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
             if (weapon != null && weapon.isShield()) {
                 var asShield: tool.weap.BaseShield;
                 asShield = weapon.asShield();
-                var owner6: en.Hero;
-                owner6 = asShield.owner;
+                var owner6: en.Hero = asShield.owner;
                 flag = owner6.life > 0 && !owner6.destroyed && asShield.owner.lastParryShield == asShield;
             } else {
                 flag = false;
@@ -732,10 +707,8 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
             var flag2: Bool;
             if (flag) {
                 if (a.source != null) {
-                    var aSource3: Entity;
-                    aSource3 = a.source;
-                    var owner7: en.Hero;
-                    owner7 = (cast this.owner : en.Hero);
+                    var aSource3: Entity = a.source;
+                    var owner7: en.Hero = (cast this.owner : en.Hero);
                     flag2 = ((owner7 == null ? aSource3.dir : ((aSource3.cx + aSource3.xr) * 24.0 > (owner7.cx + owner7.xr) * 24.0 ? -1 : 1))) != (cast this.owner : en.Hero).dir;
                 } else {
                     flag2 = true;
@@ -868,12 +841,9 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         for (i in 0...endLightningCount) {
             var ddLightningBalls: Array<en.DiverseDeckLightningBall>;
             ddLightningBalls = cast this.ddLightningBalls;
-            var level2: pr.Level;
-            level2 = this.owner._level;
-            var ownerCx: Int;
-            ownerCx = this.owner.cx;
-            var ownerCy: Int;
-            ownerCy = this.owner.cy;
+            var level2: pr.Level = this.owner._level;
+            var ownerCx: Int = this.owner.cx;
+            var ownerCy: Int = this.owner.cy;
             if (this.item == null) {
                 itemData = null;
             } else {

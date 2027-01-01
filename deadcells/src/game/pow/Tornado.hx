@@ -84,54 +84,42 @@ class Tornado extends Power {
             }
             if (!flag2) {
                 if (this.sharknado) {
-                    var fx2: Fx;
-                    fx2 = this.owner._level.fx;
-                    var curX2: Float;
-                    curX2 = this.curX;
-                    var curY2: Float;
-                    curY2 = this.curY;
+                    var fx2: Fx = this.owner._level.fx;
+                    var curX2: Float = this.curX;
+                    var curY2: Float = this.curY;
                     var itemData: Data.Item;
                     if (this.item == null) {
                         itemData = null;
                     } else {
-                        var item3: tool.InventItem;
-                        item3 = this.item;
+                        var item3: tool.InventItem = this.item;
                         itemData = (item3.getItemData());
                     }
-                    var widthPx: Float;
-                    widthPx = 24.0 * cast(itemData.props.width, Float);
+                    var widthPx: Float = 24.0 * cast(itemData.props.width, Float);
                     var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
-                        var item4: tool.InventItem;
-                        item4 = this.item;
+                        var item4: tool.InventItem = this.item;
                         itemData2 = (item4.getItemData());
                     }
                     fx2.tornado(curX2, curY2, widthPx, 24.0 * cast(itemData2.props.height, Float), this.dx, 3594456, 3048661);
                 } else {
-                    var fx3: Fx;
-                    fx3 = this.owner._level.fx;
-                    var curX3: Float;
-                    curX3 = this.curX;
-                    var curY3: Float;
-                    curY3 = this.curY;
+                    var fx3: Fx = this.owner._level.fx;
+                    var curX3: Float = this.curX;
+                    var curY3: Float = this.curY;
                     var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
-                        var item5: tool.InventItem;
-                        item5 = this.item;
+                        var item5: tool.InventItem = this.item;
                         itemData3 = (item5.getItemData());
                     }
-                    var widthPx: Float;
-                    widthPx = 24.0 * cast(itemData3.props.width, Float);
+                    var widthPx: Float = 24.0 * cast(itemData3.props.width, Float);
                     var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
-                        var item6: tool.InventItem;
-                        item6 = this.item;
+                        var item6: tool.InventItem = this.item;
                         itemData4 = (item6.getItemData());
                     }
                     fx3.tornado(curX3, curY3, widthPx, 24.0 * cast(itemData4.props.height, Float), this.dx, 12075813, 8078903);
@@ -148,12 +136,9 @@ class Tornado extends Power {
             }
             var flag4: Bool;
             if (!flag3) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var cellX: Int;
-                cellX = Std.int(this.curX / 24.0);
-                var cy: Int;
-                cy = Std.int((this.curY - 5.0) / 24.0) - 2;
+                var levelMap: LevelMap = this.owner._level.map;
+                var cellX: Int = Std.int(this.curX / 24.0);
+                var cy: Int = Std.int((this.curY - 5.0) / 24.0) - 2;
                 flag4 = levelMap.getGroundY(cellX, cy) - cy <= 4;
             } else {
                 flag4 = false;
@@ -167,10 +152,8 @@ class Tornado extends Power {
             }
             var flag5: Bool;
             if (this.sharknado && !this.cd.has("waitForShark")) {
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
-                var frames: Float;
-                frames = 0.7 * this.cd.baseFps;
+                var cd4: tool.Cooldown = this.cd;
+                var frames: Float = 0.7 * this.cd.baseFps;
                 var flag6: Bool;
                 if (cd4.has("sharknado")) {
                     flag6 = true;
@@ -183,15 +166,11 @@ class Tornado extends Power {
                 flag5 = false;
             }
             if (flag5) {
-                var hero: en.Hero;
-                hero = (cast this.owner : en.Hero);
-                var sharkW: tool.Weapon;
-                sharkW = hero.weaponsManager.findInMain(tool.weap.Shark);
+                var hero: en.Hero = (cast this.owner : en.Hero);
+                var sharkW: tool.Weapon = hero.weaponsManager.findInMain(tool.weap.Shark);
                 if (sharkW != null) {
-                    var i: Int;
-                    i = 0;
-                    var n3: Int;
-                    n3 = Std.int((1.0 - (1.0 - this.cd.getRatio("duration"))) * cast(Data.truelle.byId.get("SharkTornado").value0[1], Float)) + 1;
+                    var i: Int = 0;
+                    var n3: Int = Std.int((1.0 - (1.0 - this.cd.getRatio("duration"))) * cast(Data.truelle.byId.get("SharkTornado").value0[1], Float)) + 1;
                     while (i < n3) {
                         i++;
                         this.spawnShark(sharkW);
@@ -208,8 +187,7 @@ class Tornado extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             var widthPx: Float = cast(itemData.props.width, Float) * 24.0;
@@ -217,8 +195,7 @@ class Tornado extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 itemData2 = (item4.getItemData());
             }
             this.area = new tool.Area(widthPx, cast(itemData2.props.height, Float) * 24.0);
@@ -269,22 +246,17 @@ class Tornado extends Power {
         if (this.onGround) {
             var hasColl: Bool;
             if (this.dir == 1) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var cellX: Int;
-                cellX = Std.int(this.curX / 24.0);
+                var levelMap: LevelMap = this.owner._level.map;
+                var cellX: Int = Std.int(this.curX / 24.0);
                 var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     itemData2 = (item4.getItemData());
                 }
-                var cx: Int;
-                cx = cellX + Std.int(cast(itemData2.props.width, Float) * 0.5);
-                var cy: Int;
-                cy = Std.int((this.curY - 5.0) / 24.0) + -1;
+                var cx: Int = cellX + Std.int(cast(itemData2.props.width, Float) * 0.5);
+                var cy: Int = Std.int((this.curY - 5.0) / 24.0) + -1;
                 hasColl = levelMap.hasColl(cx, cy);
             } else {
                 hasColl = false;
@@ -294,22 +266,17 @@ class Tornado extends Power {
             } else {
                 var hasColl2: Bool;
                 if (this.dir == -1) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var cellX: Int;
-                    cellX = Std.int(this.curX / 24.0);
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var cellX: Int = Std.int(this.curX / 24.0);
                     var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
-                        var item5: tool.InventItem;
-                        item5 = this.item;
+                        var item5: tool.InventItem = this.item;
                         itemData3 = (item5.getItemData());
                     }
-                    var cx: Int;
-                    cx = cellX - Std.int(cast(itemData3.props.width, Float) * 0.5);
-                    var cy: Int;
-                    cy = Std.int((this.curY - 5.0) / 24.0) + -1;
+                    var cx: Int = cellX - Std.int(cast(itemData3.props.width, Float) * 0.5);
+                    var cy: Int = Std.int((this.curY - 5.0) / 24.0) + -1;
                     hasColl2 = levelMap.hasColl(cx, cy);
                 } else {
                     hasColl2 = false;
@@ -321,22 +288,17 @@ class Tornado extends Power {
             {
                 var hasColl3: Bool;
                 if (this.dir == 1) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var cellX: Int;
-                    cellX = Std.int(this.curX / 24.0);
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var cellX: Int = Std.int(this.curX / 24.0);
                     var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
-                        var item6: tool.InventItem;
-                        item6 = this.item;
+                        var item6: tool.InventItem = this.item;
                         itemData4 = (item6.getItemData());
                     }
-                    var cx: Int;
-                    cx = cellX + Std.int(cast(itemData4.props.width, Float) * 0.5);
-                    var cy: Int;
-                    cy = Std.int((this.curY - 5.0) / 24.0);
+                    var cx: Int = cellX + Std.int(cast(itemData4.props.width, Float) * 0.5);
+                    var cy: Int = Std.int((this.curY - 5.0) / 24.0);
                     hasColl3 = levelMap.hasColl(cx, cy);
                 } else {
                     hasColl3 = false;
@@ -346,22 +308,17 @@ class Tornado extends Power {
                 } else {
                     var hasColl4: Bool;
                     if (this.dir == -1) {
-                        var levelMap: LevelMap;
-                        levelMap = this.owner._level.map;
-                        var cellX: Int;
-                        cellX = Std.int(this.curX / 24.0);
+                        var levelMap: LevelMap = this.owner._level.map;
+                        var cellX: Int = Std.int(this.curX / 24.0);
                         var itemData5: Data.Item;
                         if (this.item == null) {
                             itemData5 = null;
                         } else {
-                            var item7: tool.InventItem;
-                            item7 = this.item;
+                            var item7: tool.InventItem = this.item;
                             itemData5 = (item7.getItemData());
                         }
-                        var cx: Int;
-                        cx = cellX - Std.int(cast(itemData5.props.width, Float) * 0.5);
-                        var cy: Int;
-                        cy = Std.int((this.curY - 5.0) / 24.0);
+                        var cx: Int = cellX - Std.int(cast(itemData5.props.width, Float) * 0.5);
+                        var cy: Int = Std.int((this.curY - 5.0) / 24.0);
                         hasColl4 = levelMap.hasColl(cx, cy);
                     } else {
                         hasColl4 = false;
@@ -373,12 +330,9 @@ class Tornado extends Power {
             }
             var noColl: Bool;
             if (this.dir == 1) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var cx: Int;
-                cx = Std.int(this.curX / 24.0) + this.dir;
-                var cy: Int;
-                cy = Std.int((this.curY - 5.0) / 24.0) + 1;
+                var levelMap: LevelMap = this.owner._level.map;
+                var cx: Int = Std.int(this.curX / 24.0) + this.dir;
+                var cy: Int = Std.int((this.curY - 5.0) / 24.0) + 1;
                 noColl = !(levelMap.hasColl(cx, cy));
             } else {
                 noColl = false;
@@ -387,12 +341,9 @@ class Tornado extends Power {
                 @:bypassAccessor this.dir = -1;
             }
             if (this.dir == -1) {
-                var levelMap: LevelMap;
-                levelMap = this.owner._level.map;
-                var cx: Int;
-                cx = Std.int(this.curX / 24.0) + this.dir;
-                var cy: Int;
-                cy = Std.int((this.curY - 5.0) / 24.0) + 1;
+                var levelMap: LevelMap = this.owner._level.map;
+                var cx: Int = Std.int(this.curX / 24.0) + this.dir;
+                var cy: Int = Std.int((this.curY - 5.0) / 24.0) + 1;
                 noColl = !(levelMap.hasColl(cx, cy));
             } else {
                 noColl = false;
@@ -408,16 +359,14 @@ class Tornado extends Power {
             if (this.item == null) {
                 itemData6 = null;
             } else {
-                var item8: tool.InventItem;
-                item8 = this.item;
+                var item8: tool.InventItem = this.item;
                 itemData6 = (item8.getItemData());
             }
             rpSelf.dx = dx2 * cast(itemData6.props.frict, Float);
             this.area.setAbsolutePos(this.curX, this.curY - this.area.heiPx * 0.5);
         }
         for (e in this.owner._level.getEntities(en.Bullet)) {
-            var area2: tool.Area;
-            area2 = this.area;
+            var area2: tool.Area = this.area;
             var flag3: Bool;
             if (e.life <= 0 || e.destroyed) {
                 flag3 = false;
@@ -428,8 +377,7 @@ class Tornado extends Power {
                         if (area2.relativeTo == null) {
                             rpHit0Var17 = area2.x;
                         } else {
-                            var rpHit0Relativeto2: Entity;
-                            rpHit0Relativeto2 = area2.relativeTo;
+                            var rpHit0Relativeto2: Entity = area2.relativeTo;
                             rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var22: Bool;
@@ -438,8 +386,7 @@ class Tornado extends Power {
                             if (area2.relativeTo == null) {
                                 rpHit0Var64 = area2.x;
                             } else {
-                                var rpHit0Relativeto3: Entity;
-                                rpHit0Relativeto3 = area2.relativeTo;
+                                var rpHit0Relativeto3: Entity = area2.relativeTo;
                                 rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
                             rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -453,12 +400,10 @@ class Tornado extends Power {
                                 rpHit0Var95 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto4: Entity;
-                                    rpHit0Relativeto4 = area2.relativeTo;
+                                    var rpHit0Relativeto4: Entity = area2.relativeTo;
                                     rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto5: Entity;
-                                    rpHit0Relativeto5 = area2.relativeTo;
+                                    var rpHit0Relativeto5: Entity = area2.relativeTo;
                                     rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area2.y;
                                 }
                             }
@@ -472,12 +417,10 @@ class Tornado extends Power {
                                 rpHit0Var153 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto6: Entity;
-                                    rpHit0Relativeto6 = area2.relativeTo;
+                                    var rpHit0Relativeto6: Entity = area2.relativeTo;
                                     rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto7: Entity;
-                                    rpHit0Relativeto7 = area2.relativeTo;
+                                    var rpHit0Relativeto7: Entity = area2.relativeTo;
                                     rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area2.y;
                                 }
                             }
@@ -490,8 +433,7 @@ class Tornado extends Power {
                         if (area2.relativeTo == null) {
                             rpHit0Var215 = area2.x;
                         } else {
-                            var rpHit0Relativeto8: Entity;
-                            rpHit0Relativeto8 = area2.relativeTo;
+                            var rpHit0Relativeto8: Entity = area2.relativeTo;
                             rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var266: Bool;
@@ -500,8 +442,7 @@ class Tornado extends Power {
                             if (area2.relativeTo == null) {
                                 rpHit0Var241 = area2.x;
                             } else {
-                                var rpHit0Relativeto9: Entity;
-                                rpHit0Relativeto9 = area2.relativeTo;
+                                var rpHit0Relativeto9: Entity = area2.relativeTo;
                                 rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
                             rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx * 0.5;
@@ -515,12 +456,10 @@ class Tornado extends Power {
                                 rpHit0Var268 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto10: Entity;
-                                    rpHit0Relativeto10 = area2.relativeTo;
+                                    var rpHit0Relativeto10: Entity = area2.relativeTo;
                                     rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto11: Entity;
-                                    rpHit0Relativeto11 = area2.relativeTo;
+                                    var rpHit0Relativeto11: Entity = area2.relativeTo;
                                     rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area2.y;
                                 }
                             }
@@ -534,12 +473,10 @@ class Tornado extends Power {
                                 rpHit0Var323 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto12: Entity;
-                                    rpHit0Relativeto12 = area2.relativeTo;
+                                    var rpHit0Relativeto12: Entity = area2.relativeTo;
                                     rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto13: Entity;
-                                    rpHit0Relativeto13 = area2.relativeTo;
+                                    var rpHit0Relativeto13: Entity = area2.relativeTo;
                                     rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area2.y;
                                 }
                             }
@@ -554,8 +491,7 @@ class Tornado extends Power {
                         if (area2.relativeTo == null) {
                             rpHit0Var16 = area2.x;
                         } else {
-                            var rpHit0Relativeto14: Entity;
-                            rpHit0Relativeto14 = area2.relativeTo;
+                            var rpHit0Relativeto14: Entity = area2.relativeTo;
                             rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var396: Float;
@@ -563,27 +499,22 @@ class Tornado extends Power {
                             rpHit0Var396 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
-                                var rpHit0Relativeto15: Entity;
-                                rpHit0Relativeto15 = area2.relativeTo;
+                                var rpHit0Relativeto15: Entity = area2.relativeTo;
                                 rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
-                                var rpHit0Relativeto16: Entity;
-                                rpHit0Relativeto16 = area2.relativeTo;
+                                var rpHit0Relativeto16: Entity = area2.relativeTo;
                                 rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + area2.y;
                             }
                         }
-                        var rpHit0Var438: Float;
-                        rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                        var rpHit0Var448: Float;
-                        rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                        var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         flag3 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var rpHit0Var476: Float;
                         if (area2.relativeTo == null) {
                             rpHit0Var476 = area2.x;
                         } else {
-                            var rpHit0Relativeto17: Entity;
-                            rpHit0Relativeto17 = area2.relativeTo;
+                            var rpHit0Relativeto17: Entity = area2.relativeTo;
                             rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
                         var rpHit0Var534: Bool;
@@ -592,8 +523,7 @@ class Tornado extends Power {
                             if (area2.relativeTo == null) {
                                 rpHit0Var506 = area2.x;
                             } else {
-                                var rpHit0Relativeto18: Entity;
-                                rpHit0Relativeto18 = area2.relativeTo;
+                                var rpHit0Relativeto18: Entity = area2.relativeTo;
                                 rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
                             rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area2.widPx * 0.5 + e.radius * 0.75;
@@ -607,12 +537,10 @@ class Tornado extends Power {
                                 rpHit0Var537 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto19: Entity;
-                                    rpHit0Relativeto19 = area2.relativeTo;
+                                    var rpHit0Relativeto19: Entity = area2.relativeTo;
                                     rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto20: Entity;
-                                    rpHit0Relativeto20 = area2.relativeTo;
+                                    var rpHit0Relativeto20: Entity = area2.relativeTo;
                                     rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area2.y;
                                 }
                             }
@@ -626,12 +554,10 @@ class Tornado extends Power {
                                 rpHit0Var595 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto21: Entity;
-                                    rpHit0Relativeto21 = area2.relativeTo;
+                                    var rpHit0Relativeto21: Entity = area2.relativeTo;
                                     rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
-                                    var rpHit0Relativeto22: Entity;
-                                    rpHit0Relativeto22 = area2.relativeTo;
+                                    var rpHit0Relativeto22: Entity = area2.relativeTo;
                                     rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area2.y;
                                 }
                             }
@@ -644,28 +570,19 @@ class Tornado extends Power {
             }
             if (flag3 && Std.is(e, en.bu.Shark) && (cast e : en.bu.Shark).sharknadoed == false) {
                 this.sharknado = true;
-                var hero: en.Hero;
-                hero = (cast this.owner : en.Hero);
-                var shark: en.bu.Shark;
-                shark = (cast e : en.bu.Shark);
+                var hero: en.Hero = (cast this.owner : en.Hero);
+                var shark: en.bu.Shark = (cast e : en.bu.Shark);
                 shark.sharknadoed = true;
-                var sharkW: tool.Weapon;
-                sharkW = hero.weaponsManager.findInMain(tool.weap.Shark);
+                var sharkW: tool.Weapon = hero.weaponsManager.findInMain(tool.weap.Shark);
                 if (sharkW != null) {
                     var cd2 = this.cd;
                     cd2.setF("waitForShark", 0.8 * this.cd.baseFps, false);
-                    var i: Int;
-                    i = 0;
-                    var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataTruelle = Data.truelle;
-                    var get3: Dynamic;
-                    get3 = dataTruelle.byId.get("SharkTornado");
-                    var get2: Data.Truelle;
-                    get2 = get3;
-                    var dyn: Dynamic;
-                    dyn = get2.value0[0];
-                    var dyn2: Int;
-                    dyn2 = cast(dyn, Int);
+                    var i: Int = 0;
+                    var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
+                    var get3: Dynamic = dataTruelle.byId.get("SharkTornado");
+                    var get2: Data.Truelle = get3;
+                    var dyn: Dynamic = get2.value0[0];
+                    var dyn2: Int = cast(dyn, Int);
                     while (i < dyn2) {
                         i++;
                         this.spawnShark(sharkW);
@@ -688,17 +605,14 @@ class Tornado extends Power {
             if (owner5._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner5._team;
+                var team: tool.Team = owner5._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag5: Bool;
                 if (e2.canBeHitBy(this.owner)) {
-                    var area3: tool.Area;
-                    area3 = this.area;
+                    var area3: tool.Area = this.area;
                     if (e2.life <= 0 || e2.destroyed) {
                         flag5 = false;
                     } else {
@@ -708,8 +622,7 @@ class Tornado extends Power {
                                 if (area3.relativeTo == null) {
                                     rpHit1Var17 = area3.x;
                                 } else {
-                                    var rpHit1Relativeto2: Entity;
-                                    rpHit1Relativeto2 = area3.relativeTo;
+                                    var rpHit1Relativeto2: Entity = area3.relativeTo;
                                     rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
@@ -718,8 +631,7 @@ class Tornado extends Power {
                                     if (area3.relativeTo == null) {
                                         rpHit1Var64 = area3.x;
                                     } else {
-                                        var rpHit1Relativeto3: Entity;
-                                        rpHit1Relativeto3 = area3.relativeTo;
+                                        var rpHit1Relativeto3: Entity = area3.relativeTo;
                                         rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                     }
                                     rpHit1Var22 = rpHit1Var64 < (e2.cx + e2.xr) * 24.0 + e2.radius + area3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -733,12 +645,10 @@ class Tornado extends Power {
                                         rpHit1Var95 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto4: Entity;
-                                            rpHit1Relativeto4 = area3.relativeTo;
+                                            var rpHit1Relativeto4: Entity = area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto5: Entity;
-                                            rpHit1Relativeto5 = area3.relativeTo;
+                                            var rpHit1Relativeto5: Entity = area3.relativeTo;
                                             rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -752,12 +662,10 @@ class Tornado extends Power {
                                         rpHit1Var153 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto6: Entity;
-                                            rpHit1Relativeto6 = area3.relativeTo;
+                                            var rpHit1Relativeto6: Entity = area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto7: Entity;
-                                            rpHit1Relativeto7 = area3.relativeTo;
+                                            var rpHit1Relativeto7: Entity = area3.relativeTo;
                                             rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -770,8 +678,7 @@ class Tornado extends Power {
                                 if (area3.relativeTo == null) {
                                     rpHit1Var215 = area3.x;
                                 } else {
-                                    var rpHit1Relativeto8: Entity;
-                                    rpHit1Relativeto8 = area3.relativeTo;
+                                    var rpHit1Relativeto8: Entity = area3.relativeTo;
                                     rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
@@ -780,8 +687,7 @@ class Tornado extends Power {
                                     if (area3.relativeTo == null) {
                                         rpHit1Var241 = area3.x;
                                     } else {
-                                        var rpHit1Relativeto9: Entity;
-                                        rpHit1Relativeto9 = area3.relativeTo;
+                                        var rpHit1Relativeto9: Entity = area3.relativeTo;
                                         rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                     }
                                     rpHit1Var266 = rpHit1Var241 < (e2.cx + e2.xr) * 24.0 + e2.radius + area3.widPx * 0.5;
@@ -795,12 +701,10 @@ class Tornado extends Power {
                                         rpHit1Var268 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto10: Entity;
-                                            rpHit1Relativeto10 = area3.relativeTo;
+                                            var rpHit1Relativeto10: Entity = area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto11: Entity;
-                                            rpHit1Relativeto11 = area3.relativeTo;
+                                            var rpHit1Relativeto11: Entity = area3.relativeTo;
                                             rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -814,12 +718,10 @@ class Tornado extends Power {
                                         rpHit1Var323 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto12: Entity;
-                                            rpHit1Relativeto12 = area3.relativeTo;
+                                            var rpHit1Relativeto12: Entity = area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto13: Entity;
-                                            rpHit1Relativeto13 = area3.relativeTo;
+                                            var rpHit1Relativeto13: Entity = area3.relativeTo;
                                             rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -834,8 +736,7 @@ class Tornado extends Power {
                                 if (area3.relativeTo == null) {
                                     rpHit1Var16 = area3.x;
                                 } else {
-                                    var rpHit1Relativeto14: Entity;
-                                    rpHit1Relativeto14 = area3.relativeTo;
+                                    var rpHit1Relativeto14: Entity = area3.relativeTo;
                                     rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var396: Float;
@@ -843,27 +744,22 @@ class Tornado extends Power {
                                     rpHit1Var396 = area3.y;
                                 } else {
                                     if (area3.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto15: Entity;
-                                        rpHit1Relativeto15 = area3.relativeTo;
+                                        var rpHit1Relativeto15: Entity = area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                     } else {
-                                        var rpHit1Relativeto16: Entity;
-                                        rpHit1Relativeto16 = area3.relativeTo;
+                                        var rpHit1Relativeto16: Entity = area3.relativeTo;
                                         rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + area3.y;
                                     }
                                 }
-                                var rpHit1Var438: Float;
-                                rpHit1Var438 = (e2.cx + e2.xr) * 24.0;
-                                var rpHit1Var448: Float;
-                                rpHit1Var448 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                var rpHit1Var438: Float = (e2.cx + e2.xr) * 24.0;
+                                var rpHit1Var448: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                                 flag5 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area3.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area3.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var rpHit1Var476: Float;
                                 if (area3.relativeTo == null) {
                                     rpHit1Var476 = area3.x;
                                 } else {
-                                    var rpHit1Relativeto17: Entity;
-                                    rpHit1Relativeto17 = area3.relativeTo;
+                                    var rpHit1Relativeto17: Entity = area3.relativeTo;
                                     rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
@@ -872,8 +768,7 @@ class Tornado extends Power {
                                     if (area3.relativeTo == null) {
                                         rpHit1Var506 = area3.x;
                                     } else {
-                                        var rpHit1Relativeto18: Entity;
-                                        rpHit1Relativeto18 = area3.relativeTo;
+                                        var rpHit1Relativeto18: Entity = area3.relativeTo;
                                         rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + area3.x * area3.relativeTo.dir;
                                     }
                                     rpHit1Var534 = (e2.cx + e2.xr) * 24.0 < rpHit1Var506 + area3.widPx * 0.5 + e2.radius * 0.75;
@@ -887,12 +782,10 @@ class Tornado extends Power {
                                         rpHit1Var537 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto19: Entity;
-                                            rpHit1Relativeto19 = area3.relativeTo;
+                                            var rpHit1Relativeto19: Entity = area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto20: Entity;
-                                            rpHit1Relativeto20 = area3.relativeTo;
+                                            var rpHit1Relativeto20: Entity = area3.relativeTo;
                                             rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -906,12 +799,10 @@ class Tornado extends Power {
                                         rpHit1Var595 = area3.y;
                                     } else {
                                         if (area3.relativeTo.affects[0].length > 0) {
-                                            var rpHit1Relativeto21: Entity;
-                                            rpHit1Relativeto21 = area3.relativeTo;
+                                            var rpHit1Relativeto21: Entity = area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - area3.relativeTo.hei * 0.5 + area3.y;
                                         } else {
-                                            var rpHit1Relativeto22: Entity;
-                                            rpHit1Relativeto22 = area3.relativeTo;
+                                            var rpHit1Relativeto22: Entity = area3.relativeTo;
                                             rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + area3.y;
                                         }
                                     }
@@ -927,27 +818,22 @@ class Tornado extends Power {
                 }
                 var hasColl4: Bool;
                 if (flag5) {
-                    var cellX: Int;
-                    cellX = Std.int(this.curX / 24.0);
+                    var cellX: Int = Std.int(this.curX / 24.0);
                     hasColl4 = e2.sightCheckCase(cellX, Std.int((this.curY - 5.0) / 24.0) - 2, (null:Null<Int>));
                 } else {
                     hasColl4 = false;
                 }
                 if (hasColl4) {
-                    var owner6: Entity;
-                    owner6 = this.owner;
-                    var item9: tool.InventItem;
-                    item9 = this.item;
+                    var owner6: Entity = this.owner;
+                    var item9: tool.InventItem = this.item;
                     var itemData7: Data.Item;
                     if (this.item == null) {
                         itemData7 = null;
                     } else {
-                        var item10: tool.InventItem;
-                        item10 = this.item;
+                        var item10: tool.InventItem = this.item;
                         itemData7 = (item10.getItemData());
                     }
-                    var propsDps: Dynamic;
-                    propsDps = itemData7.props.dps;
+                    var propsDps: Dynamic = itemData7.props.dps;
                     var propsDps2: Float;
                     var rand: libs.Rand = null;
                     var flag6: Bool = false;
@@ -961,8 +847,7 @@ class Tornado extends Power {
                             case TBool:
                                 propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsDps3: Array<Float>;
-                                propsDps3 = propsDps;
+                                var propsDps3: Array<Float> = propsDps;
                                 if (propsDps3.length == 1) {
                                     if (flag6 || Cdb.NO_RANDOM) {
                                         propsDps2 = propsDps3[0];
@@ -1005,12 +890,10 @@ class Tornado extends Power {
                     if (this.item == null) {
                         itemData8 = null;
                     } else {
-                        var item11: tool.InventItem;
-                        item11 = this.item;
+                        var item11: tool.InventItem = this.item;
                         itemData8 = (item11.getItemData());
                     }
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, propsDps2 * cast(itemData8.props.tick, Float));
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, propsDps2 * cast(itemData8.props.tick, Float));
                     a.addTag(14);
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
@@ -1021,14 +904,11 @@ class Tornado extends Power {
                         if (this.item == null) {
                             itemData9 = null;
                         } else {
-                            var item12: tool.InventItem;
-                            item12 = this.item;
+                            var item12: tool.InventItem = this.item;
                             itemData9 = (item12.getItemData());
                         }
-                        var dir3: Float;
-                        dir3 = dir;
-                        var propsBump: Float;
-                        propsBump = cast(itemData9.props.bump, Float);
+                        var dir3: Float = dir;
+                        var propsBump: Float = cast(itemData9.props.bump, Float);
                         e2.bump(dir3 * propsBump * (0.75 + Math.random() * 0.25), 0.0, null);
                     }
                 }
@@ -1045,8 +925,7 @@ class Tornado extends Power {
         }
         if (!flag7) {
             for (e in this.owner._level.getEntities(en.Bullet)) {
-                var area4: tool.Area;
-                area4 = this.area;
+                var area4: tool.Area = this.area;
                 var flag8: Bool;
                 if (e.life <= 0 || e.destroyed) {
                     flag8 = false;
@@ -1057,8 +936,7 @@ class Tornado extends Power {
                             if (area4.relativeTo == null) {
                                 rpHit2Var17 = area4.x;
                             } else {
-                                var rpHit2Relativeto2: Entity;
-                                rpHit2Relativeto2 = area4.relativeTo;
+                                var rpHit2Relativeto2: Entity = area4.relativeTo;
                                 rpHit2Var17 = (rpHit2Relativeto2.cx + rpHit2Relativeto2.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var22: Bool;
@@ -1067,8 +945,7 @@ class Tornado extends Power {
                                 if (area4.relativeTo == null) {
                                     rpHit2Var64 = area4.x;
                                 } else {
-                                    var rpHit2Relativeto3: Entity;
-                                    rpHit2Relativeto3 = area4.relativeTo;
+                                    var rpHit2Relativeto3: Entity = area4.relativeTo;
                                     rpHit2Var64 = (rpHit2Relativeto3.cx + rpHit2Relativeto3.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                                 }
                                 rpHit2Var22 = rpHit2Var64 < (e.cx + e.xr) * 24.0 + e.radius + area4.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1082,12 +959,10 @@ class Tornado extends Power {
                                     rpHit2Var95 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto4: Entity;
-                                        rpHit2Relativeto4 = area4.relativeTo;
+                                        var rpHit2Relativeto4: Entity = area4.relativeTo;
                                         rpHit2Var95 = (rpHit2Relativeto4.cy + rpHit2Relativeto4.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto5: Entity;
-                                        rpHit2Relativeto5 = area4.relativeTo;
+                                        var rpHit2Relativeto5: Entity = area4.relativeTo;
                                         rpHit2Var95 = (rpHit2Relativeto5.cy + rpHit2Relativeto5.yr) * 24.0 - rpHit2Relativeto5.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1101,12 +976,10 @@ class Tornado extends Power {
                                     rpHit2Var153 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto6: Entity;
-                                        rpHit2Relativeto6 = area4.relativeTo;
+                                        var rpHit2Relativeto6: Entity = area4.relativeTo;
                                         rpHit2Var153 = (rpHit2Relativeto6.cy + rpHit2Relativeto6.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto7: Entity;
-                                        rpHit2Relativeto7 = area4.relativeTo;
+                                        var rpHit2Relativeto7: Entity = area4.relativeTo;
                                         rpHit2Var153 = (rpHit2Relativeto7.cy + rpHit2Relativeto7.yr) * 24.0 - rpHit2Relativeto7.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1119,8 +992,7 @@ class Tornado extends Power {
                             if (area4.relativeTo == null) {
                                 rpHit2Var215 = area4.x;
                             } else {
-                                var rpHit2Relativeto8: Entity;
-                                rpHit2Relativeto8 = area4.relativeTo;
+                                var rpHit2Relativeto8: Entity = area4.relativeTo;
                                 rpHit2Var215 = (rpHit2Relativeto8.cx + rpHit2Relativeto8.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var266: Bool;
@@ -1129,8 +1001,7 @@ class Tornado extends Power {
                                 if (area4.relativeTo == null) {
                                     rpHit2Var241 = area4.x;
                                 } else {
-                                    var rpHit2Relativeto9: Entity;
-                                    rpHit2Relativeto9 = area4.relativeTo;
+                                    var rpHit2Relativeto9: Entity = area4.relativeTo;
                                     rpHit2Var241 = (rpHit2Relativeto9.cx + rpHit2Relativeto9.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                                 }
                                 rpHit2Var266 = rpHit2Var241 < (e.cx + e.xr) * 24.0 + e.radius + area4.widPx * 0.5;
@@ -1144,12 +1015,10 @@ class Tornado extends Power {
                                     rpHit2Var268 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto10: Entity;
-                                        rpHit2Relativeto10 = area4.relativeTo;
+                                        var rpHit2Relativeto10: Entity = area4.relativeTo;
                                         rpHit2Var268 = (rpHit2Relativeto10.cy + rpHit2Relativeto10.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto11: Entity;
-                                        rpHit2Relativeto11 = area4.relativeTo;
+                                        var rpHit2Relativeto11: Entity = area4.relativeTo;
                                         rpHit2Var268 = (rpHit2Relativeto11.cy + rpHit2Relativeto11.yr) * 24.0 - rpHit2Relativeto11.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1163,12 +1032,10 @@ class Tornado extends Power {
                                     rpHit2Var323 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto12: Entity;
-                                        rpHit2Relativeto12 = area4.relativeTo;
+                                        var rpHit2Relativeto12: Entity = area4.relativeTo;
                                         rpHit2Var323 = (rpHit2Relativeto12.cy + rpHit2Relativeto12.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto13: Entity;
-                                        rpHit2Relativeto13 = area4.relativeTo;
+                                        var rpHit2Relativeto13: Entity = area4.relativeTo;
                                         rpHit2Var323 = (rpHit2Relativeto13.cy + rpHit2Relativeto13.yr) * 24.0 - rpHit2Relativeto13.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1183,8 +1050,7 @@ class Tornado extends Power {
                             if (area4.relativeTo == null) {
                                 rpHit2Var16 = area4.x;
                             } else {
-                                var rpHit2Relativeto14: Entity;
-                                rpHit2Relativeto14 = area4.relativeTo;
+                                var rpHit2Relativeto14: Entity = area4.relativeTo;
                                 rpHit2Var16 = (rpHit2Relativeto14.cx + rpHit2Relativeto14.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var396: Float;
@@ -1192,27 +1058,22 @@ class Tornado extends Power {
                                 rpHit2Var396 = area4.y;
                             } else {
                                 if (area4.relativeTo.affects[0].length > 0) {
-                                    var rpHit2Relativeto15: Entity;
-                                    rpHit2Relativeto15 = area4.relativeTo;
+                                    var rpHit2Relativeto15: Entity = area4.relativeTo;
                                     rpHit2Var396 = (rpHit2Relativeto15.cy + rpHit2Relativeto15.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                 } else {
-                                    var rpHit2Relativeto16: Entity;
-                                    rpHit2Relativeto16 = area4.relativeTo;
+                                    var rpHit2Relativeto16: Entity = area4.relativeTo;
                                     rpHit2Var396 = (rpHit2Relativeto16.cy + rpHit2Relativeto16.yr) * 24.0 - rpHit2Relativeto16.hei * 0.5 + area4.y;
                                 }
                             }
-                            var rpHit2Var438: Float;
-                            rpHit2Var438 = (e.cx + e.xr) * 24.0;
-                            var rpHit2Var448: Float;
-                            rpHit2Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var rpHit2Var438: Float = (e.cx + e.xr) * 24.0;
+                            var rpHit2Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             flag8 = (rpHit2Var16 - rpHit2Var438) * (rpHit2Var16 - rpHit2Var438) + (rpHit2Var396 - rpHit2Var448) * (rpHit2Var396 - rpHit2Var448) <= (area4.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area4.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var rpHit2Var476: Float;
                             if (area4.relativeTo == null) {
                                 rpHit2Var476 = area4.x;
                             } else {
-                                var rpHit2Relativeto17: Entity;
-                                rpHit2Relativeto17 = area4.relativeTo;
+                                var rpHit2Relativeto17: Entity = area4.relativeTo;
                                 rpHit2Var476 = (rpHit2Relativeto17.cx + rpHit2Relativeto17.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                             }
                             var rpHit2Var534: Bool;
@@ -1221,8 +1082,7 @@ class Tornado extends Power {
                                 if (area4.relativeTo == null) {
                                     rpHit2Var506 = area4.x;
                                 } else {
-                                    var rpHit2Relativeto18: Entity;
-                                    rpHit2Relativeto18 = area4.relativeTo;
+                                    var rpHit2Relativeto18: Entity = area4.relativeTo;
                                     rpHit2Var506 = (rpHit2Relativeto18.cx + rpHit2Relativeto18.xr) * 24.0 + area4.x * area4.relativeTo.dir;
                                 }
                                 rpHit2Var534 = (e.cx + e.xr) * 24.0 < rpHit2Var506 + area4.widPx * 0.5 + e.radius * 0.75;
@@ -1236,12 +1096,10 @@ class Tornado extends Power {
                                     rpHit2Var537 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto19: Entity;
-                                        rpHit2Relativeto19 = area4.relativeTo;
+                                        var rpHit2Relativeto19: Entity = area4.relativeTo;
                                         rpHit2Var537 = (rpHit2Relativeto19.cy + rpHit2Relativeto19.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto20: Entity;
-                                        rpHit2Relativeto20 = area4.relativeTo;
+                                        var rpHit2Relativeto20: Entity = area4.relativeTo;
                                         rpHit2Var537 = (rpHit2Relativeto20.cy + rpHit2Relativeto20.yr) * 24.0 - rpHit2Relativeto20.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1255,12 +1113,10 @@ class Tornado extends Power {
                                     rpHit2Var595 = area4.y;
                                 } else {
                                     if (area4.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto21: Entity;
-                                        rpHit2Relativeto21 = area4.relativeTo;
+                                        var rpHit2Relativeto21: Entity = area4.relativeTo;
                                         rpHit2Var595 = (rpHit2Relativeto21.cy + rpHit2Relativeto21.yr) * 24.0 - area4.relativeTo.hei * 0.5 + area4.y;
                                     } else {
-                                        var rpHit2Relativeto22: Entity;
-                                        rpHit2Relativeto22 = area4.relativeTo;
+                                        var rpHit2Relativeto22: Entity = area4.relativeTo;
                                         rpHit2Var595 = (rpHit2Relativeto22.cy + rpHit2Relativeto22.yr) * 24.0 - rpHit2Relativeto22.hei * 0.5 + area4.y;
                                     }
                                 }
@@ -1276,8 +1132,7 @@ class Tornado extends Power {
                 }
             }
             for (e2 in this.owner._level.getEntities(en.Grenade)) {
-                var area5: tool.Area;
-                area5 = this.area;
+                var area5: tool.Area = this.area;
                 var flag9: Bool;
                 if (e2.life <= 0 || e2.destroyed) {
                     flag9 = false;
@@ -1288,8 +1143,7 @@ class Tornado extends Power {
                             if (area5.relativeTo == null) {
                                 rpHit3Var17 = area5.x;
                             } else {
-                                var rpHit3Relativeto2: Entity;
-                                rpHit3Relativeto2 = area5.relativeTo;
+                                var rpHit3Relativeto2: Entity = area5.relativeTo;
                                 rpHit3Var17 = (rpHit3Relativeto2.cx + rpHit3Relativeto2.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var22: Bool;
@@ -1298,8 +1152,7 @@ class Tornado extends Power {
                                 if (area5.relativeTo == null) {
                                     rpHit3Var64 = area5.x;
                                 } else {
-                                    var rpHit3Relativeto3: Entity;
-                                    rpHit3Relativeto3 = area5.relativeTo;
+                                    var rpHit3Relativeto3: Entity = area5.relativeTo;
                                     rpHit3Var64 = (rpHit3Relativeto3.cx + rpHit3Relativeto3.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                                 }
                                 rpHit3Var22 = rpHit3Var64 < (e2.cx + e2.xr) * 24.0 + e2.radius + area5.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1313,12 +1166,10 @@ class Tornado extends Power {
                                     rpHit3Var95 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto4: Entity;
-                                        rpHit3Relativeto4 = area5.relativeTo;
+                                        var rpHit3Relativeto4: Entity = area5.relativeTo;
                                         rpHit3Var95 = (rpHit3Relativeto4.cy + rpHit3Relativeto4.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto5: Entity;
-                                        rpHit3Relativeto5 = area5.relativeTo;
+                                        var rpHit3Relativeto5: Entity = area5.relativeTo;
                                         rpHit3Var95 = (rpHit3Relativeto5.cy + rpHit3Relativeto5.yr) * 24.0 - rpHit3Relativeto5.hei * 0.5 + area5.y;
                                     }
                                 }
@@ -1332,12 +1183,10 @@ class Tornado extends Power {
                                     rpHit3Var153 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto6: Entity;
-                                        rpHit3Relativeto6 = area5.relativeTo;
+                                        var rpHit3Relativeto6: Entity = area5.relativeTo;
                                         rpHit3Var153 = (rpHit3Relativeto6.cy + rpHit3Relativeto6.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto7: Entity;
-                                        rpHit3Relativeto7 = area5.relativeTo;
+                                        var rpHit3Relativeto7: Entity = area5.relativeTo;
                                         rpHit3Var153 = (rpHit3Relativeto7.cy + rpHit3Relativeto7.yr) * 24.0 - rpHit3Relativeto7.hei * 0.5 + area5.y;
                                     }
                                 }
@@ -1350,8 +1199,7 @@ class Tornado extends Power {
                             if (area5.relativeTo == null) {
                                 rpHit3Var215 = area5.x;
                             } else {
-                                var rpHit3Relativeto8: Entity;
-                                rpHit3Relativeto8 = area5.relativeTo;
+                                var rpHit3Relativeto8: Entity = area5.relativeTo;
                                 rpHit3Var215 = (rpHit3Relativeto8.cx + rpHit3Relativeto8.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var266: Bool;
@@ -1360,8 +1208,7 @@ class Tornado extends Power {
                                 if (area5.relativeTo == null) {
                                     rpHit3Var241 = area5.x;
                                 } else {
-                                    var rpHit3Relativeto9: Entity;
-                                    rpHit3Relativeto9 = area5.relativeTo;
+                                    var rpHit3Relativeto9: Entity = area5.relativeTo;
                                     rpHit3Var241 = (rpHit3Relativeto9.cx + rpHit3Relativeto9.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                                 }
                                 rpHit3Var266 = rpHit3Var241 < (e2.cx + e2.xr) * 24.0 + e2.radius + area5.widPx * 0.5;
@@ -1375,12 +1222,10 @@ class Tornado extends Power {
                                     rpHit3Var268 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto10: Entity;
-                                        rpHit3Relativeto10 = area5.relativeTo;
+                                        var rpHit3Relativeto10: Entity = area5.relativeTo;
                                         rpHit3Var268 = (rpHit3Relativeto10.cy + rpHit3Relativeto10.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto11: Entity;
-                                        rpHit3Relativeto11 = area5.relativeTo;
+                                        var rpHit3Relativeto11: Entity = area5.relativeTo;
                                         rpHit3Var268 = (rpHit3Relativeto11.cy + rpHit3Relativeto11.yr) * 24.0 - rpHit3Relativeto11.hei * 0.5 + area5.y;
                                     }
                                 }
@@ -1394,12 +1239,10 @@ class Tornado extends Power {
                                     rpHit3Var323 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto12: Entity;
-                                        rpHit3Relativeto12 = area5.relativeTo;
+                                        var rpHit3Relativeto12: Entity = area5.relativeTo;
                                         rpHit3Var323 = (rpHit3Relativeto12.cy + rpHit3Relativeto12.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto13: Entity;
-                                        rpHit3Relativeto13 = area5.relativeTo;
+                                        var rpHit3Relativeto13: Entity = area5.relativeTo;
                                         rpHit3Var323 = (rpHit3Relativeto13.cy + rpHit3Relativeto13.yr) * 24.0 - rpHit3Relativeto13.hei * 0.5 + area5.y;
                                     }
                                 }
@@ -1414,8 +1257,7 @@ class Tornado extends Power {
                             if (area5.relativeTo == null) {
                                 rpHit3Var16 = area5.x;
                             } else {
-                                var rpHit3Relativeto14: Entity;
-                                rpHit3Relativeto14 = area5.relativeTo;
+                                var rpHit3Relativeto14: Entity = area5.relativeTo;
                                 rpHit3Var16 = (rpHit3Relativeto14.cx + rpHit3Relativeto14.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var396: Float;
@@ -1423,27 +1265,22 @@ class Tornado extends Power {
                                 rpHit3Var396 = area5.y;
                             } else {
                                 if (area5.relativeTo.affects[0].length > 0) {
-                                    var rpHit3Relativeto15: Entity;
-                                    rpHit3Relativeto15 = area5.relativeTo;
+                                    var rpHit3Relativeto15: Entity = area5.relativeTo;
                                     rpHit3Var396 = (rpHit3Relativeto15.cy + rpHit3Relativeto15.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                 } else {
-                                    var rpHit3Relativeto16: Entity;
-                                    rpHit3Relativeto16 = area5.relativeTo;
+                                    var rpHit3Relativeto16: Entity = area5.relativeTo;
                                     rpHit3Var396 = (rpHit3Relativeto16.cy + rpHit3Relativeto16.yr) * 24.0 - rpHit3Relativeto16.hei * 0.5 + area5.y;
                                 }
                             }
-                            var rpHit3Var438: Float;
-                            rpHit3Var438 = (e2.cx + e2.xr) * 24.0;
-                            var rpHit3Var448: Float;
-                            rpHit3Var448 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var rpHit3Var438: Float = (e2.cx + e2.xr) * 24.0;
+                            var rpHit3Var448: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                             flag9 = (rpHit3Var16 - rpHit3Var438) * (rpHit3Var16 - rpHit3Var438) + (rpHit3Var396 - rpHit3Var448) * (rpHit3Var396 - rpHit3Var448) <= (area5.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area5.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var rpHit3Var476: Float;
                             if (area5.relativeTo == null) {
                                 rpHit3Var476 = area5.x;
                             } else {
-                                var rpHit3Relativeto17: Entity;
-                                rpHit3Relativeto17 = area5.relativeTo;
+                                var rpHit3Relativeto17: Entity = area5.relativeTo;
                                 rpHit3Var476 = (rpHit3Relativeto17.cx + rpHit3Relativeto17.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                             }
                             var rpHit3Var534: Bool;
@@ -1452,8 +1289,7 @@ class Tornado extends Power {
                                 if (area5.relativeTo == null) {
                                     rpHit3Var506 = area5.x;
                                 } else {
-                                    var rpHit3Relativeto18: Entity;
-                                    rpHit3Relativeto18 = area5.relativeTo;
+                                    var rpHit3Relativeto18: Entity = area5.relativeTo;
                                     rpHit3Var506 = (rpHit3Relativeto18.cx + rpHit3Relativeto18.xr) * 24.0 + area5.x * area5.relativeTo.dir;
                                 }
                                 rpHit3Var534 = (e2.cx + e2.xr) * 24.0 < rpHit3Var506 + area5.widPx * 0.5 + e2.radius * 0.75;
@@ -1467,12 +1303,10 @@ class Tornado extends Power {
                                     rpHit3Var537 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto19: Entity;
-                                        rpHit3Relativeto19 = area5.relativeTo;
+                                        var rpHit3Relativeto19: Entity = area5.relativeTo;
                                         rpHit3Var537 = (rpHit3Relativeto19.cy + rpHit3Relativeto19.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto20: Entity;
-                                        rpHit3Relativeto20 = area5.relativeTo;
+                                        var rpHit3Relativeto20: Entity = area5.relativeTo;
                                         rpHit3Var537 = (rpHit3Relativeto20.cy + rpHit3Relativeto20.yr) * 24.0 - rpHit3Relativeto20.hei * 0.5 + area5.y;
                                     }
                                 }
@@ -1486,12 +1320,10 @@ class Tornado extends Power {
                                     rpHit3Var595 = area5.y;
                                 } else {
                                     if (area5.relativeTo.affects[0].length > 0) {
-                                        var rpHit3Relativeto21: Entity;
-                                        rpHit3Relativeto21 = area5.relativeTo;
+                                        var rpHit3Relativeto21: Entity = area5.relativeTo;
                                         rpHit3Var595 = (rpHit3Relativeto21.cy + rpHit3Relativeto21.yr) * 24.0 - area5.relativeTo.hei * 0.5 + area5.y;
                                     } else {
-                                        var rpHit3Relativeto22: Entity;
-                                        rpHit3Relativeto22 = area5.relativeTo;
+                                        var rpHit3Relativeto22: Entity = area5.relativeTo;
                                         rpHit3Var595 = (rpHit3Relativeto22.cy + rpHit3Relativeto22.yr) * 24.0 - rpHit3Relativeto22.hei * 0.5 + area5.y;
                                     }
                                 }

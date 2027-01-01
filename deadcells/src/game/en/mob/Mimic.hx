@@ -38,39 +38,17 @@ class Mimic extends en.Mob {
             if (barrel.cy != this.cy || this.cx < barrel.cx - 1 || barrel.cx + 1 < this.cx) {
                 continue;
             }
-            var dir: Int;
-            dir = (this.cx - barrel.cx > 0 ? 1 : -1);
-            var newX: Int;
-            newX = barrel.cx + dir * 2;
+            var dir: Int = (this.cx - barrel.cx > 0 ? 1 : -1);
+            var newX: Int = barrel.cx + dir * 2;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var belowCy: Int;
-            belowCy = this.cy + 1;
-            var flag: Bool;
-            if (levelMap.hasColl(newX, belowCy)) {
-                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cy2: Int;
-                cy2 = this.cy;
-                flag = !(levelMap2.hasColl(newX, cy2));
-            } else {
-                flag = false;
-            }
-            if (flag) {
+            var belowCy: Int = this.cy + 1;
+            if (levelMap.hasColl(newX, belowCy) && !((this._level == null ? null : this._level.map).hasColl(newX, this.cy))) {
                 super.setPosCase(newX, this.cy, null, null);
             } else {
                 newX = barrel.cx - dir * 2;
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                var belowCy: Int;
-                belowCy = this.cy + 1;
-                var flag2: Bool;
-                if (levelMap3.hasColl(newX, belowCy)) {
-                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                    var cy3: Int;
-                    cy3 = this.cy;
-                    flag2 = !(levelMap4.hasColl(newX, cy3));
-                } else {
-                    flag2 = false;
-                }
-                if (flag2) {
+                var belowCy: Int = this.cy + 1;
+                if (levelMap3.hasColl(newX, belowCy) && !((this._level == null ? null : this._level.map).hasColl(newX, this.cy))) {
                     super.setPosCase(newX, this.cy, null, null);
                 }
             }
@@ -105,9 +83,8 @@ class Mimic extends en.Mob {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap3: LevelMap;
-            var flag2: Bool;
+            var flag: Bool;
             if (this._level != null) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -160,6 +137,7 @@ class Mimic extends en.Mob {
             } else {
                 flag = false;
             }
+            var flag2: Bool;
             if (!flag) {
                 flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
             } else {
@@ -174,8 +152,8 @@ class Mimic extends en.Mob {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap3: LevelMap;
+            var flag: Bool;
             if (this._level != null) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -345,31 +323,25 @@ class Mimic extends en.Mob {
                         var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                         var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var n5: Int;
-                            n5 = cx;
-                            var n6: Int;
-                            n6 = centerCy;
-                            var n7: Int;
-                            n7 = eCx;
-                            var n8: Int;
-                            n8 = eCenterCy;
+                            var n5: Int = cx;
+                            var n6: Int = centerCy;
+                            var n7: Int = eCx;
+                            var n8: Int = eCenterCy;
                             var levelMap: LevelMap = (this2._level == null ? null : this2._level.map);
                             var flag2: Bool = cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei && (!(levelMap.hasColl(cx, centerCy)) || levelMap.collisions[cx + centerCy * levelMap.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map); cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; }))); });
                             var flag3: Bool;
                             if (!flag2) {
                                 var levelMap3: LevelMap = (this2._level == null ? null : this2._level.map);
-                                var pickLimit2: Int;
-                                pickLimit2 = cast(pickLimit, Int);
+                                var pickLimit2: Int = cast(pickLimit, Int);
                                 var wid6: Int;
-                                var cellIdx: Int;
-                                cellIdx = cx + centerCy * levelMap3.wid;
+                                var cellIdx: Int = cx + centerCy * levelMap3.wid;
                                 if (cellIdx >= levelMap3.fastSpots.length) {
                                     flag3 = false;
                                 } else {
                                     var fastSpots2: Array<Dynamic>;
-                                    var fastSpot: SpotFlags;
-                                    fastSpot = levelMap3.fastSpots[cellIdx];
-                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag3 = true; } else { flag3 = false; }
+                                    var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
+                                    flag3 = fastSpot != null
+                                        && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                                 }
                             } else {
                                 flag3 = true;
@@ -381,18 +353,16 @@ class Mimic extends en.Mob {
                                 var flag6: Bool;
                                 if (!flag5) {
                                     var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map);
-                                    var pickLimit3: Int;
-                                    pickLimit3 = cast(pickLimit, Int);
+                                    var pickLimit3: Int = cast(pickLimit, Int);
                                     var wid9: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = eCx + eCenterCy * levelMap6.wid;
+                                    var cellIdx: Int = eCx + eCenterCy * levelMap6.wid;
                                     if (cellIdx >= levelMap6.fastSpots.length) {
                                         flag6 = false;
                                     } else {
                                         var fastSpots3: Array<Dynamic>;
-                                        var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap6.fastSpots[cellIdx];
-                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag6 = true; } else { flag6 = false; }
+                                        var fastSpot2: SpotFlags = levelMap6.fastSpots[cellIdx];
+                                        flag6 = fastSpot2 != null
+                                            && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                     }
                                 } else {
                                     flag6 = true;
@@ -404,16 +374,11 @@ class Mimic extends en.Mob {
                             if (flag4) {
                                 sightCheckCase = false;
                             } else {
-                                var diff: Int;
-                                diff = eCenterCy - centerCy;
-                                var diff2: Int;
-                                diff2 = eCx - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDiff2: Int;
-                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                                var flag7: Bool;
-                                flag7 = absDiff > absDiff2;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var flag7: Bool = absDiff > absDiff2;
                                 if (flag7) {
                                     n5 = centerCy;
                                     n6 = cx;
@@ -428,20 +393,13 @@ class Mimic extends en.Mob {
                                     n6 = n8;
                                     n8 = swapB;
                                 }
-                                var diff3: Int;
-                                diff3 = n7 - n5;
-                                var diff4: Int;
-                                diff4 = n8 - n6;
-                                var absDiff3: Int;
-                                absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
-                                var n18: Int;
-                                n18 = Math.floor(diff3 / 2.0);
-                                var n19: Int;
-                                n19 = n6;
-                                var n20: Int;
-                                n20 = (n6 < n8 ? 1 : -1);
-                                var sightCheckCase2: Bool;
-                                sightCheckCase2 = true;
+                                var diff3: Int = n7 - n5;
+                                var diff4: Int = n8 - n6;
+                                var absDiff3: Int = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
+                                var n18: Int = Math.floor(diff3 / 2.0);
+                                var n19: Int = n6;
+                                var n20: Int = (n6 < n8 ? 1 : -1);
+                                var sightCheckCase2: Bool = true;
                                 if (flag7) {
                                     for (i in n5...(n7 + 1)) {
                                         var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
@@ -449,18 +407,16 @@ class Mimic extends en.Mob {
                                         var flag10: Bool;
                                         if (!flag9) {
                                             var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
-                                            var pickLimit4: Int;
-                                            pickLimit4 = cast(pickLimit, Int);
+                                            var pickLimit4: Int = cast(pickLimit, Int);
                                             var wid11: Int;
-                                            var cellIdx: Int;
-                                            cellIdx = n19 + i * levelMap9.wid;
+                                            var cellIdx: Int = n19 + i * levelMap9.wid;
                                             if (cellIdx >= levelMap9.fastSpots.length) {
                                                 flag10 = false;
                                             } else {
                                                 var fastSpots4: Array<Dynamic>;
-                                                var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap9.fastSpots[cellIdx];
-                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag10 = true; } else { flag10 = false; }
+                                                var fastSpot3: SpotFlags = levelMap9.fastSpots[cellIdx];
+                                                flag10 = fastSpot3 != null
+                                                    && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                             }
                                         } else {
                                             flag10 = true;
@@ -469,8 +425,7 @@ class Mimic extends en.Mob {
                                             sightCheckCase2 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n18 - absDiff3;
+                                        var diff: Int = n18 - absDiff3;
                                         n18 = diff;
                                         if (diff < 0) {
                                             n19 += n20;
@@ -484,18 +439,16 @@ class Mimic extends en.Mob {
                                         var flag12: Bool;
                                         if (!flag11) {
                                             var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
-                                            var pickLimit5: Int;
-                                            pickLimit5 = cast(pickLimit, Int);
+                                            var pickLimit5: Int = cast(pickLimit, Int);
                                             var wid14: Int;
-                                            var cellIdx: Int;
-                                            cellIdx = i2 + n19 * levelMap12.wid;
+                                            var cellIdx: Int = i2 + n19 * levelMap12.wid;
                                             if (cellIdx >= levelMap12.fastSpots.length) {
                                                 flag12 = false;
                                             } else {
                                                 var fastSpots5: Array<Dynamic>;
-                                                var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap12.fastSpots[cellIdx];
-                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag12 = true; } else { flag12 = false; }
+                                                var fastSpot4: SpotFlags = levelMap12.fastSpots[cellIdx];
+                                                flag12 = fastSpot4 != null
+                                                    && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                             }
                                         } else {
                                             flag12 = true;
@@ -504,8 +457,7 @@ class Mimic extends en.Mob {
                                             sightCheckCase2 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n18 - absDiff3;
+                                        var diff: Int = n18 - absDiff3;
                                         n18 = diff;
                                         if (diff < 0) {
                                             n19 += n20;
@@ -516,28 +468,19 @@ class Mimic extends en.Mob {
                                 sightCheckCase = sightCheckCase2;
                             }
                         } else {
-                            var n25: Int;
-                            n25 = cx;
-                            var n26: Int;
-                            n26 = centerCy;
-                            var n27: Int;
-                            n27 = eCx;
-                            var n28: Int;
-                            n28 = eCenterCy;
+                            var n25: Int = cx;
+                            var n26: Int = centerCy;
+                            var n27: Int = eCx;
+                            var n28: Int = eCenterCy;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                                 sightCheckCase = false;
                             } else {
-                                var diff: Int;
-                                diff = eCenterCy - centerCy;
-                                var diff2: Int;
-                                diff2 = eCx - cx;
-                                var absDiff: Int;
-                                absDiff = (diff < 0 ? -diff : diff);
-                                var absDiff2: Int;
-                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                                var flag13: Bool;
-                                flag13 = absDiff > absDiff2;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var flag13: Bool = absDiff > absDiff2;
                                 if (flag13) {
                                     n25 = centerCy;
                                     n26 = cx;
@@ -552,28 +495,20 @@ class Mimic extends en.Mob {
                                     n26 = n28;
                                     n28 = swapB;
                                 }
-                                var diff3: Int;
-                                diff3 = n27 - n25;
-                                var diff4: Int;
-                                diff4 = n28 - n26;
-                                var absDiff3: Int;
-                                absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
-                                var n36: Int;
-                                n36 = Math.floor(diff3 / 2.0);
-                                var n37: Int;
-                                n37 = n26;
-                                var n38: Int;
-                                n38 = (n26 < n28 ? 1 : -1);
-                                var sightCheckCase2: Bool;
-                                sightCheckCase2 = true;
+                                var diff3: Int = n27 - n25;
+                                var diff4: Int = n28 - n26;
+                                var absDiff3: Int = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
+                                var n36: Int = Math.floor(diff3 / 2.0);
+                                var n37: Int = n26;
+                                var n38: Int = (n26 < n28 ? 1 : -1);
+                                var sightCheckCase2: Bool = true;
                                 if (flag13) {
                                     for (i3 in n25...(n27 + 1)) {
                                         if (!isPositionEmptyWithoutOneWay(n37, i3)) {
                                             sightCheckCase2 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n36 - absDiff3;
+                                        var diff: Int = n36 - absDiff3;
                                         n36 = diff;
                                         if (diff < 0) {
                                             n37 += n38;
@@ -586,8 +521,7 @@ class Mimic extends en.Mob {
                                             sightCheckCase2 = false;
                                             break;
                                         }
-                                        var diff: Int;
-                                        diff = n36 - absDiff3;
+                                        var diff: Int = n36 - absDiff3;
                                         n36 = diff;
                                         if (diff < 0) {
                                             n37 += n38;
@@ -611,8 +545,7 @@ class Mimic extends en.Mob {
                     tool.atk.AttackUtils.hit(a, e);
                     e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
                     if (a.isSuccess()) {
-                        var inf4: Data.Mob_skill;
-                        inf4 = inf;
+                        var inf4: Data.Mob_skill = inf;
                         var props: Data.Mob_skill_props;
                         props = inf4.props;
                         e.setAffectS(8, cast(inf4.props.stunTime, Float));
@@ -693,21 +626,15 @@ class Mimic extends en.Mob {
         this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
         this._level.lAudio.playEventOn(this.sfxAppear, this, null, null, null);
         for (i in 0...5) {
-            var name: String;
-            name = "fxDistillerySmoke";
+            var name: String = "fxDistillerySmoke";
             if (Math.random() < 0.5) {
                 name = name + "2";
             }
-            var angle: Float;
-            angle = -Math.PI * (0.09999999999999998 + i * 0.2);
-            var offsetX: Float;
-            offsetX = this.radius * Math.cos(angle);
-            var offsetY: Float;
-            offsetY = this.radius * Math.cos(angle);
-            var p: HParticle;
-            p = this._level.fx.playAnimOld(name, (this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY, 1, 0.45 + Math.random() * 0.2, 1.0 + Math.random() * 0.5, true);
-            var pT: h2d.Tile;
-            pT = p.t;
+            var angle: Float = -Math.PI * (0.09999999999999998 + i * 0.2);
+            var offsetX: Float = this.radius * Math.cos(angle);
+            var offsetY: Float = this.radius * Math.cos(angle);
+            var p: HParticle = this._level.fx.playAnimOld(name, (this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY, 1, 0.45 + Math.random() * 0.2, 1.0 + Math.random() * 0.5, true);
+            var pT: h2d.Tile = p.t;
             var width: Int;
             width = pT.width;
             pT.dx = -Std.int(0.0 * pT.width);
@@ -734,10 +661,8 @@ class Mimic extends en.Mob {
         } else {
             var flag: Bool;
             if (this.hidden) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 var rand: Float = (2.4 + Math.random() * 1.8000000000000003) * cd2.baseFps;
                 var flag2: Bool;
                 if (cd3.has("hiddenSmoke")) {
@@ -798,10 +723,8 @@ class Mimic extends en.Mob {
             if (h == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (h.cx + h.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                var dx: Float = this.cx + this.xr - (h.cx + h.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                 distSq = dx * dx + centerY * centerY;
             }
         } else {

@@ -85,8 +85,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         holeC.y = (this.cy + this.yr) * 24.0 + -204.0;
         this.noses.push(holeC);
         for (n in this.noses) {
-            var nPivot: SpritePivot;
-            nPivot = n.pivot;
+            var nPivot: SpritePivot = n.pivot;
             nPivot.centerFactorX = 0.0;
             nPivot.centerFactorY = 1.0;
             nPivot.usingFactor = true;
@@ -108,8 +107,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         eyeC.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeC);
         for (e in this.eyes) {
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
+            var ePivot: SpritePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 1.0;
             ePivot.usingFactor = true;
@@ -140,8 +138,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         for (n in this.noses) {
             var play: AnimManager;
             play = n.get_anim().play(n.groupName, null, null);
-            var speed: Float;
-            speed = 0.04 + Math.random() * 0.010000000000000002;
+            var speed: Float = 0.04 + Math.random() * 0.010000000000000002;
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
             }

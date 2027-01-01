@@ -31,16 +31,12 @@ class TPSword extends tool.Weapon {
             var gameData: tool.GameData = game.data;
             var gameFlag: Null<Int> = (gameData.gameFlags.exists("AlucardFullSet") ? gameData.gameFlags.get("AlucardFullSet") : 0);
             if (gameFlag == 0) {
-                var itemGen: ItemGen;
-                itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
-                var newItem: tool.InventItem;
-                newItem = tool.InventItem.fromItem("AlucardShield", this.item.getRawItemLevel());
+                var itemGen: ItemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
+                var newItem: tool.InventItem = tool.InventItem.fromItem("AlucardShield", this.item.getRawItemLevel());
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
-                var value: Null<Float>;
-                value = 0.3;
-                var value2: Null<Float>;
-                value2 = cast 2;
+                var value: Null<Float> = 0.3;
+                var value2: Null<Float> = cast 2;
                 if (value2 == null) {
                     value2 = 0.1;
                 }
@@ -56,8 +52,7 @@ class TPSword extends tool.Weapon {
         if (HUD.ME != null) {
             var alucardShield: tool.Weapon = owner.weaponsManager.findItemKindInMain("AlucardShield");
             if (this.owner.inventory.getBackpackWeapon() != this.item && alucardShield != null) {
-                var tile: h2d.Tile;
-                tile = Assets.ui.getTile("skillSlotAlucard");
+                var tile: h2d.Tile = Assets.ui.getTile("skillSlotAlucard");
                 HUD.ME.setCustomWeaponsFg(tile);
             } else {
                 HUD.ME.setCustomWeaponsFg(null);
@@ -89,8 +84,7 @@ class TPSword extends tool.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd2 = 1.0;
@@ -103,13 +97,10 @@ class TPSword extends tool.Weapon {
                 a.reverse();
             }
             if (this.get_hasShield() && (super.get_cycle() == 1 || super.get_cycle() == 3 || super.get_cycle() == 5 || super.get_cycle() == 7)) {
-                var shield: tool.weap.BaseShield;
-                shield = (cast this.owner.weaponsManager.findInMain(tool.weap.AlucardShield) : tool.weap.BaseShield);
-                var aluShield: tool.weap.AlucardShield;
-                aluShield = (cast shield : tool.weap.AlucardShield);
+                var shield: tool.weap.BaseShield = (cast this.owner.weaponsManager.findInMain(tool.weap.AlucardShield) : tool.weap.BaseShield);
+                var aluShield: tool.weap.AlucardShield = (cast shield : tool.weap.AlucardShield);
                 aluShield.parryForS(0.25);
-                var a: tool.Area;
-                a = new tool.Area(31.200000000000003, null);
+                var a: tool.Area = new tool.Area(31.200000000000003, null);
                 a.setRelativePos(this.owner, a.widPx / 24.0 * 24.0 * 0.5, 0.0);
                 this.owner.tryToKickGrenades(a, shield.item, 0.95 + Math.random() * 0.10000000000000009, this.owner.getRelevantTierFor(this.item), shield, null);
             }
@@ -170,8 +161,7 @@ class TPSword extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var relativeTo44: Entity;
-                            relativeTo44 = area.relativeTo;
+                            var relativeTo44: Entity = area.relativeTo;
                             value = (relativeTo44.cx + relativeTo44.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -180,8 +170,7 @@ class TPSword extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
-                                var relativeTo45: Entity;
-                                relativeTo45 = area.relativeTo;
+                                var relativeTo45: Entity = area.relativeTo;
                                 value2 = (relativeTo45.cx + relativeTo45.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag2 = value2 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -195,12 +184,10 @@ class TPSword extends tool.Weapon {
                                 value4 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo46: Entity;
-                                    relativeTo46 = area.relativeTo;
+                                    var relativeTo46: Entity = area.relativeTo;
                                     value4 = (relativeTo46.cy + relativeTo46.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo47: Entity;
-                                    relativeTo47 = area.relativeTo;
+                                    var relativeTo47: Entity = area.relativeTo;
                                     value4 = (relativeTo47.cy + relativeTo47.yr) * 24.0 - relativeTo47.hei * 0.5 + area.y;
                                 }
                             }
@@ -214,12 +201,10 @@ class TPSword extends tool.Weapon {
                                 value5 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo48: Entity;
-                                    relativeTo48 = area.relativeTo;
+                                    var relativeTo48: Entity = area.relativeTo;
                                     value5 = (relativeTo48.cy + relativeTo48.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo49: Entity;
-                                    relativeTo49 = area.relativeTo;
+                                    var relativeTo49: Entity = area.relativeTo;
                                     value5 = (relativeTo49.cy + relativeTo49.yr) * 24.0 - relativeTo49.hei * 0.5 + area.y;
                                 }
                             }
@@ -232,8 +217,7 @@ class TPSword extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value6 = area.x;
                         } else {
-                            var relativeTo50: Entity;
-                            relativeTo50 = area.relativeTo;
+                            var relativeTo50: Entity = area.relativeTo;
                             value6 = (relativeTo50.cx + relativeTo50.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -242,8 +226,7 @@ class TPSword extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value7 = area.x;
                             } else {
-                                var relativeTo51: Entity;
-                                relativeTo51 = area.relativeTo;
+                                var relativeTo51: Entity = area.relativeTo;
                                 value7 = (relativeTo51.cx + relativeTo51.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag4 = value7 < (item.cx + item.xr) * 24.0 + item.radius + area.widPx * 0.5;
@@ -257,12 +240,10 @@ class TPSword extends tool.Weapon {
                                 value8 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo52: Entity;
-                                    relativeTo52 = area.relativeTo;
+                                    var relativeTo52: Entity = area.relativeTo;
                                     value8 = (relativeTo52.cy + relativeTo52.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo53: Entity;
-                                    relativeTo53 = area.relativeTo;
+                                    var relativeTo53: Entity = area.relativeTo;
                                     value8 = (relativeTo53.cy + relativeTo53.yr) * 24.0 - relativeTo53.hei * 0.5 + area.y;
                                 }
                             }
@@ -276,12 +257,10 @@ class TPSword extends tool.Weapon {
                                 value9 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo54: Entity;
-                                    relativeTo54 = area.relativeTo;
+                                    var relativeTo54: Entity = area.relativeTo;
                                     value9 = (relativeTo54.cy + relativeTo54.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo55: Entity;
-                                    relativeTo55 = area.relativeTo;
+                                    var relativeTo55: Entity = area.relativeTo;
                                     value9 = (relativeTo55.cy + relativeTo55.yr) * 24.0 - relativeTo55.hei * 0.5 + area.y;
                                 }
                             }
@@ -296,8 +275,7 @@ class TPSword extends tool.Weapon {
                         if (area.relativeTo == null) {
                             value10 = area.x;
                         } else {
-                            var relativeTo56: Entity;
-                            relativeTo56 = area.relativeTo;
+                            var relativeTo56: Entity = area.relativeTo;
                             value10 = (relativeTo56.cx + relativeTo56.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value11: Float;
@@ -305,27 +283,22 @@ class TPSword extends tool.Weapon {
                             value11 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var relativeTo57: Entity;
-                                relativeTo57 = area.relativeTo;
+                                var relativeTo57: Entity = area.relativeTo;
                                 value11 = (relativeTo57.cy + relativeTo57.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var relativeTo58: Entity;
-                                relativeTo58 = area.relativeTo;
+                                var relativeTo58: Entity = area.relativeTo;
                                 value11 = (relativeTo58.cy + relativeTo58.yr) * 24.0 - relativeTo58.hei * 0.5 + area.y;
                             }
                         }
-                        var targetX: Float;
-                        targetX = (item.cx + item.xr) * 24.0;
-                        var targetCenterY: Float;
-                        targetCenterY = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+                        var targetX: Float = (item.cx + item.xr) * 24.0;
+                        var targetCenterY: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
                         flag = (value10 - targetX) * (value10 - targetX) + (value11 - targetCenterY) * (value11 - targetCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
                     } else {
                         var value14: Float;
                         if (area.relativeTo == null) {
                             value14 = area.x;
                         } else {
-                            var relativeTo59: Entity;
-                            relativeTo59 = area.relativeTo;
+                            var relativeTo59: Entity = area.relativeTo;
                             value14 = (relativeTo59.cx + relativeTo59.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
@@ -334,8 +307,7 @@ class TPSword extends tool.Weapon {
                             if (area.relativeTo == null) {
                                 value15 = area.x;
                             } else {
-                                var relativeTo60: Entity;
-                                relativeTo60 = area.relativeTo;
+                                var relativeTo60: Entity = area.relativeTo;
                                 value15 = (relativeTo60.cx + relativeTo60.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag6 = (item.cx + item.xr) * 24.0 < value15 + area.widPx * 0.5 + item.radius * 0.75;
@@ -352,8 +324,7 @@ class TPSword extends tool.Weapon {
                                     relativeTo61 = area.relativeTo;
                                     value16 = (relativeTo61.cy + relativeTo61.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo62: Entity;
-                                    relativeTo62 = area.relativeTo;
+                                    var relativeTo62: Entity = area.relativeTo;
                                     value16 = (relativeTo62.cy + relativeTo62.yr) * 24.0 - relativeTo62.hei * 0.5 + area.y;
                                 }
                             }
@@ -367,12 +338,10 @@ class TPSword extends tool.Weapon {
                                 value17 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo63: Entity;
-                                    relativeTo63 = area.relativeTo;
+                                    var relativeTo63: Entity = area.relativeTo;
                                     value17 = (relativeTo63.cy + relativeTo63.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo64: Entity;
-                                    relativeTo64 = area.relativeTo;
+                                    var relativeTo64: Entity = area.relativeTo;
                                     value17 = (relativeTo64.cy + relativeTo64.yr) * 24.0 - relativeTo64.hei * 0.5 + area.y;
                                 }
                             }
@@ -404,7 +373,6 @@ class TPSword extends tool.Weapon {
         var value21: Float;
         var relativeTo6: Entity;
         var relativeTo7: Entity;
-        var flag8: Bool;
         var value22: Float;
         var relativeTo8: Entity;
         var value23: Float;
@@ -478,6 +446,7 @@ class TPSword extends tool.Weapon {
         var relativeTo42: Entity;
         var relativeTo43: Entity;
         var arg0TpArea: tool.Area = rtThis.tpArea;
+        var flag8: Bool;
         if (e.life <= 0 || e.destroyed) { flag8 = false; } else {
             if (e.useRectHitbox) {
                 if (arg0TpArea.isCircle) {
@@ -902,8 +871,7 @@ class TPSword extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -965,56 +933,37 @@ class TPSword extends tool.Weapon {
         var ownerCenterY: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
         var count: Int = Math.floor(Math.sqrt((ownerX - destX) * (ownerX - destX) + (ownerCenterY - destY) * (ownerCenterY - destY)) / (cast(this.itemInf.props.distance, Float) * 24.0));
         for (i in 0...count) {
-            var curSkillInf: Data.Weapon_strikeChain;
-            curSkillInf = super.get_curSkillInf();
-            var propsLimit: Float;
-            propsLimit = cast(curSkillInf.props.limit, Float);
-            var curSkillInf2: Data.Weapon_strikeChain;
-            curSkillInf2 = super.get_curSkillInf();
-            var n: Int;
-            n = Std.int((propsLimit - cast(curSkillInf2.props.count, Int)) * i / count);
-            var curSkillInf3: Data.Weapon_strikeChain;
-            curSkillInf3 = super.get_curSkillInf();
-            var frame: Int;
-            frame = n + cast(curSkillInf3.props.count, Int);
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var propsLimit: Float = cast(curSkillInf.props.limit, Float);
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var n: Int = Std.int((propsLimit - cast(curSkillInf2.props.count, Int)) * i / count);
+            var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var frame: Int = n + cast(curSkillInf3.props.count, Int);
             var fadeTime: Float = (i + 1) * cast(super.get_curSkillInf().props.duration2, Float) / (count + 1);
-            var sprLib: SpriteLib;
-            sprLib = this.owner.spr.lib;
-                        var tile: h2d.Tile;
-            tile = sprLib.getTile(super.get_curSkillInf().props.hitFx, frame, 0.5, 0.5, null).clone();
-            var owner6: en.Hero;
-            owner6 = this.owner;
-                        var s: tool.OnionSkin;
-            s = tool.OnionSkin.fromEntity(owner6, tile, super.get_curSkillInf().props.color, 0.5, fadeTime, false, true);
-            var outlineShader: Outline;
-            outlineShader = new Outline(tile.innerTex, -65281);
+            var sprLib: SpriteLib = this.owner.spr.lib;
+                        var tile: h2d.Tile = sprLib.getTile(super.get_curSkillInf().props.hitFx, frame, 0.5, 0.5, null).clone();
+            var owner6: en.Hero = this.owner;
+                        var s: tool.OnionSkin = tool.OnionSkin.fromEntity(owner6, tile, super.get_curSkillInf().props.color, 0.5, fadeTime, false, true);
+            var outlineShader: Outline = new Outline(tile.innerTex, -65281);
             outlineShader.setPriority(5);
             s.addAdditionnalShader(outlineShader);
             s.onUpdate = function(): Void { outlineShader.color.w = s.alpha; };
             var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [cast ({ inner: cast(super.get_curSkillInf().props.color2, Int), power: super.get_curSkillInf().props.pct } : { var inner: Int; @:optional var power: Null<Float>; })];
-            var glowShader: GlowKey;
-            glowShader = new GlowKey(glowColorsData);
+            var glowShader: GlowKey = new GlowKey(glowColorsData);
             glowShader.setPriority(4);
             s.addAdditionnalShader(glowShader);
-            var centeredDestY: Float;
-            centeredDestY = destY - this.owner.hei * 0.5;
+            var centeredDestY: Float = destY - this.owner.hei * 0.5;
             s.setCenterRatio(0.5, 0.5);
-            var owner7: en.Hero;
-            owner7 = this.owner;
-            var owner2: en.Hero;
-            owner2 = this.owner;
+            var owner7: en.Hero = this.owner;
+            var owner2: en.Hero = this.owner;
             s.x = ((owner7.cx : Float) + owner7.xr) * 24.0;
             s.y = ((owner2.cy : Float) + owner2.yr : Float) * 24.0 - owner2.hei * 0.5;
-            var owner8: en.Hero;
-            owner8 = this.owner;
-            var owner9: en.Hero;
-            owner9 = this.owner;
+            var owner8: en.Hero = this.owner;
+            var owner9: en.Hero = this.owner;
             s.offset(((destX - ((owner8.cx : Float) + owner8.xr) * 24.0) * i / count : Float), (centeredDestY - (((owner9.cy : Float) + owner9.yr : Float) * 24.0 - owner9.hei * 0.5)) * i / count);
-            var owner3: en.Hero;
-            owner3 = this.owner;
+            var owner3: en.Hero = this.owner;
             s.dx = 0.1 * (destX - ((owner3.cx : Float) + owner3.xr) * 24.0) / 60.0;
-            var owner4: en.Hero;
-            owner4 = this.owner;
+            var owner4: en.Hero = this.owner;
             s.dy = 0.1 * (destY - ((owner4.cy : Float) + owner4.yr) * 24.0) / 60.0;
             s.ds = 0.01;
         }

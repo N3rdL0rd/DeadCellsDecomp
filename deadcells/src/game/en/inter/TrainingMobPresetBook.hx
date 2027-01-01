@@ -81,8 +81,7 @@ class TrainingMobPresetBook extends en.Interactive {
         var biomeMobs: Array<Data.Level_mobs> = cast lvlInf.mobs;
         var biomeMobs2: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         for (biomeMob in biomeMobs) {
-            var mob2: Data.Mob;
-            mob2 = biomeMob.mob;
+            var mob2: Data.Mob = biomeMob.mob;
             if (!mob2.genTags.has(Data.Mob_genTags.NoTraining)) {
                 biomeMobs2.push(biomeMob);
             }
@@ -105,16 +104,12 @@ class TrainingMobPresetBook extends en.Interactive {
                 possibleMobsClone = cast possibleMobs.copy();
                 spawnedMobs = cast new haxe.ds.StringMap<Dynamic>();
             }
-            var decisionHelper: tool.DecisionHelper<Dynamic>;
-            decisionHelper = new tool.DecisionHelper((cast possibleMobsClone : Array<Dynamic>));
+            var decisionHelper: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast possibleMobsClone : Array<Dynamic>));
             decisionHelper.score(function(mobInf) return (cast mobInf : Data.Level_mobs).quantityFactor * this.rseed.rand());
-            var chosenMob: Data.Level_mobs;
-            chosenMob = decisionHelper.getBest();
-            var chosenMobId: String;
-            chosenMobId = chosenMob.mobId.toString();
+            var chosenMob: Data.Level_mobs = decisionHelper.getBest();
+            var chosenMobId: String = chosenMob.mobId.toString();
             if (spawnedMobs.exists(chosenMobId)) {
-                var nextSpawnedMob: Int;
-                nextSpawnedMob = spawnedMobs.get(chosenMobId) + 1;
+                var nextSpawnedMob: Int = spawnedMobs.get(chosenMobId) + 1;
                 spawnedMobs.set(chosenMobId, nextSpawnedMob);
             } else {
                 spawnedMobs.set(chosenMobId, 1);

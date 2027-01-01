@@ -67,8 +67,7 @@ class BulletKiller extends Power {
             for (e in this.owner._level.getEntities(en.Bullet)) {
                 var flag2: Bool;
                 if (this.owner.isOpponent(e)) {
-                    var owner2: Entity;
-                    owner2 = this.owner;
+                    var owner2: Entity = this.owner;
                     var dist: Float;
                     if (e == null) {
                         dist = 99999.0;
@@ -77,10 +76,8 @@ class BulletKiller extends Power {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = owner2.cx + owner2.xr - (e.cx + e.xr);
-                            var ownerCenterY: Float;
-                            ownerCenterY = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var dx: Float = owner2.cx + owner2.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
                         dist = Math.sqrt(distSq);
@@ -89,8 +86,7 @@ class BulletKiller extends Power {
                     if (this.item == null) {
                         itemData = null;
                     } else {
-                        var item3: tool.InventItem;
-                        item3 = this.item;
+                        var item3: tool.InventItem = this.item;
                         itemData = (item3.getItemData());
                     }
                     flag2 = dist <= cast(itemData.props.range, Float);
@@ -108,8 +104,7 @@ class BulletKiller extends Power {
             for (e in this.owner._level.getEntities(en.Grenade)) {
                 var flag3: Bool;
                 if (this.owner.isOpponent(e)) {
-                    var owner3: Entity;
-                    owner3 = this.owner;
+                    var owner3: Entity = this.owner;
                     var dist: Float;
                     if (e == null) {
                         dist = 99999.0;
@@ -118,10 +113,8 @@ class BulletKiller extends Power {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = owner3.cx + owner3.xr - (e.cx + e.xr);
-                            var ownerCenterY: Float;
-                            ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var dx: Float = owner3.cx + owner3.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
                         dist = Math.sqrt(distSq);
@@ -130,8 +123,7 @@ class BulletKiller extends Power {
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
-                        var item4: tool.InventItem;
-                        item4 = this.item;
+                        var item4: tool.InventItem = this.item;
                         itemData2 = (item4.getItemData());
                     }
                     flag3 = dist <= cast(itemData2.props.range, Float);

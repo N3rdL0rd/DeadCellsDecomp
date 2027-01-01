@@ -53,8 +53,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             if (!(str2 != null && dcFrame >= 0 && slib3.groups.exists(str2))) {
                 flag = false;
             } else {
-                var group: LibGroup;
-                group = slib3.groups.get(str2);
+                var group: LibGroup = slib3.groups.get(str2);
                 flag = dcFrame < group.frames.length && group.frames[dcFrame] != null;
             }
         } else {
@@ -173,8 +172,7 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {
-                var c: HSpriteBE;
-                c = this.chains[i];
+                var c: HSpriteBE = this.chains[i];
                 if (c == null) {
                     var slib: SpriteLib;
                     slib = this._level.slib;

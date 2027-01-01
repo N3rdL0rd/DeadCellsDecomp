@@ -118,7 +118,6 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var flag: Bool;
         var itemData: Data.Item;
         var item3: tool.InventItem;
         var itemData2: Data.Item;
@@ -149,8 +148,7 @@ class DiverseDeckLightningBall extends Entity {
         var nextHei: Float;
         super.onTouch(e);
         var eCd: tool.Cooldown = e.cd;
-        flag = eCd.hasSetF("DDTouch" + this.__uid, 0.1 * e.cd.baseFps, false);
-        if (flag) {
+        if (eCd.hasSetF("DDTouch" + this.__uid, 0.1 * e.cd.baseFps, false)) {
             return;
         }
         var is2: Bool = Std.is(e, en.Mob);

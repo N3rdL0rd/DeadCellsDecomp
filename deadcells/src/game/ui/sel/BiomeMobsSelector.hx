@@ -38,8 +38,7 @@ class BiomeMobsSelector extends BiomeSelector {
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
         var icon: Icon;
         var curBiome: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; } = super.get_curBiome();
-        var biomeId: String;
-        biomeId = curBiome.id;
+        var biomeId: String = curBiome.id;
         var row: Data.Level = cast dataLevel.byId.get(biomeId);
         var biomeMobs: Array<Data.Level_mobs> = row.mobs;
         var icon: Icon;
@@ -51,12 +50,9 @@ class BiomeMobsSelector extends BiomeSelector {
         this.mobsIcons = ([] : Array<Icon>);
         for (mob in biomeMobs) {
             var known: Array<String> = this.mobs;
-            var id2: String;
-            id2 = mob.mob.id.toString();
-            var n: Int;
-            n = -1;
-            var n2: Int;
-            n2 = -1;
+            var id2: String = mob.mob.id.toString();
+            var n: Int = -1;
+            var n2: Int = -1;
             for (item in known) {
                 n2++;
                 if (item == id2) {
@@ -69,8 +65,7 @@ class BiomeMobsSelector extends BiomeSelector {
             }
             this.mobs.push(mob.mob.id.toString());
             icon = Icon.createMobIcon(mob.mob.id.toString(), this.rightFlow);
-            var scaleX: Float;
-            scaleX = this.get_pixelScale() / 2.0;
+            var scaleX: Float = this.get_pixelScale() / 2.0;
             icon.scaleX = scaleX;
             icon.scaleY = scaleX;
             this.mobsIcons.push(icon);

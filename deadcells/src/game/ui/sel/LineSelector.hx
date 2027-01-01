@@ -265,8 +265,7 @@ class LineSelector extends Process {
             var isDownDir: Bool = controller2.isDownDir(13);
             isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
-            var controller5: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir = controller5.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(13);
         }
         if (isPressedDir) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -283,8 +282,7 @@ class LineSelector extends Process {
             var isDownDir2: Bool = controller6.isDownDir(11);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
-            var controller7: tool.Controller.ControllerAccess = this.controller;
-            isPressedDir2 = controller7.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(11);
         }
         if (isPressedDir2) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -347,8 +345,7 @@ class LineSelector extends Process {
         this.curId = newId;
         this.tw.createS(this.wrapperSkin.x, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult);
         for (i in 0...this.getItemNumber()) {
-            var item: { var name: String; var object: h2d.Object; };
-            item = this.getItem(i);
+            var item: { var name: String; var object: h2d.Object; } = this.getItem(i);
             this.updateItemScale(item, i);
         }
         this.updateData(this.isCurrentSelected(), this.getItem(this.curId).name, null);

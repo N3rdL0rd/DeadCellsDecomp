@@ -77,12 +77,11 @@ class Screamer extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -97,11 +96,10 @@ class Screamer extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -173,14 +171,12 @@ class Screamer extends en.Mob {
             var levelMap2: LevelMap;
             var cx2: Int;
             var belowCy: Int;
-            var flag: Bool;
             var levelMap3: LevelMap;
             var cx3: Int;
             var cy3: Int;
             var levelMap4: LevelMap;
             var cx4: Int;
             var belowCy2: Int;
-            var flag2: Bool;
             var left: Bool = true;
             var right: Bool = true;
             var radius: Int = Std.int(inf.radius);
@@ -192,6 +188,7 @@ class Screamer extends en.Mob {
                 }
                 cx = this.cx + i + 1;
                 cy2 = this.cy;
+                var flag: Bool;
                 if (!(levelMap.hasColl(cx, cy2))) {
                     if (this._level == null) {
                         levelMap2 = null;
@@ -214,6 +211,7 @@ class Screamer extends en.Mob {
                 }
                 cx3 = this.cx - (i + 1);
                 cy3 = this.cy;
+                var flag2: Bool;
                 if (!(levelMap3.hasColl(cx3, cy3))) {
                     if (this._level == null) {
                         levelMap4 = null;
@@ -384,14 +382,10 @@ class Screamer extends en.Mob {
             if (!this.elite) {
                 var inRange: Bool;
                 if (this.tpCounter == 0 && !this.cd.has("forceStop")) {
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
-                    var dx: Float;
-                    dx = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
-                    var aTargetCenterY: Float;
-                    aTargetCenterY = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-                    var dist: Float;
-                    dist = Math.sqrt(dx * dx + aTargetCenterY * aTargetCenterY);
+                    var aTarget3: Entity = this.aTarget;
+                    var dx: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
+                    var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+                    var dist: Float = Math.sqrt(dx * dx + aTargetCenterY * aTargetCenterY);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
@@ -434,10 +428,8 @@ class Screamer extends en.Mob {
                 } else {
                     levelMap = s._level.map;
                 }
-                var x2: Int;
-                x2 = item2.x;
-                var y2: Int;
-                y2 = item2.y;
+                var x2: Int = item2.x;
+                var y2: Int = item2.y;
                 var flag2: Bool;
                 if (!(levelMap.hasColl(x2, y2))) {
                     var levelMap2: LevelMap;
@@ -446,10 +438,8 @@ class Screamer extends en.Mob {
                     } else {
                         levelMap2 = s._level.map;
                     }
-                    var x3: Int;
-                    x3 = item2.x;
-                    var belowItemY: Int;
-                    belowItemY = item2.y + 1;
+                    var x3: Int = item2.x;
+                    var belowItemY: Int = item2.y + 1;
                     flag2 = !(levelMap2.hasColl(x3, belowItemY));
                 } else {
                     flag2 = true;
@@ -461,17 +451,13 @@ class Screamer extends en.Mob {
                     } else {
                         levelMap3 = s._level.map;
                     }
-                    var cellIdx: Int;
-                    cellIdx = item2.x + item2.y * levelMap3.wid;
+                    var cellIdx: Int = item2.x + item2.y * levelMap3.wid;
                     if (cellIdx >= levelMap3.fastSpots.length) {
                         flag = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap3.fastSpots[cellIdx];
-                        var flag3: Bool;
+                        var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
                         var spotK: Int = 17;
-                        if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
-                        flag = flag3;
+                        flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                     }
                 } else {
                     flag = true;
@@ -521,8 +507,7 @@ class Screamer extends en.Mob {
                 } else {
                     levelMap6 = s._level.map;
                 }
-                var roomAt: Room;
-                roomAt = levelMap6.getRoomAt(item4.x, item4.y);
+                var roomAt: Room = levelMap6.getRoomAt(item4.x, item4.y);
                 flag5 = roomAt != null && (roomAt.rType == "Trap_1" || roomAt.rType == "Trap_2" || roomAt.rType == "Trap_3");
             } else {
                 flag5 = false;
@@ -562,24 +547,18 @@ class Screamer extends en.Mob {
             for (i6 in 0...(h.elementsCount)) {
                 if (!h.all[i6].out) {
                     var item6: h2d.col.IPoint = untyped h.all[i6].item;
-                    var x4: Float;
-                    x4 = item6.x;
-                    var y3: Float;
-                    y3 = item6.y;
-                    var vpCx: Float;
-                    vpCx = vp.cx;
-                    var vpCy: Float;
-                    vpCy = vp.cy;
-                    var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    all2 = h.all[i6];
+                    var x4: Float = item6.x;
+                    var y3: Float = item6.y;
+                    var vpCx: Float = vp.cx;
+                    var vpCy: Float = vp.cy;
+                    var all2: tool.DecisionHelper.DecisionElement<Dynamic> = h.all[i6];
                     all2.score += ((x4 - vpCx) * (x4 - vpCx) + (y3 - vpCy) * (y3 - vpCy) < radiusCheck * radiusCheck ? -15 : 0);
                 }
             }
         }
         for (i7 in 0...(h.elementsCount)) {
             if (!h.all[i7].out) {
-                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all3 = h.all[i7];
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic> = h.all[i7];
                 var score: Float;
                 score = all3.score;
                 var item7: h2d.col.IPoint = untyped h.all[i7].item;
@@ -589,24 +568,18 @@ class Screamer extends en.Mob {
                 } else {
                     levelMap8 = s._level.map;
                 }
-                var roomAt2: Room;
-                roomAt2 = levelMap8.getRoomAt(item7.x, item7.y);
+                var roomAt2: Room = levelMap8.getRoomAt(item7.x, item7.y);
                 all3.score = score + (roomAt2 != null && roomAt2.rType != "Combat" && roomAt2.rType != "Corridor" ? -100.0 : 0.0);
             }
         }
         for (i8 in 0...(h.elementsCount)) {
             if (!h.all[i8].out) {
                 var item8: h2d.col.IPoint = untyped h.all[i8].item;
-                var sCellX: Float;
-                sCellX = s.cx + s.xr;
-                var sCenterY: Float;
-                sCenterY = s.cy + s.yr - 0.020833333333333332 * s.hei;
-                var value3: Float;
-                value3 = item8.x + 0.5;
-                var value4: Float;
-                value4 = item8.y + 0.5;
-                var all4: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all4 = h.all[i8];
+                var sCellX: Float = s.cx + s.xr;
+                var sCenterY: Float = s.cy + s.yr - 0.020833333333333332 * s.hei;
+                var value3: Float = item8.x + 0.5;
+                var value4: Float = item8.y + 0.5;
+                var all4: tool.DecisionHelper.DecisionElement<Dynamic> = h.all[i8];
                 all4.score += Math.sqrt((sCellX - value3) * (sCellX - value3) + (sCenterY - value4) * (sCenterY - value4));
             }
         }
@@ -615,16 +588,11 @@ class Screamer extends en.Mob {
                 var item9: h2d.col.IPoint = untyped h.all[i9].item;
                 var aTarget: Entity;
                 aTarget = s.aTarget;
-                var aTargetCellX: Float;
-                aTargetCellX = aTarget.cx + aTarget.xr;
-                var aTargetCenterY: Float;
-                aTargetCenterY = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
-                var value7: Float;
-                value7 = item9.x + 0.5;
-                var value8: Float;
-                value8 = item9.y + 0.5;
-                var all5: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all5 = h.all[i9];
+                var aTargetCellX: Float = aTarget.cx + aTarget.xr;
+                var aTargetCenterY: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+                var value7: Float = item9.x + 0.5;
+                var value8: Float = item9.y + 0.5;
+                var all5: tool.DecisionHelper.DecisionElement<Dynamic> = h.all[i9];
                 all5.score += Math.sqrt((aTargetCellX - value7) * (aTargetCellX - value7) + (aTargetCenterY - value8) * (aTargetCenterY - value8));
             }
         }
@@ -784,8 +752,7 @@ class ScreamerSword extends Entity {
                         if (area.relativeTo == null) {
                             value = area.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = area.relativeTo;
+                            var relativeTo2: Entity = area.relativeTo;
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -794,8 +761,7 @@ class ScreamerSword extends Entity {
                             if (area.relativeTo == null) {
                                 value2 = area.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = area.relativeTo;
+                                var relativeTo3: Entity = area.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -809,12 +775,10 @@ class ScreamerSword extends Entity {
                                 value3 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = area.relativeTo;
+                                    var relativeTo4: Entity = area.relativeTo;
                                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = area.relativeTo;
+                                    var relativeTo5: Entity = area.relativeTo;
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                 }
                             }
@@ -828,12 +792,10 @@ class ScreamerSword extends Entity {
                                 value4 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = area.relativeTo;
+                                    var relativeTo6: Entity = area.relativeTo;
                                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = area.relativeTo;
+                                    var relativeTo7: Entity = area.relativeTo;
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                 }
                             }
@@ -846,8 +808,7 @@ class ScreamerSword extends Entity {
                         if (area.relativeTo == null) {
                             value5 = area.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = area.relativeTo;
+                            var relativeTo8: Entity = area.relativeTo;
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -856,8 +817,7 @@ class ScreamerSword extends Entity {
                             if (area.relativeTo == null) {
                                 value6 = area.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = area.relativeTo;
+                                var relativeTo9: Entity = area.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
@@ -871,12 +831,10 @@ class ScreamerSword extends Entity {
                                 value7 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = area.relativeTo;
+                                    var relativeTo10: Entity = area.relativeTo;
                                     value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = area.relativeTo;
+                                    var relativeTo11: Entity = area.relativeTo;
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                 }
                             }
@@ -890,12 +848,10 @@ class ScreamerSword extends Entity {
                                 value8 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = area.relativeTo;
+                                    var relativeTo12: Entity = area.relativeTo;
                                     value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = area.relativeTo;
+                                    var relativeTo13: Entity = area.relativeTo;
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                 }
                             }
@@ -910,8 +866,7 @@ class ScreamerSword extends Entity {
                         if (area.relativeTo == null) {
                             value9 = area.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = area.relativeTo;
+                            var relativeTo14: Entity = area.relativeTo;
                             value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var value10: Float;
@@ -919,27 +874,22 @@ class ScreamerSword extends Entity {
                             value10 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = area.relativeTo;
+                                var relativeTo15: Entity = area.relativeTo;
                                 value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = area.relativeTo;
+                                var relativeTo16: Entity = area.relativeTo;
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var eX: Float;
-                        eX = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var eX: Float = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
                             value13 = area.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = area.relativeTo;
+                            var relativeTo17: Entity = area.relativeTo;
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
@@ -948,8 +898,7 @@ class ScreamerSword extends Entity {
                             if (area.relativeTo == null) {
                                 value14 = area.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = area.relativeTo;
+                                var relativeTo18: Entity = area.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
                             flag6 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
@@ -963,12 +912,10 @@ class ScreamerSword extends Entity {
                                 value15 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = area.relativeTo;
+                                    var relativeTo19: Entity = area.relativeTo;
                                     value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = area.relativeTo;
+                                    var relativeTo20: Entity = area.relativeTo;
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                 }
                             }
@@ -982,12 +929,10 @@ class ScreamerSword extends Entity {
                                 value16 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = area.relativeTo;
+                                    var relativeTo21: Entity = area.relativeTo;
                                     value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = area.relativeTo;
+                                    var relativeTo22: Entity = area.relativeTo;
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                 }
                             }

@@ -65,8 +65,7 @@ class RoomNode {
         var rootCopy: RoomNode = root.copy(null, null, map);
         var k: { function hasNext(): Bool; function next(): RoomNode; } = map.keys();
         while (k.hasNext()) {
-            var k2: RoomNode;
-            k2 = k.next();
+            var k2: RoomNode = k.next();
             if (k2.subTeleportTo != null) {
                 var subTeleportTo: RoomNode = map.get(k2.subTeleportTo);
                 (map.get(k2) : RoomNode).subTeleportTo = subTeleportTo;
@@ -81,10 +80,8 @@ class RoomNode {
                 if (_uid == null) {
                     _uid = this.rType;
                 }
-                var i: Int;
-                i = 0;
-                var buid: String;
-                buid = _uid;
+                var i: Int = 0;
+                var buid: String = _uid;
                 if (this.uid != null && this.uid != "") {
                     this.struct.nodes.remove(this.uid);
                 }
@@ -288,8 +285,7 @@ class RoomNode {
                 if ((e != this || checkThis) && f(e)) {
                     return l;
                 }
-                var eParent: RoomNode;
-                eParent = e.parent;
+                var eParent: RoomNode = e.parent;
                 if (eParent != null && !done.exists(eParent.uid)) {
                     done.set(eParent.uid, true);
                     nstack.push(eParent);
@@ -477,8 +473,7 @@ class RoomNode {
             return this;
         }
         for (n in this.children) {
-            var r: RoomNode;
-            r = n.searchChildren(type);
+            var r: RoomNode = n.searchChildren(type);
             if (r != null) {
                 return r;
             }
@@ -492,8 +487,7 @@ class RoomNode {
         }
         var n: RoomNode = this.parent;
         while (n != null) {
-            var check2: Bool;
-            check2 = check(n);
+            var check2: Bool = check(n);
             if (check2) {
                 return n;
             }

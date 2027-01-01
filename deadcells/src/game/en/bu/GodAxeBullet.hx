@@ -115,16 +115,14 @@ class GodAxeBullet extends en.Bullet {
         if (flag2 && (lockEnt == null || a.snappedEnt == lockEnt)) {
             var flag3: Bool;
             if (a.snappedEnt != null) {
-                var aSnappedEnt4: Entity;
-                aSnappedEnt4 = a.snappedEnt;
+                var aSnappedEnt4: Entity = a.snappedEnt;
                 flag3 = aSnappedEnt4.life > 0 && !aSnappedEnt4.destroyed;
             } else {
                 flag3 = false;
             }
             var flag4: Bool;
             if (flag3 && Std.is(a.snappedEnt, en.Mob)) {
-                var aSnappedEnt: en.Mob;
-                aSnappedEnt = (cast a.snappedEnt : en.Mob);
+                var aSnappedEnt: en.Mob = (cast a.snappedEnt : en.Mob);
                 if (aSnappedEnt._infos == null) {
                     aSnappedEnt._infos = Data.mob.byId.get(aSnappedEnt.type);
                 }
@@ -141,11 +139,11 @@ class GodAxeBullet extends en.Bullet {
             a.unlock();
         }
         a.doCustomFx = function() {
-        var flag5: Bool;
         if (!a.magneting && !a._level.game.hasCinematic()) {
             var fx2: Fx = a._level.fx;
             var aCd: tool.Cooldown = a.cd;
             var sprScaleY2: Float = 0.33 * a.cd.baseFps;
+            var flag5: Bool;
             if (aCd.has("blink")) {
                 flag5 = true;
             } else {
@@ -173,8 +171,9 @@ class GodAxeBullet extends en.Bullet {
         } else {
             aCd2 = false;
         }
-        var flag6: Bool = aCd2 && (tickEnt == null || a.snappedEnt == tickEnt) && !a.cd.hasSetF("axeRoot", cast(inf.props.tick, Float) * a.cd.baseFps, false);
-        if (flag6) {
+        if (aCd2
+            && (tickEnt == null || a.snappedEnt == tickEnt)
+            && !a.cd.hasSetF("axeRoot", cast(inf.props.tick, Float) * a.cd.baseFps, false)) {
             a.snappedEnt._level.fx.roots(a.snappedEnt, cast(inf.props.aoeDuration, Float), cast(inf.props.color, Int), false);
             a.snappedEnt.setAffectS(15, cast(inf.props.aoeDuration, Float) * rootFactor);
         }
@@ -189,18 +188,14 @@ class GodAxeBullet extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var retina: HSprite;
-            retina = this.retinas[i];
+            var retina: HSprite = this.retinas[i];
             retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var retina2: HSprite;
-            retina2 = this.retinas[i];
+            var retina2: HSprite = this.retinas[i];
             retina2.rotation = this.rot - 2.2 * (i + 1) / this.retinas.length * this.rotDir;
-            var retina3: HSprite;
-            retina3 = this.retinas[i];
+            var retina3: HSprite = this.retinas[i];
             retina3.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
-            var retina4: HSprite;
-            retina4 = this.retinas[i];
+            var retina4: HSprite = this.retinas[i];
             retina4.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
         var spr3: HSprite = this.spr;

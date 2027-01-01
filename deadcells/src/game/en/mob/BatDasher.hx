@@ -318,34 +318,28 @@ class BatDasher extends en.mob.Bat {
                 if (aTarget5 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
             }
             if (dist >= 12.0) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("turbo", this.cd.baseFps, false);
             }
             var fast: Float = (this.cd.has("turbo") ? this.fast : this.slow);
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = fast * moveSpeedMul;
             if (this.cd.has("switching")) {
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
+                var aTarget2: Entity = this.aTarget;
                 var side: Int;
                 side = this.side;
                 var dir: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var tooFar: Bool;
                 if (side != -dir) {
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
-                    var dx: Float;
-                    dx = (this.cx + this.xr) * 24.0 - (aTarget3.cx + aTarget3.xr) * 24.0;
+                    var aTarget3: Entity = this.aTarget;
+                    var dx: Float = (this.cx + this.xr) * 24.0 - (aTarget3.cx + aTarget3.xr) * 24.0;
                     tooFar = (dx < 0.0 ? -dx : dx) > 24.0;
                 } else {
                     tooFar = false;
@@ -353,46 +347,34 @@ class BatDasher extends en.mob.Bat {
                 if (tooFar) {
                     this.move.gotoPixel(this.aTarget.get_headX(), this.aTarget.get_headY() - 60.0);
                 } else {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     cd3.unset("switching");
                 }
             } else {
                 if (!this.charging) {
-                    var aTarget6: Entity;
-                    aTarget6 = this.aTarget;
+                    var aTarget6: Entity = this.aTarget;
                     var dir2: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.side = -dir2;
-                    var aTarget7: Entity;
-                    aTarget7 = this.aTarget;
-                    var tx: Float;
-                    tx = (aTarget7.cx + aTarget7.xr) * 24.0 + this.side * 24 * 7 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
-                    var aTarget4: Entity;
-                    aTarget4 = this.aTarget;
-                    var ty: Float;
-                    ty = (aTarget4.cy + aTarget4.yr) * 24.0 - 24.0 - Math.random() * 15.0;
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var aTarget7: Entity = this.aTarget;
+                    var tx: Float = (aTarget7.cx + aTarget7.xr) * 24.0 + this.side * 24 * 7 + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+                    var aTarget4: Entity = this.aTarget;
+                    var ty: Float = (aTarget4.cy + aTarget4.yr) * 24.0 - 24.0 - Math.random() * 15.0;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     if (Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 2.0) {
                         var slow: Float;
                         slow = this.slow;
-                        var moveSpeedMul2: Float;
-                        moveSpeedMul2 = super.getMoveSpeedMul();
+                        var moveSpeedMul2: Float = super.getMoveSpeedMul();
                         super.get_mvFly().speed = slow * moveSpeedMul2;
                     }
                     this.move.gotoPixel(tx, ty);
                     if (!this.cd.has("switchDecide")) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
                         var checkedCooldown = this.cd;
                         cd4.setF("switchDecide", (2.0 + Math.random()) * checkedCooldown.baseFps, false);
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         cd5.setF("switching", 10.0 * this.cd.baseFps, false);
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
+                        var cd6: tool.Cooldown = this.cd;
                         cd6.setF("turbo", 3.0 * this.cd.baseFps, false);
                         this.side *= -1;
                     }
@@ -427,8 +409,7 @@ class BatDasher extends en.mob.Bat {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2 == null) {
                 flag = false;
@@ -437,27 +418,17 @@ class BatDasher extends en.mob.Bat {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 flag = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);
             }
-            var flag2: Bool;
-            if (flag) {
-                var cd2: tool.Cooldown = this.cd;
-                var flag3: Bool = cd2.hasSetF("chargeHit" + e2.__uid, 0.35 * this.cd.baseFps, false);
-                flag2 = !flag3;
-            } else {
-                flag2 = false;
-            }
-            if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
+            if (flag
+                && !this.cd.hasSetF("chargeHit" + e2.__uid, 0.35 * this.cd.baseFps, false)
+                && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
                 this.stopCharge();
                 this.dx *= -0.5;
                 this.dy *= -0.5;
@@ -481,8 +452,7 @@ class BatDasher extends en.mob.Bat {
         if (!this.cd.has("postCharge")) {
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.has("allowCharge2") && super.getOldSkill("multiCharge2").isReady()) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     cd2.unset("allowCharge2");
                     this.stopCharge();
                     super.getOldSkill("multiCharge2").prepare(null);
@@ -490,8 +460,7 @@ class BatDasher extends en.mob.Bat {
             }
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.has("allowCharge3") && super.getOldSkill("multiCharge3").isReady()) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     cd3.unset("allowCharge3");
                     this.stopCharge();
                     super.getOldSkill("multiCharge3").prepare(null);
@@ -508,8 +477,7 @@ class BatDasher extends en.mob.Bat {
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();
             } else {
-                var s: Float;
-                s = this.chargeSpeed;
+                var s: Float = this.chargeSpeed;
                 if (this.affects[24].length > 0) {
                     s *= 0.05;
                 }

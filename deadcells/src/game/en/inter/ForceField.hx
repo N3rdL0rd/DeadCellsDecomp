@@ -19,10 +19,8 @@ class ForceField extends en.Interactive {
         this.cHei = 1;
         while (true) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var cx2: Int;
-            cx2 = this.cx;
-            var diff: Int;
-            diff = this.cy - this.cHei;
+            var cx2: Int = this.cx;
+            var diff: Int = this.cy - this.cHei;
             if (levelMap.hasCollEq(cx2, diff, 225, 1) || this.cy - this.cHei <= 0) {
                 break;
             }
@@ -67,8 +65,7 @@ class ForceField extends en.Interactive {
         var cHei: Int = this.cHei;
         for (d in 0...cHei) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var c: Int;
-            c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
+            var c: Int = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
@@ -133,10 +130,8 @@ class ForceField extends en.Interactive {
                 if (gameHero == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -151,10 +146,8 @@ class ForceField extends en.Interactive {
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
                 gameHero2.say(text, null, null, null);
                 if (gameHero2.lastSay != null) {
-                    var cd4: tool.Cooldown;
-                    cd4 = gameHero2.cd;
-                    var cd5: tool.Cooldown;
-                    cd5 = gameHero2.cd;
+                    var cd4: tool.Cooldown = gameHero2.cd;
+                    var cd5: tool.Cooldown = gameHero2.cd;
                     var frames: Float = gameHero2.cd.getF("keepSaying");
                     cd4.setF("keepSaying", frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
@@ -171,17 +164,14 @@ class ForceField extends en.Interactive {
                 if (gameHero3 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                    var dx: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
             }
             if (dist > 4.0) {
-                var cd6: tool.Cooldown;
-                cd6 = this.cd;
+                var cd6: tool.Cooldown = this.cd;
                 cd6.unset("greet");
             }
         }

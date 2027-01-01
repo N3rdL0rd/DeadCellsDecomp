@@ -34,8 +34,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                 case TBool:
                     attackDataBaseDmg2 = (cast(attackDataBaseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var attackDataBaseDmg3: Array<Float>;
-                    attackDataBaseDmg3 = attackDataBaseDmg;
+                    var attackDataBaseDmg3: Array<Float> = attackDataBaseDmg;
                     if (attackDataBaseDmg3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             attackDataBaseDmg2 = attackDataBaseDmg3[0];
@@ -115,8 +114,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                                 attackDataBaseDmg2 = cast(Std.parseInt("0x" + attackDataBaseDmg3.substr(1, 999)), Int);
                             }
                         } else {
-                            var attackDataBaseDmg4: Array<Float>;
-                            attackDataBaseDmg4 = attackDataBaseDmg;
+                            var attackDataBaseDmg4: Array<Float> = attackDataBaseDmg;
                             if (attackDataBaseDmg4.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     attackDataBaseDmg2 = attackDataBaseDmg4[0];

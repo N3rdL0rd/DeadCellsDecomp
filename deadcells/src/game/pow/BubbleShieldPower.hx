@@ -20,8 +20,7 @@ class BubbleShieldPower extends Power {
             if (Cdb.NO_RANDOM) {
                 value = values[0];
             } else {
-                var value2: Float;
-                value2 = values[0];
+                var value2: Float = values[0];
                 var value3: Float;
                 if (rtRand == null) {
                     value3 = 0.9 + Math.random() * 0.20000000000000007;
@@ -31,8 +30,7 @@ class BubbleShieldPower extends Power {
                     rtRand.seed = seed;
                     value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
-                var value4: Float;
-                value4 = value2 * value3;
+                var value4: Float = value2 * value3;
                 var value5: Float;
                 if (Type.typeof(values[0]) == Type.ValueType.TInt) {
                     value5 = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
@@ -43,15 +41,12 @@ class BubbleShieldPower extends Power {
             }
         } else {
             if (rtRand == null) {
-                var value6: Float;
-                value6 = values[0];
+                var value6: Float = values[0];
                 var rtUpper = values[1];
                 value = value6 + Math.random() * (rtUpper - value6);
             } else {
-                var value7: Float;
-                value7 = values[0];
-                var seed2: Float;
-                seed2 = (rtRand.seed * 16807.0) % 2147483647.0;
+                var value7: Float = values[0];
+                var seed2: Float = (rtRand.seed * 16807.0) % 2147483647.0;
                 rtRand.seed = seed2;
                 value = value7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value7);
             }
@@ -169,25 +164,18 @@ class BubbleShieldPower extends Power {
         var n: Int = 130;
         var c: Int = 54783;
         for (i in 0...n) {
-            var a: Float;
-            a = 6.28 * i / n + rnd(0.0, 0.2, true);
+            var a: Float = 6.28 * i / n + rnd(0.0, 0.2, true);
             var t: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)] : _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)]);
-            var p: HParticle;
-            p = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
             p.colorize(c);
             p.setFadeS(rnd(0.2, 0.4), 0.0, rnd(0.1, 0.15));
             p.scaleX = p.scaleY = rnd(0.7, 1.2);
             p.scaleMul = rnd(0.96, 0.97);
-            var rnd2: Float;
-            rnd2 = rnd(23.0, 26.0);
-            var pY: Float;
-            pY = p.y;
-            var dy: Float;
-            dy = y - p.y;
-            var pX: Float;
-            pX = p.x;
-            var ang: Float;
-            ang = Math.atan2(dy, x - p.x);
+            var rnd2: Float = rnd(23.0, 26.0);
+            var pY: Float = p.y;
+            var dy: Float = y - p.y;
+            var pX: Float = p.x;
+            var ang: Float = Math.atan2(dy, x - p.x);
             p.moveAng(ang, rnd2);
             p.frictX = p.frictY = rnd(0.62, 0.78);
             p.rotation = a - 1.57;
@@ -359,8 +347,7 @@ class BubbleShieldPower extends Power {
                 p.set_lifeS(rnd6);
                 var rnd7: Float = rnd(0.5, 2.5);
                 p.data0 = rnd7 / 30.0;
-                var delayedFall: ((HParticle) -> Void);
-                delayedFall = fx._delayedFall;
+                var delayedFall: ((HParticle) -> Void) = fx._delayedFall;
                 p.onUpdate = delayedFall;
                 if (i > n2 * 0.5) {
                     var rnd8: Float = rnd(0.0, 0.2);
@@ -402,8 +389,7 @@ class BubbleShieldPower extends Power {
                         if (a.relativeTo == null) {
                             rpHit0Var17 = a.x;
                         } else {
-                            var rpHit0Relativeto2: Entity;
-                            rpHit0Relativeto2 = a.relativeTo;
+                            var rpHit0Relativeto2: Entity = a.relativeTo;
                             rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var rpHit0Var22: Bool;
@@ -412,8 +398,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit0Var64 = a.x;
                             } else {
-                                var rpHit0Relativeto3: Entity;
-                                rpHit0Relativeto3 = a.relativeTo;
+                                var rpHit0Relativeto3: Entity = a.relativeTo;
                                 rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -427,12 +412,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var95 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto4: Entity;
-                                    rpHit0Relativeto4 = a.relativeTo;
+                                    var rpHit0Relativeto4: Entity = a.relativeTo;
                                     rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto5: Entity;
-                                    rpHit0Relativeto5 = a.relativeTo;
+                                    var rpHit0Relativeto5: Entity = a.relativeTo;
                                     rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + a.y;
                                 }
                             }
@@ -446,12 +429,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var153 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto6: Entity;
-                                    rpHit0Relativeto6 = a.relativeTo;
+                                    var rpHit0Relativeto6: Entity = a.relativeTo;
                                     rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto7: Entity;
-                                    rpHit0Relativeto7 = a.relativeTo;
+                                    var rpHit0Relativeto7: Entity = a.relativeTo;
                                     rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + a.y;
                                 }
                             }
@@ -464,8 +445,7 @@ class BubbleShieldPower extends Power {
                         if (a.relativeTo == null) {
                             rpHit0Var215 = a.x;
                         } else {
-                            var rpHit0Relativeto8: Entity;
-                            rpHit0Relativeto8 = a.relativeTo;
+                            var rpHit0Relativeto8: Entity = a.relativeTo;
                             rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var rpHit0Var266: Bool;
@@ -474,8 +454,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit0Var241 = a.x;
                             } else {
-                                var rpHit0Relativeto9: Entity;
-                                rpHit0Relativeto9 = a.relativeTo;
+                                var rpHit0Relativeto9: Entity = a.relativeTo;
                                 rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
@@ -489,12 +468,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var268 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto10: Entity;
-                                    rpHit0Relativeto10 = a.relativeTo;
+                                    var rpHit0Relativeto10: Entity = a.relativeTo;
                                     rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto11: Entity;
-                                    rpHit0Relativeto11 = a.relativeTo;
+                                    var rpHit0Relativeto11: Entity = a.relativeTo;
                                     rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + a.y;
                                 }
                             }
@@ -508,12 +485,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var323 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto12: Entity;
-                                    rpHit0Relativeto12 = a.relativeTo;
+                                    var rpHit0Relativeto12: Entity = a.relativeTo;
                                     rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto13: Entity;
-                                    rpHit0Relativeto13 = a.relativeTo;
+                                    var rpHit0Relativeto13: Entity = a.relativeTo;
                                     rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + a.y;
                                 }
                             }
@@ -528,8 +503,7 @@ class BubbleShieldPower extends Power {
                         if (a.relativeTo == null) {
                             rpHit0Var16 = a.x;
                         } else {
-                            var rpHit0Relativeto14: Entity;
-                            rpHit0Relativeto14 = a.relativeTo;
+                            var rpHit0Relativeto14: Entity = a.relativeTo;
                             rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var rpHit0Var396: Float;
@@ -537,27 +511,22 @@ class BubbleShieldPower extends Power {
                             rpHit0Var396 = a.y;
                         } else {
                             if (a.relativeTo.affects[0].length > 0) {
-                                var rpHit0Relativeto15: Entity;
-                                rpHit0Relativeto15 = a.relativeTo;
+                                var rpHit0Relativeto15: Entity = a.relativeTo;
                                 rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                             } else {
-                                var rpHit0Relativeto16: Entity;
-                                rpHit0Relativeto16 = a.relativeTo;
+                                var rpHit0Relativeto16: Entity = a.relativeTo;
                                 rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + a.y;
                             }
                         }
-                        var rpHit0Var438: Float;
-                        rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                        var rpHit0Var448: Float;
-                        rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                        var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         visible = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var rpHit0Var476: Float;
                         if (a.relativeTo == null) {
                             rpHit0Var476 = a.x;
                         } else {
-                            var rpHit0Relativeto17: Entity;
-                            rpHit0Relativeto17 = a.relativeTo;
+                            var rpHit0Relativeto17: Entity = a.relativeTo;
                             rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + a.x * a.relativeTo.dir;
                         }
                         var rpHit0Var534: Bool;
@@ -566,8 +535,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit0Var506 = a.x;
                             } else {
-                                var rpHit0Relativeto18: Entity;
-                                rpHit0Relativeto18 = a.relativeTo;
+                                var rpHit0Relativeto18: Entity = a.relativeTo;
                                 rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + a.widPx * 0.5 + e.radius * 0.75;
@@ -581,12 +549,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var537 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto19: Entity;
-                                    rpHit0Relativeto19 = a.relativeTo;
+                                    var rpHit0Relativeto19: Entity = a.relativeTo;
                                     rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto20: Entity;
-                                    rpHit0Relativeto20 = a.relativeTo;
+                                    var rpHit0Relativeto20: Entity = a.relativeTo;
                                     rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + a.y;
                                 }
                             }
@@ -600,12 +566,10 @@ class BubbleShieldPower extends Power {
                                 rpHit0Var595 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto21: Entity;
-                                    rpHit0Relativeto21 = a.relativeTo;
+                                    var rpHit0Relativeto21: Entity = a.relativeTo;
                                     rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit0Relativeto22: Entity;
-                                    rpHit0Relativeto22 = a.relativeTo;
+                                    var rpHit0Relativeto22: Entity = a.relativeTo;
                                     rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + a.y;
                                 }
                             }
@@ -719,8 +683,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit1Var17 = a.x;
                             } else {
-                                var rpHit1Relativeto2: Entity;
-                                rpHit1Relativeto2 = a.relativeTo;
+                                var rpHit1Relativeto2: Entity = a.relativeTo;
                                 rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit1Var22: Bool;
@@ -729,8 +692,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit1Var64 = a.x;
                                 } else {
-                                    var rpHit1Relativeto3: Entity;
-                                    rpHit1Relativeto3 = a.relativeTo;
+                                    var rpHit1Relativeto3: Entity = a.relativeTo;
                                     rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit1Var22 = rpHit1Var64 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -744,12 +706,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var95 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto4: Entity;
-                                        rpHit1Relativeto4 = a.relativeTo;
+                                        var rpHit1Relativeto4: Entity = a.relativeTo;
                                         rpHit1Var95 = (rpHit1Relativeto4.cy + rpHit1Relativeto4.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto5: Entity;
-                                        rpHit1Relativeto5 = a.relativeTo;
+                                        var rpHit1Relativeto5: Entity = a.relativeTo;
                                         rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + a.y;
                                     }
                                 }
@@ -763,12 +723,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var153 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto6: Entity;
-                                        rpHit1Relativeto6 = a.relativeTo;
+                                        var rpHit1Relativeto6: Entity = a.relativeTo;
                                         rpHit1Var153 = (rpHit1Relativeto6.cy + rpHit1Relativeto6.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto7: Entity;
-                                        rpHit1Relativeto7 = a.relativeTo;
+                                        var rpHit1Relativeto7: Entity = a.relativeTo;
                                         rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + a.y;
                                     }
                                 }
@@ -781,8 +739,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit1Var215 = a.x;
                             } else {
-                                var rpHit1Relativeto8: Entity;
-                                rpHit1Relativeto8 = a.relativeTo;
+                                var rpHit1Relativeto8: Entity = a.relativeTo;
                                 rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit1Var266: Bool;
@@ -791,8 +748,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit1Var241 = a.x;
                                 } else {
-                                    var rpHit1Relativeto9: Entity;
-                                    rpHit1Relativeto9 = a.relativeTo;
+                                    var rpHit1Relativeto9: Entity = a.relativeTo;
                                     rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit1Var266 = rpHit1Var241 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
@@ -806,12 +762,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var268 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto10: Entity;
-                                        rpHit1Relativeto10 = a.relativeTo;
+                                        var rpHit1Relativeto10: Entity = a.relativeTo;
                                         rpHit1Var268 = (rpHit1Relativeto10.cy + rpHit1Relativeto10.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto11: Entity;
-                                        rpHit1Relativeto11 = a.relativeTo;
+                                        var rpHit1Relativeto11: Entity = a.relativeTo;
                                         rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + a.y;
                                     }
                                 }
@@ -825,12 +779,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var323 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto12: Entity;
-                                        rpHit1Relativeto12 = a.relativeTo;
+                                        var rpHit1Relativeto12: Entity = a.relativeTo;
                                         rpHit1Var323 = (rpHit1Relativeto12.cy + rpHit1Relativeto12.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto13: Entity;
-                                        rpHit1Relativeto13 = a.relativeTo;
+                                        var rpHit1Relativeto13: Entity = a.relativeTo;
                                         rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + a.y;
                                     }
                                 }
@@ -845,8 +797,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit1Var16 = a.x;
                             } else {
-                                var rpHit1Relativeto14: Entity;
-                                rpHit1Relativeto14 = a.relativeTo;
+                                var rpHit1Relativeto14: Entity = a.relativeTo;
                                 rpHit1Var16 = (rpHit1Relativeto14.cx + rpHit1Relativeto14.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit1Var396: Float;
@@ -854,27 +805,22 @@ class BubbleShieldPower extends Power {
                                 rpHit1Var396 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto15: Entity;
-                                    rpHit1Relativeto15 = a.relativeTo;
+                                    var rpHit1Relativeto15: Entity = a.relativeTo;
                                     rpHit1Var396 = (rpHit1Relativeto15.cy + rpHit1Relativeto15.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit1Relativeto16: Entity;
-                                    rpHit1Relativeto16 = a.relativeTo;
+                                    var rpHit1Relativeto16: Entity = a.relativeTo;
                                     rpHit1Var396 = (rpHit1Relativeto16.cy + rpHit1Relativeto16.yr) * 24.0 - rpHit1Relativeto16.hei * 0.5 + a.y;
                                 }
                             }
-                            var rpHit1Var438: Float;
-                            rpHit1Var438 = (e.cx + e.xr) * 24.0;
-                            var rpHit1Var448: Float;
-                            rpHit1Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var rpHit1Var438: Float = (e.cx + e.xr) * 24.0;
+                            var rpHit1Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             visible = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var rpHit1Var476: Float;
                             if (a.relativeTo == null) {
                                 rpHit1Var476 = a.x;
                             } else {
-                                var rpHit1Relativeto17: Entity;
-                                rpHit1Relativeto17 = a.relativeTo;
+                                var rpHit1Relativeto17: Entity = a.relativeTo;
                                 rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit1Var534: Bool;
@@ -883,8 +829,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit1Var506 = a.x;
                                 } else {
-                                    var rpHit1Relativeto18: Entity;
-                                    rpHit1Relativeto18 = a.relativeTo;
+                                    var rpHit1Relativeto18: Entity = a.relativeTo;
                                     rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit1Var534 = (e.cx + e.xr) * 24.0 < rpHit1Var506 + a.widPx * 0.5 + e.radius * 0.75;
@@ -898,12 +843,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var537 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto19: Entity;
-                                        rpHit1Relativeto19 = a.relativeTo;
+                                        var rpHit1Relativeto19: Entity = a.relativeTo;
                                         rpHit1Var537 = (rpHit1Relativeto19.cy + rpHit1Relativeto19.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto20: Entity;
-                                        rpHit1Relativeto20 = a.relativeTo;
+                                        var rpHit1Relativeto20: Entity = a.relativeTo;
                                         rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + a.y;
                                     }
                                 }
@@ -917,12 +860,10 @@ class BubbleShieldPower extends Power {
                                     rpHit1Var595 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit1Relativeto21: Entity;
-                                        rpHit1Relativeto21 = a.relativeTo;
+                                        var rpHit1Relativeto21: Entity = a.relativeTo;
                                         rpHit1Var595 = (rpHit1Relativeto21.cy + rpHit1Relativeto21.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit1Relativeto22: Entity;
-                                        rpHit1Relativeto22 = a.relativeTo;
+                                        var rpHit1Relativeto22: Entity = a.relativeTo;
                                         rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + a.y;
                                     }
                                 }
@@ -957,8 +898,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit2Var17 = a.x;
                             } else {
-                                var rpHit2Relativeto2: Entity;
-                                rpHit2Relativeto2 = a.relativeTo;
+                                var rpHit2Relativeto2: Entity = a.relativeTo;
                                 rpHit2Var17 = (rpHit2Relativeto2.cx + rpHit2Relativeto2.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit2Var22: Bool;
@@ -967,8 +907,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit2Var64 = a.x;
                                 } else {
-                                    var rpHit2Relativeto3: Entity;
-                                    rpHit2Relativeto3 = a.relativeTo;
+                                    var rpHit2Relativeto3: Entity = a.relativeTo;
                                     rpHit2Var64 = (rpHit2Relativeto3.cx + rpHit2Relativeto3.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit2Var22 = rpHit2Var64 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -982,12 +921,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var95 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto4: Entity;
-                                        rpHit2Relativeto4 = a.relativeTo;
+                                        var rpHit2Relativeto4: Entity = a.relativeTo;
                                         rpHit2Var95 = (rpHit2Relativeto4.cy + rpHit2Relativeto4.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto5: Entity;
-                                        rpHit2Relativeto5 = a.relativeTo;
+                                        var rpHit2Relativeto5: Entity = a.relativeTo;
                                         rpHit2Var95 = (rpHit2Relativeto5.cy + rpHit2Relativeto5.yr) * 24.0 - rpHit2Relativeto5.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1001,12 +938,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var153 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto6: Entity;
-                                        rpHit2Relativeto6 = a.relativeTo;
+                                        var rpHit2Relativeto6: Entity = a.relativeTo;
                                         rpHit2Var153 = (rpHit2Relativeto6.cy + rpHit2Relativeto6.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto7: Entity;
-                                        rpHit2Relativeto7 = a.relativeTo;
+                                        var rpHit2Relativeto7: Entity = a.relativeTo;
                                         rpHit2Var153 = (rpHit2Relativeto7.cy + rpHit2Relativeto7.yr) * 24.0 - rpHit2Relativeto7.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1019,8 +954,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit2Var215 = a.x;
                             } else {
-                                var rpHit2Relativeto8: Entity;
-                                rpHit2Relativeto8 = a.relativeTo;
+                                var rpHit2Relativeto8: Entity = a.relativeTo;
                                 rpHit2Var215 = (rpHit2Relativeto8.cx + rpHit2Relativeto8.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit2Var266: Bool;
@@ -1029,8 +963,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit2Var241 = a.x;
                                 } else {
-                                    var rpHit2Relativeto9: Entity;
-                                    rpHit2Relativeto9 = a.relativeTo;
+                                    var rpHit2Relativeto9: Entity = a.relativeTo;
                                     rpHit2Var241 = (rpHit2Relativeto9.cx + rpHit2Relativeto9.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit2Var266 = rpHit2Var241 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
@@ -1044,12 +977,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var268 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto10: Entity;
-                                        rpHit2Relativeto10 = a.relativeTo;
+                                        var rpHit2Relativeto10: Entity = a.relativeTo;
                                         rpHit2Var268 = (rpHit2Relativeto10.cy + rpHit2Relativeto10.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto11: Entity;
-                                        rpHit2Relativeto11 = a.relativeTo;
+                                        var rpHit2Relativeto11: Entity = a.relativeTo;
                                         rpHit2Var268 = (rpHit2Relativeto11.cy + rpHit2Relativeto11.yr) * 24.0 - rpHit2Relativeto11.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1063,12 +994,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var323 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto12: Entity;
-                                        rpHit2Relativeto12 = a.relativeTo;
+                                        var rpHit2Relativeto12: Entity = a.relativeTo;
                                         rpHit2Var323 = (rpHit2Relativeto12.cy + rpHit2Relativeto12.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto13: Entity;
-                                        rpHit2Relativeto13 = a.relativeTo;
+                                        var rpHit2Relativeto13: Entity = a.relativeTo;
                                         rpHit2Var323 = (rpHit2Relativeto13.cy + rpHit2Relativeto13.yr) * 24.0 - rpHit2Relativeto13.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1083,8 +1012,7 @@ class BubbleShieldPower extends Power {
                             if (a.relativeTo == null) {
                                 rpHit2Var16 = a.x;
                             } else {
-                                var rpHit2Relativeto14: Entity;
-                                rpHit2Relativeto14 = a.relativeTo;
+                                var rpHit2Relativeto14: Entity = a.relativeTo;
                                 rpHit2Var16 = (rpHit2Relativeto14.cx + rpHit2Relativeto14.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit2Var396: Float;
@@ -1092,27 +1020,22 @@ class BubbleShieldPower extends Power {
                                 rpHit2Var396 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
-                                    var rpHit2Relativeto15: Entity;
-                                    rpHit2Relativeto15 = a.relativeTo;
+                                    var rpHit2Relativeto15: Entity = a.relativeTo;
                                     rpHit2Var396 = (rpHit2Relativeto15.cy + rpHit2Relativeto15.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
-                                    var rpHit2Relativeto16: Entity;
-                                    rpHit2Relativeto16 = a.relativeTo;
+                                    var rpHit2Relativeto16: Entity = a.relativeTo;
                                     rpHit2Var396 = (rpHit2Relativeto16.cy + rpHit2Relativeto16.yr) * 24.0 - rpHit2Relativeto16.hei * 0.5 + a.y;
                                 }
                             }
-                            var rpHit2Var438: Float;
-                            rpHit2Var438 = (e.cx + e.xr) * 24.0;
-                            var rpHit2Var448: Float;
-                            rpHit2Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            var rpHit2Var438: Float = (e.cx + e.xr) * 24.0;
+                            var rpHit2Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             visible = (rpHit2Var16 - rpHit2Var438) * (rpHit2Var16 - rpHit2Var438) + (rpHit2Var396 - rpHit2Var448) * (rpHit2Var396 - rpHit2Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var rpHit2Var476: Float;
                             if (a.relativeTo == null) {
                                 rpHit2Var476 = a.x;
                             } else {
-                                var rpHit2Relativeto17: Entity;
-                                rpHit2Relativeto17 = a.relativeTo;
+                                var rpHit2Relativeto17: Entity = a.relativeTo;
                                 rpHit2Var476 = (rpHit2Relativeto17.cx + rpHit2Relativeto17.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
                             var rpHit2Var534: Bool;
@@ -1121,8 +1044,7 @@ class BubbleShieldPower extends Power {
                                 if (a.relativeTo == null) {
                                     rpHit2Var506 = a.x;
                                 } else {
-                                    var rpHit2Relativeto18: Entity;
-                                    rpHit2Relativeto18 = a.relativeTo;
+                                    var rpHit2Relativeto18: Entity = a.relativeTo;
                                     rpHit2Var506 = (rpHit2Relativeto18.cx + rpHit2Relativeto18.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
                                 rpHit2Var534 = (e.cx + e.xr) * 24.0 < rpHit2Var506 + a.widPx * 0.5 + e.radius * 0.75;
@@ -1136,12 +1058,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var537 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto19: Entity;
-                                        rpHit2Relativeto19 = a.relativeTo;
+                                        var rpHit2Relativeto19: Entity = a.relativeTo;
                                         rpHit2Var537 = (rpHit2Relativeto19.cy + rpHit2Relativeto19.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto20: Entity;
-                                        rpHit2Relativeto20 = a.relativeTo;
+                                        var rpHit2Relativeto20: Entity = a.relativeTo;
                                         rpHit2Var537 = (rpHit2Relativeto20.cy + rpHit2Relativeto20.yr) * 24.0 - rpHit2Relativeto20.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1155,12 +1075,10 @@ class BubbleShieldPower extends Power {
                                     rpHit2Var595 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
-                                        var rpHit2Relativeto21: Entity;
-                                        rpHit2Relativeto21 = a.relativeTo;
+                                        var rpHit2Relativeto21: Entity = a.relativeTo;
                                         rpHit2Var595 = (rpHit2Relativeto21.cy + rpHit2Relativeto21.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
-                                        var rpHit2Relativeto22: Entity;
-                                        rpHit2Relativeto22 = a.relativeTo;
+                                        var rpHit2Relativeto22: Entity = a.relativeTo;
                                         rpHit2Var595 = (rpHit2Relativeto22.cy + rpHit2Relativeto22.yr) * 24.0 - rpHit2Relativeto22.hei * 0.5 + a.y;
                                     }
                                 }
@@ -1264,8 +1182,7 @@ class BubbleShieldPower extends Power {
                         case TBool:
                             secPerStreak = (cast(propsDuration, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsDuration2: Array<Float>;
-                            propsDuration2 = propsDuration;
+                            var propsDuration2: Array<Float> = propsDuration;
                             if (propsDuration2.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     secPerStreak = propsDuration2[0];
@@ -1453,8 +1370,7 @@ class BubbleShieldPower extends Power {
         if (a.hitResult != HitResult.Block) {
             return;
         }
-        var frames: Float;
-        frames = this.cd.getF("duration");
+        var frames: Float = this.cd.getF("duration");
         var value: Float = frames / this.cd.baseFps;
         var itemData: Data.Item;
         if (this.item == null) {
@@ -1471,14 +1387,12 @@ class BubbleShieldPower extends Power {
             aSource3.dy *= 0.5;
             a.source.bump(this.owner.dir * 0.05, 0.0, null);
             if (!a.hasTag(22)) {
-                var aSource4: Entity;
-                aSource4 = a.source;
+                var aSource4: Entity = a.source;
                 var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     itemData2 = (item4.getItemData());
                 }
                 aSource4.setAffectS(8, cast(itemData2.props.duration2, Float));
@@ -1510,10 +1424,8 @@ class BubbleShieldPower extends Power {
             }
             var is2: Bool = Std.is(carrier, en.Bullet);
             if (is2) {
-                var owner3: en.Hero;
-                owner3 = (cast this.owner : en.Hero);
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var owner3: en.Hero = (cast this.owner : en.Hero);
+                var item5: tool.InventItem = this.item;
                 var carrier2: Entity;
                 if (a.carrier != null) {
                     carrier2 = a.carrier;
@@ -1556,8 +1468,7 @@ class BubbleShieldPower extends Power {
             if (this.item == null) {
                 itemData4 = null;
             } else {
-                var item8: tool.InventItem;
-                item8 = this.item;
+                var item8: tool.InventItem = this.item;
                 itemData4 = (item8.getItemData());
             }
             owner6.startCooldownForItem(item7, itemData4.props.lock);

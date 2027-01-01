@@ -268,16 +268,12 @@ class HookChainSurvival extends Process {
         grappling3.scaleY = (this.dx > 0.0 ? 1.0 : -1.0);
         if (!this.cd.has("maintaining")) {
             if (this.hand == "right") {
-                var grappling4: HSprite;
-                grappling4 = this.grappling;
-                var rotation: Float;
-                rotation = Math.atan2(this.wy - this.owner.get_handRightY(), this.wx - this.owner.get_handRightX());
+                var grappling4: HSprite = this.grappling;
+                var rotation: Float = Math.atan2(this.wy - this.owner.get_handRightY(), this.wx - this.owner.get_handRightX());
                 grappling4.rotation = rotation;
             } else {
-                var grappling5: HSprite;
-                grappling5 = this.grappling;
-                var rotation2: Float;
-                rotation2 = Math.atan2(this.wy - this.owner.get_handLeftY(), this.wx - this.owner.get_handLeftX());
+                var grappling5: HSprite = this.grappling;
+                var rotation2: Float = Math.atan2(this.wy - this.owner.get_handLeftY(), this.wx - this.owner.get_handLeftX());
                 grappling5.rotation = rotation2;
             }
         }
@@ -289,50 +285,34 @@ class HookChainSurvival extends Process {
         var lastY: Float = 0.0;
         var curve: Float = (1.0 - cast(cr, Float)) * this.maxChainLength * 0.3;
         for (i in 0...this.parts.length) {
-            var cur: HSprite;
-            cur = this.parts[i];
-            var r: Float;
-            r = i / (this.parts.length - 1);
+            var cur: HSprite = this.parts[i];
+            var r: Float = i / (this.parts.length - 1);
             if (this.hand == "right") {
-                var value2: Float;
-                value2 = r * (this.wx - this.owner.get_handRightX()) + this.owner.get_handRightX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-                var value3: Float;
-                value3 = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
+                var value2: Float = r * (this.wx - this.owner.get_handRightX()) + this.owner.get_handRightX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value3: Float = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.x = value2 + value3 * (1.0 - i / this.parts.length);
-                var value4: Float;
-                value4 = r * (this.wy - this.owner.get_handRightY()) + this.owner.get_handRightY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-                var value5: Float;
-                value5 = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
+                var value4: Float = r * (this.wy - this.owner.get_handRightY()) + this.owner.get_handRightY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value5: Float = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.y = value4 + value5 * (1.0 - i / this.parts.length);
             } else {
-                var value6: Float;
-                value6 = r * (this.wx - this.owner.get_handLeftX()) + this.owner.get_handLeftX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-                var value7: Float;
-                value7 = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
+                var value6: Float = r * (this.wx - this.owner.get_handLeftX()) + this.owner.get_handLeftX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value7: Float = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.x = value6 + value7 * (1.0 - i / this.parts.length);
-                var value8: Float;
-                value8 = r * (this.wy - this.owner.get_handLeftY()) + this.owner.get_handLeftY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-                var value9: Float;
-                value9 = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
+                var value8: Float = r * (this.wy - this.owner.get_handLeftY()) + this.owner.get_handLeftY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value9: Float = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.y = value8 + value9 * (1.0 - i / this.parts.length);
             }
             if (i > 0) {
-                var curX: Float;
-                curX = cur.x;
-                var curY: Float;
-                curY = cur.y;
-                var dist: Float;
-                dist = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
+                var curX: Float = cur.x;
+                var curY: Float = cur.y;
+                var dist: Float = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
                 var iPoint: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
-                    var curFrameData: FrameData;
-                    curFrameData = cur.frameData;
+                    var curFrameData: FrameData = cur.frameData;
                     cur.rawTile.setPosition(curFrameData.x, curFrameData.y);
                     cur.rawTile.setSize(curFrameData.wid, curFrameData.hei);
-                    var realX2: Float;
-                    realX2 = curFrameData.realX;
-                    var realY2: Float;
-                    realY2 = curFrameData.realY;
+                    var realX2: Float = curFrameData.realX;
+                    var realY2: Float = curFrameData.realY;
                     var realWid: Float;
                     realWid = curFrameData.realWid;
                     var realHei: Float;
@@ -350,10 +330,8 @@ class HookChainSurvival extends Process {
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = cur.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = cur.rawTile.height;
+                    var rawTileWidth: Float = cur.rawTile.width;
+                    var rawTileHeight: Float = cur.rawTile.height;
                     iPoint = new h2d.col.IPoint();
                     var checkedPivot3 = cur.pivot;
                     if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
@@ -369,11 +347,9 @@ class HookChainSurvival extends Process {
                 }
                 cur.rawTile.dx = iPoint.x;
                 cur.rawTile.dy = iPoint.y;
-                var value11: Float;
-                value11 = dist / cur.rawTile.width;
+                var value11: Float = dist / cur.rawTile.width;
                 cur.scaleX = (value11 < 0.75 ? 0.75 : value11);
-                var rotation3: Float;
-                rotation3 = Math.atan2(cur.y - lastY, cur.x - lastX);
+                var rotation3: Float = Math.atan2(cur.y - lastY, cur.x - lastX);
                 cur.rotation = rotation3;
             } else {
                 cur.rotation = this.ang;
@@ -406,8 +382,7 @@ class HookChainSurvival extends Process {
             }
             if (sp == null) {
                 sp = this.grappling.lib.h_get(this.grappling.groupName, this.grappling.frame, 1.0, 0.5);
-                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16761666 };
                 (cast sp.addShader(new GlowKey(cast hl.types.ArrayObj.alloc(nativeArray))) : GlowKey);
                 this.owner._level.scroller.addChildAt(sp, Const.DP_ROOM_MAIN);
@@ -447,10 +422,8 @@ class HookChainSurvival extends Process {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = owner.cx + owner.xr - (e.cx + e.xr);
-                            var ownerCenterY: Float;
-                            ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var dx: Float = owner.cx + owner.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
                         dist = Math.sqrt(distSq);
@@ -465,24 +438,19 @@ class HookChainSurvival extends Process {
             if (flag) {
                 continue;
             }
-            var eX: Float;
-            eX = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var dist: Float;
-            dist = Math.sqrt((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y));
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var dist: Float = Math.sqrt((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y));
             if (this.hookRadius + e.radius >= dist) {
                 tool.atk.AttackUtils.hit(this.atkData, e);
                 this.oscil = 1.0;
                 if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
-                    var eCd: tool.Cooldown;
-                    eCd = e.cd;
+                    var eCd: tool.Cooldown = e.cd;
                     eCd.setF("hitBallServante", 0.5 * e.cd.baseFps, false);
                 } else {
                     this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, x, y, null, null, null);
                     this.cd.unset("extending");
-                    var cd3: Pkg_libs_Cooldown;
-                    cd3 = this.cd;
+                    var cd3: Pkg_libs_Cooldown = this.cd;
                     cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                     this.wx = this.lastWx;
                     this.wy = this.lastWy;
@@ -491,10 +459,8 @@ class HookChainSurvival extends Process {
             }
         }
         for (entity in this.owner._level.listCurrentQuadElements) {
-            var entityX: Float;
-            entityX = (entity.cx + entity.xr) * 24.0;
-            var entityCenterY: Float;
-            entityCenterY = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+            var entityX: Float = (entity.cx + entity.xr) * 24.0;
+            var entityCenterY: Float = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
             if (Math.sqrt((x - entityX) * (x - entityX) + (y - entityCenterY) * (y - entityCenterY)) < 24.0) {
                 tool.atk.AttackUtils.hit(this.atkData, entity);
             }
@@ -535,30 +501,21 @@ class HookChainSurvival extends Process {
                 this.wy += this.dy * this.tmod;
                 var flag: Bool;
                 if (this.lastCheck != null) {
-                    var lastCheck2: tool.FPoint;
-                    lastCheck2 = this.lastCheck;
-                    var wx2: Float;
-                    wx2 = this.wx;
-                    var wy2: Float;
-                    wy2 = this.wy;
-                    var x2: Float;
-                    x2 = lastCheck2.x;
-                    var y2: Float;
-                    y2 = lastCheck2.y;
+                    var lastCheck2: tool.FPoint = this.lastCheck;
+                    var wx2: Float = this.wx;
+                    var wy2: Float = this.wy;
+                    var x2: Float = lastCheck2.x;
+                    var y2: Float = lastCheck2.y;
                     flag = Math.sqrt((x2 - wx2) * (x2 - wx2) + (y2 - wy2) * (y2 - wy2)) >= this.checkCollDist;
                 } else {
                     flag = true;
                 }
                 var flag2: Bool;
                 if (!flag) {
-                    var shootX: Float;
-                    shootX = this.owner.get_shootX();
-                    var shootY: Float;
-                    shootY = this.owner.get_shootY();
-                    var wx3: Float;
-                    wx3 = this.wx;
-                    var wy3: Float;
-                    wy3 = this.wy;
+                    var shootX: Float = this.owner.get_shootX();
+                    var shootY: Float = this.owner.get_shootY();
+                    var wx3: Float = this.wx;
+                    var wy3: Float = this.wy;
                     flag2 = Math.sqrt((shootX - wx3) * (shootX - wx3) + (shootY - wy3) * (shootY - wy3)) >= this.maxChainLength;
                 } else {
                     flag2 = true;
@@ -568,103 +525,52 @@ class HookChainSurvival extends Process {
                         this.lastCheck = new tool.FPoint(this.lastWx, this.lastWy);
                     }
                     while (true) {
-                        var nextCheckDiff: tool.FPoint;
-                        nextCheckDiff = new tool.FPoint(this.wx - this.lastCheck.x, this.wy - this.lastCheck.y);
+                        var nextCheckDiff: tool.FPoint = new tool.FPoint(this.wx - this.lastCheck.x, this.wy - this.lastCheck.y);
                         nextCheckDiff.normalize();
                         nextCheckDiff.scale(this.checkCollDist);
                         this.collisionCheck(this.lastCheck.x + nextCheckDiff.x, this.lastCheck.y + nextCheckDiff.y);
-                        var lastCheck3: tool.FPoint;
-                        lastCheck3 = this.lastCheck;
-                        var wx4: Float;
-                        wx4 = this.wx;
-                        var wy4: Float;
-                        wy4 = this.wy;
-                        var x3: Float;
-                        x3 = lastCheck3.x;
+                        var lastCheck3: tool.FPoint = this.lastCheck;
+                        var wx4: Float = this.wx;
+                        var wy4: Float = this.wy;
+                        var x3: Float = lastCheck3.x;
                         if (!(Math.sqrt((x3 - wx4) * (x3 - wx4) + (lastCheck3.y - wy4) * (lastCheck3.y - wy4)) >= this.checkCollDist)) {
                             break;
                         }
                     }
                 }
-                var shootX2: Float;
-                shootX2 = this.owner.get_shootX();
-                var shootY2: Float;
-                shootY2 = this.owner.get_shootY();
-                var wx5: Float;
-                wx5 = this.wx;
+                var shootX2: Float = this.owner.get_shootX();
+                var shootY2: Float = this.owner.get_shootY();
+                var wx5: Float = this.wx;
                 var flag3: Bool;
                 if (!(Math.sqrt((shootX2 - wx5) * (shootX2 - wx5) + (shootY2 - this.wy) * (shootY2 - this.wy)) >= this.maxChainLength)) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var cx: Int;
-                    cx = Std.int(this.wx / 24.0);
-                    var cy: Int;
-                    cy = Std.int(this.wy / 24.0);
-                    if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                        if (levelMap.hasCollEq(cx, cy, 225, 1)) {
-                            var flag4: Bool;
-                            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                if (levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0) {
-                                    if (levelMap.hasColl(cx, cy + 1)) {
-                                        flag4 = cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0;
-                                    } else {
-                                        flag4 = true;
-                                    }
-                                } else {
-                                    flag4 = false;
-                                }
-                            } else {
-                                flag4 = false;
-                            }
-                            flag3 = !flag4;
-                        } else {
-                            flag3 = false;
-                        }
-                    } else {
-                        flag3 = false;
-                    }
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var cx: Int = Std.int(this.wx / 24.0);
+                    var cy: Int = Std.int(this.wy / 24.0);
+                    flag3 = cx >= 0
+                        && cx < levelMap.wid
+                        && cy >= 0
+                        && cy < levelMap.hei
+                        && levelMap.hasCollEq(cx, cy, 225, 1)
+                        && !(cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0 && (!levelMap.hasColl(cx, cy + 1) || cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0));
                 } else {
                     flag3 = true;
                 }
                 if (flag3) {
-                    var levelMap: LevelMap;
-                    levelMap = this.owner._level.map;
-                    var cx: Int;
-                    cx = Std.int(this.wx / 24.0);
-                    var cy: Int;
-                    cy = Std.int(this.wy / 24.0);
-                    var flag5: Bool;
-                    if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                        if (levelMap.hasCollEq(cx, cy, 225, 1)) {
-                            var flag6: Bool;
-                            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                if (levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0) {
-                                    if (levelMap.hasColl(cx, cy + 1)) {
-                                        flag6 = cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0;
-                                    } else {
-                                        flag6 = true;
-                                    }
-                                } else {
-                                    flag6 = false;
-                                }
-                            } else {
-                                flag6 = false;
-                            }
-                            flag5 = !flag6;
-                        } else {
-                            flag5 = false;
-                        }
-                    } else {
-                        flag5 = false;
-                    }
-                    if (flag5) {
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var cx: Int = Std.int(this.wx / 24.0);
+                    var cy: Int = Std.int(this.wy / 24.0);
+                    if (cx >= 0
+                        && cx < levelMap.wid
+                        && cy >= 0
+                        && cy < levelMap.hei
+                        && levelMap.hasCollEq(cx, cy, 225, 1)
+                        && !(cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0 && (!levelMap.hasColl(cx, cy + 1) || cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0))) {
                         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;
                         this.owner._level.fx.hookedMultSurvival(this, false);
-                        var cd2: Pkg_libs_Cooldown;
-                        cd2 = this.cd;
+                        var cd2: Pkg_libs_Cooldown = this.cd;
                         cd2.setF("maintaining", 0.5 * this.cd.baseFps, true, null);
                         if (this.atkType == en.mob.BallAtkType.Top) {
                             this.owner.pullBack(this.atkType);
@@ -673,8 +579,7 @@ class HookChainSurvival extends Process {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionSurvival(this);
-                        var cd3: Pkg_libs_Cooldown;
-                        cd3 = this.cd;
+                        var cd3: Pkg_libs_Cooldown = this.cd;
                         cd3.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                     this.cd.unset("extending");
@@ -682,25 +587,18 @@ class HookChainSurvival extends Process {
             } else {
                 var tooFar: Bool;
                 if (!this.cd.has("maintaining")) {
-                    var owner3: en.mob.AmazonSurvival;
-                    owner3 = this.owner;
-                    var wx6: Float;
-                    wx6 = this.wx;
-                    var wy5: Float;
-                    wy5 = this.wy;
-                    var ownerX: Float;
-                    ownerX = (owner3.cx + owner3.xr) * 24.0;
-                    var ownerCenterY: Float;
-                    ownerCenterY = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+                    var owner3: en.mob.AmazonSurvival = this.owner;
+                    var wx6: Float = this.wx;
+                    var wy5: Float = this.wy;
+                    var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
+                    var ownerCenterY: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
                     tooFar = Math.sqrt((ownerX - wx6) * (ownerX - wx6) + (ownerCenterY - wy5) * (ownerCenterY - wy5)) > this.grapplingWid;
                 } else {
                     tooFar = false;
                 }
                 if (tooFar) {
-                    var cd5: Pkg_libs_Cooldown;
-                    cd5 = this.cd;
-                    var value3: Float;
-                    value3 = 99999.0 * this.cd.baseFps;
+                    var cd5: Pkg_libs_Cooldown = this.cd;
+                    var value3: Float = 99999.0 * this.cd.baseFps;
                     var flag8: Bool;
                     if (cd5.has("retract")) {
                         flag8 = true;
@@ -736,12 +634,9 @@ class HookChainSurvival extends Process {
                     } else {
                         handRightY = this.owner.get_handLeftY();
                     }
-                    var wx7: Float;
-                    wx7 = this.wx;
-                    var wy6: Float;
-                    wy6 = this.wy;
-                    var dist: Float;
-                    dist = Math.sqrt((handRightX - wx7) * (handRightX - wx7) + (handRightY - wy6) * (handRightY - wy6));
+                    var wx7: Float = this.wx;
+                    var wy6: Float = this.wy;
+                    var dist: Float = Math.sqrt((handRightX - wx7) * (handRightX - wx7) + (handRightY - wy6) * (handRightY - wy6));
                     if (this.grapplingWid * 4 >= dist) {
                         this.isBack = true;
                         this.onRetractComplete();

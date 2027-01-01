@@ -162,20 +162,13 @@ class LogoSplashscreen extends Process {
                 var primary: Int;
                 primary = parent.get_bindings().primary[rtAction];
                 var isPressed: Bool;
-                if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                    isPressed = false;
-                } else {
-                    isPressed = hxd.Key.isPressed(primary);
-                }
+                isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                 var isPressed2: Bool;
                 if (!isPressed) {
                     var secondary: Int;
                     secondary = parent.get_bindings().secondary[rtAction];
-                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                        isPressed2 = false;
-                    } else {
-                        isPressed2 = hxd.Key.isPressed(secondary);
-                    }
+                    isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                 } else {
                     isPressed2 = true;
                 }

@@ -60,22 +60,18 @@ class BeheadedHead extends tool.HeroHead {
             if (!this.customHead && homuncSkill != null) {
                 var eye: HSprite;
                 eye = this.eye;
-                var flag: Bool;
-                flag = !homuncSkill.isEnabled() || homuncSkill.canUse();
+                var flag: Bool = !homuncSkill.isEnabled() || homuncSkill.canUse();
                 var color: h3d.Vector;
                 color = eye.color;
-                var value: Null<Float>;
-                value = 1.0;
-                var color2: Int;
-                color2 = Std.int(cast(value, Float) * 255.0) << 24 | (flag ? 16760576 : 16711680);
+                var value: Null<Float> = 1.0;
+                var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | (flag ? 16760576 : 16711680);
                 color.x = (color2 >> 16 & 255) / 255.0;
                 color.y = (color2 >> 8 & 255) / 255.0;
                 color.z = (color2 & 255) / 255.0;
                 color.w = (color2 >>> 24) / 255.0;
             }
             if (this.eye.visible && !this.cd.has("eyeShine") && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
                 super.eyeShine(16760576);
             }

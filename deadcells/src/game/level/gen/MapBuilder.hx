@@ -98,24 +98,8 @@ class MapBuilder {
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
         var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
-        var hasFlag: Bool;
-        if (n != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
-        } else {
-            if (lootFlag != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
-            } else {
-                if (gameplayFlag != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
-                } else {
-                    if (metaFlag != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
-                    } else {
-                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = n != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : gameplayFlag != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : visualFlag == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
         if (hasFlag && !root.isZRoot) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {
@@ -207,31 +191,23 @@ class MapBuilder {
                     }
                     if (m.width == r.wid) {
                         if (m.cy > 0 && m.customId != "up") {
-                            var viewportRectYMax: Int;
-                            viewportRectYMax = dat.viewportRect.yMax;
-                            var n3: Int;
-                            n3 = r.y + m.cy;
+                            var viewportRectYMax: Int = dat.viewportRect.yMax;
+                            var n3: Int = r.y + m.cy;
                             dat.viewportRect.yMax = ((n3 < viewportRectYMax ? n3 : viewportRectYMax));
                         } else {
-                            var viewportRectYMin: Int;
-                            viewportRectYMin = dat.viewportRect.yMin;
-                            var n4: Int;
-                            n4 = r.y + m.cy;
+                            var viewportRectYMin: Int = dat.viewportRect.yMin;
+                            var n4: Int = r.y + m.cy;
                             dat.viewportRect.yMin = ((viewportRectYMin < n4 ? n4 : viewportRectYMin));
                         }
                     } else {
                         if (m.height == r.hei) {
                             if (m.cx > 0 && m.customId != "left") {
-                                var viewportRectXMax: Int;
-                                viewportRectXMax = dat.viewportRect.xMax;
-                                var n5: Int;
-                                n5 = r.x + m.cx;
+                                var viewportRectXMax: Int = dat.viewportRect.xMax;
+                                var n5: Int = r.x + m.cx;
                                 dat.viewportRect.xMax = ((n5 < viewportRectXMax ? n5 : viewportRectXMax));
                             } else {
-                                var viewportRectXMin: Int;
-                                viewportRectXMin = dat.viewportRect.xMin;
-                                var n6: Int;
-                                n6 = r.x + m.cx;
+                                var viewportRectXMin: Int = dat.viewportRect.xMin;
+                                var n6: Int = r.x + m.cx;
                                 dat.viewportRect.xMin = ((viewportRectXMin < n6 ? n6 : viewportRectXMin));
                             }
                         } else {

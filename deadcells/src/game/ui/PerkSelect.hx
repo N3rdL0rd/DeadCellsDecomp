@@ -104,7 +104,6 @@ class PerkSelect extends Process {
         this.sliderScroller = hSprite3;
         this.perkInter = new h2d.Interactive(0.0, 0.0, this.perkMask, null);
         this.perkInter.onWheel = function(e: hxd.Event) {
-            var flag: Bool;
             var sprite: HSprite;
             var pivot2: Float;
             var box2: UIBox;
@@ -131,6 +130,7 @@ class PerkSelect extends Process {
             var fn2: (Void -> Float);
             var fn3: ((Dynamic) -> Void);
             var n5: ((Float) -> Void);
+            var flag: Bool;
             if (view.controller != null) {
                 var arg0Controller: tool.Controller.ControllerAccess = view.controller;
                 flag = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -239,8 +239,7 @@ class PerkSelect extends Process {
                 lines.push(l);
                 lastGroup = p.tier1Id.toString();
             }
-            var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
-            perk = this.addPerk(tool.InventItem.fromItem(p.id.toString(), null));
+            var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } = this.addPerk(tool.InventItem.fromItem(p.id.toString(), null));
             if (this.brutFirstPerk == null && p.tier1Id == Data.TierKind.Brutality) {
                 this.brutFirstPerk = perk;
             } else {
@@ -441,7 +440,6 @@ class PerkSelect extends Process {
         var rtSuffix49: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind8: tool.InventItemKind;
-        var flag2: Bool;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind9: tool.InventItemKind;
         var langT5: GetText;
@@ -704,6 +702,7 @@ class PerkSelect extends Process {
             var untranslated: String;
             var rtTier:String = null;
             var rtBatchNames = false;
+            var flag2: Bool;
             if (ii.hasAffix("Legendary")) {
                 var langT = Lang.t;
                 var iiKind2 = ii.kind;
@@ -2659,8 +2658,7 @@ class PerkSelect extends Process {
                                     }
                                     if (subIcon.pivot.isUndefined) {
                                         var rtY = subIcon.lib.defaultCenterY;
-                                        var pivot2: SpritePivot;
-                                        pivot2 = subIcon.pivot;
+                                        var pivot2: SpritePivot = subIcon.pivot;
                                         pivot2.centerFactorX = subIcon.lib.defaultCenterX;
                                         pivot2.centerFactorY = rtY;
                                         pivot2.usingFactor = true;
@@ -2746,8 +2744,7 @@ class PerkSelect extends Process {
                                             }
                                             if (subIcon.pivot.isUndefined) {
                                                 var rtY = subIcon.lib.defaultCenterY;
-                                                var pivot2: SpritePivot;
-                                                pivot2 = subIcon.pivot;
+                                                var pivot2: SpritePivot = subIcon.pivot;
                                                 pivot2.centerFactorX = subIcon.lib.defaultCenterX;
                                                 pivot2.centerFactorY = rtY;
                                                 pivot2.usingFactor = true;
@@ -2922,14 +2919,11 @@ class PerkSelect extends Process {
             var fbBox3: UIBox = this.perks[this.curPerkId].fb.box;
             var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
             if (this.perkMask.height * 0.75 < value2 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
-                var fbY: Float;
-                fbY = this.perks[this.curPerkId].fb.y;
-                var fbBox4: UIBox;
-                fbBox4 = this.perks[this.curPerkId].fb.box;
+                var fbY: Float = this.perks[this.curPerkId].fb.y;
+                var fbBox4: UIBox = this.perks[this.curPerkId].fb.box;
                 newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.perkMask.height * 0.75);
             } else {
-                var value3: Float;
-                value3 = newY + this.perks[this.curPerkId].fb.y;
+                var value3: Float = newY + this.perks[this.curPerkId].fb.y;
                 if (value3 < this.perkMask.height * 0.15 && newY < 0.0) {
                     newY = -(this.perks[this.curPerkId].fb.y - this.perkMask.height * 0.15);
                 }
@@ -2945,8 +2939,7 @@ class PerkSelect extends Process {
                 perkFlow = this.perkFlow;
                 perkFlow.y = newY;
             } else {
-                var tw2: Tweenie;
-                tw2 = this.tw;
+                var tw2: Tweenie = this.tw;
                 var v02: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
                 v02 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -2993,13 +2986,10 @@ class PerkSelect extends Process {
             var fbBox5: UIBox = this.perks[this.curPerkId].fb.box;
             var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
             if (this.perkMask.height < value7 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
-                var fbY2: Float;
-                fbY2 = this.perks[this.curPerkId].fb.y;
-                var fbBox6: UIBox;
-                fbBox6 = this.perks[this.curPerkId].fb.box;
+                var fbY2: Float = this.perks[this.curPerkId].fb.y;
+                var fbBox6: UIBox = this.perks[this.curPerkId].fb.box;
                 newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2) - this.perkMask.height);
-                var tw5: Tweenie;
-                tw5 = this.tw;
+                var tw5: Tweenie = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
                 v05 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -3009,12 +2999,10 @@ class PerkSelect extends Process {
 
                 tw5.createS(this.perkFlow.y, newY, TType.TEaseOut, cast(v05, Float));
             } else {
-                var value8: Float;
-                value8 = newY + this.perks[this.curPerkId].fb.y;
+                var value8: Float = newY + this.perks[this.curPerkId].fb.y;
                 if (value8 < 0.0 && newY < 0.0) {
                     newY = -this.perks[this.curPerkId].fb.y;
-                    var tw6: Tweenie;
-                    tw6 = this.tw;
+                    var tw6: Tweenie = this.tw;
                     var v06: Null<Float>;
                     var rtGuits_speedCursor = "ts_speedCursor";
                     v06 = Data.gui.byId.get(rtGuits_speedCursor).v0;
@@ -3086,7 +3074,6 @@ class PerkSelect extends Process {
         var kind3: tool.InventItemKind;
         var kind4: tool.InventItemKind;
         var createItemIcon: Icon;
-        var hasPerkCooldownFor: Bool;
         var n: Null<Int>;
         for (i in this.hero.inventory.items.copy()) {
             if (i.isGroup(12) && !i.hasTag("UnrerollablePerk")) {
@@ -3231,11 +3218,11 @@ class PerkSelect extends Process {
                         str = var115;
                 }
                 createItemIcon = Icon.createItemIcon(str, me.perkStock);
-                if (me.game != null && me.game.hero != null && !me.game.hero.destroyed) {
-                    hasPerkCooldownFor = me.game.hero.hasPerkCooldownFor(null, item.getKindId());
-                } else {
-                    hasPerkCooldownFor = false;
-                }
+                var hasPerkCooldownFor: Bool;
+                hasPerkCooldownFor = me.game != null
+                    && me.game.hero != null
+                    && !me.game.hero.destroyed
+                    && me.game.hero.hasPerkCooldownFor(null, item.getKindId());
                 createItemIcon.alpha = (hasPerkCooldownFor ? 0.25 : me.get_maxAlpha());
             }
         }
@@ -3256,7 +3243,6 @@ class PerkSelect extends Process {
         var enumParam: String;
         var str: String;
         var iiKind2: tool.InventItemKind;
-        var flag: Bool;
         var pt: h2d.col.Point;
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
@@ -3302,6 +3288,7 @@ class PerkSelect extends Process {
                     enumParam = var65;
                     str = var65;
             }
+            var flag: Bool;
             if (!this.alreadyKnown(str)) {
                 iiKind2 = this.perks[this.curPerkId].ii.kind;
                 switch (iiKind2) {
@@ -3375,7 +3362,6 @@ class PerkSelect extends Process {
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
-        var flag: Bool;
         var ii3: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -3383,7 +3369,6 @@ class PerkSelect extends Process {
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var tier23: String;
-        var flag2: Bool;
         var ii4: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
@@ -3391,14 +3376,12 @@ class PerkSelect extends Process {
         var enumParam2: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var flag3: Bool;
+        var flag: Bool;
         if (this.perks[this.curPerkId].ii != null) {
             var ii2: tool.InventItem = this.perks[this.curPerkId].ii;
             if (ii2._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = ii2.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = ii2.kind;
                 switch (kind2) {
                     case Weapon(id):
                         enumParam = id;
@@ -3477,6 +3460,7 @@ class PerkSelect extends Process {
         if (flag && this.neutFirstPerk != null) {
             this.select(this.perks.indexOf(this.neutFirstPerk, null));
         } else {
+            var flag2: Bool;
             if (this.perks[this.curPerkId].ii != null) {
                 ii3 = this.perks[this.curPerkId].ii;
                 if (ii3._itemData == null) {
@@ -3560,6 +3544,7 @@ class PerkSelect extends Process {
             if (flag2 && this.brutFirstPerk != null) {
                 this.select(this.perks.indexOf(this.brutFirstPerk, null));
             } else {
+                var flag3: Bool;
                 if (this.perks[this.curPerkId].ii != null) {
                     ii4 = this.perks[this.curPerkId].ii;
                     if (ii4._itemData == null) {
@@ -3658,7 +3643,6 @@ class PerkSelect extends Process {
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
-        var flag: Bool;
         var ii3: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -3666,7 +3650,6 @@ class PerkSelect extends Process {
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var tier23: String;
-        var flag2: Bool;
         var ii4: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
@@ -3674,10 +3657,10 @@ class PerkSelect extends Process {
         var enumParam2: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var flag3: Bool;
         if (this.perks[this.curPerkId].ii == null && this.brutFirstPerk != null) {
             this.select(this.perks.indexOf(this.brutFirstPerk, null));
         } else {
+            var flag: Bool;
             if (this.perks[this.curPerkId].ii != null) {
                 ii2 = this.perks[this.curPerkId].ii;
                 if (ii2._itemData == null) {
@@ -3761,6 +3744,7 @@ class PerkSelect extends Process {
             if (flag && this.tactFirstPerk != null) {
                 this.select(this.perks.indexOf(this.tactFirstPerk, null));
             } else {
+                var flag2: Bool;
                 if (this.perks[this.curPerkId].ii != null) {
                     ii3 = this.perks[this.curPerkId].ii;
                     if (ii3._itemData == null) {
@@ -3844,6 +3828,7 @@ class PerkSelect extends Process {
                 if (flag2 && this.survFirstPerk != null) {
                     this.select(this.perks.indexOf(this.survFirstPerk, null));
                 } else {
+                    var flag3: Bool;
                     if (this.perks[this.curPerkId].ii != null) {
                         ii4 = this.perks[this.curPerkId].ii;
                         if (ii4._itemData == null) {
@@ -4223,20 +4208,16 @@ class PerkSelect extends Process {
         if (this.controller != null) {
             var isPressedDir: Bool;
             if (this.curPerkId < this.perks.length - 1) {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
+                var controller6: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir: Bool = controller6.isDownDir(12);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                isPressedDir = controller7.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(12);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     this.cd.unset("nopeEffect");
-                    var fb2: FlowBox;
-                    fb2 = this.perks[this.curPerkId].fb;
+                    var fb2: FlowBox = this.perks[this.curPerkId].fb;
                     fb2.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -4248,20 +4229,16 @@ class PerkSelect extends Process {
             }
             var isPressedDir2: Bool;
             if (this.curPerkId > 0) {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
+                var controller8: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir2: Bool = controller8.isDownDir(10);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                var controller9: tool.Controller.ControllerAccess;
-                controller9 = this.controller;
-                isPressedDir2 = controller9.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(10);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     this.cd.unset("nopeEffect");
-                    var fb3: FlowBox;
-                    fb3 = this.perks[this.curPerkId].fb;
+                    var fb3: FlowBox = this.perks[this.curPerkId].fb;
                     fb3.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -4275,8 +4252,7 @@ class PerkSelect extends Process {
             var isDownDir3: Bool = controller10.isDownDir(12);
             var flag: Bool;
             if (!isDownDir3) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir4: Bool = controller2.isDownDir(10);
                 flag = !isDownDir4;
             } else {
@@ -4290,20 +4266,17 @@ class PerkSelect extends Process {
             if (isPressed) {
                 this.goToPrevCategory();
             } else {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
                 var isPressed2: Bool = controller3.isPressed(23);
                 if (isPressed2) {
                     this.goToNextCategory();
                 } else {
-                    var controller4: tool.Controller.ControllerAccess;
-                    controller4 = this.controller;
+                    var controller4: tool.Controller.ControllerAccess = this.controller;
                     var isPressed3: Bool = controller4.isPressed(14);
                     if (isPressed3) {
                         this.onValidate();
                     } else {
-                        var controller5: tool.Controller.ControllerAccess;
-                        controller5 = this.controller;
+                        var controller5: tool.Controller.ControllerAccess = this.controller;
                         var isPressed4: Bool = controller5.isPressed(16);
                         if (isPressed4) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);

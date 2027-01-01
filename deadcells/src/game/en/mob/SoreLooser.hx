@@ -47,7 +47,6 @@ class SoreLooser extends en.Mob {
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var flag: Bool;
-        var flag2: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -78,6 +77,7 @@ class SoreLooser extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -237,8 +237,7 @@ class SoreLooser extends en.Mob {
             for (i in 0...(dh.elementsCount)) {
                 var flag: Bool;
                 if (!dh.all[i].out) {
-                    var item2: { var x: Int; var y: Int; };
-                    item2 = dh.all[i].item;
+                    var item2: { var x: Int; var y: Int; } = dh.all[i].item;
                     flag = !(Math.abs(mob.aTarget.cx - item2.x) <= 6.0 && Math.abs(mob.aTarget.cx - item2.x) > 1.0);
                 } else {
                     flag = false;
@@ -256,10 +255,8 @@ class SoreLooser extends en.Mob {
             }
             for (i3 in 0...(dh.elementsCount)) {
                 if (!dh.all[i3].out) {
-                    var item3: { var x: Int; var y: Int; };
-                    item3 = dh.all[i3].item;
-                    var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    all2 = dh.all[i3];
+                    var item3: { var x: Int; var y: Int; } = dh.all[i3].item;
+                    var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                     all2.score += Math.random();
                 }
             }
@@ -284,10 +281,8 @@ class SoreLooser extends en.Mob {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -315,16 +310,13 @@ class SoreLooser extends en.Mob {
             }
             var flag2: Bool;
             if (flag) {
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
+                var aTarget2: Entity = this.aTarget;
                 if (aTarget2._level != null) {
                     var levelMap4: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                     if (levelMap4 != null) {
                         var levelMap5: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
-                        var cx3: Int;
-                        cx3 = aTarget2.cx;
-                        var belowATargetCy: Int;
-                        belowATargetCy = aTarget2.cy + 1;
+                        var cx3: Int = aTarget2.cx;
+                        var belowATargetCy: Int = aTarget2.cy + 1;
                         var levelMap6: LevelMap;
                         var cx6: Int;
                         var cy2: Int;
@@ -357,11 +349,9 @@ class SoreLooser extends en.Mob {
                 super.behaviour_platformPatrol();
             }
             if (this.dx == 0.0 && !this.move.hasTarget()) {
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
+                var aTarget4: Entity = this.aTarget;
                 var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var dir2: Int;
-                dir2 = (dir >= 0 ? 1 : -1);
+                var dir2: Int = (dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir2) {
                     this.onDirChange(dir2);
                 }
@@ -375,10 +365,8 @@ class SoreLooser extends en.Mob {
             var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap7 != null) {
                 var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Int;
-                cx4 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx4: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap9: LevelMap;
                 var cx7: Int;
                 var cy3: Int;
@@ -411,10 +399,8 @@ class SoreLooser extends en.Mob {
                 var levelMap10: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                 if (levelMap10 != null) {
                     var levelMap11: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
-                    var cx5: Int;
-                    cx5 = aTarget5.cx;
-                    var belowATargetCy: Int;
-                    belowATargetCy = aTarget5.cy + 1;
+                    var cx5: Int = aTarget5.cx;
+                    var belowATargetCy: Int = aTarget5.cy + 1;
                     var levelMap12: LevelMap;
                     var cx8: Int;
                     var cy4: Int;
@@ -455,10 +441,8 @@ class SoreLooser extends en.Mob {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -470,8 +454,7 @@ class SoreLooser extends en.Mob {
         var flag6: Bool;
         if (flag5) {
             if (super.get_pf() == this.aTarget.get_pf()) {
-                var aTarget7: Entity;
-                aTarget7 = this.aTarget;
+                var aTarget7: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget7 == null) {
                     dist = 99999.0;
@@ -481,10 +464,8 @@ class SoreLooser extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);

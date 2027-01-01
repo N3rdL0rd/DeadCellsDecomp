@@ -55,19 +55,16 @@ class DeathArena extends BiomeDisp {
         var i: Int = 0;
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
+            var lmapWid: Int = this.lmap.wid;
             for (cx in 0...lmapWid) {
-                var n: Int;
-                n = i;
+                var n: Int = i;
                 i++;
                 if (n % 30 == 0) {
                     Boot.tryRender();
                 }
-                var lmap10: LevelMap;
-                lmap10 = this.lmap;
-                var flag: Bool;
+                var lmap10: LevelMap = this.lmap;
                 var lmap: LevelMap;
+                var flag: Bool;
                 if (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei) {
                     if (lmap10.collisions[cx + cy * lmap10.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderUp", cx, this.lmap.getGroundY(cx, cy))) {
                         flag = true;
@@ -82,118 +79,71 @@ class DeathArena extends BiomeDisp {
                 if (flag) {
                     super.addTile(this.groupFrontWalls, "vineTopOff", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                 }
-                var lmap11: LevelMap;
-                lmap11 = this.lmap;
+                var lmap11: LevelMap = this.lmap;
                 if (!(lmap11.hasCollEq(cx, cy, 225, 1))) {
                     continue;
                 }
-                var lmap12: LevelMap;
-                lmap12 = this.lmap;
+                var lmap12: LevelMap = this.lmap;
                 if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                     if (lmap12.collisions[cx + cy * lmap12.wid] & 64 != 0) {
                         continue;
                     }
                 }
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+                var lmap2: LevelMap = this.lmap;
                 var lc: Bool;
                 if (lmap2.hasCollEq(cx - 1, cy, 225, 1)) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var leftCx: Int;
-                    leftCx = cx - 1;
-                    var flag2: Bool;
-                    if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                        if (lmap3.collisions[leftCx + cy * lmap3.wid] & 8 != 0) {
-                            if (lmap3.hasColl(leftCx, cy + 1)) {
-                                flag2 = leftCx >= 0 && leftCx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[leftCx + (cy - 1) * lmap3.wid] & 512 != 0;
-                            } else {
-                                flag2 = true;
-                            }
-                        } else {
-                            flag2 = false;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                    lc = !flag2;
+                    var lmap3: LevelMap = this.lmap;
+                    var leftCx: Int = cx - 1;
+                    lc = !(cx - 1 >= 0
+                        && cx - 1 < lmap3.wid
+                        && cy >= 0
+                        && cy < lmap3.hei
+                        && lmap3.collisions[leftCx + cy * lmap3.wid] & 8 != 0
+                        && (!lmap3.hasColl(leftCx, cy + 1) || leftCx >= 0 && leftCx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[leftCx + (cy - 1) * lmap3.wid] & 512 != 0));
                 } else {
                     lc = false;
                 }
-                var lmap13: LevelMap;
-                lmap13 = this.lmap;
+                var lmap13: LevelMap = this.lmap;
                 var rc: Bool;
                 if (lmap13.hasCollEq(cx + 1, cy, 225, 1)) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var rightCx: Int;
-                    rightCx = cx + 1;
-                    var flag3: Bool;
-                    if (cx + 1 >= 0 && cx + 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                        if (lmap4.collisions[rightCx + cy * lmap4.wid] & 8 != 0) {
-                            if (lmap4.hasColl(rightCx, cy + 1)) {
-                                flag3 = rightCx >= 0 && rightCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[rightCx + (cy - 1) * lmap4.wid] & 512 != 0;
-                            } else {
-                                flag3 = true;
-                            }
-                        } else {
-                            flag3 = false;
-                        }
-                    } else {
-                        flag3 = false;
-                    }
-                    rc = !flag3;
+                    var lmap4: LevelMap = this.lmap;
+                    var rightCx: Int = cx + 1;
+                    rc = !(cx + 1 >= 0
+                        && cx + 1 < lmap4.wid
+                        && cy >= 0
+                        && cy < lmap4.hei
+                        && lmap4.collisions[rightCx + cy * lmap4.wid] & 8 != 0
+                        && (!lmap4.hasColl(rightCx, cy + 1) || rightCx >= 0 && rightCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[rightCx + (cy - 1) * lmap4.wid] & 512 != 0));
                 } else {
                     rc = false;
                 }
-                var lmap14: LevelMap;
-                lmap14 = this.lmap;
+                var lmap14: LevelMap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei ? lmap14.decoGrid[cx + cy * lmap14.wid] : 0);
-                var isLadder: Bool;
-                isLadder = decoGrid & 16384 != 0;
-                var lmap5: LevelMap;
-                lmap5 = this.lmap;
-                var flag4: Bool;
-                if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                    if (lmap5.collisions[cx + cy * lmap5.wid] & 8 != 0) {
-                        if (lmap5.hasColl(cx, cy + 1)) {
-                            flag4 = cx >= 0 && cx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[cx + (cy - 1) * lmap5.wid] & 512 != 0;
-                        } else {
-                            flag4 = true;
-                        }
-                    } else {
-                        flag4 = false;
-                    }
-                } else {
-                    flag4 = false;
-                }
-                if (!flag4 && !isLadder) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
+                var isLadder: Bool = decoGrid & 16384 != 0;
+                var lmap5: LevelMap = this.lmap;
+                if (!(cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + cy * lmap5.wid] & 8 != 0 && (!lmap5.hasColl(cx, cy + 1) || cx >= 0 && cx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[cx + (cy - 1) * lmap5.wid] & 512 != 0))
+                    && !isLadder) {
+                    var lmap6: LevelMap = this.lmap;
                     var decoGrid2: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
                     if (decoGrid2 & 16777216 == 0) {
-                        var t: String;
-                        t = "dirt";
+                        var t: String = "dirt";
                         if (!lc || !rc) {
                             t = "stoneWall";
                         }
                         var flag5: Bool;
                         if (this.useStonePlatform) {
-                            var lmap7: LevelMap;
-                            lmap7 = this.lmap;
+                            var lmap7: LevelMap = this.lmap;
                             var decoGrid3: Int = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0);
                             flag5 = decoGrid3 & 1048576 != 0;
                         } else {
                             flag5 = false;
                         }
                         if (flag5) {
-                            var lmap15: LevelMap;
-                            lmap15 = this.lmap;
+                            var lmap15: LevelMap = this.lmap;
                             if (!(lmap15.hasCollEq(cx - 1, cy, 225, 1))) {
                                 t = "stonePlatformRight";
                             } else {
-                                var lmap8: LevelMap;
-                                lmap8 = this.lmap;
+                                var lmap8: LevelMap = this.lmap;
                                 if (!(lmap8.hasCollEq(cx + 1, cy, 225, 1))) {
                                     t = "stonePlatformLeft";
                                 } else {
@@ -202,12 +152,10 @@ class DeathArena extends BiomeDisp {
                             }
                         }
                         super.addTile(this.groupFrontWalls, t, cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
-                        var lmap16: LevelMap;
-                        lmap16 = this.lmap;
+                        var lmap16: LevelMap = this.lmap;
                         var flag6: Bool;
                         if (lmap16.hasCollEq(cx, cy - 1, 225, 1)) {
-                            var lmap17: LevelMap;
-                            lmap17 = this.lmap;
+                            var lmap17: LevelMap = this.lmap;
                             flag6 = cx >= 0 && cx < lmap17.wid && cy - 1 >= 0 && cy - 1 < lmap17.hei && lmap17.collisions[cx + (cy - 1) * lmap17.wid] & 64 != 0;
                         } else {
                             flag6 = true;
@@ -223,12 +171,10 @@ class DeathArena extends BiomeDisp {
                             }
                             super.addTile(this.groupFrontWalls, t, cx, cy - 1, null, null, null, null, null, null, null, null, null, null);
                         }
-                        var lmap18: LevelMap;
-                        lmap18 = this.lmap;
+                        var lmap18: LevelMap = this.lmap;
                         var flag7: Bool;
                         if (lmap18.hasCollEq(cx, cy + 1, 225, 1)) {
-                            var lmap9: LevelMap;
-                            lmap9 = this.lmap;
+                            var lmap9: LevelMap = this.lmap;
                             flag7 = cx >= 0 && cx < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[cx + (cy + 1) * lmap9.wid] & 64 != 0;
                         } else {
                             flag7 = true;
@@ -236,8 +182,7 @@ class DeathArena extends BiomeDisp {
                         var flag8: Bool;
                         if (flag7) {
                             if (this.useStonePlatform) {
-                                var lmap19: LevelMap;
-                                lmap19 = this.lmap;
+                                var lmap19: LevelMap = this.lmap;
                                 var decoGrid4: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
                                 flag8 = decoGrid4 & 1048576 == 0;
                             } else {
@@ -481,44 +426,27 @@ class DeathArena extends BiomeDisp {
         this.skyAnimation.update(this.tmod / 60.0);
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         for (pfx in this.parallaxFx) {
-            var parallax_: Parallax;
-            parallax_ = pfx.parallax;
-            var parallax_Bounds: h2d.col.Bounds;
-            parallax_Bounds = parallax_.bounds;
-            var value: Float;
-            value = parallax_.x / (parallax_Bounds.xMax - parallax_Bounds.xMin);
-            var value2: Float;
-            value2 = value * parallax_.vwid;
-            var value3: Float;
-            value3 = value2 + parallax_.view.x;
-            var x0: Float;
-            x0 = value3 - parallax_.vwid * 0.5;
-            var x1: Float;
-            x1 = parallax_.x;
-            var parallax_Bounds2: h2d.col.Bounds;
-            parallax_Bounds2 = parallax_.bounds;
-            var value4: Float;
-            value4 = parallax_.y / (parallax_Bounds2.yMax - parallax_Bounds2.yMin);
-            var value5: Float;
-            value5 = value4 * parallax_.vhei;
-            var value6: Float;
-            value6 = value5 + parallax_.view.y;
-            var y0: Float;
-            y0 = value6 - parallax_.vhei * 0.5;
-            var y1: Float;
-            y1 = parallax_.y;
-            var posX: Int;
-            posX = Math.round((x1 - x0) * parallax_.scrollX + x0);
-            var posY: Int;
-            posY = Math.round((y1 - y0) * parallax_.scrollY + y0);
+            var parallax_: Parallax = pfx.parallax;
+            var parallax_Bounds: h2d.col.Bounds = parallax_.bounds;
+            var value: Float = parallax_.x / (parallax_Bounds.xMax - parallax_Bounds.xMin);
+            var value2: Float = value * parallax_.vwid;
+            var value3: Float = value2 + parallax_.view.x;
+            var x0: Float = value3 - parallax_.vwid * 0.5;
+            var x1: Float = parallax_.x;
+            var parallax_Bounds2: h2d.col.Bounds = parallax_.bounds;
+            var value4: Float = parallax_.y / (parallax_Bounds2.yMax - parallax_Bounds2.yMin);
+            var value5: Float = value4 * parallax_.vhei;
+            var value6: Float = value5 + parallax_.view.y;
+            var y0: Float = value6 - parallax_.vhei * 0.5;
+            var y1: Float = parallax_.y;
+            var posX: Int = Math.round((x1 - x0) * parallax_.scrollX + x0);
+            var posY: Int = Math.round((y1 - y0) * parallax_.scrollY + y0);
             for (spr in (cast pfx.sprites : Array<HSprite>)) {
                 spr.posChanged = true;
-                var infPosition: Data.Level_parallax_position;
-                infPosition = pfx.inf.position;
+                var infPosition: Data.Level_parallax_position = pfx.inf.position;
                 @:bypassAccessor spr.x = posX + cast(infPosition.offsetX, Int);
                 spr.posChanged = true;
-                var infPosition2: Data.Level_parallax_position;
-                infPosition2 = pfx.inf.position;
+                var infPosition2: Data.Level_parallax_position = pfx.inf.position;
                 @:bypassAccessor spr.y = posY + cast(infPosition2.offsetY, Int);
             }
         }
@@ -540,8 +468,7 @@ class DeathArena extends BiomeDisp {
                 play3.stack[play3.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
             }
             var visible: (Void -> Bool) = () -> fogFxSpr1.set_visible(false);
-            var visible2: (Void -> Void);
-            visible2 = visible;
+            var visible2: (Void -> Void) = visible;
             play3.onEnd(visible2);
             var cd3: Cooldown = this.cd;
             var cdB: Cooldown = this.cd;
@@ -577,8 +504,7 @@ class DeathArena extends BiomeDisp {
                 play5.stack[play5.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
             }
             var visible4: (Void -> Bool) = () -> spectreFxSpr1.set_visible(false);
-            var visible5: (Void -> Void);
-            visible5 = visible4;
+            var visible5: (Void -> Void) = visible4;
             play5.onEnd(visible5);
             var cd4: Cooldown = this.cd;
             var cdD: Cooldown = this.cd;

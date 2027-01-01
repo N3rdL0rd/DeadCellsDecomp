@@ -59,12 +59,11 @@ class Pitcher extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -79,11 +78,10 @@ class Pitcher extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -109,14 +107,10 @@ class Pitcher extends en.Mob {
         for (item in this._level.getEntities(en.mob.SpikedSatyr)) {
             var flag: Bool;
             if (item.life > 0) {
-                var targetCellX: Float;
-                targetCellX = item.cx + item.xr;
-                var targetCenterY: Float;
-                targetCenterY = item.cy + item.yr - 0.020833333333333332 * item.hei;
-                var value3: Float;
-                value3 = pt.cx + 0.5;
-                var value4: Float;
-                value4 = pt.cy + 0.5;
+                var targetCellX: Float = item.cx + item.xr;
+                var targetCenterY: Float = item.cy + item.yr - 0.020833333333333332 * item.hei;
+                var value3: Float = pt.cx + 0.5;
+                var value4: Float = pt.cy + 0.5;
                 flag = Math.sqrt((targetCellX - value3) * (targetCellX - value3) + (targetCenterY - value4) * (targetCenterY - value4)) <= 2.0;
             } else {
                 flag = false;
@@ -134,7 +128,6 @@ class Pitcher extends en.Mob {
     public function chooseThrowingSpot(): tool.CPoint {
         var inf: Data.Mob_skill = super.getOldSkillInfos("throw");
         var hasSpikes: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
-        var flag: Bool;
         var n: Int;
         for (underY in pt.cy...(this._level == null ? null : this._level.map).getGroundY(pt.cx, pt.cy)) {
             var levelMap: LevelMap;
@@ -145,11 +138,12 @@ class Pitcher extends en.Mob {
             }
             var spotK: Int = 17;
             var cellIdx: Int = pt.cx + underY * levelMap.wid;
+            var flag: Bool;
             if (cellIdx >= levelMap.fastSpots.length) {
                 flag = false;
             } else {
                 var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (flag) {
                 return true;
@@ -276,7 +270,7 @@ class Pitcher extends en.Mob {
                         flag3 = false;
                     } else {
                         var fastSpot2: SpotFlags = levelMap3.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
+                        flag3 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                     }
                     flag2 = !flag3;
                 } else {
@@ -481,10 +475,10 @@ class Pitcher extends en.Mob {
         return false;
     };
         this.grabHardyAtk.dynOnChargeStart = function() {
-        var flag: Bool;
         var targetX: Float;
         var dHardy = new tool.DecisionHelper<en.mob.ThrowableMushroom>(this._level.getEntities(en.mob.ThrowableMushroom));
         for (i in 0...dHardy.elementsCount) {
+            var flag: Bool;
             if (!dHardy.all[i].out) {
                 var item2: en.mob.ThrowableMushroom = dHardy.all[i].item;
                 flag = !(item2.life > 0 && !item2.destroyed);
@@ -609,11 +603,10 @@ class Pitcher extends en.Mob {
         this.throwHardyAtk.canUse = function(): Bool {
         var levelMap3: LevelMap;
         var dir5: Int;
-        var list2: Bool;
         var rpY2: LevelMap;
         var dir4: Int;
         var flag: Int;
-        list2 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var list2: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (list2 && this.aTarget != null) {
             return !this.aTarget.inSanctuaryRoom(this);
         }
@@ -703,11 +696,10 @@ class Pitcher extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var groundYr: Float;
-        var list2: Bool;
         var levelMap4: LevelMap;
         var flag: Int;
         var n3: Int;
-        list2 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var list2: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         return list2 && this.aTarget != null;
     };
         this.throwRockAtk.dynOnChargeStart = () -> {
@@ -912,10 +904,8 @@ class Pitcher extends en.Mob {
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -961,10 +951,8 @@ class Pitcher extends en.Mob {
                         } else {
                             levelMap5 = aTarget._level.map;
                         }
-                        var cx3: Int;
-                        cx3 = aTarget.cx;
-                        var belowATargetCy: Int;
-                        belowATargetCy = aTarget.cy + 1;
+                        var cx3: Int = aTarget.cx;
+                        var belowATargetCy: Int = aTarget.cy + 1;
                         var levelMap6: LevelMap;
                         var cx4: Int;
                         var cy2: Int;

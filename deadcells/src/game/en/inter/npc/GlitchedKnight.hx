@@ -77,10 +77,8 @@ class GlitchedKnight extends en.inter.Npc {
         if (this.life > 0 && !this.destroyed) {
             super.say(sentence, null, null, null);
             if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
@@ -96,10 +94,8 @@ class GlitchedKnight extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(sentence, null, null, null);
                 if (this.lastSay != null) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
@@ -125,8 +121,7 @@ class GlitchedKnight extends en.inter.Npc {
     };
         this.setHeadFlip(false);
         if (this.progress == 0) {
-            var gc: GameCinematic;
-            gc = new GameCinematic();
+            var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 this._level.viewport.track(this, null);
                 gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void)));
@@ -275,7 +270,7 @@ class GlitchedKnight extends en.inter.Npc {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
+                            flag5 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                         }
                     } else {
                         flag5 = true;
@@ -321,7 +316,7 @@ class GlitchedKnight extends en.inter.Npc {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
+                                flag8 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                             }
                         } else {
                             flag8 = true;
@@ -396,7 +391,7 @@ class GlitchedKnight extends en.inter.Npc {
                                         flag12 = false;
                                     } else {
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -447,7 +442,7 @@ class GlitchedKnight extends en.inter.Npc {
                                         flag14 = false;
                                     } else {
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0;
                                     }
                                 } else {
                                     flag14 = true;

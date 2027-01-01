@@ -16,13 +16,11 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         var framesLength: Int = group.frames.length;
         var deck: SizedTileDeck;
         for (f in 0...framesLength) {
-            var fd: FrameData;
-            fd = group.frames[f];
+            var fd: FrameData = group.frames[f];
             if (fd == null) {
                 continue;
             }
-            var key: Int;
-            key = fd.realWid << 16 | fd.realHei;
+            var key: Int = fd.realWid << 16 | fd.realHei;
             deck = map.get(key);
             if (deck == null) {
                 deck = new SizedTileDeck(fd.realWid, fd.realHei, rnd);
@@ -48,8 +46,7 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         var bestDeck: SizedTileDeck = null;
         for (d in this) {
             if (wid >= d.wid && hei >= d.hei) {
-                var score: Int;
-                score = wid - d.wid + (hei - d.hei);
+                var score: Int = wid - d.wid + (hei - d.hei);
                 if (score < bestScore) {
                     bestScore = score;
                     bestDeck = d;

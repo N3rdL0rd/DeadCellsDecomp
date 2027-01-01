@@ -117,18 +117,14 @@ class ScoringInfo extends Process {
         if (pr.Game.ME.scoring.hasBonusPoints()) {
             if (this.isHidden) {
                 this.isHidden = false;
-                var tw2: Tweenie;
-                tw2 = this.tw;
-                var wrapperX: Float;
-                wrapperX = this.wrapper.x;
-                var bounds: h2d.col.Bounds;
-                bounds = this.leftPart.getBounds(null, null);
+                var tw2: Tweenie = this.tw;
+                var wrapperX: Float = this.wrapper.x;
+                var bounds: h2d.col.Bounds = this.leftPart.getBounds(null, null);
 
                 tw2.createMs(this.wrapper.x, wrapperX + (bounds.xMax - bounds.xMin), 200.0).end(() -> this.fxCombo());
                 this.previousMultCombo = pr.Game.ME.scoring.getBonusPoints();
             } else {
-                var bonusPoints: Int;
-                bonusPoints = pr.Game.ME.scoring.getBonusPoints();
+                var bonusPoints: Int = pr.Game.ME.scoring.getBonusPoints();
                 if (this.previousMultCombo < bonusPoints) {
                     this.fxCombo();
                 }
@@ -137,12 +133,9 @@ class ScoringInfo extends Process {
         } else {
             if (!this.isHidden && !pr.Game.ME.scoring.hasBonusPoints()) {
                 this.isHidden = true;
-                var tw3: Tweenie;
-                tw3 = this.tw;
-                var wrapperX2: Float;
-                wrapperX2 = this.wrapper.x;
-                var bounds2: h2d.col.Bounds;
-                bounds2 = this.leftPart.getBounds(null, null);
+                var tw3: Tweenie = this.tw;
+                var wrapperX2: Float = this.wrapper.x;
+                var bounds2: h2d.col.Bounds = this.leftPart.getBounds(null, null);
 
                 tw3.createMs(this.wrapper.x, wrapperX2 - (bounds2.xMax - bounds2.xMin), 200.0);
             }
@@ -229,8 +222,7 @@ class ScoringInfo extends Process {
         this.textTime.set_text(Lang.dTime(pr.Game.ME.scoring.getTimeLeftS()));
         if (Std.int(pr.Game.ME.scoring.getTimeLeftS()) < this.previousTime) {
             for (v in this.warningValue) {
-                var me: pr.Game;
-                me = pr.Game.ME;
+                var me: pr.Game = pr.Game.ME;
                 var scoring: ScoringMode;
                 scoring = me.scoring;
                 if (Std.int(me.scoring.getTimeLeftS()) == v) {

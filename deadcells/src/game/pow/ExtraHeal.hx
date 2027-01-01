@@ -74,13 +74,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = item3.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind2: tool.InventItemKind = item3.kind;
                     switch (kind2) {
                         case Weapon(id):
                             enumParam = id;
@@ -119,13 +116,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item4: tool.InventItem;
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
-                    var kind3: tool.InventItemKind;
-                    kind3 = item4.kind;
+                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = item4.kind;
                     switch (kind3) {
                         case Weapon(id):
                             enumParam = id;
@@ -180,8 +174,7 @@ class ExtraHeal extends Power {
                                 propsPrct2 = cast(Std.parseInt("0x" + enumParam), Int);
                             }
                         } else {
-                            var propsPrct4: Array<Float>;
-                            propsPrct4 = cast cast propsPrct;
+                            var propsPrct4: Array<Float> = cast cast propsPrct;
                             if (propsPrct4.length == 1) {
                                 propsPrct2 = propsPrct4[0];
                             } else {
@@ -196,13 +189,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData3 = null;
             } else {
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
-                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem3 = Data.item;
-                    var kind4: tool.InventItemKind;
-                    kind4 = item5.kind;
+                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
                         case Weapon(id):
                             enumParam = id;
@@ -240,13 +230,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData4 = null;
             } else {
-                var item6: tool.InventItem;
-                item6 = this.item;
+                var item6: tool.InventItem = this.item;
                 if (item6._itemData == null) {
-                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem4 = Data.item;
-                    var kind5: tool.InventItemKind;
-                    kind5 = item6.kind;
+                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind5: tool.InventItemKind = item6.kind;
                     switch (kind5) {
                         case Weapon(id):
                             enumParam = id;
@@ -298,13 +285,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData5 = null;
             } else {
-                var item7: tool.InventItem;
-                item7 = this.item;
+                var item7: tool.InventItem = this.item;
                 if (item7._itemData == null) {
-                    var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem5 = Data.item;
-                    var kind6: tool.InventItemKind;
-                    kind6 = item7.kind;
+                    var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind6: tool.InventItemKind = item7.kind;
                     switch (kind6) {
                         case Weapon(id):
                             enumParam = id;
@@ -344,13 +328,10 @@ class ExtraHeal extends Power {
             if (this.item == null) {
                 itemData6 = null;
             } else {
-                var item8: tool.InventItem;
-                item8 = this.item;
+                var item8: tool.InventItem = this.item;
                 if (item8._itemData == null) {
-                    var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem6 = Data.item;
-                    var kind7: tool.InventItemKind;
-                    kind7 = item8.kind;
+                    var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind7: tool.InventItemKind = item8.kind;
                     switch (kind7) {
                         case Weapon(id):
                             enumParam = id;

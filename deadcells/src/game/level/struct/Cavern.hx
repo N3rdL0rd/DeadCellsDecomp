@@ -42,9 +42,6 @@ class Cavern extends level.LevelStruct {
 
     public override function buildSecondaryRooms(): Void {
         var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
-        var flag4: Bool;
         var self: Cavern = this;
         super.buildSecondaryRooms();
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -79,6 +76,7 @@ class Cavern extends level.LevelStruct {
         }
         var dh2: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
         for (i2 in 0...dh2.elementsCount) {
+            var flag2: Bool;
             if (!dh2.all[i2].out) {
                 var item3: RoomNode = dh2.all[i2].item;
                 flag2 = !(!item3.isInZBranch() && item3.parent != null && item3.isParentOf(self.endNode, null));
@@ -104,6 +102,7 @@ class Cavern extends level.LevelStruct {
             i++;
             var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
             for (i3 in 0...dh.elementsCount) {
+                var flag3: Bool;
                 if (!dh.all[i3].out) {
                     var item4: RoomNode = dh.all[i3].item;
                     flag3 = !(!item4.isInZBranch() && item4.parent != null && !item4.isParentOf(self.endNode, null));
@@ -126,6 +125,7 @@ class Cavern extends level.LevelStruct {
         }
         dh = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
         for (i4 in 0...dh.elementsCount) {
+            var flag4: Bool;
             if (!dh.all[i4].out) {
                 var item5: RoomNode = dh.all[i4].item;
                 flag4 = !(!item5.isInZBranch() && item5.parent != null && item5.isParentOf(self.endNode, null));

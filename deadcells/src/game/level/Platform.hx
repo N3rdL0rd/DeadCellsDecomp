@@ -58,8 +58,7 @@ class Platform {
         var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
-            var x2: Int;
-            x2 = x.next();
+            var x2: Int = x.next();
             if (this.occupations != null && this.occupations.exists(x2 - this.left)) {
                 continue;
             }
@@ -101,8 +100,7 @@ class Platform {
                 if (inRoom != null) {
                     var lMap: LevelMap;
                     lMap = this.lMap;
-                    var walkY2: Int;
-                    walkY2 = this.walkY;
+                    var walkY2: Int = this.walkY;
                     var cellToRoom: Int = (cx >= 0 && cx < lMap.wid && walkY2 >= 0 && walkY2 < lMap.hei ? lMap.cellToRoom[cx + walkY2 * lMap.wid] : -1);
                     flag = cellToRoom == inRoom.id;
                 } else {

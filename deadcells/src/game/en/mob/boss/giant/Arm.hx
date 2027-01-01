@@ -242,12 +242,9 @@ class Arm {
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "leftHandClosed" && group != "rightHandClosed") {
                 if (group == "leftOpenToClose" || group == "rightOpenToClose") {
-                    var sprX: Float;
-                    sprX = hand2.spr.x;
-                    var n: Int;
-                    n = (hand2.right ? 30 : -30);
-                    var playRatio: Float;
-                    playRatio = hand2.spr.get_anim().getPlayRatio();
+                    var sprX: Float = hand2.spr.x;
+                    var n: Int = (hand2.right ? 30 : -30);
+                    var playRatio: Float = hand2.spr.get_anim().getPlayRatio();
                     handX = sprX + n * playRatio;
                 }
             } else {

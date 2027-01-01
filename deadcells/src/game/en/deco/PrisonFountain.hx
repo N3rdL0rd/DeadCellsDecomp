@@ -30,16 +30,14 @@ class PrisonFountain extends en.Deco {
         var n: Int = roomAt.y + roomAt.hei;
         for (y in cy...n) {
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-            var cellIdx: Int;
-            cellIdx = cx + y * levelMap2.wid;
+            var cellIdx: Int = cx + y * levelMap2.wid;
             var flag: Bool;
             if (cellIdx >= levelMap2.fastSpots.length) {
                 flag = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap2.fastSpots[cellIdx];
+                var fastSpot: SpotFlags = levelMap2.fastSpots[cellIdx];
                 var spotK: Int = 5;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (flag) {
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
@@ -56,8 +54,7 @@ class PrisonFountain extends en.Deco {
         waters[2] = cast null;
         this.waters = waters;
         for (i in 0...this.waters.length) {
-            var t: h2d.Tile;
-            t = hxd.Res.prisonFountainWater.toTile().clone();
+            var t: h2d.Tile = hxd.Res.prisonFountainWater.toTile().clone();
             t.dx = -Std.int(0.5 * t.width);
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
@@ -123,8 +120,7 @@ class PrisonFountain extends en.Deco {
     public override function dispose(): Void {
         super.dispose();
         for (e in this.waters) {
-            var eBmp: h2d.Bitmap;
-            eBmp = e.bmp;
+            var eBmp: h2d.Bitmap = e.bmp;
             if (eBmp != null && eBmp.parent != null) {
                 eBmp.parent.removeChild(eBmp);
             }
@@ -137,11 +133,9 @@ class PrisonFountain extends en.Deco {
             for (e in this._level.getEntities(en.Hero)) {
                 var flag: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
-                    var value: Float;
-                    value = e.get_headY() + 5.0;
+                    var value: Float = e.get_headY() + 5.0;
                     if (this.waterSurfaceY >= value) {
-                        var value2: Float;
-                        value2 = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
+                        var value2: Float = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
                         flag = (value2 < 0.0 ? -value2 : value2) <= 12.0;
                     } else {
                         flag = false;

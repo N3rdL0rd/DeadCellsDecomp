@@ -29,7 +29,6 @@ class MobBecomesElite extends pr.InfectionRule {
     }
 
     public override function onActiveUpdate(): Void {
-        var flag: Bool;
         var reset: tool.Team.TeamMobIterator;
         var team: tool.Team;
         var mob: en.Mob;
@@ -37,32 +36,17 @@ class MobBecomesElite extends pr.InfectionRule {
         var distSq: Float;
         var dx: Float;
         var mobCenterY: Float;
-        var flag2: Bool;
         var mobCd: tool.Cooldown;
         var value5: Float;
         var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var getCdObject2: CdInst;
+        var flag: Bool;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
             var n: Null<Int> = 0;
             var infosFlagsProps: Data.Level_flagsProps = super.get_game().curLevel.map.infos.flagsProps;
-            if (null != null) {
-                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (n != null) {
-                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
-                        } else {
-                            flag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag = true;
         }
@@ -98,6 +82,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         }
                         dist = Math.sqrt(distSq);
                     }
+                    var flag2: Bool;
                     if (dist < this.infectionRange && !mob.elite && mob.canBeElite()) {
                         if (mob._infos == null) {
                             mob._infos = Data.mob.byId.get(mob.type);
@@ -145,8 +130,7 @@ class MobBecomesElite extends pr.InfectionRule {
             }
             elite.lockAiS(2.0);
             if (this.currentMobTransformed.cd.has("accountedInMobCount")) {
-                var eliteCd: tool.Cooldown;
-                eliteCd = elite.cd;
+                var eliteCd: tool.Cooldown = elite.cd;
                 var value: Float;
                 eliteCd.setF("accountedInMobCount", 99999.0 * elite.cd.baseFps, false);
             }

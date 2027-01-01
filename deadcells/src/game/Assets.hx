@@ -338,8 +338,7 @@ class Assets {
         if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
             var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
             while (loadedAtlas.hasNext()) {
-                var loadedAtlas2: SpriteLib;
-                loadedAtlas2 = loadedAtlas.next();
+                var loadedAtlas2: SpriteLib = loadedAtlas.next();
                 if (loadedAtlas2 != null) {
                     loadedAtlas2.preventAutoDispose();
                 }
@@ -661,13 +660,10 @@ class Assets {
         var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
         var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
         for (anim in Reflect.fields(dat)) {
-            var adat: Dynamic;
-            adat = Reflect.field(dat, anim);
-            var tmap: haxe.ds.StringMap<Array<Int>>;
-            tmap = new haxe.ds.StringMap<Array<Int>>();
+            var adat: Dynamic = Reflect.field(dat, anim);
+            var tmap: haxe.ds.StringMap<Array<Int>> = new haxe.ds.StringMap<Array<Int>>();
             for (track in Reflect.fields(adat)) {
-                var pdat: Array<Int>;
-                pdat = Reflect.field(adat, track);
+                var pdat: Array<Int> = Reflect.field(adat, track);
                 tmap.set(track, new tool.AnimationTrack.AnimationTrack(pdat));
             }
             animTracks.set(anim, tmap);
@@ -754,7 +750,6 @@ class Assets {
         var name2: String;
         var gc3: GamePad;
         var gc4: GamePad;
-        var isNX2: Bool;
         var autoDetect: Bool = true;
         if (Main.ME.options.overrideControlIconsController != 0) {
             autoDetect = false;
@@ -766,8 +761,7 @@ class Assets {
         if (autoDetect) {
             var controller2: tool.Controller = Boot.ME.controller;
             if (controller2.gc != null && controller2.gc.device != null) {
-                var gc2: GamePad;
-                gc2 = controller2.gc;
+                var gc2: GamePad = controller2.gc;
                 if (gc2.device == null) {
                     name2 = null;
                 } else {
@@ -790,6 +784,7 @@ class Assets {
                 isPS5 = false;
             }
             var controller4: tool.Controller = Boot.ME.controller;
+            var isNX2: Bool;
             if (controller4.gc != null && controller4.gc.device != null) {
                 gc4 = controller4.gc;
                 if (gc4.device == null) {
@@ -1617,8 +1612,7 @@ class Assets {
             return false;
         }
         for (window in modeInfo) {
-            var anim: AnimManager;
-            anim = spr.get_anim();
+            var anim: AnimManager = spr.get_anim();
             var animCursor: Int;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
@@ -1631,8 +1625,7 @@ class Assets {
             }
             var flag: Bool;
             if (animCursor >= window.start) {
-                var anim2: AnimManager;
-                anim2 = spr.get_anim();
+                var anim2: AnimManager = spr.get_anim();
                 var animCursor2: Int;
                 if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
                     if (!anim2.destroyed && anim2.stack.length > 0) {
@@ -1716,8 +1709,7 @@ class AssetsLibManager {
         var k2: String;
         while (k.hasNext()) {
             k2 = k.next();
-            var o: { var lib: SpriteLib; var used: Bool; };
-            o = this.cache.get(k2);
+            var o: { var lib: SpriteLib; var used: Bool; } = this.cache.get(k2);
             if (!o.used) {
                 o.lib.destroy();
                 this.cache.remove(k2);
@@ -1729,8 +1721,7 @@ class AssetsLibManager {
         k = this.levelCache.keys();
         while (k.hasNext()) {
             k2 = k.next();
-            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
-            o = this.levelCache.get(k2);
+            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(k2);
             if (!o.used) {
                 o.slib.destroy();
                 o.norm.dispose();

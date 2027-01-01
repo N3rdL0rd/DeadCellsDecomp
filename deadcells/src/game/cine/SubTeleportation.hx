@@ -14,12 +14,9 @@ class SubTeleportation extends GameCinematic {
         } else {
             var noColl: Bool;
             if (teleporter.cx < t.cx) {
-                var levelMap: LevelMap;
-                levelMap = hero._level.map;
-                var rightTCx: Int;
-                rightTCx = t.cx + 1;
-                var tCy: Int;
-                tCy = t.cy;
+                var levelMap: LevelMap = hero._level.map;
+                var rightTCx: Int = t.cx + 1;
+                var tCy: Int = t.cy;
                 noColl = !(levelMap.hasColl(rightTCx, tCy));
             } else {
                 noColl = false;
@@ -27,12 +24,9 @@ class SubTeleportation extends GameCinematic {
             if (noColl) {
                 xOff = 1;
             } else {
-                var levelMap: LevelMap;
-                levelMap = hero._level.map;
-                var leftTCx: Int;
-                leftTCx = t.cx - 1;
-                var tCy2: Int;
-                tCy2 = t.cy;
+                var levelMap: LevelMap = hero._level.map;
+                var leftTCx: Int = t.cx - 1;
+                var tCy2: Int = t.cy;
                 xOff = (!(levelMap.hasColl(leftTCx, tCy2)) ? -1 : 0);
             }
         }

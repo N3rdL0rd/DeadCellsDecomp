@@ -445,8 +445,7 @@ class Skill extends Process {
             i++;
             var sfx = sfxs[index];
             if (sfx != null && sfx.file != null && sfx.file != "") {
-                var skillSound: SkillSound;
-                skillSound = new SkillSound(sfx.file, this, sfx.triggerParams.delay, sfx.triggerParams.customId, sfx.trigger, sfx.triggerParams.minMaxRatio);
+                var skillSound: SkillSound = new SkillSound(sfx.file, this, sfx.triggerParams.delay, sfx.triggerParams.customId, sfx.trigger, sfx.triggerParams.minMaxRatio);
                 skillSound.setPlayParams(sfx.sfxParams.fadeInOutDur, sfx.sfxParams.pitch, sfx.sfxParams.volume, sfx.sfxParams.spatialized);
                 skillSound.setLoopParams(sfx.sfxParams.holdWhileTrigger, sfx.sfxParams.loopWhileHeld);
                 this.sounds.push(skillSound);
@@ -465,8 +464,7 @@ class Skill extends Process {
             if (area == null) {
                 continue;
             }
-            var skillArea: tool.skill.SkillArea;
-            skillArea = new tool.skill.SkillArea(this, area.triggerParams.delay, area.triggerParams.customId, area.triggerParams.noDamage, area.triggerParams.noAttack, area.triggerParams.noTrigger, cast(area.triggerParams.noAutoHit, Bool), area.shape, area.direction, area.size, area.offsetCase);
+            var skillArea: tool.skill.SkillArea = new tool.skill.SkillArea(this, area.triggerParams.delay, area.triggerParams.customId, area.triggerParams.noDamage, area.triggerParams.noAttack, area.triggerParams.noTrigger, cast(area.triggerParams.noAutoHit, Bool), area.shape, area.direction, area.size, area.offsetCase);
             this.areas.push(skillArea);
         }
     }
@@ -542,10 +540,8 @@ class Skill extends Process {
         var skillData: tool.atk.AttackData = this.createAttackData();
         var isSuccess: Bool = false;
         for (target in targets) {
-            var n: Int;
-            n = -1;
-            var n2: Int;
-            n2 = -1;
+            var n: Int = -1;
+            var n2: Int = -1;
             for (hitEntity in this.hitEntities) {
                 n2++;
                 if (hitEntity == target) {
@@ -588,8 +584,7 @@ class Skill extends Process {
             i += 1;
             var fx = fxs[index];
             if (fx != null && fx.id != null && fx.id != "") {
-                var skillFx: tool.skill.MobSkillFx;
-                skillFx = new tool.skill.MobSkillFx(fx.id, this, fx.triggerParams.startFrame, fx.triggerParams.customId, fx.trigger, fx.triggerParams.minMaxRatio);
+                var skillFx: tool.skill.MobSkillFx = new tool.skill.MobSkillFx(fx.id, this, fx.triggerParams.startFrame, fx.triggerParams.customId, fx.trigger, fx.triggerParams.minMaxRatio);
                 skillFx.setPlayParameters(fx.playParams.speed, fx.playParams.loopDur, fx.playParams.loopWhileTrigger);
                 skillFx.setVisual(fx.allocMode, fx.color.innerColor, fx.color.outerColor, fx.color.alpha);
                 skillFx.setTransform(fx.transform.offset, fx.transform.scale);
@@ -610,8 +605,7 @@ class Skill extends Process {
             if (commonEffect == null) {
                 continue;
             }
-            var skillCommonEffect: tool.skill.SkillCommonEffect;
-            skillCommonEffect = new tool.skill.SkillCommonEffect(this, commonEffect.triggerParams.delay, commonEffect.triggerParams.customId, commonEffect.trigger, commonEffect.triggerParams.minMaxRatio);
+            var skillCommonEffect: tool.skill.SkillCommonEffect = new tool.skill.SkillCommonEffect(this, commonEffect.triggerParams.delay, commonEffect.triggerParams.customId, commonEffect.trigger, commonEffect.triggerParams.minMaxRatio);
             skillCommonEffect.setTarget(commonEffect.target);
             if (commonEffect.effects.bump != null) {
                 skillCommonEffect.initBump(commonEffect.effects.bump);

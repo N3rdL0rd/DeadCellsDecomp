@@ -208,17 +208,13 @@ class Javelin extends en.Bullet {
             if (this.getProgress() >= 0.95) {
                 this.disableFakePhysics();
             } else {
-                var a: Float;
-                a = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
-                var r: Float;
-                r = this.getProgress();
-                var sf: Float;
-                sf = 1.0;
+                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var r: Float = this.getProgress();
+                var sf: Float = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {
                     sf *= 0.55 + 0.45 * Math.sin(3.141592653589793 * (0.5 + 0.5 * r));
                 }
-                var tdt: Float;
-                tdt = (this.affects[24].length > 0 ? 0.05 : 1.0);
+                var tdt: Float = (this.affects[24].length > 0 ? 0.05 : 1.0);
                 this.dx = Math.cos(a) * this.baseSpd * sf * tdt;
                 this.dy = (Math.sin(a) * this.baseSpd * sf - this.curvePow * 0.6) * tdt;
                 this.curvePow *= Math.pow((r <= 0.7 ? 0.92 : 0.82), tdt);

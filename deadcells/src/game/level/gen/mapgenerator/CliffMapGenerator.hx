@@ -21,16 +21,13 @@ class CliffMapGenerator extends MapGenerator {
             for (vtpl in validTemplates) {
                 var xMin: Int;
                 xMin = this.xMin;
-                var vtplCx: Int;
-                vtplCx = vtpl.cx;
+                var vtplCx: Int = vtpl.cx;
                 var vxMin: Int = (xMin < vtplCx ? xMin : vtplCx);
                 var xMax: Int;
                 xMax = this.xMax;
-                var n: Int;
-                n = vtpl.cx + vtpl.tpl.wid;
+                var n: Int = vtpl.cx + vtpl.tpl.wid;
                 var vxMax: Int = (n < xMax ? xMax : n);
-                var width: Int;
-                width = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
+                var width: Int = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
                 if (context.childRoom.parentLinkConstraint == LinkConstraint.LeftOnly) {
                     vtpl.score += width * 10;
                 } else {

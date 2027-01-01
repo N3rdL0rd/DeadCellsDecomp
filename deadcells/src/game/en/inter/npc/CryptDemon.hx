@@ -268,10 +268,8 @@ class CryptDemon extends en.inter.Npc {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (h.cx + h.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
+                var dx: Float = this.cx + this.xr - (h.cx + h.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -284,10 +282,8 @@ class CryptDemon extends en.inter.Npc {
             var hasColl: Bool;
             if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var hCx: Int;
-                hCx = h.cx;
-                var hCy: Int;
-                hCy = h.cy;
+                var hCx: Int = h.cx;
+                var hCy: Int = h.cy;
                 hasColl = levelMap.hasColl(hCx, hCy);
             } else {
                 hasColl = false;
@@ -297,21 +293,14 @@ class CryptDemon extends en.inter.Npc {
             } else {
                 var cx: Int;
                 cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int;
-                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var hCx: Int;
-                hCx = Std.int((h.cx + h.xr) * 24.0 / 24.0);
-                var hCenterCy: Int;
-                hCenterCy = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var hCx: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var hCenterCy: Int = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (n != null) {
-                    var n6: Int;
-                    n6 = cx;
-                    var n7: Int;
-                    n7 = centerCy;
-                    var n8: Int;
-                    n8 = hCx;
-                    var n9: Int;
-                    n9 = hCenterCy;
+                    var n6: Int = cx;
+                    var n7: Int = centerCy;
+                    var n8: Int = hCx;
+                    var n9: Int = hCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag3: Bool;
@@ -345,16 +334,13 @@ class CryptDemon extends en.inter.Npc {
                     var flag4: Bool;
                     if (!flag3) {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var n10: Int;
-                        n10 = cast(n, Int);
-                        var cellIdx: Int;
-                        cellIdx = cx + centerCy * levelMap4.wid;
+                        var n10: Int = cast(n, Int);
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
                             flag4 = false;
                         } else {
-                            var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
+                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                            flag4 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                         }
                     } else {
                         flag4 = true;
@@ -394,16 +380,13 @@ class CryptDemon extends en.inter.Npc {
                         var flag7: Bool;
                         if (!flag6) {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var n12: Int;
-                            n12 = cast(n, Int);
-                            var cellIdx: Int;
-                            cellIdx = hCx + hCenterCy * levelMap7.wid;
+                            var n12: Int = cast(n, Int);
+                            var cellIdx: Int = hCx + hCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag7 = false;
                             } else {
-                                var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
+                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                flag7 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                             }
                         } else {
                             flag7 = true;
@@ -415,16 +398,11 @@ class CryptDemon extends en.inter.Npc {
                     if (flag5) {
                         flag = false;
                     } else {
-                        var diff: Int;
-                        diff = hCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = hCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag8: Bool;
-                        flag8 = absDiff > absDiff2;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag8: Bool = absDiff > absDiff2;
                         if (flag8) {
                             n6 = centerCy;
                             n7 = cx;
@@ -432,30 +410,22 @@ class CryptDemon extends en.inter.Npc {
                             n9 = hCx;
                         }
                         if (n8 < n6) {
-                            var n18: Int;
-                            n18 = n6;
+                            var n18: Int = n6;
                             n6 = n8;
                             n8 = n18;
-                            var n19: Int;
-                            n19 = n7;
+                            var n19: Int = n7;
                             n7 = n9;
                             n9 = n19;
                         }
-                        var diff3: Int;
-                        diff3 = n8 - n6;
-                        var diff4: Int;
-                        diff4 = n9 - n7;
+                        var diff3: Int = n8 - n6;
+                        var diff4: Int = n9 - n7;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n24: Int;
-                        n24 = Math.floor(diff3 / 2.0);
-                        var n25: Int;
-                        n25 = n7;
-                        var n26: Int;
-                        n26 = (n7 < n9 ? 1 : -1);
-                        var flag9: Bool;
-                        flag9 = true;
+                        var n24: Int = Math.floor(diff3 / 2.0);
+                        var n25: Int = n7;
+                        var n26: Int = (n7 < n9 ? 1 : -1);
+                        var flag9: Bool = true;
                         if (flag8) {
                             for (i in n6...(n8 + 1)) {
                                 var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
@@ -491,16 +461,13 @@ class CryptDemon extends en.inter.Npc {
                                 var flag11: Bool;
                                 if (!flag10) {
                                     var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                    var n27: Int;
-                                    n27 = cast(n, Int);
-                                    var cellIdx: Int;
-                                    cellIdx = n25 + i * levelMap10.wid;
+                                    var n27: Int = cast(n, Int);
+                                    var cellIdx: Int = n25 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag11 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag11 = true; } else { flag11 = false; }
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                        flag11 = fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0;
                                     }
                                 } else {
                                     flag11 = true;
@@ -509,8 +476,7 @@ class CryptDemon extends en.inter.Npc {
                                     flag9 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n24 - absDiff4;
+                                var diff: Int = n24 - absDiff4;
                                 n24 = diff;
                                 if (diff < 0) {
                                     n25 += n26;
@@ -552,16 +518,13 @@ class CryptDemon extends en.inter.Npc {
                                 var flag13: Bool;
                                 if (!flag12) {
                                     var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                    var n30: Int;
-                                    n30 = cast(n, Int);
-                                    var cellIdx: Int;
-                                    cellIdx = i2 + n25 * levelMap13.wid;
+                                    var n30: Int = cast(n, Int);
+                                    var cellIdx: Int = i2 + n25 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag13 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag13 = true; } else { flag13 = false; }
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                        flag13 = fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0;
                                     }
                                 } else {
                                     flag13 = true;
@@ -570,8 +533,7 @@ class CryptDemon extends en.inter.Npc {
                                     flag9 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n24 - absDiff4;
+                                var diff: Int = n24 - absDiff4;
                                 n24 = diff;
                                 if (diff < 0) {
                                     n25 += n26;
@@ -582,28 +544,19 @@ class CryptDemon extends en.inter.Npc {
                         flag = flag9;
                     }
                 } else {
-                    var n33: Int;
-                    n33 = cx;
-                    var n34: Int;
-                    n34 = centerCy;
-                    var n35: Int;
-                    n35 = hCx;
-                    var n36: Int;
-                    n36 = hCenterCy;
+                    var n33: Int = cx;
+                    var n34: Int = centerCy;
+                    var n35: Int = hCx;
+                    var n36: Int = hCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(hCx, hCenterCy))) {
                         flag = false;
                     } else {
-                        var diff: Int;
-                        diff = hCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = hCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag14: Bool;
-                        flag14 = absDiff > absDiff2;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag14: Bool = absDiff > absDiff2;
                         if (flag14) {
                             n33 = centerCy;
                             n34 = cx;
@@ -611,38 +564,29 @@ class CryptDemon extends en.inter.Npc {
                             n36 = hCx;
                         }
                         if (n35 < n33) {
-                            var n41: Int;
-                            n41 = n33;
+                            var n41: Int = n33;
                             n33 = n35;
                             n35 = n41;
-                            var n42: Int;
-                            n42 = n34;
+                            var n42: Int = n34;
                             n34 = n36;
                             n36 = n42;
                         }
-                        var diff3: Int;
-                        diff3 = n35 - n33;
-                        var diff4: Int;
-                        diff4 = n36 - n34;
+                        var diff3: Int = n35 - n33;
+                        var diff4: Int = n36 - n34;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n47: Int;
-                        n47 = Math.floor(diff3 / 2.0);
-                        var n48: Int;
-                        n48 = n34;
-                        var n49: Int;
-                        n49 = (n34 < n36 ? 1 : -1);
-                        var flag15: Bool;
-                        flag15 = true;
+                        var n47: Int = Math.floor(diff3 / 2.0);
+                        var n48: Int = n34;
+                        var n49: Int = (n34 < n36 ? 1 : -1);
+                        var flag15: Bool = true;
                         if (flag14) {
                             for (i3 in n33...(n35 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay(n48, i3)) {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n47 - absDiff4;
+                                var diff: Int = n47 - absDiff4;
                                 n47 = diff;
                                 if (diff < 0) {
                                     n48 += n49;
@@ -655,8 +599,7 @@ class CryptDemon extends en.inter.Npc {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n47 - absDiff4;
+                                var diff: Int = n47 - absDiff4;
                                 n47 = diff;
                                 if (diff < 0) {
                                     n48 += n49;
@@ -677,10 +620,8 @@ class CryptDemon extends en.inter.Npc {
                 var levelMap14: LevelMap = (h._level == null ? null : h._level.map);
                 if (levelMap14 != null) {
                     var levelMap15: LevelMap = (h._level == null ? null : h._level.map);
-                    var hCx2: Int;
-                    hCx2 = h.cx;
-                    var belowHCy: Int;
-                    belowHCy = h.cy + 1;
+                    var hCx2: Int = h.cx;
+                    var belowHCy: Int = h.cy + 1;
                     var levelMap16: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -717,8 +658,7 @@ class CryptDemon extends en.inter.Npc {
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var tooFar: Bool;
             if (dir != this.dir) {
-                var dx: Float;
-                dx = this._level.game.hero.cx - this.cx;
+                var dx: Float = this._level.game.hero.cx - this.cx;
                 tooFar = (dx < 0.0 ? -dx : dx) >= 2.0;
             } else {
                 tooFar = false;

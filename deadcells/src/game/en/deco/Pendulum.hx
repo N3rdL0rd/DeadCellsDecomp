@@ -88,8 +88,7 @@ class Pendulum extends en.Deco {
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {
-                var c: HSpriteBE;
-                c = this.chains[i];
+                var c: HSpriteBE = this.chains[i];
                 if (c == null) {
                     var slib: SpriteLib;
                     slib = this._level.slib;
@@ -144,10 +143,8 @@ class Pendulum extends en.Deco {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (distSq < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
@@ -183,10 +180,8 @@ class Pendulum extends en.Deco {
         var chainsLength: Int = this.chains.length;
         var c: HSpriteBE;
         for (i in 0...chainsLength) {
-            var n: Float;
-            n = (i - this.chains.length * 0.5) / this.chains.length;
-            var n1_2: Float;
-            n1_2 = Math.abs(n);
+            var n: Float = (i - this.chains.length * 0.5) / this.chains.length;
+            var n1_2: Float = Math.abs(n);
             n = (n1_2 * 2.0 - 1.0) * -1.0;
             if (i == 0 || i == this.chains.length - 1) {
                 n = 0.0;
@@ -200,8 +195,7 @@ class Pendulum extends en.Deco {
         var chainsLength2: Int = this.chains.length;
         for (i in 0...chainsLength2) {
             c = this.chains[i];
-            var n: HSpriteBE;
-            n = this.chains[i + 1];
+            var n: HSpriteBE = this.chains[i + 1];
             if (n == null) {
                 continue;
             }

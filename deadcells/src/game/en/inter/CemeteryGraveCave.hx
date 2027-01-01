@@ -132,10 +132,8 @@ class CemeteryGraveCave extends en.Interactive {
                 } else {
                     levelMap = item._level.map;
                 }
-                var cx2: Int;
-                cx2 = item.cx;
-                var cy2: Int;
-                cy2 = item.cy;
+                var cx2: Int = item.cx;
+                var cy2: Int = item.cy;
                 var cellToRoom: Int;
                 if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
                     cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid];
@@ -154,10 +152,8 @@ class CemeteryGraveCave extends en.Interactive {
                 } else {
                     levelMap2 = checkedSelf._level.map;
                 }
-                var cx3: Int;
-                cx3 = checkedSelf.cx;
-                var cy3: Int;
-                cy3 = checkedSelf.cy;
+                var cx3: Int = checkedSelf.cx;
+                var cy3: Int = checkedSelf.cy;
                 var cellToRoom2: Int;
                 if (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
                     cellToRoom2 = levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid];
@@ -183,18 +179,12 @@ class CemeteryGraveCave extends en.Interactive {
     }
 
     public function consumeKey(): Void {
-        var flag: Bool;
         this._level.game.hero.inventory.removeOne("CavernKey");
         this._level.game.user.story.counters.set("cavernDoorOpened", 1);
         var me: HUD = HUD.ME;
         me.keyStock.removeChildren();
         for (item in me.game.hero.inventory.items) {
-            if (!item.hasTag("Key")) {
-                flag = item.getKindId() == "QuarterUp";
-            } else {
-                flag = true;
-            }
-            if (flag) {
+            if (item.hasTag("Key") || item.getKindId() == "QuarterUp") {
                 Icon.createItemIcon(item.getKindId(), me.keyStock);
             }
         }

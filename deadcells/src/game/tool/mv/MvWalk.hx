@@ -66,8 +66,7 @@ class MvWalk extends tool.AutoMove {
         if (this.parent.get_pf() != null) {
             var dy: Float = this.parent.get_pf().walkY - cy;
             if (!(2.0 < (dy < 0.0 ? -dy : dy)) && cx >= this.parent.get_pf().left) {
-                var pf: Platform;
-                pf = this.parent.get_pf();
+                var pf: Platform = this.parent.get_pf();
                 flag = cx > pf.left + pf.wid - 1;
             } else {
                 flag = true;
@@ -94,10 +93,8 @@ class MvWalk extends tool.AutoMove {
                 var levelMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                    var cx2: Int;
-                    cx2 = parent3.cx;
-                    var belowParentCy: Int;
-                    belowParentCy = parent3.cy + 1;
+                    var cx2: Int = parent3.cx;
+                    var belowParentCy: Int = parent3.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -136,17 +133,14 @@ class MvWalk extends tool.AutoMove {
         } else {
             var flag3: Bool;
             if (dcx > 0.0) {
-                var value: Float;
-                value = this.parent.cx + dcx;
-                var pf: Platform;
-                pf = this.parent.get_pf();
+                var value: Float = this.parent.cx + dcx;
+                var pf: Platform = this.parent.get_pf();
                 flag3 = value > pf.left + pf.wid - 1;
             } else {
                 flag3 = false;
             }
             if (flag3) {
-                var pf2: Platform;
-                pf2 = this.parent.get_pf();
+                var pf2: Platform = this.parent.get_pf();
                 dcx = pf2.left + pf2.wid - 1 - this.parent.cx - 0.5;
             }
             if (dcx < 0.0 && this.parent.cx + dcx < this.parent.get_pf().left) {
@@ -236,10 +230,8 @@ class MvWalk extends tool.AutoMove {
                     } else {
                         levelMap2 = parent5._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = parent5.cx;
-                    var belowParentCy: Int;
-                    belowParentCy = parent5.cy + 1;
+                    var cx2: Int = parent5.cx;
+                    var belowParentCy: Int = parent5.cy + 1;
                     if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent5.yr >= (parent5._level == null ? null : parent5._level.map).getGroundYr(parent5.cx, parent5.cy, parent5.xr, parent5.yr) && parent5.dy == 0.0) {
                         flag2 = true;
                     } else {
@@ -250,10 +242,8 @@ class MvWalk extends tool.AutoMove {
                             } else {
                                 levelMap3 = parent5._level.map;
                             }
-                            var cx3: Int;
-                            cx3 = parent5.cx;
-                            var cy2: Int;
-                            cy2 = parent5.cy;
+                            var cx3: Int = parent5.cx;
+                            var cy2: Int = parent5.cy;
                             flag2 = cx3 >= 0 && cx3 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei && levelMap3.collisions[cx3 + cy2 * levelMap3.wid] & 512 != 0;
                         } else {
                             flag2 = false;
@@ -331,10 +321,8 @@ class MvWalk extends tool.AutoMove {
             if (hasColl2) {
                 return x - this.parent.cx;
             }
-            var levelMap3: LevelMap;
-            levelMap3 = this.parent._level.map;
-            var belowParentCy2: Int;
-            belowParentCy2 = this.parent.cy + 1;
+            var levelMap3: LevelMap = this.parent._level.map;
+            var belowParentCy2: Int = this.parent.cy + 1;
             if (levelMap3.hasColl(x, belowParentCy2)) {
                 best = x - this.parent.cx;
             }
@@ -439,10 +427,8 @@ class MvWalk extends tool.AutoMove {
             var levelMap: LevelMap = (parent._level == null ? null : parent._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (parent._level == null ? null : parent._level.map);
-                var cx2: Int;
-                cx2 = parent.cx;
-                var belowParentCy: Int;
-                belowParentCy = parent.cy + 1;
+                var cx2: Int = parent.cx;
+                var belowParentCy: Int = parent.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;

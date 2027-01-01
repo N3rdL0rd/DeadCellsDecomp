@@ -53,16 +53,14 @@ class LevelGen {
         var alts: Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }> = ([] : Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }>);
         var roomErrors: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
         for (i in 0...LevelGen.GENMAP_TRY) {
-            var m: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; };
-            m = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
+            var m: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
             if (m.valid) {
                 alts.push(m);
             } else {
                 for (map in m.maps) {
                     var stack: Array<RoomNode> = [map.root];
                     while (stack.length > 0) {
-                        var room: RoomNode;
-                        room = stack.shift();
+                        var room: RoomNode = stack.shift();
                         if (room.errors > 0) {
                             if (!roomErrors.exists(room.uid)) {
                                 roomErrors.set(room.uid, 0);
@@ -179,15 +177,11 @@ class LevelGen {
         res.score = 0;
         for (r in res.maps) {
             res.valid = res.valid && r.valid;
-            var resScore: Int;
-            resScore = res.score;
-            var rScore: Int;
-            rScore = r.score;
+            var resScore: Int = res.score;
+            var rScore: Int = r.score;
             res.score = resScore + rScore;
-            var resTplRepeat: Int;
-            resTplRepeat = res.tplRepeat;
-            var rTplRepeat: Int;
-            rTplRepeat = r.tplRepeat;
+            var resTplRepeat: Int = res.tplRepeat;
+            var rTplRepeat: Int = r.tplRepeat;
             res.tplRepeat = resTplRepeat + rTplRepeat;
         }
         return res;
@@ -222,8 +216,7 @@ class LevelGen {
                 throw 'assert on seed $seed : map of Room#${rn.uid} not found';
             };
             for (i in 0...genDat.maps.length) {
-                var mapn: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
-                mapn = genDat.maps[i];
+                var mapn: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; } = genDat.maps[i];
                 var mapd: LevelMap = maps[i];
                 for (rn in mapn.placed) {
                     var rd: Room = mapd.rooms[rn.id];

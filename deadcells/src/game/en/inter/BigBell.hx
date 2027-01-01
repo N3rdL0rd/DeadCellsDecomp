@@ -89,8 +89,7 @@ class BigBell extends en.Interactive {
             for (e2 in bells) {
                 e = e2;
                 if (!e.bellActive) {
-                    var eBellId: Int;
-                    eBellId = e.bellId;
+                    var eBellId: Int = e.bellId;
                     var nextBellId2: Int = (nextBellId < eBellId ? nextBellId : eBellId);
                     nextBellId = nextBellId2;
                 }

@@ -197,16 +197,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function getSquareRandom(distMin: Float): tool.CPoint {
         var ar: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         for (c in this.availableSquares) {
-            var cellX: Float;
-            cellX = this.cx + this.xr;
-            var centerY: Float;
-            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-            var value3: Float;
-            value3 = c.cx + 0.5;
-            var value4: Float;
-            value4 = c.cy + 0.5;
-            var dist: Float;
-            dist = Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4));
+            var cellX: Float = this.cx + this.xr;
+            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var value3: Float = c.cx + 0.5;
+            var value4: Float = c.cy + 0.5;
+            var dist: Float = Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4));
             if (dist >= distMin) {
                 ar.push(c);
             }
@@ -609,17 +604,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onAffectChange(x, isActive);
         if (x == 24) {
             for (m in this.arMandible) {
-                var anim: AnimManager;
-                anim = m.get_anim();
+                var anim: AnimManager = m.get_anim();
                 var rseed: Rand;
                 rseed = this.rseed;
                 var seed: Float;
                 seed = rseed.seed;
-                var seed3: Float;
-                seed3 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed3;
-                var value: Float;
-                value = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
+                var value: Float = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = (0.2 + value * 0.8) * (isActive ? 0.05 : 1.0);
                 }
@@ -634,17 +626,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectS(x, sec, val, ignoreResist);
         if (x == 133) {
             for (m in this.arMandible) {
-                var anim: AnimManager;
-                anim = m.get_anim();
+                var anim: AnimManager = m.get_anim();
                 var rseed: Rand;
                 rseed = this.rseed;
                 var seed: Float;
                 seed = rseed.seed;
-                var seed3: Float;
-                seed3 = (rseed.seed * 16807.0) % 2147483647.0;
+                var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed3;
-                var speed: Float;
-                speed = (0.2 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.8) * super.get_slowFactor();
+                var speed: Float = (0.2 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.8) * super.get_slowFactor();
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = speed;
                 }
@@ -849,8 +838,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var shockArea: tool.Area = this.shockArea;
             var flag: Bool;
             if (e2.life > 0 && !e2.destroyed) {
@@ -860,8 +848,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (shockArea.relativeTo == null) {
                             value = shockArea.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = shockArea.relativeTo;
+                            var relativeTo2: Entity = shockArea.relativeTo;
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag2: Bool;
@@ -870,8 +857,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (shockArea.relativeTo == null) {
                                 value2 = shockArea.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = shockArea.relativeTo;
+                                var relativeTo3: Entity = shockArea.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
                             flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -885,12 +871,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value3 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = shockArea.relativeTo;
+                                    var relativeTo4: Entity = shockArea.relativeTo;
                                     value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = shockArea.relativeTo;
+                                    var relativeTo5: Entity = shockArea.relativeTo;
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -904,12 +888,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value4 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = shockArea.relativeTo;
+                                    var relativeTo6: Entity = shockArea.relativeTo;
                                     value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = shockArea.relativeTo;
+                                    var relativeTo7: Entity = shockArea.relativeTo;
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -922,8 +904,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (shockArea.relativeTo == null) {
                             value5 = shockArea.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = shockArea.relativeTo;
+                            var relativeTo8: Entity = shockArea.relativeTo;
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag4: Bool;
@@ -932,8 +913,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (shockArea.relativeTo == null) {
                                 value6 = shockArea.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = shockArea.relativeTo;
+                                var relativeTo9: Entity = shockArea.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
                             flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + shockArea.widPx * 0.5;
@@ -947,12 +927,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value7 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = shockArea.relativeTo;
+                                    var relativeTo10: Entity = shockArea.relativeTo;
                                     value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = shockArea.relativeTo;
+                                    var relativeTo11: Entity = shockArea.relativeTo;
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -966,12 +944,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value8 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = shockArea.relativeTo;
+                                    var relativeTo12: Entity = shockArea.relativeTo;
                                     value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = shockArea.relativeTo;
+                                    var relativeTo13: Entity = shockArea.relativeTo;
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -986,8 +962,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (shockArea.relativeTo == null) {
                             value9 = shockArea.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = shockArea.relativeTo;
+                            var relativeTo14: Entity = shockArea.relativeTo;
                             value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var value10: Float;
@@ -995,27 +970,22 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             value10 = shockArea.y;
                         } else {
                             if (shockArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = shockArea.relativeTo;
+                                var relativeTo15: Entity = shockArea.relativeTo;
                                 value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = shockArea.relativeTo;
+                                var relativeTo16: Entity = shockArea.relativeTo;
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + shockArea.y;
                             }
                         }
-                        var eX: Float;
-                        eX = (e2.cx + e2.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        var eX: Float = (e2.cx + e2.xr) * 24.0;
+                        var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                         flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (shockArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (shockArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value13: Float;
                         if (shockArea.relativeTo == null) {
                             value13 = shockArea.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = shockArea.relativeTo;
+                            var relativeTo17: Entity = shockArea.relativeTo;
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag6: Bool;
@@ -1024,8 +994,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (shockArea.relativeTo == null) {
                                 value14 = shockArea.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = shockArea.relativeTo;
+                                var relativeTo18: Entity = shockArea.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
                             flag6 = (e2.cx + e2.xr) * 24.0 < value14 + shockArea.widPx * 0.5 + e2.radius * 0.75;
@@ -1039,12 +1008,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value15 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = shockArea.relativeTo;
+                                    var relativeTo19: Entity = shockArea.relativeTo;
                                     value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = shockArea.relativeTo;
+                                    var relativeTo20: Entity = shockArea.relativeTo;
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -1058,12 +1025,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 value16 = shockArea.y;
                             } else {
                                 if (shockArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = shockArea.relativeTo;
+                                    var relativeTo21: Entity = shockArea.relativeTo;
                                     value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - shockArea.relativeTo.hei * 0.5 + shockArea.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = shockArea.relativeTo;
+                                    var relativeTo22: Entity = shockArea.relativeTo;
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + shockArea.y;
                                 }
                             }
@@ -1101,8 +1066,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (i in 0...num) {
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-            var value: Float;
-            value = Math.PI * 2.0 / num * i;
+            var value: Float = Math.PI * 2.0 / num * i;
             (new en.bu.BeholderSpike(this, atk, value + ((hasOffset ? Math.PI * 2.0 / num / 2.0 : 0.0)))).init();
         }
         if (this.curNumShootSpikes == 0) {
@@ -1212,31 +1176,22 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!super.get_mvFly().hasTarget() && !this.cd.has("moveAI")) {
             var cPoints: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
             for (availableSquare in this.availableSquares) {
-                var cellX: Float;
-                cellX = this.cx + this.xr;
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var value3: Float;
-                value3 = availableSquare.cx + 0.5;
-                var value4: Float;
-                value4 = availableSquare.cy + 0.5;
+                var cellX: Float = this.cx + this.xr;
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var value3: Float = availableSquare.cx + 0.5;
+                var value4: Float = availableSquare.cy + 0.5;
                 if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) >= 5.0) {
                     cPoints.push(availableSquare);
                 }
             }
             var destMove: tool.CPoint;
             if (cPoints.length == 0) {
-                var cPoints2: Array<tool.CPoint>;
-                cPoints2 = ([] : Array<tool.CPoint>);
+                var cPoints2: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                 for (availableSquare2 in this.availableSquares) {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var value7: Float;
-                    value7 = availableSquare2.cx + 0.5;
-                    var value8: Float;
-                    value8 = availableSquare2.cy + 0.5;
+                    var cellX: Float = this.cx + this.xr;
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var value7: Float = availableSquare2.cx + 0.5;
+                    var value8: Float = availableSquare2.cy + 0.5;
                     if (Math.sqrt((cellX - value7) * (cellX - value7) + (centerY - value8) * (centerY - value8)) >= 2.5) {
                         cPoints2.push(availableSquare2);
                     }
@@ -1289,36 +1244,25 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else if (this.megaShootSpikesAtk != null && this.megaShootSpikesAtk.isReady() && this.lastSkillUsed != this.megaShootSpikesAtk && (this.bossLevel >= 5 || this.nextIsMegaShoot)) {
                 this.prepareMegaShoot();
             } else if (this.shootSpikesAtk != null && this.shootSpikesAtk.isReady() && this.lastSkillUsed != this.shootSpikesAtk) {
-                var cPoints3: Array<tool.CPoint>;
-                cPoints3 = ([] : Array<tool.CPoint>);
+                var cPoints3: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                 for (availableSquare3 in this.availableSquares) {
                     var gameHero: en.Hero = this._level.game.hero;
-                    var gameHeroCellX: Float;
-                    gameHeroCellX = gameHero.cx + gameHero.xr;
-                    var gameHeroCenterY: Float;
-                    gameHeroCenterY = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
-                    var value12: Float;
-                    value12 = availableSquare3.cx + 0.5;
-                    var value13: Float;
-                    value13 = availableSquare3.cy + 0.5;
+                    var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
+                    var gameHeroCenterY: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                    var value12: Float = availableSquare3.cx + 0.5;
+                    var value13: Float = availableSquare3.cy + 0.5;
                     if (Math.sqrt((gameHeroCellX - value12) * (gameHeroCellX - value12) + (gameHeroCenterY - value13) * (gameHeroCenterY - value13)) > 10.0) {
                         cPoints3.push(availableSquare3);
                     }
                 }
-                var spotDest: tool.CPoint;
-                spotDest = this.rseed.arrayPick(cast cPoints3);
-                var destX: Float;
-                destX = (spotDest.cx + 0.5) * 24.0;
-                var destY: Float;
-                destY = (spotDest.cy + 0.5) * 24.0;
-                var ang: Float;
-                ang = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
+                var spotDest: tool.CPoint = this.rseed.arrayPick(cast cPoints3);
+                var destX: Float = (spotDest.cx + 0.5) * 24.0;
+                var destY: Float = (spotDest.cy + 0.5) * 24.0;
+                var ang: Float = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
                 var eye: HSprite;
                 eye = this.eye;
-                var x: Float;
-                x = Math.cos(ang) * this.radius * 0.2;
-                var y: Float;
-                y = Math.sin(ang) * this.radius * 0.2;
+                var x: Float = Math.cos(ang) * this.radius * 0.2;
+                var y: Float = Math.sin(ang) * this.radius * 0.2;
                 eye.x = x;
                 eye.y = y;
                 this.eye.set(null, null, 2);
@@ -1419,15 +1363,17 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (ttcl.hurtParent > 0.0) {
             super.removeAllAffects(5);
             var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(null, ttcl.hurtParent, null, this);
-            var flag: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
-            if (flag) {
+            if (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2
+                || this.bossLevel == 4
+                || this.bossLevel == 6) {
                 this.setAffectS(5, 99999.0);
             } else {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (ttcl.cx + ttcl.xr) * 24.0, (ttcl.cy + ttcl.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
             }
         }
-        var flag2: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
-        if (flag2) {
+        if (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2
+            || this.bossLevel == 4
+            || this.bossLevel == 6) {
             for (ttcl in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                 if (ttcl.life > 0 && !ttcl.destroyed) {
                     alive++;
@@ -1486,8 +1432,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.toggleVisibility(false);
                 this.tentaclesAtk.resetCoolDown();
                 this.tentaclesAtk.prepare(3);
-                var n: Int;
-                n = this.chainLeft.length * 5;
+                var n: Int = this.chainLeft.length * 5;
                 for (i in 0...n) {
                     this._level.fx.chainDestroy((this.cx + this.xr) * 24.0 - i * (this.heiChain / 5.0) + this.contChainLeft.x, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 }
@@ -1500,8 +1445,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (this.bossLevel == 2 && this.bossRushModifiers.enabled) {
                     super.removeAllAffects(5);
-                    var n2: Int;
-                    n2 = this.chainLeft.length * 5;
+                    var n2: Int = this.chainLeft.length * 5;
                     for (i in 0...n2) {
                         this._level.fx.chainDestroy((this.cx + this.xr) * 24.0 - i * (this.heiChain / 5.0) + this.contChainLeft.x, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                     }
@@ -1523,8 +1467,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             this.toggleVisibility(false);
                             this.tentaclesAtk.resetCoolDown();
                             this.tentaclesAtk.prepare(4);
-                            var n3: Int;
-                            n3 = this.chainRight.length * 5;
+                            var n3: Int = this.chainRight.length * 5;
                             for (i in 0...n3) {
                                 this._level.fx.chainDestroy((this.cx + this.xr) * 24.0 + i * (this.heiChain / 5.0) + this.contChainRight.x, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                             }
@@ -1545,8 +1488,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     this.toggleVisibility(false);
                                     this.tentaclesAtk.resetCoolDown();
                                     this.tentaclesAtk.prepare(5);
-                                    var n4: Int;
-                                    n4 = this.chainTop.length * 5;
+                                    var n4: Int = this.chainTop.length * 5;
                                     for (i in 0...n4) {
                                         this._level.fx.chainDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - i * (this.heiChain / 5.0) + this.contChainTop.y);
                                     }
@@ -1559,8 +1501,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     if (this.bossLevel == 6 && this.bossRushModifiers.enabled) {
                                         super.removeAllAffects(5);
-                                        var n5: Int;
-                                        n5 = this.chainTop.length * 5;
+                                        var n5: Int = this.chainTop.length * 5;
                                         for (i in 0...n5) {
                                             this._level.fx.chainDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - i * (this.heiChain / 5.0) + this.contChainTop.y);
                                         }
@@ -1620,8 +1561,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var tentacles: Array<en.mob.boss.BeholderTtcl> = this._level.getEntities(en.mob.boss.BeholderTtcl);
         var dividedDamage: Float = 0.0;
-        var flag: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
-        if (flag || this.bossRushModifiers.moreTentacles > 0) {
+        if ((this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6)
+            || this.bossRushModifiers.moreTentacles > 0) {
             var totalDamage: Float = this.maxLife * 0.03 * n;
             dividedDamage = totalDamage / tentacles.length;
         }
@@ -1643,25 +1584,19 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= distSq && !e2.cd.hasSetS("beholderDashHit", 0.25, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
@@ -1783,8 +1718,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this._level.fx.debugArea(this.shockArea, null);
                 }
                 for (e in this.spikesAreaTouched()) {
-                    var ad: tool.atk.AttackData;
-                    ad = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                    var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     ad.addTag(7);
                     tool.atk.AttackUtils.hit(ad, e);
                 }
@@ -2303,19 +2237,13 @@ private class Anchor {
                 this.dy = (this.b.spr.y + this.b.y_offsetChainLR - this.spr.y) * 0.15;
                 var hasCollEq: Bool;
                 if (this.dy > 0.0) {
-                    var levelMap: LevelMap;
-                    levelMap = this.b._level.map;
-                    var leftCellX: Int;
-                    leftCellX = Std.int(this.spr.x / 24.0) - 1;
-                    var cy: Int;
-                    cy = Std.int(this.spr.y / 24.0) + 2;
+                    var levelMap: LevelMap = this.b._level.map;
+                    var leftCellX: Int = Std.int(this.spr.x / 24.0) - 1;
+                    var cy: Int = Std.int(this.spr.y / 24.0) + 2;
                     if (levelMap.hasCollEq(leftCellX, cy, 225, 1)) {
-                        var levelMap: LevelMap;
-                        levelMap = this.b._level.map;
-                        var cellX: Int;
-                        cellX = Std.int(this.spr.x / 24.0);
-                        var cy: Int;
-                        cy = Std.int(this.spr.y / 24.0) + 2;
+                        var levelMap: LevelMap = this.b._level.map;
+                        var cellX: Int = Std.int(this.spr.x / 24.0);
+                        var cy: Int = Std.int(this.spr.y / 24.0) + 2;
                         hasCollEq = levelMap.hasCollEq(cellX, cy, 225, 1);
                     } else {
                         hasCollEq = true;
@@ -2328,19 +2256,13 @@ private class Anchor {
                 }
                 var hasCollEq2: Bool;
                 if (this.dy < 0.0) {
-                    var levelMap: LevelMap;
-                    levelMap = this.b._level.map;
-                    var leftCellX: Int;
-                    leftCellX = Std.int(this.spr.x / 24.0) - 1;
-                    var cy: Int;
-                    cy = Std.int(this.spr.y / 24.0) - 2;
+                    var levelMap: LevelMap = this.b._level.map;
+                    var leftCellX: Int = Std.int(this.spr.x / 24.0) - 1;
+                    var cy: Int = Std.int(this.spr.y / 24.0) - 2;
                     if (levelMap.hasCollEq(leftCellX, cy, 225, 1)) {
-                        var levelMap: LevelMap;
-                        levelMap = this.b._level.map;
-                        var cellX: Int;
-                        cellX = Std.int(this.spr.x / 24.0);
-                        var cy: Int;
-                        cy = Std.int(this.spr.y / 24.0) - 2;
+                        var levelMap: LevelMap = this.b._level.map;
+                        var cellX: Int = Std.int(this.spr.x / 24.0);
+                        var cy: Int = Std.int(this.spr.y / 24.0) - 2;
                         hasCollEq2 = levelMap.hasCollEq(cellX, cy, 225, 1);
                     } else {
                         hasCollEq2 = true;
@@ -2355,19 +2277,13 @@ private class Anchor {
                 this.dy = (this.b.spr.y + this.b.y_offsetChainLR - this.spr.y) * 0.15;
                 var hasCollEq3: Bool;
                 if (this.dy > 0.0) {
-                    var levelMap: LevelMap;
-                    levelMap = this.b._level.map;
-                    var cellX: Int;
-                    cellX = Std.int(this.spr.x / 24.0);
-                    var cy: Int;
-                    cy = Std.int(this.spr.y / 24.0) + 2;
+                    var levelMap: LevelMap = this.b._level.map;
+                    var cellX: Int = Std.int(this.spr.x / 24.0);
+                    var cy: Int = Std.int(this.spr.y / 24.0) + 2;
                     if (levelMap.hasCollEq(cellX, cy, 225, 1)) {
-                        var levelMap: LevelMap;
-                        levelMap = this.b._level.map;
-                        var leftCellX: Int;
-                        leftCellX = Std.int(this.spr.x / 24.0) - 1;
-                        var cy: Int;
-                        cy = Std.int(this.spr.y / 24.0) + 2;
+                        var levelMap: LevelMap = this.b._level.map;
+                        var leftCellX: Int = Std.int(this.spr.x / 24.0) - 1;
+                        var cy: Int = Std.int(this.spr.y / 24.0) + 2;
                         hasCollEq3 = levelMap.hasCollEq(leftCellX, cy, 225, 1);
                     } else {
                         hasCollEq3 = true;
@@ -2380,19 +2296,13 @@ private class Anchor {
                 }
                 var hasCollEq4: Bool;
                 if (this.dy < 0.0) {
-                    var levelMap: LevelMap;
-                    levelMap = this.b._level.map;
-                    var cellX: Int;
-                    cellX = Std.int(this.spr.x / 24.0);
-                    var cy: Int;
-                    cy = Std.int(this.spr.y / 24.0) - 2;
+                    var levelMap: LevelMap = this.b._level.map;
+                    var cellX: Int = Std.int(this.spr.x / 24.0);
+                    var cy: Int = Std.int(this.spr.y / 24.0) - 2;
                     if (levelMap.hasCollEq(cellX, cy, 225, 1)) {
-                        var levelMap: LevelMap;
-                        levelMap = this.b._level.map;
-                        var leftCellX: Int;
-                        leftCellX = Std.int(this.spr.x / 24.0) - 1;
-                        var cy: Int;
-                        cy = Std.int(this.spr.y / 24.0) - 2;
+                        var levelMap: LevelMap = this.b._level.map;
+                        var leftCellX: Int = Std.int(this.spr.x / 24.0) - 1;
+                        var cy: Int = Std.int(this.spr.y / 24.0) - 2;
                         hasCollEq4 = levelMap.hasCollEq(leftCellX, cy, 225, 1);
                     } else {
                         hasCollEq4 = true;
@@ -2442,8 +2352,7 @@ private class Anchor {
         if (tooFar) {
             var bCd: tool.Cooldown = this.b.cd;
             var n17: Int = -1658847232 | (Type.enumIndex(this.pos) & 2097151);
-            var flag3: Bool = bCd._hasSetF(n17, 0.03 * this.b.cd.baseFps, false);
-            flag2 = !flag3;
+            flag2 = !bCd._hasSetF(n17, 0.03 * this.b.cd.baseFps, false);
         } else {
             flag2 = false;
         }

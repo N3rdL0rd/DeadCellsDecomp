@@ -104,8 +104,6 @@ class UserStats implements hxbit.Serializable {
     public function init(): Void {
         var n: Null<Int>;
         var flagsProps: Data.Level_flagsProps;
-        var hasFlag: Bool;
-        var noFlag: Bool;
         if (this.bossRushData == null) {
             this.bossRushData = new tool.bossRush.BossRushData();
         }
@@ -117,26 +115,12 @@ class UserStats implements hxbit.Serializable {
         }
         var levels: Array<Data.Level> = ([] : Array<Data.Level>);
         for (item in Data.level.all.castArray()) {
+            var noFlag: Bool;
             if (item != null && item.group == Data.Level_group.MainLevels) {
                 n = 16;
                 flagsProps = item.flagsProps;
-                if (n != null) {
-                    hasFlag = flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                hasFlag = flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                            } else {
-                                hasFlag = null == null || flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var hasFlag: Bool = n != null ? flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 noFlag = !hasFlag;
             } else {
                 noFlag = false;
@@ -172,14 +156,11 @@ class UserStats implements hxbit.Serializable {
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
             if (m != null) {
                 if (Data.item.byId.get(m.itemId) != null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataItem.byId;
-                var get2: Dynamic;
-                get2 = byId.get(m.itemId);
-                var item: Data.Item;
-                item = get2;
+                var get2: Dynamic = byId.get(m.itemId);
+                var item: Data.Item = get2;
                 if (item.group != Data.Item_group.Melee && item.group != Data.Item_group.Ranged && item.group != Data.Item_group.Shield || !Data.item.byId.get(m.itemId).droppable || Data.item.byId.get(m.itemId).cellCost <= 0) {
                     continue;
                 }

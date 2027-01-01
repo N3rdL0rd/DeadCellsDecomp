@@ -58,10 +58,8 @@ class DookuBatManager extends Entity {
         this.POOL = pool;
         var size2: Int = this.SIZE;
         for (i in 0...size2) {
-            var pool2: Array<en.bu.DookuBatBullet>;
-            pool2 = cast this.POOL;
-            var dookuBatBullet: en.bu.DookuBatBullet;
-            dookuBatBullet = new en.bu.DookuBatBullet(this.batBatch, this);
+            var pool2: Array<en.bu.DookuBatBullet> = cast this.POOL;
+            var dookuBatBullet: en.bu.DookuBatBullet = new en.bu.DookuBatBullet(this.batBatch, this);
             dookuBatBullet.init();
             pool2[i] = dookuBatBullet;
         }

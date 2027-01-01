@@ -90,30 +90,18 @@ class Heal extends tool.HeroMainSkill {
             var parent: tool.Controller = heroController.parent;
             if (!parent.padIsDown(parent.get_bindings().padA[inputBinding]) && !parent.padIsDown(parent.get_bindings().padB[inputBinding]) && !parent.padIsDown(parent.get_bindings().padC[inputBinding])) {
                 var primary: Int = parent.get_bindings().primary[inputBinding];
-                var isDown2: Bool;
-                if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                    isDown2 = false;
-                } else {
-                    isDown2 = hxd.Key.isDown(primary);
-                }
+                var isDown2: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
+                    || primary < 0 ? false : hxd.Key.isDown(primary);
                 if (!isDown2) {
                     var secondary: Int = parent.get_bindings().secondary[inputBinding];
-                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                        isDown = false;
-                    } else {
-                        isDown = hxd.Key.isDown(secondary);
-                    }
+                    isDown = parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                 } else {
                     isDown = true;
                 }
                 if (!isDown) {
                     var third: Int = parent.get_bindings().third[inputBinding];
-                    var isDown3: Bool;
-                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
-                        isDown3 = false;
-                    } else {
-                        isDown3 = hxd.Key.isDown(third);
-                    }
+                    var isDown3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
+                        || third < 0 ? false : hxd.Key.isDown(third);
                     isDown = isDown3;
                 } else {
                     isDown = true;
@@ -215,13 +203,11 @@ class Heal extends tool.HeroMainSkill {
             var value: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id.toString()) - 1);
             var propsLimit2: Float = (value < propsLimit ? propsLimit : value);
             if (propsLimit2 > 0.0) {
-                var n: Int;
-                n = Std.int(propsLimit2 + 0.5);
+                var n: Int = Std.int(propsLimit2 + 0.5);
                 max = (n < propsLimit2 ? n + 1 : n);
             } else {
                 if (propsLimit2 < 0.0) {
-                    var n2: Int;
-                    n2 = Std.int(propsLimit2 - 0.5);
+                    var n2: Int = Std.int(propsLimit2 - 0.5);
                     max = (n2 < propsLimit2 ? n2 + 1 : n2);
                 } else {
                     max = 0;

@@ -173,8 +173,7 @@ class BossRushMode {
         var loot: LootType;
         while (i < mob.loots.length) {
             loot = mob.loots[i];
-            var doDrop: Bool;
-            doDrop = false;
+            var doDrop: Bool = false;
             var keep: Bool = false;
             var flag: Bool;
             switch (loot) {
@@ -470,8 +469,7 @@ class BossRushMode {
             n = (n2 < value ? n2 + 1 : n2);
         } else {
             if (value < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value - 0.5);
+                var n3: Int = Std.int(value - 0.5);
                 n = (n3 < value ? n3 + 1 : n3);
             } else {
                 n = 0;
@@ -491,8 +489,7 @@ class BossRushMode {
         }
         var diffRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         for (tier in allTiers) {
-            var n5: Int;
-            n5 = targetRepartition.get(tier) - currentRepartition.get(tier);
+            var n5: Int = targetRepartition.get(tier) - currentRepartition.get(tier);
             var diff: Int = (n5 < 0 ? 0 : n5);
             diffRepartition.set(tier, diff);
         }

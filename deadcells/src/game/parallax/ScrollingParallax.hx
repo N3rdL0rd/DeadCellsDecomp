@@ -43,17 +43,13 @@ class ScrollingParallax extends Process {
         for (i in 1...nextRepeatCount) {
             var dir: ScrollingDir;
             dir = this.dir;
-            var p: Parallax;
-            p = this.lDisp.generateParallax(this.lastParallax.inf);
+            var p: Parallax = this.lDisp.generateParallax(this.lastParallax.inf);
             p.y = this.lastParallax.p.y - this.parralaxHeight * i;
-            var lastParallaxInf2: Data.Level_parallax;
-            lastParallaxInf2 = this.lastParallax.inf;
-            var lastParallaxInf: Data.Level_parallax;
-            lastParallaxInf = this.lastParallax.inf;
+            var lastParallaxInf2: Data.Level_parallax = this.lastParallax.inf;
+            var lastParallaxInf: Data.Level_parallax = this.lastParallax.inf;
             var props: Data.Level_parallax_props;
             props = lastParallaxInf.props;
-            var newPar: ScrollingParallaxData;
-            newPar = new ScrollingParallaxData(p, lastParallaxInf2, cast(lastParallaxInf.props.scrollY, Float));
+            var newPar: ScrollingParallaxData = new ScrollingParallaxData(p, lastParallaxInf2, cast(lastParallaxInf.props.scrollY, Float));
             this.scrollingParallaxes.push(newPar);
         }
     }
@@ -78,11 +74,9 @@ class ScrollingParallax extends Process {
             if (toScroll.p.y < this.replaceYLimit) {
                 this.rePosParallax(toScroll);
             }
-            var toScrollP: Parallax;
-            toScrollP = toScroll.p;
+            var toScrollP: Parallax = toScroll.p;
             toScrollP.posChanged = true;
-            var y2: Float;
-            y2 = toScrollP.y;
+            var y2: Float = toScrollP.y;
             @:bypassAccessor toScrollP.y += this.tmod * toScroll.speed;
         }
     }

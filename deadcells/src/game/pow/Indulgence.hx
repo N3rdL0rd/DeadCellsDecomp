@@ -106,10 +106,8 @@ class Indulgence extends Power {
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item4.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item4.kind;
                 switch (kind2) {
                     case Weapon(id):
                         enumParam = id;
@@ -170,12 +168,10 @@ class Indulgence extends Power {
                             propsPower2 = cast(Std.parseInt("0x" + enumParam), Int);
                         }
                     } else {
-                        var propsPower4: Array<Float>;
-                        propsPower4 = propsPower;
+                        var propsPower4: Array<Float> = propsPower;
                         if (propsPower4.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var propsPower5: Float;
-                                propsPower5 = propsPower4[0];
+                                var propsPower5: Float = propsPower4[0];
                                 var value: Float;
                                 if (rangeRng == null) {
                                     value = 0.9 + Math.random() * 0.20000000000000007;
@@ -185,8 +181,7 @@ class Indulgence extends Power {
                                     rangeRng.seed = seed;
                                     value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var value2: Float;
-                                value2 = propsPower5 * value;
+                                var value2: Float = propsPower5 * value;
                                 var value3: Float;
                                 if (Type.typeof(propsPower4[0]) == Type.ValueType.TInt) {
                                     value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
@@ -202,15 +197,12 @@ class Indulgence extends Power {
                                 propsPower2 = (propsPower4[0] + propsPower4[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var propsPower6: Float;
-                                    propsPower6 = propsPower4[0];
+                                    var propsPower6: Float = propsPower4[0];
                                     var rangeUpper: Float = propsPower4[1];
                                     propsPower2 = propsPower6 + Math.random() * (rangeUpper - propsPower6);
                                 } else {
-                                    var propsPower7: Float;
-                                    propsPower7 = propsPower4[0];
-                                    var seed2: Float;
-                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    var propsPower7: Float = propsPower4[0];
+                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                     rangeRng.seed = seed2;
                                     propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower7);
                                 }
@@ -237,13 +229,10 @@ class Indulgence extends Power {
             if (this.item == null) {
                 itemData2 = null;
             } else {
-                var item5: tool.InventItem;
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
-                    var kind3: tool.InventItemKind;
-                    kind3 = item5.kind;
+                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = item5.kind;
                     switch (kind3) {
                         case Weapon(id):
                             enumParam = id;
@@ -278,8 +267,7 @@ class Indulgence extends Power {
             }
             owner3.reduceCurse((cast(itemData2.props.count, Int) : Int) - 1);
             if (this.item.hasAffix("PureHeart")) {
-                var n: Int;
-                n = 1 + Std.int((cast this.owner : en.Hero).curseCounter / 5.0);
+                var n: Int = 1 + Std.int((cast this.owner : en.Hero).curseCounter / 5.0);
                 this.nbExecute = (n < 5 ? n : 5);
             }
         }
@@ -289,13 +277,10 @@ class Indulgence extends Power {
             if (this.item == null) {
                 itemData3 = null;
             } else {
-                var item6: tool.InventItem;
-                item6 = this.item;
+                var item6: tool.InventItem = this.item;
                 if (item6._itemData == null) {
-                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem3 = Data.item;
-                    var kind4: tool.InventItemKind;
-                    kind4 = item6.kind;
+                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind4: tool.InventItemKind = item6.kind;
                     switch (kind4) {
                         case Weapon(id):
                             enumParam = id;
@@ -335,13 +320,10 @@ class Indulgence extends Power {
             if (this.item == null) {
                 itemData4 = null;
             } else {
-                var item7: tool.InventItem;
-                item7 = this.item;
+                var item7: tool.InventItem = this.item;
                 if (item7._itemData == null) {
-                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem4 = Data.item;
-                    var kind5: tool.InventItemKind;
-                    kind5 = item7.kind;
+                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind5: tool.InventItemKind = item7.kind;
                     switch (kind5) {
                         case Weapon(id):
                             enumParam = id;
@@ -400,10 +382,8 @@ class Indulgence extends Power {
         dh.remove(function(item) {
             var flag: Bool;
             if (item.life > 0 && !item.destroyed && item._targetable && this.owner.isOpponent(item)) {
-                var owner2: Entity;
-                owner2 = this.owner;
+                var owner2: Entity = this.owner;
                 var is2: Bool;
-                var tr0_var361_2: Bool;
                 var levelMap: level.LevelMap;
                 var levelMap2: level.LevelMap;
                 var levelMap3: level.LevelMap;
@@ -439,6 +419,7 @@ class Indulgence extends Power {
                 } else {
                     hasColl = false;
                 }
+                var tr0_var361_2: Bool;
                 if (hasColl) {
                     tr0_var361_2 = owner2.sightCheckCase(item.cx - 1, item.cy, (null : Null<Int>)) || owner2.sightCheckCase(item.cx + 1, item.cy, (null : Null<Int>));
                 } else {
@@ -497,7 +478,8 @@ class Indulgence extends Power {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -550,7 +532,8 @@ class Indulgence extends Power {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -637,7 +620,8 @@ class Indulgence extends Power {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -701,7 +685,8 @@ class Indulgence extends Power {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -793,48 +778,30 @@ class Indulgence extends Power {
             }
             var flag2: Bool;
             if (!flag && item.canBeDetected()) {
-                var owner3: Entity;
-                owner3 = this.owner;
+                var owner3: Entity = this.owner;
                 var viewport: Viewport;
                 viewport = this.owner._level.viewport;
-                var cx8: Int;
-                cx8 = item.cx;
-                var cx9: Float;
-                cx9 = item.cx;
-                var xr5: Float;
-                xr5 = item.xr;
-                var value: Float;
-                value = (cx9 + item.xr) * 24.0;
-                var x2: Float;
-                x2 = viewport.x;
-                var diff: Float;
-                diff = value - viewport.x;
-                var absDiff: Float;
-                absDiff = (diff < 0.0 ? -diff : diff);
+                var cx8: Int = item.cx;
+                var cx9: Float = item.cx;
+                var xr5: Float = item.xr;
+                var value: Float = (cx9 + item.xr) * 24.0;
+                var x2: Float = viewport.x;
+                var diff: Float = value - viewport.x;
+                var absDiff: Float = (diff < 0.0 ? -diff : diff);
                 var wid: Int;
                 wid = viewport.wid;
                 var flag3: Bool;
                 if (viewport.wid >> 1 >= absDiff) {
-                    var cy8: Int;
-                    cy8 = item.cy;
-                    var cy9: Float;
-                    cy9 = item.cy;
-                    var yr4: Float;
-                    yr4 = item.yr;
-                    var value4: Float;
-                    value4 = (cy9 + item.yr) * 24.0;
-                    var hei6: Float;
-                    hei6 = item.hei;
-                    var value5: Float;
-                    value5 = value4 - item.hei * 0.5;
-                    var y2: Float;
-                    y2 = viewport.y;
-                    var diff: Float;
-                    diff = value5 - viewport.y;
-                    var absDiff: Float;
-                    absDiff = (diff < 0.0 ? -diff : diff);
-                    var hei7: Int;
-                    hei7 = viewport.hei;
+                    var cy8: Int = item.cy;
+                    var cy9: Float = item.cy;
+                    var yr4: Float = item.yr;
+                    var value4: Float = (cy9 + item.yr) * 24.0;
+                    var hei6: Float = item.hei;
+                    var value5: Float = value4 - item.hei * 0.5;
+                    var y2: Float = viewport.y;
+                    var diff: Float = value5 - viewport.y;
+                    var absDiff: Float = (diff < 0.0 ? -diff : diff);
+                    var hei7: Int = viewport.hei;
                     flag3 = absDiff <= viewport.hei >> 1;
                 } else {
                     flag3 = false;
@@ -857,8 +824,7 @@ class Indulgence extends Power {
         dh.score(function(element4) return element4.elite ? 10.0 : 0.0);
         dh.score(function(element5) return element5.aTarget == this.owner ? 5.0 : 0.0);
         dh.score(function(element6) {
-            var owner6: Entity;
-            owner6 = this.owner;
+            var owner6: Entity = this.owner;
             var dist: Float;
             if (owner6 == null) {
                 dist = 99999.0;
@@ -867,46 +833,26 @@ class Indulgence extends Power {
                 if (owner6 == null) {
                     distSq = 99999.0;
                 } else {
-                    var cx18: Int;
-                    cx18 = element6.cx;
-                    var cx19: Float;
-                    cx19 = element6.cx;
-                    var xr10: Float;
-                    xr10 = element6.xr;
-                    var value10: Float;
-                    value10 = cx19 + element6.xr;
-                    var cx20: Int;
-                    cx20 = owner6.cx;
-                    var cx21: Float;
-                    cx21 = owner6.cx;
-                    var xr3: Float;
-                    xr3 = owner6.xr;
-                    var value11: Float;
-                    value11 = value10 - (cx21 + owner6.xr);
-                    var cy10: Int;
-                    cy10 = element6.cy;
-                    var cy11: Float;
-                    cy11 = element6.cy;
-                    var yr5: Float;
-                    yr5 = element6.yr;
-                    var value12: Float;
-                    value12 = cy11 + element6.yr;
-                    var hei2: Float;
-                    hei2 = element6.hei;
-                    var value13: Float;
-                    value13 = value12 - 0.020833333333333332 * element6.hei;
-                    var cy12: Int;
-                    cy12 = owner6.cy;
-                    var cy13: Float;
-                    cy13 = owner6.cy;
-                    var yr6: Float;
-                    yr6 = owner6.yr;
-                    var value14: Float;
-                    value14 = cy13 + owner6.yr;
-                    var hei3: Float;
-                    hei3 = owner6.hei;
-                    var value15: Float;
-                    value15 = value14 - 0.020833333333333332 * owner6.hei;
+                    var cx18: Int = element6.cx;
+                    var cx19: Float = element6.cx;
+                    var xr10: Float = element6.xr;
+                    var value10: Float = cx19 + element6.xr;
+                    var cx20: Int = owner6.cx;
+                    var cx21: Float = owner6.cx;
+                    var xr3: Float = owner6.xr;
+                    var value11: Float = value10 - (cx21 + owner6.xr);
+                    var cy10: Int = element6.cy;
+                    var cy11: Float = element6.cy;
+                    var yr5: Float = element6.yr;
+                    var value12: Float = cy11 + element6.yr;
+                    var hei2: Float = element6.hei;
+                    var value13: Float = value12 - 0.020833333333333332 * element6.hei;
+                    var cy12: Int = owner6.cy;
+                    var cy13: Float = owner6.cy;
+                    var yr6: Float = owner6.yr;
+                    var value14: Float = cy13 + owner6.yr;
+                    var hei3: Float = owner6.hei;
+                    var value15: Float = value14 - 0.020833333333333332 * owner6.hei;
                     distSq = value11 * value11 + (value13 - value15) * (value13 - value15);
                 }
                 dist = Math.sqrt(distSq);

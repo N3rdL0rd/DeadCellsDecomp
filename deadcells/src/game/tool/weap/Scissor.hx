@@ -53,8 +53,7 @@ class Scissor extends tool.Weapon {
             if (owner5._team == null) {
                 e = null;
             } else {
-                var team2: tool.Team;
-                team2 = owner5._team;
+                var team2: tool.Team = owner5._team;
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
@@ -62,8 +61,7 @@ class Scissor extends tool.Weapon {
                 if (!Std.is(e2, en.Mob)) {
                     continue;
                 }
-                var eMob: en.Mob;
-                eMob = (cast e2 : en.Mob);
+                var eMob: en.Mob = (cast e2 : en.Mob);
                 if (super.canHit(e2, null) && e2.life > 0) {
                     this.delayer.addS(null, function(): Void {
                             if (this.item.hasAffix("Cutcutcut")) {
@@ -123,7 +121,6 @@ class Scissor extends tool.Weapon {
                             this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
                             var mobData: Data.Mob;
-                            var flag: Bool;
                             var value: Null<Float>;
                             var value2: Null<Float>;
                             if (eMob._infos == null) {
@@ -131,6 +128,7 @@ class Scissor extends tool.Weapon {
                                 eMob._infos = mobData;
                             }
                             var realWid: Int = eMob._infos.genTags.toInt() & 1 << 2;
+                            var flag: Bool;
                             if (realWid == 0) {
                                 if (eMob._infos == null) {
                                     mobData = Data.mob.byId.get(eMob.type);
@@ -222,8 +220,7 @@ class Scissor extends tool.Weapon {
                     ownerSpr.lib.addChild(ownerSpr);
                 }
                 if (ownerSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = ownerSpr.pivot;
+                    var pivot2: SpritePivot = ownerSpr.pivot;
                     pivot2.centerFactorX = ownerSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = ownerSpr.lib.defaultCenterY;
                     pivot2.usingFactor = true;
@@ -234,16 +231,12 @@ class Scissor extends tool.Weapon {
                 ownerSpr.groupName = groupName2;
             }
             if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
-                var lib4: SpriteLib;
-                lib4 = ownerSpr.lib;
-                var groupName3: String;
-                groupName3 = ownerSpr.groupName;
+                var lib4: SpriteLib = ownerSpr.lib;
+                var groupName3: String = ownerSpr.groupName;
                 var currentGroup2: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 ownerSpr.group = currentGroup2;
-                var lib3: SpriteLib;
-                lib3 = ownerSpr.lib;
-                var groupName4: String;
-                groupName4 = ownerSpr.groupName;
+                var lib3: SpriteLib = ownerSpr.lib;
+                var groupName4: String = ownerSpr.groupName;
                 var currentGroup3: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
                 var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[idx]);
                 ownerSpr.frameData = frame;
@@ -269,23 +262,19 @@ class Scissor extends tool.Weapon {
             this.lastRndFrame = this.owner.spr.frame;
         } else {
             while (this.lastRndFrame == this.owner.spr.frame) {
-                var ownerSpr2: HSprite;
-                ownerSpr2 = this.owner.spr;
+                var ownerSpr2: HSprite = this.owner.spr;
                 var rtVisualChooser95: ((Int) -> Int) = null;
                 if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
                     var rtVisualLibrary95: SpriteLib = null;
-                    var groupName5: String;
-                    groupName5 = ownerSpr2.groupName;
+                    var groupName5: String = ownerSpr2.groupName;
                                                             var rtVisualChooser2: ((Int) -> Int) = (rtVisualChooser95 == null ? Std.random : rtVisualChooser95);
-                    var lib5: SpriteLib;
-                    lib5 = ownerSpr2.lib;
+                    var lib5: SpriteLib = ownerSpr2.lib;
                     var rtVisualFirst95: Int = 0;
                     if (groupName5 == null || rtVisualFirst95 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= rtVisualFirst95) {
                         throw "Unknown group " + groupName5;
                     }
                     var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var idx: Int;
-                    idx = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
+                    var idx: Int = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
                     if (rtVisualLibrary95 != null) {
                         if (rtVisualLibrary95.pages == null || rtVisualLibrary95.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
@@ -303,8 +292,7 @@ class Scissor extends tool.Weapon {
                             ownerSpr2.lib.addChild(ownerSpr2);
                         }
                         if (ownerSpr2.pivot.isUndefined) {
-                            var pivot3: SpritePivot;
-                            pivot3 = ownerSpr2.pivot;
+                            var pivot3: SpritePivot = ownerSpr2.pivot;
                             pivot3.centerFactorX = ownerSpr2.lib.defaultCenterX;
                             pivot3.centerFactorY = ownerSpr2.lib.defaultCenterY;
                             pivot3.usingFactor = true;
@@ -315,16 +303,12 @@ class Scissor extends tool.Weapon {
                         ownerSpr2.groupName = groupName5;
                     }
                     if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
-                        var lib6: SpriteLib;
-                        lib6 = ownerSpr2.lib;
-                        var groupName6: String;
-                        groupName6 = ownerSpr2.groupName;
+                        var lib6: SpriteLib = ownerSpr2.lib;
+                        var groupName6: String = ownerSpr2.groupName;
                         var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                         ownerSpr2.group = currentGroup5;
-                        var lib7: SpriteLib;
-                        lib7 = ownerSpr2.lib;
-                        var groupName7: String;
-                        groupName7 = ownerSpr2.groupName;
+                        var lib7: SpriteLib = ownerSpr2.lib;
+                        var groupName7: String = ownerSpr2.groupName;
                         var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
                         var frame2: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[idx]);
                         ownerSpr2.frameData = frame2;

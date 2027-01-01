@@ -59,13 +59,11 @@ class FrostBow extends tool.weap.BaseBow {
                     if (owner._team == null) {
                         ee = null;
                     } else {
-                        var team: tool.Team;
-                        team = owner._team;
+                        var team: tool.Team = owner._team;
                         ee = team.opponentsIterator.reset(team);
                     }
                     while (ee.hasNext()) {
-                        var ee2: Entity;
-                        ee2 = ee.next();
+                        var ee2: Entity = ee.next();
                         var inRange: Bool;
                         if (ee2 != e) {
                             var dist: Float;
@@ -76,36 +74,21 @@ class FrostBow extends tool.weap.BaseBow {
                                 if (ee2 == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var bullet: en.Bullet;
-                                    bullet = b;
-                                    var cx3: Float;
-                                    cx3 = bullet.cx;
-                                    var bullet2: en.Bullet;
-                                    bullet2 = b;
-                                    var value7: Float;
-                                    value7 = cx3 + bullet2.xr;
-                                    var ee1Cx2: Float;
-                                    ee1Cx2 = ee2.cx;
-                                    var value8: Float;
-                                    value8 = value7 - (ee1Cx2 + ee2.xr);
-                                    var bullet3: en.Bullet;
-                                    bullet3 = b;
-                                    var cy3: Float;
-                                    cy3 = bullet3.cy;
-                                    var bullet4: en.Bullet;
-                                    bullet4 = b;
-                                    var value9: Float;
-                                    value9 = cy3 + bullet4.yr;
-                                    var bullet5: en.Bullet;
-                                    bullet5 = b;
-                                    var value3: Float;
-                                    value3 = value9 - 0.020833333333333332 * bullet5.hei;
-                                    var ee1Cy2: Float;
-                                    ee1Cy2 = ee2.cy;
-                                    var value10: Float;
-                                    value10 = ee1Cy2 + ee2.yr;
-                                    var value4: Float;
-                                    value4 = value3 - (value10 - 0.020833333333333332 * ee2.hei);
+                                    var bullet: en.Bullet = b;
+                                    var cx3: Float = bullet.cx;
+                                    var bullet2: en.Bullet = b;
+                                    var value7: Float = cx3 + bullet2.xr;
+                                    var ee1Cx2: Float = ee2.cx;
+                                    var value8: Float = value7 - (ee1Cx2 + ee2.xr);
+                                    var bullet3: en.Bullet = b;
+                                    var cy3: Float = bullet3.cy;
+                                    var bullet4: en.Bullet = b;
+                                    var value9: Float = cy3 + bullet4.yr;
+                                    var bullet5: en.Bullet = b;
+                                    var value3: Float = value9 - 0.020833333333333332 * bullet5.hei;
+                                    var ee1Cy2: Float = ee2.cy;
+                                    var value10: Float = ee1Cy2 + ee2.yr;
+                                    var value4: Float = value3 - (value10 - 0.020833333333333332 * ee2.hei);
                                     distSq = value8 * value8 + value4 * value4;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -116,17 +99,14 @@ class FrostBow extends tool.weap.BaseBow {
                         }
                         var sightCheckCase: Bool;
                         if (inRange) {
-                            var entity2: Entity;
-                            entity2 = b;
+                            var entity2: Entity = b;
                             var flag2: Bool;
                             if (!Std.is(ee2, en.inter.Door) && !Std.is(ee2, en.active.EtheralDoorSocle)) {
                                 flag2 = false;
                             } else {
                                 var levelMap: LevelMap = (b._level == null ? null : b._level.map);
-                                var ee1Cx3: Int;
-                                ee1Cx3 = ee2.cx;
-                                var ee1Cy3: Int;
-                                ee1Cy3 = ee2.cy;
+                                var ee1Cx3: Int = ee2.cx;
+                                var ee1Cy3: Int = ee2.cy;
                                 if (ee1Cx3 >= 0 && ee1Cx3 < levelMap.wid && ee1Cy3 >= 0 && ee1Cy3 < levelMap.hei) {
                                     var wid2: Int;
                                     flag2 = levelMap.collisions[ee1Cx3 + ee1Cy3 * levelMap.wid] & 1 != 0;
@@ -137,45 +117,26 @@ class FrostBow extends tool.weap.BaseBow {
                             if (flag2) {
                                 sightCheckCase = (!b.sightCheckCase(ee2.cx - 1, ee2.cy, (null : Null<Int>)) ? b.sightCheckCase(ee2.cx + 1, ee2.cy, (null : Null<Int>)) : true);
                             } else {
-                                var bullet6: en.Bullet;
-                                bullet6 = b;
-                                var cx5: Float;
-                                cx5 = bullet6.cx;
-                                var bullet7: en.Bullet;
-                                bullet7 = b;
-                                var cx: Int;
-                                cx = Std.int((cx5 + bullet7.xr) * 24.0 / 24.0);
-                                var bullet8: en.Bullet;
-                                bullet8 = b;
-                                var cy5: Float;
-                                cy5 = bullet8.cy;
-                                var bullet9: en.Bullet;
-                                bullet9 = b;
-                                var value11: Float;
-                                value11 = (cy5 + bullet9.yr) * 24.0;
-                                var bullet10: en.Bullet;
-                                bullet10 = b;
-                                var n3: Int;
-                                n3 = Std.int((value11 - bullet10.hei * 0.5) / 24.0);
-                                var ee1Cx7: Float;
-                                ee1Cx7 = ee2.cx;
-                                var cx2: Int;
-                                cx2 = Std.int((ee1Cx7 + ee2.xr) * 24.0 / 24.0);
-                                var ee1Cy7: Float;
-                                ee1Cy7 = ee2.cy;
-                                var value12: Float;
-                                value12 = (ee1Cy7 + ee2.yr) * 24.0;
-                                var n5: Int;
-                                n5 = Std.int((value12 - ee2.hei * 0.5) / 24.0);
+                                var bullet6: en.Bullet = b;
+                                var cx5: Float = bullet6.cx;
+                                var bullet7: en.Bullet = b;
+                                var cx: Int = Std.int((cx5 + bullet7.xr) * 24.0 / 24.0);
+                                var bullet8: en.Bullet = b;
+                                var cy5: Float = bullet8.cy;
+                                var bullet9: en.Bullet = b;
+                                var value11: Float = (cy5 + bullet9.yr) * 24.0;
+                                var bullet10: en.Bullet = b;
+                                var n3: Int = Std.int((value11 - bullet10.hei * 0.5) / 24.0);
+                                var ee1Cx7: Float = ee2.cx;
+                                var cx2: Int = Std.int((ee1Cx7 + ee2.xr) * 24.0 / 24.0);
+                                var ee1Cy7: Float = ee2.cy;
+                                var value12: Float = (ee1Cy7 + ee2.yr) * 24.0;
+                                var n5: Int = Std.int((value12 - ee2.hei * 0.5) / 24.0);
                                 if (pickLimit != null) {
-                                    var n6: Int;
-                                    n6 = cx;
-                                    var n7: Int;
-                                    n7 = n3;
-                                    var n8: Int;
-                                    n8 = cx2;
-                                    var n9: Int;
-                                    n9 = n5;
+                                    var n6: Int = cx;
+                                    var n7: Int = n3;
+                                    var n8: Int = cx2;
+                                    var n9: Int = n5;
                                     var levelMap2: LevelMap = (entity2._level == null ? null : entity2._level.map);
                                     var levelMap3: LevelMap;
                                     var flag3: Bool;
@@ -209,17 +170,15 @@ class FrostBow extends tool.weap.BaseBow {
                                     var flag4: Bool;
                                     if (!flag3) {
                                         var levelMap4: LevelMap = (entity2._level == null ? null : entity2._level.map);
-                                        var pickLimit2: Int;
-                                        pickLimit2 = cast(pickLimit, Int);
+                                        var pickLimit2: Int = cast(pickLimit, Int);
                                         var wid6: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = cx + n3 * levelMap4.wid;
+                                        var cellIdx: Int = cx + n3 * levelMap4.wid;
                                         if (cellIdx >= levelMap4.fastSpots.length) {
                                             flag4 = false;
                                         } else {
-                                            var fastSpot: SpotFlags;
-                                            fastSpot = levelMap4.fastSpots[cellIdx];
-                                            if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                            flag4 = fastSpot != null
+                                                && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                                         }
                                     } else {
                                         flag4 = true;
@@ -259,17 +218,15 @@ class FrostBow extends tool.weap.BaseBow {
                                         var flag7: Bool;
                                         if (!flag6) {
                                             var levelMap7: LevelMap = (entity2._level == null ? null : entity2._level.map);
-                                            var pickLimit3: Int;
-                                            pickLimit3 = cast(pickLimit, Int);
+                                            var pickLimit3: Int = cast(pickLimit, Int);
                                             var wid9: Int;
-                                            var cellIdx: Int;
-                                            cellIdx = cx2 + n5 * levelMap7.wid;
+                                            var cellIdx: Int = cx2 + n5 * levelMap7.wid;
                                             if (cellIdx >= levelMap7.fastSpots.length) {
                                                 flag7 = false;
                                             } else {
-                                                var fastSpot2: SpotFlags;
-                                                fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                                if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                                flag7 = fastSpot2 != null
+                                                    && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                             }
                                         } else {
                                             flag7 = true;
@@ -281,16 +238,11 @@ class FrostBow extends tool.weap.BaseBow {
                                     if (flag5) {
                                         sightCheckCase = false;
                                     } else {
-                                        var diff: Int;
-                                        diff = n5 - n3;
-                                        var dx: Int;
-                                        dx = cx2 - cx;
-                                        var absDiff: Int;
-                                        absDiff = (diff < 0 ? -diff : diff);
-                                        var absDx: Int;
-                                        absDx = (dx < 0 ? -dx : dx);
-                                        var flag8: Bool;
-                                        flag8 = absDiff > absDx;
+                                        var diff: Int = n5 - n3;
+                                        var dx: Int = cx2 - cx;
+                                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                                        var absDx: Int = (dx < 0 ? -dx : dx);
+                                        var flag8: Bool = absDiff > absDx;
                                         if (flag8) {
                                             n6 = n3;
                                             n7 = cx;
@@ -298,30 +250,22 @@ class FrostBow extends tool.weap.BaseBow {
                                             n9 = cx2;
                                         }
                                         if (n8 < n6) {
-                                            var n16: Int;
-                                            n16 = n6;
+                                            var n16: Int = n6;
                                             n6 = n8;
                                             n8 = n16;
-                                            var n17: Int;
-                                            n17 = n7;
+                                            var n17: Int = n7;
                                             n7 = n9;
                                             n9 = n17;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n8 - n6;
-                                        var diff3: Int;
-                                        diff3 = n9 - n7;
+                                        var diff2: Int = n8 - n6;
+                                        var diff3: Int = n9 - n7;
                                         var abs: Int;
                                         var abs1: Int = (diff3 < 0 ? -diff3 : diff3);
                                         abs = Math.floor(abs1);
-                                        var n20: Int;
-                                        n20 = Math.floor(diff2 / 2.0);
-                                        var n21: Int;
-                                        n21 = n7;
-                                        var n22: Int;
-                                        n22 = (n7 < n9 ? 1 : -1);
-                                        var sightCheckCase2: Bool;
-                                        sightCheckCase2 = true;
+                                        var n20: Int = Math.floor(diff2 / 2.0);
+                                        var n21: Int = n7;
+                                        var n22: Int = (n7 < n9 ? 1 : -1);
+                                        var sightCheckCase2: Bool = true;
                                         if (flag8) {
                                             for (i in n6...n8 + 1) {
                                                 var levelMap8: LevelMap = (entity2._level == null ? null : entity2._level.map);
@@ -357,17 +301,15 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var flag11: Bool;
                                                 if (!flag10) {
                                                     var levelMap10: LevelMap = (entity2._level == null ? null : entity2._level.map);
-                                                    var pickLimit4: Int;
-                                                    pickLimit4 = cast(pickLimit, Int);
+                                                    var pickLimit4: Int = cast(pickLimit, Int);
                                                     var wid11: Int;
-                                                    var cellIdx: Int;
-                                                    cellIdx = n21 + i * levelMap10.wid;
+                                                    var cellIdx: Int = n21 + i * levelMap10.wid;
                                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                                         flag11 = false;
                                                     } else {
-                                                        var fastSpot3: SpotFlags;
-                                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                        if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                                        flag11 = fastSpot3 != null
+                                                            && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                                     }
                                                 } else {
                                                     flag11 = true;
@@ -376,8 +318,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                     sightCheckCase2 = false;
                                                     break;
                                                 }
-                                                var diff: Int;
-                                                diff = n20 - abs;
+                                                var diff: Int = n20 - abs;
                                                 n20 = diff;
                                                 if (diff < 0) {
                                                     n21 += n22;
@@ -419,17 +360,15 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var flag13: Bool;
                                                 if (!flag12) {
                                                     var levelMap13: LevelMap = (entity2._level == null ? null : entity2._level.map);
-                                                    var pickLimit5: Int;
-                                                    pickLimit5 = cast(pickLimit, Int);
+                                                    var pickLimit5: Int = cast(pickLimit, Int);
                                                     var wid14: Int;
-                                                    var cellIdx: Int;
-                                                    cellIdx = i2 + n21 * levelMap13.wid;
+                                                    var cellIdx: Int = i2 + n21 * levelMap13.wid;
                                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                                         flag13 = false;
                                                     } else {
-                                                        var fastSpot4: SpotFlags;
-                                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                        if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                                        flag13 = fastSpot4 != null
+                                                            && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                                     }
                                                 } else {
                                                     flag13 = true;
@@ -438,8 +377,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                     sightCheckCase2 = false;
                                                     break;
                                                 }
-                                                var diff: Int;
-                                                diff = n20 - abs;
+                                                var diff: Int = n20 - abs;
                                                 n20 = diff;
                                                 if (diff < 0) {
                                                     n21 += n22;
@@ -450,28 +388,19 @@ class FrostBow extends tool.weap.BaseBow {
                                         sightCheckCase = sightCheckCase2;
                                     }
                                 } else {
-                                    var n27: Int;
-                                    n27 = cx;
-                                    var n28: Int;
-                                    n28 = n3;
-                                    var n29: Int;
-                                    n29 = cx2;
-                                    var n30: Int;
-                                    n30 = n5;
+                                    var n27: Int = cx;
+                                    var n28: Int = n3;
+                                    var n29: Int = cx2;
+                                    var n30: Int = n5;
                                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? b.isPositionEmptyWithoutOneWay : b.isPositionEmpty);
                                     if (!(isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(cx2, n5))) {
                                         sightCheckCase = false;
                                     } else {
-                                        var diff: Int;
-                                        diff = n5 - n3;
-                                        var dx: Int;
-                                        dx = cx2 - cx;
-                                        var absDiff: Int;
-                                        absDiff = (diff < 0 ? -diff : diff);
-                                        var absDx: Int;
-                                        absDx = (dx < 0 ? -dx : dx);
-                                        var flag14: Bool;
-                                        flag14 = absDiff > absDx;
+                                        var diff: Int = n5 - n3;
+                                        var dx: Int = cx2 - cx;
+                                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                                        var absDx: Int = (dx < 0 ? -dx : dx);
+                                        var flag14: Bool = absDiff > absDx;
                                         if (flag14) {
                                             n27 = n3;
                                             n28 = cx;
@@ -479,38 +408,29 @@ class FrostBow extends tool.weap.BaseBow {
                                             n30 = cx2;
                                         }
                                         if (n29 < n27) {
-                                            var n35: Int;
-                                            n35 = n27;
+                                            var n35: Int = n27;
                                             n27 = n29;
                                             n29 = n35;
-                                            var n36: Int;
-                                            n36 = n28;
+                                            var n36: Int = n28;
                                             n28 = n30;
                                             n30 = n36;
                                         }
-                                        var diff2: Int;
-                                        diff2 = n29 - n27;
-                                        var diff3: Int;
-                                        diff3 = n30 - n28;
+                                        var diff2: Int = n29 - n27;
+                                        var diff3: Int = n30 - n28;
                                         var abs3: Int;
                                         var abs2: Int = (diff3 < 0 ? -diff3 : diff3);
                                         abs3 = Math.floor(abs2);
-                                        var n39: Int;
-                                        n39 = Math.floor(diff2 / 2.0);
-                                        var n40: Int;
-                                        n40 = n28;
-                                        var n41: Int;
-                                        n41 = (n28 < n30 ? 1 : -1);
-                                        var sightCheckCase2: Bool;
-                                        sightCheckCase2 = true;
+                                        var n39: Int = Math.floor(diff2 / 2.0);
+                                        var n40: Int = n28;
+                                        var n41: Int = (n28 < n30 ? 1 : -1);
+                                        var sightCheckCase2: Bool = true;
                                         if (flag14) {
                                             for (i3 in n27...n29 + 1) {
                                                 if (!isPositionEmptyWithoutOneWay(n40, i3)) {
                                                     sightCheckCase2 = false;
                                                     break;
                                                 }
-                                                var diff: Int;
-                                                diff = n39 - abs3;
+                                                var diff: Int = n39 - abs3;
                                                 n39 = diff;
                                                 if (diff < 0) {
                                                     n40 += n41;
@@ -523,8 +443,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                     sightCheckCase2 = false;
                                                     break;
                                                 }
-                                                var diff: Int;
-                                                diff = n39 - abs3;
+                                                var diff: Int = n39 - abs3;
                                                 n39 = diff;
                                                 if (diff < 0) {
                                                     n40 += n41;

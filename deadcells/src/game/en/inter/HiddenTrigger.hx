@@ -925,7 +925,6 @@ class HiddenTrigger extends en.Interactive {
                             var levelMap20: LevelMap;
                             var roomAt17: Room;
                             var levelMap21: LevelMap;
-                            var flag10: Bool;
                             var i6: Int;
                             var hiddenTriggers: Array<en.inter.HiddenTrigger>;
                             var roomAt18: Room;
@@ -963,6 +962,7 @@ class HiddenTrigger extends en.Interactive {
                                     this.used = false;
                                 }
                             } else {
+                                var flag10: Bool;
                                 if (Std.is(by, en.Hero)) {
                                     boss = this._level.boss;
                                     if (boss._level == null) {
@@ -1675,10 +1675,8 @@ class HiddenTrigger extends en.Interactive {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
-                var mCx: Int;
-                mCx = m.cx;
-                var mCy: Int;
-                mCy = m.cy;
+                var mCx: Int = m.cx;
+                var mCy: Int = m.cy;
                 flag = mCx >= roomAt3.x + spotCastleEliteRoom.cx && mCx < roomAt3.x + spotCastleEliteRoom.cx + spotCastleEliteRoom.width && mCy >= roomAt3.y + spotCastleEliteRoom.cy && mCy < roomAt3.y + spotCastleEliteRoom.cy + spotCastleEliteRoom.height;
             } else {
                 flag = false;

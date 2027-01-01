@@ -37,8 +37,8 @@ class Grenader extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -102,9 +102,8 @@ class Grenader extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -157,6 +156,7 @@ class Grenader extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag2 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -369,22 +369,17 @@ class Grenader extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2.canBeHitBy(g)) {
                 var distSq: Float;
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var gX: Float;
-                    gX = (g.cx + g.xr) * 24.0;
-                    var gCenterY: Float;
-                    gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var eX: Float;
-                    eX = (e2.cx + e2.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    var gX: Float = (g.cx + g.xr) * 24.0;
+                    var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var eX: Float = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     distSq = (gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY);
                 }
                 flag = distSq <= r * r;
@@ -422,8 +417,7 @@ class Grenader extends en.Mob {
                 case TBool:
                     infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var infPower3: Array<Float>;
-                    infPower3 = infPower;
+                    var infPower3: Array<Float> = infPower;
                     if (infPower3.length == 1) {
                         if (flag2 || Cdb.NO_RANDOM) {
                             infPower2 = infPower3[0];
@@ -472,24 +466,19 @@ class Grenader extends en.Mob {
                     if (listCurrentQuadElement == null) {
                         distSq = 99999.0;
                     } else {
-                        var value10: Float;
-                        value10 = 0.020833333333333332;
-                        var dx: Float;
-                        dx = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var gCenterY: Float;
-                        gCenterY = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
+                        var value10: Float = 0.020833333333333332;
+                        var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
                         distSq = dx * dx + gCenterY * gCenterY;
                     }
                     dist = Math.sqrt(distSq);
                 }
                 if (dist < infRadius) {
-                    var baseDmg: Float;
-                    baseDmg = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    var baseDmg: Float = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
                     if (baseDmg <= 0.0) {
                         continue;
                     }
-                    var is2: Bool;
-                    is2 = true;
+                    var is2: Bool = true;
                     if (g.parent != null) {
                         is2 = Std.is(g.parent, en.Hero);
                     }

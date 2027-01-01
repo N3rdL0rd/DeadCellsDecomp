@@ -14,7 +14,6 @@ class TierItemFound extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var flag: Bool;
         super();
         hero.cancelVelocities();
         var itemKind: tool.InventItemKind = item.kind;
@@ -167,6 +166,7 @@ class TierItemFound extends GameCinematic {
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
     }, 0, null);
+                var flag: Bool;
                 if (hero._level != null) {
                     var levelMap: LevelMap;
                     if (hero._level == null) {

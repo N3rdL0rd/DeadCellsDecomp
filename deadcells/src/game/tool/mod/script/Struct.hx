@@ -112,8 +112,7 @@ class Struct {
             if (levelRoomNode == null) {
                 throw "A null room is present in struct.all";
             }
-            var roomNode: tool.mod.script.RoomNode;
-            roomNode = tool.mod.script.RoomNode.p_RoomMap.get(levelRoomNode);
+            var roomNode: tool.mod.script.RoomNode = tool.mod.script.RoomNode.p_RoomMap.get(levelRoomNode);
             if (roomNode == null) {
                 tool.mod.script.Struct.p_allRooms.push(new tool.mod.script.RoomNode(levelRoomNode));
             } else {

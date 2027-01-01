@@ -54,7 +54,6 @@ class Blueprint extends en.Loot {
 
     public override function canBeActivated(by: en.Hero): Bool {
         var levelMap: LevelMap;
-        var flag: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -90,7 +89,7 @@ class Blueprint extends en.Loot {
         var n9: Int;
         var n10: Int;
         var levelMap14: LevelMap;
-        var noColl: Bool;
+        var flag: Bool;
         if (!this.magneting) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -166,7 +165,7 @@ class Blueprint extends en.Loot {
                             flag4 = false;
                         } else {
                             fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                            flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag4 = true;
@@ -219,7 +218,8 @@ class Blueprint extends en.Loot {
                                 flag10 = false;
                             } else {
                                 fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
+                                flag10 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag10 = true;
@@ -306,7 +306,8 @@ class Blueprint extends en.Loot {
                                         flag13 = false;
                                     } else {
                                         fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag13 = true; } else { flag13 = false; }
+                                        flag13 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag13 = true;
@@ -370,7 +371,8 @@ class Blueprint extends en.Loot {
                                         flag15 = false;
                                     } else {
                                         fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag15 = true; } else { flag15 = false; }
+                                        flag15 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag15 = true;
@@ -459,6 +461,7 @@ class Blueprint extends en.Loot {
         } else {
             flag = false;
         }
+        var noColl: Bool;
         if (flag) {
             if (this._level == null) {
                 levelMap14 = null;
@@ -621,7 +624,7 @@ class Blueprint extends en.Loot {
             flag4 = false;
         } else {
             var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag4 = true; } else { flag4 = false; }
+            flag4 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
         }
         if (flag4) {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));

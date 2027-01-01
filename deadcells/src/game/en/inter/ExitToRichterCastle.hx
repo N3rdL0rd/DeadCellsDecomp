@@ -94,13 +94,10 @@ class ExitToRichterCastle extends en.Interactive {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     if (levelMap2.hasColl(byCx, belowByCy)) {
-                        var byYr: Float;
-                        byYr = by.yr;
+                        var byYr: Float = by.yr;
                         var levelMap3: LevelMap = (by._level == null ? null : by._level.map);
                         if (byYr >= levelMap3.getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                             return true;
@@ -116,10 +113,8 @@ class ExitToRichterCastle extends en.Interactive {
                     } else {
                         return false;
                     }
-                    var byCx2: Int;
-                    byCx2 = by.cx;
-                    var byCy: Int;
-                    byCy = by.cy;
+                    var byCx2: Int = by.cx;
+                    var byCy: Int = by.cy;
                     var collision: Int;
                     if (byCx2 >= 0 && byCx2 < levelMap4.wid && byCy >= 0 && byCy < levelMap4.hei) {
                         collision = levelMap4.collisions[byCx2 + byCy * levelMap4.wid];

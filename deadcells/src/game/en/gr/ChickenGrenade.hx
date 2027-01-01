@@ -48,8 +48,7 @@ class ChickenGrenade extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf3: Data.Affix;
-                inf3 = Data.affix.byId.get("PoisonDeploy");
+                var inf3: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
@@ -61,17 +60,12 @@ class ChickenGrenade extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
-                var mobData: Data.Mob;
-                mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Data.Affix;
-                affixData = Data.affix.byId.get("MiracleOfLife");
-                var propsPower: Dynamic;
-                propsPower = affixData.props.power;
+                var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
+                var propsPower: Dynamic = affixData.props.power;
                 var propsPower2: Float;
-                var rand: libs.Rand;
-                rand = null;
-                var flag: Bool;
-                flag = false;
+                var rand: libs.Rand = null;
+                var flag: Bool = false;
                 if (propsPower == null) {
                     propsPower2 = 0.0;
                 } else {
@@ -83,8 +77,7 @@ class ChickenGrenade extends en.Grenade {
                         case TBool:
                             propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var propsPower3: Array<Float>;
-                            propsPower3 = propsPower;
+                            var propsPower3: Array<Float> = propsPower;
                             if (propsPower3.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
                                     propsPower2 = propsPower3[0];
@@ -123,12 +116,10 @@ class ChickenGrenade extends en.Grenade {
                             propsPower2 = 0.0;
                     }
                 }
-                var n: Int;
-                n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
+                var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var i: Int;
-                i = 0;
+                var i: Int = 0;
                 var rtBound:Int = n;
                 while (i < rtBound) {
                     i++;
@@ -154,31 +145,12 @@ class ChickenGrenade extends en.Grenade {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var flag: Bool;
-        if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
-            if (levelMap.hasCollEq(cx2, cy2, 225, 1)) {
-                var flag2: Bool;
-                if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
-                    if (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0) {
-                        if (levelMap.hasColl(cx2, cy2 + 1)) {
-                            flag2 = cx2 >= 0 && cx2 < levelMap.wid && cy2 - 1 >= 0 && cy2 - 1 < levelMap.hei && levelMap.collisions[cx2 + (cy2 - 1) * levelMap.wid] & 512 != 0;
-                        } else {
-                            flag2 = true;
-                        }
-                    } else {
-                        flag2 = false;
-                    }
-                } else {
-                    flag2 = false;
-                }
-                flag = !flag2;
-            } else {
-                flag = false;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (cx2 >= 0
+            && cx2 < levelMap.wid
+            && cy2 >= 0
+            && cy2 < levelMap.hei
+            && levelMap.hasCollEq(cx2, cy2, 225, 1)
+            && !(cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0 && (!levelMap.hasColl(cx2, cy2 + 1) || cx2 >= 0 && cx2 < levelMap.wid && cy2 - 1 >= 0 && cy2 - 1 < levelMap.hei && levelMap.collisions[cx2 + (cy2 - 1) * levelMap.wid] & 512 != 0))) {
             super.setPosCase(this.parentHero.cx, this.parentHero.cy, null, null);
         }
     }
@@ -196,14 +168,12 @@ class ChickenGrenade extends en.Grenade {
         }
         var targets: Array<Entity> = entitys;
         for (e in targets) {
-            var ratio: Float;
-            ratio = super.getIntensityFromDist(e, range);
+            var ratio: Float = super.getIntensityFromDist(e, range);
             var parentHero: en.Hero;
             parentHero = this.parentHero;
             var parentItem: tool.InventItem;
             parentItem = this.parentItem;
-            var power2: Dynamic;
-            power2 = power;
+            var power2: Dynamic = power;
             var power3: Float;
             var value: Float;
             var rng: libs.Rand = null;

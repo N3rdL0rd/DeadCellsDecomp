@@ -177,10 +177,8 @@ class BouncingStoneBullet extends en.Bullet {
                 if (e.spr != null) {
                     tool.OnionSkin.fromEntity(e, null, 13369344, 0.4, false);
                 }
-                var value: Null<Float>;
-                value = 0.05;
-                var value2: Null<Float>;
-                value2 = 0.05;
+                var value: Null<Float> = 0.05;
+                var value2: Null<Float> = 0.05;
                 if (value2 == null) {
                     value2 = 0.1;
                 }
@@ -190,8 +188,7 @@ class BouncingStoneBullet extends en.Bullet {
                 this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 super.playHitSound();
                 if (!e.dontStopBullets && super.hasAmmoToRetrieve() && super.stickAmmoOnVictims()) {
-                    var a: en.loot.Ammo;
-                    a = super.createAmmoDrop();
+                    var a: en.loot.Ammo = super.createAmmoDrop();
                     a.stickToEntity(this, e);
                 }
                 if (this.cd.has("heroTouch")) {
@@ -225,8 +222,7 @@ class BouncingStoneBullet extends en.Bullet {
                 case TBool:
                     propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var propsPower3: Array<Float>;
-                    propsPower3 = propsPower;
+                    var propsPower3: Array<Float> = propsPower;
                     if (propsPower3.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             propsPower2 = propsPower3[0];
@@ -454,14 +450,10 @@ class BouncingStoneBullet extends en.Bullet {
         }
         if (!flag && !this.cd.has("preventCatch") && !this.cd.has("heroTouch")) {
             if (this.parent.affects[3].length <= 0) {
-                var parent4: Entity;
-                parent4 = this.parent;
-                var dx: Float;
-                dx = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
-                var parent2: Entity;
-                parent2 = this.parent;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+                var parent4: Entity = this.parent;
+                var dx: Float = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
+                var parent2: Entity = this.parent;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
                 if (Math.sqrt(dx * dx + centerY * centerY) < this.parent.radius + this.pickupWidth) {
                     this.heroTouch();
                 }

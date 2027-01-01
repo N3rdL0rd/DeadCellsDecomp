@@ -24,30 +24,19 @@ class Decoy extends en.Mob {
         var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
         var e: tool.Team.TeamIterator;
-        var flag: Bool;
         var levelMap: LevelMap;
-        var flag2: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
-        var flag4: Bool;
         var levelMap4: LevelMap;
-        var flag5: Bool;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag7: Bool;
         var levelMap7: LevelMap;
-        var flag8: Bool;
-        var flag9: Bool;
         var levelMap8: LevelMap;
         var levelMap9: LevelMap;
-        var flag11: Bool;
         var levelMap10: LevelMap;
-        var flag12: Bool;
         var levelMap11: LevelMap;
         var levelMap12: LevelMap;
-        var flag14: Bool;
         var levelMap13: LevelMap;
-        var flag15: Bool;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var dir: Int;
         var tier: Int = owner.getRelevantTierFor(i);
@@ -104,7 +93,9 @@ class Decoy extends en.Mob {
                 continue;
             }
             var e2: en.Mob = (cast e : en.Mob);
+            var flag2: Bool;
             if (e2.aTarget != owner) {
+                var flag: Bool;
                 if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                     flag = false;
                 } else {
@@ -115,11 +106,8 @@ class Decoy extends en.Mob {
                     }
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
-                    if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
-                        flag = levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag = true;
-                    }
+                    flag = !(cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei)
+                        || levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0;
                 }
                 if (flag) {
                     var leftCx: Int = this.cx - 1;
@@ -145,6 +133,7 @@ class Decoy extends en.Mob {
                         } else {
                             levelMap2 = e2._level.map;
                         }
+                        var flag4: Bool;
                         if (!(n13 >= 0 && n13 < levelMap2.wid && y >= 0 && y < levelMap2.hei) || (n13 >= 0 && n13 < levelMap2.wid && y >= 0 && y < levelMap2.hei ? levelMap2.collisions[n13 + y * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n13 + y * levelMap2.wid] & 4 == 0) {
                             if (probeFlag) {
                                 if (e2._level == null) {
@@ -172,6 +161,7 @@ class Decoy extends en.Mob {
                         } else {
                             flag4 = true;
                         }
+                        var flag5: Bool;
                         if (!flag4) {
                             if (e2._level == null) {
                                 levelMap4 = null;
@@ -184,17 +174,19 @@ class Decoy extends en.Mob {
                                 flag5 = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (omitted2 > 31 ? fastSpot.high : fastSpot.low) & 1 << omitted2 != 0) { flag5 = true; } else { flag5 = false; }
+                                flag5 = fastSpot != null && (omitted2 > 31 ? fastSpot.high : fastSpot.low) & 1 << omitted2 != 0;
                             }
                         } else {
                             flag5 = true;
                         }
+                        var flag9: Bool;
                         if (flag5) {
                             if (e2._level == null) {
                                 levelMap5 = null;
                             } else {
                                 levelMap5 = e2._level.map;
                             }
+                            var flag7: Bool;
                             if (!(n15 >= 0 && n15 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) || (n15 >= 0 && n15 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei ? levelMap5.collisions[n15 + y2 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n15 + y2 * levelMap5.wid] & 4 == 0) {
                                 if (probeFlag) {
                                     if (e2._level == null) {
@@ -222,6 +214,7 @@ class Decoy extends en.Mob {
                             } else {
                                 flag7 = true;
                             }
+                            var flag8: Bool;
                             if (!flag7) {
                                 if (e2._level == null) {
                                     levelMap7 = null;
@@ -234,7 +227,8 @@ class Decoy extends en.Mob {
                                     flag8 = false;
                                 } else {
                                     var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (omitted3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << omitted3 != 0) { flag8 = true; } else { flag8 = false; }
+                                    flag8 = fastSpot2 != null
+                                        && (omitted3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << omitted3 != 0;
                                 }
                             } else {
                                 flag8 = true;
@@ -279,6 +273,7 @@ class Decoy extends en.Mob {
                                     } else {
                                         levelMap8 = e2._level.map;
                                     }
+                                    var flag11: Bool;
                                     if (!(n11 >= 0 && n11 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei) || (n11 >= 0 && n11 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei ? levelMap8.collisions[n11 + i2 * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n11 + i2 * levelMap8.wid] & 4 == 0) {
                                         if (probeFlag) {
                                             if (e2._level == null) {
@@ -306,6 +301,7 @@ class Decoy extends en.Mob {
                                     } else {
                                         flag11 = true;
                                     }
+                                    var flag12: Bool;
                                     if (!flag11) {
                                         if (e2._level == null) {
                                             levelMap10 = null;
@@ -318,7 +314,8 @@ class Decoy extends en.Mob {
                                             flag12 = false;
                                         } else {
                                             var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (omitted4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << omitted4 != 0) { flag12 = true; } else { flag12 = false; }
+                                            flag12 = fastSpot3 != null
+                                                && (omitted4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << omitted4 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -341,6 +338,7 @@ class Decoy extends en.Mob {
                                     } else {
                                         levelMap11 = e2._level.map;
                                     }
+                                    var flag14: Bool;
                                     if (!(i3 >= 0 && i3 < levelMap11.wid && n11 >= 0 && n11 < levelMap11.hei) || (i3 >= 0 && i3 < levelMap11.wid && n11 >= 0 && n11 < levelMap11.hei ? levelMap11.collisions[i3 + n11 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i3 + n11 * levelMap11.wid] & 4 == 0) {
                                         if (probeFlag) {
                                             if (e2._level == null) {
@@ -368,6 +366,7 @@ class Decoy extends en.Mob {
                                     } else {
                                         flag14 = true;
                                     }
+                                    var flag15: Bool;
                                     if (!flag14) {
                                         if (e2._level == null) {
                                             levelMap13 = null;
@@ -380,7 +379,8 @@ class Decoy extends en.Mob {
                                             flag15 = false;
                                         } else {
                                             var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (omitted5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << omitted5 != 0) { flag15 = true; } else { flag15 = false; }
+                                            flag15 = fastSpot4 != null
+                                                && (omitted5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << omitted5 != 0;
                                         }
                                     } else {
                                         flag15 = true;
@@ -510,10 +510,8 @@ class Decoy extends en.Mob {
     public override function onTouch(e: Entity): Void {
         var dist: Float;
         var distSq: Float;
-        var inRange: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
         super.onTouch(e);
+        var inRange: Bool;
         if (Std.is(e, en.Mob) && super.isOpponent(e)) {
             if (e == null) {
                 dist = 99999.0;
@@ -529,11 +527,11 @@ class Decoy extends en.Mob {
         } else {
             inRange = false;
         }
+        var flag3: Bool;
         if (inRange) {
             var cd2: tool.Cooldown = this.cd;
             var n: Int = -1874853888 | (e.__uid & 2097151);
-            flag2 = cd2._hasSetF(n, 0.6 * this.cd.baseFps, false);
-            flag3 = !flag2;
+            flag3 = !cd2._hasSetF(n, 0.6 * this.cd.baseFps, false);
         } else {
             flag3 = false;
         }
@@ -623,7 +621,6 @@ class Decoy extends en.Mob {
         var value6: Float;
         var e2Hei: Float;
         var value7: Float;
-        var flag: Bool;
         var flag2: Bool;
         var levelMap: LevelMap;
         var e2Cx3: Int;
@@ -632,7 +629,6 @@ class Decoy extends en.Mob {
         var e2Cx4: Int;
         var n2: Int;
         var e2Cy4: Int;
-        var tr0_var361_2: Bool;
         var cx6: Int;
         var cx7: Float;
         var xr4: Float;
@@ -783,7 +779,6 @@ class Decoy extends en.Mob {
         var itemData: Data.Item;
         var props4: Data.Item_props;
         var debuff: Null<Float>;
-        var flag22: Bool;
         var dist2: Float;
         var distSq: Float;
         var cx8: Int;
@@ -1001,6 +996,7 @@ class Decoy extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var flag: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                 if (e == null) {
                     dist = 99999.0;
@@ -1031,6 +1027,7 @@ class Decoy extends en.Mob {
             } else {
                 flag = false;
             }
+            var tr0_var361_2: Bool;
             if (flag) {
                 var levelMap: level.LevelMap;
                 var levelMap2: level.LevelMap;
@@ -1125,7 +1122,8 @@ class Decoy extends en.Mob {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -1178,7 +1176,8 @@ class Decoy extends en.Mob {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -1265,7 +1264,8 @@ class Decoy extends en.Mob {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -1329,7 +1329,8 @@ class Decoy extends en.Mob {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -1504,26 +1505,12 @@ class Decoy extends en.Mob {
                 }
             }
         }
+        var flag22: Bool;
         if (this._level != null) {
             var n72: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            if (null != null) {
-                flag22 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    flag22 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n72 != null) {
-                        flag22 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n72, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            flag22 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            flag22 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            flag22 = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n72 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n72, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             flag22 = false;
         }
@@ -1692,10 +1679,8 @@ class Decoy extends en.Mob {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -1732,10 +1717,8 @@ class Decoy extends en.Mob {
             if (this.life > 0 && !this.destroyed) {
                 super.say(str, null, null, null);
                 if (this.lastSay != null) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();

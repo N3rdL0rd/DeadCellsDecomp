@@ -118,14 +118,10 @@ class DarknessRemover extends en.Interactive {
             for (e in this._level.getEntities(en.inter.DarknessRemover)) {
                 var inRange: Bool;
                 if (e != this) {
-                    var eCellX: Float;
-                    eCellX = e.cx + e.xr;
-                    var eCenterY: Float;
-                    eCenterY = e.cy + e.yr - 0.020833333333333332 * e.hei;
-                    var value3: Float;
-                    value3 = this.cx + 0.5;
-                    var value4: Float;
-                    value4 = this.cy + 0.5;
+                    var eCellX: Float = e.cx + e.xr;
+                    var eCenterY: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+                    var value3: Float = this.cx + 0.5;
+                    var value4: Float = this.cy + 0.5;
                     inRange = Math.sqrt((eCellX - value3) * (eCellX - value3) + (eCenterY - value4) * (eCenterY - value4)) <= 4.0;
                 } else {
                     inRange = false;
@@ -274,37 +270,29 @@ class DarknessRemover extends en.Interactive {
             var i: Int = 0;
             for (c in this.holes) {
                 c.s.set_visible(true);
-                var cS2: HSprite;
-                cS2 = c.s;
+                var cS2: HSprite = c.s;
                 var moved2175: Float = Math.cos(pr.Game.ME.ftime * 0.02 + i * 1.5) * 3.0;
                 cS2.posChanged = true;
                 @:bypassAccessor cS2.x = moved2175;
-                var cS3: HSprite;
-                cS3 = c.s;
+                var cS3: HSprite = c.s;
                 var moved2350: Float = Math.sin(pr.Game.ME.ftime * 0.011 + i * 1.5) * 3.0;
                 cS3.posChanged = true;
                 @:bypassAccessor cS3.y = moved2350;
-                var cS4: HSprite;
-                cS4 = c.s;
+                var cS4: HSprite = c.s;
                 var spin: Float = super.get_tmod() * c.dr;
                 cS4.posChanged = true;
                 @:bypassAccessor cS4.rotation += spin;
-                var cS5: HSprite;
-                cS5 = c.s;
-                var value: Float;
-                value = 2.0 * r * c.scale;
-                var cS: HSprite;
-                cS = c.s;
+                var cS5: HSprite = c.s;
+                var value: Float = 2.0 * r * c.scale;
+                var cS: HSprite = c.s;
                 var iPoint: h2d.col.IPoint;
                 if (!cS.destroyed && cS.lib != null && cS.groupName != null && cS.frameData != null) {
                     var frameData: FrameData;
                     frameData = cS.frameData;
                     cS.rawTile.setPosition(frameData.x, frameData.y);
                     cS.rawTile.setSize(frameData.wid, frameData.hei);
-                    var realX2: Float;
-                    realX2 = frameData.realX;
-                    var realY2: Float;
-                    realY2 = frameData.realY;
+                    var realX2: Float = frameData.realX;
+                    var realY2: Float = frameData.realY;
                     var realWid: Float = frameData.realWid;
                     var realHei: Float = frameData.realHei;
                     iPoint = new h2d.col.IPoint();
@@ -337,8 +325,7 @@ class DarknessRemover extends en.Interactive {
                 }
                 cS.rawTile.dx = iPoint.x;
                 cS.rawTile.dy = iPoint.y;
-                var scaleX: Float;
-                scaleX = value / (cS.rawTile.width - 40);
+                var scaleX: Float = value / (cS.rawTile.width - 40);
                 cS5.posChanged = true;
                 @:bypassAccessor cS5.scaleX = scaleX;
                 cS5.posChanged = true;
@@ -374,8 +361,7 @@ class DarknessRemover extends en.Interactive {
             var l: tool.EntityLight = this.cachedLights[0];
             l.offY = super.get_headY() - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
             if (!this.permanent && !this.active) {
-                var intensity: Float;
-                intensity = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
+                var intensity: Float = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                 l.invalidateDebug = true;
                 l.l.shader.intensity = intensity * l.globalAlpha;
                 l.intensity = intensity;
@@ -416,46 +402,26 @@ class DarknessRemover extends en.Interactive {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var cx2: Float;
-                        cx2 = this.cx;
-                        var xr2: Float;
-                        xr2 = this.xr;
-                        var value3: Float;
-                        value3 = cx2 + this.xr;
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var eCx2: Float;
-                        eCx2 = e.cx;
-                        var eXr: Float;
-                        eXr = e.xr;
-                        var value4: Float;
-                        value4 = value3 - (eCx2 + e.xr);
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var cy3: Float;
-                        cy3 = this.cy;
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var value5: Float;
-                        value5 = cy3 + this.yr;
-                        var hei2: Float;
-                        hei2 = this.hei;
-                        var value6: Float;
-                        value6 = value5 - 0.020833333333333332 * this.hei;
-                        var eCy: Int;
-                        eCy = e.cy;
-                        var eCy2: Float;
-                        eCy2 = e.cy;
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var value7: Float;
-                        value7 = eCy2 + e.yr;
-                        var eHei: Float;
-                        eHei = e.hei;
-                        var value8: Float;
-                        value8 = value7 - 0.020833333333333332 * e.hei;
+                        var cx3: Int = this.cx;
+                        var cx2: Float = this.cx;
+                        var xr2: Float = this.xr;
+                        var value3: Float = cx2 + this.xr;
+                        var eCx: Int = e.cx;
+                        var eCx2: Float = e.cx;
+                        var eXr: Float = e.xr;
+                        var value4: Float = value3 - (eCx2 + e.xr);
+                        var cy2: Int = this.cy;
+                        var cy3: Float = this.cy;
+                        var yr2: Float = this.yr;
+                        var value5: Float = cy3 + this.yr;
+                        var hei2: Float = this.hei;
+                        var value6: Float = value5 - 0.020833333333333332 * this.hei;
+                        var eCy: Int = e.cy;
+                        var eCy2: Float = e.cy;
+                        var eYr: Float = e.yr;
+                        var value7: Float = eCy2 + e.yr;
+                        var eHei: Float = e.hei;
+                        var value8: Float = value7 - 0.020833333333333332 * e.hei;
                         distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                     }
                     dist = Math.sqrt(distSq);
@@ -541,7 +507,8 @@ class DarknessRemover extends en.Interactive {
                                     tr0Var45 = false;
                                 } else {
                                     var tr0Var46: SpotFlags = tr0Var251.fastSpots[tr0Var256];
-                                    if (tr0Var46 != null && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0) { tr0Var45 = true; } else { tr0Var45 = false; }
+                                    tr0Var45 = tr0Var46 != null
+                                        && (tr0Var253 > 31 ? tr0Var46.high : tr0Var46.low) & 1 << tr0Var253 != 0;
                                 }
                             } else {
                                 tr0Var45 = true;
@@ -594,7 +561,8 @@ class DarknessRemover extends en.Interactive {
                                         tr0Var50 = false;
                                     } else {
                                         var tr0Var368: SpotFlags = tr0Var358.fastSpots[tr0Var363];
-                                        if (tr0Var368 != null && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0) { tr0Var50 = true; } else { tr0Var50 = false; }
+                                        tr0Var50 = tr0Var368 != null
+                                            && (tr0Var360 > 31 ? tr0Var368.high : tr0Var368.low) & 1 << tr0Var360 != 0;
                                     }
                                 } else {
                                     tr0Var50 = true;
@@ -669,7 +637,8 @@ class DarknessRemover extends en.Interactive {
                                                 tr0Var65 = false;
                                             } else {
                                                 var tr0Var497: SpotFlags = tr0Var487.fastSpots[tr0Var492];
-                                                if (tr0Var497 != null && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0) { tr0Var65 = true; } else { tr0Var65 = false; }
+                                                tr0Var65 = tr0Var497 != null
+                                                    && (tr0Var489 > 31 ? tr0Var497.high : tr0Var497.low) & 1 << tr0Var489 != 0;
                                             }
                                         } else {
                                             tr0Var65 = true;
@@ -720,7 +689,8 @@ class DarknessRemover extends en.Interactive {
                                                 tr0Var617 = false;
                                             } else {
                                                 var tr0Var620: SpotFlags = tr0Var609.fastSpots[tr0Var614];
-                                                if (tr0Var620 != null && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0) { tr0Var617 = true; } else { tr0Var617 = false; }
+                                                tr0Var617 = tr0Var620 != null
+                                                    && (tr0Var611 > 31 ? tr0Var620.high : tr0Var620.low) & 1 << tr0Var611 != 0;
                                             }
                                         } else {
                                             tr0Var617 = true;
@@ -807,14 +777,11 @@ class DarknessRemover extends en.Interactive {
                     tr0Var397_2 = false;
                 }
                 if (tr0Var397_2) {
-                    var found: Bool;
-                    found = false;
-                    var level2: pr.Level;
-                    level2 = this._level;
+                    var found: Bool = false;
+                    var level2: pr.Level = this._level;
                     var entitiesByClass: haxe.ds.IntMap<Dynamic>;
                     entitiesByClass = this._level.entitiesByClass;
-                    var value: Dynamic;
-                    value = (cast entitiesByClass.get(47871));
+                    var value: Dynamic = (cast entitiesByClass.get(47871));
                     for (e in (cast value : Array<en.inter.DarknessRemover>)) {
                         var flag2: Bool;
                         if (e != this && e.active) {
@@ -822,46 +789,26 @@ class DarknessRemover extends en.Interactive {
                             if (e == null) {
                                 dist = 99999.0;
                             } else {
-                                var cx6: Int;
-                                cx6 = this.cx;
-                                var cx7: Float;
-                                cx7 = this.cx;
-                                var xr4: Float;
-                                xr4 = this.xr;
-                                var value10: Float;
-                                value10 = (cx7 + this.xr) * 24.0;
-                                var cy6: Int;
-                                cy6 = this.cy;
-                                var cy7: Float;
-                                cy7 = this.cy;
-                                var yr4: Float;
-                                yr4 = this.yr;
-                                var value11: Float;
-                                value11 = (cy7 + this.yr) * 24.0;
-                                var hei4: Float;
-                                hei4 = this.hei;
-                                var value12: Float;
-                                value12 = value11 - this.hei * 0.5;
-                                var e1Cx: Int;
-                                e1Cx = e.cx;
-                                var e1Cx2: Float;
-                                e1Cx2 = e.cx;
-                                var e1Xr: Float;
-                                e1Xr = e.xr;
-                                var value13: Float;
-                                value13 = (e1Cx2 + e.xr) * 24.0;
-                                var e1Cy: Int;
-                                e1Cy = e.cy;
-                                var e1Cy2: Float;
-                                e1Cy2 = e.cy;
-                                var e1Yr: Float;
-                                e1Yr = e.yr;
-                                var value14: Float;
-                                value14 = (e1Cy2 + e.yr) * 24.0;
-                                var e1Hei: Float;
-                                e1Hei = e.hei;
-                                var value15: Float;
-                                value15 = e.hei * 0.5;
+                                var cx6: Int = this.cx;
+                                var cx7: Float = this.cx;
+                                var xr4: Float = this.xr;
+                                var value10: Float = (cx7 + this.xr) * 24.0;
+                                var cy6: Int = this.cy;
+                                var cy7: Float = this.cy;
+                                var yr4: Float = this.yr;
+                                var value11: Float = (cy7 + this.yr) * 24.0;
+                                var hei4: Float = this.hei;
+                                var value12: Float = value11 - this.hei * 0.5;
+                                var e1Cx: Int = e.cx;
+                                var e1Cx2: Float = e.cx;
+                                var e1Xr: Float = e.xr;
+                                var value13: Float = (e1Cx2 + e.xr) * 24.0;
+                                var e1Cy: Int = e.cy;
+                                var e1Cy2: Float = e.cy;
+                                var e1Yr: Float = e.yr;
+                                var value14: Float = (e1Cy2 + e.yr) * 24.0;
+                                var e1Hei: Float = e.hei;
+                                var value15: Float = e.hei * 0.5;
                                 dist = Math.sqrt((value10 - value13) * (value10 - value13) + (value12 - (value14 - value15)) * (value12 - (value14 - value15)));
                             }
                             flag2 = dist <= e.getLightRadius() * 1.1;
@@ -885,46 +832,26 @@ class DarknessRemover extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var cx8: Int;
-                    cx8 = this.cx;
-                    var cx9: Float;
-                    cx9 = this.cx;
-                    var xr5: Float;
-                    xr5 = this.xr;
-                    var value17: Float;
-                    value17 = (cx9 + this.xr) * 24.0;
-                    var cy8: Int;
-                    cy8 = this.cy;
-                    var cy9: Float;
-                    cy9 = this.cy;
-                    var yr5: Float;
-                    yr5 = this.yr;
-                    var value18: Float;
-                    value18 = (cy9 + this.yr) * 24.0;
-                    var hei5: Float;
-                    hei5 = this.hei;
-                    var value19: Float;
-                    value19 = value18 - this.hei * 0.5;
-                    var eCx7: Int;
-                    eCx7 = e.cx;
-                    var eCx8: Float;
-                    eCx8 = e.cx;
-                    var eXr3: Float;
-                    eXr3 = e.xr;
-                    var value20: Float;
-                    value20 = (eCx8 + e.xr) * 24.0;
-                    var eCy7: Int;
-                    eCy7 = e.cy;
-                    var eCy8: Float;
-                    eCy8 = e.cy;
-                    var eYr3: Float;
-                    eYr3 = e.yr;
-                    var value22: Float;
-                    value22 = (eCy8 + e.yr) * 24.0;
-                    var eHei3: Float;
-                    eHei3 = e.hei;
-                    var value23: Float;
-                    value23 = e.hei * 0.5;
+                    var cx8: Int = this.cx;
+                    var cx9: Float = this.cx;
+                    var xr5: Float = this.xr;
+                    var value17: Float = (cx9 + this.xr) * 24.0;
+                    var cy8: Int = this.cy;
+                    var cy9: Float = this.cy;
+                    var yr5: Float = this.yr;
+                    var value18: Float = (cy9 + this.yr) * 24.0;
+                    var hei5: Float = this.hei;
+                    var value19: Float = value18 - this.hei * 0.5;
+                    var eCx7: Int = e.cx;
+                    var eCx8: Float = e.cx;
+                    var eXr3: Float = e.xr;
+                    var value20: Float = (eCx8 + e.xr) * 24.0;
+                    var eCy7: Int = e.cy;
+                    var eCy8: Float = e.cy;
+                    var eYr3: Float = e.yr;
+                    var value22: Float = (eCy8 + e.yr) * 24.0;
+                    var eHei3: Float = e.hei;
+                    var value23: Float = e.hei * 0.5;
                     dist = Math.sqrt((value17 - value20) * (value17 - value20) + (value19 - (value22 - value23)) * (value19 - (value22 - value23)));
                 }
                 if (this.getLightRadius() + e.radius >= dist) {
@@ -934,24 +861,8 @@ class DarknessRemover extends en.Interactive {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var n: Null<Int> = 3;
             var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-            var hasFlag: Bool;
-            if (null != null) {
-                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || !this.permanent && this.active && !this.cd.has("alive")) {
                 this.depleted = true;
                 this.active = false;
@@ -960,38 +871,18 @@ class DarknessRemover extends en.Interactive {
                 this.updateSprite();
                 this._level.fx.darknessRemoverVanish(super.get_headX(), super.get_headY(), 48.0, 2699335, null);
                 this._level.fx.brokenGlass(super.get_headX(), super.get_headY());
-                var lightColor: Int;
-                lightColor = this.getLightColor();
-                var value21: Null<Float>;
-                value21 = cast 1;
+                var lightColor: Int = this.getLightColor();
+                var value21: Null<Float> = cast 1;
                 if (value21 == null) {
                     value21 = 1.0;
                 }
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lightColor, 120.0, value21, null, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break1, super.get_headX(), super.get_headY(), null, null, null);
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var n2: Null<Int>;
-                n2 = 3;
-                var infosFlagsProps2: Data.Level_flagsProps;
-                infosFlagsProps2 = levelMap2.infos.flagsProps;
-                var hasFlag: Bool;
-                if (null != null) {
-                    hasFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (n2 != null) {
-                            hasFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                hasFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                            } else {
-                                hasFlag = null == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var n2: Null<Int> = 3;
+                var infosFlagsProps2: Data.Level_flagsProps = levelMap2.infos.flagsProps;
+                var hasFlag: Bool = null != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap2.infos.group == Data.Level_group.Challenge || levelMap2.infos.group == Data.Level_group.Transition)) {
                     super.destroy();
                 }

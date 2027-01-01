@@ -100,24 +100,8 @@ class Transition extends level.LevelStruct {
         super.buildSecondaryRooms();
         var n: Null<Int> = 6;
         var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-        var hasFlag: Bool;
-        if (n != null) {
-            hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = n != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag) {
             super.createNode("Blacksmith", null, null, null).addBefore(super.getId("Collector"), null);
         } else {
@@ -168,15 +152,14 @@ class Transition extends level.LevelStruct {
 
     public function checkForBank(): Bool {
         var counter: Null<Int>;
-        var flag: Bool;
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
         var all: Array<Dynamic>;
         var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var hasFlag: Bool;
         var dataLevel3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
         var level: Data.Level;
+        var flag: Bool;
         if (!(1.0 < this.get_bankChance())) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("BankUnlockPopUp")) {
@@ -213,26 +196,12 @@ class Transition extends level.LevelStruct {
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
+        var hasFlag: Bool;
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (bankChance < 0.0 ? 0.0 : (bankChance > 1.0 ? 1.0 : bankChance)) && !this.user.game.data.hasBankAppeared) {
             var n: Null<Int> = 14;
             var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
-            if (n != null) {
-                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            hasFlag = n != null ? lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             hasFlag = false;
         }

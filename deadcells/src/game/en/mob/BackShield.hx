@@ -45,9 +45,8 @@ class BackShield extends en.Mob {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap3: LevelMap;
-            var flag2: Bool;
+            var flag: Bool;
             if (this._level != null) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -100,6 +99,7 @@ class BackShield extends en.Mob {
             } else {
                 flag = false;
             }
+            var flag2: Bool;
             if (!flag) {
                 flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
             } else {
@@ -113,8 +113,8 @@ class BackShield extends en.Mob {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap3: LevelMap;
+            var flag: Bool;
             if (this._level != null) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -178,9 +178,8 @@ class BackShield extends en.Mob {
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
-            var flag: Bool;
             var levelMap3: LevelMap;
-            var flag3: Bool;
+            var flag: Bool;
             if (this._level != null) {
                 if (this._level == null) {
                     levelMap4 = null;
@@ -233,6 +232,7 @@ class BackShield extends en.Mob {
             } else {
                 flag = false;
             }
+            var flag3: Bool;
             if (flag) {
                 var arg0Dx: Float = this.dx;
                 flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -319,8 +319,7 @@ class BackShield extends en.Mob {
             }
             this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-                var value: Null<Float>;
-                value = 0.1;
+                var value: Null<Float> = 0.1;
                 if (value == null) {
                     value = 0.35;
                 }
@@ -334,8 +333,7 @@ class BackShield extends en.Mob {
                     super.onDelayedVolteCancel();
                     this.delayedVolte = null;
                 }
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 cd3.setF("keepDir", this.cd.baseFps, false);
                 super.lockAiS(0.3);
             }
@@ -387,52 +385,40 @@ class BackShield extends en.Mob {
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (super.get_pf() != this.aTarget.get_pf()) {
-                    var dx: Float;
-                    dx = this.cx - this.aTarget.cx;
+                    var dx: Float = this.cx - this.aTarget.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 1.0) {
                         this.move.stop();
                     } else {
-                        var minDist: Int;
-                        minDist = 3;
-                        var aTarget3: Entity;
-                        aTarget3 = this.aTarget;
+                        var minDist: Int = 3;
+                        var aTarget3: Entity = this.aTarget;
                         var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left: Int;
                             if (dir == -1) {
                                 left = super.get_pf().left;
                             } else {
-                                var pf: Platform;
-                                pf = super.get_pf();
+                                var pf: Platform = super.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left;
+                            var diff: Float = cellX - left;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
-                        var d: Int;
-                        d = Std.int(absDiff);
+                        var d: Int = Std.int(absDiff);
                         if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
-                            var mvWalk: tool.mv.MobWalk;
-                            mvWalk = super.get_mvWalk();
-                            var aTarget2: Entity;
-                            aTarget2 = this.aTarget;
+                            var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
+                            var aTarget2: Entity = this.aTarget;
                             mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
                                 var move: tool.AutoMove;
                                 move = this.move;
-                                var pf2: Platform;
-                                pf2 = super.get_pf();
-                                var aTarget4: Entity;
-                                aTarget4 = this.aTarget;
-                                var minDist2: Null<Int>;
-                                minDist2 = minDist;
+                                var pf2: Platform = super.get_pf();
+                                var aTarget4: Entity = this.aTarget;
+                                var minDist2: Null<Int> = minDist;
                                 if (minDist2 == null) {
                                     minDist2 = 0;
                                 }
@@ -441,17 +427,14 @@ class BackShield extends en.Mob {
                         }
                     }
                 } else {
-                    var aTarget5: Entity;
-                    aTarget5 = this.aTarget;
+                    var aTarget5: Entity = this.aTarget;
                     var distSq: Float;
                     if (aTarget5 == null) {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     if (distSq >= 49.0) {

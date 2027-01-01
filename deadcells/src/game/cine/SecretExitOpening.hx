@@ -111,24 +111,8 @@ class SecretExitOpening extends GameCinematic {
         var rtMeta: Null<Int> = null;
         var rtVisual: Null<Int> = null;
         var infosFlagsProps: Data.Level_flagsProps = curLevelMap.infos.flagsProps;
-        var hasFlag: Bool;
-        if (rtGen != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(rtGen, Int) != 0;
-        } else {
-            if (rtLoot != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rtLoot, Int) != 0;
-            } else {
-                if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (rtMeta != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rtMeta, Int) != 0;
-                    } else {
-                        hasFlag = rtVisual == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(rtVisual, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = rtGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rtGen, Int) != 0 : rtLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rtLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rtMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rtMeta, Int) != 0 : rtVisual == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(rtVisual, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition) {
             this.cm.__add(function() {
         var perma: Null<Bool> = true;

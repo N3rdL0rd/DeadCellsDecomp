@@ -168,8 +168,7 @@ class DecisionHelper<T> {
             if (this.all[i].out) {
                 continue;
             }
-            var curEntryPct: Float;
-            curEntryPct = this.all[i].score * pct;
+            var curEntryPct: Float = this.all[i].score * pct;
             if (chance >= total && chance < total + curEntryPct) {
                 return cast (this.all[i].item);
             }

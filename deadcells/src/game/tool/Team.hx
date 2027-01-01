@@ -26,10 +26,8 @@ class Team implements hxbit.Serializable {
     public function onReload(lvl: pr.Level): Void {
         var i: Int = 0;
         while (i < this.members.length) {
-            var lvlEntities: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
-            lvlEntities = lvl.entities;
-            var member: Entity;
-            member = this.members[i];
+            var lvlEntities: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = lvl.entities;
+            var member: Entity = this.members[i];
             if (Lambda.has(lvlEntities, member)) {
                 i++;
             } else {
@@ -45,8 +43,7 @@ class Team implements hxbit.Serializable {
         this.opponentMobsIterator = new tool.Team.TeamMobIterator(this);
         this.asMobs = ([] : Array<en.Mob>);
         for (e in this.members) {
-            var m: en.Mob;
-            m = Std.downcast(e, en.Mob);
+            var m: en.Mob = Std.downcast(e, en.Mob);
             if (m != null) {
                 this.asMobs.push(m);
             }

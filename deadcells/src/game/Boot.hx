@@ -103,8 +103,7 @@ class Boot extends hxd.App {
             var exePath: Array<String> = (pgPath == null ? null : pgPath.split("\\").join("/").split("/"));
             Sys.println("exePath:" + Std.string(exePath));
             if (exePath != null) {
-                var froot: String;
-                froot = sys.FileSystem.fullPath(exePath.join("/"));
+                var froot: String = sys.FileSystem.fullPath(exePath.join("/"));
                 if (sys.FileSystem.exists(froot + "/res.pak")) {
                     Sys.setCwd(froot);
                 }

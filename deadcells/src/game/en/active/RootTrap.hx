@@ -56,15 +56,13 @@ class RootTrap extends en.Active {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
             if (!this.cd.hasSetS("shakeX", Math.random() * 0.2, false)) {
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                 var x: Float;
                 x = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
                 spr2.x = x;
             }
             if (!this.cd.hasSetS("shakeY", Math.random() * 0.2, false)) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 var y: Float;
                 y = spr3.y + Math.random() * (Std.random(2) * 2 - 1);
                 spr3.y = y;
@@ -257,7 +255,8 @@ class RootTrap extends en.Active {
                                         tr0_var40 = false;
                                     } else {
                                         fastSpot = levelMap4.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        tr0_var40 = fastSpot != null
+                                            && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -310,7 +309,8 @@ class RootTrap extends en.Active {
                                             tr0_var45 = false;
                                         } else {
                                             fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            tr0_var45 = fastSpot2 != null
+                                                && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -397,7 +397,8 @@ class RootTrap extends en.Active {
                                                     tr0_var60 = false;
                                                 } else {
                                                     fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    tr0_var60 = fastSpot3 != null
+                                                        && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -461,7 +462,8 @@ class RootTrap extends en.Active {
                                                     tr0_var581 = false;
                                                 } else {
                                                     fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    tr0_var581 = fastSpot4 != null
+                                                        && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                                 }
                                             } else {
                                                 tr0_var581 = true;

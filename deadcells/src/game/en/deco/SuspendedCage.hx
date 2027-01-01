@@ -52,8 +52,7 @@ class SuspendedCage extends en.deco.Pendulum {
             if (!(str != null && dcFrame2 >= 0 && slib3.groups.exists(str))) {
                 flag = false;
             } else {
-                var group: LibGroup;
-                group = slib3.groups.get(str);
+                var group: LibGroup = slib3.groups.get(str);
                 flag = dcFrame2 < group.frames.length && group.frames[dcFrame2] != null;
             }
         } else {

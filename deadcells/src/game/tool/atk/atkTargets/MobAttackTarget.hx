@@ -72,15 +72,11 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 if (hero.inventory.hasItem("ASP_Shatter")) {
-                    var inf: Data.Item;
-                    inf = Data.item.byId.get("ASP_Shatter");
-                    var propsPower: Dynamic;
-                    propsPower = inf.props.power;
+                    var inf: Data.Item = Data.item.byId.get("ASP_Shatter");
+                    var propsPower: Dynamic = inf.props.power;
                     var propsPower2: Float;
-                    var rand: libs.Rand;
-                    rand = null;
-                    var flag: Bool;
-                    flag = false;
+                    var rand: libs.Rand = null;
+                    var flag: Bool = false;
                     if (propsPower == null) {
                         propsPower2 = 0.0;
                     } else {
@@ -92,8 +88,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                             case TBool:
                                 propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsPower3: Array<Float>;
-                                propsPower3 = propsPower;
+                                var propsPower3: Array<Float> = propsPower;
                                 if (propsPower3.length == 1) {
                                     if (flag || Cdb.NO_RANDOM) {
                                         propsPower2 = propsPower3[0];
@@ -132,20 +127,14 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                                 propsPower2 = 0.0;
                         }
                     }
-                    var heroBrutalityTier: Int;
-                    heroBrutalityTier = hero.brutalityTier;
-                    var heroSurvivalTier: Int;
-                    heroSurvivalTier = hero.survivalTier;
-                    var heroTacticTier: Int;
-                    heroTacticTier = hero.tacticTier;
+                    var heroBrutalityTier: Int = hero.brutalityTier;
+                    var heroSurvivalTier: Int = hero.survivalTier;
+                    var heroTacticTier: Int = hero.tacticTier;
                     var heroSurvivalTier2: Int = (heroTacticTier < heroSurvivalTier ? heroSurvivalTier : heroTacticTier);
-                    var propsPower8: Dynamic;
-                    propsPower8 = propsPower2;
+                    var propsPower8: Dynamic = propsPower2;
                     var heroBrutalityTier2: Int = (heroSurvivalTier2 < heroBrutalityTier ? heroBrutalityTier : heroSurvivalTier2);
-                    var dmg: Float;
-                    dmg = Const.scaleValueToTier(propsPower8, heroBrutalityTier2, cast(inf.commonProps.customScaling, Float));
-                    var atk2: tool.atk.AttackData;
-                    atk2 = tool.atk.AttackUtils.createFromHero(hero, dmg, null);
+                    var dmg: Float = Const.scaleValueToTier(propsPower8, heroBrutalityTier2, cast(inf.commonProps.customScaling, Float));
+                    var atk2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero, dmg, null);
                     atk2.addTag(7);
                     tool.atk.AttackUtils.hit(atk2, this.parent);
                 }
@@ -155,7 +144,6 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
 
     public override function postHitResultUpdate(atk: tool.atk.AttackData): Void {
         var inf: Data.Affix;
-        var hasDirectHitStunChance: Bool;
         var f: Float;
         var parent9: en.Mob;
         var parent3: en.Mob;
@@ -186,6 +174,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                 this.parent.setAffectS(8, cast(inf.props.duration, Float));
             }
         }
+        var hasDirectHitStunChance: Bool;
         if (atk.hitResult != HitResult.Miss && atk.hitResult != HitResult.Block && (atk.hasTag(18) || atk.source != null && Std.is(atk.source, en.Hero) && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && atk.dmgType == DamageType.Physical) {
             var parent7: en.Mob = this.parent;
             if (parent7._infos == null) {

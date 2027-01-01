@@ -44,12 +44,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbWeapons2: Int = inventory2.nbWeapons;
         for (i in 0...nbWeapons2) {
             if (inventory2.getEquippedWeaponOn(i) != null) {
-                var equippedWeaponOn: tool.InventItem;
-                equippedWeaponOn = inventory2.getEquippedWeaponOn(i);
-                var n3: Int;
-                n3 = 0;
-                var affixesLength: Int;
-                affixesLength = equippedWeaponOn.affixes.length;
+                var equippedWeaponOn: tool.InventItem = inventory2.getEquippedWeaponOn(i);
+                var n3: Int = 0;
+                var affixesLength: Int = equippedWeaponOn.affixes.length;
                 for (i2 in 0...affixesLength) {
                     if (equippedWeaponOn.affixes[i2] == "DoubleDamage") {
                         n3++;
@@ -61,12 +58,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbActives2: Int = inventory2.nbActives;
         for (i3 in 0...nbActives2) {
             if (inventory2.getActiveOn(i3) != null) {
-                var activeOn: tool.InventItem;
-                activeOn = inventory2.getActiveOn(i3);
-                var n4: Int;
-                n4 = 0;
-                var affixesLength2: Int;
-                affixesLength2 = activeOn.affixes.length;
+                var activeOn: tool.InventItem = inventory2.getActiveOn(i3);
+                var n4: Int = 0;
+                var affixesLength2: Int = activeOn.affixes.length;
                 for (i4 in 0...affixesLength2) {
                     if (activeOn.affixes[i4] == "DoubleDamage") {
                         n4++;
@@ -98,8 +92,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
             if (propsPrct2 == null) {
                 propsPrct = 0.0;
             } else {
-                var typeof2: Type.ValueType;
-                typeof2 = Type.typeof(propsPrct2);
+                var typeof2: Type.ValueType = Type.typeof(propsPrct2);
                 switch (typeof2) {
                     case TInt, TFloat:
                         propsPrct = cast(propsPrct2, Float);
@@ -114,12 +107,10 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                 propsPrct = cast(Std.parseInt("0x" + propsPrct3.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct4: Array<Float>;
-                            propsPrct4 = cast cast propsPrct2;
+                            var propsPrct4: Array<Float> = cast cast propsPrct2;
                             if (propsPrct4.length == 1) {
                                 if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                    var propsPrct5: Float;
-                                    propsPrct5 = propsPrct4[0];
+                                    var propsPrct5: Float = propsPrct4[0];
                                     var value: Float;
                                     if (rangeRng == null) {
                                         value = 0.9 + Math.random() * 0.20000000000000007;
@@ -129,8 +120,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                         rangeRng.seed = seed;
                                         value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value2: Float;
-                                    value2 = propsPrct5 * value;
+                                    var value2: Float = propsPrct5 * value;
                                     var propsPrct2: Float = (Type.typeof(propsPrct4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                     propsPrct = propsPrct2;
                                 } else {
@@ -141,15 +131,12 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                     propsPrct = (propsPrct4[0] + propsPrct4[1]) * 0.5;
                                 } else {
                                     if (rangeRng == null) {
-                                        var propsPrct6: Float;
-                                        propsPrct6 = propsPrct4[0];
+                                        var propsPrct6: Float = propsPrct4[0];
                                         var rangeUpper: Float = propsPrct4[1];
                                         propsPrct = propsPrct6 + Math.random() * (rangeUpper - propsPrct6);
                                     } else {
-                                        var propsPrct7: Float;
-                                        propsPrct7 = propsPrct4[0];
-                                        var seed2: Float;
-                                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct7: Float = propsPrct4[0];
+                                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                         rangeRng.seed = seed2;
                                         propsPrct = propsPrct7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct4[1] - propsPrct7);
                                     }
@@ -167,12 +154,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbWeapons3: Int = inventory3.nbWeapons;
         for (i6 in 0...nbWeapons3) {
             if (inventory3.getEquippedWeaponOn(i6) != null) {
-                var equippedWeaponOn2: tool.InventItem;
-                equippedWeaponOn2 = inventory3.getEquippedWeaponOn(i6);
-                var n8: Int;
-                n8 = 0;
-                var affixesLength4: Int;
-                affixesLength4 = equippedWeaponOn2.affixes.length;
+                var equippedWeaponOn2: tool.InventItem = inventory3.getEquippedWeaponOn(i6);
+                var n8: Int = 0;
+                var affixesLength4: Int = equippedWeaponOn2.affixes.length;
                 for (i7 in 0...affixesLength4) {
                     if (equippedWeaponOn2.affixes[i7] == "QuadDamage") {
                         n8++;
@@ -184,12 +168,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbActives3: Int = inventory3.nbActives;
         for (i8 in 0...nbActives3) {
             if (inventory3.getActiveOn(i8) != null) {
-                var activeOn2: tool.InventItem;
-                activeOn2 = inventory3.getActiveOn(i8);
-                var n9: Int;
-                n9 = 0;
-                var affixesLength5: Int;
-                affixesLength5 = activeOn2.affixes.length;
+                var activeOn2: tool.InventItem = inventory3.getActiveOn(i8);
+                var n9: Int = 0;
+                var affixesLength5: Int = activeOn2.affixes.length;
                 for (i9 in 0...affixesLength5) {
                     if (activeOn2.affixes[i9] == "QuadDamage") {
                         n9++;
@@ -221,8 +202,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
             if (propsPrct22 == null) {
                 propsPrct8 = 0.0;
             } else {
-                var typeof3: Type.ValueType;
-                typeof3 = Type.typeof(propsPrct22);
+                var typeof3: Type.ValueType = Type.typeof(propsPrct22);
                 switch (typeof3) {
                     case TInt, TFloat:
                         propsPrct8 = cast(propsPrct22, Float);
@@ -237,23 +217,19 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                 propsPrct8 = cast(Std.parseInt("0x" + propsPrct9.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct10: Array<Float>;
-                            propsPrct10 = cast cast propsPrct22;
+                            var propsPrct10: Array<Float> = cast cast propsPrct22;
                             if (propsPrct10.length == 1) {
                                 if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                    var propsPrct11: Float;
-                                    propsPrct11 = propsPrct10[0];
+                                    var propsPrct11: Float = propsPrct10[0];
                                     var value4: Float;
                                     if (rangeRng2 == null) {
                                         value4 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var seed3: Float;
-                                        seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        var seed3: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                         rangeRng2.seed = seed3;
                                         value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value5: Float;
-                                    value5 = propsPrct11 * value4;
+                                    var value5: Float = propsPrct11 * value4;
                                     var propsPrct: Float = (Type.typeof(propsPrct10[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
                                     propsPrct8 = propsPrct;
                                 } else {
@@ -264,15 +240,12 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                     propsPrct8 = (propsPrct10[0] + propsPrct10[1]) * 0.5;
                                 } else {
                                     if (rangeRng2 == null) {
-                                        var propsPrct12: Float;
-                                        propsPrct12 = propsPrct10[0];
+                                        var propsPrct12: Float = propsPrct10[0];
                                         var rangeUpper2: Float = propsPrct10[1];
                                         propsPrct8 = propsPrct12 + Math.random() * (rangeUpper2 - propsPrct12);
                                     } else {
-                                        var propsPrct13: Float;
-                                        propsPrct13 = propsPrct10[0];
-                                        var seed4: Float;
-                                        seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct13: Float = propsPrct10[0];
+                                        var seed4: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
                                         rangeRng2.seed = seed4;
                                         propsPrct8 = propsPrct13 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct10[1] - propsPrct13);
                                     }
@@ -290,12 +263,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbWeapons4: Int = inventory4.nbWeapons;
         for (i11 in 0...nbWeapons4) {
             if (inventory4.getEquippedWeaponOn(i11) != null) {
-                var equippedWeaponOn3: tool.InventItem;
-                equippedWeaponOn3 = inventory4.getEquippedWeaponOn(i11);
-                var n13: Int;
-                n13 = 0;
-                var affixesLength7: Int;
-                affixesLength7 = equippedWeaponOn3.affixes.length;
+                var equippedWeaponOn3: tool.InventItem = inventory4.getEquippedWeaponOn(i11);
+                var n13: Int = 0;
+                var affixesLength7: Int = equippedWeaponOn3.affixes.length;
                 for (i12 in 0...affixesLength7) {
                     if (equippedWeaponOn3.affixes[i12] == "Leech") {
                         n13++;
@@ -307,12 +277,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var nbActives4: Int = inventory4.nbActives;
         for (i13 in 0...nbActives4) {
             if (inventory4.getActiveOn(i13) != null) {
-                var activeOn3: tool.InventItem;
-                activeOn3 = inventory4.getActiveOn(i13);
-                var n14: Int;
-                n14 = 0;
-                var affixesLength8: Int;
-                affixesLength8 = activeOn3.affixes.length;
+                var activeOn3: tool.InventItem = inventory4.getActiveOn(i13);
+                var n14: Int = 0;
+                var affixesLength8: Int = activeOn3.affixes.length;
                 for (i14 in 0...affixesLength8) {
                     if (activeOn3.affixes[i14] == "Leech") {
                         n14++;
@@ -344,8 +311,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
             if (propsPrct23 == null) {
                 propsPrct14 = 0.0;
             } else {
-                var typeof4: Type.ValueType;
-                typeof4 = Type.typeof(propsPrct23);
+                var typeof4: Type.ValueType = Type.typeof(propsPrct23);
                 switch (typeof4) {
                     case TInt, TFloat:
                         propsPrct14 = cast(propsPrct23, Float);
@@ -360,23 +326,19 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                 propsPrct14 = cast(Std.parseInt("0x" + propsPrct15.substr(1, 999)), Int);
                             }
                         } else {
-                            var propsPrct16: Array<Float>;
-                            propsPrct16 = cast cast propsPrct23;
+                            var propsPrct16: Array<Float> = cast cast propsPrct23;
                             if (propsPrct16.length == 1) {
                                 if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
-                                    var propsPrct17: Float;
-                                    propsPrct17 = propsPrct16[0];
+                                    var propsPrct17: Float = propsPrct16[0];
                                     var value7: Float;
                                     if (rangeRng3 == null) {
                                         value7 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var seed5: Float;
-                                        seed5 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                        var seed5: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
                                         rangeRng3.seed = seed5;
                                         value7 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var value8: Float;
-                                    value8 = propsPrct17 * value7;
+                                    var value8: Float = propsPrct17 * value7;
                                     var propsPrct: Float = (Type.typeof(propsPrct16[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
                                     propsPrct14 = propsPrct;
                                 } else {
@@ -387,15 +349,12 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                                     propsPrct14 = (propsPrct16[0] + propsPrct16[1]) * 0.5;
                                 } else {
                                     if (rangeRng3 == null) {
-                                        var propsPrct18: Float;
-                                        propsPrct18 = propsPrct16[0];
+                                        var propsPrct18: Float = propsPrct16[0];
                                         var rangeUpper3: Float = propsPrct16[1];
                                         propsPrct14 = propsPrct18 + Math.random() * (rangeUpper3 - propsPrct18);
                                     } else {
-                                        var propsPrct19: Float;
-                                        propsPrct19 = propsPrct16[0];
-                                        var seed6: Float;
-                                        seed6 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                        var propsPrct19: Float = propsPrct16[0];
+                                        var seed6: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
                                         rangeRng3.seed = seed6;
                                         propsPrct14 = propsPrct19 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct16[1] - propsPrct19);
                                     }
@@ -423,18 +382,14 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
             if (Std.is(carrier2, en.Bullet)) {
                 var inventory: tool.Inventory;
                 inventory = this.parent.inventory;
-                var n2: Int;
-                n2 = 0;
+                var n2: Int = 0;
                 var nbWeapons: Int;
                 nbWeapons = inventory.nbWeapons;
                 for (i in 0...nbWeapons) {
                     if (inventory.getEquippedWeaponOn(i) != null) {
-                        var equippedWeaponOn: tool.InventItem;
-                        equippedWeaponOn = inventory.getEquippedWeaponOn(i);
-                        var n3: Int;
-                        n3 = 0;
-                        var affixesLength: Int;
-                        affixesLength = equippedWeaponOn.affixes.length;
+                        var equippedWeaponOn: tool.InventItem = inventory.getEquippedWeaponOn(i);
+                        var n3: Int = 0;
+                        var affixesLength: Int = equippedWeaponOn.affixes.length;
                         for (i2 in 0...affixesLength) {
                             if (equippedWeaponOn.affixes[i2] == "BulletArmor") {
                                 n3++;
@@ -447,12 +402,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 nbActives = inventory.nbActives;
                 for (i3 in 0...nbActives) {
                     if (inventory.getActiveOn(i3) != null) {
-                        var activeOn: tool.InventItem;
-                        activeOn = inventory.getActiveOn(i3);
-                        var n4: Int;
-                        n4 = 0;
-                        var affixesLength2: Int;
-                        affixesLength2 = activeOn.affixes.length;
+                        var activeOn: tool.InventItem = inventory.getActiveOn(i3);
+                        var n4: Int = 0;
+                        var affixesLength2: Int = activeOn.affixes.length;
                         for (i4 in 0...affixesLength2) {
                             if (activeOn.affixes[i4] == "BulletArmor") {
                                 n4++;
@@ -463,12 +415,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 }
                 var n5: Int;
                 if (inventory.hasTalisman()) {
-                    var talisman: tool.InventItem;
-                    talisman = inventory.getTalisman();
-                    var n6: Int;
-                    n6 = 0;
-                    var affixesLength3: Int;
-                    affixesLength3 = talisman.affixes.length;
+                    var talisman: tool.InventItem = inventory.getTalisman();
+                    var n6: Int = 0;
+                    var affixesLength3: Int = talisman.affixes.length;
                     for (i5 in 0...affixesLength3) {
                         if (talisman.affixes[i5] == "BulletArmor") {
                             n6++;
@@ -478,8 +427,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 } else {
                     n5 = 0;
                 }
-                var n: Int;
-                n = n2 + n5;
+                var n: Int = n2 + n5;
                 reduce += cast(Data.affix.byId.get("BulletArmor").props.prct, Float) * n;
             }
         }
@@ -510,8 +458,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     public override function computeDamageCap(atk: tool.atk.AttackData): Float {
         if (atk.hasTag(19)) {
             if (this.parent.inventory.hasItem("P_Traps")) {
-                var inf: Data.Item;
-                inf = Data.item.byId.get("P_Traps");
+                var inf: Data.Item = Data.item.byId.get("P_Traps");
                 this.parent.setAffectS(72, cast(inf.props.duration, Float));
                 return this.parent.maxLife * cast(inf.props.prct, Float);
             }
@@ -536,20 +483,17 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 this.parent.removeFlawlessLoot(atk);
                 this.parent.checkCursedWeaponHit(atk);
                 if (atk.source != null && Std.is(atk.source, en.LevelTrap)) {
-                    var gameData: tool.GameData;
-                    gameData = this.parent._level.game.data;
+                    var gameData: tool.GameData = this.parent._level.game.data;
                     gameData.trapHitCount++;
                 }
                 if (this.parent._level.game.data.money > 0) {
-                    var value: Float;
-                    value = this.parent._level.game.data.money / goldToLoose;
-                    var ratio: Float;
-                    ratio = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
-                    var canhitFeedback: Bool;
-                    canhitFeedback = atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Fire && atk.dmgType != DamageType.Fall;
+                    var value: Float = this.parent._level.game.data.money / goldToLoose;
+                    var ratio: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+                    var canhitFeedback: Bool = atk.dmgType != DamageType.Poison
+                        && atk.dmgType != DamageType.Fire
+                        && atk.dmgType != DamageType.Fall;
                     if (this.parent._level.game.data.money < goldToLoose) {
-                        var damageGoldFactor: Float;
-                        damageGoldFactor = this.parent._level.game.data.money / goldToLoose;
+                        var damageGoldFactor: Float = this.parent._level.game.data.money / goldToLoose;
                         negDmg = atk.finalDmg * damageGoldFactor;
                         this.parent.substractMoney(this.parent._level.game.data.money);
                     } else {
@@ -562,16 +506,12 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                         negDmg = atk.finalDmg;
                     }
                     if (atk.source != null && canhitFeedback) {
-                        var parent2: en.Hero;
-                        parent2 = this.parent;
-                        var parent3: en.Hero;
-                        parent3 = this.parent;
+                        var parent2: en.Hero = this.parent;
+                        var parent3: en.Hero = this.parent;
                         this.parent._level.fx.smokeBomb((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, 48.0, cast(inf.props.color, Int), 1, ratio / 2.0);
                         this.parent._level.viewport.shakeS(ratio / 2.0, ratio / 2.0, 0.3);
-                        var value2: Null<Float>;
-                        value2 = 0.17;
-                        var value3: Null<Float>;
-                        value3 = ratio / 10.0;
+                        var value2: Null<Float> = 0.17;
+                        var value3: Null<Float> = ratio / 10.0;
                         if (value3 == null) {
                             value3 = 0.1;
                         }
@@ -595,18 +535,15 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         if (atk.isSuccess()) {
             var flag: Bool;
             if (atk.hitResult != HitResult.Partial && !atk.hasTag(6) && atk.source != null && atk.source.affects[115].length > 0) {
-                var parent3: en.Hero;
-                parent3 = this.parent;
+                var parent3: en.Hero = this.parent;
                 flag = !(parent3._level.game.data.heroInfection >= parent3.getInfectionMax());
             } else {
                 flag = false;
             }
             var noSetF: Bool;
             if (flag) {
-                var cd2: tool.Cooldown;
-                cd2 = this.parent.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.parent.cd;
+                var cd2: tool.Cooldown = this.parent.cd;
+                var cd3: tool.Cooldown = this.parent.cd;
                 noSetF = !cd2.hasSetF("infectIncLimit", cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
             } else {
                 noSetF = false;
@@ -615,14 +552,10 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 this.parent.addInfection(cast(Data.truelle.byId.get("MobHitAddInfection").value1, Float), null, null);
             }
             if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && this.parent.inventory.hasEquipedAffix("PoisonSkin") && atk.source.canBeHitBy(this.parent) && !atk.hasTag(27)) {
-                var atkSource: Entity;
-                atkSource = atk.source;
-                var propsDuration: Null<Float>;
-                propsDuration = Data.affix.byId.get("PoisonSkin").props.duration;
-                var propsDps: Null<Int>;
-                propsDps = Data.affix.byId.get("PoisonSkin").props.dps;
-                var parent4: en.Hero;
-                parent4 = this.parent;
+                var atkSource: Entity = atk.source;
+                var propsDuration: Null<Float> = Data.affix.byId.get("PoisonSkin").props.duration;
+                var propsDps: Null<Int> = Data.affix.byId.get("PoisonSkin").props.dps;
+                var parent4: en.Hero = this.parent;
                 var brutalityTier: Int;
                 brutalityTier = parent4.brutalityTier;
                 var survivalTier: Int;
@@ -633,8 +566,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 atkSource.setAffectS(90, cast(propsDuration, Float), Const.scaleHeroValueToTier(propsDps, (survivalTier4 < brutalityTier ? brutalityTier : survivalTier4)), null);
             }
             if (this.parent.inventory.hasEquipedAffix("PoisonSkinArea")) {
-                var inf: Data.Affix;
-                inf = Data.affix.byId.get("PoisonSkinArea");
+                var inf: Data.Affix = Data.affix.byId.get("PoisonSkinArea");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
         var survivalTier3: Int;
         var n2: Int;
@@ -656,12 +588,9 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     });
             }
             if (this.parent != null && this.parent.inventory.hasItem("P_U28_PerkGoldPerDamage")) {
-                var inf: Data.Item;
-                inf = Data.item.byId.get("P_U28_PerkGoldPerDamage");
-                var n: Int;
-                n = Math.ceil((atk.finalDmg - this.parent.bonusLife) * cast(inf.props.duration, Float));
-                var goldToGain: Int;
-                goldToGain = (n < 0 ? 0 : (n > 99999 ? 99999 : n));
+                var inf: Data.Item = Data.item.byId.get("P_U28_PerkGoldPerDamage");
+                var n: Int = Math.ceil((atk.finalDmg - this.parent.bonusLife) * cast(inf.props.duration, Float));
+                var goldToGain: Int = (n < 0 ? 0 : (n > 99999 ? 99999 : n));
                 this.parent.addMoney(goldToGain, true);
             }
         }

@@ -343,8 +343,7 @@ class OptionsBase extends Process {
         var curSection: OptionsSection;
         var curMainMenuId: Int;
         if (this.widgets[this.curWidgetId] != null && this.widgets[this.curWidgetId].isInScroller) {
-                var f: ((Int, ?Bool) -> Void);
-                f = this.select;
+                var f: ((Int, ?Bool) -> Void) = this.select;
                 var id: Int;
                 if (isNewSection) {
                     if (this.curSection == this.mainSection) {
@@ -355,8 +354,7 @@ class OptionsBase extends Process {
                 } else {
                     id = this.curWidgetId;
                 }
-                var select3: (Void -> Void);
-                select3 = () -> f(id, true);
+                var select3: (Void -> Void) = () -> f(id, true);
                 this.delayer.addF(null, select3, 1.0);
         } else {
             curSection = this.curSection;
@@ -429,8 +427,7 @@ class OptionsBase extends Process {
             var oldY: Float = f.y;
             var value: Float = newY + this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight();
             if (this.cbmpScroller.height * 0.75 < value && -(f.get_outerHeight() - this.cbmpScroller.height) < newY) {
-                var newY2: Float;
-                newY2 = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
+                var newY2: Float = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
                 newY = newY2;
                 if (newY2 < -(f.get_outerHeight() - this.cbmpScroller.height)) {
                     newY2 = -(f.get_outerHeight() - this.cbmpScroller.height);
@@ -441,8 +438,7 @@ class OptionsBase extends Process {
                 this.updateSelectionPos(true, prevWid);
             } else {
                 if (newY + this.widgets[this.curWidgetId].y < this.cbmpScroller.height * 0.25 && newY < 0.0) {
-                    var value3: Float;
-                    value3 = -(this.widgets[this.curWidgetId].y - this.cbmpScroller.height * 0.25);
+                    var value3: Float = -(this.widgets[this.curWidgetId].y - this.cbmpScroller.height * 0.25);
                     newY = value3;
                     if (value3 > 0.0) {
                         value3 = 0.0;
@@ -656,8 +652,7 @@ class OptionsBase extends Process {
         if (mainStr != null) {
             var text: Text = Assets.makeText(mainStr, null, true, parentFlow);
             text.set_textAlign(h2d.Text.Align.Center);
-            var customStageWidth: Int;
-            customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+            var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
             text.maxWidthWanted = customStageWidth;
             text.onResize();
             customStageWidth = Std.int(this.get_pixelScale() * 10.0);
@@ -831,8 +826,7 @@ class OptionsBase extends Process {
                 }
                 if (bmp.pivot.isUndefined) {
                     var rtY = bmp.lib.defaultCenterY;
-                    var pivot2: SpritePivot;
-                    pivot2 = bmp.pivot;
+                    var pivot2: SpritePivot = bmp.pivot;
                     pivot2.centerFactorX = bmp.lib.defaultCenterX;
                     pivot2.centerFactorY = rtY;
                     pivot2.usingFactor = true;
@@ -1048,7 +1042,6 @@ class OptionsBase extends Process {
         var flag2: Bool;
         var n2: Int;
         var flag3: Bool;
-        var isPressed: Bool;
         var cd3: Cooldown;
         if (this.cd.has("waitingForMapping") && !this.cd.has("setPad")) {
             for (k in this.get_padKeys()) {
@@ -1065,6 +1058,7 @@ class OptionsBase extends Process {
                 }
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
+            var isPressed: Bool;
             isPressed = controller3.isPressed(16);
             if (isPressed) {
                 cd3 = this.cd;
@@ -1448,8 +1442,7 @@ class OptionsBase extends Process {
                 }
                 if (slider.pivot.isUndefined) {
                     var rtY = slider.lib.defaultCenterY;
-                    var pivot2: SpritePivot;
-                    pivot2 = slider.pivot;
+                    var pivot2: SpritePivot = slider.pivot;
                     pivot2.centerFactorX = slider.lib.defaultCenterX;
                     pivot2.centerFactorY = rtY;
                     pivot2.usingFactor = true;
@@ -1910,8 +1903,7 @@ class OptionsBase extends Process {
                 }
                 if (arrowL.pivot.isUndefined) {
                     var rpDefY = arrowL.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = arrowL.pivot;
+                    var pivot2: libs.heaps.slib.SpritePivot = arrowL.pivot;
                     pivot2.centerFactorX = arrowL.lib.defaultCenterX;
                     pivot2.centerFactorY = rpDefY;
                     pivot2.usingFactor = true;
@@ -1969,8 +1961,7 @@ class OptionsBase extends Process {
                 }
                 if (arrowR.pivot.isUndefined) {
                     var rpDefY = arrowR.lib.defaultCenterY;
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = arrowR.pivot;
+                    var pivot2: libs.heaps.slib.SpritePivot = arrowR.pivot;
                     pivot2.centerFactorX = arrowR.lib.defaultCenterX;
                     pivot2.centerFactorY = rpDefY;
                     pivot2.usingFactor = true;
@@ -2107,13 +2098,10 @@ class OptionsBase extends Process {
             if (this.widgets.length > 0) {
                 var flag: Bool;
                 if (this.curWidgetId < this.widgets.length - 1) {
-                    var controller2: tool.Controller.ControllerAccess;
-                    controller2 = this.controller;
-                    var flag2: Bool = (!controller2.isInputLocked() && controller2.parent.isDownDir(actDown));
-                    flag = flag2 && !this.cd.has("moveLock");
+                    var controller2: tool.Controller.ControllerAccess = this.controller;
+                    flag = (!controller2.isInputLocked() && controller2.parent.isDownDir(actDown)) && !this.cd.has("moveLock");
                 } else {
-                    var controller4: tool.Controller.ControllerAccess;
-                    controller4 = this.controller;
+                    var controller4: tool.Controller.ControllerAccess = this.controller;
                     flag = (!controller4.isInputLocked() && controller4.parent.isPressedDir(actDown));
                 }
                 if (flag) {
@@ -2123,23 +2111,18 @@ class OptionsBase extends Process {
                             break;
                         }
                     }
-                    var cd2: Cooldown;
-                    cd2 = this.cd;
+                    var cd2: Cooldown = this.cd;
                     var rtTimer1238 = this.cd;
                     cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1238.baseFps, true, null);
-                    var cd3: Cooldown;
-                    cd3 = this.cd;
+                    var cd3: Cooldown = this.cd;
                     cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var flag3: Bool;
                 if (this.curWidgetId > 0) {
-                    var controller5: tool.Controller.ControllerAccess;
-                    controller5 = this.controller;
-                    var flag4: Bool = (!controller5.isInputLocked() && controller5.parent.isDownDir(actUp));
-                    flag3 = flag4 && !this.cd.has("moveLock");
+                    var controller5: tool.Controller.ControllerAccess = this.controller;
+                    flag3 = (!controller5.isInputLocked() && controller5.parent.isDownDir(actUp)) && !this.cd.has("moveLock");
                 } else {
-                    var controller6: tool.Controller.ControllerAccess;
-                    controller6 = this.controller;
+                    var controller6: tool.Controller.ControllerAccess = this.controller;
                     flag3 = (!controller6.isInputLocked() && controller6.parent.isPressedDir(actUp));
                 }
                 if (flag3) {
@@ -2149,31 +2132,25 @@ class OptionsBase extends Process {
                             break;
                         }
                     }
-                    var cd4: Cooldown;
-                    cd4 = this.cd;
+                    var cd4: Cooldown = this.cd;
                     var rtTimer2453 = this.cd;
                     cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer2453.baseFps, true, null);
-                    var cd5: Cooldown;
-                    cd5 = this.cd;
+                    var cd5: Cooldown = this.cd;
                     cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
+                var controller7: tool.Controller.ControllerAccess = this.controller;
                 var flag5: Bool = (!controller7.isInputLocked() && controller7.parent.isDownDir(actDown));
                 var flag6: Bool;
                 if (!flag5) {
-                    var controller3: tool.Controller.ControllerAccess;
-                    controller3 = this.controller;
-                    var flag7: Bool = (!controller3.isInputLocked() && controller3.parent.isDownDir(actUp));
-                    flag6 = !flag7;
+                    var controller3: tool.Controller.ControllerAccess = this.controller;
+                    flag6 = !(!controller3.isInputLocked() && controller3.parent.isDownDir(actUp));
                 } else {
                     flag6 = false;
                 }
                 if (flag6) {
                     this.cd.unset("fast");
                 }
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
+                var controller8: tool.Controller.ControllerAccess = this.controller;
                 var isPressed: Bool = controller8.isPressed(14);
                 if (isPressed) {
                     if (this.widgets[this.curWidgetId].onValidate != null) {
@@ -2183,11 +2160,10 @@ class OptionsBase extends Process {
             }
             var curSection: OptionsSection = this.curSection;
             var controller9: tool.Controller.ControllerAccess;
-            var isPressed2: Bool;
             switch (curSection) {
                 case S_Mods(_):
                     controller9 = this.controller;
-                    isPressed2 = controller9.isPressed(20);
+                    var isPressed2: Bool = controller9.isPressed(20);
                     if (isPressed2) {
                         Api.openOverlay("http://steamcommunity.com/workshop/browse/?appid=588650&section=readytouseitems");
                     }

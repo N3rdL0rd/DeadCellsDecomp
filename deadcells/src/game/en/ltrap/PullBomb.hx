@@ -211,8 +211,7 @@ class PullBomb extends en.LevelTrap {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
@@ -220,7 +219,6 @@ class PullBomb extends en.LevelTrap {
                 var flag: Bool;
                 if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
                     if (e2.affects[48].length <= 0) {
-                        var ray0Var397_2: Bool;
                         var ray0Var165: LevelMap;
                         var ray0Var27: LevelMap;
                         var ray0Var251: LevelMap;
@@ -241,6 +239,7 @@ class PullBomb extends en.LevelTrap {
                         } else {
                             ray0Var24 = false;
                         }
+                        var ray0Var397_2: Bool;
                         if (ray0Var24) {
                             ray0Var397_2 = super.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                         } else {
@@ -299,7 +298,8 @@ class PullBomb extends en.LevelTrap {
                                         ray0Var45 = false;
                                     } else {
                                         var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
-                                        if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
+                                        ray0Var45 = ray0Var46 != null
+                                            && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0;
                                     }
                                 } else {
                                     ray0Var45 = true;
@@ -352,7 +352,8 @@ class PullBomb extends en.LevelTrap {
                                             ray0Var50 = false;
                                         } else {
                                             var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
-                                            if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
+                                            ray0Var50 = ray0Var368 != null
+                                                && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0;
                                         }
                                     } else {
                                         ray0Var50 = true;
@@ -427,7 +428,8 @@ class PullBomb extends en.LevelTrap {
                                                     ray0Var65 = false;
                                                 } else {
                                                     var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
-                                                    if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
+                                                    ray0Var65 = ray0Var497 != null
+                                                        && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0;
                                                 }
                                             } else {
                                                 ray0Var65 = true;
@@ -478,7 +480,8 @@ class PullBomb extends en.LevelTrap {
                                                     ray0Var617 = false;
                                                 } else {
                                                     var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
-                                                    if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
+                                                    ray0Var617 = ray0Var620 != null
+                                                        && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0;
                                                 }
                                             } else {
                                                 ray0Var617 = true;
@@ -581,46 +584,26 @@ class PullBomb extends en.LevelTrap {
                 if (e2 == null) {
                     dist = 99999.0;
                 } else {
-                    var cx4: Int;
-                    cx4 = this.cx;
-                    var cx5: Float;
-                    cx5 = this.cx;
-                    var xr3: Float;
-                    xr3 = this.xr;
-                    var value2: Float;
-                    value2 = (cx5 + this.xr) * 24.0;
-                    var cy4: Int;
-                    cy4 = this.cy;
-                    var cy5: Float;
-                    cy5 = this.cy;
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var value3: Float;
-                    value3 = (cy5 + this.yr) * 24.0;
-                    var hei4: Float;
-                    hei4 = this.hei;
-                    var value4: Float;
-                    value4 = value3 - this.hei * 0.5;
-                    var e1Cx5: Int;
-                    e1Cx5 = e2.cx;
-                    var e1Cx6: Float;
-                    e1Cx6 = e2.cx;
-                    var e1Xr2: Float;
-                    e1Xr2 = e2.xr;
-                    var value5: Float;
-                    value5 = (e1Cx6 + e2.xr) * 24.0;
-                    var e1Cy5: Int;
-                    e1Cy5 = e2.cy;
-                    var e1Cy6: Float;
-                    e1Cy6 = e2.cy;
-                    var e1Yr2: Float;
-                    e1Yr2 = e2.yr;
-                    var value6: Float;
-                    value6 = (e1Cy6 + e2.yr) * 24.0;
-                    var e1Hei3: Float;
-                    e1Hei3 = e2.hei;
-                    var value7: Float;
-                    value7 = value6 - e2.hei * 0.5;
+                    var cx4: Int = this.cx;
+                    var cx5: Float = this.cx;
+                    var xr3: Float = this.xr;
+                    var value2: Float = (cx5 + this.xr) * 24.0;
+                    var cy4: Int = this.cy;
+                    var cy5: Float = this.cy;
+                    var yr3: Float = this.yr;
+                    var value3: Float = (cy5 + this.yr) * 24.0;
+                    var hei4: Float = this.hei;
+                    var value4: Float = value3 - this.hei * 0.5;
+                    var e1Cx5: Int = e2.cx;
+                    var e1Cx6: Float = e2.cx;
+                    var e1Xr2: Float = e2.xr;
+                    var value5: Float = (e1Cx6 + e2.xr) * 24.0;
+                    var e1Cy5: Int = e2.cy;
+                    var e1Cy6: Float = e2.cy;
+                    var e1Yr2: Float = e2.yr;
+                    var value6: Float = (e1Cy6 + e2.yr) * 24.0;
+                    var e1Hei3: Float = e2.hei;
+                    var value7: Float = value6 - e2.hei * 0.5;
                     dist = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - value7) * (value4 - value7));
                 }
                 if (24.0 * (cast 10) + e2.radius >= dist) {
@@ -634,52 +617,31 @@ class PullBomb extends en.LevelTrap {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var cx6: Int;
-                            cx6 = this.cx;
-                            var cx7: Float;
-                            cx7 = this.cx;
-                            var xr4: Float;
-                            xr4 = this.xr;
-                            var value10: Float;
-                            value10 = cx7 + this.xr;
-                            var e1Cx7: Int;
-                            e1Cx7 = e2.cx;
-                            var e1Cx8: Float;
-                            e1Cx8 = e2.cx;
-                            var e1Xr3: Float;
-                            e1Xr3 = e2.xr;
-                            var value11: Float;
-                            value11 = value10 - (e1Cx8 + e2.xr);
-                            var cy6: Int;
-                            cy6 = this.cy;
-                            var cy7: Float;
-                            cy7 = this.cy;
-                            var yr4: Float;
-                            yr4 = this.yr;
-                            var value12: Float;
-                            value12 = cy7 + this.yr;
-                            var hei2: Float;
-                            hei2 = this.hei;
-                            var value13: Float;
-                            value13 = value12 - 0.020833333333333332 * this.hei;
-                            var e1Cy7: Int;
-                            e1Cy7 = e2.cy;
-                            var e1Cy8: Float;
-                            e1Cy8 = e2.cy;
-                            var e1Yr3: Float;
-                            e1Yr3 = e2.yr;
-                            var value14: Float;
-                            value14 = e1Cy8 + e2.yr;
-                            var e1Hei: Float;
-                            e1Hei = e2.hei;
-                            var value15: Float;
-                            value15 = value13 - (value14 - 0.020833333333333332 * e2.hei);
+                            var cx6: Int = this.cx;
+                            var cx7: Float = this.cx;
+                            var xr4: Float = this.xr;
+                            var value10: Float = cx7 + this.xr;
+                            var e1Cx7: Int = e2.cx;
+                            var e1Cx8: Float = e2.cx;
+                            var e1Xr3: Float = e2.xr;
+                            var value11: Float = value10 - (e1Cx8 + e2.xr);
+                            var cy6: Int = this.cy;
+                            var cy7: Float = this.cy;
+                            var yr4: Float = this.yr;
+                            var value12: Float = cy7 + this.yr;
+                            var hei2: Float = this.hei;
+                            var value13: Float = value12 - 0.020833333333333332 * this.hei;
+                            var e1Cy7: Int = e2.cy;
+                            var e1Cy8: Float = e2.cy;
+                            var e1Yr3: Float = e2.yr;
+                            var value14: Float = e1Cy8 + e2.yr;
+                            var e1Hei: Float = e2.hei;
+                            var value15: Float = value13 - (value14 - 0.020833333333333332 * e2.hei);
                             distSq = value11 * value11 + value15 * value15;
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value16: Float;
-                    value16 = 1.0 - (dist - (cast 4)) / ((cast 10) - (cast 4));
+                    var value16: Float = 1.0 - (dist - (cast 4)) / ((cast 10) - (cast 4));
                     var warnLevel3: Float = (value16 < warnLevel ? warnLevel : value16);
                     this.warnLevel = warnLevel3;
                 }

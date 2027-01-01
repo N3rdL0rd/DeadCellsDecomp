@@ -87,10 +87,8 @@ class ParticlePool {
 		this.freeList = new HParticleList();
 		var size2: Int = this.size;
 		for (i in 0...size2) {
-			var p: HParticle;
-			p = @:privateAccess new HParticle(this, tile.clone(), fps);
-			var pPoolNode: HParticleNode;
-			pPoolNode = p.poolNode;
+			var p: HParticle = @:privateAccess new HParticle(this, tile.clone(), fps);
+			var pPoolNode: HParticleNode = p.poolNode;
 			p.poolNode.insertBefore(this.freeList.tail);
 			p.poolIdx = i;
 		}

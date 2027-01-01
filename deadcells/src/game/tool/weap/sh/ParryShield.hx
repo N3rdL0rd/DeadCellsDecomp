@@ -17,8 +17,7 @@ class ParryShield extends tool.weap.BaseShield {
             if (Cdb.NO_RANDOM) {
                 value = values[0];
             } else {
-                var value2: Float;
-                value2 = values[0];
+                var value2: Float = values[0];
                 var value3: Float;
                 if (rand == null) {
                     value3 = 0.9 + Math.random() * 0.20000000000000007;
@@ -28,22 +27,17 @@ class ParryShield extends tool.weap.BaseShield {
                     rand.seed = seed;
                     value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
-                var value4: Float;
-                value4 = value2 * value3;
+                var value4: Float = value2 * value3;
                 value = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
             }
         } else {
             if (rand == null) {
-                var value5: Float;
-                value5 = values[0];
-                var value6: Float;
-                value6 = values[1];
+                var value5: Float = values[0];
+                var value6: Float = values[1];
                 value = value5 + Math.random() * (value6 - value5);
             } else {
-                var value7: Float;
-                value7 = values[0];
-                var seed2: Float;
-                seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                var value7: Float = values[0];
+                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
                 rand.seed = seed2;
                 value = value7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value7);
             }
@@ -62,8 +56,7 @@ class ParryShield extends tool.weap.BaseShield {
                 case TBool:
                     value9 = (cast(value8, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var value10: Array<Float>;
-                    value10 = value8;
+                    var value10: Array<Float> = value8;
                     if (value10.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             value9 = value10[0];
@@ -125,20 +118,14 @@ class ParryShield extends tool.weap.BaseShield {
             return;
         }
         for (e in source.counter(this.item, this.owner.getRelevantTierFor(this.item), false)) {
-            var eDx: Float;
-            eDx = e.dx;
-            var eDx2: Float;
-            eDx2 = e.dx;
+            var eDx: Float = e.dx;
+            var eDx2: Float = e.dx;
             e.dx = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) * ((eDx2 < 0.0 ? -eDx2 : eDx2) <= 0.3 ? 0.6 : 0.25);
             if (Std.is(e, en.Grenade)) {
-                var grenade: en.Grenade;
-                grenade = (cast e : en.Grenade);
-                var rand: Float;
-                rand = (0.1 + Math.random() * 0.04999999999999999) * (Std.random(2) * 2 - 1);
-                var cd2: tool.Cooldown;
-                cd2 = grenade.cd;
-                var cd3: tool.Cooldown;
-                cd3 = grenade.cd;
+                var grenade: en.Grenade = (cast e : en.Grenade);
+                var rand: Float = (0.1 + Math.random() * 0.04999999999999999) * (Std.random(2) * 2 - 1);
+                var cd2: tool.Cooldown = grenade.cd;
+                var cd3: tool.Cooldown = grenade.cd;
                 var frames: Float = grenade.cd.getF("gTimer");
                 cd2.setF("gTimer", (frames / grenade.cd.baseFps + rand) * cd3.baseFps, false);
             }

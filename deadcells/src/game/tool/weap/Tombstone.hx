@@ -39,10 +39,8 @@ class Tombstone extends tool.Weapon {
             var owner2: en.Hero = this.owner;
             var value: Float = this.owner.dir * cast(super.get_curSkillInf().props.speed, Float);
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value > 0.0 ? 1 : -1);
-                var value2: Float;
-                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
@@ -52,12 +50,10 @@ class Tombstone extends tool.Weapon {
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -92,8 +88,7 @@ class Tombstone extends tool.Weapon {
                 flag = false;
             }
             if (flag && this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
-                var owner5: en.Hero;
-                owner5 = this.owner;
+                var owner5: en.Hero = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner5.cy + owner5.yr) * 24.0, null, super.get_curSkillInf().props.scale);
             }
         }
@@ -107,8 +102,7 @@ class Tombstone extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -136,8 +130,7 @@ class Tombstone extends tool.Weapon {
         for (mob in targetMobs) {
             if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.has("tombstoneDoomed")) {
                 this.modelNum = (this.modelNumRandDeck != null ? (this.modelNumRandDeck.pop() : Null<Int>) : 1);
-                var tombstone: en.TombstoneEntity;
-                tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
+                var tombstone: en.TombstoneEntity = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
                 tombstone.init();
                 mob.cd.setF("tombstoneDoomed", cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
                 doomedOne = true;
@@ -210,7 +203,6 @@ class Tombstone extends tool.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var mob2: en.Mob;
-        var flag: Bool;
         var reset: tool.Team.TeamMobIterator;
         var team: tool.Team;
         var mob: en.Mob;
@@ -219,7 +211,6 @@ class Tombstone extends tool.Weapon {
         var mobCenterY: Float;
         var eX: Float;
         var eCenterY: Float;
-        var inRange: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(7, super.isLastCycle());
@@ -227,6 +218,7 @@ class Tombstone extends tool.Weapon {
         if (atk.isSuccess() && super.get_curSkillInf().props.bump != null) {
             e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
         }
+        var flag: Bool;
         if (super.isLastCycle() && Std.is(e, en.Mob)) {
             if (e.life > 0) {
                 mob2 = (cast e : en.Mob);
@@ -268,6 +260,7 @@ class Tombstone extends tool.Weapon {
                         break;
                     }
                     mob = reset.next();
+                    var inRange: Bool;
                     if (mob != e) {
                         if (e == null) {
                             dist = 99999.0;
@@ -302,8 +295,7 @@ class Tombstone extends tool.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd2 = cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd;
             } else {
                 cinfAnimSpd2 = 1.0;

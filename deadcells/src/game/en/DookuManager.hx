@@ -141,8 +141,7 @@ class DookuManager extends Entity {
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_impact, cast 1, null, null);
         if (this.roomMiddle != null && lvlDisp != null) {
             if (this.fe == null) {
-                var focusEntity: en.FocusEntity;
-                focusEntity = new en.FocusEntity(this._level, this._level.game.hero.cx, this.roomMiddle.cy - 6, false);
+                var focusEntity: en.FocusEntity = new en.FocusEntity(this._level, this._level.game.hero.cx, this.roomMiddle.cy - 6, false);
                 focusEntity.init();
                 this.fe = focusEntity;
                 this.fe.isActive = true;
@@ -230,8 +229,7 @@ class DookuManager extends Entity {
             } else {
                 if (k == "startShake") {
                     this.prepareDookuBeast(0);
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     cd2.setF("doFallingRocks", 10.0 * this.cd.baseFps, false);
                     this._level.game.delayer.addS(null, function() {
         this.prepareDookuBeast(1);

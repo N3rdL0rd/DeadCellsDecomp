@@ -27,8 +27,7 @@ class FireAreaEmitter extends en.Deco {
         }
         var width: Int = this.width;
         for (x in 0...width) {
-            var posX: Int;
-            posX = (this.cx + x) * 24;
+            var posX: Int = (this.cx + x) * 24;
             this.doFireTick(posX, (this.cy + this.yr) * 24.0, x);
         }
     }
@@ -36,8 +35,7 @@ class FireAreaEmitter extends en.Deco {
     public function doFireTick(posX: Float, posY: Float, i: Int): Void {
         this._level.fx.aoeFire(posX, posY, this.blue);
         var cd2: tool.Cooldown = this.cd;
-        var flag: Bool = cd2.hasSetS("light" + i, 0.2 + Math.random() * 0.2, false);
-        if (!flag) {
+        if (!cd2.hasSetS("light" + i, 0.2 + Math.random() * 0.2, false)) {
             var color: Int = (this.blue ? 7809494 : 14823709);
             FlashLight.create(this._level, posX, posY - 12.0 - Math.random() * 20.0, color, 70.0 + Math.random() * 30.0, 1.5 + Math.random() * 0.5, 0.6 + Math.random() * 0.4, null);
         }

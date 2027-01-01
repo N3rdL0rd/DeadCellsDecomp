@@ -28,8 +28,7 @@ class SkulBonePile extends en.Deco {
         if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
             var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
             if (friendAtlas != null) {
-                var normalMapTexture: h3d.mat.Texture;
-                normalMapTexture = friendAtlas.getNormalMapFromSprite(this.spr);
+                var normalMapTexture: h3d.mat.Texture = friendAtlas.getNormalMapFromSprite(this.spr);
                 if (normalMapTexture != null) {
                     this.spr.addOrUpdateNormalMapTexture(normalMapTexture);
                 }

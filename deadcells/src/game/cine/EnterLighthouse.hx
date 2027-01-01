@@ -136,34 +136,21 @@ class EnterLighthouse extends GameCinematic {
                     this.nbWidthCase++;
                 }
                 for (i in 0...this.nbWidthCase) {
-                    var me: pr.Game;
-                    me = pr.Game.ME;
+                    var me: pr.Game = pr.Game.ME;
                     var curLevel: pr.Level;
                     curLevel = me.curLevel;
-                    var curLevelFx: Fx;
-                    curLevelFx = curLevel.fx;
-                    var servanteSurvival2: en.mob.AmazonSurvival;
-                    servanteSurvival2 = this.servanteSurvival;
-                    var value3: Float;
-                    value3 = this.nbWidthCase / 2.0;
-                    var cx2: Int;
-                    cx2 = servanteSurvival2.cx;
-                    var cx3: Float;
-                    cx3 = servanteSurvival2.cx;
-                    var xr2: Float;
-                    xr2 = servanteSurvival2.xr;
-                    var value4: Float;
-                    value4 = (cx3 + servanteSurvival2.xr) * 24.0 - Std.int(value3) * 24;
-                    var value5: Float;
-                    value5 = i * 24;
-                    var servanteSurvival3: en.mob.AmazonSurvival;
-                    servanteSurvival3 = this.servanteSurvival;
-                    var cy3: Int;
-                    cy3 = servanteSurvival3.cy;
-                    var cy2: Float;
-                    cy2 = servanteSurvival3.cy;
-                    var yr2: Float;
-                    yr2 = servanteSurvival3.yr;
+                    var curLevelFx: Fx = curLevel.fx;
+                    var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
+                    var value3: Float = this.nbWidthCase / 2.0;
+                    var cx2: Int = servanteSurvival2.cx;
+                    var cx3: Float = servanteSurvival2.cx;
+                    var xr2: Float = servanteSurvival2.xr;
+                    var value4: Float = (cx3 + servanteSurvival2.xr) * 24.0 - Std.int(value3) * 24;
+                    var value5: Float = i * 24;
+                    var servanteSurvival3: en.mob.AmazonSurvival = this.servanteSurvival;
+                    var cy3: Int = servanteSurvival3.cy;
+                    var cy2: Float = servanteSurvival3.cy;
+                    var yr2: Float = servanteSurvival3.yr;
                     curLevelFx.fireBlue(value4 + value5, (cy2 + servanteSurvival3.yr) * 24.0 + 5.0);
                 }
             }

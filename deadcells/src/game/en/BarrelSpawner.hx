@@ -62,8 +62,7 @@ class BarrelSpawner extends Entity {
                 barrel.bdx = 0.0;
             } else {
                 barrel.bump(this.launchDir * 0.3, 0.0, null);
-                var barrelSpr: HSprite;
-                barrelSpr = barrel.spr;
+                var barrelSpr: HSprite = barrel.spr;
                 barrelSpr.rotation = Math.PI * 0.5;
             }
             this.elapsedTime = 0.0;
@@ -74,11 +73,9 @@ class BarrelSpawner extends Entity {
                 if (this._level.viewport != null) {
                     var viewport: Viewport;
                     viewport = this._level.viewport;
-                    var dx: Float;
-                    dx = (this.cx + this.xr) * 24.0 - viewport.x;
+                    var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
                     if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
-                        var dy: Float;
-                        dy = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                        var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
                         flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -25 : Float);
                     } else {
                         flag = false;
@@ -93,16 +90,14 @@ class BarrelSpawner extends Entity {
                     if (pr.Game.ME != null && pr.Game.ME.hero != null) {
                         var hero: en.Hero;
                         hero = pr.Game.ME.hero;
-                        var hasColl: Bool;
                         var rtFlag:Bool = false;
                         var rtLimit:Null<Int> = null;
                         var rtOwner:Entity = this;
+                        var hasColl: Bool;
                         if (Std.is(hero, en.inter.Door) || Std.is(hero, en.active.EtheralDoorSocle)) {
                             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx2: Int;
-                            cx2 = hero.cx;
-                            var cy2: Int;
-                            cy2 = hero.cy;
+                            var cx2: Int = hero.cx;
+                            var cy2: Int = hero.cy;
                             hasColl = levelMap.hasColl(cx2, cy2);
                         } else {
                             hasColl = false;
@@ -112,21 +107,14 @@ class BarrelSpawner extends Entity {
                         } else {
                             var cx: Int;
                             cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var centerCy: Int;
-                            centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var heroCx: Int;
-                            heroCx = Std.int((hero.cx + hero.xr) * 24.0 / 24.0);
-                            var heroCenterCy: Int;
-                            heroCenterCy = Std.int(((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5) / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var heroCx: Int = Std.int((hero.cx + hero.xr) * 24.0 / 24.0);
+                            var heroCenterCy: Int = Std.int(((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5) / 24.0);
                             if (rtLimit != null) {
-                                var n5: Int;
-                                n5 = cx;
-                                var n6: Int;
-                                n6 = centerCy;
-                                var n7: Int;
-                                n7 = heroCx;
-                                var n8: Int;
-                                n8 = heroCenterCy;
+                                var n5: Int = cx;
+                                var n6: Int = centerCy;
+                                var n7: Int = heroCx;
+                                var n8: Int = heroCenterCy;
                                 var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var levelMap3: LevelMap;
                                 var flag3: Bool;
@@ -160,16 +148,14 @@ class BarrelSpawner extends Entity {
                                 var flag4: Bool;
                                 if (!flag3) {
                                     var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                    var rtLimit2: Int;
-                                    rtLimit2 = cast(rtLimit, Int);
-                                    var cellIdx: Int;
-                                    cellIdx = cx + centerCy * levelMap4.wid;
+                                    var rtLimit2: Int = cast(rtLimit, Int);
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
                                     if (cellIdx >= levelMap4.fastSpots.length) {
                                         flag4 = false;
                                     } else {
-                                        var fastSpot: SpotFlags;
-                                        fastSpot = levelMap4.fastSpots[cellIdx];
-                                        if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                        flag4 = fastSpot != null
+                                            && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                                     }
                                 } else {
                                     flag4 = true;
@@ -209,16 +195,14 @@ class BarrelSpawner extends Entity {
                                     var flag7: Bool;
                                     if (!flag6) {
                                         var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                        var rtLimit3: Int;
-                                        rtLimit3 = cast(rtLimit, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = heroCx + heroCenterCy * levelMap7.wid;
+                                        var rtLimit3: Int = cast(rtLimit, Int);
+                                        var cellIdx: Int = heroCx + heroCenterCy * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag7 = false;
                                         } else {
-                                            var fastSpot2: SpotFlags;
-                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                            if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                            var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                            flag7 = fastSpot2 != null
+                                                && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                         }
                                     } else {
                                         flag7 = true;
@@ -230,16 +214,11 @@ class BarrelSpawner extends Entity {
                                 if (flag5) {
                                     flag2 = false;
                                 } else {
-                                    var diff: Int;
-                                    diff = heroCenterCy - centerCy;
-                                    var diff2: Int;
-                                    diff2 = heroCx - cx;
-                                    var absDiff: Int;
-                                    absDiff = (diff < 0 ? -diff : diff);
-                                    var absDiff2: Int;
-                                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                                    var flag8: Bool;
-                                    flag8 = absDiff > absDiff2;
+                                    var diff: Int = heroCenterCy - centerCy;
+                                    var diff2: Int = heroCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag8: Bool = absDiff > absDiff2;
                                     if (flag8) {
                                         n5 = centerCy;
                                         n6 = cx;
@@ -247,30 +226,22 @@ class BarrelSpawner extends Entity {
                                         n8 = heroCx;
                                     }
                                     if (n7 < n5) {
-                                        var n15: Int;
-                                        n15 = n5;
+                                        var n15: Int = n5;
                                         n5 = n7;
                                         n7 = n15;
-                                        var n16: Int;
-                                        n16 = n6;
+                                        var n16: Int = n6;
                                         n6 = n8;
                                         n8 = n16;
                                     }
-                                    var diff3: Int;
-                                    diff3 = n7 - n5;
-                                    var diff4: Int;
-                                    diff4 = n8 - n6;
+                                    var diff3: Int = n7 - n5;
+                                    var diff4: Int = n8 - n6;
                                     var absDiff4: Int;
                                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                                     absDiff4 = Math.floor(absDiff3);
-                                    var n21: Int;
-                                    n21 = Math.floor(diff3 / 2.0);
-                                    var n22: Int;
-                                    n22 = n6;
-                                    var n23: Int;
-                                    n23 = (n6 < n8 ? 1 : -1);
-                                    var flag9: Bool;
-                                    flag9 = true;
+                                    var n21: Int = Math.floor(diff3 / 2.0);
+                                    var n22: Int = n6;
+                                    var n23: Int = (n6 < n8 ? 1 : -1);
+                                    var flag9: Bool = true;
                                     if (flag8) {
                                         var n24: Int;
                                         for (i in n5...(n7 + 1)) {
@@ -307,17 +278,15 @@ class BarrelSpawner extends Entity {
                                             var flag11: Bool;
                                             if (!flag10) {
                                                 var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                                var rtLimit4: Int;
-                                                rtLimit4 = cast(rtLimit, Int);
+                                                var rtLimit4: Int = cast(rtLimit, Int);
                                                 var wid4: Int;
-                                                var cellIdx: Int;
-                                                cellIdx = n22 + i * levelMap10.wid;
+                                                var cellIdx: Int = n22 + i * levelMap10.wid;
                                                 if (cellIdx >= levelMap10.fastSpots.length) {
                                                     flag11 = false;
                                                 } else {
-                                                    var fastSpot3: SpotFlags;
-                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                                    if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                                    flag11 = fastSpot3 != null
+                                                        && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                                 }
                                             } else {
                                                 flag11 = true;
@@ -326,8 +295,7 @@ class BarrelSpawner extends Entity {
                                                 flag9 = false;
                                                 break;
                                             }
-                                            var diff: Int;
-                                            diff = n21 - absDiff4;
+                                            var diff: Int = n21 - absDiff4;
                                             n21 = diff;
                                             if (diff < 0) {
                                                 n22 += n23;
@@ -370,17 +338,15 @@ class BarrelSpawner extends Entity {
                                             var flag13: Bool;
                                             if (!flag12) {
                                                 var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                                var rtLimit5: Int;
-                                                rtLimit5 = cast(rtLimit, Int);
+                                                var rtLimit5: Int = cast(rtLimit, Int);
                                                 var wid7: Int;
-                                                var cellIdx: Int;
-                                                cellIdx = i2 + n22 * levelMap13.wid;
+                                                var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                                 if (cellIdx >= levelMap13.fastSpots.length) {
                                                     flag13 = false;
                                                 } else {
-                                                    var fastSpot4: SpotFlags;
-                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                                    if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                                    flag13 = fastSpot4 != null
+                                                        && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                                 }
                                             } else {
                                                 flag13 = true;
@@ -389,8 +355,7 @@ class BarrelSpawner extends Entity {
                                                 flag9 = false;
                                                 break;
                                             }
-                                            var diff: Int;
-                                            diff = n21 - absDiff4;
+                                            var diff: Int = n21 - absDiff4;
                                             n21 = diff;
                                             if (diff < 0) {
                                                 n22 += n23;
@@ -401,28 +366,19 @@ class BarrelSpawner extends Entity {
                                     flag2 = flag9;
                                 }
                             } else {
-                                var n30: Int;
-                                n30 = cx;
-                                var n31: Int;
-                                n31 = centerCy;
-                                var n32: Int;
-                                n32 = heroCx;
-                                var n33: Int;
-                                n33 = heroCenterCy;
+                                var n30: Int = cx;
+                                var n31: Int = centerCy;
+                                var n32: Int = heroCx;
+                                var n33: Int = heroCenterCy;
                                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(heroCx, heroCenterCy))) {
                                     flag2 = false;
                                 } else {
-                                    var diff: Int;
-                                    diff = heroCenterCy - centerCy;
-                                    var diff2: Int;
-                                    diff2 = heroCx - cx;
-                                    var absDiff: Int;
-                                    absDiff = (diff < 0 ? -diff : diff);
-                                    var absDiff2: Int;
-                                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                                    var flag14: Bool;
-                                    flag14 = absDiff > absDiff2;
+                                    var diff: Int = heroCenterCy - centerCy;
+                                    var diff2: Int = heroCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag14: Bool = absDiff > absDiff2;
                                     if (flag14) {
                                         n30 = centerCy;
                                         n31 = cx;
@@ -430,30 +386,22 @@ class BarrelSpawner extends Entity {
                                         n33 = heroCx;
                                     }
                                     if (n32 < n30) {
-                                        var n38: Int;
-                                        n38 = n30;
+                                        var n38: Int = n30;
                                         n30 = n32;
                                         n32 = n38;
-                                        var n39: Int;
-                                        n39 = n31;
+                                        var n39: Int = n31;
                                         n31 = n33;
                                         n33 = n39;
                                     }
-                                    var diff3: Int;
-                                    diff3 = n32 - n30;
-                                    var diff4: Int;
-                                    diff4 = n33 - n31;
+                                    var diff3: Int = n32 - n30;
+                                    var diff4: Int = n33 - n31;
                                     var absDiff4: Int;
                                     var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                                     absDiff4 = Math.floor(absDiff3);
-                                    var n44: Int;
-                                    n44 = Math.floor(diff3 / 2.0);
-                                    var n45: Int;
-                                    n45 = n31;
-                                    var n46: Int;
-                                    n46 = (n31 < n33 ? 1 : -1);
-                                    var flag15: Bool;
-                                    flag15 = true;
+                                    var n44: Int = Math.floor(diff3 / 2.0);
+                                    var n45: Int = n31;
+                                    var n46: Int = (n31 < n33 ? 1 : -1);
+                                    var flag15: Bool = true;
                                     if (flag14) {
                                         var n47: Int;
                                         for (i3 in n30...(n32 + 1)) {
@@ -461,8 +409,7 @@ class BarrelSpawner extends Entity {
                                                 flag15 = false;
                                                 break;
                                             }
-                                            var diff: Int;
-                                            diff = n44 - absDiff4;
+                                            var diff: Int = n44 - absDiff4;
                                             n44 = diff;
                                             if (diff < 0) {
                                                 n45 += n46;
@@ -476,8 +423,7 @@ class BarrelSpawner extends Entity {
                                                 flag15 = false;
                                                 break;
                                             }
-                                            var diff: Int;
-                                            diff = n44 - absDiff4;
+                                            var diff: Int = n44 - absDiff4;
                                             n44 = diff;
                                             if (diff < 0) {
                                                 n45 += n46;

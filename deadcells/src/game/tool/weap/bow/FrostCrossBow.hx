@@ -116,9 +116,8 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             atk.addTag(14);
             atk.setTag(2, e.affects[23].length > 0);
             atk.onHit = function(b: Entity, e: Entity) {
-        var flag: Bool;
-        var flag2: Bool;
         e.setAffectS(9, e.getDiminishingFactor(29, 10, 30, null) * 0.06);
+        var flag: Bool;
         if (e._level != null && (e._level == null ? null : e._level.map) != null) {
             if (!(((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) {
                 if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
@@ -142,6 +141,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         }
         if (atk.hasTag(2)) {
             for (ammo in e._level.getEntities(en.loot.Ammo)) {
+                var flag2: Bool;
                 if (ammo.snappedEnt != null) {
                     var ammoSnappedEnt: Entity = ammo.snappedEnt;
                     flag2 = ammoSnappedEnt.life > 0 && !ammoSnappedEnt.destroyed;

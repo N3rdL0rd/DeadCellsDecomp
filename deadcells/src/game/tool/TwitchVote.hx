@@ -94,8 +94,7 @@ class TwitchVote implements hxbit.Serializable {
         if (this.longVoteLabels && !this.onlyChoiceCmd) {
             for (v in this.votes) {
                 if (v.aliasOf == null) {
-                    var twitch2: tool.TwitchIrc;
-                    twitch2 = pr.Game.ME.twitch;
+                    var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
                     var mainChannel: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
                     twitch2.sendMessage(mainChannel, '/me ---- ${v.cmdId} => ${v.label}');
                 }
@@ -378,13 +377,11 @@ class TwitchVote implements hxbit.Serializable {
             var value: Float = frames2 / this.cd.baseFps;
             var n: Int;
             if (value > 0.0) {
-                var n2: Int;
-                n2 = Std.int(value + 0.5);
+                var n2: Int = Std.int(value + 0.5);
                 n = (n2 < value ? n2 + 1 : n2);
             } else {
                 if (value < 0.0) {
-                    var n3: Int;
-                    n3 = Std.int(value - 0.5);
+                    var n3: Int = Std.int(value - 0.5);
                     n = (n3 < value ? n3 + 1 : n3);
                 } else {
                     n = 0;
@@ -425,17 +422,14 @@ class TwitchVote implements hxbit.Serializable {
             var i: Int = 0;
             var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = cast this.votes;
             while (i < votes.length) {
-                var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; };
-                v = votes[i];
+                var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } = votes[i];
                 i++;
                 var firstWordIs: Bool;
                 firstWordIs = m.firstWordIs(v.cmdId);
                 if (firstWordIs) {
-                    var aliasId: String;
-                    aliasId = v.cmdId;
+                    var aliasId: String = v.cmdId;
                     if (v.aliasOf != null) {
-                        var vAliasOf: String;
-                        vAliasOf = v.aliasOf;
+                        var vAliasOf: String = v.aliasOf;
                         v = this.getVoteObject(v.aliasOf);
                     }
                     v.count++;
@@ -527,8 +521,7 @@ class TwitchVote implements hxbit.Serializable {
                 var voteWinMan: ui.VoteWindowManager;
                 voteWinMan = pr.Game.ME.voteWinMan;
                 var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var windowBox: UIBox;
-                windowBox = this.window.box;
+                var windowBox: UIBox = this.window.box;
                 pixelScale = customStageWidth - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
             } else {
                 pixelScale = Std.int(this.get_pixelScale());
@@ -619,33 +612,27 @@ class TwitchVote implements hxbit.Serializable {
             var value: Float = frames / this.cd.baseFps;
             var n: Int;
             if (value > 0.0) {
-                var n2: Int;
-                n2 = Std.int(value + 0.5);
+                var n2: Int = Std.int(value + 0.5);
                 n = (n2 < value ? n2 + 1 : n2);
             } else {
                 if (value < 0.0) {
-                    var n3: Int;
-                    n3 = Std.int(value - 0.5);
+                    var n3: Int = Std.int(value - 0.5);
                     n = (n3 < value ? n3 + 1 : n3);
                 } else {
                     n = 0;
                 }
             }
             if (oldTime != n) {
-                var cdInst: tool.Cooldown.ToolCdInst;
-                cdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
+                var cdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
                 var frames2: Float = (cdInst == null ? 0.0 : cdInst.frames);
-                var value2: Float;
-                value2 = frames2 / this.cd.baseFps;
+                var value2: Float = frames2 / this.cd.baseFps;
                 var oldTime3: Int;
                 if (value2 > 0.0) {
-                    var n4: Int;
-                    n4 = Std.int(value2 + 0.5);
+                    var n4: Int = Std.int(value2 + 0.5);
                     oldTime3 = (n4 < value2 ? n4 + 1 : n4);
                 } else {
                     if (value2 < 0.0) {
-                        var n5: Int;
-                        n5 = Std.int(value2 - 0.5);
+                        var n5: Int = Std.int(value2 - 0.5);
                         oldTime3 = (n5 < value2 ? n5 + 1 : n5);
                     } else {
                         oldTime3 = 0;

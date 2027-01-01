@@ -158,14 +158,10 @@ class DeathChain extends Entity {
             if (target3 == null) {
                 dist = 99999.0;
             } else {
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var targetX: Float;
-                targetX = (target3.cx + target3.xr) * 24.0;
-                var targetCenterY: Float;
-                targetCenterY = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var targetX: Float = (target3.cx + target3.xr) * 24.0;
+                var targetCenterY: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
                 dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
             }
             var a: Float;
@@ -246,15 +242,12 @@ class DeathChain extends Entity {
             var rotation: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.originY, (this.cx + this.xr) * 24.0 - this.originX);
             spr2.rotation = rotation;
             if (Math.PI / 2.0 < this.spr.rotation) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 spr3.rotation -= Math.PI;
             } else {
-                var sprRotation: Float;
-                sprRotation = this.spr.rotation;
+                var sprRotation: Float = this.spr.rotation;
                 if (sprRotation < -Math.PI / 2.0) {
-                    var spr4: HSprite;
-                    spr4 = this.spr;
+                    var spr4: HSprite = this.spr;
                     spr4.rotation += Math.PI;
                 }
             }

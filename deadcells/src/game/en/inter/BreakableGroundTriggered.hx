@@ -25,29 +25,22 @@ class BreakableGroundTriggered extends en.Interactive {
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
         var n: Int = y + h;
         for (cy in y...n) {
-            var n2: Int;
-            n2 = x + w;
+            var n2: Int = x + w;
             for (cx in x...n2) {
-                var lvlMap: LevelMap;
-                lvlMap = lvl.map;
-                var wid2: Int;
-                wid2 = lvlMap.wid;
-                var cdat: Int;
-                cdat = lvlMap.collisions[cx + cy * lvlMap.wid];
+                var lvlMap: LevelMap = lvl.map;
+                var wid2: Int = lvlMap.wid;
+                var cdat: Int = lvlMap.collisions[cx + cy * lvlMap.wid];
                 cdat = cdat | 1 | 128 | 2;
-                var lvlMap2: LevelMap;
-                lvlMap2 = lvl.map;
+                var lvlMap2: LevelMap = lvl.map;
                 var collisions: Array<Int>;
                 collisions = cast lvlMap2.collisions;
-                var wid3: Int;
-                wid3 = lvlMap2.wid;
+                var wid3: Int = lvlMap2.wid;
                 collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
         var n3: Int = x + w;
         for (cx in x...n3) {
-            var n4: Int;
-            n4 = y + h + 3;
+            var n4: Int = y + h + 3;
             for (cy in y + h...n4) {
                 lvl.map.addSpot(21, cx, cy);
             }
@@ -100,34 +93,25 @@ class BreakableGroundTriggered extends en.Interactive {
         this.visible = false;
         var n: Int = this.cy + this.chei;
         for (cy in this.cy...n) {
-            var n2: Int;
-            n2 = this.cx + this.cwid;
+            var n2: Int = this.cx + this.cwid;
             for (cx in this.cx...n2) {
-                var levelMap: LevelMap;
-                levelMap = this._level.map;
-                var wid2: Int;
-                wid2 = levelMap.wid;
-                var cdat: Int;
-                cdat = levelMap.collisions[cx + cy * levelMap.wid];
-                var cdat1: Int;
-                cdat1 = cdat & -2 & -129 & -3;
+                var levelMap: LevelMap = this._level.map;
+                var wid2: Int = levelMap.wid;
+                var cdat: Int = levelMap.collisions[cx + cy * levelMap.wid];
+                var cdat1: Int = cdat & -2 & -129 & -3;
                 cdat = cdat1;
-                var levelMap2: LevelMap;
-                levelMap2 = this._level.map;
+                var levelMap2: LevelMap = this._level.map;
                 var collisions: Array<Int>;
                 collisions = cast levelMap2.collisions;
-                var wid3: Int;
-                wid3 = levelMap2.wid;
+                var wid3: Int = levelMap2.wid;
                 collisions[cx + cy * levelMap2.wid] = cdat1;
-                var e: en.GroundPart;
-                e = new en.GroundPart(this._level, cx, cy, null, false, false);
+                var e: en.GroundPart = new en.GroundPart(this._level, cx, cy, null, false, false);
                 e.init();
             }
         }
         var n3: Int = this.cx + this.cwid;
         for (cx in this.cx...n3) {
-            var n4: Int;
-            n4 = this.cy + this.chei + 3;
+            var n4: Int = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx, cy);
             }

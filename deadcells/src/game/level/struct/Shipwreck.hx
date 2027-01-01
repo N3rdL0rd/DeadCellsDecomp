@@ -71,8 +71,7 @@ class Shipwreck extends level.LevelStruct {
         }
         var targets: Array<RoomNode> = roomNodes;
         for (r in targets) {
-            var rChildren: Array<RoomNode>;
-            rChildren = cast r.children;
+            var rChildren: Array<RoomNode> = cast r.children;
             if (r.children[0].rType == "Combat") {
                 super.createTeleportAfter(r, null);
             } else {

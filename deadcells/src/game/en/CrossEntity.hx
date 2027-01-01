@@ -412,7 +412,6 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var hasAmmo: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
@@ -426,17 +425,9 @@ class CrossEntity extends Entity {
         if (flag2) {
             var item: tool.InventItem = this.item;
             var nextAmmo: Int = item.ammo + 1;
-            var flag3: Bool;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag3 = false;
-            } else {
-                flag3 = item.getKindId() != null;
-            }
-            if (flag3) {
-                hasAmmo = item.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && item.getKindId() != null
+                && item.getItemData().commonProps.ammo != null;
             if (hasAmmo) {
                 maxAmmo = item.getMaxAmmo();
                 if (nextAmmo < 0) {
@@ -470,8 +461,7 @@ class CrossEntity extends Entity {
         }
         var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.has("stay") ? 0.5 : 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var flag: Bool = cd2.hasSetF("ignore" + opponent.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false);
-        if (!flag) {
+        if (!cd2.hasSetF("ignore" + opponent.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false)) {
             var attackData: tool.atk.AttackData = this.attackData;
             var atk: tool.atk.AttackData = tool.atk.AttackData._create(attackData.source, attackData.baseDmg, attackData.sourceTier);
             atk.carrier = attackData.carrier;

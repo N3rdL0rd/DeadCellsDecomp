@@ -54,8 +54,7 @@ class MoreMobs extends pr.InfectionRule {
             var mobSpawningPoint: tool.CPoint = this.findMobSpawningSpot(hero);
             if (mobSpawningPoint != null) {
                 this.spawnMobAtPos(mobSpawningPoint);
-                var cd2: Cooldown;
-                cd2 = this.cd;
+                var cd2: Cooldown = this.cd;
                 cd2.setS("spawnMob", this.generateCDforMoreMobsRule(), true, null);
             }
         }
@@ -102,7 +101,7 @@ class MoreMobs extends pr.InfectionRule {
                 } else {
                     var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                     var spotK: Int = 11;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { result = true; } else { result = false; }
+                    result = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 return result;
             });
@@ -115,7 +114,7 @@ class MoreMobs extends pr.InfectionRule {
                 } else {
                     var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx];
                     var spotK2: Int = 26;
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
+                    flag2 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
                 return (!flag2);
             });
@@ -128,7 +127,7 @@ class MoreMobs extends pr.InfectionRule {
                 } else {
                     var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx];
                     var spotK3: Int = 17;
-                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
+                    flag3 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
                 }
                 return (!flag3);
             });
@@ -229,15 +228,12 @@ class MoreMobs extends pr.InfectionRule {
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
-                var text: String;
-                text = Lang.t._("Coucou toi!");
+                var text: String = Lang.t._("Coucou toi!");
                 if (mob.life > 0 && !mob.destroyed) {
                     mob.say(text, null, null, null);
                     if (mob.lastSay != null) {
-                        var mobCd4: tool.Cooldown;
-                        mobCd4 = mob.cd;
-                        var mobCd5: tool.Cooldown;
-                        mobCd5 = mob.cd;
+                        var mobCd4: tool.Cooldown = mob.cd;
+                        var mobCd5: tool.Cooldown = mob.cd;
                         var frames: Float = mob.cd.getF("keepSaying");
                         var value: Float;
                         mobCd4.setF("keepSaying", frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);

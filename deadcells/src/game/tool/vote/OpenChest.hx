@@ -71,10 +71,8 @@ class OpenChest extends tool.TwitchVote {
                     if (chest == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = hero.cx + hero.xr - (chest.cx + chest.xr);
-                        var heroCenterY: Float;
-                        heroCenterY = hero.cy + hero.yr - 0.020833333333333332 * hero.hei - (chest.cy + chest.yr - 0.020833333333333332 * chest.hei);
+                        var dx: Float = hero.cx + hero.xr - (chest.cx + chest.xr);
+                        var heroCenterY: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei - (chest.cy + chest.yr - 0.020833333333333332 * chest.hei);
                         distSq = dx * dx + heroCenterY * heroCenterY;
                     }
                     dist = Math.sqrt(distSq);

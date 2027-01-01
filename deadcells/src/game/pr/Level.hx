@@ -259,8 +259,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             var noColl3: Bool = (noColl2 ? !(map.hasColl(cx - 2, cy)) : false);
                             var noColl4: Bool = (noColl3 ? !(map.hasColl(cx + 2, cy)) : false);
                             if (noColl4 && map.getGroundY(cx, cy) - cy >= 5 && map.getGroundY(cx - 1, cy) - cy >= 5 && map.getGroundY(cx + 1, cy) - cy >= 5) {
-                                var flag5: Bool;
-                                flag5 = !((cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) && (map.collisions[cx + cy * map.wid] & 16 != 0)) && !(({ var probeX: Int = cx - 1; probeX >= 0 && probeX < map.wid && cy >= 0 && cy < map.hei && map.collisions[probeX + cy * map.wid] & 16 != 0; }));
+                                var flag5: Bool = !((cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) && (map.collisions[cx + cy * map.wid] & 16 != 0))
+                                    && !(({ var probeX: Int = cx - 1; probeX >= 0 && probeX < map.wid && cy >= 0 && cy < map.hei && map.collisions[probeX + cy * map.wid] & 16 != 0; }));
                                 var flag6: Bool = (flag5 ? !(({ var probeX: Int = cx + 1; probeX >= 0 && probeX < map.wid && cy >= 0 && cy < map.hei && map.collisions[probeX + cy * map.wid] & 16 != 0; })) : false);
                                 if (flag6) {
                                     pts.push(new tool.CPoint(cx, cy));
@@ -347,8 +347,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (s in trapSpots) {
             var cx: Int = s.r.x + s.m.cx;
             cy = s.r.y + s.m.cy;
-            var infosProps: Data.Level_props;
-            infosProps = map.infos.props;
+            var infosProps: Data.Level_props = map.infos.props;
             var levelSpecificTrap: Int = cast(infosProps.levelSpecificTrap, Int);
             switch (levelSpecificTrap) {
                 case 0:
@@ -383,8 +382,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function spawnEntitiesInAllRooms(rseed: Rand, trapSpots: Array<{ var m: Marker; var r: Room; }>, cineTrans: cine.LevelTransition): Void {
         for (r in this.map.rooms) {
             Boot.tryRender();
-            var randomWeaponSpawnersCount: Int;
-            randomWeaponSpawnersCount = 0;
+            var randomWeaponSpawnersCount: Int = 0;
             randomWeaponSpawnersCount = this.spawnEntitiesFromMarkers(r, rseed, trapSpots);
             this.attachZDoors(r, rseed);
             this.attachSpecialEquipments(r, rseed, cineTrans);
@@ -484,8 +482,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     marker = roomMarkers4[n4];
                     n4++;
                     if (marker.kind == "SpecialEquipment") {
-                        var rect: tool.CRect;
-                        rect = room.getMarkerRect("SpecialEquipment", null);
+                        var rect: tool.CRect = room.getMarkerRect("SpecialEquipment", null);
                         this.map.addPlatformOccupation(Std.int(rect.cx + rect.wid * 0.5), rect.cy + rect.hei - 1, 7);
                     }
                 }
@@ -529,24 +526,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         if (this.game.canSpawnEvents()) {
             var n: Null<Int> = 0;
             var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
-            var hasFlag: Bool;
-            if (null != null) {
-                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (n != null) {
-                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
-                        } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             flag = !hasFlag;
         } else {
             flag = false;
@@ -560,32 +541,14 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         var n2: Null<Int> = 0;
         var infosFlagsProps2: Data.Level_flagsProps = this.map.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n2 != null) {
-                        hasFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(n2, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(n2, Int) != 0 : null == null
+            || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         var installMaskCacheDirty: Bool;
         if (!hasFlag && this.map.infos.group != Data.Level_group.Transition && this.map.id == "PurpleGarden") {
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n3: Int;
-                n3 = 1;
+                var installMask: Int = 0;
+                var n3: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n3;
@@ -650,30 +613,24 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (pf.wid <= 2) {
                 continue;
             }
-            var posIndex: Array<Int>;
-            posIndex = ([] : Array<Int>);
-            var prevPfWid: Int;
-            prevPfWid = pf.wid - 1;
+            var posIndex: Array<Int> = ([] : Array<Int>);
+            var prevPfWid: Int = pf.wid - 1;
             for (i in 0...prevPfWid) {
                 posIndex.push(i);
             }
             Lib.shuffleArray((cast posIndex : Array<Dynamic>), rseed.random);
-            var interFound: Bool;
-            interFound = false;
+            var interFound: Bool = false;
             for (posX in posIndex) {
                 interFound = false;
                 if (pf.occupations != null && pf.occupations.exists(pf.left + posX - pf.left)) {
                     continue;
                 }
                 for (inter in this.getEntities(en.Interactive)) {
-                    var value: Float;
-                    value = (pf.left + posX) * 24;
+                    var value: Float = (pf.left + posX) * 24;
                     var walkY: Float;
                     walkY = pf.walkY * 24;
-                    var interX: Float;
-                    interX = (inter.cx + inter.xr) * 24.0;
-                    var interCenterY: Float;
-                    interCenterY = (inter.cy + inter.yr) * 24.0 - inter.hei * 0.5;
+                    var interX: Float = (inter.cx + inter.xr) * 24.0;
+                    var interCenterY: Float = (inter.cy + inter.yr) * 24.0 - inter.hei * 0.5;
                     if (Math.sqrt((value - interX) * (value - interX) + (walkY - interCenterY) * (walkY - interCenterY)) < inter.hei * 1.5) {
                         interFound = true;
                         break;
@@ -721,7 +678,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 } else {
                     var fastSpot: SpotFlags = levelMap.fastSpots[idx];
                     var spotK: Int = 29;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { result = true; } else { result = false; }
+                    result = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 return result;
             });
@@ -754,9 +711,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (idx >= levelMap.fastSpots.length) {
                 flag2 = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[idx];
-                if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
+                var fastSpot: SpotFlags = levelMap.fastSpots[idx];
+                flag2 = fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0;
             }
             flag = !flag2;
         } else {
@@ -768,18 +724,15 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         } else {
             var flag3: Bool;
             if (this.map.hasColl((platform.left + platform.wid), platform.walkY)) {
-                var levelMap: LevelMap;
-                levelMap = this.map;
+                var levelMap: LevelMap = this.map;
                 var spotK3: Int = 4;
-                var idx: Int;
-                idx = platform.left + platform.wid + platform.walkY * levelMap.wid;
+                var idx: Int = platform.left + platform.wid + platform.walkY * levelMap.wid;
                 var flag4: Bool;
                 if (idx >= levelMap.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot2: SpotFlags;
-                    fastSpot2 = levelMap.fastSpots[idx];
-                    if (fastSpot2 != null && (spotK3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK3 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot2: SpotFlags = levelMap.fastSpots[idx];
+                    flag4 = fastSpot2 != null && (spotK3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK3 != 0;
                 }
                 flag3 = !flag4;
             } else {
@@ -790,27 +743,22 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 cy = platform.walkY;
                 dir = -1;
             } else {
-                var list: Array<Int>;
-                list = ([] : Array<Int>);
+                var list: Array<Int> = ([] : Array<Int>);
                 for (x in platform.left + 1...(platform.left + platform.wid - 1)) {
                     list.push(x);
                 }
-                var dh: tool.DecisionHelper<Int>;
-                dh = new tool.DecisionHelper<Int>(cast list);
+                var dh: tool.DecisionHelper<Int> = new tool.DecisionHelper<Int>(cast list);
                 for (i in 0...dh.elementsCount) {
                     var notOut: Bool;
                     if (!dh.all[i].out) {
-                        var levelMap: LevelMap;
-                        levelMap = self.map;
+                        var levelMap: LevelMap = self.map;
                         var spotK4: Int = 22;
-                        var cellIdx: Int;
-                        cellIdx = dh.all[i].item + platform.collY * levelMap.wid;
+                        var cellIdx: Int = dh.all[i].item + platform.collY * levelMap.wid;
                         if (cellIdx >= levelMap.fastSpots.length) {
                             notOut = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (spotK4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK4 != 0) { notOut = true; } else { notOut = false; }
+                            var fastSpot3: SpotFlags = levelMap.fastSpots[cellIdx];
+                            notOut = fastSpot3 != null && (spotK4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK4 != 0;
                         }
                     } else {
                         notOut = false;
@@ -822,17 +770,14 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i2 in 0...dh.elementsCount) {
                     var notOut: Bool;
                     if (!dh.all[i2].out) {
-                        var levelMap: LevelMap;
-                        levelMap = self.map;
+                        var levelMap: LevelMap = self.map;
                         var spotK5: Int = 23;
-                        var cellIdx: Int;
-                        cellIdx = dh.all[i2].item + platform.collY * levelMap.wid;
+                        var cellIdx: Int = dh.all[i2].item + platform.collY * levelMap.wid;
                         if (cellIdx >= levelMap.fastSpots.length) {
                             notOut = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (spotK5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK5 != 0) { notOut = true; } else { notOut = false; }
+                            var fastSpot4: SpotFlags = levelMap.fastSpots[cellIdx];
+                            notOut = fastSpot4 != null && (spotK5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK5 != 0;
                         }
                     } else {
                         notOut = false;
@@ -882,13 +827,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (levelMap.hasColl(cx + 1, cy)) {
                 ang = 3.141592653589793;
             } else {
-                var levelMap: LevelMap;
-                levelMap = this.map;
+                var levelMap: LevelMap = this.map;
                 if (levelMap.hasColl(cx, cy - 1)) {
                     ang = 1.5707963267948966;
                 } else {
-                    var levelMap: LevelMap;
-                    levelMap = this.map;
+                    var levelMap: LevelMap = this.map;
                     ang = (levelMap.hasColl(cx, cy + 1) ? -1.5707963267948966 : 0.0);
                 }
             }
@@ -961,10 +904,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function createLoreManagers(): Void {
         var loreRooms: Array<Room> = this.getAvailableLoreRooms();
         for (r in loreRooms) {
-            var cid: String;
-            cid = "level.lore." + r.rTemplate;
-            var c: Class<Dynamic>;
-            c = Type.resolveClass(cid);
+            var cid: String = "level.lore." + r.rTemplate;
+            var c: Class<Dynamic> = Type.resolveClass(cid);
             if (c == null) {
                 new LoreManager(this, r);
             } else {
@@ -1023,11 +964,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     flag = false;
                 } else {
                     var fastSpot: SpotFlags = levelMap.fastSpots[n2];
-                    if (fastSpot != null && (spotK6 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK6 != 0) {
-                        flag = true;
-                    } else {
-                        flag = false;
-                    }
+                    flag = fastSpot != null && (spotK6 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK6 != 0;
                 }
                 if (flag) {
                     continue;
@@ -1094,8 +1031,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         for (e in this.entities) {
             for (clid in (cast e.getEntityCLIDS() : Array<Int>)) {
-                var a: Array<Entity>;
-                a = cast this.entitiesByClass.get(clid);
+                var a: Array<Entity> = cast this.entitiesByClass.get(clid);
                 if (a != null) {
                     a.push(e);
                 }
@@ -1277,11 +1213,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.critters = ([] : Array<Critter>);
         var n7: Null<Int> = 1;
         var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
-        var hasFlag: Bool;
         var n8: Null<Int> = null;
         var n9: Null<Int> = null;
         var n10: Null<Int> = null;
         var n11: Null<Int> = null;
+        var hasFlag: Bool;
         if (n8 != null) {
             hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n8, Int) != 0;
         } else if (n9 != null) {
@@ -1302,8 +1238,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 if (m.kind != "Critters") {
                     continue;
                 }
-                var m1CustomId: String;
-                m1CustomId = m.customId;
+                var m1CustomId: String = m.customId;
                 if (m1CustomId != null) {
                     var value: Float;
                     var n: Int;
@@ -1314,13 +1249,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     switch (m1CustomId) {
                         case "bats": value = m.width / 10.0;
                         if (value > 0.0) {
-                            var n12: Int;
-                            n12 = Std.int(value + 0.5);
+                            var n12: Int = Std.int(value + 0.5);
                             n = (n12 < value ? n12 + 1 : n12);
                         } else {
                             if (value < 0.0) {
-                                var n13: Int;
-                                n13 = Std.int(value - 0.5);
+                                var n13: Int = Std.int(value - 0.5);
                                 n = (n13 < value ? n13 + 1 : n13);
                             } else {
                                 n = 0;
@@ -1329,34 +1262,27 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         i = 0;
                         while (i < n) {
                             i++;
-                            var n14: Int;
-                            n14 = (m.width : Int) - 2 - 1;
+                            var n14: Int = (m.width : Int) - 2 - 1;
                             var seed: Float;
                             seed = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed;
                             cx = r.x + m.cx + 2 + ((Std.int(seed) & 1073741823) : Int) % ((n14 - 2 + 1) : Int);
                             j = 0;
-                            var seed2: Float;
-                            seed2 = (rseed.seed * 16807.0) % 2147483647.0;
+                            var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed2;
-                            var n15: Int;
-                            n15 = 3 + ((Std.int(seed2) & 1073741823) : Int) % 5;
+                            var n15: Int = 3 + ((Std.int(seed2) & 1073741823) : Int) % 5;
                             while (j < n15) {
                                 j++;
-                                var flag2: Null<Bool>;
-                                flag2 = true;
+                                var flag2: Null<Bool> = true;
                                 if (flag2 == null) {
                                     flag2 = false;
                                 }
-                                var seed3: Float;
-                                seed3 = (rseed.seed * 16807.0) % 2147483647.0;
+                                var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
                                 rseed.seed = seed3;
-                                var n16: Int;
-                                n16 = ((Std.int(seed3) & 1073741823) : Int) % 3;
+                                var n16: Int = ((Std.int(seed3) & 1073741823) : Int) % 3;
                                 var n17: Int;
                                 if (cast(flag2, Bool)) {
-                                    var seed4: Float;
-                                    seed4 = (rseed.seed * 16807.0) % 2147483647.0;
+                                    var seed4: Float = (rseed.seed * 16807.0) % 2147483647.0;
                                     rseed.seed = seed4;
                                     n17 = ((Std.int(seed4) & 1073741823) : Int) % 2 * 2 - 1;
                                 } else {
@@ -1367,13 +1293,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         }
                         case "crow": value2 = m.width / 10.0;
                         if (value2 > 0.0) {
-                            var n18: Int;
-                            n18 = Std.int(value2 + 0.5);
+                            var n18: Int = Std.int(value2 + 0.5);
                             n = (n18 < value2 ? n18 + 1 : n18);
                         } else {
                             if (value2 < 0.0) {
-                                var n19: Int;
-                                n19 = Std.int(value2 - 0.5);
+                                var n19: Int = Std.int(value2 - 0.5);
                                 n = (n19 < value2 ? n19 + 1 : n19);
                             } else {
                                 n = 0;
@@ -1382,34 +1306,26 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         i = 0;
                         while (i < n) {
                             i++;
-                            var n20: Int;
-                            n20 = (m.width : Int) - 2 - 1;
-                            var seed5: Float;
-                            seed5 = (rseed.seed * 16807.0) % 2147483647.0;
+                            var n20: Int = (m.width : Int) - 2 - 1;
+                            var seed5: Float = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed5;
                             cx = r.x + m.cx + 2 + ((Std.int(seed5) & 1073741823) : Int) % ((n20 - 2 + 1) : Int);
                             j = 0;
-                            var seed6: Float;
-                            seed6 = (rseed.seed * 16807.0) % 2147483647.0;
+                            var seed6: Float = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed6;
-                            var n21: Int;
-                            n21 = 3 + ((Std.int(seed6) & 1073741823) : Int) % 5;
+                            var n21: Int = 3 + ((Std.int(seed6) & 1073741823) : Int) % 5;
                             while (j < n21) {
                                 j++;
-                                var flag3: Null<Bool>;
-                                flag3 = true;
+                                var flag3: Null<Bool> = true;
                                 if (flag3 == null) {
                                     flag3 = false;
                                 }
-                                var seed7: Float;
-                                seed7 = (rseed.seed * 16807.0) % 2147483647.0;
+                                var seed7: Float = (rseed.seed * 16807.0) % 2147483647.0;
                                 rseed.seed = seed7;
-                                var n22: Int;
-                                n22 = ((Std.int(seed7) & 1073741823) : Int) % 3;
+                                var n22: Int = ((Std.int(seed7) & 1073741823) : Int) % 3;
                                 var n23: Int;
                                 if (cast(flag3, Bool)) {
-                                    var seed8: Float;
-                                    seed8 = (rseed.seed * 16807.0) % 2147483647.0;
+                                    var seed8: Float = (rseed.seed * 16807.0) % 2147483647.0;
                                     rseed.seed = seed8;
                                     n23 = ((Std.int(seed8) & 1073741823) : Int) % 2 * 2 - 1;
                                 } else {
@@ -1458,8 +1374,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             }
             var flag: Bool;
             if (this.boss != null) {
-                var boss3: en.mob.Boss;
-                boss3 = this.boss;
+                var boss3: en.mob.Boss = this.boss;
                 if (boss3._infos == null) {
                     boss3._infos = Data.mob.byId.get(boss3.type);
                 }
@@ -1468,14 +1383,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 flag = false;
             }
             if (flag) {
-                var boss4: en.mob.Boss;
-                boss4 = this.boss;
+                var boss4: en.mob.Boss = this.boss;
                 if (boss4._infos == null) {
                     boss4._infos = Data.mob.byId.get(boss4.type);
                 }
                 tool.MusicManager.preload(boss4._infos.props.combatMusic);
-                var boss2: en.mob.Boss;
-                boss2 = this.boss;
+                var boss2: en.mob.Boss = this.boss;
                 if (boss2._infos == null) {
                     boss2._infos = Data.mob.byId.get(boss2.type);
                 }
@@ -1484,8 +1397,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             Audio.ME.playMusic(musicLoop, musicIntro);
             var hasCombatMusic: Bool;
             if (this.alreadyInBossCombat()) {
-                var boss5: en.mob.Boss;
-                boss5 = this.boss;
+                var boss5: en.mob.Boss = this.boss;
                 if (boss5._infos == null) {
                     boss5._infos = Data.mob.byId.get(boss5.type);
                 }
@@ -1494,17 +1406,13 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 hasCombatMusic = false;
             }
             if (hasCombatMusic) {
-                var me: Audio;
-                me = Audio.ME;
-                var boss6: en.mob.Boss;
-                boss6 = this.boss;
+                var me: Audio = Audio.ME;
+                var boss6: en.mob.Boss = this.boss;
                 if (boss6._infos == null) {
                     boss6._infos = Data.mob.byId.get(boss6.type);
                 }
-                var loop: hxd.res.Sound;
-                loop = tool.MusicManager.get(boss6._infos.props.combatMusic, null);
-                var boss7: en.mob.Boss;
-                boss7 = this.boss;
+                var loop: hxd.res.Sound = tool.MusicManager.get(boss6._infos.props.combatMusic, null);
+                var boss7: en.mob.Boss = this.boss;
                 if (boss7._infos == null) {
                     boss7._infos = Data.mob.byId.get(boss7.type);
                 }
@@ -1607,8 +1515,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 level.addTickAreaAffectS(n17, i + -1, a, aDurationS, aValue);
                 level.addTickAreaAffectS(n17, i, a, aDurationS, aValue);
                 level.addTickAreaAffectS(n17, i + 1, a, aDurationS, aValue);
-                var diff: Int;
-                diff = n16 - absDiff3;
+                var diff: Int = n16 - absDiff3;
                 n16 = diff;
                 if (diff < 0) {
                     n17 += n18;
@@ -1620,8 +1527,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 level.addTickAreaAffectS(i2, n17 + -1, a, aDurationS, aValue);
                 level.addTickAreaAffectS(i2, n17, a, aDurationS, aValue);
                 level.addTickAreaAffectS(i2, n17 + 1, a, aDurationS, aValue);
-                var diff: Int;
-                diff = n16 - absDiff3;
+                var diff: Int = n16 - absDiff3;
                 n16 = diff;
                 if (diff < 0) {
                     n17 += n18;
@@ -1643,17 +1549,14 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         } else {
             var flag: Bool;
             if (a == 93) {
-                var levelMap: LevelMap;
-                levelMap = this.map;
-                var cellIdx: Int;
-                cellIdx = cx + cy * levelMap.wid;
+                var levelMap: LevelMap = this.map;
+                var cellIdx: Int = cx + cy * levelMap.wid;
                 if (cellIdx >= levelMap.fastSpots.length) {
                     flag = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap.fastSpots[cellIdx];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                     var spotK7: Int = 5;
-                    if (fastSpot != null && (spotK7 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK7 != 0) { flag = true; } else { flag = false; }
+                    flag = fastSpot != null && (spotK7 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK7 != 0;
                 }
             } else {
                 flag = false;
@@ -1663,17 +1566,14 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             } else {
                 var flag2: Bool;
                 if (a == 92) {
-                    var levelMap: LevelMap;
-                    levelMap = this.map;
-                    var cellIdx: Int;
-                    cellIdx = cx + cy * levelMap.wid;
+                    var levelMap: LevelMap = this.map;
+                    var cellIdx: Int = cx + cy * levelMap.wid;
                     if (cellIdx >= levelMap.fastSpots.length) {
                         flag2 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap.fastSpots[cellIdx];
+                        var fastSpot2: SpotFlags = levelMap.fastSpots[cellIdx];
                         var spotK8: Int = 5;
-                        if (fastSpot2 != null && (spotK8 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK8 != 0) { flag2 = true; } else { flag2 = false; }
+                        flag2 = fastSpot2 != null && (spotK8 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK8 != 0;
                     }
                 } else {
                     flag2 = false;
@@ -1696,8 +1596,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (e.frames > 0.0 && e.cx + (e.cy : Int) * (e.level.map.wid : Int) < this.fastAoeAccess.length) {
                 var fastAoeAccess: Array<tool.LevelAreaAffect>;
                 fastAoeAccess = cast this.fastAoeAccess;
-                var cellIdx: Int;
-                cellIdx = e.cx + (e.cy : Int) * (e.level.map.wid : Int);
+                var cellIdx: Int = e.cx + (e.cy : Int) * (e.level.map.wid : Int);
                 fastAoeAccess[cellIdx] = e;
             }
         }
@@ -1933,8 +1832,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             this.savedEntities.push(e);
         }
         for (clid in e.getEntityCLIDS()) {
-            var a: Array<Entity>;
-            a = this.entitiesByClass.get(clid);
+            var a: Array<Entity> = this.entitiesByClass.get(clid);
             if (a != null) {
                 a.push(e);
             }
@@ -1950,8 +1848,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             this.savedEntities.remove(e);
         }
         for (clid in e.getEntityCLIDS()) {
-            var a: Array<Entity>;
-            a = this.entitiesByClass.get(clid);
+            var a: Array<Entity> = this.entitiesByClass.get(clid);
             if (a != null) {
                 a.remove(e);
             }
@@ -1988,10 +1885,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         if (gameHero.life > 0 && !gameHero.destroyed) {
             gameHero.say(text, null, null, null);
             if (gameHero.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = gameHero.cd;
-                var cd3: tool.Cooldown;
-                cd3 = gameHero.cd;
+                var cd2: tool.Cooldown = gameHero.cd;
+                var cd3: tool.Cooldown = gameHero.cd;
                 var frames: Float = gameHero.cd.getF("keepSaying");
                 var value: Float;
                 cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -2019,8 +1914,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         if (!pr.Game.ME.hasCinematic()) {
             var data: tool.bossRush.BossRushData = pr.Game.ME.user.userStats.bossRushData;
             if (data.newGameMode != null) {
-                var gcm: UnlockBRDoor;
-                gcm = new UnlockBRDoor(this.game.hero, cast(data.newGameMode, Int));
+                var gcm: UnlockBRDoor = new UnlockBRDoor(this.game.hero, cast(data.newGameMode, Int));
                 if (data.unlockCustomMode) {
                     gcm.onDisposeCb = function() {
                         new UnlockCustomBRDoor(this.game.hero);
@@ -2038,37 +1932,28 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var score: Int = 0;
         for (r in this.map.rooms) {
             for (m in (cast r.mobs : Array<Mob>)) {
-                var levelMap: LevelMap;
-                levelMap = this.map;
-                var mCx: Int;
-                mCx = m.cx;
-                var mCy: Int;
-                mCy = m.cy;
+                var levelMap: LevelMap = this.map;
+                var mCx: Int = m.cx;
+                var mCy: Int = m.cy;
                 if (levelMap.hasColl(mCx, mCy)) {
                     continue;
                 }
-                var dataMob: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataMob = Data.mob;
+                var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataMob.byId;
-                var inf: Data.Mob;
-                inf = dataMob.byId.get(m.kind);
-                var infGenTags: Int;
-                infGenTags = inf.genTags.toInt();
+                var inf: Data.Mob = dataMob.byId.get(m.kind);
+                var infGenTags: Int = inf.genTags.toInt();
                 var flag: Bool;
                 if (!inf.genTags.has(Data.Mob_genTags.StartOnCeiling)) {
-                    var levelMap: LevelMap;
-                    levelMap = this.map;
-                    var cellIdx: Int;
-                    cellIdx = m.cx + (m.cy : Int) * levelMap.wid;
+                    var levelMap: LevelMap = this.map;
+                    var cellIdx: Int = m.cx + (m.cy : Int) * levelMap.wid;
                     var flag2: Bool;
                     if (cellIdx >= levelMap.fastSpots.length) {
                         flag2 = false;
                     } else {
-                        var fastSpot: SpotFlags;
-                        fastSpot = levelMap.fastSpots[cellIdx];
+                        var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                         var spotK9: Int = 11;
-                        if (fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0) { flag2 = true; } else { flag2 = false; }
+                        flag2 = fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0;
                     }
                     flag = !flag2;
                 } else {
@@ -2124,8 +2009,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             e.disableBar();
             var flag: Bool;
             if (Std.is(this.boss, en.mob.boss.Collector)) {
-                var userStory: tool.StoryManager;
-                userStory = this.game.user.story;
+                var userStory: tool.StoryManager = this.game.user.story;
                 var counter: Null<Int> = (userStory.counters.exists("collectorMet") ? userStory.counters.get("collectorMet") : 0);
                 flag = counter == 1;
             } else {
@@ -2138,8 +2022,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     boss.onDirChange(-1);
                 }
                 @:bypassAccessor boss.dir = -1;
-                var cm: en.inter.CureMachine;
-                cm = this.getEntities(en.inter.CureMachine)[0];
+                var cm: en.inter.CureMachine = this.getEntities(en.inter.CureMachine)[0];
                 this.boss.setPosCase(cm.cx - 8, cm.cy, null, null);
             }
         }
@@ -2593,8 +2476,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             var isMimic: Bool = r.merchant.isMimic;
             var type: MerchantType = r.merchant.type;
             var me: Main = Main.ME;
-            var debugOptions: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<DynElem>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; };
-            debugOptions = me.options.debug;
+            var debugOptions: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<DynElem>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; } = me.options.debug;
             if (debugOptions != null && debugOptions.forceShopType != null && Type.getEnumConstructs(MerchantType).indexOf(debugOptions.forceShopType, null) >= 0) {
                 type = Type.createEnum(MerchantType,debugOptions.forceShopType,null);
             }
@@ -2755,8 +2637,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (r in this.map.rooms) {
             for (item in (cast r.secretLevels : Array<tool.InventItem>)) {
                 var pfs: Array<Platform> = this.map.getRoomPlatforms(r.id, false);
-                var pts: Array<{ var cx: Int; var cy: Int; var pf: Platform; }>;
-                pts = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
+                var pts: Array<{ var cx: Int; var cy: Int; var pf: Platform; }> = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
                 for (pf in pfs) {
                     var pfLeft: Int = pf.left;
                     var rX: Int = r.x;
@@ -2796,7 +2677,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 flag4 = false;
                             } else {
                                 var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot != null && (spotK10 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK10 != 0) { flag4 = true; } else { flag4 = false; }
+                                flag4 = fastSpot != null && (spotK10 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK10 != 0;
                             }
                             flag3 = !flag4;
                         } else {
@@ -2807,8 +2688,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         }
                     }
                 }
-                var pts2: Array<{ var cx: Int; var cy: Int; var pf: Platform; }>;
-                pts2 = pts;
+                var pts2: Array<{ var cx: Int; var cy: Int; var pf: Platform; }> = pts;
                 var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(pts2);
                 for (i in 0...dh.elementsCount) {
                     if (!dh.all[i].out) {
@@ -2820,8 +2700,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i2 in 0...dh.elementsCount) {
                     var flag5: Bool;
                     if (!dh.all[i2].out) {
-                        var item2: { var cx: Int; var cy: Int; var pf: Platform; };
-                        item2 = dh.all[i2].item;
+                        var item2: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i2].item;
                         flag5 = item2.pf.hasRoomType("Trap_1") || item2.pf.hasRoomType("Trap_2") || item2.pf.hasRoomType("Trap_3");
                     } else {
                         flag5 = false;
@@ -2870,8 +2749,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     }
                 }
                 var best: Dynamic = dh.getBest();
-                var pt: { var cx: Int; var cy: Int; var pf: Platform; };
-                pt = best;
+                var pt: { var cx: Int; var cy: Int; var pf: Platform; } = best;
                 if (pt == null) {
                     continue;
                 }
@@ -2897,7 +2775,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 flag7 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (spotK11 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK11 != 0) { flag7 = true; } else { flag7 = false; }
+                                flag7 = fastSpot2 != null && (spotK11 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK11 != 0;
                             }
                             flag6 = !flag7;
                     } else { flag6 = false; }
@@ -2910,8 +2788,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i9 in 0...dh.elementsCount) {
                     var flag8: Bool;
                     if (!dh.all[i9].out) {
-                        var item3: { var cx: Int; var cy: Int; var pf: Platform; };
-                        item3 = dh.all[i9].item;
+                        var item3: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i9].item;
                         var cx2: Float = item3.cx;
                         var cy2: Float = item3.cy;
                         flag8 = (cx2 - lcx) * (cx2 - lcx) + (cy2 - lcy) * (cy2 - lcy) <= 25.0;
@@ -2925,8 +2802,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i10 in 0...dh.elementsCount) {
                     var flag9: Bool;
                     if (!dh.all[i10].out) {
-                        var item4: { var cx: Int; var cy: Int; var pf: Platform; };
-                        item4 = dh.all[i10].item;
+                        var item4: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i10].item;
                         var levelMap: LevelMap = rpOwner.map;
                             var spotK12: Int = 0;
                         var cellIdx: Int = item4.cx + item4.cy * levelMap.wid;
@@ -2935,7 +2811,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             flag10 = false;
                         } else {
                             var fastSpot3: SpotFlags = levelMap.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (spotK12 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK12 != 0) { flag10 = true; } else { flag10 = false; }
+                            flag10 = fastSpot3 != null && (spotK12 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK12 != 0;
                         }
                         if (!flag10) {
                             var levelMap: LevelMap = rpOwner.map;
@@ -2945,9 +2821,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 flag9 = false;
                             } else {
                                 var fastSpot4: SpotFlags = levelMap.fastSpots[cellIdx];
-                                var flag11: Bool;
-                                if (fastSpot4 != null && (spotK13 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK13 != 0) { flag11 = true; } else { flag11 = false; }
-                                flag9 = flag11;
+                                flag9 = fastSpot4 != null && (spotK13 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK13 != 0;
                             }
                         } else {
                             flag9 = true;
@@ -2961,8 +2835,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 }
                 for (i11 in 0...dh.elementsCount) {
                     if (!dh.all[i11].out) {
-                        var item5: { var cx: Int; var cy: Int; var pf: Platform; };
-                        item5 = dh.all[i11].item;
+                        var item5: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i11].item;
                         var cx3: Float = item5.cx;
                         var cy3: Float = item5.cy;
                         var all7: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i11];
@@ -2980,8 +2853,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 }
                 for (i13 in 0...dh.elementsCount) {
                     if (!dh.all[i13].out) {
-                        var item6: { var cx: Int; var cy: Int; var pf: Platform; };
-                        item6 = dh.all[i13].item;
+                        var item6: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i13].item;
                         var pf2: Platform = item6.pf;
                         var cx4: Int = item6.cx;
                         var height: Null<Int> = (cx4 - pf2.left < 0 || cx4 - pf2.left >= pf2.heights.length ? null : pf2.heights[cx4 - pf2.left]);
@@ -3338,8 +3210,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     if (frames <= 0.0) {
                         applyFreeze(false, 0.0, affectAnim, entitys);
                     } else {
-                        var getCdObject2: CdInst;
-                        getCdObject2 = cd2._getCdObject(n);
+                        var getCdObject2: CdInst = cd2._getCdObject(n);
                         if (getCdObject2 == null) {
                             throw 'cannot bind onComplete($n): cooldown $n isn\'t running';
                         }
@@ -3366,8 +3237,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 continue;
             }
             this.newLoots.remove(l);
-            var lK: LootType;
-            lK = l.k;
+            var lK: LootType = l.k;
             var e: Entity;
             var iKind: tool.InventItemKind;
             switch (lK) {
@@ -3644,10 +3514,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             var exists: Bool = levelCd.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists) {
                                 var levelMap2: LevelMap = e.level.map;
-                                var bit=5; var index=e.cx+e.cy*levelMap2.wid; var hasSpot:Bool; if(index>=levelMap2.fastSpots.length){hasSpot=false;}else{ var spot=levelMap2.fastSpots[index]; if(spot!=null){if(((bit>31?spot.high:spot.low)&(1<<bit))==0) hasSpot=false;else hasSpot=true;
-                                    } else {
-                                        hasSpot = false;
-                                    }
+                                var bit=5; var index=e.cx+e.cy*levelMap2.wid; var hasSpot:Bool; if(index>=levelMap2.fastSpots.length){hasSpot=false;}else{ var spot=levelMap2.fastSpots[index]; hasSpot = spot!=null && ((bit>31?spot.high:spot.low)&(1<<bit))!=0;
                                 }
                                 var levelFx: Fx = e.level.fx;
                                 levelFx.aoeFire((e.cx+0.5)*24.0,((e.cy+1)*24:Float)-(hasSpot?16.799999999999997:0.0),e.prevAffect==94);
@@ -3690,7 +3557,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             var levelCd11: Cooldown = e.level.cd;
                             var exists12: Bool = levelCd11.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists12) {
-                                var levelMap4:LevelMap=e.level.map;var bit2=5;var index2=e.cx+e.cy*levelMap4.wid;var flag7:Bool;if(index2>=levelMap4.fastSpots.length){flag7=false;}else{var spot2=levelMap4.fastSpots[index2];if(spot2!=null){if(((bit2>31?spot2.high:spot2.low)&(1<<bit2))==0) flag7=false;else flag7=true;}else flag7=false;}
+                                var levelMap4:LevelMap=e.level.map;var bit2=5;var index2=e.cx+e.cy*levelMap4.wid;var flag7:Bool;if(index2>=levelMap4.fastSpots.length){flag7=false;}else{var spot2=levelMap4.fastSpots[index2];flag7 = spot2!=null && ((bit2>31?spot2.high:spot2.low)&(1<<bit2))!=0;}
                                 var levelFx6: Fx = e.level.fx;
                                 levelFx6.aoeOil((e.cx+0.5)*24.0,((e.cy+1)*24:Float)-(flag7?19.200000000000003:0.0));
                             }
@@ -3815,8 +3682,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var viewport7: Viewport = this.viewport;
                         var value20: Float = viewport7.realX - viewport7.wid * 0.5;
                         if ((limit.cx + limit.wid - 1) * 24 + 24 >= value20 && this.newViewportRect.xMin < limit.cx + limit.wid - 1) {
-                            var newViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                            newViewportRect2 = this.newViewportRect;
+                            var newViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.newViewportRect;
                             newViewportRect2.xMin = limit.cx + limit.wid - 1;
                         }
                     } else {
@@ -3865,8 +3731,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var viewport9: Viewport = this.viewport;
                         var value25: Float = viewport9.realY - viewport9.hei * 0.5;
                         if ((limit.cy + limit.hei - 1) * 24 + 24 >= value25 && this.newViewportRect.yMin < limit.cy + limit.hei - 1) {
-                            var newViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                            newViewportRect3 = this.newViewportRect;
+                            var newViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.newViewportRect;
                             newViewportRect3.yMin = limit.cy + limit.hei - 1;
                         }
                     } else {
@@ -4176,8 +4041,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         counter = 0;
                     }
                     if (counter != 1) {
-                        var c: en.inter.npc.Collector;
-                        c = new en.inter.npc.Collector(this, r);
+                        var c: en.inter.npc.Collector = new en.inter.npc.Collector(this, r);
                         c.init();
                         if (c.onDirChange != null && c.dir != 1) {
                             c.onDirChange(1);
@@ -4203,8 +4067,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         if (n >= rMarkers.length) {
                             break;
                         }
-                        var rMarker: Marker;
-                        rMarker = rMarkers[n];
+                        var rMarker: Marker = rMarkers[n];
                         n++;
                         if (rMarker.kind == "Flasks") {
                             markers.push(rMarker);
@@ -4288,8 +4151,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     (new en.StaphyRoomManager(this, cx, cy, this.game.hero)).init();
                 case "tentacleNote":
                     if (cast(this.game.user.story.getNpcProgress(NpcId.Fisherfish), Int) <= 1) {
-                        var note: en.inter.TentacleNote;
-                        note = new en.inter.TentacleNote(this, cx, cy);
+                        var note: en.inter.TentacleNote = new en.inter.TentacleNote(this, cx, cy);
                         note.init();
                         if (this.game.user.story.getNpcProgress(NpcId.Fisherfish) == 0) {
                             note.hide();
@@ -4349,7 +4211,6 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             return;
         }
         var toLowerCase: String = m.customId.toLowerCase();
-        var hasFlag: Bool;
         switch (toLowerCase) {
             case "architect":
                 (new en.inter.npc.Architect(this, r)).init();
@@ -4366,30 +4227,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             case "collec", "collector":
                 var n: Null<Int> = 6;
                 var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
-                if (null != null) {
-                    hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (n != null) {
-                        hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                            } else {
-                                hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                 if (hasFlag) {
-                    var oy: Int;
-                    oy = cy - this.map.toCeilY(cx, cy, true);
-                    var toCeilY2: Int;
-                    toCeilY2 = this.map.toCeilY(cx, cy, true);
-                    var hiddenTrigger: en.inter.HiddenTrigger;
-                    hiddenTrigger = new en.inter.HiddenTrigger(this, cx, oy, 5, toCeilY2);
+                    var oy: Int = cy - this.map.toCeilY(cx, cy, true);
+                    var toCeilY2: Int = this.map.toCeilY(cx, cy, true);
+                    var hiddenTrigger: en.inter.HiddenTrigger = new en.inter.HiddenTrigger(this, cx, oy, 5, toCeilY2);
                     hiddenTrigger.init();
                     hiddenTrigger.genericEventId = "autoValidBP";
                 } else {
@@ -4421,8 +4264,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 (new en.inter.npc.PiggyBankKid(this, r)).init();
             case "smallblacksmith":
                 if (this.game.data.cgData == null || !this.game.data.cgData.forgeUndergroundDisabled) {
-                    var userStory: tool.StoryManager;
-                    userStory = this.game.user.story;
+                    var userStory: tool.StoryManager = this.game.user.story;
                     var counter: Null<Int> = (userStory.counters.exists("sawForge") ? userStory.counters.get("sawForge") : 0);
                     if (counter == 1) {
                         (new en.inter.npc.SmallBlacksmith(this, r)).init();
@@ -4615,7 +4457,6 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var natural4: Null<Bool>;
                 var natural5: Null<Bool>;
                 var variant2: String;
-                var inGround: Bool;
                 var natural6: Null<Bool>;
                 var inGround2: Null<Bool>;
                 var triggeredSpike: en.ltrap.TriggeredSpikes;
@@ -4649,7 +4490,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         }
                         (new en.ltrap.Spikes(this, cx + i, cy + j, ang, spikeDirection, natural5, false, variant2)).init();
                     case "TriggeredSpikes":
-                        inGround = false;
+                        var inGround: Bool = false;
                         customId = m.customId;
                         if (customId != null) {
                             var startsWith: Bool = StringTools.startsWith(customId, "out");
@@ -5153,26 +4994,16 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var flag2: Bool;
                         if (i == 0) {
                             var levelMap: LevelMap = this.map;
-                            var flag3: Bool;
-                            var edge=cx - 1;                        if (edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                flag3 = levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0;
-                            } else {
-                                flag3 = true;
-                            }
-                            flag2 = !flag3;
+                            var edge=cx - 1;                        flag2 = !(!(edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei)
+                                || levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0);
                         } else {
                             flag2 = false;
                         }
                         var flag4: Bool;
                         if (i == (m.width : Int) - 1) {
                             var levelMap: LevelMap = this.map;
-                            var flag5: Bool;
-                            var edge=cx + i + 1;                        if (edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                flag5 = levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0;
-                            } else {
-                                flag5 = true;
-                            }
-                            flag4 = !flag5;
+                            var edge=cx + i + 1;                        flag4 = !(!(edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei)
+                                || levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0);
                         } else {
                             flag4 = false;
                         }
@@ -5197,26 +5028,16 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var flag6: Bool;
                         if (i == 0) {
                             var levelMap: LevelMap = this.map;
-                            var flag7: Bool;
-                            var edge=cx - 1;                        if (edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                flag7 = levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0;
-                            } else {
-                                flag7 = true;
-                            }
-                            flag6 = !flag7;
+                            var edge=cx - 1;                        flag6 = !(!(edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei)
+                                || levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0);
                         } else {
                             flag6 = false;
                         }
                         var flag8: Bool;
                         if (i == (m.width : Int) - 1) {
                             var levelMap: LevelMap = this.map;
-                            var flag9: Bool;
-                            var edge=cx + i + 1;                        if (edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                                flag9 = levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0;
-                            } else {
-                                flag9 = true;
-                            }
-                            flag8 = !flag9;
+                            var edge=cx + i + 1;                        flag8 = !(!(edge >= 0 && edge < levelMap.wid && cy >= 0 && cy < levelMap.hei)
+                                || levelMap.collisions[edge + cy * levelMap.wid] & 1 != 0);
                         } else {
                             flag8 = false;
                         }
@@ -5966,24 +5787,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var levelMap: LevelMap = this.map;
         var n2: Null<Int> = 3;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n2 != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || r.rType != "Combat" && r.rType != "Trap_1" && r.rType != "Trap_2" && r.rType != "Trap_3") {
             return;
         }

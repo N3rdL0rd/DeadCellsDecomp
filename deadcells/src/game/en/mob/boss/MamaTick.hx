@@ -133,7 +133,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 1, lifeStep: emergeRatio, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: emergeRatio, cond: function(): Bool {
         var flag: Bool;
-        var flag2: Bool;
         if (!this.cd.has("fury")) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -143,6 +142,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0RightArm: en.mob.boss.mamaTick.TickArm = this.rightArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -169,7 +169,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 3, lifeStep: 0.5, cond: null });
         this.levelUpSteps.push({ curLB: 4, lifeStep: 0.5, cond: function(): Bool {
         var flag: Bool;
-        var flag2: Bool;
         if (!this.cd.has("fury")) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -179,6 +178,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (flag) {
             var arg0RightArm: en.mob.boss.mamaTick.TickArm = this.rightArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -391,10 +391,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.frontSpr.smooth = true;
         var nextBattlegroundCount: Int = this.battleground.length + 1;
         for (i in -1...nextBattlegroundCount) {
-            var arm: en.mob.boss.mamaTick.TickArm;
-            arm = new en.mob.boss.mamaTick.TickArm(this, (this.leftSide + i + 0.5) * 24.0, 0.0);
-            var armAnim: spine.SpineAnimation;
-            armAnim = arm.anim;
+            var arm: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(this, (this.leftSide + i + 0.5) * 24.0, 0.0);
+            var armAnim: spine.SpineAnimation = arm.anim;
             arm.anim.set_visible(false);
             this.furyArms.push(arm);
         }
@@ -812,8 +810,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (harvestArea.relativeTo == null) {
                                 rpHit0Var17 = harvestArea.x;
                             } else {
-                                var rpHit0Relativeto2: Entity;
-                                rpHit0Relativeto2 = harvestArea.relativeTo;
+                                var rpHit0Relativeto2: Entity = harvestArea.relativeTo;
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
@@ -822,8 +819,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (harvestArea.relativeTo == null) {
                                     rpHit0Var64 = harvestArea.x;
                                 } else {
-                                    var rpHit0Relativeto3: Entity;
-                                    rpHit0Relativeto3 = harvestArea.relativeTo;
+                                    var rpHit0Relativeto3: Entity = harvestArea.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                                 }
                                 rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + harvestArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -837,12 +833,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var95 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto4: Entity;
-                                        rpHit0Relativeto4 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto4: Entity = harvestArea.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto5: Entity;
-                                        rpHit0Relativeto5 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto5: Entity = harvestArea.relativeTo;
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -856,12 +850,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var153 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto6: Entity;
-                                        rpHit0Relativeto6 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto6: Entity = harvestArea.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto7: Entity;
-                                        rpHit0Relativeto7 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto7: Entity = harvestArea.relativeTo;
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -874,8 +866,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (harvestArea.relativeTo == null) {
                                 rpHit0Var215 = harvestArea.x;
                             } else {
-                                var rpHit0Relativeto8: Entity;
-                                rpHit0Relativeto8 = harvestArea.relativeTo;
+                                var rpHit0Relativeto8: Entity = harvestArea.relativeTo;
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
@@ -884,8 +875,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (harvestArea.relativeTo == null) {
                                     rpHit0Var241 = harvestArea.x;
                                 } else {
-                                    var rpHit0Relativeto9: Entity;
-                                    rpHit0Relativeto9 = harvestArea.relativeTo;
+                                    var rpHit0Relativeto9: Entity = harvestArea.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                                 }
                                 rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + harvestArea.widPx * 0.5;
@@ -899,12 +889,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var268 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto10: Entity;
-                                        rpHit0Relativeto10 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto10: Entity = harvestArea.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto11: Entity;
-                                        rpHit0Relativeto11 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto11: Entity = harvestArea.relativeTo;
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -918,12 +906,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var323 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto12: Entity;
-                                        rpHit0Relativeto12 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto12: Entity = harvestArea.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto13: Entity;
-                                        rpHit0Relativeto13 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto13: Entity = harvestArea.relativeTo;
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -938,8 +924,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (harvestArea.relativeTo == null) {
                                 rpHit0Var16 = harvestArea.x;
                             } else {
-                                var rpHit0Relativeto14: Entity;
-                                rpHit0Relativeto14 = harvestArea.relativeTo;
+                                var rpHit0Relativeto14: Entity = harvestArea.relativeTo;
                                 rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                             }
                             var rpHit0Var396: Float;
@@ -947,12 +932,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 rpHit0Var396 = harvestArea.y;
                             } else {
                                 if (harvestArea.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto15: Entity;
-                                    rpHit0Relativeto15 = harvestArea.relativeTo;
+                                    var rpHit0Relativeto15: Entity = harvestArea.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                 } else {
-                                    var rpHit0Relativeto16: Entity;
-                                    rpHit0Relativeto16 = harvestArea.relativeTo;
+                                    var rpHit0Relativeto16: Entity = harvestArea.relativeTo;
                                     rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + harvestArea.y;
                                 }
                             }
@@ -964,8 +947,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (harvestArea.relativeTo == null) {
                                 rpHit0Var476 = harvestArea.x;
                             } else {
-                                var rpHit0Relativeto17: Entity;
-                                rpHit0Relativeto17 = harvestArea.relativeTo;
+                                var rpHit0Relativeto17: Entity = harvestArea.relativeTo;
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
@@ -974,8 +956,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (harvestArea.relativeTo == null) {
                                     rpHit0Var506 = harvestArea.x;
                                 } else {
-                                    var rpHit0Relativeto18: Entity;
-                                    rpHit0Relativeto18 = harvestArea.relativeTo;
+                                    var rpHit0Relativeto18: Entity = harvestArea.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + harvestArea.x * harvestArea.relativeTo.dir;
                                 }
                                 rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + harvestArea.widPx * 0.5 + e.radius * 0.75;
@@ -989,12 +970,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var537 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto19: Entity;
-                                        rpHit0Relativeto19 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto19: Entity = harvestArea.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto20: Entity;
-                                        rpHit0Relativeto20 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto20: Entity = harvestArea.relativeTo;
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -1008,12 +987,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var595 = harvestArea.y;
                                 } else {
                                     if (harvestArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto21: Entity;
-                                        rpHit0Relativeto21 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto21: Entity = harvestArea.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - harvestArea.relativeTo.hei * 0.5 + harvestArea.y;
                                     } else {
-                                        var rpHit0Relativeto22: Entity;
-                                        rpHit0Relativeto22 = harvestArea.relativeTo;
+                                        var rpHit0Relativeto22: Entity = harvestArea.relativeTo;
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + harvestArea.y;
                                     }
                                 }
@@ -1062,13 +1039,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 var e1Cx10: Int = e.cx;
                                 var e1Cy13: Int = e.cy;
                                 var nextE1Cy: Int = e1Cy13 + 1;
-                                var flag4: Bool;
-                                if (e1Cx10 >= 0 && e1Cx10 < levelMap.wid && nextE1Cy >= 0 && nextE1Cy < levelMap.hei) {
-                                    flag4 = levelMap.collisions[e1Cx10 + nextE1Cy * levelMap.wid] & 1 != 0;
-                                } else {
-                                    flag4 = true;
-                                }
-                                flag4; }) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) { if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) { var value8 = (e._level == null ? null : e._level.map); var cx = e.cx; var cy = e.cy; cx >= 0 && cx < value8.wid && cy >= 0 && cy < value8.hei && value8.collisions[cx + cy * value8.wid] & 512 != 0; } else { false; } } else { true; }
+                                !(e1Cx10 >= 0 && e1Cx10 < levelMap.wid && nextE1Cy >= 0 && nextE1Cy < levelMap.hei)
+                                    || levelMap.collisions[e1Cx10 + nextE1Cy * levelMap.wid] & 1 != 0; }) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) { if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) { var value8 = (e._level == null ? null : e._level.map); var cx = e.cx; var cy = e.cy; cx >= 0 && cx < value8.wid && cy >= 0 && cy < value8.hei && value8.collisions[cx + cy * value8.wid] & 512 != 0; } else { false; } } else { true; }
                         } else {
                             false;
                         };
@@ -1297,8 +1269,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.breathRatio = -1.0;
                 this.breathTween.endWithoutCallbacks();
-                var tw2: Tweenie;
-                tw2 = this.tw;
+                var tw2: Tweenie = this.tw;
 
                 tw2.createMs(this.breathRatio, 1.0, TType.TEaseIn, 200.0);
             }
@@ -1313,8 +1284,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onInterrupt();
             this.mouthSpr.set_visible(false);
             if (this.cd.has("harvest")) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("harvest");
                 this.cancelDelayers();
             }
@@ -1411,8 +1381,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cameraTrackingDisabled = false;
         return false;
     };
-        var fn2: (Void -> Void);
-        fn2 = fn;
+        var fn2: (Void -> Void) = fn;
         _tween.end(fn2);
     }
 
@@ -1447,10 +1416,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.initChangePosition();
                 this.initImpale();
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
-                    var n: Int;
-                    n = 0;
-                    var furies3: Array<(Void -> Void)>;
-                    furies3 = cast this.furies;
+                    var n: Int = 0;
+                    var furies3: Array<(Void -> Void)> = cast this.furies;
                     while (true) {
                         if (n >= furies3.length) {
                             break;
@@ -1469,10 +1436,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.initSlash(0, 2);
                 this.initSlash(2);
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
-                    var n2: Int;
-                    n2 = 0;
-                    var furies4: Array<(Void -> Void)>;
-                    furies4 = cast this.furies;
+                    var n2: Int = 0;
+                    var furies4: Array<(Void -> Void)> = cast this.furies;
                     while (true) {
                         if (n2 >= furies4.length) {
                             break;
@@ -1493,10 +1458,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.initSlash(1, 2);
                 this.initSlash(2);
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
-                    var n3: Int;
-                    n3 = 0;
-                    var furies2: Array<(Void -> Void)>;
-                    furies2 = cast this.furies;
+                    var n3: Int = 0;
+                    var furies2: Array<(Void -> Void)> = cast this.furies;
                     while (true) {
                         if (n3 >= furies2.length) {
                             break;
@@ -1548,8 +1511,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!dh.all[i].out) {
                     var item: Int;
                     item = cast(dh.all[i].item, Int);
-                    var gameHero: en.Hero;
-                    gameHero = this._level.game.hero;
+                    var gameHero: en.Hero = this._level.game.hero;
                     if (item == gameHero.cx) {
                         dh.all[i].out = true;
                     }
@@ -1558,14 +1520,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (i2 in 0...dh.elementsCount) {
                 var flag: Bool;
                 if (!dh.all[i2].out) {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var value3: Float;
-                    value3 = cast(dh.all[i2].item, Int) + 0.5;
-                    var value4: Float;
-                    value4 = this.cy + 0.5;
+                    var cellX: Float = this.cx + this.xr;
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var value3: Float = cast(dh.all[i2].item, Int) + 0.5;
+                    var value4: Float = this.cy + 0.5;
                     flag = Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) <= 3.0;
                 } else {
                     flag = false;
@@ -1577,16 +1535,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (i3 in 0...dh.elementsCount) {
                 var flag2: Bool;
                 if (!dh.all[i3].out) {
-                    var gameHero2: en.Hero;
-                    gameHero2 = this._level.game.hero;
-                    var gameHeroCellX: Float;
-                    gameHeroCellX = gameHero2.cx + gameHero2.xr;
-                    var gameHeroCenterY: Float;
-                    gameHeroCenterY = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
-                    var value7: Float;
-                    value7 = cast(dh.all[i3].item, Int) + 0.5;
-                    var value8: Float;
-                    value8 = this._level.game.hero.cy + 0.5;
+                    var gameHero2: en.Hero = this._level.game.hero;
+                    var gameHeroCellX: Float = gameHero2.cx + gameHero2.xr;
+                    var gameHeroCenterY: Float = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
+                    var value7: Float = cast(dh.all[i3].item, Int) + 0.5;
+                    var value8: Float = this._level.game.hero.cy + 0.5;
                     flag2 = Math.sqrt((gameHeroCellX - value7) * (gameHeroCellX - value7) + (gameHeroCenterY - value8) * (gameHeroCenterY - value8)) <= 3.0;
                 } else {
                     flag2 = false;
@@ -1894,8 +1847,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor this.dir = 1;
         return 1;
     };
-        var fn2: (Void -> Void);
-        fn2 = fn;
+        var fn2: (Void -> Void) = fn;
         atk.dynOnChargeStart = fn2;
         this.furiesAtk.push(atk);
     }
@@ -1915,8 +1867,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor this.dir = -1;
         return -1;
     };
-        var fn2: (Void -> Void);
-        fn2 = fn;
+        var fn2: (Void -> Void) = fn;
         atk.dynOnChargeStart = fn2;
         this.furiesAtk.push(atk);
     }
@@ -2056,7 +2007,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
         var distSq: Float;
-        var flag: Bool;
         var dir: Int;
         var spitInfPower2: Float;
         var value2: Float;
@@ -2073,6 +2023,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
+            var flag: Bool;
             if (e.canBeHitBy(g)) {
                 if (e == null) {
                     distSq = 99999.0;
@@ -2422,8 +2373,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
         var delayer: Delayer = this.delayer;
         var playEvent: (Void -> Event) = () -> this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
-        var playEvent2: (Void -> Void);
-        playEvent2 = playEvent;
+        var playEvent2: (Void -> Void) = playEvent;
         delayer.addS(null, playEvent2, 0.2);
     }
 

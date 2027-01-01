@@ -32,8 +32,7 @@ class UIManager extends Process {
 
     public function handleActions(): Void {
         for (moveAct in ([10, 12, 11, 13, 26, 27])) {
-            var controller2: tool.Controller.ControllerAccess;
-            controller2 = this.controller;
+            var controller2: tool.Controller.ControllerAccess = this.controller;
             var flag: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller2.parent;
@@ -43,11 +42,8 @@ class UIManager extends Process {
                     var isDown2: Bool;
                     if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
                         var secondary: Int = parent2.get_bindings().secondary[moveAct];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isDown2 = false;
-                        } else {
-                            isDown2 = hxd.Key.isDown(secondary);
-                        }
+                        isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown2 = true;
                     }
@@ -65,8 +61,7 @@ class UIManager extends Process {
                 flag = false;
             }
             if (flag && !this.cd.has("moveLock")) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
                 var flag2: Bool;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                     var parent3: tool.Controller = controller3.parent;
@@ -76,11 +71,8 @@ class UIManager extends Process {
                         var isPressed2: Bool;
                         if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2)))) {
                             var secondary2: Int = parent3.get_bindings().secondary[moveAct];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                isPressed2 = false;
-                            } else {
-                                isPressed2 = hxd.Key.isPressed(secondary2);
-                            }
+                            isPressed2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                         } else {
                             isPressed2 = true;
                         }
@@ -114,11 +106,8 @@ class UIManager extends Process {
                 var isPressed4: Bool;
                 if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
                     var secondary3: Int = parent4.get_bindings().secondary[act];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0) {
-                        isPressed4 = false;
-                    } else {
-                        isPressed4 = hxd.Key.isPressed(secondary3);
-                    }
+                    isPressed4 = parent4.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                 } else {
                     isPressed4 = true;
                 }
@@ -147,11 +136,8 @@ class UIManager extends Process {
                 var isPressed6: Bool;
                 if (!((parent5.mode & tool.Controller.ENABLE_KEY == 0 || primary4 < 0 ? false : hxd.Key.isPressed(primary4)))) {
                     var secondary4: Int = parent5.get_bindings().secondary[act];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || secondary4 < 0) {
-                        isPressed6 = false;
-                    } else {
-                        isPressed6 = hxd.Key.isPressed(secondary4);
-                    }
+                    isPressed6 = parent5.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary4 < 0 ? false : hxd.Key.isPressed(secondary4);
                 } else {
                     isPressed6 = true;
                 }

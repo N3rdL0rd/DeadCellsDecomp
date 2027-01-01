@@ -23,8 +23,6 @@ class GreenhouseMapBuilder extends MapBuilder {
                 var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
         var idx: Int;
-        var flag: Bool;
-        var lnkVert: Bool;
         var dir: Direction;
         var lnkDoorX: Int;
         var lnkDoorY: Int;
@@ -108,8 +106,8 @@ class GreenhouseMapBuilder extends MapBuilder {
                     continue;
                 }
             }
-            flag = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
-            lnkVert = lnk.vert;
+            var flag: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
+            var lnkVert: Bool = lnk.vert;
             switch (t) {
                 case Enter:
                     dir = (lnkVert ? (flag ? Direction.Down : Direction.Up) : (flag ? Direction.Right : Direction.Left));
@@ -152,14 +150,10 @@ class GreenhouseMapBuilder extends MapBuilder {
         }
         for (otherRoomNode in this.roomNodes) {
             if (roomNode != otherRoomNode && roomNode.parent != otherRoomNode && roomNode != otherRoomNode.parent && (otherRoomNode.group == 75 || otherRoomNode.group == 76)) {
-                var ox: Int;
-                ox = otherRoomNode.x;
-                var oy: Int;
-                oy = otherRoomNode.y;
-                var oxmax: Int;
-                oxmax = ox + otherRoomNode.template.wid;
-                var oymax: Int;
-                oymax = oy + otherRoomNode.template.hei;
+                var ox: Int = otherRoomNode.x;
+                var oy: Int = otherRoomNode.y;
+                var oxmax: Int = ox + otherRoomNode.template.wid;
+                var oymax: Int = oy + otherRoomNode.template.hei;
                                 var correctNeighbor: Bool = switch (link.dir) {
                     case Up: room.x == ox && room.y + 1 == oymax;
                     case Down: room.x == ox && room.y + room.hei == oy + 1;

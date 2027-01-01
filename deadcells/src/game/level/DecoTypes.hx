@@ -36,14 +36,11 @@ class DecoZone {
                 var f: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 this.flags = this.flags | f;
                 this.gFlags = this.gFlags & f;
-                var r: Room;
-                r = lmap.getRoomAt(cx, cy);
+                var r: Room = lmap.getRoomAt(cx, cy);
                 var flag: Bool;
                 if (r != null) {
-                    var n: Int;
-                    n = -1;
-                    var n2: Int;
-                    n2 = -1;
+                    var n: Int = -1;
+                    var n2: Int = -1;
                     for (room in this.rooms) {
                         n2++;
                         if (room == r) {

@@ -82,8 +82,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
             combatRooms = new Array();
             var dummy: Array<tool.mod.script.RoomNode> = cast tool.mod.script.Struct.get_allRooms();
             if (dummy.length >= 2) {
-                var temp: tool.mod.script.RoomNode;
-                temp = dummy[0];
+                var temp: tool.mod.script.RoomNode = dummy[0];
                 dummy[0] = dummy[1];
                 dummy[1] = temp;
             }
@@ -192,8 +191,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         var i: Int = 0;
         while (i < mobs.length) {
             var m: Data.Level_mobs = mobs[i++];
-            var mob: tool.mod.script.LevelMob;
-            mob = new tool.mod.script.LevelMob();
+            var mob: tool.mod.script.LevelMob = new tool.mod.script.LevelMob();
             mob.p_CopyInfoFrom(m);
             _mobList.push(mob);
         }

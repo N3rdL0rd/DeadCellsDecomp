@@ -68,15 +68,12 @@ class Save {
                 dlc = lvl.dlc;
                 var flag: Bool;
                 if (dlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc.id.toString());
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc.id.toString());
                     var installMaskCacheDirty: Bool;
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -360,8 +357,7 @@ class Save {
             if (!chunks.exists(chunkID)) {
                 continue;
             }
-            var flags2: Int;
-            flags2 = flags | 1 << Type.enumIndex(chunkID);
+            var flags2: Int = flags | 1 << Type.enumIndex(chunkID);
             flags = flags2;
             if (!tool.Save.isDataChunk(chunkID)) {
                 throw "not a data chunk: " + Std.string(chunkID);
@@ -373,8 +369,7 @@ class Save {
             }
             (@:privateAccess payload.b).setI32((@:privateAccess payload.pos), length);
             @:privateAccess payload.pos += 4;
-            var chunk: haxe.io.Bytes;
-            chunk = chunks.get(chunkID);
+            var chunk: haxe.io.Bytes = chunks.get(chunkID);
             (@:privateAccess payload.__add((@:privateAccess chunk.b), 0, chunk.length));
         }
         var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = { version: GitVersion.HASH, buildDate: GitVersion.BUILD_DATE, flags: flags, hsize: 0 };
@@ -495,13 +490,11 @@ class Save {
         var pos: Int = 0;
         var enumIndex: Int = Type.enumIndex(part);
         for (i in 0...enumIndex) {
-            var p: tool.SaveContent;
-            p = Type.createEnumIndex(tool.SaveContent, i, null);
+            var p: tool.SaveContent = Type.createEnumIndex(tool.SaveContent, i, null);
             if (!tool.Save.isDataChunk(p) || header.flags & 1 << Type.enumIndex(p) == 0) {
                 continue;
             }
-            var int: Int;
-            int = bytes.getInt32(pos);
+            var int: Int = bytes.getInt32(pos);
             pos += 4 + int;
         }
         return pos + 4;

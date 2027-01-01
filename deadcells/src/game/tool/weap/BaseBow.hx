@@ -49,8 +49,6 @@ class BaseBow extends tool.Weapon {
         this.onBowChargeStart();
     };
             s.dynOnCharging = (sr) -> {
-        var hasAmmo: Bool;
-        var flag2: Bool;
         var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge.toInt();
         var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : sr);
         this.onBowCharging(this2);
@@ -75,16 +73,13 @@ class BaseBow extends tool.Weapon {
             }
         }
         if (inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.Holded || inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded) {
+            var flag2: Bool;
             if (sr >= 1.0 && !this.owner.cd.hasSetF("bowAutoFire", this.autoFireTickS * this.owner.cd.baseFps, false)) {
                     var item: tool.InventItem = this.item;
                     var flag3: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) && ({
                     item.getKindId() != null;
                 });
-                    if (flag3) {
-                        hasAmmo = item.getItemData().commonProps.ammo != null;
-                    } else {
-                        hasAmmo = false;
-                    }
+                    var hasAmmo: Bool = flag3 && item.getItemData().commonProps.ammo != null;
                     flag2 = !hasAmmo || this.item.ammo > 0;
                 } else {
                     flag2 = false;
@@ -168,8 +163,7 @@ class BaseBow extends tool.Weapon {
             if (curSkill.chargeF <= 0.01) {
                 value = 1.0;
             } else {
-                var value2: Float;
-                value2 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
+                var value2: Float = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
                 value = (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
             }
             flag = value >= 1.0;
@@ -179,18 +173,9 @@ class BaseBow extends tool.Weapon {
         var flag2: Bool;
         if (flag) {
             var item: tool.InventItem = this.item;
-            var flag3: Bool;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                flag3 = false;
-            } else {
-                flag3 = item.getKindId() != null;
-            }
-            var hasAmmo: Bool;
-            if (flag3) {
-                hasAmmo = item.getItemData().commonProps.ammo != null;
-            } else {
-                hasAmmo = false;
-            }
+            var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                && item.getKindId() != null
+                && item.getItemData().commonProps.ammo != null;
             flag2 = !hasAmmo || this.item.ammo > 0;
         } else {
             flag2 = false;
@@ -247,57 +232,29 @@ class BaseBow extends tool.Weapon {
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var n: Null<Int> = 5;
         var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-        var hasFlag: Bool;
-        if (null != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
-                } else {
-                    if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                    } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (!entity.isBreakableByHero() && this.owner._team == this.owner._level.teamHero) {
                     continue;
                 }
-                var area: tool.Area;
-                area = new tool.Area(48.0, null);
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                var cx2: Int;
-                cx2 = owner3.cx;
-                var cx3: Float;
-                cx3 = owner3.cx;
-                var xr2: Float;
-                xr2 = owner3.xr;
-                var x: Float;
-                x = (cx3 + owner3.xr) * 24.0 + 12.0 * this.owner.dir;
-                var cy2: Int;
-                cy2 = owner2.cy;
-                var cy3: Float;
-                cy3 = owner2.cy;
-                var yr2: Float;
-                yr2 = owner2.yr;
-                var value2: Float;
-                value2 = cy3 + owner2.yr;
+                var area: tool.Area = new tool.Area(48.0, null);
+                var owner3: en.Hero = this.owner;
+                var owner2: en.Hero = this.owner;
+                var cx2: Int = owner3.cx;
+                var cx3: Float = owner3.cx;
+                var xr2: Float = owner3.xr;
+                var x: Float = (cx3 + owner3.xr) * 24.0 + 12.0 * this.owner.dir;
+                var cy2: Int = owner2.cy;
+                var cy3: Float = owner2.cy;
+                var yr2: Float = owner2.yr;
+                var value2: Float = cy3 + owner2.yr;
                 var hei: Float;
                 hei = owner2.hei;
                 area.setAbsolutePos(x, value2 * 24.0 - owner2.hei * 0.5);
                 if (super.canHit(entity, area)) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHero(this.owner, 10, this.owner.getRelevantTierFor(this.item));
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 10, this.owner.getRelevantTierFor(this.item));
                     tool.atk.AttackUtils.hit(a, entity);
                 }
             }

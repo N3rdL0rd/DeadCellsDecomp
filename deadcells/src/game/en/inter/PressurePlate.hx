@@ -205,10 +205,8 @@ class PressurePlate extends en.Interactive {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (item._level == null ? null : item._level.map);
-                    var cx2: Int;
-                    cx2 = item.cx;
-                    var cy2: Int;
-                    cy2 = item.cy;
+                    var cx2: Int = item.cx;
+                    var cy2: Int = item.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -217,10 +215,8 @@ class PressurePlate extends en.Interactive {
                     cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (pe._level == null ? null : pe._level.map);
-                    var peCx: Int;
-                    peCx = pe.cx;
-                    var peCy: Int;
-                    peCy = pe.cy;
+                    var peCx: Int = pe.cx;
+                    var peCy: Int = pe.cy;
                     var cellToRoom2: Int = (peCx >= 0 && peCx < levelMap2.wid && peCy >= 0 && peCy < levelMap2.hei ? levelMap2.cellToRoom[peCx + peCy * levelMap2.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -260,10 +256,8 @@ class PressurePlate extends en.Interactive {
                     cellToRoom = -1;
                 } else {
                     var levelMap3: LevelMap = (item2._level == null ? null : item2._level.map);
-                    var cx3: Int;
-                    cx3 = item2.cx;
-                    var cy3: Int;
-                    cy3 = item2.cy;
+                    var cx3: Int = item2.cx;
+                    var cy3: Int = item2.cy;
                     var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
                     cellToRoom = cellToRoom3;
                 }
@@ -272,10 +266,8 @@ class PressurePlate extends en.Interactive {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap4: LevelMap = (pe._level == null ? null : pe._level.map);
-                    var pe1Cx: Int;
-                    pe1Cx = pe.cx;
-                    var pe1Cy: Int;
-                    pe1Cy = pe.cy;
+                    var pe1Cx: Int = pe.cx;
+                    var pe1Cy: Int = pe.cy;
                     var cellToRoom4: Int = (pe1Cx >= 0 && pe1Cx < levelMap4.wid && pe1Cy >= 0 && pe1Cy < levelMap4.hei ? levelMap4.cellToRoom[pe1Cx + pe1Cy * levelMap4.wid] : -1);
                     cellToRoom2 = cellToRoom4;
                 }
@@ -397,7 +389,8 @@ class PressurePlate extends en.Interactive {
                                     tr0_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    tr0_var40 = fastSpot != null
+                                        && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -453,7 +446,8 @@ class PressurePlate extends en.Interactive {
                                         tr0_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        tr0_var45 = fastSpot != null
+                                            && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0;
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -544,7 +538,8 @@ class PressurePlate extends en.Interactive {
                                                 tr0_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                tr0_var60 = fastSpot != null
+                                                    && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0;
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -611,7 +606,8 @@ class PressurePlate extends en.Interactive {
                                                 tr0_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                tr0_var581 = fastSpot != null
+                                                    && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0;
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -794,7 +790,8 @@ class PressurePlate extends en.Interactive {
                                     tr1_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                    tr1_var40 = fastSpot != null
+                                        && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                                 }
                             } else {
                                 tr1_var40 = true;
@@ -850,7 +847,8 @@ class PressurePlate extends en.Interactive {
                                         tr1_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                        tr1_var45 = fastSpot != null
+                                            && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0;
                                     }
                                 } else {
                                     tr1_var45 = true;
@@ -941,7 +939,8 @@ class PressurePlate extends en.Interactive {
                                                 tr1_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                tr1_var60 = fastSpot != null
+                                                    && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0;
                                             }
                                         } else {
                                             tr1_var60 = true;
@@ -1008,7 +1007,8 @@ class PressurePlate extends en.Interactive {
                                                 tr1_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                tr1_var581 = fastSpot != null
+                                                    && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0;
                                             }
                                         } else {
                                             tr1_var581 = true;
@@ -1191,7 +1191,8 @@ class PressurePlate extends en.Interactive {
                                     tr2_var40 = false;
                                 } else {
                                     var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                    if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                                    tr2_var40 = fastSpot != null
+                                        && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0;
                                 }
                             } else {
                                 tr2_var40 = true;
@@ -1247,7 +1248,8 @@ class PressurePlate extends en.Interactive {
                                         tr2_var45 = false;
                                     } else {
                                         var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                        if (fastSpot != null && (tr2_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                                        tr2_var45 = fastSpot != null
+                                            && (tr2_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var324 != 0;
                                     }
                                 } else {
                                     tr2_var45 = true;
@@ -1338,7 +1340,8 @@ class PressurePlate extends en.Interactive {
                                                 tr2_var60 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr2_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                                tr2_var60 = fastSpot != null
+                                                    && (tr2_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var453 != 0;
                                             }
                                         } else {
                                             tr2_var60 = true;
@@ -1405,7 +1408,8 @@ class PressurePlate extends en.Interactive {
                                                 tr2_var581 = false;
                                             } else {
                                                 var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
-                                                if (fastSpot != null && (tr2_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                                tr2_var581 = fastSpot != null
+                                                    && (tr2_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var575 != 0;
                                             }
                                         } else {
                                             tr2_var581 = true;

@@ -62,25 +62,8 @@ class HeroDeathRespawn extends GameCinematic {
         if (this.attacker != null) {
             var attacker: Entity = this.attacker;
             mob = Std.downcast(attacker, en.Mob);
-            var flag: Bool;
-            if (mob != null) {
-                flag = mob.infos.props != null;
-            } else {
-                flag = false;
-            }
-            var hasHighlightOnKill: Bool;
-            if (flag) {
-                hasHighlightOnKill = mob.infos.props.highlightOnKill != null;
-            } else {
-                hasHighlightOnKill = false;
-            }
-            var flag3: Bool;
-            if (hasHighlightOnKill) {
-                flag3 = !cast(mob.infos.props.highlightOnKill, Bool);
-            } else {
-                flag3 = false;
-            }
-            if (flag3) {
+            var hasHighlightOnKill: Bool = mob != null && mob.infos.props != null && mob.infos.props.highlightOnKill != null;
+            if (hasHighlightOnKill && !cast(mob.infos.props.highlightOnKill, Bool)) {
                 this.attacker = null;
             }
         }
@@ -127,8 +110,7 @@ class HeroDeathRespawn extends GameCinematic {
     public function respawn(): Void {
         for (e in this.hero._level.entities) {
             e.removeAllAffects(22);
-            var mob: en.Mob;
-            mob = Std.downcast(e, en.Mob);
+            var mob: en.Mob = Std.downcast(e, en.Mob);
             if (mob != null) {
                 mob.destroy();
             }

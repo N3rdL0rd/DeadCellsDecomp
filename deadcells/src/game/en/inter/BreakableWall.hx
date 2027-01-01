@@ -49,20 +49,15 @@ class BreakableWall extends en.Interactive {
             for (dx in 0...cwid) {
                 x = Std.int(this.cx + dx - this.cwid / 2.0);
                 y = this.cy - this.chei + dy;
-                var lvlMap2: LevelMap;
-                lvlMap2 = lvl.map;
-                var wid2: Int;
-                wid2 = lvlMap2.wid;
-                var cdat: Int;
-                cdat = lvlMap2.collisions[x + y * lvlMap2.wid];
+                var lvlMap2: LevelMap = lvl.map;
+                var wid2: Int = lvlMap2.wid;
+                var cdat: Int = lvlMap2.collisions[x + y * lvlMap2.wid];
                 cdat = cdat | 1;
                 cdat = cdat | 128;
-                var lvlMap: LevelMap;
-                lvlMap = lvl.map;
+                var lvlMap: LevelMap = lvl.map;
                 var collisions: Array<Int>;
                 collisions = cast lvlMap.collisions;
-                var wid3: Int;
-                wid3 = lvlMap.wid;
+                var wid3: Int = lvlMap.wid;
                 collisions[x + y * lvlMap.wid] = cdat;
             }
         }
@@ -103,15 +98,13 @@ class BreakableWall extends en.Interactive {
         this.lightSegment.setValues(this.cx * 24 + 0.1, midY, (this.cx + this.cwid) * 24 - 0.1, midY);
         for (y in 0...this.chei) {
             for (x in 0...this.cwid) {
-                var isSide: Bool;
-                isSide = x == 0 || x == this.cwid - 1;
+                var isSide: Bool = x == 0 || x == this.cwid - 1;
                 var tile: HSprite;
                 if (isSide) {
                     var slib: SpriteLib;
                     slib = this._level.slib;
                     var rtSpriteRandom: ((Int) -> Int) = null;
-                    var root3: h2d.Object;
-                    root3 = this.root;
+                    var root3: h2d.Object = this.root;
                     var rtSpriteZero: Int = 0;
                     if (rtSpriteZero < 0 || !slib.groups.exists("stoneWall") || (slib.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero) {
                         throw "Unknown group " + "stoneWall";
@@ -120,16 +113,13 @@ class BreakableWall extends en.Interactive {
                 } else {
                     tile = this._level.slib.h_get("dirt", this.root);
                 }
-                var tilePivot3: SpritePivot;
-                tilePivot3 = tile.pivot;
+                var tilePivot3: SpritePivot = tile.pivot;
                 tilePivot3.centerFactorX = 0.5;
                 tilePivot3.centerFactorY = 0.5;
                 tilePivot3.usingFactor = true;
                 tilePivot3.isUndefined = false;
-                var px: Float;
-                px = (-this.cwid * 0.5 + x + 0.5) * 24.0;
-                var py: Float;
-                py = (-this.chei + y + 0.5) * 24.0;
+                var px: Float = (-this.cwid * 0.5 + x + 0.5) * 24.0;
+                var py: Float = (-this.chei + y + 0.5) * 24.0;
                 tile.x = px;
                 tile.y = py;
                 tile.blendMode = h2d.BlendMode.None;
@@ -177,36 +167,26 @@ class BreakableWall extends en.Interactive {
             var cwid: Int;
             cwid = this.cwid;
             for (dx in 0...cwid) {
-                var x: Int;
-                x = Std.int(this.cx + dx - this.cwid / 2.0);
-                var y: Int;
-                y = this.cy - this.chei + dy;
-                var levelMap: LevelMap;
-                levelMap = this._level.map;
-                var wid2: Int;
-                wid2 = levelMap.wid;
-                var cdat: Int;
-                cdat = levelMap.collisions[x + y * levelMap.wid];
+                var x: Int = Std.int(this.cx + dx - this.cwid / 2.0);
+                var y: Int = this.cy - this.chei + dy;
+                var levelMap: LevelMap = this._level.map;
+                var wid2: Int = levelMap.wid;
+                var cdat: Int = levelMap.collisions[x + y * levelMap.wid];
                 cdat = cdat & -2;
                 cdat = cdat & -129;
                 cdat = cdat & -3;
-                var levelMap2: LevelMap;
-                levelMap2 = this._level.map;
+                var levelMap2: LevelMap = this._level.map;
                 var collisions: Array<Int>;
                 collisions = cast levelMap2.collisions;
-                var wid3: Int;
-                wid3 = levelMap2.wid;
-                var cellIdx: Int;
-                cellIdx = x + y * levelMap2.wid;
+                var wid3: Int = levelMap2.wid;
+                var cellIdx: Int = x + y * levelMap2.wid;
                 collisions[cellIdx] = cdat;
-                var e: en.GroundPart;
-                e = new en.GroundPart(this._level, x, y, null, false, false);
+                var e: en.GroundPart = new en.GroundPart(this._level, x, y, null, false, false);
                 e.init();
                 e.xr = 0.25;
                 e.yr = 0.5;
                 e.bump(this.lastHitDir, 0.0, null);
-                var e2: en.GroundPart;
-                e2 = new en.GroundPart(this._level, x, y, null, false, false);
+                var e2: en.GroundPart = new en.GroundPart(this._level, x, y, null, false, false);
                 e2.init();
                 e2.xr = 0.25;
                 e2.yr = 1.0;
@@ -226,8 +206,7 @@ class BreakableWall extends en.Interactive {
             for (i in 0...this.blocks.length) {
                 var x: Float;
                 x = (this.cx + this.xr) * 24.0 - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
-                var block: HSprite;
-                block = this.blocks[i];
+                var block: HSprite = this.blocks[i];
                 var random: Float;
                 random = Math.random();
                 block.x = x + random * this.shake;

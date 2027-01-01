@@ -73,8 +73,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             var prevDropNumber: Int = dropNumber - 1;
             while (i < prevDropNumber) {
                 i++;
-                var droppedAmount: Int;
-                droppedAmount = Math.floor(cast(goldAmount, Int) / dropNumber);
+                var droppedAmount: Int = Math.floor(cast(goldAmount, Int) / dropNumber);
                 totalDropped += droppedAmount;
                 doDrop(droppedAmount, cast(speed, Float));
             }

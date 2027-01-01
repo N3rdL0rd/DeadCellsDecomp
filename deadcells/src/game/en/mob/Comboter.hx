@@ -46,11 +46,10 @@ class Comboter extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -87,6 +86,7 @@ class Comboter extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -102,10 +102,10 @@ class Comboter extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -155,11 +155,10 @@ class Comboter extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -196,6 +195,7 @@ class Comboter extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -285,7 +285,6 @@ class Comboter extends en.Mob {
         slash0.dynOnTouchEntity = (e) -> {
             var flag: Bool;
             var levelMap: LevelMap;
-            var tr0_var361_2: Bool;
             var n2: Int;
             var n57: Int;
             var n3: Int;
@@ -410,6 +409,7 @@ class Comboter extends en.Mob {
             } else {
                 hasColl = false;
             }
+            var tr0_var361_2: Bool;
             if (hasColl) {
                 tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
@@ -468,7 +468,8 @@ class Comboter extends en.Mob {
                             tr0_var40 = false;
                         } else {
                             fastSpot = levelMap16.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            tr0_var40 = fastSpot != null
+                                && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                         }
                     } else {
                         tr0_var40 = true;
@@ -521,7 +522,8 @@ class Comboter extends en.Mob {
                                 tr0_var45 = false;
                             } else {
                                 fastSpot2 = levelMap19.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                tr0_var45 = fastSpot2 != null
+                                    && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                             }
                         } else {
                             tr0_var45 = true;
@@ -608,7 +610,8 @@ class Comboter extends en.Mob {
                                         tr0_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap22.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        tr0_var60 = fastSpot3 != null
+                                            && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -672,7 +675,8 @@ class Comboter extends en.Mob {
                                         tr0_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap25.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        tr0_var581 = fastSpot4 != null
+                                            && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -823,7 +827,6 @@ class Comboter extends en.Mob {
         slash1.dynOnTouchEntity = (inf) -> {
             var flag: Bool;
             var levelMap: LevelMap;
-            var tr0_var361_2: Bool;
             var n2: Int;
             var n57: Int;
             var n3: Int;
@@ -954,6 +957,7 @@ class Comboter extends en.Mob {
             } else {
                 hasColl = false;
             }
+            var tr0_var361_2: Bool;
             if (hasColl) {
                 tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
             } else {
@@ -1012,7 +1016,8 @@ class Comboter extends en.Mob {
                             tr1_var40 = false;
                         } else {
                             fastSpot = levelMap16.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                            tr1_var40 = fastSpot != null
+                                && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0;
                         }
                     } else {
                         tr1_var40 = true;
@@ -1065,7 +1070,8 @@ class Comboter extends en.Mob {
                                 tr1_var45 = false;
                             } else {
                                 fastSpot2 = levelMap19.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                tr1_var45 = fastSpot2 != null
+                                    && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0;
                             }
                         } else {
                             tr1_var45 = true;
@@ -1152,7 +1158,8 @@ class Comboter extends en.Mob {
                                         tr1_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap22.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                        tr1_var60 = fastSpot3 != null
+                                            && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0;
                                     }
                                 } else {
                                     tr1_var60 = true;
@@ -1216,7 +1223,8 @@ class Comboter extends en.Mob {
                                         tr1_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap25.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                        tr1_var581 = fastSpot4 != null
+                                            && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0;
                                     }
                                 } else {
                                     tr1_var581 = true;
@@ -1429,7 +1437,6 @@ class Comboter extends en.Mob {
         slash2.dynOnTouchEntity = (inf) -> {
             var flag: Bool;
             var levelMap: LevelMap;
-            var tr2_var361_2: Bool;
             var n57: Int;
             var n3: Int;
             var n: Int;
@@ -1513,6 +1520,7 @@ class Comboter extends en.Mob {
             } else {
                 hasColl = false;
             }
+            var tr2_var361_2: Bool;
             if (hasColl) {
                 tr2_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
             } else {
@@ -1571,7 +1579,8 @@ class Comboter extends en.Mob {
                             tr2_var40 = false;
                         } else {
                             fastSpot = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                            tr2_var40 = fastSpot != null
+                                && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0;
                         }
                     } else {
                         tr2_var40 = true;
@@ -1624,7 +1633,8 @@ class Comboter extends en.Mob {
                                 tr2_var45 = false;
                             } else {
                                 fastSpot2 = levelMap13.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                                tr2_var45 = fastSpot2 != null
+                                    && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0;
                             }
                         } else {
                             tr2_var45 = true;
@@ -1711,7 +1721,8 @@ class Comboter extends en.Mob {
                                         tr2_var60 = false;
                                     } else {
                                         fastSpot3 = levelMap16.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                        tr2_var60 = fastSpot3 != null
+                                            && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0;
                                     }
                                 } else {
                                     tr2_var60 = true;
@@ -1775,7 +1786,8 @@ class Comboter extends en.Mob {
                                         tr2_var581 = false;
                                     } else {
                                         fastSpot4 = levelMap19.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                        tr2_var581 = fastSpot4 != null
+                                            && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0;
                                     }
                                 } else {
                                     tr2_var581 = true;
@@ -1886,14 +1898,12 @@ class Comboter extends en.Mob {
         atk.addFrontRect(cast(maxDist, Float) - 8.0, 2.0, cast 8, null, null);
         var target:tool.CPoint=null;
         atk.dynOnChargeStart = () -> {
-            var value14: Bool;
             var value10: Float;
-            var flag16: Bool;
-            var comboter: Bool;
             var cx2: Int;
             var aTarget2: Entity;
             var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast this.aTarget.get_pf().getPoints() : Array<tool.CPoint>));
             for (levelMap in 0...dh.elementsCount) {
+                var value14: Bool;
                 if (!dh.all[levelMap].out) {
                     var dx: Float = this.cx - (dh.all[levelMap].item : tool.CPoint).cx;
                     value14 = (dx < 0.0 ? -dx : dx) > cast(maxDist, Float);
@@ -1905,6 +1915,7 @@ class Comboter extends en.Mob {
                 }
             }
             for (i in 0...dh.elementsCount) {
+                var flag16: Bool;
                 if (!dh.all[i].out) {
                     var dx:Float = this.cx - (dh.all[i].item : tool.CPoint).cx;
                     flag16 = (dx < 0.0 ? -dx : dx) <= 5.0;
@@ -1916,6 +1927,7 @@ class Comboter extends en.Mob {
                 }
             }
             for (i in 0...dh.elementsCount) {
+                var comboter: Bool;
                 if (!dh.all[i].out) {
                     var dx: Float = this.aTarget.cx - (dh.all[i].item : tool.CPoint).cx;
                     comboter = (dx < 0.0 ? -dx : dx) <= 1.0;
@@ -1943,8 +1955,7 @@ class Comboter extends en.Mob {
                 var aTarget4: Entity;
                 var dir4: Int;
                 var value18: Float;
-                var flag13: Bool;
-                flag13 = dir3 == -1 && element3.cx > this.aTarget.cx || {aTarget4=this.aTarget;
+                var flag13: Bool = dir3 == -1 && element3.cx > this.aTarget.cx || {aTarget4=this.aTarget;
                     if (aTarget4==null) dir4=this.dir; else {
                         var rpPosX = (this.cx + this.xr)*24.0;
                         dir4 = ((aTarget4.cx + aTarget4.xr)*24.0 < rpPosX ? -1:1);
@@ -1985,7 +1996,6 @@ class Comboter extends en.Mob {
             var flag16: Int;
             var aTarget2: Entity;
             var distSq: Float;
-            var n57: Bool;
             if (!atk.canUse() || this.aTarget == null || target == null) return;
             atk.playReleaseSfx(null, null);
             this._level.fx.entityHorizontalTeleport(this, (this.cx+this.xr)*24.0, (this.cy+this.yr)*24.0-this.hei*0.5, (target.cx+0.5)*24.0, (target.cy+1)*24-this.hei*0.5, 3250126);
@@ -1996,6 +2006,7 @@ class Comboter extends en.Mob {
                 this.delayedVolte = null;
             }
             this.lookAt(this.aTarget);
+            var n57: Bool;
             if (this.aTarget != null) {
                 aTarget2 = this.aTarget;
                 var dist: Float;
@@ -2052,10 +2063,8 @@ class Comboter extends en.Mob {
                 if (aTarget3 == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                    var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

@@ -114,8 +114,7 @@ class DookuInteraction {
                 var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).startup.anim, null, null);
                 var startupTime: Float = Data.dookuInteraction.byId.get(this.type).startup.time;
                 if (!play.destroyed && play.stack.length > 0) {
-                    var sprLib: SpriteLib;
-                    sprLib = play.spr.lib;
+                    var sprLib: SpriteLib = play.spr.lib;
                     var group: String;
                     group = play.stack[0].group;
                     var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
@@ -144,8 +143,7 @@ class DookuInteraction {
             var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).execute.anim, null, null);
             var executeTime: Float = Data.dookuInteraction.byId.get(this.type).execute.time;
             if (!play.destroyed && play.stack.length > 0) {
-                var sprLib: SpriteLib;
-                sprLib = play.spr.lib;
+                var sprLib: SpriteLib = play.spr.lib;
                 var group: String;
                 group = play.stack[0].group;
                 var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
@@ -167,10 +165,8 @@ class DookuInteraction {
             if (parent4.life > 0 && !parent4.destroyed) {
                 parent4.say(toSay, null, null, null);
                 if (parent4.lastSay != null) {
-                    var cd2: tool.Cooldown;
-                    cd2 = parent4.cd;
-                    var cd3: tool.Cooldown;
-                    cd3 = parent4.cd;
+                    var cd2: tool.Cooldown = parent4.cd;
+                    var cd3: tool.Cooldown = parent4.cd;
                     var frames: Float = parent4.cd.getF("keepSaying");
                     cd2.setF("keepSaying", frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
@@ -193,8 +189,7 @@ class DookuInteraction {
             var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).recovery.anim, null, null);
             var recoveryTime: Float = Data.dookuInteraction.byId.get(this.type).recovery.time;
             if (!play.destroyed && play.stack.length > 0) {
-                var sprLib: SpriteLib;
-                sprLib = play.spr.lib;
+                var sprLib: SpriteLib = play.spr.lib;
                 var group: String;
                 group = play.stack[0].group;
                 var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
@@ -227,18 +222,10 @@ class DookuInteraction {
     public function getPlatformPointNextToTarget(target: Entity): h2d.col.IPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(target.cx, target.cy, Std.int(Data.dookuInteraction.byId.get(this.parent.type).maxDist)) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var noColl: Bool;
-            if (!(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                noColl = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
-            } else {
-                noColl = false;
-            }
+            var noColl: Bool = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))
+                && !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
             var hasColl: Bool;
-            if (noColl) {
-                hasColl = ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
-            } else {
-                hasColl = false;
-            }
+            hasColl = noColl && ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
             return hasColl;
         });
         dh.score(function(element2) {

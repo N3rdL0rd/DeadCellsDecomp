@@ -177,29 +177,13 @@ class Hook extends Power {
         return;
     };
         chain.onReachWall = () -> {
-        var hasFlag: Bool;
-        var flag2: Bool;
         this.hasReachedSomething = true;
+        var flag2: Bool;
         if (this.owner._level != null) {
             var kind: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-            if (null != null) {
-                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
-                } else {
-                    if (kind != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(kind, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
-                        } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : kind != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(kind, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
             flag2 = !hasFlag;
         } else {
             flag2 = true;

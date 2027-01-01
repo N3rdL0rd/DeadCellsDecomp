@@ -99,25 +99,19 @@ class Flail extends Entity {
         if (e._targetable && super.isOpponent(e)) {
             var ad: tool.atk.AttackData;
             if (Std.is(e, en.Mob)) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var n: Int;
-                n = -1600126976 | (e.__uid & 2097151);
+                var cd2: tool.Cooldown = this.cd;
+                var n: Int = -1600126976 | (e.__uid & 2097151);
                 var checkedCd470 = this.cd;
-                var flag: Bool = cd2._hasSetF(n, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false);
-                if (!flag) {
-                    var owner3: en.mob.OrbLauncher;
-                    owner3 = this.owner;
-                    var values: Array<Float>;
-                    values = [80.0];
+                if (!cd2._hasSetF(n, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false)) {
+                    var owner3: en.mob.OrbLauncher = this.owner;
+                    var values: Array<Float> = [80.0];
                     var value2: Float;
                     var rangeRng: libs.Rand = null;
                     if (values.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             value2 = values[0];
                         } else {
-                            var value3: Float;
-                            value3 = values[0];
+                            var value3: Float = values[0];
                             var value4: Float;
                             if (rangeRng == null) {
                                 value4 = 0.9 + Math.random() * 0.20000000000000007;
@@ -127,28 +121,23 @@ class Flail extends Entity {
                                 rangeRng.seed = seed;
                                 value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var value5: Float;
-                            value5 = value3 * value4;
+                            var value5: Float = value3 * value4;
                             var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
                             value2 = value6;
                         }
                     } else {
                         if (rangeRng == null) {
-                            var value7: Float;
-                            value7 = values[0];
+                            var value7: Float = values[0];
                             var rangeUpper: Float = values[1];
                             value2 = value7 + Math.random() * (rangeUpper - value7);
                         } else {
-                            var value8: Float;
-                            value8 = values[0];
-                            var seed2: Float;
-                            seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                            var value8: Float = values[0];
+                            var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                             rangeRng.seed = seed2;
                             value2 = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
                         }
                     }
-                    var owner2: en.mob.OrbLauncher;
-                    owner2 = this.owner;
+                    var owner2: en.mob.OrbLauncher = this.owner;
                     ad = tool.atk.AttackUtils.createFromHero(owner3, value2 / 2.0, Std.int((owner2.brutalityTier + owner2.survivalTier + owner2.tacticTier) / 3.0));
                     ad.carrier = this;
                     tool.atk.AttackUtils.hit(ad, e);
@@ -160,14 +149,10 @@ class Flail extends Entity {
                     if (e == null) {
                         dist = 99999.0;
                     } else {
-                        var xPx: Float;
-                        xPx = (this.cx + this.xr) * 24.0;
-                        var centerY: Float;
-                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float;
-                        eX = (e.cx + e.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        var xPx: Float = (this.cx + this.xr) * 24.0;
+                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var eX: Float = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
                     flag2 = dist <= this.radiusForHero + e.radius;
@@ -175,12 +160,9 @@ class Flail extends Entity {
                     flag2 = false;
                 }
                 if (flag2) {
-                    var owner4: en.mob.OrbLauncher;
-                    owner4 = this.owner;
-                    var power2: Dynamic;
-                    power2 = this.owner.getOldSkillInfos("launch").power;
-                    var owner5: en.mob.OrbLauncher;
-                    owner5 = this.owner;
+                    var owner4: en.mob.OrbLauncher = this.owner;
+                    var power2: Dynamic = this.owner.getOldSkillInfos("launch").power;
+                    var owner5: en.mob.OrbLauncher = this.owner;
                     ad = tool.atk.AttackUtils.createFromMob(owner4, power2, Std.int((owner5.brutalityTier + owner5.survivalTier + owner5.tacticTier) / 3.0));
                     ad.carrier = this;
                     tool.atk.AttackUtils.hit(ad, e);
@@ -194,23 +176,17 @@ class Flail extends Entity {
                 } else {
                     var flag3: Bool;
                     if (!Std.is(e, en.Hero)) {
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var n2: Int;
-                        n2 = -1600126976 | (e.__uid & 2097151);
+                        var cd3: tool.Cooldown = this.cd;
+                        var n2: Int = -1600126976 | (e.__uid & 2097151);
                         var checkedCd5660 = this.cd;
-                        var flag4: Bool = cd3._hasSetF(n2, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps, false);
-                        flag3 = !flag4;
+                        flag3 = !cd3._hasSetF(n2, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps, false);
                     } else {
                         flag3 = false;
                     }
                     if (flag3) {
-                        var owner6: en.mob.OrbLauncher;
-                        owner6 = this.owner;
-                        var power3: Dynamic;
-                        power3 = this.owner.getOldSkillInfos("launch").power;
-                        var owner7: en.mob.OrbLauncher;
-                        owner7 = this.owner;
+                        var owner6: en.mob.OrbLauncher = this.owner;
+                        var power3: Dynamic = this.owner.getOldSkillInfos("launch").power;
+                        var owner7: en.mob.OrbLauncher = this.owner;
                         ad = tool.atk.AttackUtils.createFromMob(owner6, power3, Std.int((owner7.brutalityTier + owner7.survivalTier + owner7.tacticTier) / 3.0));
                         ad.carrier = this;
                         tool.atk.AttackUtils.hit(ad, e);
@@ -278,8 +254,7 @@ class Flail extends Entity {
             if (ownerLaunchAtk.chargeF <= 0.01) {
                 scaleX = 1.0;
             } else {
-                var value: Float;
-                value = 1.0 - ownerLaunchAtk.chargeF / (ownerLaunchAtk.chargeMaxF * ownerLaunchAtk.chargeMul);
+                var value: Float = 1.0 - ownerLaunchAtk.chargeF / (ownerLaunchAtk.chargeMaxF * ownerLaunchAtk.chargeMul);
                 scaleX = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             spr.scaleX = scaleX;

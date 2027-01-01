@@ -25,24 +25,8 @@ class MapPainter {
         var zzShiftLoot0: Null<Int> = null;
         var zzShiftGameplay0: Null<Int> = null;
         var zzShiftMeta0: Null<Int> = null;
-        var hasReflectFlag: Bool;
-        if (zzShiftGen0 != null) {
-            hasReflectFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen0, Int) != 0;
-        } else {
-            if (zzShiftLoot0 != null) {
-                hasReflectFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0;
-            } else {
-                if (zzShiftGameplay0 != null) {
-                    hasReflectFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0;
-                } else {
-                    if (zzShiftMeta0 != null) {
-                        hasReflectFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0;
-                    } else {
-                        hasReflectFlag = n == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasReflectFlag: Bool = zzShiftGen0 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0 : n == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
         this.hasReflectFlag = hasReflectFlag;
         var n2: Null<Int> = 2;
         var infosFlagsProps2: Data.Level_flagsProps = this.level.map.infos.flagsProps;
@@ -50,24 +34,8 @@ class MapPainter {
         var zzShiftLoot1: Null<Int> = null;
         var zzShiftGameplay1: Null<Int> = null;
         var zzShiftMeta1: Null<Int> = null;
-        var hasHorizonFlag: Bool;
-        if (zzShiftGen1 != null) {
-            hasHorizonFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0;
-        } else {
-            if (zzShiftLoot1 != null) {
-                hasHorizonFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0;
-            } else {
-                if (zzShiftGameplay1 != null) {
-                    hasHorizonFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0;
-                } else {
-                    if (zzShiftMeta1 != null) {
-                        hasHorizonFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0;
-                    } else {
-                        hasHorizonFlag = n2 == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasHorizonFlag: Bool = zzShiftGen1 != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0 : zzShiftLoot1 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : zzShiftMeta1 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0 : n2 == null
+            || infosFlagsProps2.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
         this.hasHorizonFlag = hasHorizonFlag;
         this.initColorGrids();
     }
@@ -85,10 +53,8 @@ class MapPainter {
         (cast this.waterMarkers : Array<{ var cy: Int; var left: Int; var right: Int; }>).sort((m1, m2) -> m1.right - m2.right);
         var i: Int = 1;
         while (i < this.waterMarkers.length) {
-            var cur: { var cy: Int; var left: Int; var right: Int; };
-            cur = this.waterMarkers[i];
-            var prev: { var cy: Int; var left: Int; var right: Int; };
-            prev = this.waterMarkers[i - 1];
+            var cur: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
+            var prev: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i - 1];
             if (cur.cy == prev.cy && cur.left == prev.right - 1) {
                 cur.left = prev.left;
                 this.waterMarkers.remove(prev);
@@ -99,12 +65,10 @@ class MapPainter {
         if (this.level.map.id == "Swamp") {
             for (i in 0...this.waterMarkers.length) {
                 if (i > 0) {
-                    var waterMarker: { var cy: Int; var left: Int; var right: Int; };
-                    waterMarker = this.waterMarkers[i];
+                    var waterMarker: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
                     waterMarker.left += 27;
                 }
-                var waterMarker2: { var cy: Int; var left: Int; var right: Int; };
-                waterMarker2 = this.waterMarkers[i];
+                var waterMarker2: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
                 waterMarker2.right -= 32;
             }
         }
@@ -124,24 +88,8 @@ class MapPainter {
         var zzShiftMeta: Null<Int> = null;
         var n: Null<Int> = 2;
         var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
-        var hasFlag: Bool;
-        if (zzShiftGen != null) {
-            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0;
-        } else {
-            if (zzShiftLoot != null) {
-                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
-            } else {
-                if (zzShiftGameplay != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
-                } else {
-                    if (zzShiftMeta != null) {
-                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
-                    } else {
-                        hasFlag = n == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
-                    }
-                }
-            }
-        }
+        var hasFlag: Bool = zzShiftGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : n == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
         if (hasFlag) {
             var mapId: String = this.level.map.id;
             switch (mapId) {
@@ -204,29 +152,19 @@ class MapPainter {
         if (refreshLocaly) {
             var n: Int = this.level.game.hero.cx - 20;
             var mapWid: Int = this.level.map.wid;
-            var mapWid3: Int;
-            mapWid3 = (n < 0 ? 0 : (mapWid < n ? mapWid : n));
+            var mapWid3: Int = (n < 0 ? 0 : (mapWid < n ? mapWid : n));
             var n2: Int = this.level.game.hero.cx + 20;
             var mapWid2: Int = this.level.map.wid;
             for (x in mapWid3...(n2 < 0 ? 0 : (mapWid2 < n2 ? mapWid2 : n2))) {
-                var levelGame: pr.Game;
-                levelGame = this.level.game;
-                var hero2: en.Hero;
-                hero2 = levelGame.hero;
-                var n3: Int;
-                n3 = levelGame.hero.cy - 20;
-                var mapHei: Int;
-                mapHei = this.level.map.hei;
-                var mapHei3: Int;
-                mapHei3 = (n3 < 0 ? 0 : (mapHei < n3 ? mapHei : n3));
-                var levelGame2: pr.Game;
-                levelGame2 = this.level.game;
-                var hero3: en.Hero;
-                hero3 = levelGame2.hero;
-                var n4: Int;
-                n4 = levelGame2.hero.cy + 20;
-                var mapHei2: Int;
-                mapHei2 = this.level.map.hei;
+                var levelGame: pr.Game = this.level.game;
+                var hero2: en.Hero = levelGame.hero;
+                var n3: Int = levelGame.hero.cy - 20;
+                var mapHei: Int = this.level.map.hei;
+                var mapHei3: Int = (n3 < 0 ? 0 : (mapHei < n3 ? mapHei : n3));
+                var levelGame2: pr.Game = this.level.game;
+                var hero3: en.Hero = levelGame2.hero;
+                var n4: Int = levelGame2.hero.cy + 20;
+                var mapHei2: Int = this.level.map.hei;
                 for (y in mapHei3...(n4 < 0 ? 0 : (mapHei2 < n4 ? mapHei2 : n4))) {
                     var currentColorGrid: Array<Int>;
                     currentColorGrid = this.currentColorGrid[x];
@@ -236,8 +174,7 @@ class MapPainter {
         } else {
             for (x in 0...this.level.map.wid) {
                 for (y in 0...this.level.map.hei) {
-                    var currentColorGrid2: Array<Int>;
-                    currentColorGrid2 = this.currentColorGrid[x];
+                    var currentColorGrid2: Array<Int> = this.currentColorGrid[x];
                     currentColorGrid2[y] = this.getColorFor(x, y);
                 }
             }
@@ -278,7 +215,7 @@ class MapPainter {
                 flag2 = false;
             } else {
                 var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
+                flag2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             flag = !flag2;
         } else {
@@ -297,7 +234,7 @@ class MapPainter {
                     flag4 = false;
                 } else {
                     var fastSpot2: SpotFlags = levelMap3.fastSpots[cellIdx];
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
+                    flag4 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
                 flag3 = !flag4;
             } else {
@@ -328,24 +265,7 @@ class MapPainter {
                             var zzShiftMeta0: Null<Int> = null;
                             var zzShiftVisual0: Null<Int> = null;
                             infosFlagsProps = this.level.map.infos.flagsProps;
-                            var hasFlag: Bool;
-                            if (n3 != null) {
-                                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n3, Int) != 0;
-                            } else {
-                                if (zzShiftLoot0 != null) {
-                                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0;
-                                } else {
-                                    if (zzShiftGameplay0 != null) {
-                                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0;
-                                    } else {
-                                        if (zzShiftMeta0 != null) {
-                                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0;
-                                        } else {
-                                            hasFlag = zzShiftVisual0 != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual0, Int) != 0 : true;
-                                        }
-                                    }
-                                }
-                            }
+                            var hasFlag: Bool = n3 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n3, Int) != 0 : zzShiftLoot0 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0 : zzShiftVisual0 != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual0, Int) != 0 : true;
                             if (!hasFlag || room.x != x && room.x + room.wid != x && room.y != y && room.y + room.hei != y) {
                                 c = 12747777;
                             }
@@ -356,24 +276,7 @@ class MapPainter {
                             var zzShiftMeta1: Null<Int> = null;
                             var zzShiftVisual1: Null<Int> = null;
                             infosFlagsProps2 = this.level.map.infos.flagsProps;
-                            var hasFlag2: Bool;
-                            if (n4 != null) {
-                                hasFlag2 = infosFlagsProps2.genFlags.toInt() & 1 << cast(n4, Int) != 0;
-                            } else {
-                                if (zzShiftLoot1 != null) {
-                                    hasFlag2 = infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0;
-                                } else {
-                                    if (zzShiftGameplay1 != null) {
-                                        hasFlag2 = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0;
-                                    } else {
-                                        if (zzShiftMeta1 != null) {
-                                            hasFlag2 = infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0;
-                                        } else {
-                                            hasFlag2 = zzShiftVisual1 != null ? infosFlagsProps2.visualFlags.toInt() & 1 << cast(zzShiftVisual1, Int) != 0 : true;
-                                        }
-                                    }
-                                }
-                            }
+                            var hasFlag2: Bool = n4 != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(n4, Int) != 0 : zzShiftLoot1 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0 : zzShiftGameplay1 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0 : zzShiftMeta1 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0 : zzShiftVisual1 != null ? infosFlagsProps2.visualFlags.toInt() & 1 << cast(zzShiftVisual1, Int) != 0 : true;
                             if (!hasFlag2 || room.x != x && room.x + room.wid != x && room.y != y && room.y + room.hei != y) {
                                 c = 6983133;
                             }
@@ -444,7 +347,7 @@ class MapPainter {
                 flag9 = false;
             } else {
                 var fastSpot3: SpotFlags = levelMap8.fastSpots[cellIdx];
-                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag9 = true; } else { flag9 = false; }
+                flag9 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
             }
             flag8 = !flag9;
         } else {
@@ -462,7 +365,7 @@ class MapPainter {
                 flag10 = false;
             } else {
                 var fastSpot4: SpotFlags = levelMap9.fastSpots[cellIdx];
-                if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag10 = true; } else { flag10 = false; }
+                flag10 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
             }
         } else {
             flag10 = false;
@@ -481,22 +384,15 @@ class MapPainter {
                 flag12 = false;
             } else {
                 var fastSpot5: SpotFlags = levelMap10.fastSpots[cellIdx];
-                if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag12 = true; } else { flag12 = false; }
+                flag12 = fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0;
             }
             flag11 = !flag12;
         } else {
             flag11 = false;
         }
-        var flag13: Bool;
-        if (flag11) {
-            if (levelMap10.collisions[n7 + y * levelMap10.wid] & 289 != 1) {
-                flag13 = levelMap10.collisions[n7 + y * levelMap10.wid] & 512 != 0;
-            } else {
-                flag13 = true;
-            }
-        } else {
-            flag13 = true;
-        }
+        var flag13: Bool = !flag11
+            || levelMap10.collisions[n7 + y * levelMap10.wid] & 289 == 1
+            || levelMap10.collisions[n7 + y * levelMap10.wid] & 512 != 0;
         var flag14: Bool;
         if (flag13) {
             var levelMap4: LevelMap = this.level.map;
@@ -510,7 +406,7 @@ class MapPainter {
                     flag16 = false;
                 } else {
                     var fastSpot6: SpotFlags = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag16 = true; } else { flag16 = false; }
+                    flag16 = fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0;
                 }
                 flag15 = !flag16;
             } else {
@@ -533,7 +429,7 @@ class MapPainter {
                     flag19 = false;
                 } else {
                     var fastSpot7: SpotFlags = levelMap11.fastSpots[cellIdx];
-                    if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { flag19 = true; } else { flag19 = false; }
+                    flag19 = fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0;
                 }
                 flag18 = !flag19;
             } else {
@@ -556,7 +452,7 @@ class MapPainter {
                     flag22 = false;
                 } else {
                     var fastSpot8: SpotFlags = levelMap12.fastSpots[cellIdx];
-                    if (fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0) { flag22 = true; } else { flag22 = false; }
+                    flag22 = fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0;
                 }
                 flag21 = !flag22;
             } else {
@@ -580,7 +476,7 @@ class MapPainter {
                     flag25 = false;
                 } else {
                     var fastSpot9: SpotFlags = levelMap13.fastSpots[cellIdx];
-                    if (fastSpot9 != null && (spotK9 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK9 != 0) { flag25 = true; } else { flag25 = false; }
+                    flag25 = fastSpot9 != null && (spotK9 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK9 != 0;
                 }
                 flag24 = !flag25;
             } else {
@@ -604,7 +500,7 @@ class MapPainter {
                     flag28 = false;
                 } else {
                     var fastSpot10: SpotFlags = levelMap14.fastSpots[cellIdx];
-                    if (fastSpot10 != null && (spotK10 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK10 != 0) { flag28 = true; } else { flag28 = false; }
+                    flag28 = fastSpot10 != null && (spotK10 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK10 != 0;
                 }
                 flag27 = !flag28;
             } else {
@@ -628,7 +524,7 @@ class MapPainter {
                     flag31 = false;
                 } else {
                     var fastSpot11: SpotFlags = levelMap15.fastSpots[cellIdx];
-                    if (fastSpot11 != null && (spotK11 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spotK11 != 0) { flag31 = true; } else { flag31 = false; }
+                    flag31 = fastSpot11 != null && (spotK11 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spotK11 != 0;
                 }
                 flag30 = !flag31;
             } else {
@@ -652,7 +548,7 @@ class MapPainter {
                     flag34 = false;
                 } else {
                     var fastSpot12: SpotFlags = levelMap16.fastSpots[cellIdx];
-                    if (fastSpot12 != null && (spotK12 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spotK12 != 0) { flag34 = true; } else { flag34 = false; }
+                    flag34 = fastSpot12 != null && (spotK12 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spotK12 != 0;
                 }
                 flag33 = !flag34;
             } else {
@@ -673,8 +569,8 @@ class MapPainter {
                             return -1;
                         }
                         var levelMap17: LevelMap = this.level.map;
-                        var flag35: Bool;
                         var rpNextY = y + 1;
+                        var flag35: Bool;
                         if (x >= 0 && x < levelMap17.wid && rpNextY >= 0 && rpNextY < levelMap17.hei && levelMap17.collisions[x + (rpNextY) * levelMap17.wid] & 32 != 0) {
                             var levelMap5: LevelMap = this.level.map;
                             var n27: Int = y - 1;
@@ -687,7 +583,8 @@ class MapPainter {
                                     flag37 = false;
                                 } else {
                                     var fastSpot13: SpotFlags = levelMap5.fastSpots[cellIdx];
-                                    if (fastSpot13 != null && (spotK13 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spotK13 != 0) { flag37 = true; } else { flag37 = false; }
+                                    flag37 = fastSpot13 != null
+                                        && (spotK13 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spotK13 != 0;
                                 }
                                 flag36 = !flag37;
                             } else {
@@ -711,7 +608,8 @@ class MapPainter {
                                     flag40 = false;
                                 } else {
                                     var fastSpot14: SpotFlags = levelMap18.fastSpots[cellIdx];
-                                    if (fastSpot14 != null && (spotK14 > 31 ? fastSpot14.high : fastSpot14.low) & 1 << spotK14 != 0) { flag40 = true; } else { flag40 = false; }
+                                    flag40 = fastSpot14 != null
+                                        && (spotK14 > 31 ? fastSpot14.high : fastSpot14.low) & 1 << spotK14 != 0;
                                 }
                                 flag39 = !flag40;
                             } else {
@@ -735,7 +633,8 @@ class MapPainter {
                                     flag43 = false;
                                 } else {
                                     var fastSpot15: SpotFlags = levelMap19.fastSpots[cellIdx];
-                                    if (fastSpot15 != null && (spotK15 > 31 ? fastSpot15.high : fastSpot15.low) & 1 << spotK15 != 0) { flag43 = true; } else { flag43 = false; }
+                                    flag43 = fastSpot15 != null
+                                        && (spotK15 > 31 ? fastSpot15.high : fastSpot15.low) & 1 << spotK15 != 0;
                                 }
                                 flag42 = !flag43;
                             } else {
@@ -752,10 +651,8 @@ class MapPainter {
                 }
             }
             if (this.level.map.id == "Swamp" && this.waterMarkers.length > 0) {
-                var firstZone: { var cy: Int; var left: Int; var right: Int; };
-                firstZone = this.waterMarkers[0];
-                var lastZone: { var cy: Int; var left: Int; var right: Int; };
-                lastZone = this.waterMarkers[this.waterMarkers.length - 1];
+                var firstZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
+                var lastZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
                 var room = this.level.map.getRoomAt(x, y);
                 if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
                     return -1;
@@ -777,22 +674,13 @@ class MapPainter {
             } else {
                 var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                 var spotK16: Int = 24;
-                if (fastSpot != null && (spotK16 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK16 != 0) { flag2 = true; } else { flag2 = false; }
+                flag2 = fastSpot != null && (spotK16 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK16 != 0 ? true : false;
             }
             flag = !flag2;
         } else {
             flag = false;
         }
-        var flag3: Bool;
-        if (flag) {
-            if (levelMap.collisions[x + y * levelMap.wid] & 289 != 1) {
-                flag3 = levelMap.collisions[x + y * levelMap.wid] & 512 != 0;
-            } else {
-                flag3 = true;
-            }
-        } else {
-            flag3 = true;
-        }
+        var flag3: Bool = flag ? (levelMap.collisions[x + y * levelMap.wid] & 289 != 1 ? levelMap.collisions[x + y * levelMap.wid] & 512 != 0 : true) : true;
         if (!flag3) {
             var c: Int = 5271796;
             var levelMap2: LevelMap = this.level.map;
@@ -811,30 +699,13 @@ class MapPainter {
                 }
             } else {
                 var n2: Null<Int> = 0;
-                var infosFlagsProps: Data.Level_flagsProps;
-                infosFlagsProps = this.level.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
                 var zzShiftGen: Null<Int> = null;
                 var zzShiftLoot: Null<Int> = null;
                 var zzShiftGameplay: Null<Int> = null;
                 var zzShiftMeta: Null<Int> = null;
-                var hasFlag: Bool;
-                if (zzShiftGen != null) {
-                    hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0;
-                } else {
-                    if (zzShiftLoot != null) {
-                        hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
-                    } else {
-                        if (zzShiftGameplay != null) {
-                            hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
-                        } else {
-                            if (zzShiftMeta != null) {
-                                hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
-                            } else {
-                                hasFlag = n2 == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var hasFlag: Bool = zzShiftGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : n2 == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
                 if (hasFlag && this.waterMarkers.length > 0) {
                     if (this.waterMarkers.length > 1) {
                         var i: Int = 0;
@@ -868,7 +739,8 @@ class MapPainter {
                                         } else {
                                             var fastSpot2: SpotFlags = levelMap3.fastSpots[cellIdx];
                                             var spotK17: Int = 24;
-                                            if (fastSpot2 != null && (spotK17 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK17 != 0) { flag7 = true; } else { flag7 = false; }
+                                            flag7 = fastSpot2 != null
+                                                && (spotK17 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK17 != 0 ? true : false;
                                         }
                                         flag6 = !flag7;
                                     } else {
@@ -892,7 +764,8 @@ class MapPainter {
                                         } else {
                                             var fastSpot3: SpotFlags = levelMap5.fastSpots[cellIdx];
                                             var spotK18: Int = 24;
-                                            if (fastSpot3 != null && (spotK18 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK18 != 0) { flag10 = true; } else { flag10 = false; }
+                                            flag10 = fastSpot3 != null
+                                                && (spotK18 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK18 != 0 ? true : false;
                                         }
                                         flag9 = !flag10;
                                     } else {
@@ -916,7 +789,8 @@ class MapPainter {
                                         } else {
                                             var fastSpot4: SpotFlags = levelMap6.fastSpots[cellIdx];
                                             var spotK19: Int = 24;
-                                            if (fastSpot4 != null && (spotK19 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK19 != 0) { flag13 = true; } else { flag13 = false; }
+                                            flag13 = fastSpot4 != null
+                                                && (spotK19 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK19 != 0 ? true : false;
                                         }
                                         flag12 = !flag13;
                                     } else {
@@ -933,10 +807,8 @@ class MapPainter {
                         }
                     }
                     if (this.level.map.id == "Swamp") {
-                        var firstZone: { var cy: Int; var left: Int; var right: Int; };
-                        firstZone = this.waterMarkers[0];
-                        var lastZone: { var cy: Int; var left: Int; var right: Int; };
-                        lastZone = this.waterMarkers[this.waterMarkers.length - 1];
+                        var firstZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
+                        var lastZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
                         room = this.level.map.getRoomAt(x, y);
                         if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
                             return null;
@@ -947,20 +819,10 @@ class MapPainter {
             return { color: c, alpha: 0.1 };
         }
         var levelMap7: LevelMap = this.level.map;
-        var flag14: Bool;
-        if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
-            if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
-                if (levelMap7.hasColl(x, y + 1)) {
-                    flag14 = x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0;
-                } else {
-                    flag14 = true;
-                }
-            } else {
-                flag14 = false;
-            }
-        } else {
-            flag14 = false;
-        }
+        var flag14: Bool = x >= 0
+            && x < levelMap7.wid
+            && y >= 0
+            && y < levelMap7.hei ? (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0 ? (levelMap7.hasColl(x, y + 1) ? x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0 : true) : false) : false;
         var flag15: Bool;
         if (flag14) {
             var levelMap8: LevelMap = this.level.map;
@@ -971,7 +833,7 @@ class MapPainter {
             } else {
                 var fastSpot5: SpotFlags = levelMap8.fastSpots[cellIdx];
                 var spotK20: Int = 24;
-                if (fastSpot5 != null && (spotK20 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK20 != 0) { flag16 = true; } else { flag16 = false; }
+                flag16 = fastSpot5 != null && (spotK20 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK20 != 0 ? true : false;
             }
             flag15 = !flag16;
         } else {
@@ -989,7 +851,7 @@ class MapPainter {
             } else {
                 var fastSpot6: SpotFlags = levelMap9.fastSpots[cellIdx];
                 var spotK21: Int = 24;
-                if (fastSpot6 != null && (spotK21 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK21 != 0) { flag17 = true; } else { flag17 = false; }
+                flag17 = fastSpot6 != null && (spotK21 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK21 != 0 ? true : false;
             }
         } else {
             flag17 = false;
@@ -1008,18 +870,14 @@ class MapPainter {
             } else {
                 var fastSpot7: SpotFlags = levelMap10.fastSpots[cellIdx];
                 var spotK22: Int = 24;
-                if (fastSpot7 != null && (spotK22 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK22 != 0) { flag19 = true; } else { flag19 = false; }
+                flag19 = fastSpot7 != null && (spotK22 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK22 != 0 ? true : false;
             }
             flag18 = !flag19;
         } else {
             flag18 = false;
         }
-        var flag20: Bool;
-        if (flag18) {
-            flag20 = levelMap10.collisions[n13 + y * levelMap10.wid] & 289 == 1 || levelMap10.collisions[n13 + y * levelMap10.wid] & 512 != 0;
-        } else {
-            flag20 = true;
-        }
+        var flag20: Bool = flag18 ? levelMap10.collisions[n13 + y * levelMap10.wid] & 289 == 1
+            || levelMap10.collisions[n13 + y * levelMap10.wid] & 512 != 0 : true;
         var flag21: Bool;
         if (flag20) {
             var levelMap11: LevelMap = this.level.map;
@@ -1033,18 +891,15 @@ class MapPainter {
                 } else {
                     var fastSpot8: SpotFlags = levelMap11.fastSpots[cellIdx];
                     var spotK23: Int = 24;
-                    if (fastSpot8 != null && (spotK23 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK23 != 0) { flag23 = true; } else { flag23 = false; }
+                    flag23 = fastSpot8 != null
+                        && (spotK23 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK23 != 0 ? true : false;
                 }
                 flag22 = !flag23;
             } else {
                 flag22 = false;
             }
-            var flag24: Bool;
-            if (flag22) {
-                flag24 = levelMap11.collisions[x + n15 * levelMap11.wid] & 289 == 1 || levelMap11.collisions[x + n15 * levelMap11.wid] & 512 != 0;
-            } else {
-                flag24 = true;
-            }
+            var flag24: Bool = flag22 ? levelMap11.collisions[x + n15 * levelMap11.wid] & 289 == 1
+                || levelMap11.collisions[x + n15 * levelMap11.wid] & 512 != 0 : true;
             flag21 = !flag24;
         } else {
             flag21 = true;
@@ -1062,18 +917,15 @@ class MapPainter {
                 } else {
                     var fastSpot9: SpotFlags = levelMap12.fastSpots[cellIdx];
                     var spotK24: Int = 24;
-                    if (fastSpot9 != null && (spotK24 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK24 != 0) { flag27 = true; } else { flag27 = false; }
+                    flag27 = fastSpot9 != null
+                        && (spotK24 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK24 != 0 ? true : false;
                 }
                 flag26 = !flag27;
             } else {
                 flag26 = false;
             }
-            var flag28: Bool;
-            if (flag26) {
-                flag28 = levelMap12.collisions[n17 + y * levelMap12.wid] & 289 == 1 || levelMap12.collisions[n17 + y * levelMap12.wid] & 512 != 0;
-            } else {
-                flag28 = true;
-            }
+            var flag28: Bool = flag26 ? levelMap12.collisions[n17 + y * levelMap12.wid] & 289 == 1
+                || levelMap12.collisions[n17 + y * levelMap12.wid] & 512 != 0 : true;
             flag25 = !flag28;
         } else {
             flag25 = true;
@@ -1091,18 +943,15 @@ class MapPainter {
                 } else {
                     var fastSpot10: SpotFlags = levelMap13.fastSpots[cellIdx];
                     var spotK25: Int = 24;
-                    if (fastSpot10 != null && (spotK25 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK25 != 0) { flag31 = true; } else { flag31 = false; }
+                    flag31 = fastSpot10 != null
+                        && (spotK25 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK25 != 0 ? true : false;
                 }
                 flag30 = !flag31;
             } else {
                 flag30 = false;
             }
-            var flag32: Bool;
-            if (flag30) {
-                flag32 = levelMap13.collisions[x + n19 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[x + n19 * levelMap13.wid] & 512 != 0;
-            } else {
-                flag32 = true;
-            }
+            var flag32: Bool = flag30 ? levelMap13.collisions[x + n19 * levelMap13.wid] & 289 == 1
+                || levelMap13.collisions[x + n19 * levelMap13.wid] & 512 != 0 : true;
             flag29 = !flag32;
         } else {
             flag29 = true;
@@ -1121,18 +970,15 @@ class MapPainter {
                 } else {
                     var fastSpot11: SpotFlags = levelMap14.fastSpots[cellIdx];
                     var spotK26: Int = 24;
-                    if (fastSpot11 != null && (spotK26 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spotK26 != 0) { flag35 = true; } else { flag35 = false; }
+                    flag35 = fastSpot11 != null
+                        && (spotK26 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spotK26 != 0 ? true : false;
                 }
                 flag34 = !flag35;
             } else {
                 flag34 = false;
             }
-            var flag36: Bool;
-            if (flag34) {
-                flag36 = levelMap14.collisions[n21 + n22 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[n21 + n22 * levelMap14.wid] & 512 != 0;
-            } else {
-                flag36 = true;
-            }
+            var flag36: Bool = flag34 ? levelMap14.collisions[n21 + n22 * levelMap14.wid] & 289 == 1
+                || levelMap14.collisions[n21 + n22 * levelMap14.wid] & 512 != 0 : true;
             flag33 = !flag36;
         } else {
             flag33 = true;
@@ -1151,18 +997,15 @@ class MapPainter {
                 } else {
                     var fastSpot12: SpotFlags = levelMap15.fastSpots[cellIdx];
                     var spotK27: Int = 24;
-                    if (fastSpot12 != null && (spotK27 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spotK27 != 0) { flag39 = true; } else { flag39 = false; }
+                    flag39 = fastSpot12 != null
+                        && (spotK27 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spotK27 != 0 ? true : false;
                 }
                 flag38 = !flag39;
             } else {
                 flag38 = false;
             }
-            var flag40: Bool;
-            if (flag38) {
-                flag40 = levelMap15.collisions[n24 + n25 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[n24 + n25 * levelMap15.wid] & 512 != 0;
-            } else {
-                flag40 = true;
-            }
+            var flag40: Bool = flag38 ? levelMap15.collisions[n24 + n25 * levelMap15.wid] & 289 == 1
+                || levelMap15.collisions[n24 + n25 * levelMap15.wid] & 512 != 0 : true;
             flag37 = !flag40;
         } else {
             flag37 = true;
@@ -1181,18 +1024,15 @@ class MapPainter {
                 } else {
                     var fastSpot13: SpotFlags = levelMap16.fastSpots[cellIdx];
                     var spotK28: Int = 24;
-                    if (fastSpot13 != null && (spotK28 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spotK28 != 0) { flag43 = true; } else { flag43 = false; }
+                    flag43 = fastSpot13 != null
+                        && (spotK28 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spotK28 != 0 ? true : false;
                 }
                 flag42 = !flag43;
             } else {
                 flag42 = false;
             }
-            var flag44: Bool;
-            if (flag42) {
-                flag44 = levelMap16.collisions[n27 + n28 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[n27 + n28 * levelMap16.wid] & 512 != 0;
-            } else {
-                flag44 = true;
-            }
+            var flag44: Bool = flag42 ? levelMap16.collisions[n27 + n28 * levelMap16.wid] & 289 == 1
+                || levelMap16.collisions[n27 + n28 * levelMap16.wid] & 512 != 0 : true;
             flag41 = !flag44;
         } else {
             flag41 = true;
@@ -1211,18 +1051,15 @@ class MapPainter {
                 } else {
                     var fastSpot14: SpotFlags = levelMap17.fastSpots[cellIdx];
                     var spotK29: Int = 24;
-                    if (fastSpot14 != null && (spotK29 > 31 ? fastSpot14.high : fastSpot14.low) & 1 << spotK29 != 0) { flag47 = true; } else { flag47 = false; }
+                    flag47 = fastSpot14 != null
+                        && (spotK29 > 31 ? fastSpot14.high : fastSpot14.low) & 1 << spotK29 != 0 ? true : false;
                 }
                 flag46 = !flag47;
             } else {
                 flag46 = false;
             }
-            var flag48: Bool;
-            if (flag46) {
-                flag48 = levelMap17.collisions[n30 + n31 * levelMap17.wid] & 289 == 1 || levelMap17.collisions[n30 + n31 * levelMap17.wid] & 512 != 0;
-            } else {
-                flag48 = true;
-            }
+            var flag48: Bool = flag46 ? levelMap17.collisions[n30 + n31 * levelMap17.wid] & 289 == 1
+                || levelMap17.collisions[n30 + n31 * levelMap17.wid] & 512 != 0 : true;
             flag45 = !flag48;
         } else {
             flag45 = true;

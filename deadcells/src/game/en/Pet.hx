@@ -56,8 +56,7 @@ class Pet extends Entity {
         for (e2 in this._level.getEntities(en.Pet)) {
             e = e2;
             if (e.life > 0 && !e.destroyed) {
-                var i1_2: Int;
-                i1_2 = i2;
+                var i1_2: Int = i2;
                 i2++;
                 e.petIdx = i1_2;
             }
@@ -119,17 +118,14 @@ class Pet extends Entity {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
                 var oldCD: Float;
                 if ((cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i) != null) {
-                    var oldSkill: OldSkill;
-                    oldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i);
+                    var oldSkill: OldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i);
                     oldCD = oldSkill.framesToSec(oldSkill.coolDownF);
                 } else {
                     oldCD = 0.0;
                 }
-                var rep: tool.InventItem;
-                rep = (cast this.parent : en.Hero).transformInventoryItem(i, null);
+                var rep: tool.InventItem = (cast this.parent : en.Hero).transformInventoryItem(i, null);
                 if (rep != null) {
-                    var s: OldSkill;
-                    s = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(rep);
+                    var s: OldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(rep);
                     if (s != null && oldCD < s.framesToSec(s.coolDownMaxF)) {
                         (cast this.parent : en.Hero).startCooldownForItem(rep, null);
                     }
@@ -281,7 +277,6 @@ class Pet extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
         var buffedInfCache: Data.Item;
         var item3: tool.InventItem;
         var itemData: Data.Item;
@@ -305,8 +300,6 @@ class Pet extends Entity {
         var itemData6: Data.Item;
         var commonProps5: Data.Item_commonProps;
         var item12: Data.Item;
-        var flag2: Bool;
-        var flag3: Bool;
         super.fixedUpdate();
         var itemInParentInventory: Bool = false;
         for (i in cast(this.parent, en.Hero).inventory.items) {
@@ -315,12 +308,14 @@ class Pet extends Entity {
                 break;
             }
         }
+        var flag: Bool;
         if (this.parent != null) {
             var parent: Entity = this.parent;
             flag = !(parent.life > 0 && !parent.destroyed);
         } else {
             flag = true;
         }
+        var flag2: Bool;
         if (!flag && itemInParentInventory) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
@@ -411,6 +406,7 @@ class Pet extends Entity {
             super.setSurvivalTier(relevantTierFor);
             super.setTacticTier(relevantTierFor);
         }
+        var flag3: Bool;
         if (this.target != null) {
             var target: Entity = this.target;
             flag3 = !(target.life > 0 && !target.destroyed);

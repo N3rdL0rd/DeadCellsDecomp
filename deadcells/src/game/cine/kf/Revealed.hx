@@ -112,10 +112,8 @@ class Revealed extends GameCinematic {
                     } else {
                         levelMap2 = hero._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = hero.cx;
-                    var belowHeroCy: Int;
-                    belowHeroCy = hero.cy + 1;
+                    var cx2: Int = hero.cx;
+                    var belowHeroCy: Int = hero.cy + 1;
                     if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {

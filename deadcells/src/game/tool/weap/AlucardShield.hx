@@ -17,16 +17,12 @@ class AlucardShield extends tool.weap.BaseShield {
             var gameData: tool.GameData = game.data;
             var gameFlag: Null<Int> = (gameData.gameFlags.exists("AlucardFullSet") ? gameData.gameFlags.get("AlucardFullSet") : 0);
             if (gameFlag == 0) {
-                var itemGen: ItemGen;
-                itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
-                var newItem: tool.InventItem;
-                newItem = tool.InventItem.fromItem("TPSword", this.item.getRawItemLevel());
+                var itemGen: ItemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
+                var newItem: tool.InventItem = tool.InventItem.fromItem("TPSword", this.item.getRawItemLevel());
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
-                var value: Null<Float>;
-                value = 0.3;
-                var value2: Null<Float>;
-                value2 = cast 2;
+                var value: Null<Float> = 0.3;
+                var value2: Null<Float> = cast 2;
                 if (value2 == null) {
                     value2 = 0.1;
                 }
@@ -34,10 +30,8 @@ class AlucardShield extends tool.weap.BaseShield {
                     value = 0.35;
                 }
                 this.owner._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-                var owner3: en.Hero;
-                owner3 = this.owner;
-                var owner2: en.Hero;
-                owner2 = this.owner;
+                var owner3: en.Hero = this.owner;
+                var owner2: en.Hero = this.owner;
                 this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 15843890);
                 en.inter.ItemDrop.spawn(game.curLevel, this.owner.cx, this.owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);
@@ -46,8 +40,7 @@ class AlucardShield extends tool.weap.BaseShield {
         if (HUD.ME != null) {
             var tpSword: tool.Weapon = this.owner.weaponsManager.findItemKindInMain("TPSword");
             if (this.owner.inventory.getBackpackWeapon() != this.item && tpSword != null) {
-                var tile: h2d.Tile;
-                tile = Assets.ui.getTile("skillSlotAlucard");
+                var tile: h2d.Tile = Assets.ui.getTile("skillSlotAlucard");
                 HUD.ME.setCustomWeaponsFg(tile);
             } else {
                 HUD.ME.setCustomWeaponsFg(null);
@@ -132,18 +125,15 @@ class AlucardShield extends tool.weap.BaseShield {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -157,26 +147,21 @@ class AlucardShield extends tool.weap.BaseShield {
                 var owner3: en.Hero = this.owner;
                 var value6: Float = 0.2 * this.owner.dir;
                 if (owner3.life > 0 && !owner3.destroyed) {
-                    var n2: Int;
-                    n2 = (value6 > 0.0 ? 1 : -1);
-                    var value7: Float;
-                    value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
+                    var n2: Int = (value6 > 0.0 ? 1 : -1);
+                    var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
                     if (owner3.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner3.cx + owner3.xr;
+                        var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
                             left2 = owner3.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = owner3.get_pf();
+                            var pf2: Platform = owner3.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left2;
+                        var diff: Float = ownerCellX - left2;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value7 < absDiff) {
@@ -189,26 +174,21 @@ class AlucardShield extends tool.weap.BaseShield {
                 var owner4: en.Hero = this.owner;
                 var value11: Float = 0.2 * this.owner.dir;
                 if (owner4.life > 0 && !owner4.destroyed) {
-                    var n3: Int;
-                    n3 = (value11 > 0.0 ? 1 : -1);
-                    var value12: Float;
-                    value12 = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
+                    var n3: Int = (value11 > 0.0 ? 1 : -1);
+                    var value12: Float = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
                     var absDiff: Float;
                     if (owner4.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var ownerCellX: Float;
-                        ownerCellX = owner4.cx + owner4.xr;
+                        var ownerCellX: Float = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
                             left3 = owner4.get_pf().left;
                         } else {
-                            var pf3: Platform;
-                            pf3 = owner4.get_pf();
+                            var pf3: Platform = owner4.get_pf();
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = ownerCellX - left3;
+                        var diff: Float = ownerCellX - left3;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value12 < absDiff) {
@@ -231,8 +211,7 @@ class AlucardShield extends tool.weap.BaseShield {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2, super.get_cycle());
                 anyHit = true;
@@ -296,8 +275,7 @@ class AlucardShield extends tool.weap.BaseShield {
         if ((super.get_cycle() == 0 || super.get_cycle() == 3) && this.parriedSomething && super.get_curSkill().chargeF > 0.0 && this.owner.weaponsManager.hasButtonPressedForWeapon(this)) {
             var curSkill2: tool.Weapon.WeaponSkill = super.get_curSkill();
             if (curSkill2.chargeF > 0.0) {
-                var value: Float;
-                value = curSkill2.chargeF - curSkill2.secToFrames(-0.2);
+                var value: Float = curSkill2.chargeF - curSkill2.secToFrames(-0.2);
                 curSkill2.chargeF = (value > 1.0 ? value : 1.0);
             }
             var curSkill3: tool.Weapon.WeaponSkill = super.get_curSkill();

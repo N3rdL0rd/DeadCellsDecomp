@@ -74,27 +74,21 @@ class Heart extends en.Loot {
         for (h in this._level.getEntities(en.Hero)) {
             var spr: HSprite;
             spr = this.spr;
-            var sprX: Float;
-            sprX = this.spr.x;
+            var sprX: Float = this.spr.x;
             var radius: Float;
             radius = this.radius;
-            var value: Float;
-            value = sprX + this.radius;
+            var value: Float = sprX + this.radius;
             var cx: Int = h.cx;
-            var cx2: Float;
-            cx2 = cx;
-            var hXr: Float;
-            hXr = h.xr;
-            var value2: Float;
-            value2 = cx2 + h.xr;
-            var hRadius: Float;
-            hRadius = h.radius;
-            var collideWithHero: Bool;
-            collideWithHero = value >= value2 * 24.0 - h.radius && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5 && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
-            var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager;
-            hActiveSkillsManager = h.activeSkillsManager;
-            var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager;
-            rSkillManager = (cast h.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
+            var cx2: Float = cx;
+            var hXr: Float = h.xr;
+            var value2: Float = cx2 + h.xr;
+            var hRadius: Float = h.radius;
+            var collideWithHero: Bool = value >= value2 * 24.0 - h.radius
+                && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius
+                && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5
+                && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
+            var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager = h.activeSkillsManager;
+            var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager = (cast h.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
             var tr0_var361_2: Bool;
             if (collideWithHero) {
                 var flag: Bool;
@@ -191,7 +185,8 @@ class Heart extends en.Loot {
                                 tr0_var40 = false;
                             } else {
                                 fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                tr0_var40 = fastSpot != null
+                                    && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0;
                             }
                         } else {
                             tr0_var40 = true;
@@ -244,7 +239,8 @@ class Heart extends en.Loot {
                                     tr0_var45 = false;
                                 } else {
                                     fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    tr0_var45 = fastSpot2 != null
+                                        && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0;
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -331,7 +327,8 @@ class Heart extends en.Loot {
                                             tr0_var60 = false;
                                         } else {
                                             fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            tr0_var60 = fastSpot3 != null
+                                                && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0;
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -395,7 +392,8 @@ class Heart extends en.Loot {
                                             tr0_var581 = false;
                                         } else {
                                             fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            tr0_var581 = fastSpot4 != null
+                                                && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0;
                                         }
                                     } else {
                                         tr0_var581 = true;

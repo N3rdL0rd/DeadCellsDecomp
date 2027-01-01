@@ -130,7 +130,6 @@ class SmashCinem extends KeyframesCinematic {
     }
 
     public override function update(): Void {
-                var flag: Bool;
         var cdInst: CdInst;
         var n: Int;
         var n2: Int;
@@ -146,6 +145,7 @@ class SmashCinem extends KeyframesCinematic {
         var cd2: Cooldown = this.cd;
         var topFps = this.cd;
         var topFrames: Float = (2.0 + Math.random() * 2.0) * topFps.baseFps;
+        var flag: Bool;
         if (cd2.has("fxLightning")) {
             flag = true;
         } else {
@@ -262,12 +262,12 @@ class SmashCinem extends KeyframesCinematic {
     }
 
     public override function postUpdate(): Void {
-        var flag: Bool;
         var cdInst: CdInst;
         var n: Int;
         super.postUpdate();
         var cd2: Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.has("fx")) {
             flag = true;
         } else {
@@ -429,18 +429,13 @@ class CollectorSaying extends Pkg_ui_Process {
             return;
         } else {
             if (!this.cd.has("pause") && !this.destroyed && !(this.charId >= this.chars.length - 1)) {
-                var speed: Float;
-                speed = 1.0;
-                var i: Int;
-                i = Std.int(this.charId);
-                var len: Int;
-                len = 0;
-                var punct: Null<Int>;
-                punct = null;
+                var speed: Float = 1.0;
+                var i: Int = Std.int(this.charId);
+                var len: Int = 0;
+                var punct: Null<Int> = null;
                 while (i < this.chars.length) {
                     punct = this.chars[i];
-                    var char: Int;
-                    char = this.chars[i];
+                    var char: Int = this.chars[i];
                     if (char != 33 && char != 65281) {
                         var shared: Int = 46;
                         if (char != shared) {
@@ -464,71 +459,52 @@ class CollectorSaying extends Pkg_ui_Process {
                 if (len >= 20) {
                     speed += 1.0;
                 }
-                var accu: Float;
-                accu = this.tmod * speed;
+                var accu: Float = this.tmod * speed;
                 while (accu > 0.0) {
-                    var last: Int;
-                    last = Std.int(this.charId);
+                    var last: Int = Std.int(this.charId);
                     if (Std.int(this.charId += (accu > 1.0 ? 1.0 : accu)) != last) {
-                        var t: String;
-                        t = this.cleanedText.substr(0, Std.int(this.charId) + 1);
+                        var t: String = this.cleanedText.substr(0, Std.int(this.charId) + 1);
                         for (tag in this.tags) {
                             if (this.charId >= tag.from) {
                                 if (tag.to == null) {
-                                    var substring2: String;
-                                    substring2 = t.substring(0, tag.from);
-                                    var str: String;
-                                    str = substring2 + tag.id;
-                                    var substring3: String;
-                                    substring3 = t.substring(tag.from, null);
+                                    var substring2: String = t.substring(0, tag.from);
+                                    var str: String = substring2 + tag.id;
+                                    var substring3: String = t.substring(tag.from, null);
                                     t = str + substring3;
                                 } else {
-                                    var substring4: String;
-                                    substring4 = t.substring(0, tag.from);
-                                    var str2: String;
-                                    str2 = substring4 + "{";
-                                    var substring5: String;
-                                    substring5 = t.substring(tag.from, tag.to);
-                                    var str3: String;
-                                    str3 = str2 + substring5;
-                                    var str4: String;
-                                    str4 = str3 + "@";
-                                    var str5: String;
-                                    str5 = str4 + tag.id;
-                                    var str6: String;
-                                    str6 = str5 + "}";
-                                    var substring6: String;
-                                    substring6 = t.substring(cast(tag.to, Int), null);
+                                    var substring4: String = t.substring(0, tag.from);
+                                    var str2: String = substring4 + "{";
+                                    var substring5: String = t.substring(tag.from, tag.to);
+                                    var str3: String = str2 + substring5;
+                                    var str4: String = str3 + "@";
+                                    var str5: String = str4 + tag.id;
+                                    var str6: String = str5 + "}";
+                                    var substring6: String = t.substring(cast(tag.to, Int), null);
                                     t = str6 + substring6;
                                 }
                             }
                         }
                         this.tf.set_text(t);
-                        var c: Null<Int>;
-                        c = this.chars[Std.int(this.charId)];
+                        var c: Null<Int> = this.chars[Std.int(this.charId)];
                         if (c == 33 || c == 65281) {
                             this.shake = 0.5;
-                            var cd2: Cooldown;
-                            cd2 = this.cd;
+                            var cd2: Cooldown = this.cd;
                             var value: Float;
                             cd2.setF("pause", 0.5 * this.cd.baseFps, true, null);
                         }
                         if (c == 46 || c == 65294) {
-                            var cd3: Cooldown;
-                            cd3 = this.cd;
+                            var cd3: Cooldown = this.cd;
                             var value2: Float;
                             var cdFps: Cooldown = this.cd;
                             cd3.setF("pause", ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, true, null);
                         }
                         if (c == 8230) {
-                            var cd4: Cooldown;
-                            cd4 = this.cd;
+                            var cd4: Cooldown = this.cd;
                             var value3: Float;
                             cd4.setF("pause", 0.4 * this.cd.baseFps, true, null);
                         }
                         if (c == 44 || c == 65292) {
-                            var cd5: Cooldown;
-                            cd5 = this.cd;
+                            var cd5: Cooldown = this.cd;
                             var value4: Float;
                             cd5.setF("pause", 0.2 * this.cd.baseFps, true, null);
                         }

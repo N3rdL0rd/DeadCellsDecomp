@@ -52,12 +52,9 @@ class RichterCastle extends DookuCastle {
         for (i in 0...ctlLimitvar26) {
             var ctlLimitvar29 = 3;
             for (i2 in 0...ctlLimitvar29) {
-                var idx: Int;
-                idx = n5 + i2 + (n6 + i) * lmap4.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap4.decoGrid;
-                var n8: Int;
-                n8 = 1 << Type.enumIndex(wallUsed);
+                var idx: Int = n5 + i2 + (n6 + i) * lmap4.wid;
+                var decoGrid2: Array<Int> = lmap4.decoGrid;
+                var n8: Int = 1 << Type.enumIndex(wallUsed);
                 var ctlCell1385 = decoGrid2[idx];
                 decoGrid2[idx] = ctlCell1385 | n8;
             }
@@ -70,12 +67,9 @@ class RichterCastle extends DookuCastle {
         for (i3 in 0...ctlLimitvar113) {
             var ctlLimitvar116 = 3;
             for (i4 in 0...ctlLimitvar116) {
-                var idx: Int;
-                idx = n9 + i4 + (n10 + i3) * lmap5.wid;
-                var decoGrid3: Array<Int>;
-                decoGrid3 = lmap5.decoGrid;
-                var n12: Int;
-                n12 = 1 << Type.enumIndex(noDeco);
+                var idx: Int = n9 + i4 + (n10 + i3) * lmap5.wid;
+                var decoGrid3: Array<Int> = lmap5.decoGrid;
+                var n12: Int = 1 << Type.enumIndex(noDeco);
                 var ctlCell2032 = decoGrid3[idx];
                 decoGrid3[idx] = ctlCell2032 | n12;
             }
@@ -100,8 +94,7 @@ class RichterCastle extends DookuCastle {
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
             if (m.mobId == "HauntedArmor") {
-                var z: DecoZone;
-                z = new DecoZone(null, null, null, null);
+                var z: DecoZone = new DecoZone(null, null, null, null);
                 z.xmin = mcx - 3;
                 z.xmax = mcx + 4;
                 z.ymin = mcy - 4;
@@ -109,33 +102,23 @@ class RichterCastle extends DookuCastle {
                 z.hasGround = true;
                 z.fullRect = true;
                 z.init(this.lmap);
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var decorated: DecoFlag;
-                decorated = DecoFlag.Decorated;
-                var zXmin: Int;
-                zXmin = z.xmin;
-                var zYmin: Int;
-                zYmin = z.ymin;
-                var diff: Int;
-                diff = z.xmax - z.xmin;
-                var diff2: Int;
-                diff2 = z.ymax - z.ymin;
+                var lmap2: LevelMap = this.lmap;
+                var decorated: DecoFlag = DecoFlag.Decorated;
+                var zXmin: Int = z.xmin;
+                var zYmin: Int = z.ymin;
+                var diff: Int = z.xmax - z.xmin;
+                var diff2: Int = z.ymax - z.ymin;
                 for (i in 0...diff2) {
                     for (i2 in 0...diff) {
-                        var idx: Int;
-                        idx = zXmin + i2 + (zYmin + i) * lmap2.wid;
+                        var idx: Int = zXmin + i2 + (zYmin + i) * lmap2.wid;
                         var decoGrid: Array<Int>;
                         decoGrid = lmap2.decoGrid;
-                        var n4: Int;
-                        n4 = 1 << Type.enumIndex(decorated);
-                        var varrmw: Int;
-                        varrmw = decoGrid[idx];
+                        var n4: Int = 1 << Type.enumIndex(decorated);
+                        var varrmw: Int = decoGrid[idx];
                         decoGrid[idx] = varrmw | n4;
                     }
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
+                var lmap3: LevelMap = this.lmap;
                 var decoGrid3: Int = (mcx >= 0 && mcx < lmap3.wid && mcy >= 0 && mcy < lmap3.hei ? lmap3.decoGrid[mcx + mcy * lmap3.wid] : 0);
                 super.addAlcoves(z, decoGrid3 & 16 != 0);
             }
@@ -151,14 +134,10 @@ class RichterCastle extends DookuCastle {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         for (i in 0...hei) {
             for (i2 in 0...wid) {
-                var idx: Int;
-                idx = cx + i2 + (cy + i) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var n2: Int;
-                n2 = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int;
-                varrmw = decoGrid2[idx];
+                var idx: Int = cx + i2 + (cy + i) * lmap2.wid;
+                var decoGrid2: Array<Int> = lmap2.decoGrid;
+                var n2: Int = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int = decoGrid2[idx];
                 decoGrid2[idx] = varrmw | n2;
             }
         }
@@ -166,14 +145,10 @@ class RichterCastle extends DookuCastle {
         var noDeco: DecoFlag = DecoFlag.NoDeco;
         for (i3 in 0...hei) {
             for (i4 in 0...wid) {
-                var idx: Int;
-                idx = cx + i4 + (cy + i3) * lmap3.wid;
-                var decoGrid3: Array<Int>;
-                decoGrid3 = lmap3.decoGrid;
-                var n4: Int;
-                n4 = 1 << Type.enumIndex(noDeco);
-                var varrmw: Int;
-                varrmw = decoGrid3[idx];
+                var idx: Int = cx + i4 + (cy + i3) * lmap3.wid;
+                var decoGrid3: Array<Int> = lmap3.decoGrid;
+                var n4: Int = 1 << Type.enumIndex(noDeco);
+                var varrmw: Int = decoGrid3[idx];
                 decoGrid3[idx] = varrmw | n4;
             }
         }

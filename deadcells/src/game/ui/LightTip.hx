@@ -190,21 +190,15 @@ class LightTip extends Process {
         }
         if (!this.isPermanent) {
             if (this.visible && !this.cd.has("delay")) {
-                var flow: h2d.Flow;
-                flow = this.f;
-                var alpha2: Float;
-                alpha2 = flow.alpha;
-                var value: Float;
-                value = (1.0 - this.f.alpha) * 0.1;
+                var flow: h2d.Flow = this.f;
+                var alpha2: Float = flow.alpha;
+                var value: Float = (1.0 - this.f.alpha) * 0.1;
                 flow.alpha = alpha2 + value;
                 this.offY *= Math.pow(0.8, this.tmod);
             } else {
-                var flow: h2d.Flow;
-                flow = this.f;
-                var alpha3: Float;
-                alpha3 = flow.alpha;
-                var value2: Float;
-                value2 = (0.0 - this.f.alpha) * 0.1;
+                var flow: h2d.Flow = this.f;
+                var alpha3: Float = flow.alpha;
+                var value2: Float = (0.0 - this.f.alpha) * 0.1;
                 flow.alpha = alpha3 + value2;
                 if (this.f.alpha <= 0.03) {
                     this.root.set_visible(false);

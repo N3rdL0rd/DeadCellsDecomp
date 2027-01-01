@@ -149,8 +149,7 @@ class LevelTransition extends GameCinematic {
                     moonwalkEasterEgg = Std.random(1001) <= 0;
                 }
                 var lastTw: Array<Tween> = ([] : Array<Tween>);
-                var setIsAlwaysUpdated: ((Bool) -> Void);
-                setIsAlwaysUpdated = function(value:Bool):Void { hero2.isAlwaysUpdated = value; };
+                var setIsAlwaysUpdated: ((Bool) -> Void) = function(value:Bool):Void { hero2.isAlwaysUpdated = value; };
                 this.cm.create({
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     pr.Game.ME.curLevel.viewport.stopTracking();

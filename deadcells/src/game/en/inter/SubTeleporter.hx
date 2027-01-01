@@ -288,10 +288,8 @@ class SubTeleporter extends en.Interactive {
         if (h.life > 0 && !h.destroyed) {
             h.say(text, null, null, null);
             if (h.lastSay != null) {
-                var hCd: tool.Cooldown;
-                hCd = h.cd;
-                var hCd2: tool.Cooldown;
-                hCd2 = h.cd;
+                var hCd: tool.Cooldown = h.cd;
+                var hCd2: tool.Cooldown = h.cd;
                 var frames: Float = h.cd.getF("keepSaying");
                 hCd.setF("keepSaying", frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();

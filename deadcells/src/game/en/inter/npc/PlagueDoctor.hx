@@ -35,10 +35,8 @@ class PlagueDoctor extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();

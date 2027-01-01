@@ -126,12 +126,9 @@ class BankEntrance extends en.Interactive {
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
                 if (by.lastSay != null) {
-                    var byCd: tool.Cooldown;
-                    byCd = by.cd;
-                    var byCd2: tool.Cooldown;
-                    byCd2 = by.cd;
-                    var frames: Float;
-                    frames = by.cd.getF("keepSaying");
+                    var byCd: tool.Cooldown = by.cd;
+                    var byCd2: tool.Cooldown = by.cd;
+                    var frames: Float = by.cd.getF("keepSaying");
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
@@ -153,19 +150,13 @@ class BankEntrance extends en.Interactive {
                     if (n >= levelAll.length) {
                         break;
                     }
-                    var idx: Int;
-                    idx = n;
+                    var idx: Int = n;
                     n++;
-                    var lvl: Data.Level;
-                    lvl = levelAll[idx];
-                    var lvlWorldDepth: Int;
-                    lvlWorldDepth = lvl.worldDepth;
-                    var levelById: haxe.ds.StringMap<Dynamic>;
-                    levelById = Data.level.byId;
-                    var get4: Dynamic;
-                    get4 = levelById.get(this._level.map.id);
-                    var level: Data.Level;
-                    level = get4;
+                    var lvl: Data.Level = levelAll[idx];
+                    var lvlWorldDepth: Int = lvl.worldDepth;
+                    var levelById: haxe.ds.StringMap<Dynamic> = Data.level.byId;
+                    var get4: Dynamic = levelById.get(this._level.map.id);
+                    var level: Data.Level = get4;
                     if (lvlWorldDepth == level.worldDepth + 1 && lvl.group == Data.Level_group.MainLevels) {
                         var user: User;
                         if (this._level == null) {
@@ -232,8 +223,7 @@ class BankEntrance extends en.Interactive {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        var flag: Bool = (this.cd.has("openShining") || this.isOpen) && !this.cd.hasSetS("openShineFx", 0.06, false);
-        if (flag) {
+        if ((this.cd.has("openShining") || this.isOpen) && !this.cd.hasSetS("openShineFx", 0.06, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 5014903);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 16757319);
         }
@@ -245,8 +235,7 @@ class BankEntrance extends en.Interactive {
                 var godRays: HSpriteBE;
                 godRays = this.godRays;
                 godRays.a *= 0.99;
-                var godRaysA: Float;
-                godRaysA = this.godRays.a;
+                var godRaysA: Float = this.godRays.a;
                 if (godRaysA <= 0.02) {
                     this.godRays.a = 0.0;
                 }
@@ -300,10 +289,10 @@ class BankEntrance extends en.Interactive {
         var flag3: Bool;
         if (flag2) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var hasColl: Bool;
             var rtFlag0:Bool = false;
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
+            var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = gameHero2.cx;
@@ -363,7 +352,7 @@ class BankEntrance extends en.Interactive {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag5 = true; } else { flag5 = false; }
+                            flag5 = fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0;
                         }
                     } else {
                         flag5 = true;
@@ -409,7 +398,8 @@ class BankEntrance extends en.Interactive {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
+                                flag8 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag8 = true;
@@ -487,7 +477,8 @@ class BankEntrance extends en.Interactive {
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -541,7 +532,8 @@ class BankEntrance extends en.Interactive {
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -647,18 +639,11 @@ class BankEntrance extends en.Interactive {
         var flag19: Bool;
         if (distSq <= 100.0) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var hasColl2: Bool;
             var rtFlag1:Bool = false;
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
-            if (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle)) {
-                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int = gameHero4.cx;
-                var cy3: Int = gameHero4.cy;
-                hasColl2 = levelMap14.hasColl(cx3, cy3);
-            } else {
-                hasColl2 = false;
-            }
+            var hasColl2: Bool = (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle))
+                && (this._level == null ? null : this._level.map).hasColl(gameHero4.cx, gameHero4.cy);
             if (hasColl2) {
                 flag19 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
             } else {
@@ -710,7 +695,7 @@ class BankEntrance extends en.Interactive {
                             flag22 = false;
                         } else {
                             var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
-                            if (fastSpot5 != null && (rtLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit6 != 0) { flag22 = true; } else { flag22 = false; }
+                            flag22 = fastSpot5 != null && (rtLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit6 != 0;
                         }
                     } else {
                         flag22 = true;
@@ -756,7 +741,8 @@ class BankEntrance extends en.Interactive {
                                 flag26 = false;
                             } else {
                                 var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
-                                if (fastSpot6 != null && (rtLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit7 != 0) { flag26 = true; } else { flag26 = false; }
+                                flag26 = fastSpot6 != null
+                                    && (rtLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit7 != 0;
                             }
                         } else {
                             flag26 = true;
@@ -834,7 +820,8 @@ class BankEntrance extends en.Interactive {
                                     } else {
                                         var fastSpots4: Array<SpotFlags>;
                                         var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
-                                        if (fastSpot7 != null && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0) { flag20 = true; } else { flag20 = false; }
+                                        flag20 = fastSpot7 != null
+                                            && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0;
                                     }
                                 } else {
                                     flag20 = true;
@@ -888,7 +875,8 @@ class BankEntrance extends en.Interactive {
                                     } else {
                                         var fastSpots5: Array<SpotFlags>;
                                         var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
-                                        if (fastSpot8 != null && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0) { flag31 = true; } else { flag31 = false; }
+                                        flag31 = fastSpot8 != null
+                                            && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0;
                                     }
                                 } else {
                                     flag31 = true;
@@ -944,8 +932,7 @@ class BankEntrance extends en.Interactive {
                         var flag33: Bool = true;
                         if (flag32) {
                             for (i7 in n68...(n70 + 1)) {
-                                var flag34: Bool = isPositionEmptyWithoutOneWay2(n83, i7);
-                                if (!flag34) {
+                                if (!isPositionEmptyWithoutOneWay2(n83, i7)) {
                                     flag33 = false;
                                     break;
                                 }
@@ -957,8 +944,7 @@ class BankEntrance extends en.Interactive {
                             }
                         } else {
                             for (i8 in n68...(n70 + 1)) {
-                                var flag35: Bool = isPositionEmptyWithoutOneWay2(i8, n83);
-                                if (!flag35) {
+                                if (!isPositionEmptyWithoutOneWay2(i8, n83)) {
                                     flag33 = false;
                                     break;
                                 }
@@ -994,18 +980,11 @@ class BankEntrance extends en.Interactive {
             var flag36: Bool;
             if (!(100.0 < distSq)) {
                 var gameHero6: en.Hero = this._level.game.hero;
-                var hasColl3: Bool;
                 var rtFlag2:Bool = false;
                 var rtLimit2:Null<Int> = null;
                 var rtOwner2:Entity = this;
-                if (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle)) {
-                    var levelMap27: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx4: Int = gameHero6.cx;
-                    var cy4: Int = gameHero6.cy;
-                    hasColl3 = levelMap27.hasColl(cx4, cy4);
-                } else {
-                    hasColl3 = false;
-                }
+                var hasColl3: Bool = (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle))
+                    && (this._level == null ? null : this._level.map).hasColl(gameHero6.cx, gameHero6.cy);
                 var flag37: Bool;
                 if (hasColl3) {
                     flag37 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
@@ -1058,7 +1037,8 @@ class BankEntrance extends en.Interactive {
                                 flag39 = false;
                             } else {
                                 var fastSpot9: SpotFlags = levelMap30.fastSpots[cellIdx];
-                                if (fastSpot9 != null && (rtLimit10 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << rtLimit10 != 0) { flag39 = true; } else { flag39 = false; }
+                                flag39 = fastSpot9 != null
+                                    && (rtLimit10 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << rtLimit10 != 0;
                             }
                         } else {
                             flag39 = true;
@@ -1104,7 +1084,8 @@ class BankEntrance extends en.Interactive {
                                     flag42 = false;
                                 } else {
                                     var fastSpot10: SpotFlags = levelMap33.fastSpots[cellIdx];
-                                    if (fastSpot10 != null && (rtLimit11 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << rtLimit11 != 0) { flag42 = true; } else { flag42 = false; }
+                                    flag42 = fastSpot10 != null
+                                        && (rtLimit11 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << rtLimit11 != 0;
                                 }
                             } else {
                                 flag42 = true;
@@ -1182,7 +1163,8 @@ class BankEntrance extends en.Interactive {
                                         } else {
                                             var fastSpots6: Array<SpotFlags>;
                                             var fastSpot11: SpotFlags = levelMap36.fastSpots[cellIdx];
-                                            if (fastSpot11 != null && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0) { flag24 = true; } else { flag24 = false; }
+                                            flag24 = fastSpot11 != null
+                                                && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0;
                                         }
                                     } else {
                                         flag24 = true;
@@ -1236,7 +1218,8 @@ class BankEntrance extends en.Interactive {
                                         } else {
                                             var fastSpots7: Array<SpotFlags>;
                                             var fastSpot12: SpotFlags = levelMap39.fastSpots[cellIdx];
-                                            if (fastSpot12 != null && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0) { flag47 = true; } else { flag47 = false; }
+                                            flag47 = fastSpot12 != null
+                                                && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0;
                                         }
                                     } else {
                                         flag47 = true;
@@ -1292,8 +1275,7 @@ class BankEntrance extends en.Interactive {
                             var flag49: Bool = true;
                             if (flag48) {
                                 for (i11 in n110...(n112 + 1)) {
-                                    var flag50: Bool = isPositionEmptyWithoutOneWay3(n125, i11);
-                                    if (!flag50) {
+                                    if (!isPositionEmptyWithoutOneWay3(n125, i11)) {
                                         flag49 = false;
                                         break;
                                     }
@@ -1305,8 +1287,7 @@ class BankEntrance extends en.Interactive {
                                 }
                             } else {
                                 for (i12 in n110...(n112 + 1)) {
-                                    var flag51: Bool = isPositionEmptyWithoutOneWay3(i12, n125);
-                                    if (!flag51) {
+                                    if (!isPositionEmptyWithoutOneWay3(i12, n125)) {
                                         flag49 = false;
                                         break;
                                     }

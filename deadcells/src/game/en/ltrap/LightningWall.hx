@@ -54,18 +54,14 @@ class LightningWall extends en.LevelTrap {
                 this.rot = 1;
             } else {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var aboveCy: Int;
-                aboveCy = this.cy - 1;
+                var cx2: Int = this.cx;
+                var aboveCy: Int = this.cy - 1;
                 if (levelMap2.hasColl(cx2, aboveCy)) {
                     this.rot = 2;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                    var rightCx: Int;
-                    rightCx = this.cx + 1;
-                    var cy3: Int;
-                    cy3 = this.cy;
+                    var rightCx: Int = this.cx + 1;
+                    var cy3: Int = this.cy;
                     if (levelMap3.hasColl(rightCx, cy3)) {
                         this.rot = 3;
                     }
@@ -173,8 +169,7 @@ class LightningWall extends en.LevelTrap {
         var bottom: Int = (this.rot != 2 ? this.cy : this.cy + this.len - 1);
         var nextRight: Int = right + 1;
         for (x in left...nextRight) {
-            var nextBottom: Int;
-            nextBottom = bottom + 1;
+            var nextBottom: Int = bottom + 1;
             for (y in top...nextBottom) {
                 cb(x, y);
             }
@@ -262,12 +257,8 @@ class LightningWall extends en.LevelTrap {
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var flag: Bool;
-            if (((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1))) {
-                flag = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
-            } else {
-                flag = false;
-            }
+            var flag: Bool = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1))
+                && !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             var result: Bool;
             if (flag) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -278,7 +269,7 @@ class LightningWall extends en.LevelTrap {
                 } else {
                     var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                     var spotK: Int = 28;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { notResult = true; } else { notResult = false; }
+                    notResult = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 result = !notResult;
             } else {
@@ -489,18 +480,13 @@ class LightningWall extends en.LevelTrap {
             var spr2: HSprite = this.spr;
             var iPoint: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = spr2.frameData;
+                var frameData2: FrameData = spr2.frameData;
                 spr2.rawTile.setPosition(frameData2.x, frameData2.y);
                 spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 var pivotA: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivotA.isUndefined && !pivotA.usingFactor) {
@@ -514,10 +500,8 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = spr2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = spr2.rawTile.height;
+                var rawTileWidth: Float = spr2.rawTile.width;
+                var rawTileHeight: Float = spr2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var pivotC: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivotC.isUndefined && !pivotC.usingFactor) {
@@ -541,18 +525,13 @@ class LightningWall extends en.LevelTrap {
             var spr3: HSprite = this.spr;
             var iPoint2: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = spr3.frameData;
+                var frameData3: FrameData = spr3.frameData;
                 spr3.rawTile.setPosition(frameData3.x, frameData3.y);
                 spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 var pivotE: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivotE.isUndefined && !pivotE.usingFactor) {
@@ -566,10 +545,8 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = spr3.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = spr3.rawTile.height;
+                var rawTileWidth2: Float = spr3.rawTile.width;
+                var rawTileHeight2: Float = spr3.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var pivotG: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivotG.isUndefined && !pivotG.usingFactor) {
@@ -597,18 +574,13 @@ class LightningWall extends en.LevelTrap {
             var spr4: HSprite = this.spr;
             var iPoint3: h2d.col.IPoint;
             if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = spr4.frameData;
+                var frameData4: FrameData = spr4.frameData;
                 spr4.rawTile.setPosition(frameData4.x, frameData4.y);
                 spr4.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
                 iPoint3 = new h2d.col.IPoint();
                 var pivotI: libs.heaps.slib.SpritePivot = spr4.pivot;
                 if (!pivotI.isUndefined && !pivotI.usingFactor) {
@@ -622,10 +594,8 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = spr4.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = spr4.rawTile.height;
+                var rawTileWidth3: Float = spr4.rawTile.width;
+                var rawTileHeight3: Float = spr4.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
                 var pivotK: libs.heaps.slib.SpritePivot = spr4.pivot;
                 if (!pivotK.isUndefined && !pivotK.usingFactor) {
@@ -647,18 +617,13 @@ class LightningWall extends en.LevelTrap {
             var spr5: HSprite = this.spr;
             var iPoint4: h2d.col.IPoint;
             if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
-                var frameData5: FrameData;
-                frameData5 = spr5.frameData;
+                var frameData5: FrameData = spr5.frameData;
                 spr5.rawTile.setPosition(frameData5.x, frameData5.y);
                 spr5.rawTile.setSize(frameData5.wid, frameData5.hei);
-                var realX5: Float;
-                realX5 = frameData5.realX;
-                var realY5: Float;
-                realY5 = frameData5.realY;
-                var realWid5: Float;
-                realWid5 = frameData5.realWid;
-                var realHei5: Float;
-                realHei5 = frameData5.realHei;
+                var realX5: Float = frameData5.realX;
+                var realY5: Float = frameData5.realY;
+                var realWid5: Float = frameData5.realWid;
+                var realHei5: Float = frameData5.realHei;
                 iPoint4 = new h2d.col.IPoint();
                 var pivotM: libs.heaps.slib.SpritePivot = spr5.pivot;
                 if (!pivotM.isUndefined && !pivotM.usingFactor) {
@@ -672,10 +637,8 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
-                var rawTileWidth4: Float;
-                rawTileWidth4 = spr5.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = spr5.rawTile.height;
+                var rawTileWidth4: Float = spr5.rawTile.width;
+                var rawTileHeight4: Float = spr5.rawTile.height;
                 iPoint4 = new h2d.col.IPoint();
                 var pivotO: libs.heaps.slib.SpritePivot = spr5.pivot;
                 if (!pivotO.isUndefined && !pivotO.usingFactor) {

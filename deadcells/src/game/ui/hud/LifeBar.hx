@@ -155,18 +155,14 @@ class LifeBar extends h2d.Object {
             this.curState.life = 100.0;
             this.updateContent();
             if (!this.isInit) {
-                var oldStateLife2: Float;
-                oldStateLife2 = this.oldState.life;
+                var oldStateLife2: Float = this.oldState.life;
                 if (oldLife < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
-                    var oldStateLife3: Float;
-                    oldStateLife3 = this.oldState.life;
+                    var oldStateLife3: Float = this.oldState.life;
                     this.onHeal(oldLife, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
-                var oldStateLife4: Float;
-                oldStateLife4 = this.oldState.life;
+                var oldStateLife4: Float = this.oldState.life;
                 if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < oldLife) {
-                    var oldStateLife5: Float;
-                    oldStateLife5 = this.oldState.life;
+                    var oldStateLife5: Float = this.oldState.life;
                     this.onDamage(oldLife, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
@@ -205,8 +201,7 @@ class LifeBar extends h2d.Object {
                     beLeft.lib.addChild(beLeft);
                 }
                 if (beLeft.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = beLeft.pivot;
+                    var pivot2: SpritePivot = beLeft.pivot;
                     pivot2.centerFactorX = beLeft.lib.defaultCenterX;
                     pivot2.centerFactorY = beLeft.lib.defaultCenterY;
                     pivot2.usingFactor = true;
@@ -262,8 +257,7 @@ class LifeBar extends h2d.Object {
                     beRight.lib.addChild(beRight);
                 }
                 if (beRight.pivot.isUndefined) {
-                    var pivot3: SpritePivot;
-                    pivot3 = beRight.pivot;
+                    var pivot3: SpritePivot = beRight.pivot;
                     pivot3.centerFactorX = beRight.lib.defaultCenterX;
                     pivot3.centerFactorY = beRight.lib.defaultCenterY;
                     pivot3.usingFactor = true;
@@ -319,8 +313,7 @@ class LifeBar extends h2d.Object {
                     beFull.lib.addChild(beFull);
                 }
                 if (beFull.pivot.isUndefined) {
-                    var pivot4: SpritePivot;
-                    pivot4 = beFull.pivot;
+                    var pivot4: SpritePivot = beFull.pivot;
                     pivot4.centerFactorX = beFull.lib.defaultCenterX;
                     pivot4.centerFactorY = beFull.lib.defaultCenterY;
                     pivot4.usingFactor = true;
@@ -435,18 +428,14 @@ class LifeBar extends h2d.Object {
             this.curState.life = life2;
             this.updateContent();
             if (!this.isInit) {
-                var oldStateLife2: Float;
-                oldStateLife2 = this.oldState.life;
+                var oldStateLife2: Float = this.oldState.life;
                 if (oldLife < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
-                    var oldStateLife3: Float;
-                    oldStateLife3 = this.oldState.life;
+                    var oldStateLife3: Float = this.oldState.life;
                     this.onHeal(oldLife, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
-                var oldStateLife4: Float;
-                oldStateLife4 = this.oldState.life;
+                var oldStateLife4: Float = this.oldState.life;
                 if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < oldLife) {
-                    var oldStateLife5: Float;
-                    oldStateLife5 = this.oldState.life;
+                    var oldStateLife5: Float = this.oldState.life;
                     this.onDamage(oldLife, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
@@ -463,15 +452,13 @@ class LifeBar extends h2d.Object {
             this.updateContent();
             var flag: Bool;
             if (!this.isInit) {
-                var oldStateBonusLife2: Float;
-                oldStateBonusLife2 = this.oldState.bonusLife;
+                var oldStateBonusLife2: Float = this.oldState.bonusLife;
                 flag = (this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2 < oldBonusLife;
             } else {
                 flag = false;
             }
             if (flag) {
-                var oldStateBonusLife3: Float;
-                oldStateBonusLife3 = this.oldState.bonusLife;
+                var oldStateBonusLife3: Float = this.oldState.bonusLife;
                 this.onDamageBonus(oldBonusLife, (this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3);
             }
         }
@@ -843,12 +830,9 @@ class LifeBar extends h2d.Object {
             this.label.set_text(Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) + "");
             var oldStateBonusLife5: Float = this.oldState.bonusLife;
             if ((this.curState.bonusLife - oldStateBonusLife5) * this.stateFade + oldStateBonusLife5 > 0.0) {
-                var label2: Text;
-                label2 = this.label;
-                var oldStateBonusLife6: Float;
-                oldStateBonusLife6 = this.oldState.bonusLife;
-                var value7: Float;
-                value7 = (this.curState.bonusLife - oldStateBonusLife6) * this.stateFade + oldStateBonusLife6;
+                var label2: Text = this.label;
+                var oldStateBonusLife6: Float = this.oldState.bonusLife;
+                var value7: Float = (this.curState.bonusLife - oldStateBonusLife6) * this.stateFade + oldStateBonusLife6;
                 label2.set_text(label2.text + (" (+" + Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) + ")"));
             }
             var label3: Text = this.label;
@@ -856,14 +840,10 @@ class LifeBar extends h2d.Object {
             var value8: Float = (this.curState.maxLife - oldStateMaxLife4) * this.stateFade + oldStateMaxLife4;
             label3.set_text(label3.text + (" / " + Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0)))));
             if (Main.ME.options.showLifeAsPct) {
-                var label4: Text;
-                label4 = this.label;
-                var oldStateLife7: Float;
-                oldStateLife7 = this.oldState.life;
-                var oldStateMaxLife5: Float;
-                oldStateMaxLife5 = this.oldState.maxLife;
-                var value9: Float;
-                value9 = ((this.curState.life - oldStateLife7) * this.stateFade + oldStateLife7) / ((this.curState.maxLife - oldStateMaxLife5) * this.stateFade + oldStateMaxLife5) * 100.0;
+                var label4: Text = this.label;
+                var oldStateLife7: Float = this.oldState.life;
+                var oldStateMaxLife5: Float = this.oldState.maxLife;
+                var value9: Float = ((this.curState.life - oldStateLife7) * this.stateFade + oldStateLife7) / ((this.curState.maxLife - oldStateMaxLife5) * this.stateFade + oldStateMaxLife5) * 100.0;
                 label4.set_text(label4.text + (" (" + Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) + "%)"));
             }
             var label5: Text = this.label;
@@ -912,10 +892,10 @@ class LifeBar extends h2d.Object {
     }
 
     public function postUpdate(): Void {
-        var flag: Bool;
         if (this.lowLife) {
             var cd2: Cooldown = HUD.ME.cd;
             var value: Float = 0.5 * HUD.ME.cd.baseFps;
+            var flag: Bool;
             if (cd2.has("lowLifeWarning")) {
                 flag = true;
             } else {

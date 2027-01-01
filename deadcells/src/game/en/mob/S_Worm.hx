@@ -189,11 +189,11 @@ class S_Worm extends en.Mob {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        var inRange: Bool;
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in this._level.getEntities(en.mob.S_Worm)) {
+            var inRange: Bool;
             if (e != this) {
                 if (e == null) {
                     dist = 99999.0;
@@ -262,8 +262,7 @@ class S_Worm extends en.Mob {
             var scaleX: Float = this.dir * (1.0 - 0.45 * Math.sin(3.14 * this.volte));
             spr2.scaleX = scaleX;
             if (this.volte < 0.5) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 spr3.scaleX *= -1.0;
             }
             if (this.volte >= 1.0) {
@@ -275,10 +274,8 @@ class S_Worm extends en.Mob {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -399,8 +396,7 @@ class S_Worm extends en.Mob {
                 if (flag5 && !super.moveBlocked()) {
                     var pfCells: Array<Int> = ([] : Array<Int>);
                     var pf2: Platform = this.aTarget.get_pf();
-                    var x: { function hasNext(): Bool; function next(): Int; };
-                    x = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
+                    var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
                     while (x.hasNext()) {
                         var x: Int = x.next();
                         pfCells.push(x);

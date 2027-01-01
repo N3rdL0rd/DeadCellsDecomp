@@ -224,8 +224,6 @@ class Critter {
     }
 
     public function inactiveFixedUpdate(): Void {
-        var flag: Bool;
-        var flag2: Bool;
         if (this.reactivateCurF < this.reactivateMaxF) {
             this.reactivateCurF += 1.0;
             return;
@@ -233,6 +231,7 @@ class Critter {
         var levelViewport: Viewport = this.level.viewport;
         var marginA: Int = (cast 100);
         var dx: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        var flag: Bool;
         if ((dx < 0.0 ? -dx : dx) <= ((levelViewport.wid >> 1) + marginA : Float)) {
             var dy: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
             flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + marginA : Float);
@@ -242,6 +241,7 @@ class Critter {
         if (!flag) {
             this.wasOffScreen = true;
         }
+        var flag2: Bool;
         if (this.wasOffScreen) {
             var levelViewport2: Viewport = this.level.viewport;
             var marginB: Int = (cast 100);

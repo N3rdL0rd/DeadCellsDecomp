@@ -130,10 +130,8 @@ class Billboard extends en.inter.Exit {
             var levelMap: LevelMap = (by._level == null ? null : by._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
-                var byCx: Int;
-                byCx = by.cx;
-                var belowByCy: Int;
-                belowByCy = by.cy + 1;
+                var byCx: Int = by.cx;
+                var belowByCy: Int = by.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;

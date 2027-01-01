@@ -113,37 +113,30 @@ class BeholderTtcl extends en.Mob {
                     this.radius = 0.0;
                     this.hei = this.radius;
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos: Data.Mob_skill;
-                    oldSkillInfos = super.getOldSkillInfos("sweep");
-                    var n: Int;
-                    n = 0;
-                    var beholderTtcls: Array<en.mob.boss.BeholderTtcl>;
-                    beholderTtcls = cast this._level.getEntities(en.mob.boss.BeholderTtcl);
+                    var oldSkillInfos: Data.Mob_skill = super.getOldSkillInfos("sweep");
+                    var n: Int = 0;
+                    var beholderTtcls: Array<en.mob.boss.BeholderTtcl> = cast this._level.getEntities(en.mob.boss.BeholderTtcl);
                     while (true) {
                         if (n >= beholderTtcls.length) {
                             break;
                         }
-                        var beholderTtcl: en.mob.boss.BeholderTtcl;
-                        beholderTtcl = beholderTtcls[n];
+                        var beholderTtcl: en.mob.boss.BeholderTtcl = beholderTtcls[n];
                         n++;
                         beholderTtcl.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
             case "levelUp":
                 if (this.iceClones != null) {
-                    var n2: Int;
-                    n2 = 0;
+                    var n2: Int = 0;
                     var iceClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
                     iceClones = cast this.iceClones;
                     while (true) {
                         if (n2 >= iceClones.length) {
                             break;
                         }
-                        var iceClone: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-                        iceClone = iceClones[n2];
+                        var iceClone: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = iceClones[n2];
                         n2++;
-                        var e2: HSprite;
-                        e2 = iceClone.e;
+                        var e2: HSprite = iceClone.e;
                         if (e2 != null && e2.parent != null) {
                             e2.parent.removeChild(e2);
                         }
@@ -188,8 +181,7 @@ class BeholderTtcl extends en.Mob {
                     this.strokeAtk.startCooldown(null);
                     var strokeAtk: tool.skill.OldMobSkill;
                     strokeAtk = this.strokeAtk;
-                    var rand: Float;
-                    rand = 1.0 + Math.random();
+                    var rand: Float = 1.0 + Math.random();
                     var value2: Float;
                     switch (this.bLevel) {
                         case 1:
@@ -250,8 +242,7 @@ class BeholderTtcl extends en.Mob {
                 case TBool:
                     life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var life4: Array<Float>;
-                    life4 = life;
+                    var life4: Array<Float> = life;
                     if (life4.length == 1) {
                         if (flag || Cdb.NO_RANDOM) {
                             life3 = life4[0];
@@ -263,8 +254,7 @@ class BeholderTtcl extends en.Mob {
                             } else {
                                 value = 0.9 + rand.rand() * 0.20000000000000007;
                             }
-                            var value2: Float;
-                            value2 = first * value;
+                            var value2: Float = first * value;
                             life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
                         }
                     } else {
@@ -272,13 +262,11 @@ class BeholderTtcl extends en.Mob {
                             life3 = (life4[0] + life4[1]) * 0.5;
                         } else {
                             if (rand == null) {
-                                var life5: Float;
-                                life5 = life4[0];
+                                var life5: Float = life4[0];
                                 var life6: Float = life4[1];
                                 life3 = life5 + Math.random() * (life6 - life5);
                             } else {
-                                var life7: Float;
-                                life7 = life4[0];
+                                var life7: Float = life4[0];
                                 life3 = life7 + rand.rand() * (life4[1] - life7);
                             }
                         }
@@ -378,8 +366,7 @@ class BeholderTtcl extends en.Mob {
         super.initGfx();
         if (this.iceClones != null) {
             for (iceClone in this.iceClones) {
-                var e2: HSprite;
-                e2 = iceClone.e;
+                var e2: HSprite = iceClone.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
@@ -604,8 +591,7 @@ class BeholderTtcl extends en.Mob {
                 if (super.get_pf() != null && (this.destX == null || this.cx == this.destX)) {
                     var left: Int;
                     left = super.get_pf().left;
-                    var pf: Platform;
-                    pf = super.get_pf();
+                    var pf: Platform = super.get_pf();
                     this.destX = left + Std.random(pf.left + pf.wid - 1 - left + 1);
                 } else {
                     this.move.goto(cast(this.destX, Int), this.cy);
@@ -699,8 +685,7 @@ class BeholderTtcl extends en.Mob {
                     this.hei = this.radius;
 
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos: Data.Mob_skill;
-                    oldSkillInfos = super.getOldSkillInfos("sweep");
+                    var oldSkillInfos: Data.Mob_skill = super.getOldSkillInfos("sweep");
                     for (entitiesByCla in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
@@ -709,8 +694,7 @@ class BeholderTtcl extends en.Mob {
             }
             var sweepEndX: Int;
             if (this.sweepBeginX == super.get_pf().left + 1) {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 sweepEndX = pf.left + pf.wid - 1 - 1;
             } else {
                 sweepEndX = super.get_pf().left + 1;
@@ -765,8 +749,7 @@ class BeholderTtcl extends en.Mob {
                     this.hei = this.radius;
 
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos2: Data.Mob_skill;
-                    oldSkillInfos2 = super.getOldSkillInfos("sweep");
+                    var oldSkillInfos2: Data.Mob_skill = super.getOldSkillInfos("sweep");
                     for (entitiesByCla2 in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla2.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
@@ -794,8 +777,7 @@ class BeholderTtcl extends en.Mob {
             if (this._team == null) {
                 reset = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 reset = team.opponentsIterator.reset(team);
             }
             while (reset.hasNext()) {
@@ -805,10 +787,8 @@ class BeholderTtcl extends en.Mob {
                 if (next == null) {
                     distSq = 99999.0;
                 } else {
-                    var dx: Float;
-                    dx = this.cx + this.xr - (next.cx + next.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
+                    var dx: Float = this.cx + this.xr - (next.cx + next.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 if (distSq <= 9.0) {
@@ -842,8 +822,7 @@ class BeholderTtcl extends en.Mob {
                     if (sweepArea.relativeTo == null) {
                         value = sweepArea.x;
                     } else {
-                        var relativeTo2: Entity;
-                        relativeTo2 = sweepArea.relativeTo;
+                        var relativeTo2: Entity = sweepArea.relativeTo;
                         value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag2: Bool;
@@ -852,8 +831,7 @@ class BeholderTtcl extends en.Mob {
                         if (sweepArea.relativeTo == null) {
                             value2 = sweepArea.x;
                         } else {
-                            var relativeTo3: Entity;
-                            relativeTo3 = sweepArea.relativeTo;
+                            var relativeTo3: Entity = sweepArea.relativeTo;
                             value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
                         flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -867,12 +845,10 @@ class BeholderTtcl extends en.Mob {
                             value3 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo4: Entity;
-                                relativeTo4 = sweepArea.relativeTo;
+                                var relativeTo4: Entity = sweepArea.relativeTo;
                                 value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo5: Entity;
-                                relativeTo5 = sweepArea.relativeTo;
+                                var relativeTo5: Entity = sweepArea.relativeTo;
                                 value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -886,12 +862,10 @@ class BeholderTtcl extends en.Mob {
                             value4 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo6: Entity;
-                                relativeTo6 = sweepArea.relativeTo;
+                                var relativeTo6: Entity = sweepArea.relativeTo;
                                 value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo7: Entity;
-                                relativeTo7 = sweepArea.relativeTo;
+                                var relativeTo7: Entity = sweepArea.relativeTo;
                                 value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -904,8 +878,7 @@ class BeholderTtcl extends en.Mob {
                     if (sweepArea.relativeTo == null) {
                         value5 = sweepArea.x;
                     } else {
-                        var relativeTo8: Entity;
-                        relativeTo8 = sweepArea.relativeTo;
+                        var relativeTo8: Entity = sweepArea.relativeTo;
                         value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag4: Bool;
@@ -914,8 +887,7 @@ class BeholderTtcl extends en.Mob {
                         if (sweepArea.relativeTo == null) {
                             value6 = sweepArea.x;
                         } else {
-                            var relativeTo9: Entity;
-                            relativeTo9 = sweepArea.relativeTo;
+                            var relativeTo9: Entity = sweepArea.relativeTo;
                             value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
                         flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx * 0.5;
@@ -929,12 +901,10 @@ class BeholderTtcl extends en.Mob {
                             value7 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo10: Entity;
-                                relativeTo10 = sweepArea.relativeTo;
+                                var relativeTo10: Entity = sweepArea.relativeTo;
                                 value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo11: Entity;
-                                relativeTo11 = sweepArea.relativeTo;
+                                var relativeTo11: Entity = sweepArea.relativeTo;
                                 value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -948,12 +918,10 @@ class BeholderTtcl extends en.Mob {
                             value8 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo12: Entity;
-                                relativeTo12 = sweepArea.relativeTo;
+                                var relativeTo12: Entity = sweepArea.relativeTo;
                                 value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo13: Entity;
-                                relativeTo13 = sweepArea.relativeTo;
+                                var relativeTo13: Entity = sweepArea.relativeTo;
                                 value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -968,8 +936,7 @@ class BeholderTtcl extends en.Mob {
                     if (sweepArea.relativeTo == null) {
                         value9 = sweepArea.x;
                     } else {
-                        var relativeTo14: Entity;
-                        relativeTo14 = sweepArea.relativeTo;
+                        var relativeTo14: Entity = sweepArea.relativeTo;
                         value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var value10: Float;
@@ -977,27 +944,22 @@ class BeholderTtcl extends en.Mob {
                         value10 = sweepArea.y;
                     } else {
                         if (sweepArea.relativeTo.affects[0].length > 0) {
-                            var relativeTo15: Entity;
-                            relativeTo15 = sweepArea.relativeTo;
+                            var relativeTo15: Entity = sweepArea.relativeTo;
                             value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                         } else {
-                            var relativeTo16: Entity;
-                            relativeTo16 = sweepArea.relativeTo;
+                            var relativeTo16: Entity = sweepArea.relativeTo;
                             value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea.y;
                         }
                     }
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
                     if (sweepArea.relativeTo == null) {
                         value13 = sweepArea.x;
                     } else {
-                        var relativeTo17: Entity;
-                        relativeTo17 = sweepArea.relativeTo;
+                        var relativeTo17: Entity = sweepArea.relativeTo;
                         value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
                     var flag6: Bool;
@@ -1006,8 +968,7 @@ class BeholderTtcl extends en.Mob {
                         if (sweepArea.relativeTo == null) {
                             value14 = sweepArea.x;
                         } else {
-                            var relativeTo18: Entity;
-                            relativeTo18 = sweepArea.relativeTo;
+                            var relativeTo18: Entity = sweepArea.relativeTo;
                             value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
                         flag6 = (e.cx + e.xr) * 24.0 < value14 + sweepArea.widPx * 0.5 + e.radius * 0.75;
@@ -1021,12 +982,10 @@ class BeholderTtcl extends en.Mob {
                             value15 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo19: Entity;
-                                relativeTo19 = sweepArea.relativeTo;
+                                var relativeTo19: Entity = sweepArea.relativeTo;
                                 value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo20: Entity;
-                                relativeTo20 = sweepArea.relativeTo;
+                                var relativeTo20: Entity = sweepArea.relativeTo;
                                 value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -1040,12 +999,10 @@ class BeholderTtcl extends en.Mob {
                             value16 = sweepArea.y;
                         } else {
                             if (sweepArea.relativeTo.affects[0].length > 0) {
-                                var relativeTo21: Entity;
-                                relativeTo21 = sweepArea.relativeTo;
+                                var relativeTo21: Entity = sweepArea.relativeTo;
                                 value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
-                                var relativeTo22: Entity;
-                                relativeTo22 = sweepArea.relativeTo;
+                                var relativeTo22: Entity = sweepArea.relativeTo;
                                 value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sweepArea.y;
                             }
                         }
@@ -1069,8 +1026,7 @@ class BeholderTtcl extends en.Mob {
             e.bump(rand, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("endSweeping", 0.2 * this.cd.baseFps, false);
             }
         }

@@ -144,8 +144,7 @@ class LeaderboardPanel extends Process {
             for (i in 0...this.data.scores.length) {
                 if (!rankSpacerAdded) {
                     if (this.data.scores[i].pos != lastRank + 1) {
-                        var line: h2d.Flow;
-                        line = this.addLine(this.entryWid, alt);
+                        var line: h2d.Flow = this.addLine(this.entryWid, alt);
                         Assets.makeText(Lang.t._("..."), null, true, line);
                         rankSpacerAdded = true;
                         alt = !alt;
@@ -333,14 +332,10 @@ class LeaderboardPanel extends Process {
             var isDown: Bool = controller2.isDown(26);
             var flag: Bool;
             if (!isDown) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks: Array<Int>;
-                cameraSticks = controller3.getCameraSticks(true);
-                var rightDeadZone2: Null<Float>;
-                rightDeadZone2 = controller3.rightDeadZone;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
+                var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
                 var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag = axisValue > 0.0;
             } else {
@@ -357,14 +352,10 @@ class LeaderboardPanel extends Process {
             var isDown2: Bool = controller9.isDown(27);
             var flag2: Bool;
             if (!isDown2) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller4.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller4.rightDeadZone;
+                var controller4: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
+                var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
                 var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag2 = axisValue2 < 0.0;
             } else {
@@ -382,8 +373,7 @@ class LeaderboardPanel extends Process {
             var isDown3: Bool = controller10.isDown(27);
             var flag3: Bool;
             if (!isDown3) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
+                var controller5: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction20113: Int = 26;
                 var isDown4: Bool = controller5.isDown(26);
                 flag3 = !isDown4;
@@ -392,29 +382,23 @@ class LeaderboardPanel extends Process {
             }
             var flag4: Bool;
             if (flag3) {
-                var controller11: tool.Controller.ControllerAccess;
-                controller11 = this.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks3: Array<Int>;
-                cameraSticks3 = controller11.getCameraSticks(true);
-                var rightDeadZone4: Null<Float>;
-                rightDeadZone4 = controller11.rightDeadZone;
+                var controller11: tool.Controller.ControllerAccess = this.controller;
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks3: Array<Int> = controller11.getCameraSticks(true);
+                var rightDeadZone4: Null<Float> = controller11.rightDeadZone;
                 var axisValue3: Float = controller11.axisValue(31, 29, cameraSticks3, rightDeadZone4, scale);
                 flag4 = axisValue3 == 0.0;
             } else {
                 flag4 = false;
             }
             if (flag4) {
-                var cd6: Cooldown;
-                cd6 = this.cd;
+                var cd6: Cooldown = this.cd;
                 for (item in cd6.cdList) {
                     if (item.k == 218103808) {
                         cd6.cdList.remove(item);
                         item.frames = 0.0;
                         item.cb = null;
-                        var k2: Int;
-                        k2 = item.k;
+                        var k2: Int = item.k;
                         cd6.fastCheck.remove(item.k);
                         break;
                     }

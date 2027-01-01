@@ -70,8 +70,7 @@ class DookuInteractionsManager extends Entity {
         this.interactionList = ([] : Array<en.dookuInteractions.DookuInteraction>);
         this.ignoreCdInteractionList = ([] : Array<en.dookuInteractions.DookuInteraction>);
         for (interaction in this.allInteractions) {
-            var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataDookuInteraction = Data.dookuInteraction;
+            var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic> = Data.dookuInteraction;
             if ((cast dataDookuInteraction.byId.get(interaction.type) : Data.DookuInteraction).ignoreGlobalCd) {
                 this.ignoreCdInteractionList.push(interaction);
             } else {
@@ -90,7 +89,6 @@ class DookuInteractionsManager extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
         for (interaction in this.ignoreCdInteractionList) {
             var canTrigger: Bool = interaction.canTrigger();
             var chance: Float = Data.dookuInteraction.byId.get(interaction.type).chance;
@@ -111,6 +109,7 @@ class DookuInteractionsManager extends Entity {
         var canTriggerAnInteraction: Bool = false;
         var chosenInteraction: en.dookuInteractions.DookuInteraction = null;
         while (true) {
+            var flag: Bool;
             if (this.interactionDh != null) {
                 var interactionDh: tool.DecisionHelper<Dynamic> = this.interactionDh;
                 var n: Int = 0;

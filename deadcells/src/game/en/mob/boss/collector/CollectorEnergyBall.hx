@@ -65,8 +65,7 @@ class CollectorEnergyBall extends Entity {
         super.onTouch(e);
         if (e._targetable && super.isOpponent(e)) {
             if (e.affects[3].length <= 0) {
-                var ad: tool.atk.AttackData;
-                ad = tool.atk.AttackUtils.createFromCollector(this.coll, this.inf.power, null);
+                var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this.coll, this.inf.power, null);
                 ad.addTag(14);
                 tool.atk.AttackUtils.hit(ad, e);
                 this.kill();

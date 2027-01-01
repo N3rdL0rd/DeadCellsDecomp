@@ -93,8 +93,7 @@ class Tumulus extends level.LevelStruct {
             var prevCombatRooms: Int = cast(combatRooms, Int) - 1;
             while (i < prevCombatRooms) {
                 i++;
-                var addGenData3: RoomNode;
-                addGenData3 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
+                var addGenData3: RoomNode = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
                 addGenData3.set_parent(sub);
                 sub = addGenData3;
             }
@@ -119,8 +118,7 @@ class Tumulus extends level.LevelStruct {
                     prevCombatRooms = cast(combatRooms, Int) - 1;
                     while (i < prevCombatRooms) {
                         i++;
-                        var addGenData5: RoomNode;
-                        addGenData5 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
+                        var addGenData5: RoomNode = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
                         addGenData5.set_parent(sub);
                         sub = addGenData5;
                     }
@@ -196,8 +194,7 @@ class Tumulus extends level.LevelStruct {
             if (room.rType != "Combat" && room.rType != "Shop") {
                 continue;
             }
-            var tp: RoomNode;
-            tp = super.createNode(null, "TU_teleport0", null, null).addFlag(RoomFlag.Outside);
+            var tp: RoomNode = super.createNode(null, "TU_teleport0", null, null).addFlag(RoomFlag.Outside);
             tp.addAfter(room, null);
         }
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -267,12 +264,10 @@ class Tumulus extends level.LevelStruct {
         allZDoors = cast allZDoors.concat(roomNodes2);
         var n: Int = nbTreasure + nbShop;
         for (i in 0...n) {
-            var zdoorRoom: RoomNode;
-            zdoorRoom = allZDoors[i];
+            var zdoorRoom: RoomNode = allZDoors[i];
             start = super.createNode("GenericZDoor", null, null, null).addGenData({ specificBiome: "TumulusInt" });
             sub = start;
-            var zDoorClue: ZDoorContentClue;
-            zDoorClue = zDoorTypeDeck.pop();
+            var zDoorClue: ZDoorContentClue = zDoorTypeDeck.pop();
             if (zDoorClue != null) {
                 var createNode2: RoomNode;
                 var createNode5: RoomNode;
@@ -288,8 +283,7 @@ class Tumulus extends level.LevelStruct {
                     default:
                 }
             }
-            var createNode6: RoomNode;
-            createNode6 = super.createNode("EntranceTeleport", null, null, null);
+            var createNode6: RoomNode = super.createNode("EntranceTeleport", null, null, null);
             createNode6.set_parent(sub);
             sub2 = createNode6.addGenData({ specificBiome: "TumulusInt" });
             zdoorRoom.addZChild(start, zDoorClue);
@@ -351,15 +345,12 @@ class Tumulus extends level.LevelStruct {
             }
             if (rooms.length == 2) {
                 var room: RoomNode = (rooms[0].x < rooms[1].x ? rooms[1] : rooms[0]);
-                var invisiblePlatform: RoomNode;
-                invisiblePlatform = super.createNode(null, "TU_InvisiblePlatforms", null, null).addFlag(RoomFlag.Outside);
-                var swordArena: RoomNode;
-                swordArena = super.createNode(null, "TU_SwordArena", null, null).addFlag(RoomFlag.Outside).addGenData({ zDoorType: ZDoorType.TumulusAntichamber });
+                var invisiblePlatform: RoomNode = super.createNode(null, "TU_InvisiblePlatforms", null, null).addFlag(RoomFlag.Outside);
+                var swordArena: RoomNode = super.createNode(null, "TU_SwordArena", null, null).addFlag(RoomFlag.Outside).addGenData({ zDoorType: ZDoorType.TumulusAntichamber });
                 super.createNode(null, "TU_teleportSecret", null, null).addFlag(RoomFlag.Outside).set_parent(swordArena);
                 swordArena.set_parent(invisiblePlatform);
                 invisiblePlatform.set_parent(room);
-                var start: RoomNode;
-                start = super.createNode(null, "FlyingSword", null, null).addGenData({ specificBiome: "TumulusInt", zDoorType: ZDoorType.TumulusAntichamber });
+                var start: RoomNode = super.createNode(null, "FlyingSword", null, null).addGenData({ specificBiome: "TumulusInt", zDoorType: ZDoorType.TumulusAntichamber });
                 swordArena.addZChild(start, null);
             }
         }

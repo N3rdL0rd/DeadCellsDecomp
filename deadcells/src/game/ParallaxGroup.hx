@@ -78,8 +78,7 @@ class ParallaxGroup extends h2d.TileGroup {
             if (oob) {
                 newScrollY = 0.0;
             } else {
-                var bounds5: h2d.col.Bounds;
-                bounds5 = this.bounds;
+                var bounds5: h2d.col.Bounds = this.bounds;
                 newOffsetY -= (bounds5.yMax - bounds5.yMin - this.scrollMaxY) * newScrollY;
             }
         }

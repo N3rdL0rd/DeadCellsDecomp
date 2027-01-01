@@ -49,8 +49,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         super.onEquippedItemsUpdated(duringHeroInit, duringItemTransform);
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
-            var hudSkill: Skill;
-            hudSkill = super.hudGetSkillPower(i);
+            var hudSkill: Skill = super.hudGetSkillPower(i);
             if (hudSkill == null) {
                 continue;
             }
@@ -63,8 +62,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         super.applyHudLockFade();
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
-            var hudSkill: Skill;
-            hudSkill = super.hudGetSkillPower(i);
+            var hudSkill: Skill = super.hudGetSkillPower(i);
             if (hudSkill == null) {
                 continue;
             }
@@ -108,13 +106,10 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public function onHeartsUpdate(newValue: Int): Void {
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
-            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-            as = this.activeSkills[i];
-            var hudSkill: Skill;
-            hudSkill = super.hudGetSkillPower(i);
+            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[i];
+            var hudSkill: Skill = super.hudGetSkillPower(i);
             if (hudSkill != null && this.hero.inventory.getActiveOn(i) != null) {
-                var heartCost: Int;
-                heartCost = this.getHeartsCost(i);
+                var heartCost: Int = this.getHeartsCost(i);
                 if (this.hearts >= heartCost && newValue < heartCost) {
                     hudSkill.setFade(true);
                 } else {

@@ -90,23 +90,15 @@ class HoldShield extends tool.weap.BaseShield {
                 this.addFrames(-1.0 * ((pr.Game.ME == null ? 1.0 : pr.Game.ME.tmod)) * this.getRatioLoss());
                 this.owner.cd.setF("refillLock", cast(inf.props.lock, Float) * this.owner.cd.baseFps, false);
                 this.owner.onInvisibilityBreakingAction();
-                var value: Float;
-                value = this.shieldFrames / 30.0;
-                var int: Float;
-                int = 1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+                var value: Float = this.shieldFrames / 30.0;
+                var int: Float = 1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                 if (int > 0.0 && !this.owner.cd.hasSetF("holdShieldWarn", (0.15 - int * 0.09) * this.owner.cd.baseFps, false)) {
-                    var red: Float;
-                    red = (((2080480 : UInt) >>> 16) : UInt);
-                    var mixedRed: Float;
-                    mixedRed = red + ((((16711680 : UInt) >>> 16) : UInt) - red) * int;
-                    var green: Float;
-                    green = (((2080480 : UInt) >>> 8 & 255) : UInt);
-                    var mixedGreen: Float;
-                    mixedGreen = green + ((((16711680 : UInt) >>> 8 & 255) : UInt) - green) * int;
-                    var value6: Float;
-                    value6 = (((2080480 : UInt) & 255) : UInt);
-                    var value7: Float;
-                    value7 = value6 + ((((16711680 : UInt) & 255) : UInt) - value6) * int;
+                    var red: Float = (((2080480 : UInt) >>> 16) : UInt);
+                    var mixedRed: Float = red + ((((16711680 : UInt) >>> 16) : UInt) - red) * int;
+                    var green: Float = (((2080480 : UInt) >>> 8 & 255) : UInt);
+                    var mixedGreen: Float = green + ((((16711680 : UInt) >>> 8 & 255) : UInt) - green) * int;
+                    var value6: Float = (((2080480 : UInt) & 255) : UInt);
+                    var value7: Float = value6 + ((((16711680 : UInt) & 255) : UInt) - value6) * int;
                     this.owner._level.fx.shieldWarning(this.owner, Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), int);
                 }
             } else {
@@ -130,25 +122,15 @@ class HoldShield extends tool.weap.BaseShield {
             n = (n2 < value3 ? n2 + 1 : n2);
         } else {
             if (value3 < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value3 - 0.5);
+                var n3: Int = Std.int(value3 - 0.5);
                 n = (n3 < value3 ? n3 + 1 : n3);
             } else {
                 n = 0;
             }
         }
-        var flag: Bool;
-        if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
-            flag = item3.getKindId() != null;
-        } else {
-            flag = false;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item3.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item3.getKindId() != null
+            && item3.getItemData().commonProps.ammo != null;
         var maxAmmo2: Int;
         if (hasAmmo) {
             var maxAmmo: Int = item3.getMaxAmmo();

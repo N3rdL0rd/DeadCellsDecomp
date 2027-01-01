@@ -107,18 +107,15 @@ class ItemMetaManager implements hxbit.Serializable {
         var rtIterator45Index: Int = 0;
         while (rtIterator45Index < rtIterator45Rows.length) {
             var i = rtIterator45Rows[rtIterator45Index++];
-            var ii: tool.InventItem;
-            ii = tool.InventItem.fromItem(i.id.toString(), null);
+            var ii: tool.InventItem = tool.InventItem.fromItem(i.id.toString(), null);
             ii.getItemData();
-            var itemData: Data.Item;
-            itemData = ii._itemData;
+            var itemData: Data.Item = ii._itemData;
             var group: Int;
             group = ii._itemData.group.toInt();
             var flag: Bool;
             if (group != 9) {
                 ii.getItemData();
-                var itemData2: Data.Item;
-                itemData2 = ii._itemData;
+                var itemData2: Data.Item = ii._itemData;
                 flag = !(itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield);
             } else {
                 flag = false;
@@ -126,43 +123,21 @@ class ItemMetaManager implements hxbit.Serializable {
             var flag2: Bool;
             if (flag) {
                 ii.getItemData();
-                var itemData3: Data.Item;
-                itemData3 = ii._itemData;
+                var itemData3: Data.Item = ii._itemData;
                 flag2 = !(itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power);
             } else {
                 flag2 = false;
             }
-            var flag3: Bool;
-            if (flag2) {
-                flag3 = ii.getItemData().group != Data.Item_group.Perk;
-            } else {
-                flag3 = false;
-            }
-            var flag4: Bool;
-            if (flag3) {
-                flag4 = ii.getItemData().group != Data.Item_group.Skin;
-            } else {
-                flag4 = false;
-            }
-            if (flag4 || ii.hasTag("NotRealItem") || this.hasRevealedItem(i.id.toString())) {
+            if (flag2 && ii.getItemData().group != Data.Item_group.Perk && ii.getItemData().group != Data.Item_group.Skin
+                || ii.hasTag("NotRealItem")
+                || this.hasRevealedItem(i.id.toString())) {
                 continue;
             }
-            var flag5: Bool;
-            if (!i.droppable) {
-                flag5 = ii.getItemData().group == Data.Item_group.Perk;
-            } else {
-                flag5 = true;
-            }
-            var flag6: Bool;
-            if (!flag5) {
-                flag6 = ii.getItemData().group == Data.Item_group.Skin;
-            } else {
-                flag6 = true;
-            }
-            if (flag6 && Cdb.itemHasTag((i), "AutoUnlocked") && !Cdb.itemHasTag((i), "NeedManualUnlock")) {
+            if ((i.droppable || ii.getItemData().group == Data.Item_group.Perk || ii.getItemData().group == Data.Item_group.Skin)
+                && Cdb.itemHasTag((i), "AutoUnlocked")
+                && !Cdb.itemHasTag((i), "NeedManualUnlock")) {
                 this.revealItem(i.id.toString(), false);
-                var mp: tool.ItemMetaManager.ItemProgress;
-                mp = this.getItemProgress(i.id.toString());
+                var mp: tool.ItemMetaManager.ItemProgress = this.getItemProgress(i.id.toString());
                 mp.unlocked = true;
             } else {
                 if (i.cellCost > 0 && cast(i.commonProps.revealedAtStart, Bool)) {
@@ -204,14 +179,11 @@ class ItemMetaManager implements hxbit.Serializable {
             var infDlc: String = inf.dlcId.toString();
             var installMaskCacheDirty: Bool;
             if (infDlc != null) {
-                var enumFromCdbId: tool.DLCId;
-                enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
+                var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
                 installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                 if (installMaskCacheDirty) {
-                    var installMask: Int;
-                    installMask = 0;
-                    var n: Int;
-                    n = 1;
+                    var installMask: Int = 0;
+                    var n: Int = 1;
                     for (allEnum in Type.allEnums(tool.DLCId)) {
                         if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                             installMask = installMask | n;
@@ -250,10 +222,8 @@ class ItemMetaManager implements hxbit.Serializable {
         if (inf.cellCost <= 0 && !Cdb.itemHasTag((cast inf), "NeedManualUnlock")) {
             return true;
         }
-        var list: Array<Data.Item_tags>;
-        list = ([] : Array<Data.Item_tags>);
-        var infTags: Array<Data.Item_tags>;
-        infTags = inf.tags;
+        var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
+        var infTags: Array<Data.Item_tags> = inf.tags;
         for (infTag in infTags) {
             if (infTag.tagId == Data.ItemTagKind.DualWeaponOffhand) {
                 list.push(infTag);
@@ -401,18 +371,14 @@ class ItemMetaManager implements hxbit.Serializable {
         var flag: Bool;
         if (inf != null) {
             if (inf.dlcId != null) {
-                var infDlc: String;
-                infDlc = inf.dlcId.toString();
+                var infDlc: String = inf.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -464,18 +430,14 @@ class ItemMetaManager implements hxbit.Serializable {
         var flag: Bool;
         if (inf != null) {
             if (inf.dlcId != null) {
-                var infDlc: String;
-                infDlc = inf.dlcId.toString();
+                var infDlc: String = inf.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;
@@ -613,7 +575,6 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function canInvestOnItem(k: String): Bool {
-        var installMaskCacheDirty: Bool;
         var installMask: Int;
         var n: Int;
         var inf = Data.item.byId.get(k);
@@ -621,6 +582,7 @@ class ItemMetaManager implements hxbit.Serializable {
             return false;
         }
         var infDlc: String = inf.dlcId.toString();
+        var installMaskCacheDirty: Bool;
         if (infDlc != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
@@ -713,10 +675,8 @@ class ItemMetaManager implements hxbit.Serializable {
     public function cleanDuplicatedItemProgress(): Void {
         var uniqueItemProgress: Array<tool.ItemMetaManager.ItemProgress> = new Array();
         for (item in this.itemProgress) {
-            var n: Int;
-            n = -1;
-            var n2: Int;
-            n2 = -1;
+            var n: Int = -1;
+            var n2: Int = -1;
             for (uniqueItemProgres in uniqueItemProgress) {
                 n2++;
                 if (uniqueItemProgres == item) {

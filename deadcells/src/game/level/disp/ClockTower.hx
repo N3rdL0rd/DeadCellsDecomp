@@ -292,11 +292,9 @@ class ClockTower extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...ndoors) {
-            var doorX: Int;
-            doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var doorX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             if (i < ndoors - 1) {
-                var lightX: Int;
-                lightX = doorX + (Std.int(tile.width + margin) >> 1);
+                var lightX: Int = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
             super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
@@ -648,8 +646,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length: Int = sbAlcovesTorchesChildren.length;
             for (i in 0...length) {
-                var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[i];
+                var e: h2d.Object = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }
@@ -675,8 +672,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         super.reloadRenderConf();
         if (this.fogs != null) {
             for (f in this.fogs) {
-                var fColor: h3d.Vector;
-                fColor = f.color;
+                var fColor: h3d.Vector = f.color;
                 var cloudColor: h3d.Vector;
                 cloudColor = this.cloudColor;
                 fColor.x = cloudColor.x;

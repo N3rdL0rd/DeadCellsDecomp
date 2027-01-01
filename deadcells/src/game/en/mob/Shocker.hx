@@ -59,10 +59,8 @@ class Shocker extends en.Mob {
             if (e == null) {
                 distSq = 99999.0;
             } else {
-                var dx: Float;
-                dx = this.cx + this.xr - (e.cx + e.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -189,8 +187,7 @@ class Shocker extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     rpHit0Var17 = hitArea.x;
                                 } else {
-                                    var rpHit0Relativeto2: Entity;
-                                    rpHit0Relativeto2 = hitArea.relativeTo;
+                                    var rpHit0Relativeto2: Entity = hitArea.relativeTo;
                                     rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
@@ -199,8 +196,7 @@ class Shocker extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var64 = hitArea.x;
                                     } else {
-                                        var rpHit0Relativeto3: Entity;
-                                        rpHit0Relativeto3 = hitArea.relativeTo;
+                                        var rpHit0Relativeto3: Entity = hitArea.relativeTo;
                                         rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -214,12 +210,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var95 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto4: Entity;
-                                            rpHit0Relativeto4 = hitArea.relativeTo;
+                                            var rpHit0Relativeto4: Entity = hitArea.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto4.cy + rpHit0Relativeto4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto5: Entity;
-                                            rpHit0Relativeto5 = hitArea.relativeTo;
+                                            var rpHit0Relativeto5: Entity = hitArea.relativeTo;
                                             rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -233,12 +227,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var153 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto6: Entity;
-                                            rpHit0Relativeto6 = hitArea.relativeTo;
+                                            var rpHit0Relativeto6: Entity = hitArea.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto6.cy + rpHit0Relativeto6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto7: Entity;
-                                            rpHit0Relativeto7 = hitArea.relativeTo;
+                                            var rpHit0Relativeto7: Entity = hitArea.relativeTo;
                                             rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -251,8 +243,7 @@ class Shocker extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     rpHit0Var215 = hitArea.x;
                                 } else {
-                                    var rpHit0Relativeto8: Entity;
-                                    rpHit0Relativeto8 = hitArea.relativeTo;
+                                    var rpHit0Relativeto8: Entity = hitArea.relativeTo;
                                     rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
@@ -261,8 +252,7 @@ class Shocker extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var241 = hitArea.x;
                                     } else {
-                                        var rpHit0Relativeto9: Entity;
-                                        rpHit0Relativeto9 = hitArea.relativeTo;
+                                        var rpHit0Relativeto9: Entity = hitArea.relativeTo;
                                         rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx * 0.5;
@@ -276,12 +266,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var268 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto10: Entity;
-                                            rpHit0Relativeto10 = hitArea.relativeTo;
+                                            var rpHit0Relativeto10: Entity = hitArea.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto10.cy + rpHit0Relativeto10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto11: Entity;
-                                            rpHit0Relativeto11 = hitArea.relativeTo;
+                                            var rpHit0Relativeto11: Entity = hitArea.relativeTo;
                                             rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -295,12 +283,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var323 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto12: Entity;
-                                            rpHit0Relativeto12 = hitArea.relativeTo;
+                                            var rpHit0Relativeto12: Entity = hitArea.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto12.cy + rpHit0Relativeto12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto13: Entity;
-                                            rpHit0Relativeto13 = hitArea.relativeTo;
+                                            var rpHit0Relativeto13: Entity = hitArea.relativeTo;
                                             rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -315,8 +301,7 @@ class Shocker extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     rpHit0Var16 = hitArea.x;
                                 } else {
-                                    var rpHit0Relativeto14: Entity;
-                                    rpHit0Relativeto14 = hitArea.relativeTo;
+                                    var rpHit0Relativeto14: Entity = hitArea.relativeTo;
                                     rpHit0Var16 = (rpHit0Relativeto14.cx + rpHit0Relativeto14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var396: Float;
@@ -324,27 +309,22 @@ class Shocker extends en.Mob {
                                     rpHit0Var396 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto15: Entity;
-                                        rpHit0Relativeto15 = hitArea.relativeTo;
+                                        var rpHit0Relativeto15: Entity = hitArea.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto15.cy + rpHit0Relativeto15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var rpHit0Relativeto16: Entity;
-                                        rpHit0Relativeto16 = hitArea.relativeTo;
+                                        var rpHit0Relativeto16: Entity = hitArea.relativeTo;
                                         rpHit0Var396 = (rpHit0Relativeto16.cy + rpHit0Relativeto16.yr) * 24.0 - rpHit0Relativeto16.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var rpHit0Var438: Float;
-                                rpHit0Var438 = (e.cx + e.xr) * 24.0;
-                                var rpHit0Var448: Float;
-                                rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var rpHit0Var438: Float = (e.cx + e.xr) * 24.0;
+                                var rpHit0Var448: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                                 flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
                                 if (hitArea.relativeTo == null) {
                                     rpHit0Var476 = hitArea.x;
                                 } else {
-                                    var rpHit0Relativeto17: Entity;
-                                    rpHit0Relativeto17 = hitArea.relativeTo;
+                                    var rpHit0Relativeto17: Entity = hitArea.relativeTo;
                                     rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
@@ -353,8 +333,7 @@ class Shocker extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var506 = hitArea.x;
                                     } else {
-                                        var rpHit0Relativeto18: Entity;
-                                        rpHit0Relativeto18 = hitArea.relativeTo;
+                                        var rpHit0Relativeto18: Entity = hitArea.relativeTo;
                                         rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + hitArea.widPx * 0.5 + e.radius * 0.75;
@@ -368,12 +347,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var537 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto19: Entity;
-                                            rpHit0Relativeto19 = hitArea.relativeTo;
+                                            var rpHit0Relativeto19: Entity = hitArea.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto19.cy + rpHit0Relativeto19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto20: Entity;
-                                            rpHit0Relativeto20 = hitArea.relativeTo;
+                                            var rpHit0Relativeto20: Entity = hitArea.relativeTo;
                                             rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -387,12 +364,10 @@ class Shocker extends en.Mob {
                                         rpHit0Var595 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var rpHit0Relativeto21: Entity;
-                                            rpHit0Relativeto21 = hitArea.relativeTo;
+                                            var rpHit0Relativeto21: Entity = hitArea.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto21.cy + rpHit0Relativeto21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var rpHit0Relativeto22: Entity;
-                                            rpHit0Relativeto22 = hitArea.relativeTo;
+                                            var rpHit0Relativeto22: Entity = hitArea.relativeTo;
                                             rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + hitArea.y;
                                         }
                                     }

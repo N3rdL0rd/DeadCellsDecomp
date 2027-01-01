@@ -308,21 +308,17 @@ class RoomTemplate {
         var ri = 0;
         while (ri < allRooms.length) {
             var rdat = allRooms[ri++];
-            var template: RoomTemplate;
-            template = RoomTemplate.getTemplate(rdat, false, null);
+            var template: RoomTemplate = RoomTemplate.getTemplate(rdat, false, null);
             RoomTemplate.ALL.push(template);
             if (!rdat.flags.has(Data.Room_flags.NoFlip)) {
-                var template2: RoomTemplate;
-                template2 = RoomTemplate.getTemplate(rdat, true, null);
+                var template2: RoomTemplate = RoomTemplate.getTemplate(rdat, true, null);
                 RoomTemplate.ALL.push(template2);
             }
             if (rdat.flags.has(Data.Room_flags.LinkFlip)) {
-                var template3: RoomTemplate;
-                template3 = RoomTemplate.getTemplate(rdat, false, true);
+                var template3: RoomTemplate = RoomTemplate.getTemplate(rdat, false, true);
                 RoomTemplate.ALL.push(template3);
                 if (!rdat.flags.has(Data.Room_flags.NoFlip)) {
-                    var template4: RoomTemplate;
-                    template4 = RoomTemplate.getTemplate(rdat, true, true);
+                    var template4: RoomTemplate = RoomTemplate.getTemplate(rdat, true, true);
                     RoomTemplate.ALL.push(template4);
                 }
             }
@@ -520,34 +516,26 @@ class RoomTemplate {
             var wid: Int;
             wid = this.wid;
             for (x in 0...wid) {
-                var i: Int;
-                i = x + y * this.wid;
+                var i: Int = x + y * this.wid;
                 if (!tmpGrid[i]) {
                     if (grid[i] != ti) {
                         continue;
                     }
                     tmpGrid[i] = true;
-                    var group: Array<tool.CPoint>;
-                    group = ([] : Array<tool.CPoint>);
-                    var gp: Int;
-                    gp = 0;
+                    var group: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
+                    var gp: Int = 0;
                     group.push(new tool.CPoint(x, y));
                     while (gp < group.length) {
-                        var gp2: Int;
-                        gp2 = gp;
+                        var gp2: Int = gp;
                         gp++;
-                        var p: tool.CPoint;
-                        p = group[gp2];
-                        var pCx: Int;
-                        pCx = p.cx;
-                        var pCy: Int;
-                        pCy = p.cy;
+                        var p: tool.CPoint = group[gp2];
+                        var pCx: Int = p.cx;
+                        var pCy: Int = p.cy;
                         if (pCx > 0) {
                             if (!tmpGrid[pCx - 1 + pCy * t.wid]) {
                                 if (grid[pCx - 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx - 1, pCy));
-                                    var idx: Int;
-                                    idx = pCx - 1 + pCy * t.wid;
+                                    var idx: Int = pCx - 1 + pCy * t.wid;
                                     tmpGrid[idx] = true;
                                 }
                             }
@@ -556,8 +544,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + 1 + pCy * t.wid]) {
                                 if (grid[pCx + 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx + 1, pCy));
-                                    var idx: Int;
-                                    idx = pCx + 1 + pCy * t.wid;
+                                    var idx: Int = pCx + 1 + pCy * t.wid;
                                     tmpGrid[idx] = true;
                                 }
                             }
@@ -566,8 +553,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy - 1) * t.wid]) {
                                 if (grid[pCx + (pCy - 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy - 1));
-                                    var cellIdx: Int;
-                                    cellIdx = pCx + (pCy - 1) * t.wid;
+                                    var cellIdx: Int = pCx + (pCy - 1) * t.wid;
                                     tmpGrid[cellIdx] = true;
                                 }
                             }
@@ -576,8 +562,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy + 1) * t.wid]) {
                                 if (grid[pCx + (pCy + 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy + 1));
-                                    var cellIdx: Int;
-                                    cellIdx = pCx + (pCy + 1) * t.wid;
+                                    var cellIdx: Int = pCx + (pCy + 1) * t.wid;
                                     tmpGrid[cellIdx] = true;
                                 }
                             }
@@ -666,8 +651,7 @@ class RoomTemplate {
         var blocks: Array<RndBlock> = ([] : Array<RndBlock>);
         var rndBlocksLength: Int = this.rndBlocks.length;
         for (i in 0...rndBlocksLength) {
-            var v: Int;
-            v = 1 << i;
+            var v: Int = 1 << i;
             if (v & mask == 0) {
                 continue;
             }
@@ -706,8 +690,7 @@ class RoomTemplate {
             if (link.doorId == null) {
                 continue;
             }
-            var found: Bool;
-            found = false;
+            var found: Bool = false;
             for (m in this.markers) {
                 if (m.kind == "ZDoor" && m.customId == link.doorId) {
                     found = true;

@@ -475,10 +475,8 @@ class RunicShrine extends en.Interactive {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -513,10 +511,8 @@ class RunicShrine extends en.Interactive {
                 var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
                 if (levelMap4 != null) {
                     var levelMap5: LevelMap = (by._level == null ? null : by._level.map);
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     var levelMap6: LevelMap;
                     var cx5: Int;
                     var cy4: Int;
@@ -547,41 +543,25 @@ class RunicShrine extends en.Interactive {
         }
             var hasColl: Bool;
         if (flag2) {
-            var hasColl2: Bool;
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = by;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
-                hasColl2 = levelMap7.hasColl(cx3, cy2);
-            } else {
-                hasColl2 = false;
-            }
+            var hasColl2: Bool = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && (by._level == null ? null : by._level.map).hasColl(this.cx, this.cy);
             var flag3: Bool;
             if (hasColl2) {
                 flag3 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
-                var byCx: Int;
-                byCx = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-                var byCenterCy: Int;
-                byCenterCy = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+                var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+                var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
                 var cx: Int;
                 cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int;
-                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n7: Int;
-                    n7 = byCx;
-                    var n8: Int;
-                    n8 = byCenterCy;
-                    var n9: Int;
-                    n9 = cx;
-                    var n10: Int;
-                    n10 = centerCy;
+                    var n7: Int = byCx;
+                    var n8: Int = byCenterCy;
+                    var n9: Int = cx;
+                    var n10: Int = centerCy;
                     var levelMap9: LevelMap = (by._level == null ? null : by._level.map);
                     var levelMap10: LevelMap;
                     var flag4: Bool;
@@ -615,16 +595,13 @@ class RunicShrine extends en.Interactive {
                     var flag5: Bool;
                     if (!flag4) {
                         var levelMap11: LevelMap = (by._level == null ? null : by._level.map);
-                        var rtLimit2: Int;
-                        rtLimit2 = cast(rtLimit, Int);
-                        var cellIdx: Int;
-                        cellIdx = byCx + byCenterCy * levelMap11.wid;
+                        var rtLimit2: Int = cast(rtLimit, Int);
+                        var cellIdx: Int = byCx + byCenterCy * levelMap11.wid;
                         if (cellIdx >= levelMap11.fastSpots.length) {
                             flag5 = false;
                         } else {
-                            var fastSpot: SpotFlags;
-                            fastSpot = levelMap11.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                            var fastSpot: SpotFlags = levelMap11.fastSpots[cellIdx];
+                            flag5 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag5 = true;
@@ -664,16 +641,14 @@ class RunicShrine extends en.Interactive {
                         var flag8: Bool;
                         if (!flag7) {
                             var levelMap13: LevelMap = (by._level == null ? null : by._level.map);
-                            var rtLimit3: Int;
-                            rtLimit3 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = cx + centerCy * levelMap13.wid;
+                            var rtLimit3: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = cx + centerCy * levelMap13.wid;
                             if (cellIdx >= levelMap13.fastSpots.length) {
                                 flag8 = false;
                             } else {
-                                var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap13.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
+                                var fastSpot2: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                flag8 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag8 = true;
@@ -685,16 +660,11 @@ class RunicShrine extends en.Interactive {
                     if (flag6) {
                         flag3 = false;
                     } else {
-                        var diff: Int;
-                        diff = centerCy - byCenterCy;
-                        var diff2: Int;
-                        diff2 = cx - byCx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag9: Bool;
-                        flag9 = absDiff > absDiff2;
+                        var diff: Int = centerCy - byCenterCy;
+                        var diff2: Int = cx - byCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag9: Bool = absDiff > absDiff2;
                         if (flag9) {
                             n7 = byCenterCy;
                             n8 = byCx;
@@ -702,30 +672,22 @@ class RunicShrine extends en.Interactive {
                             n10 = cx;
                         }
                         if (n9 < n7) {
-                            var n17: Int;
-                            n17 = n7;
+                            var n17: Int = n7;
                             n7 = n9;
                             n9 = n17;
-                            var n18: Int;
-                            n18 = n8;
+                            var n18: Int = n8;
                             n8 = n10;
                             n10 = n18;
                         }
-                        var diff3: Int;
-                        diff3 = n9 - n7;
-                        var diff4: Int;
-                        diff4 = n10 - n8;
+                        var diff3: Int = n9 - n7;
+                        var diff4: Int = n10 - n8;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n23: Int;
-                        n23 = Math.floor(diff3 / 2.0);
-                        var n24: Int;
-                        n24 = n8;
-                        var n25: Int;
-                        n25 = (n8 < n10 ? 1 : -1);
-                        var flag10: Bool;
-                        flag10 = true;
+                        var n23: Int = Math.floor(diff3 / 2.0);
+                        var n24: Int = n8;
+                        var n25: Int = (n8 < n10 ? 1 : -1);
+                        var flag10: Bool = true;
                         if (flag9) {
                             var n26: Int;
                             for (i in n7...(n9 + 1)) {
@@ -762,17 +724,15 @@ class RunicShrine extends en.Interactive {
                                 var flag12: Bool;
                                 if (!flag11) {
                                     var levelMap16: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                    var rtLimit4: Int;
-                                    rtLimit4 = cast(rtLimit, Int);
+                                    var rtLimit4: Int = cast(rtLimit, Int);
                                     var wid4: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = n24 + i * levelMap16.wid;
+                                    var cellIdx: Int = n24 + i * levelMap16.wid;
                                     if (cellIdx >= levelMap16.fastSpots.length) {
                                         flag12 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap16.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                        var fastSpot3: SpotFlags = levelMap16.fastSpots[cellIdx];
+                                        flag12 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -781,8 +741,7 @@ class RunicShrine extends en.Interactive {
                                     flag10 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n23 - absDiff4;
+                                var diff: Int = n23 - absDiff4;
                                 n23 = diff;
                                 if (diff < 0) {
                                     n24 += n25;
@@ -825,17 +784,15 @@ class RunicShrine extends en.Interactive {
                                 var flag14: Bool;
                                 if (!flag13) {
                                     var levelMap19: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
-                                    var rtLimit5: Int;
-                                    rtLimit5 = cast(rtLimit, Int);
+                                    var rtLimit5: Int = cast(rtLimit, Int);
                                     var wid7: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = i2 + n24 * levelMap19.wid;
+                                    var cellIdx: Int = i2 + n24 * levelMap19.wid;
                                     if (cellIdx >= levelMap19.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap19.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        var fastSpot4: SpotFlags = levelMap19.fastSpots[cellIdx];
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -844,8 +801,7 @@ class RunicShrine extends en.Interactive {
                                     flag10 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n23 - absDiff4;
+                                var diff: Int = n23 - absDiff4;
                                 n23 = diff;
                                 if (diff < 0) {
                                     n24 += n25;
@@ -856,28 +812,19 @@ class RunicShrine extends en.Interactive {
                         flag3 = flag10;
                     }
                 } else {
-                    var n32: Int;
-                    n32 = byCx;
-                    var n33: Int;
-                    n33 = byCenterCy;
-                    var n34: Int;
-                    n34 = cx;
-                    var n35: Int;
-                    n35 = centerCy;
+                    var n32: Int = byCx;
+                    var n33: Int = byCenterCy;
+                    var n34: Int = cx;
+                    var n35: Int = centerCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
                     if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                         flag3 = false;
                     } else {
-                        var diff: Int;
-                        diff = centerCy - byCenterCy;
-                        var diff2: Int;
-                        diff2 = cx - byCx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag15: Bool;
-                        flag15 = absDiff > absDiff2;
+                        var diff: Int = centerCy - byCenterCy;
+                        var diff2: Int = cx - byCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
                             n32 = byCenterCy;
                             n33 = byCx;
@@ -885,30 +832,22 @@ class RunicShrine extends en.Interactive {
                             n35 = cx;
                         }
                         if (n34 < n32) {
-                            var n40: Int;
-                            n40 = n32;
+                            var n40: Int = n32;
                             n32 = n34;
                             n34 = n40;
-                            var n41: Int;
-                            n41 = n33;
+                            var n41: Int = n33;
                             n33 = n35;
                             n35 = n41;
                         }
-                        var diff3: Int;
-                        diff3 = n34 - n32;
-                        var diff4: Int;
-                        diff4 = n35 - n33;
+                        var diff3: Int = n34 - n32;
+                        var diff4: Int = n35 - n33;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n46: Int;
-                        n46 = Math.floor(diff3 / 2.0);
-                        var n47: Int;
-                        n47 = n33;
-                        var n48: Int;
-                        n48 = (n33 < n35 ? 1 : -1);
-                        var flag16: Bool;
-                        flag16 = true;
+                        var n46: Int = Math.floor(diff3 / 2.0);
+                        var n47: Int = n33;
+                        var n48: Int = (n33 < n35 ? 1 : -1);
+                        var flag16: Bool = true;
                         if (flag15) {
                             var n49: Int;
                             for (i3 in n32...(n34 + 1)) {
@@ -916,8 +855,7 @@ class RunicShrine extends en.Interactive {
                                     flag16 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n46 - absDiff4;
+                                var diff: Int = n46 - absDiff4;
                                 n46 = diff;
                                 if (diff < 0) {
                                     n47 += n48;
@@ -931,8 +869,7 @@ class RunicShrine extends en.Interactive {
                                     flag16 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n46 - absDiff4;
+                                var diff: Int = n46 - absDiff4;
                                 n46 = diff;
                                 if (diff < 0) {
                                     n47 += n48;
@@ -944,16 +881,7 @@ class RunicShrine extends en.Interactive {
                     }
                 }
             }
-            if (!flag3) {
-                var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Int;
-                cx4 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
-                hasColl = levelMap20.hasColl(cx4, cy3);
-            } else {
-                hasColl = true;
-            }
+            hasColl = flag3 || (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy);
         } else {
             hasColl = false;
         }
@@ -965,9 +893,6 @@ class RunicShrine extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var kindId: String;
-        var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
         super.onActivate(by, lp);
         this.icon.set_visible(false);
         kindId = this.item.getKindId();
@@ -981,22 +906,10 @@ class RunicShrine extends en.Interactive {
         } else {
             enumParam2 = this.item.getKindId();
             var enumParam3: String = "TwitchAnyUp";
-            if (enumParam2 != "TwitchAnyUp") {
-                flag = this.item.getKindId() == "TwitchBTUp";
-            } else {
-                flag = true;
-            }
-            if (!flag) {
-                flag2 = this.item.getKindId() == "TwitchBSUp";
-            } else {
-                flag2 = true;
-            }
-            if (!flag2) {
-                flag3 = this.item.getKindId() == "TwitchTSUp";
-            } else {
-                flag3 = true;
-            }
-            if (flag3) {
+            if (enumParam2 == "TwitchAnyUp"
+                || this.item.getKindId() == "TwitchBTUp"
+                || this.item.getKindId() == "TwitchBSUp"
+                || this.item.getKindId() == "TwitchTSUp") {
                 new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3));
             } else {
                 new TierItemFound(by, this, this.item, this.icon.x, this.icon.y, null);

@@ -87,10 +87,8 @@ class TombstoneEntity extends Entity {
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -344,13 +342,11 @@ class TombstoneEntity extends Entity {
                 if (pHero._team == null) {
                     reset = null;
                 } else {
-                    var team: tool.Team;
-                    team = pHero._team;
+                    var team: tool.Team = pHero._team;
                     reset = team.opponentMobsIterator.reset(team);
                 }
                 while (reset.team.opposingTeams != null && reset.teamIdx < reset.team.opposingTeams.length && reset.team.opposingTeams[reset.teamIdx] != null && reset.memberIdx < reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
-                    var mob: en.Mob;
-                    mob = reset.next();
+                    var mob: en.Mob = reset.next();
                     var inRange: Bool;
                     if (mob != this.doomedMob) {
                         var doomedMob: Entity = this.doomedMob;
@@ -358,14 +354,10 @@ class TombstoneEntity extends Entity {
                         if (doomedMob == null) {
                             dist = 99999.0;
                         } else {
-                            var mobX: Float;
-                            mobX = (mob.cx + mob.xr) * 24.0;
-                            var mobCenterY: Float;
-                            mobCenterY = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                            var doomedMobX: Float;
-                            doomedMobX = (doomedMob.cx + doomedMob.xr) * 24.0;
-                            var doomedMobCenterY: Float;
-                            doomedMobCenterY = (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5;
+                            var mobX: Float = (mob.cx + mob.xr) * 24.0;
+                            var mobCenterY: Float = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+                            var doomedMobX: Float = (doomedMob.cx + doomedMob.xr) * 24.0;
+                            var doomedMobCenterY: Float = (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5;
                             dist = Math.sqrt((mobX - doomedMobX) * (mobX - doomedMobX) + (mobCenterY - doomedMobCenterY) * (mobCenterY - doomedMobCenterY));
                         }
                         inRange = dist <= cast(weaponSkillInf.props.range, Float) * 24.0;
@@ -413,8 +405,7 @@ class TombstoneEntity extends Entity {
                 case TBool:
                     propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var propsPower3: Array<Float>;
-                    propsPower3 = propsPower;
+                    var propsPower3: Array<Float> = propsPower;
                     if (propsPower3.length == 1) {
                         if (flag2 || Cdb.NO_RANDOM) {
                             propsPower2 = propsPower3[0];
@@ -485,15 +476,12 @@ class TombstoneEntity extends Entity {
         if (this.etheral && this.doomedMob != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
             var doomedMob3: en.Mob = this.doomedMob;
             if (doomedMob3.life > 0 && !doomedMob3.destroyed) {
-                var posY: Float;
-                posY = (this.cy + this.yr) * 24.0;
+                var posY: Float = (this.cy + this.yr) * 24.0;
                 if (this.cd.has("hover")) {
-                    var doomedMob2: en.Mob;
-                    doomedMob2 = this.doomedMob;
+                    var doomedMob2: en.Mob = this.doomedMob;
                     posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
                 }
-                var doomedMob4: en.Mob;
-                doomedMob4 = this.doomedMob;
+                var doomedMob4: en.Mob = this.doomedMob;
                 this.setPosFluid((doomedMob4.cx + doomedMob4.xr) * 24.0, posY);
             } else {
                 super.destroy();

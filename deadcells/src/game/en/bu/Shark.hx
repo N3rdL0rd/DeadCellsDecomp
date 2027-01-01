@@ -40,8 +40,7 @@ class Shark extends en.Bullet {
             super.attachFakeBulletBounce();
             var flag: Bool;
             if (Std.is(e, en.Mob)) {
-                var mob: en.Mob;
-                mob = (cast e : en.Mob);
+                var mob: en.Mob = (cast e : en.Mob);
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
@@ -50,14 +49,11 @@ class Shark extends en.Bullet {
                 flag = false;
             }
             if (flag) {
-                var _atk: tool.atk.AttackData;
-                _atk = this.atk;
+                var _atk: tool.atk.AttackData = this.atk;
                 var baseDmg: Dynamic;
                 baseDmg = _atk.baseDmg;
-                var rand: libs.Rand;
-                rand = null;
-                var flag2: Bool;
-                flag2 = false;
+                var rand: libs.Rand = null;
+                var flag2: Bool = false;
                 var baseDamage: Float;
                 if (baseDmg == null) {
                     baseDamage = 0.0;
@@ -70,8 +66,7 @@ class Shark extends en.Bullet {
                         case TBool:
                             baseDamage = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var baseDmg3: Array<Float>;
-                            baseDmg3 = baseDmg;
+                            var baseDmg3: Array<Float> = baseDmg;
                             if (baseDmg3.length == 1) {
                                 if (flag2 || Cdb.NO_RANDOM) {
                                     baseDamage = baseDmg3[0];

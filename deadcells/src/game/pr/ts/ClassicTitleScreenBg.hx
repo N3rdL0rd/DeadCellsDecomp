@@ -407,7 +407,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
         super.createChildProcess(function(p: Process): Void {
         var iPoint: h2d.col.IPoint;
-        var flag: Bool;
         var sprite: HSprite = e;
         sprite.alpha = sprite.alpha + ((1.0 - e.alpha) * 0.04) * this.tmod;
         var sprite2: HSprite = e;
@@ -420,6 +419,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var moved2902: Float = (sprite4.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod);
         sprite4.y = moved2902;
                 spdMul += (1.0 - spdMul) * 0.025 * this.tmod;
+        var flag: Bool;
         if (!(-20.0 >= e.x)) {
             var x3: Float = e.x;
             var bg2: HSprite = this.bg;
@@ -849,18 +849,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var bg2: HSprite = this.bg;
             var iPoint: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = bg2.frameData;
+                var frameData2: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
                 bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
                 var rtDustPivot = bg2.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -874,10 +869,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = bg2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = bg2.rawTile.height;
+                var rawTileWidth: Float = bg2.rawTile.width;
+                var rawTileHeight: Float = bg2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var rtDustPivot = bg2.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -899,18 +892,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var bg3: HSprite = this.bg;
             var iPoint2: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = bg3.frameData;
+                var frameData3: FrameData = bg3.frameData;
                 bg3.rawTile.setPosition(frameData3.x, frameData3.y);
                 bg3.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 var rtDustPivot = bg3.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -924,10 +912,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = bg3.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = bg3.rawTile.height;
+                var rawTileWidth2: Float = bg3.rawTile.width;
+                var rawTileHeight2: Float = bg3.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var rtDustPivot = bg3.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -972,18 +958,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var bg4: HSprite = this.bg;
             var iPoint3: h2d.col.IPoint;
             if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = bg4.frameData;
+                var frameData4: FrameData = bg4.frameData;
                 bg4.rawTile.setPosition(frameData4.x, frameData4.y);
                 bg4.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
                 iPoint3 = new h2d.col.IPoint();
                 var rtDustPivot = bg4.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -997,10 +978,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = bg4.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = bg4.rawTile.height;
+                var rawTileWidth3: Float = bg4.rawTile.width;
+                var rawTileHeight3: Float = bg4.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
                 var rtDustPivot = bg4.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1022,18 +1001,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var bg5: HSprite = this.bg;
             var iPoint4: h2d.col.IPoint;
             if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
-                var frameData5: FrameData;
-                frameData5 = bg5.frameData;
+                var frameData5: FrameData = bg5.frameData;
                 bg5.rawTile.setPosition(frameData5.x, frameData5.y);
                 bg5.rawTile.setSize(frameData5.wid, frameData5.hei);
-                var realX5: Float;
-                realX5 = frameData5.realX;
-                var realY5: Float;
-                realY5 = frameData5.realY;
-                var realWid5: Float;
-                realWid5 = frameData5.realWid;
-                var realHei5: Float;
-                realHei5 = frameData5.realHei;
+                var realX5: Float = frameData5.realX;
+                var realY5: Float = frameData5.realY;
+                var realWid5: Float = frameData5.realWid;
+                var realHei5: Float = frameData5.realHei;
                 iPoint4 = new h2d.col.IPoint();
                 var rtDustPivot = bg5.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
@@ -1047,10 +1021,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
-                var rawTileWidth4: Float;
-                rawTileWidth4 = bg5.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = bg5.rawTile.height;
+                var rawTileWidth4: Float = bg5.rawTile.width;
+                var rawTileHeight4: Float = bg5.rawTile.height;
                 iPoint4 = new h2d.col.IPoint();
                 var rtDustPivot = bg5.pivot;
                 if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {

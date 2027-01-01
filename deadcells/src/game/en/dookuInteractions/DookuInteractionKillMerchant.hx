@@ -43,8 +43,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             for (merchant in this.merchants) {
                 var flag: Bool;
                 if (merchant.isOnScreen) {
-                    var parentHero: en.Hero;
-                    parentHero = this.parent.hero;
+                    var parentHero: en.Hero = this.parent.hero;
                     var dist: Float;
                     if (parentHero == null) {
                         dist = 99999.0;
@@ -53,10 +52,8 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                         if (parentHero == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = merchant.cx + merchant.xr - (parentHero.cx + parentHero.xr);
-                            var merchantCenterY: Float;
-                            merchantCenterY = merchant.cy + merchant.yr - 0.020833333333333332 * merchant.hei - (parentHero.cy + parentHero.yr - 0.020833333333333332 * parentHero.hei);
+                            var dx: Float = merchant.cx + merchant.xr - (parentHero.cx + parentHero.xr);
+                            var merchantCenterY: Float = merchant.cy + merchant.yr - 0.020833333333333332 * merchant.hei - (parentHero.cy + parentHero.yr - 0.020833333333333332 * parentHero.hei);
                             distSq = dx * dx + merchantCenterY * merchantCenterY;
                         }
                         dist = Math.sqrt(distSq);
@@ -100,40 +97,24 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
         var gemPack: { var gems: Array<tool.InventItem>; var realVal: Int; } = this.lootGen.createGemPack(cast(Data.dookuInteraction.byId.get(this.type).props.power, Int), cast(Data.dookuInteraction.byId.get(this.type).props.count, Int));
         for (gem in gemPack.gems) {
             this.lootGen.finalizeItem(gem, null, (null : level.Room), null);
-            var e: en.inter.ItemDrop;
-            e = new en.inter.ItemDrop(this.parent._level, cx, cy, gem, true, false);
+            var e: en.inter.ItemDrop = new en.inter.ItemDrop(this.parent._level, cx, cy, gem, true, false);
             e.init();
             e.onDropAsLoot();
-            var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataDookuInteraction = Data.dookuInteraction;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataDookuInteraction.byId;
-            var dookuInteraction: Data.DookuInteraction;
-            dookuInteraction = dataDookuInteraction.byId.get(this.type);
-            var props2: Data.DookuInteraction_props;
-            props2 = dookuInteraction.props;
-            var negBumpX: Float;
-            negBumpX = -cast(dookuInteraction.props.bumpX, Float);
-            var dataDookuInteraction2: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataDookuInteraction2 = Data.dookuInteraction;
-            var byId3: haxe.ds.StringMap<Dynamic>;
-            byId3 = dataDookuInteraction2.byId;
-            var dookuInteraction2: Data.DookuInteraction;
-            dookuInteraction2 = dataDookuInteraction2.byId.get(this.type);
-            var props3: Data.DookuInteraction_props;
-            props3 = dookuInteraction2.props;
-            var propsBumpX: Float;
-            propsBumpX = cast(dookuInteraction2.props.bumpX, Float);
-            var value2: Float;
-            value2 = negBumpX + Math.random() * (propsBumpX - negBumpX);
-            var dataDookuInteraction3: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataDookuInteraction3 = Data.dookuInteraction;
-            var byId4: haxe.ds.StringMap<Dynamic>;
-            byId4 = dataDookuInteraction3.byId;
-            var dookuInteraction3: Data.DookuInteraction;
-            dookuInteraction3 = dataDookuInteraction3.byId.get(this.type);
-            var props4: Data.DookuInteraction_props;
-            props4 = dookuInteraction3.props;
+            var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic> = Data.dookuInteraction;
+            var byId2: haxe.ds.StringMap<Dynamic> = dataDookuInteraction.byId;
+            var dookuInteraction: Data.DookuInteraction = dataDookuInteraction.byId.get(this.type);
+            var props2: Data.DookuInteraction_props = dookuInteraction.props;
+            var negBumpX: Float = -cast(dookuInteraction.props.bumpX, Float);
+            var dataDookuInteraction2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.dookuInteraction;
+            var byId3: haxe.ds.StringMap<Dynamic> = dataDookuInteraction2.byId;
+            var dookuInteraction2: Data.DookuInteraction = dataDookuInteraction2.byId.get(this.type);
+            var props3: Data.DookuInteraction_props = dookuInteraction2.props;
+            var propsBumpX: Float = cast(dookuInteraction2.props.bumpX, Float);
+            var value2: Float = negBumpX + Math.random() * (propsBumpX - negBumpX);
+            var dataDookuInteraction3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.dookuInteraction;
+            var byId4: haxe.ds.StringMap<Dynamic> = dataDookuInteraction3.byId;
+            var dookuInteraction3: Data.DookuInteraction = dataDookuInteraction3.byId.get(this.type);
+            var props4: Data.DookuInteraction_props = dookuInteraction3.props;
             e.bump(value2, cast(dookuInteraction3.props.bumpY, Float), null);
         }
     }
@@ -147,8 +128,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 var levelMap: LevelMap = (shopBooth._level == null ? null : shopBooth._level.map);
                 roomAt = levelMap.getRoomAt(shopBooth.cx, shopBooth.cy);
             }
-            var curMerchant2: en.inter.Merchant;
-            curMerchant2 = this.curMerchant;
+            var curMerchant2: en.inter.Merchant = this.curMerchant;
             var roomAt2: Room;
             if (curMerchant2._level == null) {
                 roomAt2 = null;
@@ -169,8 +149,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 var levelMap3: LevelMap = (shopReroll._level == null ? null : shopReroll._level.map);
                 roomAt3 = levelMap3.getRoomAt(shopReroll.cx, shopReroll.cy);
             }
-            var curMerchant3: en.inter.Merchant;
-            curMerchant3 = this.curMerchant;
+            var curMerchant3: en.inter.Merchant = this.curMerchant;
             var roomAt4: Room;
             if (curMerchant3._level == null) {
                 roomAt4 = null;
@@ -191,8 +170,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 var levelMap5: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
                 roomAt5 = levelMap5.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
-            var curMerchant4: en.inter.Merchant;
-            curMerchant4 = this.curMerchant;
+            var curMerchant4: en.inter.Merchant = this.curMerchant;
             var roomAt6: Room;
             if (curMerchant4._level == null) {
                 roomAt6 = null;
@@ -213,8 +191,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 var levelMap7: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
                 roomAt7 = levelMap7.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
-            var curMerchant5: en.inter.Merchant;
-            curMerchant5 = this.curMerchant;
+            var curMerchant5: en.inter.Merchant = this.curMerchant;
             var roomAt8: Room;
             if (curMerchant5._level == null) {
                 roomAt8 = null;

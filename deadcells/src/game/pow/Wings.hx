@@ -87,12 +87,9 @@ class Wings extends Power {
                         distSq = 99999.0;
                     } else {
                         var footRatio: Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = (target.cx + target.xr) - (e.cx + e.xr);
-                        var targetCenterY: Float;
-                        targetCenterY = (target.cy + target.yr) - footRatio * target.hei;
-                        var eCenterY: Float;
-                        eCenterY = (e.cy + e.yr) - footRatio * e.hei;
+                        var dx: Float = (target.cx + target.xr) - (e.cx + e.xr);
+                        var targetCenterY: Float = (target.cy + target.yr) - footRatio * target.hei;
+                        var eCenterY: Float = (e.cy + e.yr) - footRatio * e.hei;
                         var dyv: Float = targetCenterY - eCenterY;
                         distSq = dx * dx + dyv * dyv;
                     }
@@ -102,8 +99,7 @@ class Wings extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item5: tool.InventItem;
-                    item5 = this.item;
+                    var item5: tool.InventItem = this.item;
                     itemData2 = (item5.getItemData());
                 }
                 flag = dist > cast(itemData2.props.distance, Float);
@@ -117,37 +113,24 @@ class Wings extends Power {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (target._level == null ? null : target._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e.cx;
-                    var e1Cy3: Int;
-                    e1Cy3 = e.cy;
-                    if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
-                        flag3 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
-                    } else {
-                        flag3 = true;
-                    }
+                    var e1Cx3: Int = e.cx;
+                    var e1Cy3: Int = e.cy;
+                    flag3 = !(e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei)
+                        || levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                 }
                 var flag4: Bool;
                 if (flag3) {
                     flag4 = target.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || target.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var targetCx: Int;
-                    targetCx = Std.int((target.cx + target.xr) * 24.0 / 24.0);
-                    var targetCenterCy: Int;
-                    targetCenterCy = Std.int((((target.cy + target.yr) * 24.0) - target.hei * 0.5) / 24.0);
-                    var eCx: Int;
-                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var eCenterCy: Int;
-                    eCenterCy = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
+                    var targetCx: Int = Std.int((target.cx + target.xr) * 24.0 / 24.0);
+                    var targetCenterCy: Int = Std.int((((target.cy + target.yr) * 24.0) - target.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n5: Int;
-                        n5 = targetCx;
-                        var n6: Int;
-                        n6 = targetCenterCy;
-                        var n7: Int;
-                        n7 = eCx;
-                        var n8: Int;
-                        n8 = eCenterCy;
+                        var n5: Int = targetCx;
+                        var n6: Int = targetCenterCy;
+                        var n7: Int = eCx;
+                        var n8: Int = eCenterCy;
                         var levelMap2: LevelMap = (target._level == null ? null : target._level.map);
                         var levelMap3: LevelMap;
                         var collision: Int;
@@ -182,16 +165,14 @@ class Wings extends Power {
                         var flag6: Bool;
                         if (!flag5) {
                             var levelMap4: LevelMap = (target._level == null ? null : target._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = targetCx + targetCenterCy * levelMap4.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var cellIdx: Int = targetCx + targetCenterCy * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag6 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag6 = true;
@@ -232,16 +213,14 @@ class Wings extends Power {
                             var flag9: Bool;
                             if (!flag8) {
                                 var levelMap7: LevelMap = (target._level == null ? null : target._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag9 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -253,12 +232,9 @@ class Wings extends Power {
                         if (flag7) {
                             flag4 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - targetCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - targetCx;
-                            var flag10: Bool;
-                            flag10 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
+                            var diff: Int = eCenterCy - targetCenterCy;
+                            var diff2: Int = eCx - targetCx;
+                            var flag10: Bool = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag10) {
                                 n5 = targetCenterCy;
                                 n6 = targetCx;
@@ -273,20 +249,13 @@ class Wings extends Power {
                                 n6 = n8;
                                 n8 = swapT2;
                             }
-                            var diff3: Int;
-                            diff3 = n7 - n5;
-                            var diff4: Int;
-                            diff4 = n8 - n6;
-                            var absDiff: Int;
-                            absDiff = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
-                            var n20: Int;
-                            n20 = Math.floor(diff3 / 2.0);
-                            var n21: Int;
-                            n21 = n6;
-                            var n22: Int;
-                            n22 = (n6 < n8 ? 1 : -1);
-                            var flag11: Bool;
-                            flag11 = true;
+                            var diff3: Int = n7 - n5;
+                            var diff4: Int = n8 - n6;
+                            var absDiff: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                            var n20: Int = Math.floor(diff3 / 2.0);
+                            var n21: Int = n6;
+                            var n22: Int = (n6 < n8 ? 1 : -1);
+                            var flag11: Bool = true;
                             if (flag10) {
                                 for (i in n5...n7 + 1) {
                                     var levelMap8: LevelMap = (target._level == null ? null : target._level.map);
@@ -323,16 +292,14 @@ class Wings extends Power {
                                     var flag13: Bool;
                                     if (!flag12) {
                                         var levelMap10: LevelMap = (target._level == null ? null : target._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = n21 + i * levelMap10.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var cellIdx: Int = n21 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag13 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag13 = true; } else { flag13 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag13 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -341,8 +308,7 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n20 - absDiff;
+                                    var diff: Int = n20 - absDiff;
                                     n20 = diff;
                                     if (diff < 0) {
                                         n21 += n22;
@@ -385,16 +351,14 @@ class Wings extends Power {
                                     var flag15: Bool;
                                     if (!flag14) {
                                         var levelMap13: LevelMap = (target._level == null ? null : target._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n21 * levelMap13.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var cellIdx: Int = i2 + n21 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag15 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag15 = true; } else { flag15 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag15 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag15 = true;
@@ -403,8 +367,7 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n20 - absDiff;
+                                    var diff: Int = n20 - absDiff;
                                     n20 = diff;
                                     if (diff < 0) {
                                         n21 += n22;
@@ -415,24 +378,17 @@ class Wings extends Power {
                             flag4 = flag11;
                         }
                     } else {
-                        var n31: Int;
-                        n31 = targetCx;
-                        var n32: Int;
-                        n32 = targetCenterCy;
-                        var n33: Int;
-                        n33 = eCx;
-                        var n34: Int;
-                        n34 = eCenterCy;
+                        var n31: Int = targetCx;
+                        var n32: Int = targetCenterCy;
+                        var n33: Int = eCx;
+                        var n34: Int = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? target.isPositionEmptyWithoutOneWay : target.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(targetCx, targetCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag4 = false;
                         } else {
-                            var diff: Int;
-                            diff = eCenterCy - targetCenterCy;
-                            var diff2: Int;
-                            diff2 = eCx - targetCx;
-                            var flag16: Bool;
-                            flag16 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
+                            var diff: Int = eCenterCy - targetCenterCy;
+                            var diff2: Int = eCx - targetCx;
+                            var flag16: Bool = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag16) {
                                 n31 = targetCenterCy;
                                 n32 = targetCx;
@@ -447,28 +403,20 @@ class Wings extends Power {
                                 n32 = n34;
                                 n34 = swapT4;
                             }
-                            var diff3: Int;
-                            diff3 = n33 - n31;
-                            var diff4: Int;
-                            diff4 = n34 - n32;
-                            var absDiff: Int;
-                            absDiff = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
-                            var n40: Int;
-                            n40 = Math.floor(diff3 / 2.0);
-                            var n41: Int;
-                            n41 = n32;
-                            var n42: Int;
-                            n42 = (n32 < n34 ? 1 : -1);
-                            var flag17: Bool;
-                            flag17 = true;
+                            var diff3: Int = n33 - n31;
+                            var diff4: Int = n34 - n32;
+                            var absDiff: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                            var n40: Int = Math.floor(diff3 / 2.0);
+                            var n41: Int = n32;
+                            var n42: Int = (n32 < n34 ? 1 : -1);
+                            var flag17: Bool = true;
                             if (flag16) {
                                 for (i3 in n31...n33 + 1) {
                                     if (!isPositionEmptyWithoutOneWay(n41, i3)) {
                                         flag17 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n40 - absDiff;
+                                    var diff: Int = n40 - absDiff;
                                     n40 = diff;
                                     if (diff < 0) {
                                         n41 += n42;
@@ -481,8 +429,7 @@ class Wings extends Power {
                                         flag17 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n40 - absDiff;
+                                    var diff: Int = n40 - absDiff;
                                     n40 = diff;
                                     if (diff < 0) {
                                         n41 += n42;
@@ -560,26 +507,16 @@ class Wings extends Power {
                         distSq = 99999.0;
                     } else {
                         var footOffset: Float = 0.020833333333333332;
-                        var cx2: Float;
-                        cx2 = owner3.cx;
-                        var value3: Float;
-                        value3 = cx2 + owner3.xr;
-                        var e1Cx2: Float;
-                        e1Cx2 = e.cx;
-                        var value4: Float;
-                        value4 = value3 - (e1Cx2 + e.xr);
-                        var cy3: Float;
-                        cy3 = owner3.cy;
-                        var value5: Float;
-                        value5 = cy3 + owner3.yr;
-                        var value6: Float;
-                        value6 = value5 - footOffset * owner3.hei;
-                        var e1Cy3: Float;
-                        e1Cy3 = e.cy;
-                        var value7: Float;
-                        value7 = e1Cy3 + e.yr;
-                        var value8: Float;
-                        value8 = value7 - footOffset * e.hei;
+                        var cx2: Float = owner3.cx;
+                        var value3: Float = cx2 + owner3.xr;
+                        var e1Cx2: Float = e.cx;
+                        var value4: Float = value3 - (e1Cx2 + e.xr);
+                        var cy3: Float = owner3.cy;
+                        var value5: Float = cy3 + owner3.yr;
+                        var value6: Float = value5 - footOffset * owner3.hei;
+                        var e1Cy3: Float = e.cy;
+                        var value7: Float = e1Cy3 + e.yr;
+                        var value8: Float = value7 - footOffset * e.hei;
                         var deltaY: Float = value6 - value8;
                         distSq = value4 * value4 + deltaY * deltaY;
                     }
@@ -589,8 +526,7 @@ class Wings extends Power {
                 if (this.item == null) {
                     itemData = null;
                 } else {
-                    var item3: tool.InventItem;
-                    item3 = this.item;
+                    var item3: tool.InventItem = this.item;
                     itemData = (item3.getItemData());
                 }
                 flag = dist > cast(itemData.props.range, Float);
@@ -604,66 +540,46 @@ class Wings extends Power {
                 var pickLimit: Null<Int> = null;
                 var owner4: Entity = tmpOwner;
                 var is2: Bool = Std.is(e, en.inter.Door);
-                var flag3: Bool;
-                flag3 = (is2 || Std.is(e, en.active.EtheralDoorSocle)) && ({
+                var flag3: Bool = (is2 || Std.is(e, en.active.EtheralDoorSocle)) && ({
                     var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e.cx;
-                    var e1Cy: Int;
-                    e1Cy = e.cy;
+                    var e1Cx3: Int = e.cx;
+                    var e1Cy: Int = e.cy;
                     e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei ? levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0 : true;
                 });
                 var flag4: Bool;
                 if (flag3) {
-                    var leftECx: Int;
-                    leftECx = e.cx - 1;
+                    var leftECx: Int = e.cx - 1;
                     flag4 = owner4.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var cx5: Float;
-                    cx5 = owner4.cx;
-                    var cx: Int;
-                    cx = Std.int((cx5 + owner4.xr) * 24.0 / 24.0);
-                    var cy5: Float;
-                    cy5 = owner4.cy;
-                    var value9: Float;
-                    value9 = (cy5 + owner4.yr) * 24.0;
-                    var cy: Int;
-                    cy = Std.int((value9 - owner4.hei * 0.5) / 24.0);
-                    var e1Cx6: Float;
-                    e1Cx6 = e.cx;
-                    var cx2: Int;
-                    cx2 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
-                    var e1Cy6: Float;
-                    e1Cy6 = e.cy;
-                    var value10: Float;
-                    value10 = (e1Cy6 + e.yr) * 24.0;
-                    var cy2: Int;
-                    cy2 = Std.int((value10 - e.hei * 0.5) / 24.0);
+                    var cx5: Float = owner4.cx;
+                    var cx: Int = Std.int((cx5 + owner4.xr) * 24.0 / 24.0);
+                    var cy5: Float = owner4.cy;
+                    var value9: Float = (cy5 + owner4.yr) * 24.0;
+                    var cy: Int = Std.int((value9 - owner4.hei * 0.5) / 24.0);
+                    var e1Cx6: Float = e.cx;
+                    var cx2: Int = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
+                    var e1Cy6: Float = e.cy;
+                    var value10: Float = (e1Cy6 + e.yr) * 24.0;
+                    var cy2: Int = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = cx;
-                        var n7: Int;
-                        n7 = cy;
-                        var n8: Int;
-                        n8 = cx2;
-                        var n9: Int;
-                        n9 = cy2;
+                        var n6: Int = cx;
+                        var n7: Int = cy;
+                        var n8: Int = cx2;
+                        var n9: Int = cy2;
                         var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                        var flag5: Bool;
-                        flag5 = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
+                        var flag5: Bool = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0))
+                            || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                         var flag6: Bool;
                         if (!flag5) {
                             var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = cx + cy * levelMap3.wid;
+                            var pickLimit2: Int = cast(pickLimit, Int);
+                            var cellIdx: Int = cx + cy * levelMap3.wid;
                             if (cellIdx >= levelMap3.fastSpots.length) {
                                 flag6 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap3.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
+                                var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
+                                flag6 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag6 = true;
@@ -671,21 +587,19 @@ class Wings extends Power {
                         var flag7: Bool;
                         if (flag6) {
                             var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                            var flag8: Bool;
-                            flag8 = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            var flag8: Bool = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0))
+                                || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag9: Bool;
                             if (!flag8) {
                                 var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = cx2 + cy2 * levelMap5.wid;
+                                var pickLimit3: Int = cast(pickLimit, Int);
+                                var cellIdx: Int = cx2 + cy2 * levelMap5.wid;
                                 if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap5.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
+                                    var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
+                                    flag9 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag9 = true;
@@ -697,16 +611,11 @@ class Wings extends Power {
                         if (flag7) {
                             flag4 = false;
                         } else {
-                            var dy: Int;
-                            dy = cy2 - cy;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var steep: Bool;
-                            steep = absDy > absDx;
+                            var dy: Int = cy2 - cy;
+                            var dx: Int = cx2 - cx;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var steep: Bool = absDy > absDx;
                             if (steep) {
                                 n6 = cy;
                                 n7 = cx;
@@ -714,47 +623,36 @@ class Wings extends Power {
                                 n9 = cx2;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff: Int;
-                            diff = n8 - n6;
-                            var diff2: Int;
-                            diff2 = n9 - n7;
-                            var absDiff: Int;
-                            absDiff = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
-                            var n21: Int;
-                            n21 = Math.floor(diff / 2.0);
-                            var n22: Int;
-                            n22 = n7;
-                            var n23: Int;
-                            n23 = (n7 < n9 ? 1 : -1);
-                            var flag11: Bool;
-                            flag11 = true;
+                            var diff: Int = n8 - n6;
+                            var diff2: Int = n9 - n7;
+                            var absDiff: Int = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
+                            var n21: Int = Math.floor(diff / 2.0);
+                            var n22: Int = n7;
+                            var n23: Int = (n7 < n9 ? 1 : -1);
+                            var flag11: Bool = true;
                             if (steep) {
                                 for (i in n6...n8 + 1) {
                                     var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                    var flag12: Bool;
-                                    flag12 = (n22 >= 0 && n22 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n22, i) && levelMap6.collisions[n22 + i * levelMap6.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n22 >= 0 && n22 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n22 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                    var flag12: Bool = (n22 >= 0 && n22 < levelMap6.wid && i >= 0 && i < levelMap6.hei) && (!(levelMap6.hasColl(n22, i) && levelMap6.collisions[n22 + i * levelMap6.wid] & 4 == 0))
+                                        || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n22 >= 0 && n22 < probeMap.wid && i >= 0 && i < probeMap.hei && (probeMap.collisions[n22 + i * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i + 1)) || ({ var probeY: Int = i - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag13: Bool;
                                     if (!flag12) {
                                         var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = n22 + i * levelMap7.wid;
+                                        var pickLimit4: Int = cast(pickLimit, Int);
+                                        var cellIdx: Int = n22 + i * levelMap7.wid;
                                         if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag13 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap7.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag13 = true; } else { flag13 = false; }
+                                            var fastSpot3: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                            flag13 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -763,8 +661,7 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff2: Int;
-                                    diff2 = n21 - absDiff;
+                                    var diff2: Int = n21 - absDiff;
                                     n21 = diff2;
                                     if (diff2 < 0) {
                                         n22 += n23;
@@ -774,21 +671,19 @@ class Wings extends Power {
                             } else {
                                 for (i2 in n6...n8 + 1) {
                                     var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                    var flag14: Bool;
-                                    flag14 = (i2 >= 0 && i2 < levelMap8.wid && n22 >= 0 && n22 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n22) && levelMap8.collisions[i2 + n22 * levelMap8.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); i2 >= 0 && i2 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i2 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                    var flag14: Bool = (i2 >= 0 && i2 < levelMap8.wid && n22 >= 0 && n22 < levelMap8.hei) && (!(levelMap8.hasColl(i2, n22) && levelMap8.collisions[i2 + n22 * levelMap8.wid] & 4 == 0))
+                                        || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); i2 >= 0 && i2 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i2 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i2, n22 + 1)) || ({ var probeY: Int = n22 - 1; i2 >= 0 && i2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                                     var flag15: Bool;
                                     if (!flag14) {
                                         var levelMap9: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n22 * levelMap9.wid;
+                                        var pickLimit5: Int = cast(pickLimit, Int);
+                                        var cellIdx: Int = i2 + n22 * levelMap9.wid;
                                         if (cellIdx >= levelMap9.fastSpots.length) {
                                             flag15 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap9.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag15 = true; } else { flag15 = false; }
+                                            var fastSpot4: SpotFlags = levelMap9.fastSpots[cellIdx];
+                                            flag15 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag15 = true;
@@ -797,8 +692,7 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var diff2: Int;
-                                    diff2 = n21 - absDiff;
+                                    var diff2: Int = n21 - absDiff;
                                     n21 = diff2;
                                     if (diff2 < 0) {
                                         n22 += n23;
@@ -809,26 +703,17 @@ class Wings extends Power {
                             flag4 = flag11;
                         }
                     } else {
-                        var n28: Int;
-                        n28 = cx;
-                        var n29: Int;
-                        n29 = cy;
-                        var n30: Int;
-                        n30 = cx2;
-                        var n31: Int;
-                        n31 = cy2;
+                        var n28: Int = cx;
+                        var n29: Int = cy;
+                        var n30: Int = cx2;
+                        var n31: Int = cy2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                         if (isPositionEmptyWithoutOneWay(cx, cy) && isPositionEmptyWithoutOneWay(cx2, cy2)) {
-                            var dy: Int;
-                            dy = cy2 - cy;
-                            var dx: Int;
-                            dx = cx2 - cx;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDx: Int;
-                            absDx = (dx < 0 ? -dx : dx);
-                            var steep: Bool;
-                            steep = absDy > absDx;
+                            var dy: Int = cy2 - cy;
+                            var dx: Int = cx2 - cx;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var steep: Bool = absDy > absDx;
                             if (steep) {
                                 n28 = cy;
                                 n29 = cx;
@@ -836,39 +721,28 @@ class Wings extends Power {
                                 n31 = cx2;
                             }
                             if (n30 < n28) {
-                                var n36: Int;
-                                n36 = n28;
+                                var n36: Int = n28;
                                 n28 = n30;
                                 n30 = n36;
-                                var n37: Int;
-                                n37 = n29;
+                                var n37: Int = n29;
                                 n29 = n31;
                                 n31 = n37;
                             }
-                            var diff: Int;
-                            diff = n30 - n28;
-                            var diff2: Int;
-                            diff2 = n31 - n29;
-                            var absDiff: Int;
-                            absDiff = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
-                            var n41: Int;
-                            n41 = Math.floor(diff / 2.0);
-                            var n42: Int;
-                            n42 = n29;
-                            var n43: Int;
-                            n43 = (n29 < n31 ? 1 : -1);
-                            var flag17: Bool;
-                            flag17 = true;
+                            var diff: Int = n30 - n28;
+                            var diff2: Int = n31 - n29;
+                            var absDiff: Int = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
+                            var n41: Int = Math.floor(diff / 2.0);
+                            var n42: Int = n29;
+                            var n43: Int = (n29 < n31 ? 1 : -1);
+                            var flag17: Bool = true;
                             if (steep) {
                                 for (i3 in n28...n30 + 1) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n42, i3);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n42, i3);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag17 = false;
                                         break;
                                     }
-                                    var diff2: Int;
-                                    diff2 = n41 - absDiff;
+                                    var diff2: Int = n41 - absDiff;
                                     n41 = diff2;
                                     if (diff2 < 0) {
                                         n42 += n43;
@@ -877,14 +751,12 @@ class Wings extends Power {
                                 }
                             } else {
                                 for (i4 in n28...n30 + 1) {
-                                    var isPositionEmptyWithoutOneWay2: Bool;
-                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n42);
+                                    var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n42);
                                     if (!isPositionEmptyWithoutOneWay2) {
                                         flag17 = false;
                                         break;
                                     }
-                                    var diff2: Int;
-                                    diff2 = n41 - absDiff;
+                                    var diff2: Int = n41 - absDiff;
                                     n41 = diff2;
                                     if (diff2 < 0) {
                                         n42 += n43;
@@ -912,8 +784,7 @@ class Wings extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item5: tool.InventItem;
-                    item5 = this.item;
+                    var item5: tool.InventItem = this.item;
                     itemData2 = (item5.getItemData());
                 }
                 var followUpAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner5, item4, itemData2.props.power);
@@ -1009,24 +880,12 @@ class Wings extends Power {
         var distSq: Float;
         var itemData2: Data.Item;
         var propsCount: String;
-        var hasColl: Bool;
-        var flag: Bool;
-        var flag2: Bool;
-        var itemData: Bool;
         var n: Int;
-        var flag3: Bool;
-        var eCd: Bool;
         var n2: Int;
-        var flag4: Bool;
         var flag5: Bool;
-        var flag6: Bool;
-        var flag7: Bool;
         var n4: Int;
         var flag8: Bool;
-        var flag9: Bool;
-        var flag10: Bool;
         var n6: Int;
-        var flag11: Bool;
         var arg0Owner: Entity = this.owner;
         if (e == null) {
             dist = 99999.0;
@@ -1079,17 +938,16 @@ class Wings extends Power {
             }
             itemData2 = (arg0Item._itemData);
         }
+        var flag11: Bool;
         if (!(cast(itemData2.props.range, Float) < dist)) {
             var arg0Owner2: Entity = this.owner;
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = arg0Owner2;
-            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var owner3: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
-                hasColl = owner3.hasColl((e.cx), (e.cy));
-            } else {
-                hasColl = false;
-            }
+            var hasColl: Bool;
+            hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                && (arg0Owner2._level == null ? null : arg0Owner2._level.map).hasColl((e.cx), (e.cy));
+            var flag: Bool;
             if (hasColl) {
                 flag = arg0Owner2.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || arg0Owner2.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
@@ -1103,6 +961,7 @@ class Wings extends Power {
                     var n3: Int = eCx;
                     var n13: Int = eCenterCy;
                     var levelMap: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                    var flag2: Bool;
                     if (!(arg0OwnerCx >= 0 && arg0OwnerCx < levelMap.wid && arg0OwnerCenterCy >= 0 && arg0OwnerCenterCy < levelMap.hei) || levelMap.hasColl(arg0OwnerCx, arg0OwnerCenterCy) && levelMap.collisions[arg0OwnerCx + arg0OwnerCenterCy * levelMap.wid] & 4 == 0) {
                         if (rtFlag) {
                             var levelMap2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
@@ -1126,6 +985,7 @@ class Wings extends Power {
                     } else {
                         flag2 = true;
                     }
+                    var itemData: Bool;
                     if (!flag2) {
                         var levelMap3: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
                         var rtLimit2: Int = cast(rtLimit, Int);
@@ -1134,13 +994,15 @@ class Wings extends Power {
                             itemData = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap3.fastSpots[kind5];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { itemData = true; } else { itemData = false; }
+                            itemData = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         itemData = true;
                     }
+                    var flag4: Bool;
                     if (itemData) {
                         var levelMap4: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
+                        var flag3: Bool;
                         if (!(eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei) || levelMap4.hasColl(eCx, eCenterCy) && levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 == 0) {
                             if (rtFlag) {
                                 var propsDps2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
@@ -1164,6 +1026,7 @@ class Wings extends Power {
                         } else {
                             flag3 = true;
                         }
+                        var eCd: Bool;
                         if (!flag3) {
                             var levelMap5: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
                             var rtLimit3: Int = cast(rtLimit, Int);
@@ -1172,7 +1035,7 @@ class Wings extends Power {
                                 eCd = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { eCd = true; } else { eCd = false; }
+                                eCd = fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             eCd = true;
@@ -1213,6 +1076,7 @@ class Wings extends Power {
                         if (flag12) {
                             for (i2 in n11...(n3 + 1)) {
                                 var levelMap6: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var flag6: Bool;
                                 if (!(n25 >= 0 && n25 < levelMap6.wid && i2 >= 0 && i2 < levelMap6.hei) || (n25 >= 0 && n25 < levelMap6.wid && i2 >= 0 && i2 < levelMap6.hei ? levelMap6.collisions[n25 + i2 * levelMap6.wid] & 1 != 0 : true) && levelMap6.collisions[n25 + i2 * levelMap6.wid] & 4 == 0) {
                                     if (rtFlag) {
                                         var levelMap7: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
@@ -1236,6 +1100,7 @@ class Wings extends Power {
                                 } else {
                                     flag6 = true;
                                 }
+                                var flag7: Bool;
                                 if (!flag6) {
                                     var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit4: Int = cast(rtLimit, Int);
@@ -1244,7 +1109,8 @@ class Wings extends Power {
                                         flag7 = false;
                                     } else {
                                         var fastSpot3: SpotFlags = levelMap8.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
+                                        flag7 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag7 = true;
@@ -1262,6 +1128,7 @@ class Wings extends Power {
                         } else {
                             for (i3 in n11...(n3 + 1)) {
                                 var levelMap9: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
+                                var flag9: Bool;
                                 if (!(i3 >= 0 && i3 < levelMap9.wid && n25 >= 0 && n25 < levelMap9.hei) || (i3 >= 0 && i3 < levelMap9.wid && n25 >= 0 && n25 < levelMap9.hei ? levelMap9.collisions[i3 + n25 * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[i3 + n25 * levelMap9.wid] & 4 == 0) {
                                     if (rtFlag) {
                                         var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
@@ -1285,6 +1152,7 @@ class Wings extends Power {
                                 } else {
                                     flag9 = true;
                                 }
+                                var flag10: Bool;
                                 if (!flag9) {
                                     var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit5: Int = cast(rtLimit, Int);
@@ -1293,7 +1161,8 @@ class Wings extends Power {
                                         flag10 = false;
                                     } else {
                                         var fastSpot4: SpotFlags = levelMap11.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag10 = true; } else { flag10 = false; }
+                                        flag10 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag10 = true;
@@ -1658,13 +1527,13 @@ class Wings extends Power {
         controller2.getMovementSticks(true);
         var value:Float;{var up=12;var down=10;    var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
             if(controller2.manualLock||controller2.parent.isLocked||controller2.parent.exclusiveId!=null&&controller2.parent.exclusiveId!=controller2.id||Sys.time()<controller2.parent.suspendTimer)value=0.;else{
-                var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                 if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value=-1.*n;else{
-                    var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value=1.*n;else value=0.;}}}
         var lastFrameDy: Int;
         if (value < 0.0) {
@@ -1675,13 +1544,13 @@ class Wings extends Power {
             controller3.getMovementSticks(true);
             var value2:Float;{var up=12;var down=10;        var leftDeadZone3: Null<Float> = controller3.leftDeadZone;
                 if(controller3.manualLock||controller3.parent.isLocked||controller3.parent.exclusiveId!=null&&controller3.parent.exclusiveId!=controller3.id||Sys.time()<controller3.parent.suspendTimer)value2=0.;else{
-                    var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value2=-1.*n2;else{
-                        var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value2=1.*n2;else value2=0.;}}}
             lastFrameDy = (value2 > 0.0 ? -1 : 0);
         }
@@ -1696,13 +1565,13 @@ class Wings extends Power {
             controller4.getMovementSticks(true);
             var value3:Float;{var up=12;var down=10;        var leftDeadZone4: Null<Float> = controller4.leftDeadZone;
                 if(controller4.manualLock||controller4.parent.isLocked||controller4.parent.exclusiveId!=null&&controller4.parent.exclusiveId!=controller4.id||Sys.time()<controller4.parent.suspendTimer)value3=0.;else{
-                    var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value3=-1.*n3;else{
-                        var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value3=1.*n3;else value3=0.;}}}
             flag = value3 < 0.0;
         } else {
@@ -1729,13 +1598,13 @@ class Wings extends Power {
             controller5.getMovementSticks(true);
             var value4:Float;{var up=12;var down=10;        var leftDeadZone5: Null<Float> = controller5.leftDeadZone;
                 if(controller5.manualLock||controller5.parent.isLocked||controller5.parent.exclusiveId!=null&&controller5.parent.exclusiveId!=controller5.id||Sys.time()<controller5.parent.suspendTimer)value4=0.;else{
-                    var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value4=-1.*n4;else{
-                        var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value4=1.*n4;else value4=0.;}}}
             flag2 = !(value4 < 0.0);
         } else {
@@ -1748,13 +1617,13 @@ class Wings extends Power {
             controller6.getMovementSticks(true);
             var value5:Float;{var up=12;var down=10;        var leftDeadZone6: Null<Float> = controller6.leftDeadZone;
                 if(controller6.manualLock||controller6.parent.isLocked||controller6.parent.exclusiveId!=null&&controller6.parent.exclusiveId!=controller6.id||Sys.time()<controller6.parent.suspendTimer)value5=0.;else{
-                    var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value5=-1.*n5;else{
-                        var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value5=1.*n5;else value5=0.;}}}
             flag3 = value5 > 0.0;
         } else {
@@ -1768,13 +1637,13 @@ class Wings extends Power {
             controller7.getMovementSticks(true);
             var value6:Float;{var up=12;var down=10;        var leftDeadZone7: Null<Float> = controller7.leftDeadZone;
                 if(controller7.manualLock||controller7.parent.isLocked||controller7.parent.exclusiveId!=null&&controller7.parent.exclusiveId!=controller7.id||Sys.time()<controller7.parent.suspendTimer)value6=0.;else{
-                    var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value6=-1.*n6;else{
-                        var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value6=1.*n6;else value6=0.;}}}
             flag4 = value6 < 0.0;
         } else {
@@ -1791,7 +1660,7 @@ class Wings extends Power {
             flag5 = false;
         } else {
             var fastSpot: SpotFlags = levelMap.fastSpots[idx];
-            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag5 = true; } else { flag5 = false; }
+            flag5 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
         }
         var flag6: Bool;
         if (flag5) {
@@ -1800,13 +1669,13 @@ class Wings extends Power {
             controller8.getMovementSticks(true);
             var value7:Float;{var up=12;var down=10;        var leftDeadZone8: Null<Float> = controller8.leftDeadZone;
                 if(controller8.manualLock||controller8.parent.isLocked||controller8.parent.exclusiveId!=null&&controller8.parent.exclusiveId!=controller8.id||Sys.time()<controller8.parent.suspendTimer)value7=0.;else{
-                    var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value7=-1.*n8;else{
-                        var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value7=1.*n8;else value7=0.;}}}
             flag6 = value7 > 0.0;
         } else {
@@ -1822,7 +1691,7 @@ class Wings extends Power {
             flag7 = false;
         } else {
             var fastSpot2: SpotFlags = levelMap2.fastSpots[idx2];
-            if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag7 = true; } else { flag7 = false; }
+            flag7 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
         }
         var flag8: Bool;
         if (flag7) {
@@ -1831,13 +1700,13 @@ class Wings extends Power {
             controller9.getMovementSticks(true);
             var value8:Float;{var up=12;var down=10;        var leftDeadZone9: Null<Float> = controller9.leftDeadZone;
                 if(controller9.manualLock||controller9.parent.isLocked||controller9.parent.exclusiveId!=null&&controller9.parent.exclusiveId!=controller9.id||Sys.time()<controller9.parent.suspendTimer)value8=0.;else{
-                    var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value8=-1.*n10;else{
-                        var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value8=1.*n10;else value8=0.;}}}
             flag8 = value8 > 0.0;
         } else {
@@ -1853,7 +1722,7 @@ class Wings extends Power {
             flag9 = false;
         } else {
             var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx];
-            if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag9 = true; } else { flag9 = false; }
+            flag9 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
         }
         var flag10: Bool;
         if (flag9) {
@@ -1862,13 +1731,13 @@ class Wings extends Power {
             controller10.getMovementSticks(true);
             var value9:Float;{var up=12;var down=10;        var leftDeadZone10: Null<Float> = controller10.leftDeadZone;
                 if(controller10.manualLock||controller10.parent.isLocked||controller10.parent.exclusiveId!=null&&controller10.parent.exclusiveId!=controller10.id||Sys.time()<controller10.parent.suspendTimer)value9=0.;else{
-                    var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value9=-1.*n12;else{
-                        var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value9=1.*n12;else value9=0.;}}}
             flag10 = !(value9 < 0.0);
         } else {
@@ -1881,13 +1750,13 @@ class Wings extends Power {
             controller11.getMovementSticks(true);
             var value10:Float;{var up=12;var down=10;        var leftDeadZone11: Null<Float> = controller11.leftDeadZone;
                 if(controller11.manualLock||controller11.parent.isLocked||controller11.parent.exclusiveId!=null&&controller11.parent.exclusiveId!=controller11.id||Sys.time()<controller11.parent.suspendTimer)value10=0.;else{
-                    var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                    var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                     if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value10=-1.*n13;else{
-                        var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)one=false;else one=hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)two=false;else two=hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; if(controller.mode&tool.Controller.ENABLE_KEY==0||binding<0)three=false;else three=hxd.Key.isDown(binding);}else three=true;
+                        var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
                         if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value10=1.*n13;else value10=0.;}}}
             if (value10 > 0.0) {
                 while (true) {
@@ -1901,7 +1770,7 @@ class Wings extends Power {
                         flag11 = false;
                     } else {
                         var fastSpot4: SpotFlags = levelMap.fastSpots[cellIdx];
-                        if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag11 = true; } else { flag11 = false; }
+                        flag11 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
                     }
                     if (!flag11) {
                         break;
@@ -1967,13 +1836,9 @@ class Wings extends Power {
             owner.dy += this.owner.gravity * (this.owner.affects[11].length > 0 ? 2.4 : 1.5);
         }
         var dodgeSkill: tool.mainSkills.Dodge = (cast ((cast this.owner : en.Hero).mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Dodge)) : tool.mainSkills.Dodge);
-        var flag12: Bool;
-        if (dodgeSkill != null && dodgeSkill.isActive()) {
-            flag12 = ((dodgeSkill.cd.getF("active")) : Float) / dodgeSkill.cd.baseFps > 0.25;
-        } else {
-            flag12 = false;
-        }
-        if (flag12) {
+        if (dodgeSkill != null
+            && dodgeSkill.isActive()
+            && ((dodgeSkill.cd.getF("active")) : Float) / dodgeSkill.cd.baseFps > 0.25) {
             this.owner.dy = 0.0;
             var owner6: Entity = this.owner;
             var bdx: Float = owner6.bdx;
@@ -2029,10 +1894,8 @@ class Wings extends Power {
             }
             var flag2: Bool;
             if (this.owner.affects[3].length > 0) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var frames: Float;
-                frames = 0.1 * this.cd.baseFps;
+                var cd3: tool.Cooldown = this.cd;
+                var frames: Float = 0.1 * this.cd.baseFps;
                 var flag3: Bool;
                 if (cd3.has("wingsDodgeFx")) {
                     flag3 = true;
@@ -2060,14 +1923,10 @@ class Wings extends Power {
                 flag4 = false;
             }
             if (!flag4 && this.owner.distToGroundCase() <= 4.0) {
-                var groundY: Int;
-                groundY = (this.owner._level.map.getGroundY(this.owner.cx, this.owner.cy) + 1) * 24;
-                var owner4: Entity;
-                owner4 = this.owner;
-                var owner2: Entity;
-                owner2 = this.owner;
-                var owner3: Entity;
-                owner3 = this.owner;
+                var groundY: Int = (this.owner._level.map.getGroundY(this.owner.cx, this.owner.cy) + 1) * 24;
+                var owner4: Entity = this.owner;
+                var owner2: Entity = this.owner;
+                var owner3: Entity = this.owner;
                 this.owner._level.fx.lightningBoltWhip((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, (owner3.cx + owner3.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1), groundY, Math.random() * 5.0, 8158428, 16770905, true);
             }
         }

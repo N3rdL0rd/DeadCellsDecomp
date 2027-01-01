@@ -89,15 +89,15 @@ class Torch extends en.Bullet {
         if (this.fireActive) {
             var levelMap2: LevelMap = this._level.map;
             var cellIdx: Int = this.lastStablePt.cx + this.lastStablePt.cy * levelMap2.wid;
-            var levelMap: Bool;
             var fastSpot: SpotFlags;
             var n2: Int;
+            var levelMap: Bool;
             if (cellIdx >= levelMap2.fastSpots.length) {
                 levelMap = false;
             } else {
                 fastSpot = levelMap2.fastSpots[cellIdx];
                 var spotK: Int = 5;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { levelMap = true; } else { levelMap = false; }
+                levelMap = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (levelMap) {
                 this._level.fx.fireWatered(this);
@@ -112,10 +112,7 @@ class Torch extends en.Bullet {
         var n3: Int;
         var flag: Bool;
         var n4: Bool;
-        var flag3: Bool;
         var n2: Bool;
-        var levelMap2: Bool;
-        var fastSpot2: Bool;
         var ignoreOneWay: Bool = false;
         var ignoreSpotType: Null<Int> = null;
         var self: Entity = this;
@@ -130,23 +127,19 @@ class Torch extends en.Bullet {
         } else {
             var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
             var levelMap4: LevelMap;
-            var flag5: Bool;
-            flag5 = (cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) && (!(levelMap3.hasColl(cx, cy) && levelMap3.collisions[cx + cy * levelMap3.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap4 = (self._level == null ? null : self._level.map); cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && (levelMap4.collisions[cx + cy * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[cx + probeY * levelMap4.wid] & 512 != 0; }))); }));
+            var flag5: Bool = (cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) && (!(levelMap3.hasColl(cx, cy) && levelMap3.collisions[cx + cy * levelMap3.wid] & 4 == 0))
+                || (ignoreOneWay && ({ levelMap4 = (self._level == null ? null : self._level.map); cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && (levelMap4.collisions[cx + cy * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[cx + probeY * levelMap4.wid] & 512 != 0; }))); }));
             if (!flag5) {
                 if (ignoreSpotType != null) {
                     var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
-                    var ignoreSpotType2: Int;
-                    ignoreSpotType2 = cast(ignoreSpotType, Int);
-                    var cellIdx: Int;
-                    cellIdx = cx + cy * levelMap5.wid;
+                    var ignoreSpotType2: Int = cast(ignoreSpotType, Int);
+                    var cellIdx: Int = cx + cy * levelMap5.wid;
                     if (cellIdx >= levelMap5.fastSpots.length) {
                         flag4 = false;
                     } else {
-                        var fastSpot3: SpotFlags;
-                        fastSpot3 = levelMap5.fastSpots[cellIdx];
-                        var flag6: Bool;
-                        if (fastSpot3 != null && (ignoreSpotType2 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType2 != 0) { flag6 = true; } else { flag6 = false; }
-                        flag4 = flag6;
+                        var fastSpot3: SpotFlags = levelMap5.fastSpots[cellIdx];
+                        flag4 = fastSpot3 != null
+                            && (ignoreSpotType2 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType2 != 0;
                     }
                 } else {
                     flag4 = false;
@@ -164,23 +157,19 @@ class Torch extends en.Bullet {
             } else {
                 var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
                 var levelMap8: LevelMap;
-                var flag2: Bool;
-                flag2 = (x2 >= 0 && x2 < levelMap7.wid && y >= 0 && y < levelMap7.hei) && (!(levelMap7.hasColl(x2, y) && levelMap7.collisions[x2 + y * levelMap7.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap8 = (self._level == null ? null : self._level.map); x2 >= 0 && x2 < levelMap8.wid && y >= 0 && y < levelMap8.hei && (levelMap8.collisions[x2 + y * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(x2, y + 1)) || ({ var probeY: Int = y - 1; x2 >= 0 && x2 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[x2 + probeY * levelMap8.wid] & 512 != 0; }))); }));
+                var flag2: Bool = (x2 >= 0 && x2 < levelMap7.wid && y >= 0 && y < levelMap7.hei) && (!(levelMap7.hasColl(x2, y) && levelMap7.collisions[x2 + y * levelMap7.wid] & 4 == 0))
+                    || (ignoreOneWay && ({ levelMap8 = (self._level == null ? null : self._level.map); x2 >= 0 && x2 < levelMap8.wid && y >= 0 && y < levelMap8.hei && (levelMap8.collisions[x2 + y * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(x2, y + 1)) || ({ var probeY: Int = y - 1; x2 >= 0 && x2 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[x2 + probeY * levelMap8.wid] & 512 != 0; }))); }));
                 if (!flag2) {
                     if (ignoreSpotType != null) {
                         var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
-                        var ignoreSpotType3: Int;
-                        ignoreSpotType3 = cast(ignoreSpotType, Int);
-                        var cellIdx: Int;
-                        cellIdx = x2 + y * levelMap9.wid;
+                        var ignoreSpotType3: Int = cast(ignoreSpotType, Int);
+                        var cellIdx: Int = x2 + y * levelMap9.wid;
                         if (cellIdx >= levelMap9.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap9.fastSpots[cellIdx];
-                            var flag9: Bool;
-                            if (fastSpot4 != null && (ignoreSpotType3 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType3 != 0) { flag9 = true; } else { flag9 = false; }
-                            flag8 = flag9;
+                            var fastSpot4: SpotFlags = levelMap9.fastSpots[cellIdx];
+                            flag8 = fastSpot4 != null
+                                && (ignoreSpotType3 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType3 != 0;
                         }
                     } else {
                         flag8 = false;
@@ -193,6 +182,7 @@ class Torch extends en.Bullet {
         } else {
             flag7 = true;
         }
+var flag3: Bool;
 var flag3: Bool;
         if (flag7) {
             flag3 = false;
@@ -234,23 +224,19 @@ var flag3: Bool;
                 } else {
                     var levelMap11: LevelMap = (self._level == null ? null : self._level.map);
                     var levelMap12: LevelMap;
-                    var flag12: Bool;
-                    flag12 = (cy3 >= 0 && cy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) && (!(levelMap11.hasColl(cy3, i) && levelMap11.collisions[cy3 + i * levelMap11.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap12 = (self._level == null ? null : self._level.map); cy3 >= 0 && cy3 < levelMap12.wid && i >= 0 && i < levelMap12.hei && (levelMap12.collisions[cy3 + i * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(cy3, i + 1)) || ({ var probeY: Int = i - 1; cy3 >= 0 && cy3 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[cy3 + probeY * levelMap12.wid] & 512 != 0; }))); }));
+                    var flag12: Bool = (cy3 >= 0 && cy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) && (!(levelMap11.hasColl(cy3, i) && levelMap11.collisions[cy3 + i * levelMap11.wid] & 4 == 0))
+                        || (ignoreOneWay && ({ levelMap12 = (self._level == null ? null : self._level.map); cy3 >= 0 && cy3 < levelMap12.wid && i >= 0 && i < levelMap12.hei && (levelMap12.collisions[cy3 + i * levelMap12.wid] & 8 != 0 && (!(levelMap12.hasColl(cy3, i + 1)) || ({ var probeY: Int = i - 1; cy3 >= 0 && cy3 < levelMap12.wid && probeY >= 0 && probeY < levelMap12.hei && levelMap12.collisions[cy3 + probeY * levelMap12.wid] & 512 != 0; }))); }));
                     if (!flag12) {
                         if (ignoreSpotType != null) {
                             var levelMap13: LevelMap = (self._level == null ? null : self._level.map);
-                            var ignoreSpotType4: Int;
-                            ignoreSpotType4 = cast(ignoreSpotType, Int);
-                            var cellIdx: Int;
-                            cellIdx = cy3 + i * levelMap13.wid;
+                            var ignoreSpotType4: Int = cast(ignoreSpotType, Int);
+                            var cellIdx: Int = cy3 + i * levelMap13.wid;
                             if (cellIdx >= levelMap13.fastSpots.length) {
                                 flag11 = false;
                             } else {
-                                var fastSpot5: SpotFlags;
-                                fastSpot5 = levelMap13.fastSpots[cellIdx];
-                                var flag13: Bool;
-                                if (fastSpot5 != null && (ignoreSpotType4 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << ignoreSpotType4 != 0) { flag13 = true; } else { flag13 = false; }
-                                flag11 = flag13;
+                                var fastSpot5: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                flag11 = fastSpot5 != null
+                                    && (ignoreSpotType4 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << ignoreSpotType4 != 0;
                             }
                         } else {
                             flag11 = false;
@@ -263,8 +249,7 @@ var flag3: Bool;
                     flag10 = false;
                     break;
                 }
-                var diff2: Int;
-                diff2 = n14 - absDiff2;
+                var diff2: Int = n14 - absDiff2;
                 n14 = diff2;
                 if (diff2 < 0) {
                     cy3 += n15;
@@ -273,6 +258,7 @@ var flag3: Bool;
             }
         } else {
             for (i2 in cx...this2 + 1) {
+                var levelMap2: Bool;
                 var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var flag14: Bool;
                 if (levelMap2 == null) {
@@ -280,23 +266,20 @@ var flag3: Bool;
                 } else {
                     var levelMap14: LevelMap = (self._level == null ? null : self._level.map);
                     var levelMap15: LevelMap;
-                    var flag15: Bool;
-                    flag15 = (i2 >= 0 && i2 < levelMap14.wid && cy3 >= 0 && cy3 < levelMap14.hei) && (!(levelMap14.hasColl(i2, cy3) && levelMap14.collisions[i2 + cy3 * levelMap14.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap15 = (self._level == null ? null : self._level.map); i2 >= 0 && i2 < levelMap15.wid && cy3 >= 0 && cy3 < levelMap15.hei && (levelMap15.collisions[i2 + cy3 * levelMap15.wid] & 8 != 0 && (!(levelMap15.hasColl(i2, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; i2 >= 0 && i2 < levelMap15.wid && probeY >= 0 && probeY < levelMap15.hei && levelMap15.collisions[i2 + probeY * levelMap15.wid] & 512 != 0; }))); }));
+                    var flag15: Bool = (i2 >= 0 && i2 < levelMap14.wid && cy3 >= 0 && cy3 < levelMap14.hei) && (!(levelMap14.hasColl(i2, cy3) && levelMap14.collisions[i2 + cy3 * levelMap14.wid] & 4 == 0))
+                        || (ignoreOneWay && ({ levelMap15 = (self._level == null ? null : self._level.map); i2 >= 0 && i2 < levelMap15.wid && cy3 >= 0 && cy3 < levelMap15.hei && (levelMap15.collisions[i2 + cy3 * levelMap15.wid] & 8 != 0 && (!(levelMap15.hasColl(i2, cy3 + 1)) || ({ var probeY: Int = cy3 - 1; i2 >= 0 && i2 < levelMap15.wid && probeY >= 0 && probeY < levelMap15.hei && levelMap15.collisions[i2 + probeY * levelMap15.wid] & 512 != 0; }))); }));
                     if (!flag15) {
                         if (ignoreSpotType != null) {
                             var levelMap16: LevelMap = (self._level == null ? null : self._level.map);
-                            var ignoreSpotType5: Int;
-                            ignoreSpotType5 = cast(ignoreSpotType, Int);
-                            var cellIdx: Int;
-                            cellIdx = i2 + cy3 * levelMap16.wid;
+                            var ignoreSpotType5: Int = cast(ignoreSpotType, Int);
+                            var cellIdx: Int = i2 + cy3 * levelMap16.wid;
                             if (cellIdx >= levelMap16.fastSpots.length) {
                                 flag14 = false;
                             } else {
-                                var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap16.fastSpots[cellIdx];
-                                var flag16: Bool;
-                                if (fastSpot2 != null && (ignoreSpotType5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType5 != 0) { flag16 = true; } else { flag16 = false; }
-                                flag14 = flag16;
+                                var fastSpot2: Bool;
+                                var fastSpot2: SpotFlags = levelMap16.fastSpots[cellIdx];
+                                flag14 = fastSpot2 != null
+                                    && (ignoreSpotType5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType5 != 0;
                             }
                         } else {
                             flag14 = false;
@@ -309,8 +292,7 @@ var flag3: Bool;
                     flag10 = false;
                     break;
                 }
-                var diff2: Int;
-                diff2 = n14 - absDiff2;
+                var diff2: Int = n14 - absDiff2;
                 n14 = diff2;
                 if (diff2 < 0) {
                     cy3 += n15;

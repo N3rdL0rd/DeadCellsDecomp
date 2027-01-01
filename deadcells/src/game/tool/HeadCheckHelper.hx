@@ -201,8 +201,7 @@ class HeadCheckHelper {
         }
         var data: tool.GameData = pr.Game.ME.data;
         var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
-        var nBitters: Null<Int>;
-        nBitters = data.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
+        var nBitters: Null<Int> = data.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
         var requiredCount: Null<Int> = Data.item.byId.get("BlobbyFlameGum").props.count;
         if (cast(nBitters, Int) < cast(requiredCount, Int)) {
             return false;

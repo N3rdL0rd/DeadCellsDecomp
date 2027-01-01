@@ -65,17 +65,15 @@ class BossCell extends en.Loot {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var hasColl: Bool;
         if (!this.magneting) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var by2: Entity = by;
+            var hasColl: Bool;
             if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (by._level == null ? null : by._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
             } else {
                 hasColl = false;
@@ -128,16 +126,13 @@ class BossCell extends en.Loot {
             var flag3: Bool;
             if (!flag2) {
                 var levelMap4: LevelMap = (by._level == null ? null : by._level.map);
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = byCx + byCenterCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag3 = true;
@@ -177,16 +172,13 @@ class BossCell extends en.Loot {
                 var flag6: Bool;
                 if (!flag5) {
                     var levelMap7: LevelMap = (by._level == null ? null : by._level.map);
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = cx + centerCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = cx + centerCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -210,12 +202,10 @@ class BossCell extends en.Loot {
                 n9 = cx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -263,17 +253,14 @@ class BossCell extends en.Loot {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap10: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -282,8 +269,7 @@ class BossCell extends en.Loot {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -326,17 +312,14 @@ class BossCell extends en.Loot {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap13: LevelMap = (by2._level == null ? null : by2._level.map);
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -345,8 +328,7 @@ class BossCell extends en.Loot {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -400,8 +382,7 @@ class BossCell extends en.Loot {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -414,8 +395,7 @@ class BossCell extends en.Loot {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -501,10 +481,8 @@ class BossCell extends en.Loot {
                         flag = false;
                     } else {
                         var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
-                        var flag3: Bool;
                         var spotK: Int = 25;
-                        if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
-                        flag = flag3;
+                        flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                     }
                 } else {
                     flag = false;
@@ -520,11 +498,8 @@ class BossCell extends en.Loot {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
                 var hasColl: Bool;
-                if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y))) {
-                    hasColl = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
-                } else {
-                    hasColl = false;
-                }
+                hasColl = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y))
+                    && ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
                 var result: Bool;
                 if (hasColl) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -535,7 +510,7 @@ class BossCell extends en.Loot {
                     } else {
                         var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx];
                         var spotK2: Int = 25;
-                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { notResult = true; } else { notResult = false; }
+                        notResult = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                     }
                     result = !notResult;
                 } else {

@@ -47,11 +47,8 @@ class ItemDrop extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, isNew: Bool, inArmory: Bool = false) {
         var enumParam: String;
         var str: String;
-        var highActivationPriority: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
-        var flag: Bool;
-        var flag2: Bool;
         var tierColor2: Int;
         var tier: Data.Tier;
         var options: Options;
@@ -59,10 +56,8 @@ class ItemDrop extends en.Interactive {
         var tierColor: Int;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
-        var flag3: Bool;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var flag4: Bool;
         this.item = this.initItem(i);
         super(lvl, x, y);
         this.isNew = isNew;
@@ -176,12 +171,8 @@ class ItemDrop extends en.Interactive {
                 enumParam = var133;
                 str = var133;
         }
-        if (str != null) {
-            var item5: tool.InventItem = this.item;
-            highActivationPriority = cast(item5.getItemData().commonProps.highActivationPriority, Bool);
-        } else {
-            highActivationPriority = false;
-        }
+        var highActivationPriority: Bool;
+        highActivationPriority = str != null && cast(this.item.getItemData().commonProps.highActivationPriority, Bool);
         if (highActivationPriority) {
             this.activationPriority = 10.0;
         } else {
@@ -203,6 +194,7 @@ class ItemDrop extends en.Interactive {
         var item7: tool.InventItem = this.item;
         var inf: Data.Item = (item7.getItemData());
         @:bypassAccessor this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
+        var flag2: Bool;
         if (isNew) {
             if (this._level == null) {
                 levelMap = null;
@@ -211,6 +203,7 @@ class ItemDrop extends en.Interactive {
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
+            var flag: Bool;
             if (levelMap.hasColl(cx2, cy2)) {
                 if (this._level == null) {
                     levelMap2 = null;
@@ -221,8 +214,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag = false;
             }
-            var flag5: Bool = flag && !this.cd.has("disableHidden");
-            flag2 = !flag5;
+            flag2 = !(flag && !this.cd.has("disableHidden"));
         } else {
             flag2 = false;
         }
@@ -259,6 +251,7 @@ class ItemDrop extends en.Interactive {
         }
         var cx3: Int = this.cx;
         var cy3: Int = this.cy;
+        var flag3: Bool;
         if (levelMap3.hasColl(cx3, cy3)) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -277,6 +270,7 @@ class ItemDrop extends en.Interactive {
         }
         var cx4: Int = this.cx;
         var cy4: Int = this.cy;
+        var flag4: Bool;
         if (levelMap5.hasColl(cx4, cy4)) {
             if (this._level == null) {
                 levelMap6 = null;
@@ -313,10 +307,8 @@ class ItemDrop extends en.Interactive {
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -353,13 +345,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public function initItem(i: tool.InventItem): tool.InventItem {
-        var flag: Bool;
-        if (i.hasAffix("Legendary")) {
-            flag = (i.getItemData().commonProps : Data.Item_commonProps).legendaryForm != null;
-        } else {
-            flag = false;
-        }
-        if (!flag) {
+        if (!(i.hasAffix("Legendary") && (i.getItemData().commonProps : Data.Item_commonProps).legendaryForm != null)) {
             return i;
         }
         var legForm: tool.InventItem = i.clone(true, i.getItemData().commonProps.legendaryFormId.toString());
@@ -428,7 +414,6 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var inRange: Bool;
         var tierColor: Int;
         var tier: Data.Tier;
         var options: Options;
@@ -439,6 +424,7 @@ class ItemDrop extends en.Interactive {
         super.set_easeSpritePos(true);
         var allowLight: Bool = true;
         for (e in this._level.getEntities(en.inter.ItemDrop)) {
+            var inRange: Bool;
             if (e != this) {
                 var dist: Float;
                 if (e == null) {
@@ -496,14 +482,13 @@ class ItemDrop extends en.Interactive {
     }
 
     public function updateAffixIcon(): Void {
-        var flag: Bool;
-        var flag2: Bool;
         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
         var affix: Data.Affix;
         var bmp: h2d.Bitmap = null;
         var item3: tool.InventItem = this.item;
         var itemData: Data.Item = (item3.getItemData());
+        var flag: Bool;
         if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             var item4: tool.InventItem = this.item;
             var itemData2: Data.Item = (item4.getItemData());
@@ -511,13 +496,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag = true;
         }
-        if (!flag) {
-            var item5: tool.InventItem = this.item;
-            flag2 = item5.getItemData().group == Data.Item_group.Talisman;
-        } else {
-            flag2 = true;
-        }
-        if (flag2) {
+        if (flag || this.item.getItemData().group == Data.Item_group.Talisman) {
             if (this.item.hasAffix("QuadDamage")) {
                 bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad"), null);
             } else {
@@ -994,8 +973,9 @@ class ItemDrop extends en.Interactive {
         if (this.collisionMode != CollisionMode.None && this.visible && !this.isOutOfGame) {
             this.spawnFx();
         }
-        var flag2: Bool;
-        flag2 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        var flag2: Bool = this._level != null
+            && (this._level == null ? null : this._level.map) != null
+            && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag2 || this.inArmory) {
             var rotationOwner = this;
             var dr2: Float = rotationOwner.dr;
@@ -1031,45 +1011,39 @@ class ItemDrop extends en.Interactive {
             var iconRotation2: Float = this.icon.rotation;
             var inRange: Bool;
             if ((iconRotation2 < 0.0 ? -iconRotation2 : iconRotation2) <= 0.02) {
-                var dr3: Float;
-                dr3 = this.dr;
+                var dr3: Float = this.dr;
                 inRange = (dr3 < 0.0 ? -dr3 : dr3) <= 0.002;
             } else {
                 inRange = false;
             }
             if (inRange) {
-                var icon4: Icon;
-                icon4 = this.icon;
+                var icon4: Icon = this.icon;
                 icon4.posChanged = true;
                 @:bypassAccessor icon4.rotation = 0.0;
             }
         } else {
             var flag4: Bool;
             if (this.landed) {
-                var flag5: Bool;
-                flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag5: Bool = this._level != null
+                    && (this._level == null ? null : this._level.map) != null
+                    && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag4 = !flag5;
             } else {
                 flag4 = false;
             }
             if (flag4) {
-                var icon5: Icon;
-                icon5 = this.icon;
-                var dx2: Float;
-                dx2 = this.dx;
+                var icon5: Icon = this.icon;
+                var dx2: Float = this.dx;
                 var rotation: Float;
                 rotation = icon5.rotation + (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) * 0.06 * super.get_tmod();
                 icon5.posChanged = true;
                 @:bypassAccessor icon5.rotation = rotation;
             } else {
-                var icon6: Icon;
-                icon6 = this.icon;
+                var icon6: Icon = this.icon;
                 icon6.posChanged = true;
                 @:bypassAccessor icon6.y -= this.icon.tile.height * 0.5;
-                var icon7: Icon;
-                icon7 = this.icon;
-                var rotation2: Float;
-                rotation2 = icon7.rotation + this.rspd * super.get_tmod();
+                var icon7: Icon = this.icon;
+                var rotation2: Float = icon7.rotation + this.rspd * super.get_tmod();
                 icon7.posChanged = true;
                 @:bypassAccessor icon7.rotation = rotation2;
                 this.rspd *= Math.pow(0.9, super.get_tmod());
@@ -1198,10 +1172,8 @@ class ItemDrop extends en.Interactive {
                     } else {
                         levelMap2 = by._level.map;
                     }
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var belowByCy: Int;
-                    belowByCy = by.cy + 1;
+                    var byCx: Int = by.cx;
+                    var belowByCy: Int = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -1241,10 +1213,10 @@ class ItemDrop extends en.Interactive {
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap4.hasColl(cx2, cy2))) {
-                var hasColl: Bool;
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = by;
+                var hasColl: Bool;
                 if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                     var levelMap5: LevelMap;
                     if (by._level == null) {
@@ -1252,10 +1224,8 @@ class ItemDrop extends en.Interactive {
                     } else {
                         levelMap5 = by._level.map;
                     }
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var cy3: Int;
-                    cy3 = this.cy;
+                    var cx3: Int = this.cx;
+                    var cy3: Int = this.cy;
                     hasColl = levelMap5.hasColl(cx3, cy3);
                 } else {
                     hasColl = false;
@@ -1263,23 +1233,16 @@ class ItemDrop extends en.Interactive {
                 if (hasColl) {
                     flag2 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
                 } else {
-                    var byCx: Int;
-                    byCx = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-                    var byCenterCy: Int;
-                    byCenterCy = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+                    var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+                    var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
                     var cx: Int;
                     cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var centerCy: Int;
-                    centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
-                        var n6: Int;
-                        n6 = byCx;
-                        var n7: Int;
-                        n7 = byCenterCy;
-                        var n8: Int;
-                        n8 = cx;
-                        var n9: Int;
-                        n9 = centerCy;
+                        var n6: Int = byCx;
+                        var n7: Int = byCenterCy;
+                        var n8: Int = cx;
+                        var n9: Int = centerCy;
                         var levelMap7: LevelMap;
                         if (by._level == null) {
                             levelMap7 = null;
@@ -1323,16 +1286,13 @@ class ItemDrop extends en.Interactive {
                             } else {
                                 levelMap8 = by._level.map;
                             }
-                            var rtLimit2: Int;
-                            rtLimit2 = cast(rtLimit, Int);
-                            var cellIdx: Int;
-                            cellIdx = byCx + byCenterCy * levelMap8.wid;
+                            var rtLimit2: Int = cast(rtLimit, Int);
+                            var cellIdx: Int = byCx + byCenterCy * levelMap8.wid;
                             if (cellIdx >= levelMap8.fastSpots.length) {
                                 flag4 = false;
                             } else {
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap8.fastSpots[cellIdx];
-                                if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
+                                var fastSpot: SpotFlags = levelMap8.fastSpots[cellIdx];
+                                flag4 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                             }
                         } else {
                             flag4 = true;
@@ -1382,16 +1342,14 @@ class ItemDrop extends en.Interactive {
                                 } else {
                                     levelMap11 = by._level.map;
                                 }
-                                var rtLimit3: Int;
-                                rtLimit3 = cast(rtLimit, Int);
-                                var cellIdx: Int;
-                                cellIdx = cx + centerCy * levelMap11.wid;
+                                var rtLimit3: Int = cast(rtLimit, Int);
+                                var cellIdx: Int = cx + centerCy * levelMap11.wid;
                                 if (cellIdx >= levelMap11.fastSpots.length) {
                                     flag7 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap11.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                    var fastSpot2: SpotFlags = levelMap11.fastSpots[cellIdx];
+                                    flag7 = fastSpot2 != null
+                                        && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                                 }
                             } else {
                                 flag7 = true;
@@ -1403,16 +1361,11 @@ class ItemDrop extends en.Interactive {
                         if (flag5) {
                             flag2 = false;
                         } else {
-                            var diff: Int;
-                            diff = centerCy - byCenterCy;
-                            var diff2: Int;
-                            diff2 = cx - byCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag8: Bool;
-                            flag8 = absDiff > absDiff2;
+                            var diff: Int = centerCy - byCenterCy;
+                            var diff2: Int = cx - byCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag8: Bool = absDiff > absDiff2;
                             if (flag8) {
                                 n6 = byCenterCy;
                                 n7 = byCx;
@@ -1420,30 +1373,22 @@ class ItemDrop extends en.Interactive {
                                 n9 = cx;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff3: Int;
-                            diff3 = n8 - n6;
-                            var diff4: Int;
-                            diff4 = n9 - n7;
+                            var diff3: Int = n8 - n6;
+                            var diff4: Int = n9 - n7;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n22: Int;
-                            n22 = Math.floor(diff3 / 2.0);
-                            var n23: Int;
-                            n23 = n7;
-                            var n24: Int;
-                            n24 = (n7 < n9 ? 1 : -1);
-                            var flag9: Bool;
-                            flag9 = true;
+                            var n22: Int = Math.floor(diff3 / 2.0);
+                            var n23: Int = n7;
+                            var n24: Int = (n7 < n9 ? 1 : -1);
+                            var flag9: Bool = true;
                             if (flag8) {
                                 var n25: Int;
                                 for (i in n6...(n8 + 1)) {
@@ -1490,17 +1435,15 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             levelMap14 = rtOwner._level.map;
                                         }
-                                        var rtLimit4: Int;
-                                        rtLimit4 = cast(rtLimit, Int);
+                                        var rtLimit4: Int = cast(rtLimit, Int);
                                         var wid4: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n23 + i * levelMap14.wid;
+                                        var cellIdx: Int = n23 + i * levelMap14.wid;
                                         if (cellIdx >= levelMap14.fastSpots.length) {
                                             flag11 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap14.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                            var fastSpot3: SpotFlags = levelMap14.fastSpots[cellIdx];
+                                            flag11 = fastSpot3 != null
+                                                && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                         }
                                     } else {
                                         flag11 = true;
@@ -1509,8 +1452,7 @@ class ItemDrop extends en.Interactive {
                                         flag9 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff4;
+                                    var diff: Int = n22 - absDiff4;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -1563,17 +1505,15 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             levelMap17 = rtOwner._level.map;
                                         }
-                                        var rtLimit5: Int;
-                                        rtLimit5 = cast(rtLimit, Int);
+                                        var rtLimit5: Int = cast(rtLimit, Int);
                                         var wid7: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n23 * levelMap17.wid;
+                                        var cellIdx: Int = i2 + n23 * levelMap17.wid;
                                         if (cellIdx >= levelMap17.fastSpots.length) {
                                             flag13 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap17.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                            var fastSpot4: SpotFlags = levelMap17.fastSpots[cellIdx];
+                                            flag13 = fastSpot4 != null
+                                                && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                         }
                                     } else {
                                         flag13 = true;
@@ -1582,8 +1522,7 @@ class ItemDrop extends en.Interactive {
                                         flag9 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff4;
+                                    var diff: Int = n22 - absDiff4;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -1594,14 +1533,10 @@ class ItemDrop extends en.Interactive {
                             flag2 = flag9;
                         }
                     } else {
-                        var n31: Int;
-                        n31 = byCx;
-                        var n32: Int;
-                        n32 = byCenterCy;
-                        var n33: Int;
-                        n33 = cx;
-                        var n34: Int;
-                        n34 = centerCy;
+                        var n31: Int = byCx;
+                        var n32: Int = byCenterCy;
+                        var n33: Int = cx;
+                        var n34: Int = centerCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                         if (rtFlag) {
                             isPositionEmptyWithoutOneWay = by.isPositionEmptyWithoutOneWay;
@@ -1611,16 +1546,11 @@ class ItemDrop extends en.Interactive {
                         if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                             flag2 = false;
                         } else {
-                            var diff: Int;
-                            diff = centerCy - byCenterCy;
-                            var diff2: Int;
-                            diff2 = cx - byCx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag14: Bool;
-                            flag14 = absDiff > absDiff2;
+                            var diff: Int = centerCy - byCenterCy;
+                            var diff2: Int = cx - byCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag14: Bool = absDiff > absDiff2;
                             if (flag14) {
                                 n31 = byCenterCy;
                                 n32 = byCx;
@@ -1628,30 +1558,22 @@ class ItemDrop extends en.Interactive {
                                 n34 = cx;
                             }
                             if (n33 < n31) {
-                                var n39: Int;
-                                n39 = n31;
+                                var n39: Int = n31;
                                 n31 = n33;
                                 n33 = n39;
-                                var n40: Int;
-                                n40 = n32;
+                                var n40: Int = n32;
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var diff3: Int;
-                            diff3 = n33 - n31;
-                            var diff4: Int;
-                            diff4 = n34 - n32;
+                            var diff3: Int = n33 - n31;
+                            var diff4: Int = n34 - n32;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n45: Int;
-                            n45 = Math.floor(diff3 / 2.0);
-                            var n46: Int;
-                            n46 = n32;
-                            var n47: Int;
-                            n47 = (n32 < n34 ? 1 : -1);
-                            var flag15: Bool;
-                            flag15 = true;
+                            var n45: Int = Math.floor(diff3 / 2.0);
+                            var n46: Int = n32;
+                            var n47: Int = (n32 < n34 ? 1 : -1);
+                            var flag15: Bool = true;
                             if (flag14) {
                                 var n48: Int;
                                 for (i3 in n31...(n33 + 1)) {
@@ -1659,8 +1581,7 @@ class ItemDrop extends en.Interactive {
                                         flag15 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff4;
+                                    var diff: Int = n45 - absDiff4;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -1674,8 +1595,7 @@ class ItemDrop extends en.Interactive {
                                         flag15 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff4;
+                                    var diff: Int = n45 - absDiff4;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -1743,8 +1663,7 @@ class ItemDrop extends en.Interactive {
             var stack: Int = Const.getIdealMobTier(Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))));
             while (v > 0) {
                 _createMoney(v < stack ? v : stack);
-                var diff: Int;
-                diff = v - stack;
+                var diff: Int = v - stack;
                 v = diff;
                 if (diff <= 0) {
                     break;
@@ -1798,10 +1717,8 @@ class ItemDrop extends en.Interactive {
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -1895,10 +1812,6 @@ class ItemDrop extends en.Interactive {
 
     public override function onDropAsLoot(): Void {
         var kindId: String;
-        var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
-        var flag4: Bool;
         var item: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind: tool.InventItemKind;
@@ -1935,6 +1848,7 @@ class ItemDrop extends en.Interactive {
                 kindId = id;
         }
         var enumParam2: String = "AnyUp";
+        var flag: Bool;
         if (kindId != "AnyUp") {
             var itemKind2: tool.InventItemKind = this.item.kind;
             switch (itemKind2) {
@@ -1969,6 +1883,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag = true;
         }
+        var flag2: Bool;
         if (!flag) {
             var itemKind3: tool.InventItemKind = this.item.kind;
             switch (itemKind3) {
@@ -2003,6 +1918,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag2 = true;
         }
+        var flag3: Bool;
         if (!flag2) {
             var itemKind4: tool.InventItemKind = this.item.kind;
             switch (itemKind4) {
@@ -2037,6 +1953,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag3 = true;
         }
+        var flag4: Bool;
         if (!flag3) {
             var itemKind5: tool.InventItemKind = this.item.kind;
             switch (itemKind5) {
@@ -2206,8 +2123,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag2 = false;
             }
-            var flag3: Bool = flag2 && !this.cd.has("disableHidden");
-            flag = !flag3;
+            flag = !(flag2 && !this.cd.has("disableHidden"));
         } else {
             flag = false;
         }
@@ -2245,14 +2161,9 @@ class ItemDrop extends en.Interactive {
             fx2.lootSpawn(this, 1.5, 3, tierColor2);
         }
         var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        var flag5: Bool;
-        if (flag4 && !this.cd.hasSetS("deinterlace", 0.35, false)) {
-            var item4: tool.InventItem = this.item;
-            flag5 = item4.getItemData().group != Data.Item_group.PreciousLoot;
-        } else {
-            flag5 = false;
-        }
-        if (flag5) {
+        if (flag4
+            && !this.cd.hasSetS("deinterlace", 0.35, false)
+            && this.item.getItemData().group != Data.Item_group.PreciousLoot) {
             for (e in this._level.getEntities(en.Interactive)) {
                 var flag6: Bool;
                 if (e != this && this.cx == e.cx && this.cy == e.cy) {
@@ -2278,15 +2189,9 @@ class ItemDrop extends en.Interactive {
             this.dx *= 0.8;
             this.bdx *= 0.8;
         }
-        var noColl: Bool;
-        if (!this.pickLocked && this.pickOnTouch) {
-            var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
-            var cx5: Int = this.cx;
-            var cy3: Int = this.cy;
-            noColl = !(levelMap11.hasColl(cx5, cy3));
-        } else {
-            noColl = false;
-        }
+        var noColl: Bool = !this.pickLocked
+            && this.pickOnTouch
+            && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
         var gameHeroAlive: Bool;
         if (noColl && !this.cd.has("pickOnTouchLock") && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -2326,20 +2231,12 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag12 = false;
             }
-            var flag13: Bool = flag12 && !this.cd.has("disableHidden");
-            flag11 = !flag13;
+            flag11 = !(flag12 && !this.cd.has("disableHidden"));
         } else {
             flag11 = false;
         }
         var hasColl: Bool;
-        if (flag11) {
-            var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-            var cx7: Int = this.cx;
-            var cy5: Int = this.cy;
-            hasColl = levelMap14.hasColl(cx7, cy5);
-        } else {
-            hasColl = false;
-        }
+        hasColl = flag11 && (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy);
         var pt: h2d.col.IPoint;
         if (hasColl && !this.cd.hasSetS("stuck", 99999.0, false)) {
             var inBlock: Bool = false;
@@ -2360,11 +2257,8 @@ class ItemDrop extends en.Interactive {
                         var levelMap15: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
                         var x2: Int = item2.x;
                         var y2: Int = item2.y;
-                        if (x2 >= 0 && x2 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei) {
-                            flag14 = levelMap15.collisions[x2 + y2 * levelMap15.wid] & 1 != 0;
-                        } else {
-                            flag14 = true;
-                        }
+                        flag14 = !(x2 >= 0 && x2 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei)
+                            || levelMap15.collisions[x2 + y2 * levelMap15.wid] & 1 != 0;
                     } else {
                         flag14 = false;
                     }
@@ -2405,12 +2299,8 @@ class ItemDrop extends en.Interactive {
                         var nextY: Int = y4 + 1;
                         var all5: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i3];
                         var score2: Float = all5.score;
-                        var flag15: Bool;
-                        if (x4 >= 0 && x4 < levelMap16.wid && nextY >= 0 && nextY < levelMap16.hei) {
-                            flag15 = levelMap16.collisions[x4 + nextY * levelMap16.wid] & 1 != 0;
-                        } else {
-                            flag15 = true;
-                        }
+                        var flag15: Bool = !(x4 >= 0 && x4 < levelMap16.wid && nextY >= 0 && nextY < levelMap16.hei)
+                            || levelMap16.collisions[x4 + nextY * levelMap16.wid] & 1 != 0;
                         all5.score = score2 + (flag15 ? 5.0 : 0.0);
                     }
                 }
@@ -2428,7 +2318,7 @@ class ItemDrop extends en.Interactive {
             flag16 = false;
         } else {
             var fastSpot: SpotFlags = levelMap17.fastSpots[cellIdx];
-            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag16 = true; } else { flag16 = false; }
+            flag16 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
         }
         if (flag16) {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
@@ -2482,12 +2372,8 @@ class ItemDrop extends en.Interactive {
                     var nextY: Int = y7 + 1;
                     var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                     var score3: Float = all10.score;
-                    var flag18: Bool;
-                    if (x7 >= 0 && x7 < levelMap19.wid && nextY >= 0 && nextY < levelMap19.hei) {
-                        flag18 = levelMap19.collisions[x7 + nextY * levelMap19.wid] & 1 != 0;
-                    } else {
-                        flag18 = true;
-                    }
+                    var flag18: Bool = !(x7 >= 0 && x7 < levelMap19.wid && nextY >= 0 && nextY < levelMap19.hei)
+                        || levelMap19.collisions[x7 + nextY * levelMap19.wid] & 1 != 0;
                     all10.score = score3 + (flag18 ? 10.0 : 0.0);
                 }
             }

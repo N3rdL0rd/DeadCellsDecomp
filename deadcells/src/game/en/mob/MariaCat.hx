@@ -116,10 +116,8 @@ class MariaCat extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
@@ -153,45 +151,29 @@ class MariaCat extends en.Mob {
         for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance))) {
             var levelMap: LevelMap = (self._level == null ? null : self._level.map);
             var spotK: Int = cast 5;
-            var cellIdx: Int;
-            cellIdx = item.x + item.y * levelMap.wid;
+            var cellIdx: Int = item.x + item.y * levelMap.wid;
             var flag: Bool;
             if (cellIdx >= levelMap.fastSpots.length) {
                 flag = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[cellIdx];
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
+                flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             var noColl: Bool;
             if (!flag) {
                 var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
-                var x3: Int;
-                x3 = item.x;
-                var aboveItemY: Int;
-                aboveItemY = item.y - 1;
+                var x3: Int = item.x;
+                var aboveItemY: Int = item.y - 1;
                 noColl = !(levelMap2.hasColl(x3, aboveItemY));
             } else {
                 noColl = false;
             }
-            var noColl2: Bool;
-            if (noColl) {
-                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
-                var x4: Int;
-                x4 = item.x;
-                var y3: Int;
-                y3 = item.y;
-                noColl2 = !(levelMap3.hasColl(x4, y3));
-            } else {
-                noColl2 = false;
-            }
+            var noColl2: Bool = noColl && !((self._level == null ? null : self._level.map).hasColl(item.x, item.y));
             var flag4: Bool;
             if (noColl2) {
                 var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
-                var x5: Int;
-                x5 = item.x;
-                var y4: Int;
-                y4 = item.y;
+                var x5: Int = item.x;
+                var y4: Int = item.y;
                 flag4 = !(x5 >= 0 && x5 < levelMap4.wid && y4 >= 0 && y4 < levelMap4.hei && levelMap4.collisions[x5 + y4 * levelMap4.wid] & 512 != 0);
             } else {
                 flag4 = false;
@@ -199,10 +181,8 @@ class MariaCat extends en.Mob {
             var hasColl: Bool;
             if (flag4) {
                 var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
-                var x6: Int;
-                x6 = item.x;
-                var belowItemY: Int;
-                belowItemY = item.y + 1;
+                var x6: Int = item.x;
+                var belowItemY: Int = item.y + 1;
                 hasColl = levelMap5.hasColl(x6, belowItemY);
             } else {
                 hasColl = false;
@@ -278,10 +258,8 @@ class MariaCat extends en.Mob {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -296,25 +274,21 @@ class MariaCat extends en.Mob {
             var dir: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
             var dx: Float = -dir * 0.4;
             if (this.life > 0 && !this.destroyed) {
-                var signDx: Int;
-                signDx = (dx > 0.0 ? 1 : -1);
+                var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value6: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                 var absDiff: Float;
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (signDx == -1) {
                         left = super.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = super.get_pf();
+                        var pf: Platform = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = cellX - left;
+                    var diff: Float = cellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value6 < absDiff) {
@@ -370,8 +344,7 @@ class MariaCat extends en.Mob {
             if (this.dir == -1) {
                 n = super.get_pf().left + this.pfEndMinDist;
             } else {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 n = pf.left + pf.wid - 1 - this.pfEndMinDist;
             }
             move.goto(n, super.get_pf().walkY);
@@ -379,8 +352,7 @@ class MariaCat extends en.Mob {
             if (this.dir == -1) {
                 n2 = super.get_pf().left + this.pfEndMinDist;
             } else {
-                var pf2: Platform;
-                pf2 = super.get_pf();
+                var pf2: Platform = super.get_pf();
                 n2 = pf2.left + pf2.wid - 1 - this.pfEndMinDist;
             }
             var distToBorder: Float = Math.abs(n2 - this.cx);

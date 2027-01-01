@@ -41,13 +41,11 @@ class SkillAnim extends tool.skill.SkillEvent {
                 var duration: Float;
                 duration = cast(this.duration, Float);
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    var sprLib: SpriteLib;
-                    sprLib = anim.spr.lib;
+                    var sprLib: SpriteLib = anim.spr.lib;
                     var group: String;
                     group = anim.stack[0].group;
                     var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
-                    var speed: Float;
-                    speed = currentGroup.anim.length * (1.0 / duration / 30.0);
+                    var speed: Float = currentGroup.anim.length * (1.0 / duration / 30.0);
                     anim.stack[anim.stack.length - 1].speed = speed;
                 }
             }

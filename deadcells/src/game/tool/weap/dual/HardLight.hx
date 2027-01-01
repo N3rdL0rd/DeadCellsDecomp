@@ -43,14 +43,10 @@ class HardLightSword extends tool.Weapon {
         }
         for (paramA in affectsInfoToRemove) {
             var rtReferenceScale: Float = 60.0;
-            var itemInfProps: Data.Item_props;
-            itemInfProps = this.itemInf.props;
-            var duration5: Null<Float>;
-            duration5 = itemInfProps.duration;
-            var duration4: Float;
-            duration4 = cast(duration5, Float);
-            var value: Float;
-            value = rtReferenceScale * duration4;
+            var itemInfProps: Data.Item_props = this.itemInf.props;
+            var duration5: Null<Float> = itemInfProps.duration;
+            var duration4: Float = cast(duration5, Float);
+            var value: Float = rtReferenceScale * duration4;
             paramA.t = (value < 0.0 ? 0.0 : value);
         }
     }
@@ -71,18 +67,15 @@ class HardLightSword extends tool.Weapon {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -99,8 +92,7 @@ class HardLightSword extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -132,18 +124,9 @@ class HardLightGun extends tool.Weapon {
         super(o, i);
         var item: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var maxAmmo3: Int;
         if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
@@ -170,18 +153,9 @@ class HardLightGun extends tool.Weapon {
         }
         var item: tool.InventItem = this.item;
         var nextAmmo: Int = item.ammo + 1;
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            flag = item.getKindId() != null;
-        }
-        var hasAmmo: Bool;
-        if (flag) {
-            hasAmmo = item.getItemData().commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && item.getKindId() != null
+            && item.getItemData().commonProps.ammo != null;
         var ammo: Int;
         if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();

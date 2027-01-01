@@ -49,9 +49,8 @@ class Spinner extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -104,6 +103,7 @@ class Spinner extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -169,9 +169,8 @@ class Spinner extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap4 = null;
@@ -224,6 +223,7 @@ class Spinner extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
@@ -318,10 +318,8 @@ class Spinner extends en.Mob {
         var self: en.mob.Spinner = this;
         if (this.cd.has("attacking") && !this.cd.has("atkTick") && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
-                var inf: Data.Mob_skill;
-                inf = super.getOldSkillInfos("spin");
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var inf: Data.Mob_skill = super.getOldSkillInfos("spin");
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("atkTick", cast(inf.props.tick, Float) * this.cd.baseFps, false);
                 var dir: Int;
                 dir = this.dir;
@@ -329,51 +327,41 @@ class Spinner extends en.Mob {
                 if (super.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (dir == -1) {
                         left = super.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = super.get_pf();
+                        var pf: Platform = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = cellX - left;
+                    var diff: Float = cellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (absDiff <= 2.0) {
-                    var dir3: Int;
-                    dir3 = (self.dir * -1 >= 0 ? 1 : -1);
+                    var dir3: Int = (self.dir * -1 >= 0 ? 1 : -1);
                     if (self.onDirChange != null && self.dir != dir3) {
                         self.onDirChange(dir3);
                     }
                     @:bypassAccessor self.dir = dir3;
                 }
-                var dx: Float;
-                dx = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
+                var dx: Float = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
                 if (this.life > 0 && !this.destroyed) {
-                    var signDx: Int;
-                    signDx = (dx > 0.0 ? 1 : -1);
-                    var value5: Float;
-                    value5 = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+                    var signDx: Int = (dx > 0.0 ? 1 : -1);
+                    var value5: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                     var absDiff: Float;
                     if (super.get_pf() == null) {
                         absDiff = 0.0;
                     } else {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
+                        var cellX: Float = this.cx + this.xr;
                         var left2: Int;
                         if (signDx == -1) {
                             left2 = super.get_pf().left;
                         } else {
-                            var pf2: Platform;
-                            pf2 = super.get_pf();
+                            var pf2: Platform = super.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var diff: Float;
-                        diff = cellX - left2;
+                        var diff: Float = cellX - left2;
                         absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     if (value5 < absDiff) {
@@ -389,13 +377,11 @@ class Spinner extends en.Mob {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var team: tool.Team;
-                    team = this._team;
+                    var team: tool.Team = this._team;
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e2: Entity;
-                    e2 = e.next();
+                    var e2: Entity = e.next();
                     var hitArea: tool.Area;
                     hitArea = this.hitArea;
                     var flag: Bool;
@@ -406,8 +392,7 @@ class Spinner extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value9 = hitArea.x;
                                 } else {
-                                    var relativeTo2: Entity;
-                                    relativeTo2 = hitArea.relativeTo;
+                                    var relativeTo2: Entity = hitArea.relativeTo;
                                     value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag2: Bool;
@@ -416,8 +401,7 @@ class Spinner extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         value10 = hitArea.x;
                                     } else {
-                                        var relativeTo3: Entity;
-                                        relativeTo3 = hitArea.relativeTo;
+                                        var relativeTo3: Entity = hitArea.relativeTo;
                                         value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     flag2 = value10 < (e2.cx + e2.xr) * 24.0 + e2.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -431,12 +415,10 @@ class Spinner extends en.Mob {
                                         value11 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo4: Entity;
-                                            relativeTo4 = hitArea.relativeTo;
+                                            var relativeTo4: Entity = hitArea.relativeTo;
                                             value11 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo5: Entity;
-                                            relativeTo5 = hitArea.relativeTo;
+                                            var relativeTo5: Entity = hitArea.relativeTo;
                                             value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -450,12 +432,10 @@ class Spinner extends en.Mob {
                                         value12 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo6: Entity;
-                                            relativeTo6 = hitArea.relativeTo;
+                                            var relativeTo6: Entity = hitArea.relativeTo;
                                             value12 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo7: Entity;
-                                            relativeTo7 = hitArea.relativeTo;
+                                            var relativeTo7: Entity = hitArea.relativeTo;
                                             value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -468,8 +448,7 @@ class Spinner extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value13 = hitArea.x;
                                 } else {
-                                    var relativeTo8: Entity;
-                                    relativeTo8 = hitArea.relativeTo;
+                                    var relativeTo8: Entity = hitArea.relativeTo;
                                     value13 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag4: Bool;
@@ -478,8 +457,7 @@ class Spinner extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         value14 = hitArea.x;
                                     } else {
-                                        var relativeTo9: Entity;
-                                        relativeTo9 = hitArea.relativeTo;
+                                        var relativeTo9: Entity = hitArea.relativeTo;
                                         value14 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     flag4 = value14 < (e2.cx + e2.xr) * 24.0 + e2.radius + hitArea.widPx * 0.5;
@@ -493,12 +471,10 @@ class Spinner extends en.Mob {
                                         value15 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo10: Entity;
-                                            relativeTo10 = hitArea.relativeTo;
+                                            var relativeTo10: Entity = hitArea.relativeTo;
                                             value15 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo11: Entity;
-                                            relativeTo11 = hitArea.relativeTo;
+                                            var relativeTo11: Entity = hitArea.relativeTo;
                                             value15 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -512,12 +488,10 @@ class Spinner extends en.Mob {
                                         value16 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo12: Entity;
-                                            relativeTo12 = hitArea.relativeTo;
+                                            var relativeTo12: Entity = hitArea.relativeTo;
                                             value16 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo13: Entity;
-                                            relativeTo13 = hitArea.relativeTo;
+                                            var relativeTo13: Entity = hitArea.relativeTo;
                                             value16 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -532,8 +506,7 @@ class Spinner extends en.Mob {
                                 if (hitArea.relativeTo == null) {
                                     value17 = hitArea.x;
                                 } else {
-                                    var relativeTo14: Entity;
-                                    relativeTo14 = hitArea.relativeTo;
+                                    var relativeTo14: Entity = hitArea.relativeTo;
                                     value17 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var value18: Float;
@@ -541,27 +514,22 @@ class Spinner extends en.Mob {
                                     value18 = hitArea.y;
                                 } else {
                                     if (hitArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo15: Entity;
-                                        relativeTo15 = hitArea.relativeTo;
+                                        var relativeTo15: Entity = hitArea.relativeTo;
                                         value18 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
-                                        var relativeTo16: Entity;
-                                        relativeTo16 = hitArea.relativeTo;
+                                        var relativeTo16: Entity = hitArea.relativeTo;
                                         value18 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var eX: Float;
-                                eX = (e2.cx + e2.xr) * 24.0;
-                                var eCenterY: Float;
-                                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                var eX: Float = (e2.cx + e2.xr) * 24.0;
+                                var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                                 flag = (value17 - eX) * (value17 - eX) + (value18 - eCenterY) * (value18 - eCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value21: Float;
                                 if (hitArea.relativeTo == null) {
                                     value21 = hitArea.x;
                                 } else {
-                                    var relativeTo17: Entity;
-                                    relativeTo17 = hitArea.relativeTo;
+                                    var relativeTo17: Entity = hitArea.relativeTo;
                                     value21 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var flag6: Bool;
@@ -570,8 +538,7 @@ class Spinner extends en.Mob {
                                     if (hitArea.relativeTo == null) {
                                         value22 = hitArea.x;
                                     } else {
-                                        var relativeTo18: Entity;
-                                        relativeTo18 = hitArea.relativeTo;
+                                        var relativeTo18: Entity = hitArea.relativeTo;
                                         value22 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     flag6 = (e2.cx + e2.xr) * 24.0 < value22 + hitArea.widPx * 0.5 + e2.radius * 0.75;
@@ -585,12 +552,10 @@ class Spinner extends en.Mob {
                                         value23 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo19: Entity;
-                                            relativeTo19 = hitArea.relativeTo;
+                                            var relativeTo19: Entity = hitArea.relativeTo;
                                             value23 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo20: Entity;
-                                            relativeTo20 = hitArea.relativeTo;
+                                            var relativeTo20: Entity = hitArea.relativeTo;
                                             value23 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -604,12 +569,10 @@ class Spinner extends en.Mob {
                                         value24 = hitArea.y;
                                     } else {
                                         if (hitArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo21: Entity;
-                                            relativeTo21 = hitArea.relativeTo;
+                                            var relativeTo21: Entity = hitArea.relativeTo;
                                             value24 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
-                                            var relativeTo22: Entity;
-                                            relativeTo22 = hitArea.relativeTo;
+                                            var relativeTo22: Entity = hitArea.relativeTo;
                                             value24 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea.y;
                                         }
                                     }
@@ -625,8 +588,7 @@ class Spinner extends en.Mob {
                     if (flag) {
                         tool.atk.AttackUtils.hit(atk, e2);
                         if (atk.isSuccess()) {
-                            var sec: Float;
-                            sec = cast(inf.props.stunTime, Float) * e2.getDiminishingFactor(2, 1, 6, null);
+                            var sec: Float = cast(inf.props.stunTime, Float) * e2.getDiminishingFactor(2, 1, 6, null);
                             e2.setAffectS(8, sec);
                             e2.bump(this.dir * 0.03, 0.0, null);
                         }

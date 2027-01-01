@@ -219,16 +219,13 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         for (ti in indices) {
-            var e: ParallaxElement;
-            e = this.alloc(tiles[cast(ti, Int)]);
+            var e: ParallaxElement = this.alloc(tiles[cast(ti, Int)]);
             e.setPosition(cast(curX, Float), y);
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
-            var curX2: Float;
-            curX2 = cast(curX, Float);
-            var eT: h2d.Tile;
-            eT = e.t;
+            var curX2: Float = cast(curX, Float);
+            var eT: h2d.Tile = e.t;
             curX = curX2 + (e.t.width + space) * dx / scale;
         }
     }
@@ -274,16 +271,13 @@ class ParallaxLayer {
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
         for (ti in indices) {
-            var e: ParallaxElement;
-            e = this.alloc(tiles[cast(ti, Int)]);
+            var e: ParallaxElement = this.alloc(tiles[cast(ti, Int)]);
             e.setPosition(x, cast(curY, Float));
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
-            var curY2: Float;
-            curY2 = cast(curY, Float);
-            var eT: h2d.Tile;
-            eT = e.t;
+            var curY2: Float = cast(curY, Float);
+            var eT: h2d.Tile = e.t;
             curY = curY2 + (e.t.height + space) * dy / scale;
         }
     }
@@ -312,8 +306,7 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         while (true) {
-            var flag: Bool = (dx > 0 ? cast(curX, Float) < cast(to, Float) : cast(curX, Float) > cast(to, Float));
-            if (!flag) {
+            if (!(dx > 0 ? cast(curX, Float) < cast(to, Float) : cast(curX, Float) > cast(to, Float))) {
                 break;
             }
             var ti: Null<Int> = ideck.pop();

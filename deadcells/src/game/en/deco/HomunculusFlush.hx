@@ -161,10 +161,8 @@ class HomunculusFlush extends en.Deco {
                     cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
+                    var eCx: Int = e.cx;
+                    var eCy: Int = e.cy;
                     var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
                     cellToRoom2 = cellToRoom;
                 }
@@ -173,10 +171,8 @@ class HomunculusFlush extends en.Deco {
                     cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
+                    var cx2: Int = this.cx;
+                    var cy2: Int = this.cy;
                     var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
                     cellToRoom = cellToRoom2;
                 }
@@ -185,8 +181,7 @@ class HomunculusFlush extends en.Deco {
                 flag = false;
             }
             if (flag) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("active", this.cd.baseFps, false);
                 break;
             }
@@ -197,10 +192,8 @@ class HomunculusFlush extends en.Deco {
                 cellToRoom = -1;
             } else {
                 var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
-                var e1Cx: Int;
-                e1Cx = e.cx;
-                var e1Cy: Int;
-                e1Cy = e.cy;
+                var e1Cx: Int = e.cx;
+                var e1Cy: Int = e.cy;
                 var cellToRoom3: Int = (e1Cx >= 0 && e1Cx < levelMap3.wid && e1Cy >= 0 && e1Cy < levelMap3.hei ? levelMap3.cellToRoom[e1Cx + e1Cy * levelMap3.wid] : -1);
                 cellToRoom = cellToRoom3;
             }
@@ -209,16 +202,13 @@ class HomunculusFlush extends en.Deco {
                 cellToRoom2 = -1;
             } else {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
+                var cx3: Int = this.cx;
+                var cy3: Int = this.cy;
                 var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.cellToRoom[cx3 + cy3 * levelMap4.wid] : -1);
                 cellToRoom2 = cellToRoom4;
             }
             if (cellToRoom == cellToRoom2) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 cd3.setF("active", this.cd.baseFps, false);
                 break;
             }
@@ -228,30 +218,20 @@ class HomunculusFlush extends en.Deco {
             var rand: Int = 1 + Std.random(2);
             while (i < rand) {
                 i++;
-                var level2: pr.Level;
-                level2 = this._level;
-                var cellX: Float;
-                cellX = this.cx + this.xr;
-                var value2: Float;
-                value2 = -12.0 + Math.random() * 24.0;
-                var cellY: Float;
-                cellY = this.cy + this.yr;
-                var rand: Float;
-                rand = 1.0 + Math.random() * 7.0;
-                var bloodCol: Null<Int>;
-                bloodCol = 3627049;
+                var level2: pr.Level = this._level;
+                var cellX: Float = this.cx + this.xr;
+                var value2: Float = -12.0 + Math.random() * 24.0;
+                var cellY: Float = this.cy + this.yr;
+                var rand: Float = 1.0 + Math.random() * 7.0;
+                var bloodCol: Null<Int> = 3627049;
                 if (bloodCol == null) {
                     bloodCol = 7278867;
                 }
-                var e: en.BodyPart;
-                e = new en.BodyPart(level2, cellX * 24.0 + value2, cellY * 24.0 + rand, ([] : Array<{ var k: String; var t: Float; }>), 5715735, bloodCol, false, true, null, null);
+                var e: en.BodyPart = new en.BodyPart(level2, cellX * 24.0 + value2, cellY * 24.0 + rand, ([] : Array<{ var k: String; var t: Float; }>), 5715735, bloodCol, false, true, null, null);
                 e.init();
-                var e2Cd: tool.Cooldown;
-                e2Cd = e.cd;
-                var e2Cd2: tool.Cooldown;
-                e2Cd2 = e.cd;
-                var rand2: Float;
-                rand2 = 2.0 + Math.random() * 4.0;
+                var e2Cd: tool.Cooldown = e.cd;
+                var e2Cd2: tool.Cooldown = e.cd;
+                var rand2: Float = 2.0 + Math.random() * 4.0;
                 var baseFps: Float;
                 baseFps = e2Cd2.baseFps;
                 e2Cd.setF("alive", rand2 * e2Cd2.baseFps, false);

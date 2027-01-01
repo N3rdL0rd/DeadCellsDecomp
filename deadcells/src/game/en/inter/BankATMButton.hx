@@ -56,16 +56,14 @@ class BankATMButton extends en.Interactive {
             super.onActivate(by, lp);
             var flag: Bool;
             if (!this.onShop) {
-                var userStory: tool.StoryManager;
-                userStory = this._level.game.user.story;
+                var userStory: tool.StoryManager = this._level.game.user.story;
                 var counter: Null<Int> = (userStory.counters.exists("BankAtmFirstTimeInteract") ? userStory.counters.get("BankAtmFirstTimeInteract") : 0);
                 flag = counter != 1;
             } else {
                 flag = false;
             }
             if (flag) {
-                var banker: en.inter.npc.Banker;
-                banker = this._level.getEntities(en.inter.npc.Banker)[0];
+                var banker: en.inter.npc.Banker = this._level.getEntities(en.inter.npc.Banker)[0];
                 if (banker != null) {
                     new BankAtm(by, banker, this);
                     return;
@@ -85,10 +83,8 @@ class BankATMButton extends en.Interactive {
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
                 if (this.lastSay != null) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     var frames: Float = this.cd.getF("keepSaying");
                     cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();

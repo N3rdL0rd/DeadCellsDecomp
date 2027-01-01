@@ -76,8 +76,7 @@ class SecretTip extends tool.TwitchVote {
         if (!this.cd.hasSetS("arrayGC", tool.vote.SecretTip.GC_S, false)) {
             var i: Int = 0;
             while (i < this.userVotesTimer.length) {
-                var t2: Float;
-                t2 = this.userVotesTimer[i].t;
+                var t2: Float = this.userVotesTimer[i].t;
                 if (t2 <= 0.0) {
                     this.userVotesTimer.splice(i, 1);
                 } else {

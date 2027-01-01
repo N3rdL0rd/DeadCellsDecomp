@@ -34,8 +34,7 @@ class GreenhouseData {
     public function getMazeNode(room: RoomNode): tool.Labyrinth.LabyrinthNode {
         var k: { function hasNext(): Bool; function next(): { var key: tool.Labyrinth.LabyrinthNode; var value: RoomNode; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.nodeMap);
         while (k.hasNext()) {
-            var k2: { var key: tool.Labyrinth.LabyrinthNode; var value: RoomNode; };
-            k2 = k.next();
+            var k2: { var key: tool.Labyrinth.LabyrinthNode; var value: RoomNode; } = k.next();
             if (k2.value == room) {
                 return k2.key;
             }
@@ -340,13 +339,11 @@ class Greenhouse extends level.LevelStruct {
         var rn: { var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; };
         for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
             if (gh.getMaxDepth() >= 0) {
-                var bots2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
-                bots2 = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+                var bots2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
                 for (bottomRoom in gh.get_bottomRooms()) {
                     bots2.push({ room: bottomRoom, node: gh.getMazeNode(bottomRoom), data: gh });
                 }
-                var bots: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
-                bots = bots2;
+                var bots: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = bots2;
                 var concat: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
                 concat = cast availableRooms.concat(bots);
                 availableRooms = concat;
@@ -443,14 +440,12 @@ class Greenhouse extends level.LevelStruct {
         var self = this;
         var pool: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }> = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
         for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
-            var list: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>;
-            list = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
+            var list: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }> = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
             for (rightRoom in gh.get_rightRooms()) {
                 list.push({ node: rightRoom, toRight: true, gh: gh });
             }
             pool = cast pool.concat(list);
-            var list2: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>;
-            list2 = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
+            var list2: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }> = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
             for (leftRoom in gh.get_leftRooms()) {
                 list2.push({ node: leftRoom, toRight: false, gh: gh });
             }
@@ -462,8 +457,7 @@ class Greenhouse extends level.LevelStruct {
         for (i in 0...dh.elementsCount) {
             var flag: Bool;
             if (!dh.all[i].out) {
-                var item2: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item2 = dh.all[i].item;
+                var item2: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i].item;
                 flag = item2.node.group != 75 && item2.node.group != 76;
             } else {
                 flag = false;
@@ -475,8 +469,7 @@ class Greenhouse extends level.LevelStruct {
         for (i2 in 0...dh.elementsCount) {
             var flag2: Bool;
             if (!dh.all[i2].out) {
-                var item3: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item3 = dh.all[i2].item;
+                var item3: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i2].item;
                 flag2 = item3.gh.getDepthOf(item3.gh.getMazeNode(item3.node)) > 0;
             } else {
                 flag2 = false;
@@ -488,8 +481,7 @@ class Greenhouse extends level.LevelStruct {
         for (i3 in 0...dh.elementsCount) {
             var flag3: Bool;
             if (!dh.all[i3].out) {
-                var item4: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item4 = dh.all[i3].item;
+                var item4: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i3].item;
                 flag3 = item4.node.parentLinkConstraint == (item4.toRight ? LinkConstraint.LeftOnly : LinkConstraint.RightOnly);
             } else {
                 flag3 = false;
@@ -508,13 +500,11 @@ class Greenhouse extends level.LevelStruct {
         for (i5 in 0...dh.elementsCount) {
             var flag4: Bool;
             if (!dh.all[i5].out) {
-                var roomNodes: Array<RoomNode>;
-                roomNodes = ([] : Array<RoomNode>);
+                var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
                 for (item in (cast dh.all[i5].item : { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }).node.children) {
                     var group: Int;
                     group = item.group;
-                    var isSpecial: Bool;
-                    isSpecial = switch (group) {
+                    var isSpecial: Bool = switch (group) {
                         case 75, 76, 77, 78: true;
                         default: false;
                     };
@@ -532,8 +522,7 @@ class Greenhouse extends level.LevelStruct {
         }
         for (i6 in 0...dh.elementsCount) {
             if (!dh.all[i6].out) {
-                var item5: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item5 = dh.all[i6].item;
+                var item5: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i6].item;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i6];
                 all.score += item5.gh.getDepthOf(item5.gh.getMazeNode(item5.node)) * 10;
@@ -541,26 +530,21 @@ class Greenhouse extends level.LevelStruct {
         }
         for (i7 in 0...dh.elementsCount) {
             if (!dh.all[i7].out) {
-                var item6: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item6 = dh.all[i7].item;
-                var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all2 = dh.all[i7];
+                var item6: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i7].item;
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
                 all2.score += (item6.gh == ghFarRight && item6.gh.get_rightRooms().indexOf(item6.node, null) != -1 ? 5.0 : 0.0);
             }
         }
         for (i8 in 0...dh.elementsCount) {
             if (!dh.all[i8].out) {
-                var item7: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
-                item7 = dh.all[i8].item;
-                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all3 = dh.all[i8];
+                var item7: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i8].item;
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
                 all3.score += (item7.gh == ghFarLeft && item7.gh.get_leftRooms().indexOf(item7.node, null) != -1 ? 5.0 : 0.0);
             }
         }
         for (i9 in 0...dh.elementsCount) {
             if (!dh.all[i9].out) {
-                var all4: tool.DecisionHelper.DecisionElement<Dynamic>;
-                all4 = dh.all[i9];
+                var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i9];
                 var item9: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[i9].item;
                 var rng: Rand;
                 rng = self.rng;
@@ -716,8 +700,7 @@ class Greenhouse extends level.LevelStruct {
             var n2: Int = cast(combatRooms, Int) - 1;
             while (i < n2) {
                 i++;
-                var createNode3: RoomNode;
-                createNode3 = super.createNode("Combat", null, combatGroup, null);
+                var createNode3: RoomNode = super.createNode("Combat", null, combatGroup, null);
                 createNode3.set_parent(sub);
                 sub = createNode3;
             }
@@ -742,8 +725,7 @@ class Greenhouse extends level.LevelStruct {
                     n3 = cast(combatRooms, Int) - 1;
                     while (i < n3) {
                         i++;
-                        var createNode5: RoomNode;
-                        createNode5 = super.createNode("Combat", null, combatGroup, null);
+                        var createNode5: RoomNode = super.createNode("Combat", null, combatGroup, null);
                         createNode5.set_parent(sub);
                         sub = createNode5;
                     }

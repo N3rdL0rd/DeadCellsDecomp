@@ -233,10 +233,8 @@ class LavaGiant extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var xPx: Float;
-                xPx = (this.cx + this.xr) * 24.0;
-                var centerY: Float;
-                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
                 if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
@@ -259,12 +257,10 @@ class LavaGiant extends en.LevelTrap {
         if (!this.isOutOfGame) {
             for (e in this._level.getEntities(Entity)) {
                 if (e != this && e.life > 0 && !e.destroyed && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower))) {
-                    var overflowHei: Float;
-                    overflowHei = this.overflowTarget * this.overflowCoeff;
+                    var overflowHei: Float = this.overflowTarget * this.overflowCoeff;
                     if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
                         if (!e.cd.hasSetS("giantLava", 0.8, false)) {
-                            var a: tool.atk.AttackData;
-                            a = tool.atk.AttackUtils.createFromMob(this, 8, null);
+                            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;
                             a.addTag(7);
                             a.addTag(9);

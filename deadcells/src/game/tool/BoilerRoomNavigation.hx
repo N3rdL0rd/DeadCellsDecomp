@@ -45,8 +45,7 @@ class BoilerRoomNavigation extends Process {
     public function cancelPathRequest(requester: en.mob.BoilerRoom): Void {
         var i: Int = 0;
         while (i < this.pathRequestQueue.length) {
-            var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; };
-            pathRequest = this.pathRequestQueue[i];
+            var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; } = this.pathRequestQueue[i];
             if (pathRequest.requester.__uid == requester.__uid) {
                 this.pathRequestQueue.splice(i, 1);
                 return;
@@ -86,23 +85,18 @@ class BoilerRoomNavigation extends Process {
             open.remove(currentNode);
             var n4: Int = currentCX + 2;
             for (x in currentCX - 1...n4) {
-                var n5: Int;
-                n5 = currentCY + 2;
+                var n5: Int = currentCY + 2;
                 for (y in currentCY - 1...n5) {
-                    var currentGCost: Int;
-                    currentGCost = currentNode.gCost + 10;
+                    var currentGCost: Int = currentNode.gCost + 10;
                     if (currentCX != x && currentCY != y) {
                         currentGCost += 4;
                     }
                     if (!this.isCollision(x, y) && !closed.exists(this.posToKey(x, y))) {
-                        var neighbour: PathNode;
-                        neighbour = this.getNodeFromPosition(x, y);
+                        var neighbour: PathNode = this.getNodeFromPosition(x, y);
                         if (!neighbour.open) {
                             neighbour.gCost = currentGCost;
-                            var absDx: Int;
-                            absDx = Std.int(Math.abs(x - targetCX));
-                            var absDy: Int;
-                            absDy = Std.int(Math.abs(y - targetCY));
+                            var absDx: Int = Std.int(Math.abs(x - targetCX));
+                            var absDy: Int = Std.int(Math.abs(y - targetCY));
                             var hCost: Int = (absDx != 0 && absDy != 0 ? Std.int(10.0 * Math.sqrt(absDx * absDx + absDy * absDy)) : 10 * (absDx + absDy));
                             neighbour.hCost = hCost;
                             neighbour.fCost = neighbour.gCost + neighbour.hCost;
@@ -154,25 +148,16 @@ class BoilerRoomNavigation extends Process {
                 }
             }
             var levelMap3: LevelMap = this.level.map;
-            var flag: Bool;
-            if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
-                if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
-                    if (levelMap3.collisions[x + y * levelMap3.wid] & 8 != 0) {
-                        if (levelMap3.hasColl(x, y + 1)) {
-                            flag = x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei && levelMap3.collisions[x + (y - 1) * levelMap3.wid] & 512 != 0;
-                        } else {
-                            flag = true;
-                        }
-                    } else {
-                        flag = false;
-                    }
-                } else {
-                    flag = false;
-                }
-            } else {
-                flag = false;
-            }
-            return !flag;
+            return !(x >= 0
+                && x < levelMap3.wid
+                && y >= 0
+                && y < levelMap3.hei
+                && x >= 0
+                && x < levelMap3.wid
+                && y >= 0
+                && y < levelMap3.hei
+                && levelMap3.collisions[x + y * levelMap3.wid] & 8 != 0
+                && (!levelMap3.hasColl(x, y + 1) || x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei && levelMap3.collisions[x + (y - 1) * levelMap3.wid] & 512 != 0));
         }
         return false;
     }

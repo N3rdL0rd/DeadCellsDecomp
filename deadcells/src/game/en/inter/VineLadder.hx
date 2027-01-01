@@ -110,17 +110,15 @@ class VineLadder extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var hasColl: Bool;
         if (!this.used && super.canBeActivated(by)) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
+            var hasColl: Bool;
             if (Std.is(by, en.inter.Door) || Std.is(by, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var byCx: Int;
-                byCx = by.cx;
-                var byCy: Int;
-                byCy = by.cy;
+                var byCx: Int = by.cx;
+                var byCy: Int = by.cy;
                 hasColl = levelMap.hasColl(byCx, byCy);
             } else {
                 hasColl = false;
@@ -173,16 +171,13 @@ class VineLadder extends en.Interactive {
             var flag3: Bool;
             if (!flag2) {
                 var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = cx + centerCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = cx + centerCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag3 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag3 = true;
@@ -222,16 +217,13 @@ class VineLadder extends en.Interactive {
                 var flag6: Bool;
                 if (!flag5) {
                     var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = byCx + byCenterCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = byCx + byCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag6 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag6 = true;
@@ -255,12 +247,10 @@ class VineLadder extends en.Interactive {
                 n9 = byCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -308,17 +298,14 @@ class VineLadder extends en.Interactive {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap10: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n28: Int;
-                        n28 = cast(n, Int);
+                        var n28: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n25 + i * levelMap10.wid;
+                        var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag9 = fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0;
                         }
                     } else {
                         flag9 = true;
@@ -327,8 +314,7 @@ class VineLadder extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -371,17 +357,14 @@ class VineLadder extends en.Interactive {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap13: LevelMap = (entity._level == null ? null : entity._level.map);
-                        var n32: Int;
-                        n32 = cast(n, Int);
+                        var n32: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n25 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag11 = fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0;
                         }
                     } else {
                         flag11 = true;
@@ -390,8 +373,7 @@ class VineLadder extends en.Interactive {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n24 - absDiff4;
+                    var diff: Int = n24 - absDiff4;
                     n24 = diff;
                     if (diff < 0) {
                         n25 += n26;
@@ -445,8 +427,7 @@ class VineLadder extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -459,8 +440,7 @@ class VineLadder extends en.Interactive {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n49 - absDiff3;
+                var diff: Int = n49 - absDiff3;
                 n49 = diff;
                 if (diff < 0) {
                     n50 += n51;
@@ -509,8 +489,7 @@ class VineLadder extends en.Interactive {
             y = this.cy;
             while (true) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
+                var cx2: Int = this.cx;
                 if (levelMap.hasColl(cx2, y)) {
                     break;
                 }
@@ -519,16 +498,12 @@ class VineLadder extends en.Interactive {
                     levelMap2.addSpot(2, this.cx, y);
                 }
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Float;
-                cx3 = this.cx;
-                var cy: Float;
-                cy = y;
+                var cx3: Float = this.cx;
+                var cy: Float = y;
                 levelMap3.addSpot(0, cx3, cy);
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Float;
-                cx4 = this.cx;
-                var cy2: Float;
-                cy2 = y;
+                var cx4: Float = this.cx;
+                var cy2: Float = y;
                 levelMap4.addSpot(18, cx4, cy2);
                 y--;
                 this.ladderHei++;
@@ -543,35 +518,21 @@ class VineLadder extends en.Interactive {
             levelMap7.addSpot(1, this.cx, this.cy);
             y = this.cy + 1;
             while (true) {
-                var flag: Bool;
-                if (foundHole) {
-                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx5: Int;
-                    cx5 = this.cx;
-                    flag = !(levelMap8.hasColl(cx5, y));
-                } else {
-                    flag = true;
-                }
-                if (!flag) {
+                if (!(!foundHole || !((this._level == null ? null : this._level.map).hasColl(this.cx, y)))) {
                     break;
                 }
                 var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
-                var cx6: Int;
-                cx6 = this.cx;
+                var cx6: Int = this.cx;
                 if (levelMap9.hasColl(cx6, y)) {
                     foundHole = true;
                 }
                 var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                var cx7: Float;
-                cx7 = this.cx;
-                var cy: Float;
-                cy = y;
+                var cx7: Float = this.cx;
+                var cy: Float = y;
                 levelMap10.addSpot(0, cx7, cy);
                 var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
-                var cx8: Float;
-                cx8 = this.cx;
-                var cy2: Float;
-                cy2 = y;
+                var cx8: Float = this.cx;
+                var cy2: Float = y;
                 levelMap11.addSpot(18, cx8, cy2);
                 y++;
                 this.ladderHei++;
@@ -606,7 +567,7 @@ class VineLadder extends en.Interactive {
                     flag = false;
                 } else {
                     var fastSpot: SpotFlags = levelMap.fastSpots[rpvar70];
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                    flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 if (flag) {
                     break;
@@ -619,12 +580,10 @@ class VineLadder extends en.Interactive {
                     isLast = false;
                 } else {
                     var fastSpot2: SpotFlags = levelMap2.fastSpots[rpvar26];
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { isLast = true; } else { isLast = false; }
+                    isLast = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
-                var assetsGameElements: SpriteLib;
-                assetsGameElements = Assets.gameElements;
-                var str: String;
-                str = (isLast ? "vineTopOn" : "vine");
+                var assetsGameElements: SpriteLib = Assets.gameElements;
+                var str: String = (isLast ? "vineTopOn" : "vine");
                 var rpRng2: Int -> Int = null;
                 var rpParent2: h2d.Object = null;
                 var rpFrame2: Int = 0;
@@ -632,19 +591,15 @@ class VineLadder extends en.Interactive {
                     throw "Unknown group " + str;
                 }
                 var currentGroup: LibGroup = (str == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(str));
-                var rpRng3: ((Int) -> Int);
-                rpRng3 = (rpRng2 == null ? Std.random : rpRng2);
+                var rpRng3: ((Int) -> Int) = (rpRng2 == null ? Std.random : rpRng2);
                 e = assetsGameElements.h_get(str, rpRng3(currentGroup.frames.length), rpParent2);
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");
-                var addShader2: hxsl.Shader;
-                addShader2 = e.addShader(nrmShader);
+                var addShader2: hxsl.Shader = e.addShader(nrmShader);
                 (cast addShader2 : NormalMap);
-                var addShader3: hxsl.Shader;
-                addShader3 = e.addShader(glowShader);
+                var addShader3: hxsl.Shader = e.addShader(glowShader);
                 (cast addShader3 : GlowKey);
-                var ePivot2: SpritePivot;
-                ePivot2 = e.pivot;
+                var ePivot2: SpritePivot = e.pivot;
                 ePivot2.centerFactorX = 0.5;
                 ePivot2.centerFactorY = 0.5;
                 ePivot2.usingFactor = true;
@@ -667,15 +622,13 @@ class VineLadder extends en.Interactive {
                     flag2 = false;
                 } else {
                     var fastSpot3: SpotFlags = levelMap3.fastSpots[rpvar132];
-                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag2 = true; } else { flag2 = false; }
+                    flag2 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
                 }
                 if (flag2) {
                     break;
                 }
-                var assetsGameElements2: SpriteLib;
-                assetsGameElements2 = Assets.gameElements;
-                var str2: String;
-                str2 = (first ? "vineTopOn" : "vine");
+                var assetsGameElements2: SpriteLib = Assets.gameElements;
+                var str2: String = (first ? "vineTopOn" : "vine");
                 var rpRng: Int -> Int = null;
                 var rpParent: h2d.Object = null;
                 var rpFrame: Int = 0;
@@ -683,20 +636,16 @@ class VineLadder extends en.Interactive {
                     throw "Unknown group " + str2;
                 }
                 var currentGroup2: LibGroup = (str2 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str2));
-                var rpRng4: ((Int) -> Int);
-                rpRng4 = (rpRng == null ? Std.random : rpRng);
+                var rpRng4: ((Int) -> Int) = (rpRng == null ? Std.random : rpRng);
                 e = assetsGameElements2.h_get(str2, rpRng4(currentGroup2.frames.length), rpParent);
                 first = false;
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");
-                var addShader4: hxsl.Shader;
-                addShader4 = e.addShader(nrmShader);
+                var addShader4: hxsl.Shader = e.addShader(nrmShader);
                 (cast addShader4 : NormalMap);
-                var addShader5: hxsl.Shader;
-                addShader5 = e.addShader(glowShader);
+                var addShader5: hxsl.Shader = e.addShader(glowShader);
                 (cast addShader5 : GlowKey);
-                var ePivot4: SpritePivot;
-                ePivot4 = e.pivot;
+                var ePivot4: SpritePivot = e.pivot;
                 ePivot4.centerFactorX = 0.5;
                 ePivot4.centerFactorY = 0.5;
                 ePivot4.usingFactor = true;
@@ -714,18 +663,13 @@ class VineLadder extends en.Interactive {
         super.postUpdate();
         var i: Int = 0;
         for (e in this.parts) {
-            var sinVal: Float;
-            sinVal = Math.sin(1.57 * i / (this.ladderHei * 0.5 - 1.0));
-            var d: Float;
-            d = 2.0 * sinVal;
-            var cellX: Float;
-            cellX = this.cx + this.xr;
-            var me: pr.Game;
-            me = pr.Game.ME;
+            var sinVal: Float = Math.sin(1.57 * i / (this.ladderHei * 0.5 - 1.0));
+            var d: Float = 2.0 * sinVal;
+            var cellX: Float = this.cx + this.xr;
+            var me: pr.Game = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
-            var cosVal: Float;
-            cosVal = Math.cos(me.ftime * 0.1 + i * 0.3);
+            var cosVal: Float = Math.cos(me.ftime * 0.1 + i * 0.3);
             e.x = cellX * 24.0 + d * cosVal;
             i++;
         }

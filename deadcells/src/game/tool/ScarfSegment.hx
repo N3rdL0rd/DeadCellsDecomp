@@ -415,10 +415,8 @@ class ScarfSegment {
             if (this.scarf.isCape) {
                 this.maxLength = this.infos.maxLength;
             } else {
-                var infosMinLength: Float;
-                infosMinLength = this.infos.minLength;
-                var tMax: Float;
-                tMax = (infosMinLength + (this.infos.maxLength - infosMinLength) * this.runFactor) * (0.94 + 0.06 * Math.cos(pr.Game.ME.ftime * 0.05 + this.infos.cosOffset * 2.0));
+                var infosMinLength: Float = this.infos.minLength;
+                var tMax: Float = (infosMinLength + (this.infos.maxLength - infosMinLength) * this.runFactor) * (0.94 + 0.06 * Math.cos(pr.Game.ME.ftime * 0.05 + this.infos.cosOffset * 2.0));
                 this.maxLength += (tMax - this.maxLength) * 0.15 * dt;
             }
             if (this.maxLength < len) {
@@ -493,19 +491,15 @@ class ScarfSegment {
             }
             this.spr.rotation = Math.atan2(endY4 - endY10, endX4 - endX8);
             if (this.scarf.isCape && this.parent != null && this.depth > 0.2) {
-                var angThreshold: Float;
-                angThreshold = Math.PI / 6.0;
-                var diff: Float;
-                diff = Math.abs(this.spr.rotation - this.parent.spr.rotation);
+                var angThreshold: Float = Math.PI / 6.0;
+                var diff: Float = Math.abs(this.spr.rotation - this.parent.spr.rotation);
                 if (Math.PI < diff) {
                     diff = 2.0 * Math.PI - diff;
                 }
                 if (angThreshold < diff) {
-                    var rotOffset: Float;
-                    rotOffset = diff - angThreshold;
+                    var rotOffset: Float = diff - angThreshold;
                     if (this.spr.rotation < this.parent.spr.rotation) {
-                        var absDiff: Float;
-                        absDiff = Math.abs(this.spr.rotation - this.parent.spr.rotation);
+                        var absDiff: Float = Math.abs(this.spr.rotation - this.parent.spr.rotation);
                         if (Math.PI < absDiff) {
                             rotOffset *= -1.0;
                         }
@@ -515,99 +509,66 @@ class ScarfSegment {
                             rotOffset *= -1.0;
                         }
                     }
-                    var spr2: HSpriteBE;
-                    spr2 = this.spr;
+                    var spr2: HSpriteBE = this.spr;
                     spr2.rotation += rotOffset;
                     for (seg in this.scarf.segs) {
                         if (this.depth < seg.depth) {
-                            var segSpr: HSpriteBE;
-                            segSpr = seg.spr;
+                            var segSpr: HSpriteBE = seg.spr;
                             segSpr.rotation += rotOffset * 0.5;
-                            var segSpr2: HSpriteBE;
-                            segSpr2 = seg.spr;
-                            var sprScaleX: Float;
-                            sprScaleX = seg.spr.scaleX;
-                            var segSpr3: HSpriteBE;
-                            segSpr3 = seg.spr;
-                            var sprT: h2d.Tile;
-                            sprT = seg.spr.t;
+                            var segSpr2: HSpriteBE = seg.spr;
+                            var sprScaleX: Float = seg.spr.scaleX;
+                            var segSpr3: HSpriteBE = seg.spr;
+                            var sprT: h2d.Tile = seg.spr.t;
                             var width: Int;
                             width = sprT.width;
-                            var value11: Float;
-                            value11 = sprScaleX * sprT.width;
-                            var segExtraSprLength: Int;
-                            segExtraSprLength = seg.extraSprLength;
-                            var len: Float;
-                            len = value11 - seg.extraSprLength;
+                            var value11: Float = sprScaleX * sprT.width;
+                            var segExtraSprLength: Int = seg.extraSprLength;
+                            var len: Float = value11 - seg.extraSprLength;
                             var endX9: Float;
                             if (seg.parent == null) {
                                 if (seg.scarf.customAttach != null && seg.scarf.customAttach.length != 0 && Std.is(seg.owner, en.Hero)) {
-                                    var segOwner: Entity;
-                                    segOwner = seg.owner;
-                                    var segOwner2: en.Hero;
-                                    segOwner2 = (cast seg.owner : en.Hero);
-                                    var segScarf: tool.ScarfSegment.Scarf;
-                                    segScarf = seg.scarf;
-                                    var trackerPositionX: Float;
-                                    trackerPositionX = segOwner2.getTrackerPositionX(seg.scarf.customAttach);
-                                    var segOwner3: Entity;
-                                    segOwner3 = seg.owner;
-                                    var ownerDir3: Float;
-                                    ownerDir3 = seg.owner.dir;
-                                    var segInfos: Data.Skin_scarfs;
-                                    segInfos = seg.infos;
+                                    var segOwner: Entity = seg.owner;
+                                    var segOwner2: en.Hero = (cast seg.owner : en.Hero);
+                                    var segScarf: tool.ScarfSegment.Scarf = seg.scarf;
+                                    var trackerPositionX: Float = segOwner2.getTrackerPositionX(seg.scarf.customAttach);
+                                    var segOwner3: Entity = seg.owner;
+                                    var ownerDir3: Float = seg.owner.dir;
+                                    var segInfos: Data.Skin_scarfs = seg.infos;
                                     endX9 = trackerPositionX + ownerDir3 * seg.infos.attachOffX;
                                 } else {
-                                    var segOwner4: Entity;
-                                    segOwner4 = seg.owner;
-                                    var headX: Float;
-                                    headX = seg.owner.get_headX();
-                                    var segOwner5: Entity;
-                                    segOwner5 = seg.owner;
-                                    var value12: Float;
-                                    value12 = headX - (seg.owner.dir : Int) * 3 * (seg.isFront ? 0 : 1);
-                                    var segOwner6: Entity;
-                                    segOwner6 = seg.owner;
-                                    var ownerDir4: Float;
-                                    ownerDir4 = seg.owner.dir;
-                                    var segInfos2: Data.Skin_scarfs;
-                                    segInfos2 = seg.infos;
+                                    var segOwner4: Entity = seg.owner;
+                                    var headX: Float = seg.owner.get_headX();
+                                    var segOwner5: Entity = seg.owner;
+                                    var value12: Float = headX - (seg.owner.dir : Int) * 3 * (seg.isFront ? 0 : 1);
+                                    var segOwner6: Entity = seg.owner;
+                                    var ownerDir4: Float = seg.owner.dir;
+                                    var segInfos2: Data.Skin_scarfs = seg.infos;
                                     endX9 = value12 + ownerDir4 * seg.infos.attachOffX;
                                 }
                             } else {
                                 endX9 = seg.parent.endX;
                             }
-                            var segSpr4: HSpriteBE;
-                            segSpr4 = seg.spr;
+                            var segSpr4: HSpriteBE = seg.spr;
                             seg.endX = endX9 + Math.cos(seg.spr.rotation) * len;
                             var endY11: Float;
                             if (seg.parent == null) {
                                 if (seg.scarf.customAttach != null && seg.scarf.customAttach.length != 0 && Std.is(seg.owner, en.Hero)) {
-                                    var segOwner7: Entity;
-                                    segOwner7 = seg.owner;
-                                    var segOwner8: en.Hero;
-                                    segOwner8 = (cast seg.owner : en.Hero);
-                                    var segScarf2: tool.ScarfSegment.Scarf;
-                                    segScarf2 = seg.scarf;
-                                    var trackerPositionY: Float;
-                                    trackerPositionY = segOwner8.getTrackerPositionY(seg.scarf.customAttach);
-                                    var segInfos3: Data.Skin_scarfs;
-                                    segInfos3 = seg.infos;
+                                    var segOwner7: Entity = seg.owner;
+                                    var segOwner8: en.Hero = (cast seg.owner : en.Hero);
+                                    var segScarf2: tool.ScarfSegment.Scarf = seg.scarf;
+                                    var trackerPositionY: Float = segOwner8.getTrackerPositionY(seg.scarf.customAttach);
+                                    var segInfos3: Data.Skin_scarfs = seg.infos;
                                     endY11 = trackerPositionY + seg.infos.attachOffY;
                                 } else {
-                                    var segOwner9: Entity;
-                                    segOwner9 = seg.owner;
-                                    var belowOwnerHeadY: Float;
-                                    belowOwnerHeadY = seg.owner.get_headY() + 1.0;
-                                    var segInfos4: Data.Skin_scarfs;
-                                    segInfos4 = seg.infos;
+                                    var segOwner9: Entity = seg.owner;
+                                    var belowOwnerHeadY: Float = seg.owner.get_headY() + 1.0;
+                                    var segInfos4: Data.Skin_scarfs = seg.infos;
                                     endY11 = belowOwnerHeadY + seg.infos.attachOffY;
                                 }
                             } else {
                                 endY11 = seg.parent.endY;
                             }
-                            var segSpr5: HSpriteBE;
-                            segSpr5 = seg.spr;
+                            var segSpr5: HSpriteBE = seg.spr;
                             seg.endY = endY11 + Math.sin(seg.spr.rotation) * len;
                         }
                     }
@@ -644,10 +605,8 @@ class ScarfSegment {
         if (this.scarf.isCape) {
             this.spr.scaleY = 0.1 + 0.6 * (0.2 + depthScaleFactor * this.depth);
             if (this.infRotScale > 0.0) {
-                var scaleYFactor: Float;
-                scaleYFactor = 1.0 - rotRatio * this.infRotScale;
-                var spr3: HSpriteBE;
-                spr3 = this.spr;
+                var scaleYFactor: Float = 1.0 - rotRatio * this.infRotScale;
+                var spr3: HSpriteBE = this.spr;
                 spr3.scaleY *= scaleYFactor;
             }
         } else {
@@ -675,10 +634,8 @@ class ScarfSegment {
         this.spr.visible = this.owner.visible;
         if (this.infBackColor != null) {
             if (this.isFront) {
-                var spr6: HSpriteBE;
-                spr6 = this.spr;
-                var endY5: Float;
-                endY5 = this.endY;
+                var spr6: HSpriteBE = this.spr;
+                var endY5: Float = this.endY;
                 var endY13: Float;
                 if (this.parent == null) {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
@@ -692,10 +649,8 @@ class ScarfSegment {
                 var color2: Int = (endY5 < endY13 && rotRatio < 0.33 ? cast(this.infos.color, Int) : cast(this.infBackColor, Int));
                 spr6.colorize(color2);
             } else {
-                var spr7: HSpriteBE;
-                spr7 = this.spr;
-                var endY6: Float;
-                endY6 = this.endY;
+                var spr7: HSpriteBE = this.spr;
+                var endY6: Float = this.endY;
                 var endY14: Float;
                 if (this.parent == null) {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {

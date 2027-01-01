@@ -184,7 +184,6 @@ class DookuCastle extends level.LevelStruct {
             rn = super.createNode("Teleport", null, group, uid);
         } else {
             var nodes: Array<RoomNode>;
-            var canHaveBlackBridge: Bool;
             switch (id) {
                 case "cursed treasure":
                     nodes = super.createCursedChestNodes(0.1);
@@ -196,7 +195,7 @@ class DookuCastle extends level.LevelStruct {
                         rn = super.createNode("Teleport", null, group, uid);
                     }
                 case "exitBlackBridge":
-                    canHaveBlackBridge = cast(pr.Game.ME.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2;
+                    var canHaveBlackBridge: Bool = cast(pr.Game.ME.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2;
                     if (canHaveBlackBridge) {
                         rn = super.createExit("T_Bridge", "DookuCastleCommonExit", null, uid);
                     } else {
@@ -312,10 +311,8 @@ class DookuCastle extends level.LevelStruct {
         }
         roomNodes.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         for (n in roomNodes) {
-            var group: Int;
-            group = (n.flags & 8 != 0 ? 121 : 119);
-            var tp: RoomNode;
-            tp = null;
+            var group: Int = (n.flags & 8 != 0 ? 121 : 119);
+            var tp: RoomNode = null;
             switch (n.rType) {
                 case "CursedTreasure", "Shop", "ShopMimic", "Treasure":
                     tp = super.createTeleportAfter(n, group);

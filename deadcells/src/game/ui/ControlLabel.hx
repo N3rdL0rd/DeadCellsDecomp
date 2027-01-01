@@ -20,8 +20,7 @@ class ControlLabel extends h2d.Flow {
         this.customIcons = ([] : Array<h2d.Bitmap>);
         this.icons = ([] : Array<ControlIcon>);
         for (act in acts) {
-            var a: Int;
-            a = act;
+            var a: Int = act;
             if (act == 6 && cast(longPress, Bool) && longActivateBind) {
                 a = 35;
             }

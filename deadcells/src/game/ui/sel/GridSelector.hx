@@ -270,8 +270,7 @@ class GridSelector extends Process {
                     if (getEntry() == null && isYAxis) {
                         var newX2: Int = newX;
                         if (newX2 > 0) {
-                            var tempX: Int;
-                            tempX = newX;
+                            var tempX: Int = newX;
                             while (tempX > 0) {
                                 tempX--;
                                 if (this.getEntryAt(tempX, newVal) != null) {
@@ -558,12 +557,7 @@ class GridSelector extends Process {
             this.cd.unset("fast");
         }
         var isPressed: Bool;
-        if (this.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = this.controller;
-            isPressed = controller2.isPressed(14);
-        } else {
-            isPressed = false;
-        }
+        isPressed = this.controller != null && this.controller.isPressed(14);
         if (isPressed) {
             this.onValidate();
         }
@@ -596,8 +590,7 @@ class GridSelector extends Process {
             this.moveSelection(dx, dy, true, wrapAround);
             this.hasMoved = true;
             if (isPressed) {
-                var cd2: Cooldown;
-                cd2 = this.cd;
+                var cd2: Cooldown = this.cd;
                 cd2.setF("slow", 0.3 * this.cd.baseFps, true, null);
             }
             var cd3: Cooldown = this.cd;

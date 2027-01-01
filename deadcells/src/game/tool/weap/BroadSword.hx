@@ -28,12 +28,10 @@ class BroadSword extends tool.Weapon {
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value2 < absDiff) {
@@ -64,10 +62,8 @@ class BroadSword extends tool.Weapon {
                 flag = false;
             }
             if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
-                var owner4: en.Hero;
-                owner4 = this.owner;
-                var owner5: en.Hero;
-                owner5 = this.owner;
+                var owner4: en.Hero = this.owner;
+                var owner5: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3, (owner5.cy + owner5.yr) * 24.0, null, 0.5);
             }
         }
@@ -94,10 +90,8 @@ class BroadSword extends tool.Weapon {
                 flag2 = false;
             }
             if (flag2 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, (null : Null<Int>))) {
-                var owner7: en.Hero;
-                owner7 = this.owner;
-                var owner8: en.Hero;
-                owner8 = this.owner;
+                var owner7: en.Hero = this.owner;
+                var owner8: en.Hero = this.owner;
                 this.owner._level.fx.groundStones((owner7.cx + owner7.xr) * 24.0 + this.owner.dir * 24 * 4, (owner8.cy + owner8.yr) * 24.0, null, 1.33);
             }
         }
@@ -111,8 +105,7 @@ class BroadSword extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;

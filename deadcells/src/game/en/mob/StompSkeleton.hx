@@ -65,12 +65,11 @@ class StompSkeleton extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
         }
@@ -84,11 +83,10 @@ class StompSkeleton extends en.Mob {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return this.cd.has("land");
         }
@@ -170,12 +168,8 @@ class StompSkeleton extends en.Mob {
                     for (d in 0...(this.stompGroundXMax - this.stompGroundXMin)) {
                         var cxL: Int = this.cx + d * -1;
                         var cxR: Int = this.cx + d;
-                        var hitL: Bool;
-                        if (keepLeft) {
-                            hitL = (this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY + 1);
-                        } else {
-                            hitL = false;
-                        }
+                        var hitL: Bool = keepLeft
+                            && (this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY + 1);
                         var edgeL: Bool;
                         if (hitL) {
                             edgeL = !(this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY);
@@ -192,12 +186,8 @@ class StompSkeleton extends en.Mob {
                             var waveL = () -> f(x, y, power);
                             this.delayer.addS(null, waveL, d * 0.05);
                         }
-                        var hitR: Bool;
-                        if (keepRight) {
-                            hitR = (this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY + 1);
-                        } else {
-                            hitR = false;
-                        }
+                        var hitR: Bool = keepRight
+                            && (this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY + 1);
                         var edgeR: Bool;
                         if (hitR) {
                             edgeR = !(this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY);
@@ -304,15 +294,12 @@ class StompSkeleton extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float;
-            eX = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var flag2: Bool = e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
-                flag = !flag2;
+                flag = !e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
             } else {
                 flag = false;
             }

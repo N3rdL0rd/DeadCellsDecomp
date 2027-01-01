@@ -42,9 +42,9 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -89,8 +89,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -172,13 +172,11 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             };
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
                 for (i in 0...(this.elite ? 2 : 1)) {
-                    var spd: Null<Float>;
-                    spd = 0.5;
+                    var spd: Null<Float> = 0.5;
                     if (spd == null) {
                         spd = 1.0;
                     }
-                    var b: en.Bullet;
-                    b = new en.Bullet(this, a, ang, spd, "smallArrow");
+                    var b: en.Bullet = new en.Bullet(this, a, ang, spd, "smallArrow");
                     b.init();
                     b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
                     this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
@@ -277,8 +275,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         }
         var jumpChoices: Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = ([] : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>);
         for (jumpOrigin in pf.getPoints()) {
-            var teleJumpInfos: Data.Mob_skill;
-            teleJumpInfos = this.teleJump.infos;
+            var teleJumpInfos: Data.Mob_skill = this.teleJump.infos;
             var props: Data.Mob_skill_props;
             props = teleJumpInfos.props;
             var distance = cast(props.distance, Float);
@@ -379,9 +376,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                     flag4 = false;
                                 } else {
                                     var fastSpot: SpotFlags = levelMap8.fastSpots[cellIdx];
-                                    var flag6: Bool;
-                                    if (fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0) { flag6 = true; } else { flag6 = false; }
-                                    flag4 = flag6;
+                                    flag4 = fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0;
                                 }
                             } else {
                                 flag4 = false;
@@ -430,9 +425,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                         flag8 = false;
                                     } else {
                                         var fastSpot2: SpotFlags = levelMap12.fastSpots[cellIdx];
-                                        var flag10: Bool;
-                                        if (fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0) { flag10 = true; } else { flag10 = false; }
-                                        flag8 = flag10;
+                                        flag8 = fastSpot2 != null
+                                            && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0;
                                     }
                                 } else {
                                     flag8 = false;
@@ -518,9 +512,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                                 flag14 = false;
                                             } else {
                                                 var fastSpot3: SpotFlags = levelMap16.fastSpots[cellIdx];
-                                                var flag16: Bool;
-                                                if (fastSpot3 != null && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0) { flag16 = true; } else { flag16 = false; }
-                                                flag14 = flag16;
+                                                flag14 = fastSpot3 != null
+                                                    && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0;
                                             }
                                         } else {
                                             flag14 = false;
@@ -580,9 +573,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                                 flag17 = false;
                                             } else {
                                                 var fastSpot4: SpotFlags = levelMap20.fastSpots[cellIdx];
-                                                var flag19: Bool;
-                                                if (fastSpot4 != null && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0) { flag19 = true; } else { flag19 = false; }
-                                                flag17 = flag19;
+                                                flag17 = fastSpot4 != null
+                                                    && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0;
                                             }
                                         } else {
                                             flag17 = false;
@@ -642,8 +634,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             for (i8 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i8].out) {
                     var all9: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i8];
-                    var item12: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
-                    item12 = all9.item;
+                    var item12: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all9.item;
                     var jumpOrigin2: tool.CPoint = item12.jumpOrigin;
                     var jumpOriginCx: Int = jumpOrigin2.cx;
                     var aTarget3: Entity = owner.aTarget;
@@ -656,8 +647,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             for (i9 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i9].out) {
                     var all11: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i9];
-                    var item14: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
-                    item14 = all11.item;
+                    var item14: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all11.item;
                     var jumpOrigin3: tool.CPoint = item14.jumpOrigin;
                     var jumpOriginCx2: Int = jumpOrigin3.cx;
                     var cx7: Int = owner.cx;
@@ -671,16 +661,14 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         for (i10 in 0...(chooser.elementsCount)) {
             if (!chooser.all[i10].out) {
                 var all13: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i10];
-                var item16: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
-                item16 = all13.item;
+                var item16: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all13.item;
                 var flag20: Bool;
                 if (item16.jumpDest != null) {
                     var jumpOrigin4: tool.CPoint = item16.jumpOrigin;
                     var jumpOriginCx3: Int = jumpOrigin4.cx;
                     var aTarget6: Entity = owner.aTarget;
                     var diff: Int = jumpOriginCx3 - aTarget6.cx;
-                    var jumpDest2: { var x: Int; var y: Int; };
-                    jumpDest2 = item16.jumpDest;
+                    var jumpDest2: { var x: Int; var y: Int; } = item16.jumpDest;
                     var jumpDestX: Int = jumpDest2.x;
                     var aTarget7: Entity = owner.aTarget;
                     var dx: Int = jumpDestX - aTarget7.cx;
@@ -770,8 +758,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             if (this.cx == fleeDestinationJumpOrigin.cx && this.cy == this.fleeDestination.jumpOrigin.cy && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
                 this.teleJump.prepare(null);
             } else {
-                var moveGoto: Bool;
-                moveGoto = this.move.goto(this.fleeDestination.jumpOrigin.cx, this.fleeDestination.jumpOrigin.cy);
+                var moveGoto: Bool = this.move.goto(this.fleeDestination.jumpOrigin.cx, this.fleeDestination.jumpOrigin.cy);
                 if (!moveGoto) {
                     this.fleeDestination = null;
                 }

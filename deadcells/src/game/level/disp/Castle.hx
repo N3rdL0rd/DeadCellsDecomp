@@ -59,8 +59,7 @@ class Castle extends BiomeDisp {
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         var tile: h2d.Tile;
         while (k.hasNext()) {
-            var k2: String;
-            k2 = k.next();
+            var k2: String = k.next();
             var frames: Array<FrameData> = (groups.get(k2) : LibGroup).frames;
             if ((k2.indexOf(this.getFloorJunkNames(), null)) == 0 && k2.indexOf("_noblood", null) < 0) {
                 for (i in 0...frames.length) {
@@ -68,15 +67,12 @@ class Castle extends BiomeDisp {
                         tile = null;
                         var flag: Bool;
                         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
-                            var levelSlib: SpriteLib;
-                            levelSlib = this.level.slib;
-                            var str: String;
-                            str = k2 + "_noblood";
+                            var levelSlib: SpriteLib = this.level.slib;
+                            var str: String = k2 + "_noblood";
                             if (str == null || i < 0 || !levelSlib.groups.exists(str)) {
                                 flag = false;
                             } else {
-                                var group: LibGroup;
-                                group = levelSlib.groups.get(str);
+                                var group: LibGroup = levelSlib.groups.get(str);
                                 flag = group.frames.length > i ? group.frames[i] != null : false;
                             }
                         } else {
@@ -97,15 +93,12 @@ class Castle extends BiomeDisp {
                             tile = null;
                             var flag2: Bool;
                             if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
-                                var levelSlib2: SpriteLib;
-                                levelSlib2 = this.level.slib;
-                                var str2: String;
-                                str2 = k2 + "_noblood";
+                                var levelSlib2: SpriteLib = this.level.slib;
+                                var str2: String = k2 + "_noblood";
                                 if (str2 == null || i < 0 || !levelSlib2.groups.exists(str2)) {
                                     flag2 = false;
                                 } else {
-                                    var group: LibGroup;
-                                    group = levelSlib2.groups.get(str2);
+                                    var group: LibGroup = levelSlib2.groups.get(str2);
                                     flag2 = group.frames.length > i ? group.frames[i] != null : false;
                                 }
                             } else {
@@ -126,15 +119,12 @@ class Castle extends BiomeDisp {
                                 tile = null;
                                 var flag3: Bool;
                                 if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
-                                    var levelSlib3: SpriteLib;
-                                    levelSlib3 = this.level.slib;
-                                    var str3: String;
-                                    str3 = k2 + "_noblood";
+                                    var levelSlib3: SpriteLib = this.level.slib;
+                                    var str3: String = k2 + "_noblood";
                                     if (str3 == null || i < 0 || !levelSlib3.groups.exists(str3)) {
                                         flag3 = false;
                                     } else {
-                                        var group: LibGroup;
-                                        group = levelSlib3.groups.get(str3);
+                                        var group: LibGroup = levelSlib3.groups.get(str3);
                                         flag3 = group.frames.length > i ? group.frames[i] != null : false;
                                     }
                                 } else {
@@ -508,25 +498,18 @@ class Castle extends BiomeDisp {
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 3) {
-                var validLeft: Bool;
-                validLeft = true;
-                var validRight: Bool;
-                validRight = true;
-                var n: Int;
-                n = r.y + r.hei;
+                var validLeft: Bool = true;
+                var validRight: Bool = true;
+                var n: Int = r.y + r.hei;
                 for (cy in r.y...n) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
-                    var leftRX: Int;
-                    leftRX = r.x - 1;
+                    var lmap5: LevelMap = this.lmap;
+                    var leftRX: Int = r.x - 1;
                     var decoGrid: Int = (leftRX >= 0 && leftRX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[leftRX + cy * lmap5.wid] : 0);
                     if (decoGrid & 64 != 0) {
                         validLeft = false;
                     }
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var n3: Int;
-                    n3 = r.x + r.wid;
+                    var lmap2: LevelMap = this.lmap;
+                    var n3: Int = r.x + r.wid;
                     var decoGrid2: Int = (n3 >= 0 && n3 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[n3 + cy * lmap2.wid] : 0);
                     if (decoGrid2 & 64 != 0) {
                         validRight = false;
@@ -536,42 +519,30 @@ class Castle extends BiomeDisp {
                     }
                 }
                 for (i in 0...3) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
-                    var n4: Int;
-                    n4 = r.x + i;
-                    var aboveRY: Int;
-                    aboveRY = r.y - 1;
+                    var lmap6: LevelMap = this.lmap;
+                    var n4: Int = r.x + i;
+                    var aboveRY: Int = r.y - 1;
                     var decoGrid3: Int = (n4 >= 0 && n4 < lmap6.wid && aboveRY >= 0 && aboveRY < lmap6.hei ? lmap6.decoGrid[n4 + aboveRY * lmap6.wid] : 0);
                     if (decoGrid3 & 128 != 0) {
                         validLeft = false;
                     }
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
-                    var n6: Int;
-                    n6 = r.x + i;
-                    var n7: Int;
-                    n7 = r.y + r.hei;
+                    var lmap7: LevelMap = this.lmap;
+                    var n6: Int = r.x + i;
+                    var n7: Int = r.y + r.hei;
                     var decoGrid4: Int = (n6 >= 0 && n6 < lmap7.wid && n7 >= 0 && n7 < lmap7.hei ? lmap7.decoGrid[n6 + n7 * lmap7.wid] : 0);
                     if (decoGrid4 & 128 != 0) {
                         validLeft = false;
                     }
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var n8: Int;
-                    n8 = r.x + r.wid - i - 1;
-                    var aboveRY2: Int;
-                    aboveRY2 = r.y - 1;
+                    var lmap3: LevelMap = this.lmap;
+                    var n8: Int = r.x + r.wid - i - 1;
+                    var aboveRY2: Int = r.y - 1;
                     var decoGrid5: Int = (n8 >= 0 && n8 < lmap3.wid && aboveRY2 >= 0 && aboveRY2 < lmap3.hei ? lmap3.decoGrid[n8 + aboveRY2 * lmap3.wid] : 0);
                     if (decoGrid5 & 128 != 0) {
                         validRight = false;
                     }
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var n10: Int;
-                    n10 = r.x + r.wid - i - 1;
-                    var n11: Int;
-                    n11 = r.y + r.hei;
+                    var lmap4: LevelMap = this.lmap;
+                    var n10: Int = r.x + r.wid - i - 1;
+                    var n11: Int = r.y + r.hei;
                     var decoGrid6: Int = (n10 >= 0 && n10 < lmap4.wid && n11 >= 0 && n11 < lmap4.hei ? lmap4.decoGrid[n10 + n11 * lmap4.wid] : 0);
                     if (decoGrid6 & 128 != 0) {
                         validRight = false;
@@ -660,27 +631,23 @@ class Castle extends BiomeDisp {
             this.shovelPaintPlaced = true;
             n = basePosX + 2;
             for (tx in basePosX - 1...n) {
-                var belowBasePosY: Int;
-                belowBasePosY = basePosY + 1;
+                var belowBasePosY: Int = basePosY + 1;
                 for (ty in basePosY - 2...belowBasePosY) {
                     var lmap: LevelMap;
                     lmap = this.lmap;
                     var wid: Int;
                     wid = lmap.wid;
-                    var cellIdx: Int;
-                    cellIdx = tx + ty * lmap.wid;
+                    var cellIdx: Int = tx + ty * lmap.wid;
                     var decoGrid: Array<Int>;
                     decoGrid = lmap.decoGrid;
-                    var varrmw: Int;
-                    varrmw = decoGrid[cellIdx];
+                    var varrmw: Int = decoGrid[cellIdx];
                     decoGrid[cellIdx] = varrmw | 262144;
                 }
             }
         }
         if (z.hasGround) {
             if (z.flags & 16 == 0) {
-                var maxWidth: Int;
-                maxWidth = 0;
+                var maxWidth: Int = 0;
                 if (z.ymax - z.ymin >= 7 && z.xmax - z.xmin > 9) {
                     this.addAlcoves(z, 7, "Big", 1);
                 } else {
@@ -694,22 +661,17 @@ class Castle extends BiomeDisp {
                 }
             }
             for (cx in z.xmin...z.xmax) {
-                var tile: h2d.Tile;
-                tile = null;
-                var rng2: Rand;
-                rng2 = this.rng;
-                var seed2: Float;
-                seed2 = rng2.seed;
+                var tile: h2d.Tile = null;
+                var rng2: Rand = this.rng;
+                var seed2: Float = rng2.seed;
                 var seed: Float;
                 seed = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed;
                 n = Std.int(seed);
                 n = n & 1073741823;
                 n = n % 10007;
-                var r: Float;
-                r = n / 10007.0;
-                var bSmallDoor: Bool;
-                bSmallDoor = r < 0.15;
+                var r: Float = n / 10007.0;
+                var bSmallDoor: Bool = r < 0.15;
                 if (bSmallDoor) {
                     tile = this.level.slib.getTile("smallDoor", 0, cast 0, cast 1, null);
                 } else {
@@ -720,36 +682,24 @@ class Castle extends BiomeDisp {
                 if (tile == null) {
                     continue;
                 }
-                var rng3: Rand;
-                rng3 = this.rng;
-                var seed3: Float;
-                seed3 = rng3.seed;
-                var seed4: Float;
-                seed4 = (rng3.seed * 16807.0) % 2147483647.0;
+                var rng3: Rand = this.rng;
+                var seed3: Float = rng3.seed;
+                var seed4: Float = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = seed4;
                 r = ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0;
-                var prevYmax: Float;
-                prevYmax = z.ymax - 1;
-                var tileHeight: Int;
-                tileHeight = tile.height;
-                var top: Int;
-                top = Std.int(prevYmax - tile.height / 24.0);
-                var tileWidth: Int;
-                tileWidth = tile.width;
-                var tWidth: Int;
-                tWidth = Math.ceil(tile.width / 24.0);
-                var tileHeight2: Int;
-                tileHeight2 = tile.height;
-                var tHeight: Int;
-                tHeight = Math.ceil(tile.height / 24.0);
+                var prevYmax: Float = z.ymax - 1;
+                var tileHeight: Int = tile.height;
+                var top: Int = Std.int(prevYmax - tile.height / 24.0);
+                var tileWidth: Int = tile.width;
+                var tWidth: Int = Math.ceil(tile.width / 24.0);
+                var tileHeight2: Int = tile.height;
+                var tHeight: Int = Math.ceil(tile.height / 24.0);
                 if (bSmallDoor && this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, cx, z.ymax - 1, tWidth, 1)) {
                     continue;
                 }
                 if (this.lmap.hasZoneDecoFlag(DecoFlag.OnGround, cx, z.ymax - 1, tWidth, 1, true) && !this.lmap.hasZoneAnyDecoFlag(2539586, cx, top, tWidth, tHeight)) {
-                    var px: Int;
-                    px = cx * 24;
-                    var py: Int;
-                    py = z.ymax * 24;
+                    var px: Int = cx * 24;
+                    var py: Int = z.ymax * 24;
                     super.addPixelTile(this.groupBackWallProps, tile, px, py, 262144, null, null, null, null, null);
                 }
             }
@@ -762,14 +712,11 @@ class Castle extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var statueX: Int = z.xmin * 24;
         while (statueX + tile.width < z.xmax * 24) {
-            var cellX: Int;
-            cellX = Std.int(statueX / 24);
-            var zYmin: Int;
-            zYmin = z.ymin;
+            var cellX: Int = Std.int(statueX / 24);
+            var zYmin: Int = z.ymin;
             var width: Int;
             width = Std.int(tile.width / 24.0);
-            var value: Float;
-            value = tile.height / 24.0;
+            var value: Float = tile.height / 24.0;
             if (!this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, cellX, zYmin, width, Std.int(value))) {
                 var statueX2: Float = statueX;
                 super.addPixelTile(this.groupBackWallProps, tile, statueX2, floorY, 262144, null, null, null, null, null);
@@ -914,8 +861,7 @@ class Castle extends BiomeDisp {
                         }
                     }
                     fx._animManager.play(group, 99999, null);
-                    var fxPivot2: SpritePivot;
-                    fxPivot2 = fx.pivot;
+                    var fxPivot2: SpritePivot = fx.pivot;
                     fxPivot2.centerFactorX = 0.0;
                     fxPivot2.centerFactorY = 1.0;
                     fxPivot2.usingFactor = true;
@@ -932,8 +878,7 @@ class Castle extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var animManager: AnimManager;
-                    animManager = fx._animManager;
+                    var animManager: AnimManager = fx._animManager;
                     if (!animManager.destroyed && animManager.stack.length > 0) {
                         animManager.stack[animManager.stack.length - 1].speed = 0.25;
                     }
@@ -948,8 +893,7 @@ class Castle extends BiomeDisp {
                 this.alcoveGlows.push(glow);
                 posX += tWidth;
                 if (posX + 0.5 < zone.xmax) {
-                    var lightX: Float;
-                    lightX = (posX + 0.5) * 24.0;
+                    var lightX: Float = (posX + 0.5) * 24.0;
                     super.addTorch(lightX, lightY, this.torchBack);
                     posX++;
                 }
@@ -973,8 +917,7 @@ class Castle extends BiomeDisp {
         var alcoveGlowsLength: Int = this.alcoveGlows.length;
         for (i in 0...alcoveGlowsLength) {
             if (Math.random() > 0.3) {
-                var alpha: Float;
-                alpha = (Math.random() > 0.5 ? 0.85 : 1.0);
+                var alpha: Float = (Math.random() > 0.5 ? 0.85 : 1.0);
                 this.alcoveGlows[i].alpha = alpha;
             }
         }
@@ -990,8 +933,7 @@ class Castle extends BiomeDisp {
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length: Int = sbAlcovesTorchesChildren.length;
             for (i in 0...length) {
-                var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[i];
+                var e: h2d.Object = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }

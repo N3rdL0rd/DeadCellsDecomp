@@ -207,15 +207,9 @@ class LevelAreaAffect implements hxbit.Serializable {
                 flag = false;
             } else {
                 var fastSpot: SpotFlags = level_Map2.fastSpots[idx];
-                if (fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0) { flag = true; } else { flag = false; }
+                flag = fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0;
             }
-            var noColl: Bool;
-            if (flag) {
-                var level_Map3: LevelMap = level.map;
-                noColl = !(level_Map3.hasColl(left - 1, cy));
-            } else {
-                noColl = false;
-            }
+            var noColl: Bool = flag && !(level.map.hasColl(left - 1, cy));
             if (!noColl) {
                 break;
             }
@@ -230,23 +224,16 @@ class LevelAreaAffect implements hxbit.Serializable {
                 flag3 = false;
             } else {
                 var fastSpot2: SpotFlags = level_Map4.fastSpots[idx];
-                if (fastSpot2 != null && (spotK10 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK10 != 0) { flag3 = true; } else { flag3 = false; }
+                flag3 = fastSpot2 != null && (spotK10 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK10 != 0;
             }
-            var noColl: Bool;
-            if (flag3) {
-                var level_Map5: LevelMap = level.map;
-                noColl = !(level_Map5.hasColl(right + 1, cy));
-            } else {
-                noColl = false;
-            }
+            var noColl: Bool = flag3 && !(level.map.hasColl(right + 1, cy));
             if (!noColl) {
                 break;
             }
             right++;
         }
         for (ax in left...right + 1) {
-            var diff: Float;
-            diff = cx - ax;
+            var diff: Float = cx - ax;
             if (Math.random() < 1.0 - (diff < 0.0 ? -diff : diff) / 16.0) {
                 level.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
             }
@@ -378,7 +365,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             f1 = false;
         } else {
             var s1: SpotFlags = levelMap3.fastSpots[i1];
-            if (s1 != null && (spotK1 > 31 ? s1.high : s1.low) & 1 << spotK1 != 0) { f1 = true; } else { f1 = false; }
+            f1 = s1 != null && (spotK1 > 31 ? s1.high : s1.low) & 1 << spotK1 != 0;
         }
         if (f1) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx + 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
@@ -391,7 +378,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             f2 = false;
         } else {
             var s2: SpotFlags = levelMap4.fastSpots[i2];
-            if (s2 != null && (spotK2 > 31 ? s2.high : s2.low) & 1 << spotK2 != 0) { f2 = true; } else { f2 = false; }
+            f2 = s2 != null && (spotK2 > 31 ? s2.high : s2.low) & 1 << spotK2 != 0;
         }
         if (f2) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx - 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
@@ -415,7 +402,6 @@ class LevelAreaAffect implements hxbit.Serializable {
             }
         }
         var a2: Int = this.a;
-        var flag: Bool;
         switch (a2) {
             case 88:
                 if (this.aValue == 0.0) {
@@ -423,17 +409,16 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
                 var levelMap: LevelMap = this.level.map;
                 var cellIdx: Int = this.cx + this.cy * levelMap.wid;
+                var flag: Bool;
                 if (cellIdx >= levelMap.fastSpots.length) {
                     flag = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap.fastSpots[cellIdx];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                     var spotK13: Int = 5;
-                    if (fastSpot != null && (spotK13 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK13 != 0) { flag = true; } else { flag = false; }
+                    flag = fastSpot != null && (spotK13 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK13 != 0;
                 }
                 if (flag) {
-                    var tick: Float;
-                    tick = 0.15;
+                    var tick: Float = 0.15;
                     if (!e.cd.hasSetS("fireInWater", tick, false)) {
                         var atk: tool.atk.AttackData = (e._team == this.level.teamMob ? tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null) : tool.atk.AttackUtils.createFromMob(null, this.aValue * tick * 2.0, null));
                         atk.addTag(7);
@@ -448,10 +433,8 @@ class LevelAreaAffect implements hxbit.Serializable {
                     }
                 } else {
                     e.setAffectS(this.a, this.aDurationS, this.aValue, null);
-                    var eCd2: tool.Cooldown;
-                    eCd2 = e.cd;
-                    var n2: Int;
-                    n2 = 348127232 | (this.a & 2097151);
+                    var eCd2: tool.Cooldown = e.cd;
+                    var n2: Int = 348127232 | (this.a & 2097151);
                     eCd2._setF(n2, 0.7 * e.cd.baseFps, false);
                 }
             case 89, 90, 93, 94, 137:

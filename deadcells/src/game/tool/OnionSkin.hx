@@ -66,10 +66,8 @@ class OnionSkin extends h2d.Bitmap {
                 frameData = eSpr.frameData;
                 eSpr.rawTile.setPosition(frameData.x, frameData.y);
                 eSpr.rawTile.setSize(frameData.wid, frameData.hei);
-                var realX2: Float;
-                realX2 = frameData.realX;
-                var realY2: Float;
-                realY2 = frameData.realY;
+                var realX2: Float = frameData.realX;
+                var realY2: Float = frameData.realY;
                 var realWid: Float;
                 realWid = frameData.realWid;
                 var realHei: Float;
@@ -87,10 +85,8 @@ class OnionSkin extends h2d.Bitmap {
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = eSpr.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = eSpr.rawTile.height;
+                var rawTileWidth: Float = eSpr.rawTile.width;
+                var rawTileHeight: Float = eSpr.rawTile.height;
                 iPoint = new h2d.col.IPoint();
                 var pivot4: libs.heaps.slib.SpritePivot = eSpr.pivot;
                 if (!pivot4.isUndefined && !pivot4.usingFactor) {
@@ -120,32 +116,23 @@ class OnionSkin extends h2d.Bitmap {
         o.y = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
         o.scaleX = e.spr.scaleX;
         o.scaleY = e.spr.scaleY;
-        var hasC: Bool;
-        hasC = c != null;
+        var hasC: Bool = c != null;
         if (hasC) {
             if (useColorAdjust) {
-                var oColor: h3d.Vector;
-                oColor = o.color;
+                var oColor: h3d.Vector = o.color;
                 oColor.x = 1.0;
                 oColor.y = 1.0;
                 oColor.z = 1.0;
                 oColor.w = 1.0;
                 o.blendMode = h2d.BlendMode.Alpha;
                 o.maxAlpha = alpha;
-                var n: Int;
-                n = cast(c, Int);
-                var red: Int;
-                red = n >> 16 & 255;
-                var green: Int;
-                green = n >> 8 & 255;
-                var n4: Int;
-                n4 = n & 255;
-                var value: Float;
-                value = red / 255.0;
-                var value2: Float;
-                value2 = green / 255.0;
-                var value3: Float;
-                value3 = n4 / 255.0;
+                var n: Int = cast(c, Int);
+                var red: Int = n >> 16 & 255;
+                var green: Int = n >> 8 & 255;
+                var n4: Int = n & 255;
+                var value: Float = red / 255.0;
+                var value2: Float = green / 255.0;
+                var value3: Float = n4 / 255.0;
                 var value4: Float;
                 if (value2 >= value && value3 >= value) {
                     value4 = value;
@@ -166,24 +153,16 @@ class OnionSkin extends h2d.Bitmap {
                         value5 = value3;
                     }
                 }
-                var diff: Float;
-                diff = value5 - value4;
-                var value7: Float;
-                value7 = 0.0;
-                var value8: Float;
-                value8 = 0.0;
-                var value9: Float;
-                value9 = 0.0;
-                var value10: Float;
-                value10 = 0.0;
+                var diff: Float = value5 - value4;
+                var value7: Float = 0.0;
+                var value8: Float = 0.0;
+                var value9: Float = 0.0;
+                var value10: Float = 0.0;
                 if (diff != 0.0) {
                     diff / value5;
-                    var value11: Float;
-                    value11 = ((value5 - value) / 6.0 + diff / 2.0) / diff;
-                    var value12: Float;
-                    value12 = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
-                    var value13: Float;
-                    value13 = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
+                    var value11: Float = ((value5 - value) / 6.0 + diff / 2.0) / diff;
+                    var value12: Float = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
+                    var value13: Float = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
                     if (value == value5) {
                         value7 = value13 - value12;
                     } else {
@@ -202,13 +181,10 @@ class OnionSkin extends h2d.Bitmap {
                         value7 -= 1.0;
                     }
                 }
-                var info: { var alpha: Float; var color: Int; };
-                info = { color: cast(c, Int), alpha: colorAdjustAlpha };
-                var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
-                colorAdjust = cast { gain: info };
+                var info: { var alpha: Float; var color: Int; } = { color: cast(c, Int), alpha: colorAdjustAlpha };
+                var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; } = cast { gain: info };
                 if (o.get_colorMatrix() == null) {
-                    var colorMatrixShader: h3d.shader.ColorMatrix;
-                    colorMatrixShader = new h3d.shader.ColorMatrix(null);
+                    var colorMatrixShader: h3d.shader.ColorMatrix = new h3d.shader.ColorMatrix(null);
                     colorMatrixShader.setPriority(10);
                     (cast o.superAddShader(colorMatrixShader) : h3d.shader.ColorMatrix);
                 }
@@ -217,15 +193,12 @@ class OnionSkin extends h2d.Bitmap {
                 o.set_colorMatrix(null);
                 o.blendMode = h2d.BlendMode.Add;
                 o.maxAlpha = 1.0;
-                var oColor2: h3d.Vector;
-                oColor2 = o.color;
-                var alpha2: Null<Float>;
-                alpha2 = alpha;
+                var oColor2: h3d.Vector = o.color;
+                var alpha2: Null<Float> = alpha;
                 if (alpha2 == null) {
                     alpha2 = 1.0;
                 }
-                var color: Int;
-                color = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
+                var color: Int = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
                 oColor2.x = (color >> 16 & 255) / 255.0;
                 oColor2.y = (color >> 8 & 255) / 255.0;
                 oColor2.z = (color & 255) / 255.0;

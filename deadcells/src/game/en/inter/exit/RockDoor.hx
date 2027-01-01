@@ -97,18 +97,13 @@ class RockDoor extends en.inter.Exit {
             var spr3: HSprite = this.spr;
             var iPoint2: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = spr3.frameData;
+                var frameData3: FrameData = spr3.frameData;
                 spr3.rawTile.setPosition(frameData3.x, frameData3.y);
                 spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
                 if (spr3.pivot.isUsingCoord()) {
                     iPoint2.x = -Std.int(spr3.pivot.coordX + realX3);
@@ -118,10 +113,8 @@ class RockDoor extends en.inter.Exit {
                     iPoint2.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = spr3.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = spr3.rawTile.height;
+                var rawTileWidth3: Float = spr3.rawTile.width;
+                var rawTileHeight2: Float = spr3.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 if (spr3.pivot.isUsingCoord()) {
                     iPoint2.x = -Std.int(spr3.pivot.coordX);
@@ -165,12 +158,9 @@ class RockDoor extends en.inter.Exit {
             var p: Array<Int> = [6, -60];
             var n: Int = 1;
             for (i in 0...n) {
-                var t: String;
-                t = "teleportRune" + String.fromCharCode(65 + i);
-                var assetsFx: SpriteLib;
-                assetsFx = Assets.fx;
-                var lDispSbAddProps: HSpriteBatch;
-                lDispSbAddProps = this._level.lDisp.sbAddProps;
+                var t: String = "teleportRune" + String.fromCharCode(65 + i);
+                var assetsFx: SpriteLib = Assets.fx;
+                var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
                 var r: HSpriteBE = assetsFx.hbe_get(lDispSbAddProps, t, 0, 0.5, 0.5);
                 r.x = (this.cx + this.xr) * 24.0 + p[i << 1];
                 r.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + p[(i << 1) + 1];
@@ -212,8 +202,7 @@ class RockDoor extends en.inter.Exit {
             if (this.destLevel == null) {
                 dest = null;
             } else {
-                var levelData: Data.Level;
-                levelData = Data.level.byId.get(this.destLevel);
+                var levelData: Data.Level = Data.level.byId.get(this.destLevel);
                 var transitionTo: Data.Level = (levelData.transitionTo != null ? (cast (levelData.transitionTo)) : levelData);
                 dest = transitionTo;
             }

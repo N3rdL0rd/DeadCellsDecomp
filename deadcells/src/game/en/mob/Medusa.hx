@@ -211,11 +211,10 @@ class Medusa extends en.mob.Boss {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -252,6 +251,7 @@ class Medusa extends en.mob.Boss {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -268,10 +268,10 @@ class Medusa extends en.mob.Boss {
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
+        var flag: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 levelMap = null;
@@ -744,8 +744,7 @@ class Medusa extends en.mob.Boss {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var dir2: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 == this.dir) {
                 if (e2.dir == ((this.cx + this.xr) * 24.0 < (e2.cx + e2.xr) * 24.0 ? -1 : 1)) {
@@ -754,8 +753,7 @@ class Medusa extends en.mob.Boss {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
                         var frames2: Float = this.cd.getF("medusaLook");
                         if (frames2 / this.cd.baseFps > 0.3) {
-                            var cd4: tool.Cooldown;
-                            cd4 = this.cd;
+                            var cd4: tool.Cooldown = this.cd;
                             cd4.unset("medusaLook");
                             this.cd.setS("medusaLook", 0.3, false);
                         }
@@ -877,8 +875,7 @@ class Medusa extends en.mob.Boss {
             play.stack[play.stack.length - 1].speed = 1.0;
         }
         var visible: (Void -> Bool) = () -> this.headSnakes.set_visible(false);
-        var visible2: (Void -> Void);
-        visible2 = visible;
+        var visible2: (Void -> Void) = visible;
         play.onEnd(visible2);
     }
 

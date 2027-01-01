@@ -35,8 +35,7 @@ class TrainingArmoryButton extends en.Interactive {
         super.postUpdate();
         if (!this.hasLinkedSpawners) {
             for (spawner in this._level.getEntities(en.inter.RandomWeaponSpawner)) {
-                var dx: Float;
-                dx = spawner.cx + spawner.xr - (this.cx + this.xr);
+                var dx: Float = spawner.cx + spawner.xr - (this.cx + this.xr);
                 if ((dx < 0.0 ? -dx : dx) < 2.0) {
                     this.linkedSpawners.push(spawner);
                 }

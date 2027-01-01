@@ -60,7 +60,6 @@ class Golem extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
-        var flag2: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
@@ -88,6 +87,7 @@ class Golem extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -238,8 +238,7 @@ class Golem extends en.Mob {
                                     if (punchArea.relativeTo == null) {
                                         value6 = punchArea.x;
                                     } else {
-                                        var relativeTo2: Entity;
-                                        relativeTo2 = punchArea.relativeTo;
+                                        var relativeTo2: Entity = punchArea.relativeTo;
                                         value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                     }
                                     var flag2: Bool;
@@ -248,8 +247,7 @@ class Golem extends en.Mob {
                                         if (punchArea.relativeTo == null) {
                                             value7 = punchArea.x;
                                         } else {
-                                            var relativeTo3: Entity;
-                                            relativeTo3 = punchArea.relativeTo;
+                                            var relativeTo3: Entity = punchArea.relativeTo;
                                             value7 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                         }
                                         flag2 = value7 < (next.cx + next.xr) * 24.0 + next.radius + punchArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -263,12 +261,10 @@ class Golem extends en.Mob {
                                             value8 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo4: Entity;
-                                                relativeTo4 = punchArea.relativeTo;
+                                                var relativeTo4: Entity = punchArea.relativeTo;
                                                 value8 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo5: Entity;
-                                                relativeTo5 = punchArea.relativeTo;
+                                                var relativeTo5: Entity = punchArea.relativeTo;
                                                 value8 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -282,12 +278,10 @@ class Golem extends en.Mob {
                                             value9 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo6: Entity;
-                                                relativeTo6 = punchArea.relativeTo;
+                                                var relativeTo6: Entity = punchArea.relativeTo;
                                                 value9 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo7: Entity;
-                                                relativeTo7 = punchArea.relativeTo;
+                                                var relativeTo7: Entity = punchArea.relativeTo;
                                                 value9 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -300,8 +294,7 @@ class Golem extends en.Mob {
                                     if (punchArea.relativeTo == null) {
                                         value10 = punchArea.x;
                                     } else {
-                                        var relativeTo8: Entity;
-                                        relativeTo8 = punchArea.relativeTo;
+                                        var relativeTo8: Entity = punchArea.relativeTo;
                                         value10 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                     }
                                     var flag4: Bool;
@@ -310,8 +303,7 @@ class Golem extends en.Mob {
                                         if (punchArea.relativeTo == null) {
                                             value11 = punchArea.x;
                                         } else {
-                                            var relativeTo9: Entity;
-                                            relativeTo9 = punchArea.relativeTo;
+                                            var relativeTo9: Entity = punchArea.relativeTo;
                                             value11 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                         }
                                         flag4 = value11 < (next.cx + next.xr) * 24.0 + next.radius + punchArea.widPx * 0.5;
@@ -325,12 +317,10 @@ class Golem extends en.Mob {
                                             value12 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo10: Entity;
-                                                relativeTo10 = punchArea.relativeTo;
+                                                var relativeTo10: Entity = punchArea.relativeTo;
                                                 value12 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo11: Entity;
-                                                relativeTo11 = punchArea.relativeTo;
+                                                var relativeTo11: Entity = punchArea.relativeTo;
                                                 value12 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -344,12 +334,10 @@ class Golem extends en.Mob {
                                             value13 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo12: Entity;
-                                                relativeTo12 = punchArea.relativeTo;
+                                                var relativeTo12: Entity = punchArea.relativeTo;
                                                 value13 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo13: Entity;
-                                                relativeTo13 = punchArea.relativeTo;
+                                                var relativeTo13: Entity = punchArea.relativeTo;
                                                 value13 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -364,8 +352,7 @@ class Golem extends en.Mob {
                                     if (punchArea.relativeTo == null) {
                                         value14 = punchArea.x;
                                     } else {
-                                        var relativeTo14: Entity;
-                                        relativeTo14 = punchArea.relativeTo;
+                                        var relativeTo14: Entity = punchArea.relativeTo;
                                         value14 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                     }
                                     var value15: Float;
@@ -373,27 +360,22 @@ class Golem extends en.Mob {
                                         value15 = punchArea.y;
                                     } else {
                                         if (punchArea.relativeTo.affects[0].length > 0) {
-                                            var relativeTo15: Entity;
-                                            relativeTo15 = punchArea.relativeTo;
+                                            var relativeTo15: Entity = punchArea.relativeTo;
                                             value15 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                         } else {
-                                            var relativeTo16: Entity;
-                                            relativeTo16 = punchArea.relativeTo;
+                                            var relativeTo16: Entity = punchArea.relativeTo;
                                             value15 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + punchArea.y;
                                         }
                                     }
-                                    var nextX: Float;
-                                    nextX = (next.cx + next.xr) * 24.0;
-                                    var nextCenterY: Float;
-                                    nextCenterY = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
+                                    var nextX: Float = (next.cx + next.xr) * 24.0;
+                                    var nextCenterY: Float = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
                                     flag = (value14 - nextX) * (value14 - nextX) + (value15 - nextCenterY) * (value15 - nextCenterY) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
                                 } else {
                                     var value18: Float;
                                     if (punchArea.relativeTo == null) {
                                         value18 = punchArea.x;
                                     } else {
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = punchArea.relativeTo;
+                                        var relativeTo17: Entity = punchArea.relativeTo;
                                         value18 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                     }
                                     var flag7: Bool;
@@ -402,8 +384,7 @@ class Golem extends en.Mob {
                                         if (punchArea.relativeTo == null) {
                                             value19 = punchArea.x;
                                         } else {
-                                            var relativeTo18: Entity;
-                                            relativeTo18 = punchArea.relativeTo;
+                                            var relativeTo18: Entity = punchArea.relativeTo;
                                             value19 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                         }
                                         flag7 = (next.cx + next.xr) * 24.0 < value19 + punchArea.widPx * 0.5 + next.radius * 0.75;
@@ -417,12 +398,10 @@ class Golem extends en.Mob {
                                             value20 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo19: Entity;
-                                                relativeTo19 = punchArea.relativeTo;
+                                                var relativeTo19: Entity = punchArea.relativeTo;
                                                 value20 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo20: Entity;
-                                                relativeTo20 = punchArea.relativeTo;
+                                                var relativeTo20: Entity = punchArea.relativeTo;
                                                 value20 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -436,12 +415,10 @@ class Golem extends en.Mob {
                                             value21 = punchArea.y;
                                         } else {
                                             if (punchArea.relativeTo.affects[0].length > 0) {
-                                                var relativeTo21: Entity;
-                                                relativeTo21 = punchArea.relativeTo;
+                                                var relativeTo21: Entity = punchArea.relativeTo;
                                                 value21 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                             } else {
-                                                var relativeTo22: Entity;
-                                                relativeTo22 = punchArea.relativeTo;
+                                                var relativeTo22: Entity = punchArea.relativeTo;
                                                 value21 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + punchArea.y;
                                             }
                                         }
@@ -466,8 +443,7 @@ class Golem extends en.Mob {
                                     this.get_mvWalk().cancelJump();
                                     this.cancelVelocities();
                                     next.bump((this.dir * 2) * ((createFromMob.isSuccess() ? 1.0 : 0.3)), -0.1, null);
-                                    var this3: en.mob.Golem;
-                                    this3 = this;
+                                    var this3: en.mob.Golem = this;
                                     this.spr.get_anim().stopWithStateAnims();
                                     var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                                     this.lockAiS(lockAfter);
@@ -499,7 +475,6 @@ class Golem extends en.Mob {
         var levelMap3: LevelMap;
         var o: tool.Team.TeamIterator;
         var levelMap4: LevelMap;
-        var flag9: Bool;
         var levelMap5: LevelMap;
         var n3: Int;
         var n4: Int;
@@ -536,6 +511,7 @@ class Golem extends en.Mob {
         }
         while (o.hasNext()) {
             var o: Entity = o.next();
+            var flag9: Bool;
             if (o.get_pf() == this.get_pf()) {
                 if (o._level != null) {
                     if ((o._level == null ? null : o._level.map) != null) {
@@ -576,12 +552,11 @@ class Golem extends en.Mob {
         atk2.addSurroundingCircle(inf2.radius);
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnCharging = (atk) -> {
-        var hasSetF: Bool;
         var value2: Float;
-        var flag5: Bool;
         var levelMap: LevelMap;
         var n: Int;
         var n2: Int;
+        var hasSetF: Bool;
         hasSetF = this.cd.hasSetF("lighTick", 0.1 * this.cd.baseFps, false);
         if (!hasSetF) {
             var nemesisTarget2: Entity = this.nemesisTarget;
@@ -590,6 +565,7 @@ class Golem extends en.Mob {
         }
         this._level.fx.chargeCaster(this.nemesisTarget, atk, 16745984);
         var nemesisTarget4: Entity = this.nemesisTarget;
+        var flag5: Bool;
         if (nemesisTarget4._level != null) {
             if ((nemesisTarget4._level == null ? null : nemesisTarget4._level.map) != null) {
                 flag5 = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).hasColl(nemesisTarget4.cx, (nemesisTarget4.cy + 1)) && nemesisTarget4.yr >= (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
@@ -628,19 +604,16 @@ class Golem extends en.Mob {
     public function addOrgue(tcx: Int, tcy: Int): Void {
         var n: Int = 5 + Std.random(2);
         for (i in 0...n) {
-            var assetsFxEnemy: SpriteLib;
-            assetsFxEnemy = Assets.fxEnemy;
+            var assetsFxEnemy: SpriteLib = Assets.fxEnemy;
             var rtChooser:Int->Int = null;
             var rtParent:Null<h2d.Object> = null;
             var rtFirst = 0;
             if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
                 throw "Unknown group " + "golemOrgue";
             }
-            var rtChooser2: ((Int) -> Int);
-            rtChooser2 = (rtChooser == null ? Std.random : rtChooser);
+            var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
             var e: HSprite = assetsFxEnemy.h_get("golemOrgue", rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), rtParent);
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
+            var ePivot2: SpritePivot = e.pivot;
             ePivot2.centerFactorX = 0.5;
             ePivot2.centerFactorY = 0.95;
             ePivot2.usingFactor = true;
@@ -648,10 +621,8 @@ class Golem extends en.Mob {
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
             e.y = (tcy + 1) * 24;
-            var s: Float;
-            s = 0.5 + Math.random() * 0.5;
-            var scaleX: Float;
-            scaleX = s * 1.5;
+            var s: Float = 0.5 + Math.random() * 0.5;
+            var scaleX: Float = s * 1.5;
             e.scaleX = scaleX;
             e.scaleY = scaleX;
             this.orgues.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
@@ -701,8 +672,7 @@ class Golem extends en.Mob {
                             if (punchArea.relativeTo == null) {
                                 value4 = punchArea.x;
                             } else {
-                                var relativeTo2: Entity;
-                                relativeTo2 = punchArea.relativeTo;
+                                var relativeTo2: Entity = punchArea.relativeTo;
                                 value4 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                             }
                             var flag2: Bool;
@@ -711,8 +681,7 @@ class Golem extends en.Mob {
                                 if (punchArea.relativeTo == null) {
                                     value5 = punchArea.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = punchArea.relativeTo;
+                                    var relativeTo3: Entity = punchArea.relativeTo;
                                     value5 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                 }
                                 flag2 = value5 < (next.cx + next.xr) * 24.0 + next.radius + punchArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -726,12 +695,10 @@ class Golem extends en.Mob {
                                     value6 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = punchArea.relativeTo;
+                                        var relativeTo4: Entity = punchArea.relativeTo;
                                         value6 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = punchArea.relativeTo;
+                                        var relativeTo5: Entity = punchArea.relativeTo;
                                         value6 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -745,12 +712,10 @@ class Golem extends en.Mob {
                                     value7 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = punchArea.relativeTo;
+                                        var relativeTo6: Entity = punchArea.relativeTo;
                                         value7 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo7: Entity;
-                                        relativeTo7 = punchArea.relativeTo;
+                                        var relativeTo7: Entity = punchArea.relativeTo;
                                         value7 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -763,8 +728,7 @@ class Golem extends en.Mob {
                             if (punchArea.relativeTo == null) {
                                 value8 = punchArea.x;
                             } else {
-                                var relativeTo8: Entity;
-                                relativeTo8 = punchArea.relativeTo;
+                                var relativeTo8: Entity = punchArea.relativeTo;
                                 value8 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                             }
                             var flag4: Bool;
@@ -773,8 +737,7 @@ class Golem extends en.Mob {
                                 if (punchArea.relativeTo == null) {
                                     value9 = punchArea.x;
                                 } else {
-                                    var relativeTo9: Entity;
-                                    relativeTo9 = punchArea.relativeTo;
+                                    var relativeTo9: Entity = punchArea.relativeTo;
                                     value9 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                 }
                                 flag4 = value9 < (next.cx + next.xr) * 24.0 + next.radius + punchArea.widPx * 0.5;
@@ -788,12 +751,10 @@ class Golem extends en.Mob {
                                     value10 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = punchArea.relativeTo;
+                                        var relativeTo10: Entity = punchArea.relativeTo;
                                         value10 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo11: Entity;
-                                        relativeTo11 = punchArea.relativeTo;
+                                        var relativeTo11: Entity = punchArea.relativeTo;
                                         value10 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -807,12 +768,10 @@ class Golem extends en.Mob {
                                     value11 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo12: Entity;
-                                        relativeTo12 = punchArea.relativeTo;
+                                        var relativeTo12: Entity = punchArea.relativeTo;
                                         value11 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo13: Entity;
-                                        relativeTo13 = punchArea.relativeTo;
+                                        var relativeTo13: Entity = punchArea.relativeTo;
                                         value11 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -827,8 +786,7 @@ class Golem extends en.Mob {
                             if (punchArea.relativeTo == null) {
                                 value12 = punchArea.x;
                             } else {
-                                var relativeTo14: Entity;
-                                relativeTo14 = punchArea.relativeTo;
+                                var relativeTo14: Entity = punchArea.relativeTo;
                                 value12 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                             }
                             var value13: Float;
@@ -836,27 +794,22 @@ class Golem extends en.Mob {
                                 value13 = punchArea.y;
                             } else {
                                 if (punchArea.relativeTo.affects[0].length > 0) {
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = punchArea.relativeTo;
+                                    var relativeTo15: Entity = punchArea.relativeTo;
                                     value13 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                 } else {
-                                    var relativeTo16: Entity;
-                                    relativeTo16 = punchArea.relativeTo;
+                                    var relativeTo16: Entity = punchArea.relativeTo;
                                     value13 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + punchArea.y;
                                 }
                             }
-                            var nextX: Float;
-                            nextX = (next.cx + next.xr) * 24.0;
-                            var nextCenterY: Float;
-                            nextCenterY = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
+                            var nextX: Float = (next.cx + next.xr) * 24.0;
+                            var nextCenterY: Float = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
                             flag = (value12 - nextX) * (value12 - nextX) + (value13 - nextCenterY) * (value13 - nextCenterY) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
                         } else {
                             var value16: Float;
                             if (punchArea.relativeTo == null) {
                                 value16 = punchArea.x;
                             } else {
-                                var relativeTo17: Entity;
-                                relativeTo17 = punchArea.relativeTo;
+                                var relativeTo17: Entity = punchArea.relativeTo;
                                 value16 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                             }
                             var flag6: Bool;
@@ -865,8 +818,7 @@ class Golem extends en.Mob {
                                 if (punchArea.relativeTo == null) {
                                     value17 = punchArea.x;
                                 } else {
-                                    var relativeTo18: Entity;
-                                    relativeTo18 = punchArea.relativeTo;
+                                    var relativeTo18: Entity = punchArea.relativeTo;
                                     value17 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + punchArea.x * punchArea.relativeTo.dir;
                                 }
                                 flag6 = (next.cx + next.xr) * 24.0 < value17 + punchArea.widPx * 0.5 + next.radius * 0.75;
@@ -880,12 +832,10 @@ class Golem extends en.Mob {
                                     value18 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity;
-                                        relativeTo19 = punchArea.relativeTo;
+                                        var relativeTo19: Entity = punchArea.relativeTo;
                                         value18 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo20: Entity;
-                                        relativeTo20 = punchArea.relativeTo;
+                                        var relativeTo20: Entity = punchArea.relativeTo;
                                         value18 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -899,12 +849,10 @@ class Golem extends en.Mob {
                                     value19 = punchArea.y;
                                 } else {
                                     if (punchArea.relativeTo.affects[0].length > 0) {
-                                        var relativeTo21: Entity;
-                                        relativeTo21 = punchArea.relativeTo;
+                                        var relativeTo21: Entity = punchArea.relativeTo;
                                         value19 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - punchArea.relativeTo.hei * 0.5 + punchArea.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = punchArea.relativeTo;
+                                        var relativeTo22: Entity = punchArea.relativeTo;
                                         value19 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + punchArea.y;
                                     }
                                 }
@@ -924,20 +872,16 @@ class Golem extends en.Mob {
                     tool.atk.AttackUtils.hit(createFromMob, next);
                     if (!Std.is(next, en.PerfectDodgeCollision)) {
                         if (next.affects[3].length <= 0) {
-                            var cd2: tool.Cooldown;
-                            cd2 = this.cd;
+                            var cd2: tool.Cooldown = this.cd;
                             cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
                             super.get_mvWalk().cancelJump();
                             super.cancelVelocities();
-                            var value20: Float;
-                            value20 = this.dir * 2;
-                            var value21: Float;
-                            value21 = (createFromMob.isSuccess() ? 1.0 : 0.3);
+                            var value20: Float = this.dir * 2;
+                            var value21: Float = (createFromMob.isSuccess() ? 1.0 : 0.3);
                             next.bump(value20 * value21, -0.1, null);
                             this.spr.get_anim().stopWithStateAnims();
                             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
-                            var cd3: tool.Cooldown;
-                            cd3 = this.cd;
+                            var cd3: tool.Cooldown = this.cd;
                             cd3.unset("dashing");
 
                             this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
@@ -1035,8 +979,7 @@ class Golem extends en.Mob {
     public override function dispose(): Void {
         super.dispose();
         for (e in this.orgues) {
-            var eE: HSprite;
-            eE = e.e;
+            var eE: HSprite = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
             }
@@ -1062,30 +1005,23 @@ class Golem extends en.Mob {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
-                var eE: HSprite;
-                eE = e.e;
+                var eE: HSprite = e.e;
                 eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
-                var eE2: HSprite;
-                eE2 = e.e;
+                var eE2: HSprite = e.e;
                 eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
-                    var eE3: HSprite;
-                    eE3 = e.e;
+                    var eE3: HSprite = e.e;
                     eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
-                    var eE4: HSprite;
-                    eE4 = e.e;
+                    var eE4: HSprite = e.e;
                     eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
-                    var eE5: HSprite;
-                    eE5 = e.e;
+                    var eE5: HSprite = e.e;
                     eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
-                    var eE6: HSprite;
-                    eE6 = e.e;
+                    var eE6: HSprite = e.e;
                     eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
-                        var eE7: HSprite;
-                        eE7 = e.e;
+                        var eE7: HSprite = e.e;
                         if (eE7 != null && eE7.parent != null) {
                             eE7.parent.removeChild(eE7);
                         }

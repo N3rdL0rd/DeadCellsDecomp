@@ -39,11 +39,10 @@ class Scorpio extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
         var n2: Int;
         var n3: Int;
-        var flag2: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -78,6 +77,7 @@ class Scorpio extends en.Mob {
         } else {
             flag = false;
         }
+        var flag2: Bool;
         if (!flag) {
             flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
@@ -93,8 +93,8 @@ class Scorpio extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -142,9 +142,8 @@ class Scorpio extends en.Mob {
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
-        var flag: Bool;
         var levelMap4: LevelMap;
-        var flag3: Bool;
+        var flag: Bool;
         if (this._level != null) {
             levelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
@@ -179,6 +178,7 @@ class Scorpio extends en.Mob {
         } else {
             flag = false;
         }
+        var flag3: Bool;
         if (flag) {
             var arg0Dx: Float = this.dx;
             flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;

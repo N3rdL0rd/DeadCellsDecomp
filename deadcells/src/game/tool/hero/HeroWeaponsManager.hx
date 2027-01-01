@@ -147,10 +147,8 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
         for (i in 0...this.mainWeapons.length) {
             if (this.mainWeapons[i] == weap) {
-                var heroController: tool.Controller.ControllerAccess;
-                heroController = this.hero.controller;
-                var weaponInput: Int;
-                weaponInput = this.weaponInputs[i];
+                var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+                var weaponInput: Int = this.weaponInputs[i];
                 var parent: tool.Controller;
                 var padA: Int;
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
@@ -166,11 +164,8 @@ class HeroWeaponsManager extends tool.HeroManager {
                     if (!isDown) {
                         var secondary: Int;
                         secondary = parent.get_bindings().secondary[weaponInput];
-                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isDown2 = false;
-                        } else {
-                            isDown2 = hxd.Key.isDown(secondary);
-                        }
+                        isDown2 = parent.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown2 = true;
                     }
@@ -198,10 +193,8 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
         for (i in 0...this.mainWeapons.length) {
             if (this.mainWeapons[i] == weap) {
-                var heroController: tool.Controller.ControllerAccess;
-                heroController = this.hero.controller;
-                var weaponInput: Int;
-                weaponInput = this.weaponInputs[i];
+                var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+                var weaponInput: Int = this.weaponInputs[i];
                 var parent: tool.Controller;
                 var padA: Int;
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
@@ -217,11 +210,8 @@ class HeroWeaponsManager extends tool.HeroManager {
                     if (!isPressed) {
                         var secondary: Int;
                         secondary = parent.get_bindings().secondary[weaponInput];
-                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isPressed2 = false;
-                        } else {
-                            isPressed2 = hxd.Key.isPressed(secondary);
-                        }
+                        isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed2 = true;
                     }
@@ -260,12 +250,9 @@ class HeroWeaponsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock2: Array<String>;
-                lock2 = cast lock.next();
-                var n: Int;
-                n = -1;
-                var n2: Int;
-                n2 = -1;
+                var lock2: Array<String> = cast lock.next();
+                var n: Int = -1;
+                var n2: Int = -1;
                 for (item in lock2) {
                     n2++;
                     if (item == str) {
@@ -301,8 +288,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock2: Array<String>;
-                lock2 = lock.next();
+                var lock2: Array<String> = lock.next();
                 lock2.remove(str);
                 HUD.ME.setWeaponFade(id, false);
                 id++;
@@ -328,26 +314,14 @@ class HeroWeaponsManager extends tool.HeroManager {
         for (weapon in this.mainWeapons) {
             if (weapon != null) {
                 if (!weapon.item.hasTag("ManualAmmoRefill")) {
-                    var weaponItem: tool.InventItem;
-                    weaponItem = weapon.item;
-                    var maxAmmo: Int;
-                    maxAmmo = weapon.item.getMaxAmmo();
-                    var flag: Bool;
-                    if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                        flag = false;
-                    } else {
-                        flag = weaponItem.getKindId() != null;
-                    }
-                    var hasAmmo: Bool;
-                    if (flag) {
-                        hasAmmo = weaponItem.getItemData().commonProps.ammo != null;
-                    } else {
-                        hasAmmo = false;
-                    }
+                    var weaponItem: tool.InventItem = weapon.item;
+                    var maxAmmo: Int = weapon.item.getMaxAmmo();
+                    var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+                        && weaponItem.getKindId() != null
+                        && weaponItem.getItemData().commonProps.ammo != null;
                     var maxAmmo3: Int;
                     if (hasAmmo) {
-                        var maxAmmo2: Int;
-                        maxAmmo2 = weaponItem.getMaxAmmo();
+                        var maxAmmo2: Int = weaponItem.getMaxAmmo();
                         var maxAmmo4: Int;
                         if (maxAmmo < 0) {
                             maxAmmo4 = 0;
@@ -474,11 +448,9 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (autoHit) {
                 ctrlOk = true;
             } else {
-                var dynamicCharge2: Int;
-                dynamicCharge2 = w.get_curSkillInf().dynamicCharge.toInt();
+                var dynamicCharge2: Int = w.get_curSkillInf().dynamicCharge.toInt();
                 if (dynamicCharge2 == 0) {
-                    var heroController: tool.Controller.ControllerAccess;
-                    heroController = this.hero.controller;
+                    var heroController: tool.Controller.ControllerAccess = this.hero.controller;
                     hasCinematic = heroController.manualLock;
                     if (!hasCinematic && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                         var parent3: tool.Controller = heroController.parent;
@@ -489,19 +461,13 @@ class HeroWeaponsManager extends tool.HeroManager {
                                 hasCinematic = parent3.padIsPressed(parent3.get_bindings().padC[key]);
                                 if (!hasCinematic) {
                                     var primary: Int = parent3.get_bindings().primary[key];
-                                    if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                                        hasCinematic = false;
-                                    } else {
-                                        hasCinematic = hxd.Key.isPressed(primary);
-                                    }
+                                    hasCinematic = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                        || primary < 0 ? false : hxd.Key.isPressed(primary);
                                     var isPressed: Bool;
                                     if (!hasCinematic) {
                                         var secondary: Int = parent3.get_bindings().secondary[key];
-                                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                            isPressed = false;
-                                        } else {
-                                            isPressed = hxd.Key.isPressed(secondary);
-                                        }
+                                        isPressed = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                                            || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                                     } else {
                                         isPressed = true;
                                     }
@@ -528,27 +494,22 @@ class HeroWeaponsManager extends tool.HeroManager {
                     if (hasCinematic && Main.ME.options.pressToggleShield) {
                         var permanentId: Int;
                         permanentId = w.item.permanentId;
-                        var isHeld: Bool;
-                        isHeld = this.hero.cd.has("pressToggleShield$permanentId");
-                        var heroController4: tool.Controller.ControllerAccess;
-                        heroController4 = this.hero.controller;
+                        var isHeld: Bool = this.hero.cd.has("pressToggleShield$permanentId");
+                        var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
                         var isPressed2: Bool = heroController4.isPressed(key);
                         if (isPressed2) {
                             if (isHeld) {
-                                var heroCd: tool.Cooldown;
-                                heroCd = this.hero.cd;
+                                var heroCd: tool.Cooldown = this.hero.cd;
                                 heroCd.unset("pressToggleShield$permanentId");
                             } else {
-                                var heroCd2: tool.Cooldown;
-                                heroCd2 = this.hero.cd;
+                                var heroCd2: tool.Cooldown = this.hero.cd;
                                 heroCd2.setF("pressToggleShield$permanentId", 99999.0 * this.hero.cd.baseFps, false);
                                 isHeld = true;
                             }
                         }
                         ctrlOk = isHeld;
                     } else {
-                        var heroController5: tool.Controller.ControllerAccess;
-                        heroController5 = this.hero.controller;
+                        var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
                         hasCinematic = heroController5.manualLock;
                         if (!hasCinematic && !heroController5.parent.isLocked && (heroController5.parent.exclusiveId == null || heroController5.parent.exclusiveId == heroController5.id) && !(Sys.time() < heroController5.parent.suspendTimer)) {
                             var parent5: tool.Controller = heroController5.parent;
@@ -559,19 +520,13 @@ class HeroWeaponsManager extends tool.HeroManager {
                                     hasCinematic = parent5.padIsDown(parent5.get_bindings().padC[key]);
                                     if (!hasCinematic) {
                                         var primary2: Int = parent5.get_bindings().primary[key];
-                                        if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0) {
-                                            hasCinematic = false;
-                                        } else {
-                                            hasCinematic = hxd.Key.isDown(primary2);
-                                        }
+                                        hasCinematic = parent5.mode & tool.Controller.ENABLE_KEY == 0
+                                            || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                                         var isDown: Bool;
                                         if (!hasCinematic) {
                                             var secondary2: Int = parent5.get_bindings().secondary[key];
-                                            if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                                                isDown = false;
-                                            } else {
-                                                isDown = hxd.Key.isDown(secondary2);
-                                            }
+                                            isDown = parent5.mode & tool.Controller.ENABLE_KEY == 0
+                                                || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                                         } else {
                                             isDown = true;
                                         }
@@ -608,8 +563,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
         if (this.canUseWeapon(w, this.hero, slot, ctrlOk, key)) {
             if (w.tryToUse()) {
-                var speed: Float;
-                speed = this.getWeaponAttackSpeed(w);
+                var speed: Float = this.getWeaponAttackSpeed(w);
                 this.onWeaponUse(w, slot);
                 w.prepare(speed);
             }
@@ -632,15 +586,13 @@ class HeroWeaponsManager extends tool.HeroManager {
             var dynamicCharge4: Int = w.get_curSkillInf().dynamicCharge.toInt();
             var flag: Bool;
             if (dynamicCharge4 == 2) {
-                var curSkill: tool.Weapon.WeaponSkill;
-                curSkill = w.get_curSkill();
+                var curSkill: tool.Weapon.WeaponSkill = w.get_curSkill();
                 var value2: Float;
                 if (curSkill.chargeF <= 0.01) {
                     value2 = 1.0;
                 } else {
                     value = curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
-                    var value3: Float;
-                    value3 = 1.0 - value;
+                    var value3: Float = 1.0 - value;
                     value = (1.0 - value < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
                     value2 = value;
                 }
@@ -654,15 +606,13 @@ class HeroWeaponsManager extends tool.HeroManager {
             var dynamicCharge5: Int = w.get_curSkillInf().dynamicCharge.toInt();
             var flag2: Bool;
             if (dynamicCharge5 == 3) {
-                var curSkill2: tool.Weapon.WeaponSkill;
-                curSkill2 = w.get_curSkill();
+                var curSkill2: tool.Weapon.WeaponSkill = w.get_curSkill();
                 var value4: Float;
                 if (curSkill2.chargeF <= 0.01) {
                     value4 = 1.0;
                 } else {
                     value = curSkill2.chargeF / (curSkill2.chargeMaxF * curSkill2.chargeMul);
-                    var value5: Float;
-                    value5 = 1.0 - value;
+                    var value5: Float = 1.0 - value;
                     value = (1.0 - value < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
                     value4 = value;
                 }
@@ -690,22 +640,15 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var isDown3: Bool;
                 if (!isDown2) {
                     var secondary3: Int = parent6.get_bindings().secondary[shared12];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0) {
-                        isDown3 = false;
-                    } else {
-                        isDown3 = hxd.Key.isDown(secondary3);
-                    }
+                    isDown3 = parent6.mode & tool.Controller.ENABLE_KEY == 0
+                        || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
                 } else {
                     isDown3 = true;
                 }
                 var isDown4: Bool;
                 if (!isDown3) {
                     var third3: Int = parent6.get_bindings().third[shared12];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0) {
-                        isDown4 = false;
-                    } else {
-                        isDown4 = hxd.Key.isDown(third3);
-                    }
+                    isDown4 = parent6.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
                 } else {
                     isDown4 = true;
                 }
@@ -719,22 +662,15 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var isDown6: Bool;
                     if (!isDown5) {
                         var secondary4: Int = parent2.get_bindings().secondary[shared10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary4 < 0) {
-                            isDown6 = false;
-                        } else {
-                            isDown6 = hxd.Key.isDown(secondary4);
-                        }
+                        isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                     } else {
                         isDown6 = true;
                     }
                     var isDown7: Bool;
                     if (!isDown6) {
                         var third4: Int = parent2.get_bindings().third[shared10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third4 < 0) {
-                            isDown7 = false;
-                        } else {
-                            isDown7 = hxd.Key.isDown(third4);
-                        }
+                        isDown7 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third4 < 0 ? false : hxd.Key.isDown(third4);
                     } else {
                         isDown7 = true;
                     }
@@ -749,8 +685,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             }
             var flag3: Bool;
             if (value6 < 0.0) {
-                var hero2: en.Hero;
-                hero2 = this.hero;
+                var hero2: en.Hero = this.hero;
                 flag3 = hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 flag3 = false;
@@ -769,20 +704,15 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (axisValue < 0.0 && this.hero.dir == 1) {
                 flag4 = true;
             } else {
-                var heroController3: tool.Controller.ControllerAccess;
-                heroController3 = this.hero.controller;
-                var scale: Int;
-                scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks2: Array<Int>;
-                movementSticks2 = heroController3.getMovementSticks(null);
-                var leftDeadZone4: Null<Float>;
-                leftDeadZone4 = heroController3.leftDeadZone;
+                var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
+                var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks2: Array<Int> = heroController3.getMovementSticks(null);
+                var leftDeadZone4: Null<Float> = heroController3.leftDeadZone;
                 var axisValue2: Float = heroController3.axisValue(11, 13, movementSticks2, leftDeadZone4, scale);
                 flag4 = axisValue2 > 0.0 && this.hero.dir == -1;
             }
             if (flag4 && w.allowTurnDuringCharge()) {
-                var hero3: en.Hero;
-                hero3 = this.hero;
+                var hero3: en.Hero = this.hero;
                 var dir: Int;
                 dir = (-this.hero.dir >= 0 ? 1 : -1);
                 if (hero3.onDirChange != null && hero3.dir != dir) {
@@ -805,32 +735,21 @@ class HeroWeaponsManager extends tool.HeroManager {
                     if (!parent.padIsDown(parent.get_bindings().padA[key2]) && !parent.padIsDown(parent.get_bindings().padB[key2]) && !parent.padIsDown(parent.get_bindings().padC[key2])) {
                         var primary: Int = parent.get_bindings().primary[key2];
                         var isDown: Bool;
-                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
-                            isDown = false;
-                        } else {
-                            isDown = hxd.Key.isDown(primary);
-                        }
+                        isDown = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
                         var isDown2: Bool;
                         if (isDown) {
                             isDown2 = true;
                         } else {
                             var secondary: Int = parent.get_bindings().secondary[key2];
-                            if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                                isDown2 = false;
-                            } else {
-                                isDown2 = hxd.Key.isDown(secondary);
-                            }
+                            isDown2 = parent.mode & tool.Controller.ENABLE_KEY == 0
+                                || secondary < 0 ? false : hxd.Key.isDown(secondary);
                         }
                         if (isDown2) {
                             rapidFireOk = true;
                         } else {
                             var third: Int = parent.get_bindings().third[key2];
-                            var isDown3: Bool;
-                            if (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
-                                isDown3 = false;
-                            } else {
-                                isDown3 = hxd.Key.isDown(third);
-                            }
+                            var isDown3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
+                                || third < 0 ? false : hxd.Key.isDown(third);
                             rapidFireOk = isDown3;
                         }
                     } else {
@@ -987,8 +906,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
         if (!this.hero.controlsLocked() && this.hero.life > 0) {
             if (this.hero.affects[3].length <= 0) {
-                var manuallyAttacking: Bool;
-                manuallyAttacking = this.hero.controller.isAnyActionDown();
+                var manuallyAttacking: Bool = this.hero.controller.isAnyActionDown();
                 if (this.hero.cd.has("autoHit") && manuallyAttacking) {
                     if (weapon != null) {
                         weapon.anticipateNext = false;
@@ -996,13 +914,11 @@ class HeroWeaponsManager extends tool.HeroManager {
                             weapon.interrupt();
                         }
                     }
-                    var heroCd: tool.Cooldown;
-                    heroCd = this.hero.cd;
+                    var heroCd: tool.Cooldown = this.hero.cd;
                     heroCd.setF("autoHit", 2.0, false);
                 } else {
                     if (!this.hero.cd.has("autoHit") && !manuallyAttacking && weapon != null && weapon.autoAimSpecialModeAuto(null) != -1) {
-                        var heroCd2: tool.Cooldown;
-                        heroCd2 = this.hero.cd;
+                        var heroCd2: tool.Cooldown = this.hero.cd;
                         heroCd2.setF("autoHit", 2.0, false);
                         return true;
                     }
@@ -1016,18 +932,15 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function autoBreakDoors(): Void {
         if (!this.hero.controlsLocked() && this.hero.life > 0) {
             if (this.hero.affects[3].length <= 0) {
-                var meleeWeapon: tool.Weapon;
-                meleeWeapon = this.findFirstMeleeWeapon();
+                var meleeWeapon: tool.Weapon = this.findFirstMeleeWeapon();
                 if (meleeWeapon != null) {
                     meleeWeapon.autoAimSpecialModeAuto(true);
                 } else {
                     if (tool.hero.HeroWeaponsManager.defSword == null) {
-                        var startSword: tool.InventItem;
-                        startSword = tool.InventItem.fromItem("StartSword", null);
+                        var startSword: tool.InventItem = tool.InventItem.fromItem("StartSword", null);
                         tool.hero.HeroWeaponsManager.defSword = new tool.weap.StartSword(this.hero, startSword);
                     } else {
-                        var defSwordOwner: en.Hero;
-                        defSwordOwner = tool.hero.HeroWeaponsManager.defSword.owner;
+                        var defSwordOwner: en.Hero = tool.hero.HeroWeaponsManager.defSword.owner;
                         if (defSwordOwner != this.hero) {
                             tool.hero.HeroWeaponsManager.defSword.owner = this.hero;
                         }

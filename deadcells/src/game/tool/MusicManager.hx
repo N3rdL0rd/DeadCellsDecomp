@@ -19,16 +19,12 @@ class MusicManager {
             var pack = packs[idx];
             var flag: Bool;
             if (pack.folderName == musicFolder) {
-                var packDlc: String;
-                packDlc = pack.dlcId.toString();
+                var packDlc: String = pack.dlcId.toString();
                 if (packDlc != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(packDlc);
                     if (tool.DLC.installMaskCacheDirty) {
-                        var installMask: Int;
-                        installMask = 0;
-                        var n: Int;
-                        n = 1;
+                        var installMask: Int = 0;
+                        var n: Int = 1;
                         for (allEnum in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                                 installMask = installMask | n;

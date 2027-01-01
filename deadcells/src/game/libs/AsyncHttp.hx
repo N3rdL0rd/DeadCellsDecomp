@@ -76,8 +76,7 @@ class AsyncHttp {
         }
         var params: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.params;
         var fn: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
-        var fn2: ((Dynamic) -> Bool);
-        fn2 = fn;
+        var fn2: ((Dynamic) -> Bool) = fn;
         this.params = Lambda.filter(params, fn2);
         this.params.push({ param: param, value: value });
         return this;
@@ -308,8 +307,7 @@ class AsyncHttp {
             this.bufsize = k + add;
         } else {
             if (this.bufpos == this.bufsize && this.file != null) {
-                var bound: haxe.io.Bytes;
-                bound = haxe.io.Bytes.ofString("\r\n--" + this.boundary + "--", null);
+                var bound: haxe.io.Bytes = haxe.io.Bytes.ofString("\r\n--" + this.boundary + "--", null);
                 this.buf.blit(0, bound, 0, bound.length);
                 this.bufpos = 0;
                 this.bufsize = bound.length;
@@ -477,10 +475,8 @@ class AsyncHttp {
         this.size = null;
         this.chunked = false;
         for (hline in headers) {
-            var a: Array<String>;
-            a = hline.split(": ");
-            var hname: String;
-            hname = a.shift();
+            var a: Array<String> = hline.split(": ");
+            var hname: String = a.shift();
             var hval: String = (a.length == 1 ? a[0] : a.join(": "));
             var rtrim: String;
             rtrim = StringTools.rtrim(hval);
@@ -541,8 +537,7 @@ class AsyncHttp {
     public function readChunk(chunk_re: EReg, api: haxe.io.Output, buf: haxe.io.Bytes, len: Int): Bool {
         if (this.chunk_size == null) {
             if (this.chunk_buf != null) {
-                var b: haxe.io.BytesBuffer;
-                b = new haxe.io.BytesBuffer();
+                var b: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
                 var chunk_buf: haxe.io.Bytes;
                 chunk_buf = this.chunk_buf;
                 (@:privateAccess b.__add((@:privateAccess chunk_buf.b), 0, chunk_buf.length));
@@ -557,11 +552,9 @@ class AsyncHttp {
             var bufStr: String = buf.toString();
             var crlfIdx: Int = bufStr.indexOf("\r\n", null);
             if (crlfIdx > 0 && chunk_re.match(bufStr.substr(0, crlfIdx + 2))) {
-                var p: { var len: Int; var pos: Int; };
-                p = chunk_re.matchedPos();
+                var p: { var len: Int; var pos: Int; } = chunk_re.matchedPos();
                 if (len >= p.len) {
-                    var cstr: String;
-                    cstr = chunk_re.matched(1);
+                    var cstr: String = chunk_re.matched(1);
                     this.chunk_size = Std.parseInt("0x" + cstr);
                     if (cstr == "0") {
                         this.chunk_size = null;

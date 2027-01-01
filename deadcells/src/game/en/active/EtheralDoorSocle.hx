@@ -31,10 +31,10 @@ class EtheralDoorSocle extends en.Active {
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        var flag: Bool;
         switch (x) {
             case 89, 90, 91:
             default:
+                var flag: Bool;
                 if (this.door != null) {
                     var door: en.inter.door.EtheralDoor;
                     door = this.door;

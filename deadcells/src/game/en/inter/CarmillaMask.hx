@@ -50,8 +50,7 @@ class CarmillaMask extends en.Interactive {
             if (!(frame >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                 flag = false;
             } else {
-                var group: LibGroup;
-                group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                var group: LibGroup = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
                 flag = group.frames.length > frame && group.frames[frame] != null;
             }
         } else {
@@ -137,8 +136,7 @@ class CarmillaMask extends en.Interactive {
                 if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                     flag = false;
                 } else {
-                    var group: LibGroup;
-                    group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                    var group: LibGroup = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
                     flag = zero < group.frames.length && group.frames[zero] != null;
                 }
             } else {
@@ -146,16 +144,14 @@ class CarmillaMask extends en.Interactive {
             }
             var blood: HSprite;
             if (flag) {
-                var spr2: h2d.Object;
-                spr2 = this.spr;
+                var spr2: h2d.Object = this.spr;
                 var smooth: Null<Bool> = null;
                 var blood2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
                 blood = blood2;
                 if (spr2 != null) {
                     spr2.addChild(blood);
                 }
-                var bloodPivot: SpritePivot;
-                bloodPivot = blood.pivot;
+                var bloodPivot: SpritePivot = blood.pivot;
                 bloodPivot.centerFactorX = 0.0;
                 bloodPivot.centerFactorY = 0.0;
                 bloodPivot.usingFactor = true;
@@ -164,16 +160,14 @@ class CarmillaMask extends en.Interactive {
                     blood.smooth = smooth;
                 }
             } else {
-                var spr3: h2d.Object;
-                spr3 = this.spr;
+                var spr3: h2d.Object = this.spr;
                 var smooth2: Null<Bool> = null;
                 var blood2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
                 blood = blood2;
                 if (spr3 != null) {
                     spr3.addChild(blood);
                 }
-                var bloodPivot2: SpritePivot;
-                bloodPivot2 = blood.pivot;
+                var bloodPivot2: SpritePivot = blood.pivot;
                 bloodPivot2.centerFactorX = 0.0;
                 bloodPivot2.centerFactorY = 0.0;
                 bloodPivot2.usingFactor = true;
@@ -202,8 +196,7 @@ class CarmillaMask extends en.Interactive {
             if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                 flag = false;
             } else {
-                var group: LibGroup;
-                group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                var group: LibGroup = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
                 flag = zero < group.frames.length && group.frames[zero] != null;
             }
         } else {

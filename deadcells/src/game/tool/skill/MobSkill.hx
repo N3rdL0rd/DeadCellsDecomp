@@ -86,9 +86,8 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public function getTouchingAreaFor(e: Entity, ignoreNoTrigger: Bool = false): tool.skill.SkillArea {
-        var flag: Bool;
-        var flag2: Bool;
         var mobById: haxe.ds.StringMap<Dynamic>;
+        var flag: Bool;
         if (this.owner != null) {
             var owner3: Entity = this.owner;
             flag = !(owner3.life > 0 && !owner3.destroyed);
@@ -98,6 +97,7 @@ class MobSkill extends tool.skill.Skill {
         if (flag || e == null || e.life <= 0 || e.destroyed) {
             return null;
         }
+        var flag2: Bool;
         if (!this.canTriggerThroughWalls) {
             var owner4: Entity = this.owner;
             var rtFlag:Bool = false;
@@ -159,7 +159,7 @@ class MobSkill extends tool.skill.Skill {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
+                            flag5 = fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0;
                         }
                     } else {
                         flag5 = true;
@@ -200,7 +200,8 @@ class MobSkill extends tool.skill.Skill {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
+                                flag8 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag8 = true;
@@ -275,7 +276,8 @@ class MobSkill extends tool.skill.Skill {
                                         flag12 = false;
                                     } else {
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
+                                        flag12 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag12 = true;
@@ -326,7 +328,8 @@ class MobSkill extends tool.skill.Skill {
                                         flag14 = false;
                                     } else {
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
+                                        flag14 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag14 = true;
@@ -465,16 +468,13 @@ class MobSkill extends tool.skill.Skill {
             for (e in this.owner._team.asMobs) {
                 var flag2: Bool;
                 if (e != this.owner && e.type == (cast this.owner : en.Mob).type && e.life > 0) {
-                    var owner3: Entity;
-                    owner3 = this.owner;
+                    var owner3: Entity = this.owner;
                     var distSq: Float;
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var dx: Float;
-                        dx = owner3.cx + owner3.xr - (e.cx + e.xr);
-                        var ownerCenterY: Float;
-                        ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var dx: Float = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        var ownerCenterY: Float = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
                     flag2 = distSq <= this.PREVENT_SAME_SKILL_RANGE * this.PREVENT_SAME_SKILL_RANGE;
@@ -484,13 +484,11 @@ class MobSkill extends tool.skill.Skill {
                 if (flag2) {
                     continue;
                 }
-                var otherSkill: tool.skill.Skill;
-                otherSkill = e.getSkill(this.id);
+                var otherSkill: tool.skill.Skill = e.getSkill(this.id);
                 if (otherSkill.chargeF > 0.0) {
                     continue;
                 }
-                var sameSkillLock: Float;
-                sameSkillLock = this.getSameSkillLockDuration(otherSkill.chargeMaxF, otherSkill.cooldownMaxF);
+                var sameSkillLock: Float = this.getSameSkillLockDuration(otherSkill.chargeMaxF, otherSkill.cooldownMaxF);
                 otherSkill.cooldownF = sameSkillLock;
             }
         }
@@ -547,15 +545,11 @@ class MobSkill extends tool.skill.Skill {
             if (this.owner._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this.owner._level.viewport;
-                var headX: Float;
-                headX = this.owner.get_headX();
-                var headY: Float;
-                headY = this.owner.get_headY();
-                var dx: Float;
-                dx = headX - viewport.x;
+                var headX: Float = this.owner.get_headX();
+                var headY: Float = this.owner.get_headY();
+                var dx: Float = headX - viewport.x;
                 if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
-                    var dy: Float;
-                    dy = headY - viewport.y;
+                    var dy: Float = headY - viewport.y;
                     flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -25 : Float);
                 } else {
                     flag = false;

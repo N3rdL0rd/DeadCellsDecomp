@@ -145,10 +145,8 @@ class Buer extends en.Mob {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -190,8 +188,7 @@ class Buer extends en.Mob {
         var e: { function hasNext(): Bool; function next(): Entity; } = this.fireBuildUp.keys();
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var n2: Int;
-            n2 = -1;
+            var n2: Int = -1;
             var n3: Int = -1;
             for (item in this.touchedByFire) {
                 n3++;
@@ -237,10 +234,8 @@ class Buer extends en.Mob {
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var belowCy: Int;
-                    belowCy = this.cy + 1;
+                    var cx2: Int = this.cx;
+                    var belowCy: Int = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
@@ -267,8 +262,7 @@ class Buer extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                var inf: Data.Mob_skill;
-                inf = super.getOldSkillInfos("superRush");
+                var inf: Data.Mob_skill = super.getOldSkillInfos("superRush");
                 this._level.fx.buerFireTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast(inf.props.duration2, Float), true);
             }
         }
@@ -308,10 +302,8 @@ class Buer extends en.Mob {
             var dir2: Int = this.dir;
             var dir: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 != dir) {
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
-                var dx: Float;
-                dx = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
+                var aTarget2: Entity = this.aTarget;
+                var dx: Float = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
                 flag = (dx < 0.0 ? -dx : dx) > 20.0;
             } else {
                 flag = false;
@@ -335,10 +327,8 @@ class Buer extends en.Mob {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var belowCy: Int;
-                belowCy = this.cy + 1;
+                var cx2: Int = this.cx;
+                var belowCy: Int = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -374,18 +364,15 @@ class Buer extends en.Mob {
             if (super.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var cellX: Float;
-                cellX = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 var left: Int;
                 if (dir3 == -1) {
                     left = super.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = super.get_pf();
+                    var pf: Platform = super.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = cellX - left;
+                var diff: Float = cellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             inRange = absDiff <= 1.5;
@@ -396,37 +383,25 @@ class Buer extends en.Mob {
         if (inRange) {
             var pf2: Platform = super.get_pf();
             if (this.dir == -1) {
-                var lMap2: LevelMap;
-                lMap2 = pf2.lMap;
-                var prevLeft: Int;
-                prevLeft = pf2.left - 1;
-                var walkY2: Int;
-                walkY2 = pf2.walkY;
+                var lMap2: LevelMap = pf2.lMap;
+                var prevLeft: Int = pf2.left - 1;
+                var walkY2: Int = pf2.walkY;
                 if (!(lMap2.hasColl(prevLeft, walkY2))) {
-                    var lMap3: LevelMap;
-                    lMap3 = pf2.lMap;
-                    var prevLeft: Int;
-                    prevLeft = pf2.left - 1;
-                    var belowWalkY: Int;
-                    belowWalkY = pf2.walkY + 1;
+                    var lMap3: LevelMap = pf2.lMap;
+                    var prevLeft: Int = pf2.left - 1;
+                    var belowWalkY: Int = pf2.walkY + 1;
                     noColl = !(lMap3.hasColl(prevLeft, belowWalkY));
                 } else {
                     noColl = false;
                 }
             } else {
-                var lMap4: LevelMap;
-                lMap4 = pf2.lMap;
-                var cx: Int;
-                cx = pf2.left + pf2.wid - 1 + 1;
-                var walkY3: Int;
-                walkY3 = pf2.walkY;
+                var lMap4: LevelMap = pf2.lMap;
+                var cx: Int = pf2.left + pf2.wid - 1 + 1;
+                var walkY3: Int = pf2.walkY;
                 if (!(lMap4.hasColl(cx, walkY3))) {
-                    var lMap5: LevelMap;
-                    lMap5 = pf2.lMap;
-                    var cx: Int;
-                    cx = pf2.left + pf2.wid - 1 + 1;
-                    var belowWalkY: Int;
-                    belowWalkY = pf2.walkY + 1;
+                    var lMap5: LevelMap = pf2.lMap;
+                    var cx: Int = pf2.left + pf2.wid - 1 + 1;
+                    var belowWalkY: Int = pf2.walkY + 1;
                     noColl = !(lMap5.hasColl(cx, belowWalkY));
                 } else {
                     noColl = false;
@@ -449,27 +424,21 @@ class Buer extends en.Mob {
             if (this._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = this._team;
+                var team: tool.Team = this._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag5: Bool;
                 if (e2.canBeHitBy(this)) {
                     var dist: Float;
                     if (e2 == null) {
                         dist = 99999.0;
                     } else {
-                        var xPx: Float;
-                        xPx = (this.cx + this.xr) * 24.0;
-                        var centerY: Float;
-                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var eX: Float;
-                        eX = (e2.cx + e2.xr) * 24.0;
-                        var eCenterY: Float;
-                        eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        var xPx: Float = (this.cx + this.xr) * 24.0;
+                        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var eX: Float = (e2.cx + e2.xr) * 24.0;
+                        var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                         dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
                     flag5 = dist <= this.radius + e2.radius;
@@ -477,8 +446,7 @@ class Buer extends en.Mob {
                     flag5 = false;
                 }
                 if (flag5 && !this.cd.has("rushHit" + e2.__uid)) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
                         var dir4: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));

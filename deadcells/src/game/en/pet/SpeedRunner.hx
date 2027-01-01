@@ -104,8 +104,7 @@ class SpeedRunner extends en.Pet {
                 buffedInfCache = this._buffedInfCache;
             } else {
                 if (this._baseInfCache == null) {
-                    var item3: tool.InventItem;
-                    item3 = this.item;
+                    var item3: tool.InventItem = this.item;
                     itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
@@ -191,7 +190,6 @@ class SpeedRunner extends en.Pet {
         var item14: Data.Item;
         var item15: tool.InventItem;
         var itemData9: Data.Item;
-        var flag: Bool;
         var buffedInfCache3: Data.Item;
         var item16: tool.InventItem;
         var itemData10: Data.Item;
@@ -346,6 +344,7 @@ class SpeedRunner extends en.Pet {
                 this.dy *= 0.92;
             }
         }
+        var flag: Bool;
         if (this.isBuffingHero() && (cast this.parent : en.Hero) != null) {
             var parent4: en.Hero = (cast this.parent : en.Hero);
             flag = parent4.life > 0 && !parent4.destroyed;

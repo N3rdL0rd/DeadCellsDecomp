@@ -28,8 +28,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
             lessBright = true;
         }
         for (i in 0...n) {
-            var curDelay: Float;
-            curDelay = delay * i;
+            var curDelay: Float = delay * i;
             if (curDelay == 0.0) {
                 this.spawnBarrel(lessBright);
                 continue;

@@ -28,8 +28,7 @@ class NextLevel extends tool.TwitchVote {
             var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
             var byId: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
             var get2: Dynamic = byId.get(eid);
-            var inf: Data.Level;
-            inf = get2;
+            var inf: Data.Level = get2;
             var label = "L" + i;
             super.addVoteOption(label, Lang.t.get(inf.name, null), inf.id.toString());
             super.addAlias("l" + i, "L" + i);

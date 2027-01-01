@@ -74,8 +74,7 @@ class StatusIcon {
         if (this.needToBlink()) {
             this.blinkCpt -= dt;
             if (this.blinkCpt <= 0.0) {
-                var icon3: HSpriteBE;
-                icon3 = this.icon;
+                var icon3: HSpriteBE = this.icon;
                 if (icon3.r == 1.0 && icon3.g == 1.0 && icon3.b == 1.0) {
                     this.blinkCpt = 3.5999999999999996;
                     this.icon.r = 1000.0;
@@ -83,8 +82,7 @@ class StatusIcon {
                     this.icon.b = 0.0;
                 } else {
                     this.blinkCpt = 6.0;
-                    var icon2: HSpriteBE;
-                    icon2 = this.icon;
+                    var icon2: HSpriteBE = this.icon;
                     icon2.r = icon2.g = icon2.b = 1.0;
                 }
             }

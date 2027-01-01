@@ -67,8 +67,7 @@ class DookuMagmaBall extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var flag: Bool;
             if (e2 != this && e2.life > 0) {
                 var a2: tool.Area = this.a;
@@ -79,8 +78,7 @@ class DookuMagmaBall extends Entity {
                             if (a2.relativeTo == null) {
                                 value = a2.x;
                             } else {
-                                var relativeTo2: Entity;
-                                relativeTo2 = a2.relativeTo;
+                                var relativeTo2: Entity = a2.relativeTo;
                                 value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag2: Bool;
@@ -89,8 +87,7 @@ class DookuMagmaBall extends Entity {
                                 if (a2.relativeTo == null) {
                                     value2 = a2.x;
                                 } else {
-                                    var relativeTo3: Entity;
-                                    relativeTo3 = a2.relativeTo;
+                                    var relativeTo3: Entity = a2.relativeTo;
                                     value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
                                 flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -104,12 +101,10 @@ class DookuMagmaBall extends Entity {
                                     value3 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo4: Entity;
-                                        relativeTo4 = a2.relativeTo;
+                                        var relativeTo4: Entity = a2.relativeTo;
                                         value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = a2.relativeTo;
+                                        var relativeTo5: Entity = a2.relativeTo;
                                         value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + a2.y;
                                     }
                                 }
@@ -123,12 +118,10 @@ class DookuMagmaBall extends Entity {
                                     value4 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = a2.relativeTo;
+                                        var relativeTo6: Entity = a2.relativeTo;
                                         value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo7: Entity;
-                                        relativeTo7 = a2.relativeTo;
+                                        var relativeTo7: Entity = a2.relativeTo;
                                         value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + a2.y;
                                     }
                                 }
@@ -141,8 +134,7 @@ class DookuMagmaBall extends Entity {
                             if (a2.relativeTo == null) {
                                 value5 = a2.x;
                             } else {
-                                var relativeTo8: Entity;
-                                relativeTo8 = a2.relativeTo;
+                                var relativeTo8: Entity = a2.relativeTo;
                                 value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag4: Bool;
@@ -151,8 +143,7 @@ class DookuMagmaBall extends Entity {
                                 if (a2.relativeTo == null) {
                                     value6 = a2.x;
                                 } else {
-                                    var relativeTo9: Entity;
-                                    relativeTo9 = a2.relativeTo;
+                                    var relativeTo9: Entity = a2.relativeTo;
                                     value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
                                 flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + a2.widPx * 0.5;
@@ -166,12 +157,10 @@ class DookuMagmaBall extends Entity {
                                     value7 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = a2.relativeTo;
+                                        var relativeTo10: Entity = a2.relativeTo;
                                         value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo11: Entity;
-                                        relativeTo11 = a2.relativeTo;
+                                        var relativeTo11: Entity = a2.relativeTo;
                                         value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + a2.y;
                                     }
                                 }
@@ -185,12 +174,10 @@ class DookuMagmaBall extends Entity {
                                     value8 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo12: Entity;
-                                        relativeTo12 = a2.relativeTo;
+                                        var relativeTo12: Entity = a2.relativeTo;
                                         value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo13: Entity;
-                                        relativeTo13 = a2.relativeTo;
+                                        var relativeTo13: Entity = a2.relativeTo;
                                         value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + a2.y;
                                     }
                                 }
@@ -205,8 +192,7 @@ class DookuMagmaBall extends Entity {
                             if (a2.relativeTo == null) {
                                 value9 = a2.x;
                             } else {
-                                var relativeTo14: Entity;
-                                relativeTo14 = a2.relativeTo;
+                                var relativeTo14: Entity = a2.relativeTo;
                                 value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var value10: Float;
@@ -214,27 +200,22 @@ class DookuMagmaBall extends Entity {
                                 value10 = a2.y;
                             } else {
                                 if (a2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = a2.relativeTo;
+                                    var relativeTo15: Entity = a2.relativeTo;
                                     value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                 } else {
-                                    var relativeTo16: Entity;
-                                    relativeTo16 = a2.relativeTo;
+                                    var relativeTo16: Entity = a2.relativeTo;
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + a2.y;
                                 }
                             }
-                            var eX: Float;
-                            eX = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float;
-                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var eX: Float = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                             flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (a2.relativeTo == null) {
                                 value13 = a2.x;
                             } else {
-                                var relativeTo17: Entity;
-                                relativeTo17 = a2.relativeTo;
+                                var relativeTo17: Entity = a2.relativeTo;
                                 value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag6: Bool;
@@ -243,8 +224,7 @@ class DookuMagmaBall extends Entity {
                                 if (a2.relativeTo == null) {
                                     value14 = a2.x;
                                 } else {
-                                    var relativeTo18: Entity;
-                                    relativeTo18 = a2.relativeTo;
+                                    var relativeTo18: Entity = a2.relativeTo;
                                     value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
                                 flag6 = (e2.cx + e2.xr) * 24.0 < value14 + a2.widPx * 0.5 + e2.radius * 0.75;
@@ -258,12 +238,10 @@ class DookuMagmaBall extends Entity {
                                     value15 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity;
-                                        relativeTo19 = a2.relativeTo;
+                                        var relativeTo19: Entity = a2.relativeTo;
                                         value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo20: Entity;
-                                        relativeTo20 = a2.relativeTo;
+                                        var relativeTo20: Entity = a2.relativeTo;
                                         value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + a2.y;
                                     }
                                 }
@@ -277,12 +255,10 @@ class DookuMagmaBall extends Entity {
                                     value16 = a2.y;
                                 } else {
                                     if (a2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo21: Entity;
-                                        relativeTo21 = a2.relativeTo;
+                                        var relativeTo21: Entity = a2.relativeTo;
                                         value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - a2.relativeTo.hei * 0.5 + a2.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = a2.relativeTo;
+                                        var relativeTo22: Entity = a2.relativeTo;
                                         value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + a2.y;
                                     }
                                 }

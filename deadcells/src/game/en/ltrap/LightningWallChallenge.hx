@@ -101,8 +101,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             n = (n2 < value7 ? n2 + 1 : n2);
         } else {
             if (value7 < 0.0) {
-                var n3: Int;
-                n3 = Std.int(value7 - 0.5);
+                var n3: Int = Std.int(value7 - 0.5);
                 n = (n3 < value7 ? n3 + 1 : n3);
             } else {
                 n = 0;
@@ -114,16 +113,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
         this.chains = chains;
         for (i in 0...this.chains.length) {
-            var assetsGameElements: SpriteLib;
-            assetsGameElements = Assets.gameElements;
+            var assetsGameElements: SpriteLib = Assets.gameElements;
             var rtSpriteRandom: ((Int) -> Int) = null;
             var rtSpriteParent: h2d.Object = null;
             var rtSpriteZero: Int = 0;
             if (rtSpriteZero < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "chainBank";
             }
-            var rtSpriteRandom2: ((Int) -> Int);
-            rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
+            var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
             var e: HSprite = assetsGameElements.h_get("chainBank", rtSpriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length), rtSpriteParent);
             var px: Float = (this.cx + (this.rot == 0 || this.rot == 2 ? 1 : 0)) * 24 + Assets.gameElements.getTile("chainBank").width * i * dirX;
             var py: Float = this.cy * 24 + Assets.gameElements.getTile("chainBank").width * i * dirY;
@@ -153,8 +150,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         if (this.cd.has("cyclePreview")) {
             if (!this.cd.hasSetS("previewWallFx", 0.03, false)) {
-                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: this.previewBaseColor };
                 colorsData = cast hl.types.ArrayObj.alloc(nativeArray);
                 for (glow in this.glowShaders) {
@@ -167,24 +163,15 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
         if (this.retractable && this.alive) {
             for (glow in this.glowShaders) {
-                var previousGlowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
-                previousGlowData = glow.getGlowData(0);
-                var previousGlowDataInner: Int;
-                previousGlowDataInner = previousGlowData.inner;
-                var red: Float;
-                red = (previousGlowDataInner >>> 16 : UInt);
-                var mixedRed: Float;
-                mixedRed = red + (((16004662 >>> 16 : UInt) : Float) - red) * 0.05;
-                var green: Float;
-                green = ((previousGlowDataInner >>> 8 & 255) : UInt);
-                var mixedGreen: Float;
-                mixedGreen = green + (((16004662 >>> 8 & 255 : UInt) : Float) - green) * 0.05;
-                var value5: Float;
-                value5 = ((previousGlowDataInner & 255) : UInt);
-                var value6: Float;
-                value6 = value5 + (((16004662 & 255 : UInt) : Float) - value5) * 0.05;
-                var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var previousGlowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = glow.getGlowData(0);
+                var previousGlowDataInner: Int = previousGlowData.inner;
+                var red: Float = (previousGlowDataInner >>> 16 : UInt);
+                var mixedRed: Float = red + (((16004662 >>> 16 : UInt) : Float) - red) * 0.05;
+                var green: Float = ((previousGlowDataInner >>> 8 & 255) : UInt);
+                var mixedGreen: Float = green + (((16004662 >>> 8 & 255 : UInt) : Float) - green) * 0.05;
+                var value5: Float = ((previousGlowDataInner & 255) : UInt);
+                var value6: Float = value5 + (((16004662 & 255 : UInt) : Float) - value5) * 0.05;
+                var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray2[0] = cast { inner: Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) };
                 colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
                 glow.setGlowDatas(colorsData);

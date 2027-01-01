@@ -41,12 +41,9 @@ class Bat extends Critter {
         this.foe = null;
         var d: Int = 0;
         while (true) {
-            var levelMap: LevelMap;
-            levelMap = this.level.map;
-            var cx2: Int;
-            cx2 = this.cx;
-            var prevDiff: Int;
-            prevDiff = this.cy - d - 1;
+            var levelMap: LevelMap = this.level.map;
+            var cx2: Int = this.cx;
+            var prevDiff: Int = this.cy - d - 1;
             if (levelMap.hasColl(cx2, prevDiff) || d >= 10) {
                 break;
             }
@@ -151,21 +148,16 @@ class Bat extends Critter {
         super.fixedUpdate();
         if (this.fleeing) {
             if (!this.cd.has("emitFlee") && !this.cd.has("emitFleeLock")) {
-                var cd2: Cooldown;
-                cd2 = this.cd;
+                var cd2: Cooldown = this.cd;
                 var value: Float;
                 cd2.setF("emitFleeLock", 99999.0 * this.cd.baseFps, true, null);
                 for (e in this.level.critters) {
                     var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
-                        var value3: Float;
-                        value3 = this.cy + this.yr - this.radius / 24.0;
-                        var eCellX: Float;
-                        eCellX = e.cx + e.xr;
-                        var value5: Float;
-                        value5 = e.cy + e.yr - e.radius / 24.0;
+                        var cellX: Float = this.cx + this.xr;
+                        var value3: Float = this.cy + this.yr - this.radius / 24.0;
+                        var eCellX: Float = e.cx + e.xr;
+                        var value5: Float = e.cy + e.yr - e.radius / 24.0;
                         flag = (cellX - eCellX) * (cellX - eCellX) + (value3 - value5) * (value3 - value5) <= 100.0;
                     } else {
                         flag = false;
@@ -179,8 +171,7 @@ class Bat extends Critter {
                 this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 this.dy = 0.05 + Math.random() * 0.020000000000000004 + 0.1;
             } else {
-                var s: Float;
-                s = this.spd * this.accel;
+                var s: Float = this.spd * this.accel;
                 this.dx = Math.cos(this.ang) * s;
                 this.dy = Math.sin(this.ang) * s;
                 this.ang += {
@@ -194,16 +185,14 @@ class Bat extends Critter {
                 while (tang > 3.141592653589793) {
                     tang -= 6.283185307179586;
                 }
-                var ang2: Float;
-                ang2 = ang;
+                var ang2: Float = ang;
                 while (ang2 < -3.141592653589793) {
                     ang2 += 6.283185307179586;
                 }
                 while (ang2 > 3.141592653589793) {
                     ang2 -= 6.283185307179586;
                 }
-                var value6: Float;
-                value6 = tang - ang2;
+                var value6: Float = tang - ang2;
                 while (value6 < -3.141592653589793) {
                     value6 += 6.283185307179586;
                 }
@@ -212,28 +201,21 @@ class Bat extends Critter {
                 }
                 value6 * 0.02;
                 };
-                var value7: Float;
-                value7 = this.accel + 0.15;
+                var value7: Float = this.accel + 0.15;
                 this.accel = (value7 > 1.0 ? 1.0 : value7);
             }
         } else {
             if (!this.cd.has("proxCheck")) {
-                var d2: Int;
-                d2 = 49;
-                var cd3: Cooldown;
-                cd3 = this.cd;
+                var d2: Int = 49;
+                var cd3: Cooldown = this.cd;
                 var value8: Float;
                 var owner: Cooldown = this.cd;
                 cd3.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
-                    var cellX: Float;
-                    cellX = this.cx + this.xr;
-                    var value10: Float;
-                    value10 = this.cy + this.yr - this.radius / 24.0;
-                    var eCellX: Float;
-                    eCellX = e.cx + e.xr;
-                    var eCenterY: Float;
-                    eCenterY = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                    var cellX: Float = this.cx + this.xr;
+                    var value10: Float = this.cy + this.yr - this.radius / 24.0;
+                    var eCellX: Float = e.cx + e.xr;
+                    var eCenterY: Float = e.cy + e.yr - 0.5 * e.hei / 24.0;
                     if (d2 >= (cellX - eCellX) * (cellX - eCellX) + (value10 - eCenterY) * (value10 - eCenterY) && e.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
                         this.flee(e);
                         break;

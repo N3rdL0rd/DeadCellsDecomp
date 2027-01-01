@@ -21,8 +21,7 @@ class HookWhip extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -42,10 +41,8 @@ class HookWhip extends tool.Weapon {
             ownerCd.setF("retiarusCaltrops", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             var count: Null<Int> = inf.props.count;
             for (i in 0...cast(count, Int)) {
-                var bumpVal: Float;
-                bumpVal = this.owner.dir * (i + 1) * cast(inf.props.multiplier, Float);
-                var caltrop: en.CaltropRetiarus;
-                caltrop = new en.CaltropRetiarus(this.owner, this.owner.cx, this.owner.cy, inf.props.power, cast(inf.props.duration, Float), cast(inf.props.power2, Int));
+                var bumpVal: Float = this.owner.dir * (i + 1) * cast(inf.props.multiplier, Float);
+                var caltrop: en.CaltropRetiarus = new en.CaltropRetiarus(this.owner, this.owner.cx, this.owner.cy, inf.props.power, cast(inf.props.duration, Float), cast(inf.props.power2, Int));
                 caltrop.init();
                 caltrop.bump(bumpVal, 0.0, null);
             }
@@ -72,8 +69,7 @@ class HookWhip extends tool.Weapon {
             e.setAffectS(9, t);
             var flag: Bool;
             if (Std.is(e, en.Mob)) {
-                var mob: en.Mob;
-                mob = (cast e : en.Mob);
+                var mob: en.Mob = (cast e : en.Mob);
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
@@ -103,10 +99,8 @@ class HookWhip extends tool.Weapon {
                 } else {
                     levelMap2 = owner3._level.map;
                 }
-                var cx2: Int;
-                cx2 = owner3.cx;
-                var belowOwnerCy: Int;
-                belowOwnerCy = owner3.cy + 1;
+                var cx2: Int = owner3.cx;
+                var belowOwnerCy: Int = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -144,10 +138,8 @@ class HookWhip extends tool.Weapon {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = owner4.cx + owner4.xr - (e.cx + e.xr);
-                    var ownerCenterY: Float;
-                    ownerCenterY = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    var dx: Float = owner4.cx + owner4.xr - (e.cx + e.xr);
+                    var ownerCenterY: Float = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
                 dist = Math.sqrt(distSq);

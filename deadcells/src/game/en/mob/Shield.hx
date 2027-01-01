@@ -38,11 +38,11 @@ class Shield extends en.Mob {
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
-        var flag: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -79,11 +79,11 @@ class Shield extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
-        var flag: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -120,12 +120,11 @@ class Shield extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-        var flag: Bool;
-        var tooFar: Bool;
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
             levelMap4 = this._level == null ? null : this._level.map;
             if (levelMap4 != null) {
@@ -156,11 +155,7 @@ class Shield extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag) {
-            tooFar = (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
-        } else {
-            tooFar = false;
-        }
+        var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
             return !this.aiLocked();
         }
@@ -257,8 +252,7 @@ class Shield extends en.Mob {
                 return false;
             }
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-            var belowCy: Int;
-            belowCy = this.cy + 1;
+            var belowCy: Int = this.cy + 1;
             if (!(levelMap2.hasColl(x, belowCy))) {
                 return false;
             }
@@ -278,8 +272,7 @@ class Shield extends en.Mob {
                     super.lockAiS(0.5);
                 }
             } else {
-                var value: Null<Float>;
-                value = 0.1;
+                var value: Null<Float> = 0.1;
                 if (value == null) {
                     value = 0.35;
                 }
@@ -316,10 +309,8 @@ class Shield extends en.Mob {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var dx: Float;
-                            dx = this.cx + this.xr - (e.cx + e.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         if (distSq <= 4.0 && (this.dir == 1 && (this.cx + this.xr) * 24.0 + this.dir * 5 < (e.cx + e.xr) * 24.0 || this.dir == -1 && (e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 + this.dir * 5)) {
@@ -330,22 +321,17 @@ class Shield extends en.Mob {
                                 super.get_mvWalk().cancelJump();
                                 this.bdx = this.dx = 0.0;
                                 super.bump(-this.dir * 0.1, -0.2, null);
-                                var cd2: tool.Cooldown;
-                                cd2 = this.cd;
+                                var cd2: tool.Cooldown = this.cd;
                                 cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
                                 e.cancelVelocities();
-                                var value4: Float;
-                                value4 = this.dir * 0.6;
-                                var value5: Float;
-                                value5 = (atk.isSuccess() ? 1.0 : 0.3);
+                                var value4: Float = this.dir * 0.6;
+                                var value5: Float = (atk.isSuccess() ? 1.0 : 0.3);
                                 e.bump(value4 * value5, -0.1, null);
                                 if (atk.isSuccess()) {
-                                    var propsStunTime: Float;
-                                    propsStunTime = cast(super.getOldSkillInfos("dash").props.stunTime, Float);
+                                    var propsStunTime: Float = cast(super.getOldSkillInfos("dash").props.stunTime, Float);
                                     e.setAffectS(8, propsStunTime);
                                 }
-                                var cd3: tool.Cooldown;
-                                cd3 = this.cd;
+                                var cd3: tool.Cooldown = this.cd;
                                 cd3.unset("dashing");
                             }
                         }
@@ -394,52 +380,40 @@ class Shield extends en.Mob {
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (super.get_pf() != this.aTarget.get_pf()) {
-                    var dx: Float;
-                    dx = this.cx - this.aTarget.cx;
+                    var dx: Float = this.cx - this.aTarget.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 1.0) {
                         this.move.stop();
                     } else {
-                        var minDist: Int;
-                        minDist = 3;
-                        var aTarget3: Entity;
-                        aTarget3 = this.aTarget;
+                        var minDist: Int = 3;
+                        var aTarget3: Entity = this.aTarget;
                         var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
                         if (super.get_pf() == null) {
                             absDiff = 0.0;
                         } else {
-                            var cellX: Float;
-                            cellX = this.cx + this.xr;
+                            var cellX: Float = this.cx + this.xr;
                             var left: Int;
                             if (dir == -1) {
                                 left = super.get_pf().left;
                             } else {
-                                var pf: Platform;
-                                pf = super.get_pf();
+                                var pf: Platform = super.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
-                            var diff: Float;
-                            diff = cellX - left;
+                            var diff: Float = cellX - left;
                             absDiff = (diff < 0.0 ? -diff : diff);
                         }
-                        var d: Int;
-                        d = Std.int(absDiff);
+                        var d: Int = Std.int(absDiff);
                         if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
-                            var mvWalk: tool.mv.MobWalk;
-                            mvWalk = super.get_mvWalk();
-                            var aTarget2: Entity;
-                            aTarget2 = this.aTarget;
+                            var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
+                            var aTarget2: Entity = this.aTarget;
                             mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
                                 var move: tool.AutoMove;
                                 move = this.move;
-                                var pf2: Platform;
-                                pf2 = super.get_pf();
-                                var aTarget4: Entity;
-                                aTarget4 = this.aTarget;
-                                var minDist2: Null<Int>;
-                                minDist2 = minDist;
+                                var pf2: Platform = super.get_pf();
+                                var aTarget4: Entity = this.aTarget;
+                                var minDist2: Null<Int> = minDist;
                                 if (minDist2 == null) {
                                     minDist2 = 0;
                                 }
@@ -448,24 +422,19 @@ class Shield extends en.Mob {
                         }
                     }
                 } else {
-                    var aTarget5: Entity;
-                    aTarget5 = this.aTarget;
+                    var aTarget5: Entity = this.aTarget;
                     var distSq: Float;
                     if (aTarget5 == null) {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     if (distSq <= 25.0) {
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var frames: Float;
-                        frames = 1.2 * this.cd.baseFps;
+                        var cd3: tool.Cooldown = this.cd;
+                        var frames: Float = 1.2 * this.cd.baseFps;
                         var flag2: Bool;
                         if (cd3.has("backDash")) {
                             flag2 = true;
@@ -478,17 +447,14 @@ class Shield extends en.Mob {
                             super.get_mvWalk().hJump(-this.dir * 2, 0.2, 0.8, false);
                         }
                     } else {
-                        var aTarget6: Entity;
-                        aTarget6 = this.aTarget;
+                        var aTarget6: Entity = this.aTarget;
                         var distSq: Float;
                         if (aTarget6 == null) {
                             distSq = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var dx: Float;
-                            dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                            var centerY: Float;
-                            centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                            var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         if (distSq >= 49.0) {

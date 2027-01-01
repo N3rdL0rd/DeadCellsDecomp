@@ -50,8 +50,7 @@ class DebugThresholdValueText {
         var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: Int; var value: Int; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
         while (mapKeyValueIterator.hasNext()) {
             var next2: { var key: Int; var value: Int; } = mapKeyValueIterator.next();
-            var thresholdValue: Int;
-            thresholdValue = next2.key;
+            var thresholdValue: Int = next2.key;
             var colorKey: Int = next2.value;
             if (this.value < thresholdValue && (minValue : UInt) >= (thresholdValue : UInt)) {
                 this.color = colorKey;
@@ -66,8 +65,7 @@ class DebugThresholdValueText {
         var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: Int; var value: Int; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
         while (mapKeyValueIterator.hasNext()) {
             var next2: { var key: Int; var value: Int; } = mapKeyValueIterator.next();
-            var thresholdValue: Int;
-            thresholdValue = next2.key;
+            var thresholdValue: Int = next2.key;
             var colorKey: Int = next2.value;
             if ((maxValue : UInt) < (thresholdValue : UInt)) {
                 maxValue = thresholdValue;

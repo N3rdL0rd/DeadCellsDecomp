@@ -35,10 +35,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
             var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
             if (levelMap != null) {
                 var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
-                var cx2: Int;
-                cx2 = hero.cx;
-                var belowHeroCy: Int;
-                belowHeroCy = hero.cy + 1;
+                var cx2: Int = hero.cx;
+                var belowHeroCy: Int = hero.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
@@ -121,8 +119,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var axisValue2: Float = heroController2.axisValue(11, 13, heroController2.getMovementSticks(null), heroController2.leftDeadZone, scale);
             if (axisValue2 > 0.0) {
-                var hero6: en.Hero;
-                hero6 = this.hero;
+                var hero6: en.Hero = this.hero;
                 if (hero6.onDirChange != null && hero6.dir != 1) {
                     hero6.onDirChange(1);
                 }
@@ -137,10 +134,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
         } else {
             var hero3: en.Hero = this.hero;
             if (!((hero3.dy + hero3.bdy) < 0.0)) {
-                var heroController3: tool.Controller.ControllerAccess;
-                heroController3 = this.hero.controller;
-                var n3: Int;
-                n3 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
+                var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 heroController3.getMovementSticks(true);
                 var value: Float;
                 var back: Int = 12;
@@ -168,10 +163,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
             if (cellIdx >= levelMap.fastSpots.length) {
                 flag2 = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[cellIdx];
+                var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                 var spotK: Int = 1;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
+                flag2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (flag2) {
                 this.hero.cy -= 2;
@@ -184,10 +178,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
             if (cellIdx2 >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot2: SpotFlags;
-                fastSpot2 = levelMap2.fastSpots[cellIdx2];
+                var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx2];
                 var spotK2: Int = 1;
-                if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
+                flag3 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
             }
             if (flag3) {
                 this.hero.cy -= 1;
@@ -202,8 +195,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
         FlashLight.create(hero10._level, (hero10.cx + hero10.xr) * 24.0, (hero10.cy + hero10.yr) * 24.0 - hero10.hei * 0.5, 24831, 96.0, 1.0, null, null);
         this.hero.stopClimbing();
         var hero11: en.Hero = this.hero;
-        var flag4: Bool;
-        flag4 = (hero11._level != null) && (((hero11._level == null ? null : hero11._level.map)) != null) && (((hero11._level == null ? null : hero11._level.map)).hasColl(hero11.cx, (hero11.cy + 1)) && hero11.yr >= ((hero11._level == null ? null : hero11._level.map)).getGroundYr(hero11.cx, hero11.cy, hero11.xr, hero11.yr) && hero11.dy == 0.0 || !hero11.ignoreSlopes && Math.abs(hero11.dy) < 0.1 && ({ var levelMap: LevelMap = (hero11._level == null ? null : hero11._level.map); var cx: Int = hero11.cx; var cy: Int = hero11.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
+        var flag4: Bool = (hero11._level != null)
+            && (((hero11._level == null ? null : hero11._level.map)) != null)
+            && (((hero11._level == null ? null : hero11._level.map)).hasColl(hero11.cx, (hero11.cy + 1)) && hero11.yr >= ((hero11._level == null ? null : hero11._level.map)).getGroundYr(hero11.cx, hero11.cy, hero11.xr, hero11.yr) && hero11.dy == 0.0 || !hero11.ignoreSlopes && Math.abs(hero11.dy) < 0.1 && ({ var levelMap: LevelMap = (hero11._level == null ? null : hero11._level.map); var cx: Int = hero11.cx; var cy: Int = hero11.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
         if (flag4) {
             var hero12: en.Hero = this.hero;
             var hero4: en.Hero = this.hero;
@@ -227,17 +221,14 @@ class RichterDodge extends tool.mainSkills.Dodge {
             if (hero2._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = hero2._team;
+                var team: tool.Team = hero2._team;
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e2: Entity;
-                e2 = e.next();
+                var e2: Entity = e.next();
                 var flag: Bool;
                 if (Std.is(e2, en.Mob)) {
-                    var hero3: en.Hero;
-                    hero3 = this.hero;
+                    var hero3: en.Hero = this.hero;
                     if (e2 == null) {
                         flag = false;
                     } else {
@@ -245,14 +236,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
                         if (e2 == null) {
                             distSq = 99999.0;
                         } else {
-                            var heroX: Float;
-                            heroX = (hero3.cx + hero3.xr) * 24.0;
-                            var heroCenterY: Float;
-                            heroCenterY = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                            var eX: Float;
-                            eX = (e2.cx + e2.xr) * 24.0;
-                            var eCenterY: Float;
-                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            var heroX: Float = (hero3.cx + hero3.xr) * 24.0;
+                            var heroCenterY: Float = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                            var eX: Float = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                             distSq = (heroX - eX) * (heroX - eX) + (heroCenterY - eCenterY) * (heroCenterY - eCenterY);
                         }
                         flag = distSq <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);

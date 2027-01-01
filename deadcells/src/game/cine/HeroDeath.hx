@@ -88,19 +88,15 @@ class HeroDeath extends HeroDeathBase {
         var cy: Int;
         for (cx in n...n2) {
             cy = this.hom.cy - 1;
-            var belowHomCy: Int;
-            belowHomCy = this.hom.cy + 1;
+            var belowHomCy: Int = this.hom.cy + 1;
             while (cy < belowHomCy) {
                 cy++;
-                var levelMap: LevelMap;
-                levelMap = this.hom._level.map;
-                var c: Int;
-                c = levelMap.collisions[cx + this.hom.cy * levelMap.wid];
+                var levelMap: LevelMap = this.hom._level.map;
+                var c: Int = levelMap.collisions[cx + this.hom.cy * levelMap.wid];
                 c = c & -3;
                 c = c & -2;
                 c = c | 4;
-                var levelMap2: LevelMap;
-                levelMap2 = this.hom._level.map;
+                var levelMap2: LevelMap = this.hom._level.map;
                 levelMap2.collisions[cx + this.hom.cy * levelMap2.wid] = c;
             }
         }

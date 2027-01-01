@@ -69,8 +69,7 @@ class Scoring extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         super.buildSecondaryRooms();
         for (e in this.exits) {
-            var p: RoomNode;
-            p = super.getId(e).parent;
+            var p: RoomNode = super.getId(e).parent;
             if (p.rType != "Combat") {
                 super.createNode("Combat", null, null, null).addBefore(super.getId(e), null);
             }
@@ -92,8 +91,7 @@ class Scoring extends level.LevelStruct {
         }
         var e: { function hasNext(): Bool; function next(): RoomNode; } = this.nodes.iterator();
         while (e.hasNext()) {
-            var e2: RoomNode;
-            e2 = e.next();
+            var e2: RoomNode = e.next();
             if (e2.uid != "endScoreBoss" && e2.rType != "Teleport" && e2.calcTypeDistance("Teleport", true) > 1 && e2.children.length == 0) {
                 super.createTeleportAfter(e2, null);
             }

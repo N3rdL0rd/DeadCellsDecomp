@@ -37,13 +37,11 @@ class RiskOfRainRoom extends LoreManager {
     public override function attachSprite(sInf: Data.LoreRoom_sprites): Bool {
         if (super.attachSprite(sInf)) {
             if (sInf.lightId == Data.LightConfKind.RiskOfRainGolem) {
-                var lights2: Array<PointLight>;
-                lights2 = cast this.lights;
+                var lights2: Array<PointLight> = cast this.lights;
                 this.golemLight = lights2[lights2.length - 1];
             } else {
                 if (sInf.lightId == Data.LightConfKind.RiskOfRainDrone) {
-                    var lights3: Array<PointLight>;
-                    lights3 = cast this.lights;
+                    var lights3: Array<PointLight> = cast this.lights;
                     this.droneLight = lights3[lights3.length - 1];
                 }
             }
@@ -82,14 +80,12 @@ class RiskOfRainRoom extends LoreManager {
                     this.stayAliveText.set_textColor(16777215);
                     this.stayAliveText.set_textAlign(h2d.Text.Align.Center);
                     this.stayAliveText.set_text(Lang.t._("U32_ROR_STAY_ALIVE"));
-                    var stayAliveText2: Text;
-                    stayAliveText2 = this.stayAliveText;
+                    var stayAliveText2: Text = this.stayAliveText;
                     stayAliveText2.x = (e.cx + e.xr) * 24.0 - 7.199999999999999;
                     stayAliveText2.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 146.39999999999998;
                     h._level.scroller.addChildAt(this.stayAliveText, Const.DP_FOREGROUND_FX);
                 } else {
-                    var stayAliveText3: Text;
-                    stayAliveText3 = this.stayAliveText;
+                    var stayAliveText3: Text = this.stayAliveText;
                     if (stayAliveText3 != null && stayAliveText3.parent != null) {
                         stayAliveText3.parent.removeChild(stayAliveText3);
                     }

@@ -359,10 +359,8 @@ class BossRushChest extends en.Interactive {
                     distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var dx: Float;
-                    dx = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float;
-                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -418,8 +416,7 @@ class BossRushChest extends en.Interactive {
                 var godRays: HSpriteBE;
                 godRays = this.godRays;
                 godRays.a *= 0.99;
-                var godRaysA: Float;
-                godRaysA = this.godRays.a;
+                var godRaysA: Float = this.godRays.a;
                 if (godRaysA <= 0.02) {
                     this.godRays.a = 0.0;
                 }
@@ -514,10 +511,8 @@ class BossRushChest extends en.Interactive {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             flag = distSq <= 169.0;
@@ -527,16 +522,14 @@ class BossRushChest extends en.Interactive {
         var flag2: Bool;
         if (flag) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var hasColl: Bool;
             var rtFlag0:Bool = false;
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
+            var hasColl: Bool;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = gameHero2.cx;
-                var cy2: Int;
-                cy2 = gameHero2.cy;
+                var cx2: Int = gameHero2.cx;
+                var cy2: Int = gameHero2.cy;
                 hasColl = levelMap.hasColl(cx2, cy2);
             } else {
                 hasColl = false;
@@ -546,21 +539,14 @@ class BossRushChest extends en.Interactive {
             } else {
                 var cx: Int;
                 cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int;
-                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var gameHeroCx: Int;
-                gameHeroCx = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
-                var gameHeroCenterCy: Int;
-                gameHeroCenterCy = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (rtLimit0 != null) {
-                    var n5: Int;
-                    n5 = cx;
-                    var n6: Int;
-                    n6 = centerCy;
-                    var n7: Int;
-                    n7 = gameHeroCx;
-                    var n8: Int;
-                    n8 = gameHeroCenterCy;
+                    var n5: Int = cx;
+                    var n6: Int = centerCy;
+                    var n7: Int = gameHeroCx;
+                    var n8: Int = gameHeroCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag3: Bool;
@@ -594,16 +580,13 @@ class BossRushChest extends en.Interactive {
                     var flag4: Bool;
                     if (!flag3) {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var rtLimit: Int;
-                        rtLimit = cast(rtLimit0, Int);
-                        var cellIdx: Int;
-                        cellIdx = cx + centerCy * levelMap4.wid;
+                        var rtLimit: Int = cast(rtLimit0, Int);
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
                         if (cellIdx >= levelMap4.fastSpots.length) {
                             flag4 = false;
                         } else {
-                            var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[cellIdx];
-                            if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag4 = true; } else { flag4 = false; }
+                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                            flag4 = fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0;
                         }
                     } else {
                         flag4 = true;
@@ -643,16 +626,14 @@ class BossRushChest extends en.Interactive {
                         var flag7: Bool;
                         if (!flag6) {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var rtLimit3: Int;
-                            rtLimit3 = cast(rtLimit0, Int);
-                            var cellIdx: Int;
-                            cellIdx = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
+                            var rtLimit3: Int = cast(rtLimit0, Int);
+                            var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
                             if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag7 = false;
                             } else {
-                                var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
+                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                flag7 = fastSpot2 != null
+                                    && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0;
                             }
                         } else {
                             flag7 = true;
@@ -664,16 +645,11 @@ class BossRushChest extends en.Interactive {
                     if (flag5) {
                         flag2 = false;
                     } else {
-                        var diff: Int;
-                        diff = gameHeroCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = gameHeroCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag8: Bool;
-                        flag8 = absDiff > absDiff2;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag8: Bool = absDiff > absDiff2;
                         if (flag8) {
                             n5 = centerCy;
                             n6 = cx;
@@ -681,30 +657,22 @@ class BossRushChest extends en.Interactive {
                             n8 = gameHeroCx;
                         }
                         if (n7 < n5) {
-                            var n15: Int;
-                            n15 = n5;
+                            var n15: Int = n5;
                             n5 = n7;
                             n7 = n15;
-                            var n16: Int;
-                            n16 = n6;
+                            var n16: Int = n6;
                             n6 = n8;
                             n8 = n16;
                         }
-                        var diff3: Int;
-                        diff3 = n7 - n5;
-                        var diff4: Int;
-                        diff4 = n8 - n6;
+                        var diff3: Int = n7 - n5;
+                        var diff4: Int = n8 - n6;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n21: Int;
-                        n21 = Math.floor(diff3 / 2.0);
-                        var n22: Int;
-                        n22 = n6;
-                        var n23: Int;
-                        n23 = (n6 < n8 ? 1 : -1);
-                        var flag9: Bool;
-                        flag9 = true;
+                        var n21: Int = Math.floor(diff3 / 2.0);
+                        var n22: Int = n6;
+                        var n23: Int = (n6 < n8 ? 1 : -1);
+                        var flag9: Bool = true;
                         if (flag8) {
                             var n24: Int;
                             for (i in n5...(n7 + 1)) {
@@ -746,18 +714,16 @@ class BossRushChest extends en.Interactive {
                                 var flag11: Bool;
                                 if (!flag10) {
                                     var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                    var rtLimit4: Int;
-                                    rtLimit4 = cast(rtLimit0, Int);
+                                    var rtLimit4: Int = cast(rtLimit0, Int);
                                     var wid4: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = n22 + i * levelMap10.wid;
+                                    var cellIdx: Int = n22 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag11 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
-                                        var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                        flag11 = fastSpot3 != null
+                                            && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
                                     }
                                 } else {
                                     flag11 = true;
@@ -766,8 +732,7 @@ class BossRushChest extends en.Interactive {
                                     flag9 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n21 - absDiff4;
+                                var diff: Int = n21 - absDiff4;
                                 n21 = diff;
                                 if (diff < 0) {
                                     n22 += n23;
@@ -815,18 +780,16 @@ class BossRushChest extends en.Interactive {
                                 var flag13: Bool;
                                 if (!flag12) {
                                     var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                    var rtLimit5: Int;
-                                    rtLimit5 = cast(rtLimit0, Int);
+                                    var rtLimit5: Int = cast(rtLimit0, Int);
                                     var wid7: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag13 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
-                                        var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                        flag13 = fastSpot4 != null
+                                            && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
                                     }
                                 } else {
                                     flag13 = true;
@@ -835,8 +798,7 @@ class BossRushChest extends en.Interactive {
                                     flag9 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n21 - absDiff4;
+                                var diff: Int = n21 - absDiff4;
                                 n21 = diff;
                                 if (diff < 0) {
                                     n22 += n23;
@@ -847,28 +809,19 @@ class BossRushChest extends en.Interactive {
                         flag2 = flag9;
                     }
                 } else {
-                    var n34: Int;
-                    n34 = cx;
-                    var n35: Int;
-                    n35 = centerCy;
-                    var n36: Int;
-                    n36 = gameHeroCx;
-                    var n37: Int;
-                    n37 = gameHeroCenterCy;
+                    var n34: Int = cx;
+                    var n35: Int = centerCy;
+                    var n36: Int = gameHeroCx;
+                    var n37: Int = gameHeroCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(gameHeroCx, gameHeroCenterCy))) {
                         flag2 = false;
                     } else {
-                        var diff: Int;
-                        diff = gameHeroCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = gameHeroCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag14: Bool;
-                        flag14 = absDiff > absDiff2;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag14: Bool = absDiff > absDiff2;
                         if (flag14) {
                             n34 = centerCy;
                             n35 = cx;
@@ -876,41 +829,31 @@ class BossRushChest extends en.Interactive {
                             n37 = gameHeroCx;
                         }
                         if (n36 < n34) {
-                            var n42: Int;
-                            n42 = n34;
+                            var n42: Int = n34;
                             n34 = n36;
                             n36 = n42;
-                            var n43: Int;
-                            n43 = n35;
+                            var n43: Int = n35;
                             n35 = n37;
                             n37 = n43;
                         }
-                        var diff3: Int;
-                        diff3 = n36 - n34;
-                        var diff4: Int;
-                        diff4 = n37 - n35;
+                        var diff3: Int = n36 - n34;
+                        var diff4: Int = n37 - n35;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n48: Int;
-                        n48 = Math.floor(diff3 / 2.0);
-                        var n49: Int;
-                        n49 = n35;
-                        var n50: Int;
-                        n50 = (n35 < n37 ? 1 : -1);
-                        var flag15: Bool;
-                        flag15 = true;
+                        var n48: Int = Math.floor(diff3 / 2.0);
+                        var n49: Int = n35;
+                        var n50: Int = (n35 < n37 ? 1 : -1);
+                        var flag15: Bool = true;
                         if (flag14) {
                             var n51: Int;
                             for (i3 in n34...(n36 + 1)) {
-                                var isPositionEmptyWithoutOneWay2: Bool;
-                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n49, i3);
                                 if (!isPositionEmptyWithoutOneWay2) {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n48 - absDiff4;
+                                var diff: Int = n48 - absDiff4;
                                 n48 = diff;
                                 if (diff < 0) {
                                     n49 += n50;
@@ -920,14 +863,12 @@ class BossRushChest extends en.Interactive {
                         } else {
                             var n53: Int;
                             for (i4 in n34...(n36 + 1)) {
-                                var isPositionEmptyWithoutOneWay2: Bool;
-                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n49);
                                 if (!isPositionEmptyWithoutOneWay2) {
                                     flag15 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n48 - absDiff4;
+                                var diff: Int = n48 - absDiff4;
                                 n48 = diff;
                                 if (diff < 0) {
                                     n49 += n50;
@@ -960,40 +901,24 @@ class BossRushChest extends en.Interactive {
         var flag18: Bool;
         if (distSq <= 100.0) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var hasColl2: Bool;
             var rtFlag1:Bool = false;
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
-            if (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle)) {
-                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = gameHero4.cx;
-                var cy3: Int;
-                cy3 = gameHero4.cy;
-                hasColl2 = levelMap14.hasColl(cx3, cy3);
-            } else {
-                hasColl2 = false;
-            }
+            var hasColl2: Bool = (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle))
+                && (this._level == null ? null : this._level.map).hasColl(gameHero4.cx, gameHero4.cy);
             if (hasColl2) {
                 flag18 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
             } else {
                 var cx: Int;
                 cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var centerCy: Int;
-                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var gameHeroCx: Int;
-                gameHeroCx = Std.int((gameHero4.cx + gameHero4.xr) * 24.0 / 24.0);
-                var gameHeroCenterCy: Int;
-                gameHeroCenterCy = Std.int(((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5) / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int = Std.int((gameHero4.cx + gameHero4.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int = Std.int(((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5) / 24.0);
                 if (rtLimit1 != null) {
-                    var n59: Int;
-                    n59 = cx;
-                    var n60: Int;
-                    n60 = centerCy;
-                    var n61: Int;
-                    n61 = gameHeroCx;
-                    var n62: Int;
-                    n62 = gameHeroCenterCy;
+                    var n59: Int = cx;
+                    var n60: Int = centerCy;
+                    var n61: Int = gameHeroCx;
+                    var n62: Int = gameHeroCenterCy;
                     var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap16: LevelMap;
                     var flag20: Bool;
@@ -1027,16 +952,13 @@ class BossRushChest extends en.Interactive {
                     var flag21: Bool;
                     if (!flag20) {
                         var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var rtLimit6: Int;
-                        rtLimit6 = cast(rtLimit1, Int);
-                        var cellIdx: Int;
-                        cellIdx = cx + centerCy * levelMap17.wid;
+                        var rtLimit6: Int = cast(rtLimit1, Int);
+                        var cellIdx: Int = cx + centerCy * levelMap17.wid;
                         if (cellIdx >= levelMap17.fastSpots.length) {
                             flag21 = false;
                         } else {
-                            var fastSpot5: SpotFlags;
-                            fastSpot5 = levelMap17.fastSpots[cellIdx];
-                            if (fastSpot5 != null && (rtLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit6 != 0) { flag21 = true; } else { flag21 = false; }
+                            var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
+                            flag21 = fastSpot5 != null && (rtLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit6 != 0;
                         }
                     } else {
                         flag21 = true;
@@ -1076,16 +998,14 @@ class BossRushChest extends en.Interactive {
                         var flag24: Bool;
                         if (!flag23) {
                             var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var rtLimit7: Int;
-                            rtLimit7 = cast(rtLimit1, Int);
-                            var cellIdx: Int;
-                            cellIdx = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
+                            var rtLimit7: Int = cast(rtLimit1, Int);
+                            var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
                             if (cellIdx >= levelMap20.fastSpots.length) {
                                 flag24 = false;
                             } else {
-                                var fastSpot6: SpotFlags;
-                                fastSpot6 = levelMap20.fastSpots[cellIdx];
-                                if (fastSpot6 != null && (rtLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit7 != 0) { flag24 = true; } else { flag24 = false; }
+                                var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
+                                flag24 = fastSpot6 != null
+                                    && (rtLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit7 != 0;
                             }
                         } else {
                             flag24 = true;
@@ -1097,16 +1017,11 @@ class BossRushChest extends en.Interactive {
                     if (flag22) {
                         flag18 = false;
                     } else {
-                        var diff: Int;
-                        diff = gameHeroCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = gameHeroCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag25: Bool;
-                        flag25 = absDiff > absDiff2;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag25: Bool = absDiff > absDiff2;
                         if (flag25) {
                             n59 = centerCy;
                             n60 = cx;
@@ -1114,30 +1029,22 @@ class BossRushChest extends en.Interactive {
                             n62 = gameHeroCx;
                         }
                         if (n61 < n59) {
-                            var n69: Int;
-                            n69 = n59;
+                            var n69: Int = n59;
                             n59 = n61;
                             n61 = n69;
-                            var n70: Int;
-                            n70 = n60;
+                            var n70: Int = n60;
                             n60 = n62;
                             n62 = n70;
                         }
-                        var diff3: Int;
-                        diff3 = n61 - n59;
-                        var diff4: Int;
-                        diff4 = n62 - n60;
+                        var diff3: Int = n61 - n59;
+                        var diff4: Int = n62 - n60;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n75: Int;
-                        n75 = Math.floor(diff3 / 2.0);
-                        var n76: Int;
-                        n76 = n60;
-                        var n77: Int;
-                        n77 = (n60 < n62 ? 1 : -1);
-                        var flag26: Bool;
-                        flag26 = true;
+                        var n75: Int = Math.floor(diff3 / 2.0);
+                        var n76: Int = n60;
+                        var n77: Int = (n60 < n62 ? 1 : -1);
+                        var flag26: Bool = true;
                         if (flag25) {
                             var n78: Int;
                             for (i5 in n59...(n61 + 1)) {
@@ -1179,18 +1086,16 @@ class BossRushChest extends en.Interactive {
                                 var flag19: Bool;
                                 if (!flag27) {
                                     var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                    var rtLimit8: Int;
-                                    rtLimit8 = cast(rtLimit1, Int);
+                                    var rtLimit8: Int = cast(rtLimit1, Int);
                                     var wid10: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = n76 + i5 * levelMap23.wid;
+                                    var cellIdx: Int = n76 + i5 * levelMap23.wid;
                                     if (cellIdx >= levelMap23.fastSpots.length) {
                                         flag19 = false;
                                     } else {
                                         var fastSpots4: Array<SpotFlags>;
-                                        var fastSpot7: SpotFlags;
-                                        fastSpot7 = levelMap23.fastSpots[cellIdx];
-                                        if (fastSpot7 != null && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0) { flag19 = true; } else { flag19 = false; }
+                                        var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
+                                        flag19 = fastSpot7 != null
+                                            && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0;
                                     }
                                 } else {
                                     flag19 = true;
@@ -1199,8 +1104,7 @@ class BossRushChest extends en.Interactive {
                                     flag26 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n75 - absDiff4;
+                                var diff: Int = n75 - absDiff4;
                                 n75 = diff;
                                 if (diff < 0) {
                                     n76 += n77;
@@ -1248,18 +1152,16 @@ class BossRushChest extends en.Interactive {
                                 var flag29: Bool;
                                 if (!flag28) {
                                     var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                    var rtLimit9: Int;
-                                    rtLimit9 = cast(rtLimit1, Int);
+                                    var rtLimit9: Int = cast(rtLimit1, Int);
                                     var wid13: Int;
-                                    var cellIdx: Int;
-                                    cellIdx = i6 + n76 * levelMap26.wid;
+                                    var cellIdx: Int = i6 + n76 * levelMap26.wid;
                                     if (cellIdx >= levelMap26.fastSpots.length) {
                                         flag29 = false;
                                     } else {
                                         var fastSpots5: Array<SpotFlags>;
-                                        var fastSpot8: SpotFlags;
-                                        fastSpot8 = levelMap26.fastSpots[cellIdx];
-                                        if (fastSpot8 != null && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0) { flag29 = true; } else { flag29 = false; }
+                                        var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
+                                        flag29 = fastSpot8 != null
+                                            && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0;
                                     }
                                 } else {
                                     flag29 = true;
@@ -1268,8 +1170,7 @@ class BossRushChest extends en.Interactive {
                                     flag26 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n75 - absDiff4;
+                                var diff: Int = n75 - absDiff4;
                                 n75 = diff;
                                 if (diff < 0) {
                                     n76 += n77;
@@ -1280,28 +1181,19 @@ class BossRushChest extends en.Interactive {
                         flag18 = flag26;
                     }
                 } else {
-                    var n88: Int;
-                    n88 = cx;
-                    var n89: Int;
-                    n89 = centerCy;
-                    var n90: Int;
-                    n90 = gameHeroCx;
-                    var n91: Int;
-                    n91 = gameHeroCenterCy;
+                    var n88: Int = cx;
+                    var n89: Int = centerCy;
+                    var n90: Int = gameHeroCx;
+                    var n91: Int = gameHeroCenterCy;
                     var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = (rtFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(isPositionEmptyWithoutOneWay2(cx, centerCy) && isPositionEmptyWithoutOneWay2(gameHeroCx, gameHeroCenterCy))) {
                         flag18 = false;
                     } else {
-                        var diff: Int;
-                        diff = gameHeroCenterCy - centerCy;
-                        var diff2: Int;
-                        diff2 = gameHeroCx - cx;
-                        var absDiff: Int;
-                        absDiff = (diff < 0 ? -diff : diff);
-                        var absDiff2: Int;
-                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                        var flag30: Bool;
-                        flag30 = absDiff > absDiff2;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag30: Bool = absDiff > absDiff2;
                         if (flag30) {
                             n88 = centerCy;
                             n89 = cx;
@@ -1309,41 +1201,30 @@ class BossRushChest extends en.Interactive {
                             n91 = gameHeroCx;
                         }
                         if (n90 < n88) {
-                            var n96: Int;
-                            n96 = n88;
+                            var n96: Int = n88;
                             n88 = n90;
                             n90 = n96;
-                            var n97: Int;
-                            n97 = n89;
+                            var n97: Int = n89;
                             n89 = n91;
                             n91 = n97;
                         }
-                        var diff3: Int;
-                        diff3 = n90 - n88;
-                        var diff4: Int;
-                        diff4 = n91 - n89;
+                        var diff3: Int = n90 - n88;
+                        var diff4: Int = n91 - n89;
                         var absDiff4: Int;
                         var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                         absDiff4 = Math.floor(absDiff3);
-                        var n102: Int;
-                        n102 = Math.floor(diff3 / 2.0);
-                        var n103: Int;
-                        n103 = n89;
-                        var n104: Int;
-                        n104 = (n89 < n91 ? 1 : -1);
-                        var flag31: Bool;
-                        flag31 = true;
+                        var n102: Int = Math.floor(diff3 / 2.0);
+                        var n103: Int = n89;
+                        var n104: Int = (n89 < n91 ? 1 : -1);
+                        var flag31: Bool = true;
                         if (flag30) {
                             var n105: Int;
                             for (i7 in n88...(n90 + 1)) {
-                                var flag32: Bool;
-                                flag32 = isPositionEmptyWithoutOneWay2(n103, i7);
-                                if (!flag32) {
+                                if (!isPositionEmptyWithoutOneWay2(n103, i7)) {
                                     flag31 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n102 - absDiff4;
+                                var diff: Int = n102 - absDiff4;
                                 n102 = diff;
                                 if (diff < 0) {
                                     n103 += n104;
@@ -1353,14 +1234,11 @@ class BossRushChest extends en.Interactive {
                         } else {
                             var n107: Int;
                             for (i8 in n88...(n90 + 1)) {
-                                var flag33: Bool;
-                                flag33 = isPositionEmptyWithoutOneWay2(i8, n103);
-                                if (!flag33) {
+                                if (!isPositionEmptyWithoutOneWay2(i8, n103)) {
                                     flag31 = false;
                                     break;
                                 }
-                                var diff: Int;
-                                diff = n102 - absDiff4;
+                                var diff: Int = n102 - absDiff4;
                                 n102 = diff;
                                 if (diff < 0) {
                                     n103 += n104;
@@ -1386,51 +1264,32 @@ class BossRushChest extends en.Interactive {
                 distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var dx: Float;
-                dx = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-                var centerY: Float;
-                centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
+                var dx: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             var flag34: Bool;
             if (!(100.0 < distSq)) {
-                var gameHero6: en.Hero;
-                gameHero6 = this._level.game.hero;
-                var hasColl3: Bool;
+                var gameHero6: en.Hero = this._level.game.hero;
                 var rtFlag2:Bool = false;
                 var rtLimit2:Null<Int> = null;
                 var rtOwner2:Entity = this;
-                if (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle)) {
-                    var levelMap27: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx4: Int;
-                    cx4 = gameHero6.cx;
-                    var cy4: Int;
-                    cy4 = gameHero6.cy;
-                    hasColl3 = levelMap27.hasColl(cx4, cy4);
-                } else {
-                    hasColl3 = false;
-                }
+                var hasColl3: Bool = (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle))
+                    && (this._level == null ? null : this._level.map).hasColl(gameHero6.cx, gameHero6.cy);
                 var flag35: Bool;
                 if (hasColl3) {
                     flag35 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
                 } else {
                     var cx: Int;
                     cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var centerCy: Int;
-                    centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var gameHeroCx: Int;
-                    gameHeroCx = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
-                    var gameHeroCenterCy: Int;
-                    gameHeroCenterCy = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var gameHeroCx: Int = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
+                    var gameHeroCenterCy: Int = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
                     if (rtLimit2 != null) {
-                        var n113: Int;
-                        n113 = cx;
-                        var n114: Int;
-                        n114 = centerCy;
-                        var n115: Int;
-                        n115 = gameHeroCx;
-                        var n116: Int;
-                        n116 = gameHeroCenterCy;
+                        var n113: Int = cx;
+                        var n114: Int = centerCy;
+                        var n115: Int = gameHeroCx;
+                        var n116: Int = gameHeroCenterCy;
                         var levelMap28: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap29: LevelMap;
                         var flag36: Bool;
@@ -1464,16 +1323,14 @@ class BossRushChest extends en.Interactive {
                         var flag37: Bool;
                         if (!flag36) {
                             var levelMap30: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var rtLimit10: Int;
-                            rtLimit10 = cast(rtLimit2, Int);
-                            var cellIdx: Int;
-                            cellIdx = cx + centerCy * levelMap30.wid;
+                            var rtLimit10: Int = cast(rtLimit2, Int);
+                            var cellIdx: Int = cx + centerCy * levelMap30.wid;
                             if (cellIdx >= levelMap30.fastSpots.length) {
                                 flag37 = false;
                             } else {
-                                var fastSpot9: SpotFlags;
-                                fastSpot9 = levelMap30.fastSpots[cellIdx];
-                                if (fastSpot9 != null && (rtLimit10 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << rtLimit10 != 0) { flag37 = true; } else { flag37 = false; }
+                                var fastSpot9: SpotFlags = levelMap30.fastSpots[cellIdx];
+                                flag37 = fastSpot9 != null
+                                    && (rtLimit10 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << rtLimit10 != 0;
                             }
                         } else {
                             flag37 = true;
@@ -1513,16 +1370,14 @@ class BossRushChest extends en.Interactive {
                             var flag40: Bool;
                             if (!flag39) {
                                 var levelMap33: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                var rtLimit11: Int;
-                                rtLimit11 = cast(rtLimit2, Int);
-                                var cellIdx: Int;
-                                cellIdx = gameHeroCx + gameHeroCenterCy * levelMap33.wid;
+                                var rtLimit11: Int = cast(rtLimit2, Int);
+                                var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap33.wid;
                                 if (cellIdx >= levelMap33.fastSpots.length) {
                                     flag40 = false;
                                 } else {
-                                    var fastSpot10: SpotFlags;
-                                    fastSpot10 = levelMap33.fastSpots[cellIdx];
-                                    if (fastSpot10 != null && (rtLimit11 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << rtLimit11 != 0) { flag40 = true; } else { flag40 = false; }
+                                    var fastSpot10: SpotFlags = levelMap33.fastSpots[cellIdx];
+                                    flag40 = fastSpot10 != null
+                                        && (rtLimit11 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << rtLimit11 != 0;
                                 }
                             } else {
                                 flag40 = true;
@@ -1534,16 +1389,11 @@ class BossRushChest extends en.Interactive {
                         if (flag38) {
                             flag35 = false;
                         } else {
-                            var diff: Int;
-                            diff = gameHeroCenterCy - centerCy;
-                            var diff2: Int;
-                            diff2 = gameHeroCx - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag41: Bool;
-                            flag41 = absDiff > absDiff2;
+                            var diff: Int = gameHeroCenterCy - centerCy;
+                            var diff2: Int = gameHeroCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag41: Bool = absDiff > absDiff2;
                             if (flag41) {
                                 n113 = centerCy;
                                 n114 = cx;
@@ -1551,30 +1401,22 @@ class BossRushChest extends en.Interactive {
                                 n116 = gameHeroCx;
                             }
                             if (n115 < n113) {
-                                var n123: Int;
-                                n123 = n113;
+                                var n123: Int = n113;
                                 n113 = n115;
                                 n115 = n123;
-                                var n124: Int;
-                                n124 = n114;
+                                var n124: Int = n114;
                                 n114 = n116;
                                 n116 = n124;
                             }
-                            var diff3: Int;
-                            diff3 = n115 - n113;
-                            var diff4: Int;
-                            diff4 = n116 - n114;
+                            var diff3: Int = n115 - n113;
+                            var diff4: Int = n116 - n114;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n129: Int;
-                            n129 = Math.floor(diff3 / 2.0);
-                            var n130: Int;
-                            n130 = n114;
-                            var n131: Int;
-                            n131 = (n114 < n116 ? 1 : -1);
-                            var flag42: Bool;
-                            flag42 = true;
+                            var n129: Int = Math.floor(diff3 / 2.0);
+                            var n130: Int = n114;
+                            var n131: Int = (n114 < n116 ? 1 : -1);
+                            var flag42: Bool = true;
                             if (flag41) {
                                 var n132: Int;
                                 for (i9 in n113...(n115 + 1)) {
@@ -1616,18 +1458,16 @@ class BossRushChest extends en.Interactive {
                                     var flag44: Bool;
                                     if (!flag43) {
                                         var levelMap36: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                        var rtLimit12: Int;
-                                        rtLimit12 = cast(rtLimit2, Int);
+                                        var rtLimit12: Int = cast(rtLimit2, Int);
                                         var wid16: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n130 + i9 * levelMap36.wid;
+                                        var cellIdx: Int = n130 + i9 * levelMap36.wid;
                                         if (cellIdx >= levelMap36.fastSpots.length) {
                                             flag44 = false;
                                         } else {
                                             var fastSpots6: Array<SpotFlags>;
-                                            var fastSpot11: SpotFlags;
-                                            fastSpot11 = levelMap36.fastSpots[cellIdx];
-                                            if (fastSpot11 != null && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0) { flag44 = true; } else { flag44 = false; }
+                                            var fastSpot11: SpotFlags = levelMap36.fastSpots[cellIdx];
+                                            flag44 = fastSpot11 != null
+                                                && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0;
                                         }
                                     } else {
                                         flag44 = true;
@@ -1636,8 +1476,7 @@ class BossRushChest extends en.Interactive {
                                         flag42 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n129 - absDiff4;
+                                    var diff: Int = n129 - absDiff4;
                                     n129 = diff;
                                     if (diff < 0) {
                                         n130 += n131;
@@ -1685,18 +1524,16 @@ class BossRushChest extends en.Interactive {
                                     var flag46: Bool;
                                     if (!flag45) {
                                         var levelMap39: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                        var rtLimit13: Int;
-                                        rtLimit13 = cast(rtLimit2, Int);
+                                        var rtLimit13: Int = cast(rtLimit2, Int);
                                         var wid19: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i10 + n130 * levelMap39.wid;
+                                        var cellIdx: Int = i10 + n130 * levelMap39.wid;
                                         if (cellIdx >= levelMap39.fastSpots.length) {
                                             flag46 = false;
                                         } else {
                                             var fastSpots7: Array<SpotFlags>;
-                                            var fastSpot12: SpotFlags;
-                                            fastSpot12 = levelMap39.fastSpots[cellIdx];
-                                            if (fastSpot12 != null && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0) { flag46 = true; } else { flag46 = false; }
+                                            var fastSpot12: SpotFlags = levelMap39.fastSpots[cellIdx];
+                                            flag46 = fastSpot12 != null
+                                                && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0;
                                         }
                                     } else {
                                         flag46 = true;
@@ -1705,8 +1542,7 @@ class BossRushChest extends en.Interactive {
                                         flag42 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n129 - absDiff4;
+                                    var diff: Int = n129 - absDiff4;
                                     n129 = diff;
                                     if (diff < 0) {
                                         n130 += n131;
@@ -1717,28 +1553,19 @@ class BossRushChest extends en.Interactive {
                             flag35 = flag42;
                         }
                     } else {
-                        var n142: Int;
-                        n142 = cx;
-                        var n143: Int;
-                        n143 = centerCy;
-                        var n144: Int;
-                        n144 = gameHeroCx;
-                        var n145: Int;
-                        n145 = gameHeroCenterCy;
+                        var n142: Int = cx;
+                        var n143: Int = centerCy;
+                        var n144: Int = gameHeroCx;
+                        var n145: Int = gameHeroCenterCy;
                         var isPositionEmptyWithoutOneWay3: ((Int, Int) -> Bool) = (rtFlag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay3(cx, centerCy) && isPositionEmptyWithoutOneWay3(gameHeroCx, gameHeroCenterCy))) {
                             flag35 = false;
                         } else {
-                            var diff: Int;
-                            diff = gameHeroCenterCy - centerCy;
-                            var diff2: Int;
-                            diff2 = gameHeroCx - cx;
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var absDiff2: Int;
-                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
-                            var flag47: Bool;
-                            flag47 = absDiff > absDiff2;
+                            var diff: Int = gameHeroCenterCy - centerCy;
+                            var diff2: Int = gameHeroCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var flag47: Bool = absDiff > absDiff2;
                             if (flag47) {
                                 n142 = centerCy;
                                 n143 = cx;
@@ -1746,41 +1573,30 @@ class BossRushChest extends en.Interactive {
                                 n145 = gameHeroCx;
                             }
                             if (n144 < n142) {
-                                var n150: Int;
-                                n150 = n142;
+                                var n150: Int = n142;
                                 n142 = n144;
                                 n144 = n150;
-                                var n151: Int;
-                                n151 = n143;
+                                var n151: Int = n143;
                                 n143 = n145;
                                 n145 = n151;
                             }
-                            var diff3: Int;
-                            diff3 = n144 - n142;
-                            var diff4: Int;
-                            diff4 = n145 - n143;
+                            var diff3: Int = n144 - n142;
+                            var diff4: Int = n145 - n143;
                             var absDiff4: Int;
                             var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
                             absDiff4 = Math.floor(absDiff3);
-                            var n156: Int;
-                            n156 = Math.floor(diff3 / 2.0);
-                            var n157: Int;
-                            n157 = n143;
-                            var n158: Int;
-                            n158 = (n143 < n145 ? 1 : -1);
-                            var flag48: Bool;
-                            flag48 = true;
+                            var n156: Int = Math.floor(diff3 / 2.0);
+                            var n157: Int = n143;
+                            var n158: Int = (n143 < n145 ? 1 : -1);
+                            var flag48: Bool = true;
                             if (flag47) {
                                 var n159: Int;
                                 for (i11 in n142...(n144 + 1)) {
-                                    var flag49: Bool;
-                                    flag49 = isPositionEmptyWithoutOneWay3(n157, i11);
-                                    if (!flag49) {
+                                    if (!isPositionEmptyWithoutOneWay3(n157, i11)) {
                                         flag48 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n156 - absDiff4;
+                                    var diff: Int = n156 - absDiff4;
                                     n156 = diff;
                                     if (diff < 0) {
                                         n157 += n158;
@@ -1790,14 +1606,11 @@ class BossRushChest extends en.Interactive {
                             } else {
                                 var n161: Int;
                                 for (i12 in n142...(n144 + 1)) {
-                                    var flag50: Bool;
-                                    flag50 = isPositionEmptyWithoutOneWay3(i12, n157);
-                                    if (!flag50) {
+                                    if (!isPositionEmptyWithoutOneWay3(i12, n157)) {
                                         flag48 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n156 - absDiff4;
+                                    var diff: Int = n156 - absDiff4;
                                     n156 = diff;
                                     if (diff < 0) {
                                         n157 += n158;
@@ -1814,8 +1627,7 @@ class BossRushChest extends en.Interactive {
                 flag34 = true;
             }
             if (flag34 && this.isFocused) {
-                var viewport3: Viewport;
-                viewport3 = this._level.viewport;
+                var viewport3: Viewport = this._level.viewport;
 
                 viewport3.tw.createMs(viewport3.zoom, 1.0, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;

@@ -181,10 +181,8 @@ class OldSkill extends Process {
         } else {
             var flag: Bool;
             if ((cast this.owner : en.Hero) != null && (cast this.owner : en.Hero).inventory.hasItem("ASP_Tinker")) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var iiKind2: tool.InventItemKind;
-                iiKind2 = ii.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var iiKind2: tool.InventItemKind = ii.kind;
                 switch (iiKind2) {
                     case Weapon(id):
                         kindId = id;
@@ -321,8 +319,7 @@ class OldSkill extends Process {
         var dontSpatialiseSounds: Bool;
         if (this.owner != null && !Std.is(this.owner, en.Hero)) {
             if (Std.is(this.owner, en.Mob)) {
-                var owner2: en.Mob;
-                owner2 = (cast this.owner : en.Mob);
+                var owner2: en.Mob = (cast this.owner : en.Mob);
                 if (owner2._infos == null) {
                     owner2._infos = Data.mob.byId.get(owner2.type);
                 }
@@ -340,10 +337,8 @@ class OldSkill extends Process {
             if (holdCond != null) {
                 e = pr.Game.ME.curLevel.lAudio.playEventOn(sfx, this.owner, volume, pitch, null);
             } else {
-                var owner4: Entity;
-                owner4 = this.owner;
-                var owner3: Entity;
-                owner3 = this.owner;
+                var owner4: Entity = this.owner;
+                var owner3: Entity = this.owner;
                 e = pr.Game.ME.curLevel.lAudio.playEventAt(sfx, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, volume, pitch, null);
             }
         }
@@ -427,16 +422,13 @@ class OldSkill extends Process {
             if (this.owner.affects[9].length <= 0) {
                 if (this.owner.affects[23].length <= 0) {
                     var s: OldSkill = this;
-                    var oldCharge: Float;
-                    oldCharge = s.chargeF - this.tmod * this.getCastSpeed();
+                    var oldCharge: Float = s.chargeF - this.tmod * this.getCastSpeed();
                     s.chargeF = oldCharge;
                     if (!this.attackAnimDone && this.chargeF <= this.hitFrame) {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
-                        var diff: Float;
-                        diff = this.chargeMaxF - this.chargeF;
-                        var chargeMaxF2: Float;
-                        chargeMaxF2 = this.chargeMaxF;
+                        var diff: Float = this.chargeMaxF - this.chargeF;
+                        var chargeMaxF2: Float = this.chargeMaxF;
                         var chargeMaxF2_2: Float;
                         if (diff < 0.0) {
                             chargeMaxF2_2 = 0.0;
@@ -457,8 +449,7 @@ class OldSkill extends Process {
                     if (this.chargeF <= 0.01) {
                         value2 = 1.0;
                     } else {
-                        var value3: Float;
-                        value3 = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
+                        var value3: Float = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
                         value2 = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
                     }
                     this.dynOnCharging(value2);

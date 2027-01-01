@@ -45,18 +45,15 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -124,18 +121,15 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSword.SnakeSwordBase {
             if (owner2.get_pf() == null) {
                 absDiff = 0.0;
             } else {
-                var ownerCellX: Float;
-                ownerCellX = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var diff: Float;
-                diff = ownerCellX - left;
+                var diff: Float = ownerCellX - left;
                 absDiff = (diff < 0.0 ? -diff : diff);
             }
             if (value2 < absDiff) {
@@ -247,8 +241,7 @@ class SnakeSwordSwap extends tool.Weapon {
         for (weapon2 in this.owner.weaponsManager.mainWeapons) {
             weapon = weapon2;
             if (weapon != null) {
-                var wInfosItem: String;
-                wInfosItem = weapon.wInfos.itemId.toString();
+                var wInfosItem: String = weapon.wInfos.itemId.toString();
                 searchWp2 = searchWp;
                 if (wInfosItem == searchWp) {
                     wp = weapon;
@@ -259,10 +252,8 @@ class SnakeSwordSwap extends tool.Weapon {
         if (wp == null) {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var kind3: tool.InventItemKind;
-                kind3 = item4.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(id):
                         searchWp2 = id;
@@ -320,8 +311,8 @@ class SnakeSwordSwap extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         super.playReleaseSfx(null, null);
-        var anyHit: Bool;
         var e: tool.Team.TeamIterator;
+        var anyHit: Bool;
         if (this.nextIsAttack) {
             anyHit = false;
             this.owner._level.viewport.shakeS(0.45, 0.7, 0.3);
@@ -330,8 +321,7 @@ class SnakeSwordSwap extends tool.Weapon {
             if (owner._team == null) {
                 e = null;
             } else {
-                var team: tool.Team;
-                team = owner._team;
+                var team: tool.Team = owner._team;
                 e = team.opponentsIterator.reset(team);
             }
         } else {
@@ -339,8 +329,7 @@ class SnakeSwordSwap extends tool.Weapon {
             return false;
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;
@@ -468,8 +457,7 @@ class SnakeSwordBase extends tool.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             if (super.canHit(e2, null)) {
                 this.hitFromWeapon(e2);
                 anyHit = true;

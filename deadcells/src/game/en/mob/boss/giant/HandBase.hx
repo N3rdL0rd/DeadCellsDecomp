@@ -249,8 +249,7 @@ class HandBase extends en.Mob {
             if (this.moveTargetSkill != null) {
                 var moveTargetSkill: String;
                 moveTargetSkill = this.moveTargetSkill;
-                var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill(moveTargetSkill);
+                var oldSkill: OldSkill = super.getOldSkill(moveTargetSkill);
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + moveTargetSkill;
                 }
@@ -364,15 +363,12 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var eX: Float;
-            eX = (e.cx + e.xr) * 24.0;
-            var eCenterY: Float;
-            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var flag2: Bool = e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
-                flag = !flag2;
+                flag = !e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
             } else {
                 flag = false;
             }
@@ -554,37 +550,24 @@ class HandBase extends en.Mob {
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
         for (i in 0...nbullets) {
-            var shootAng: Float;
-            shootAng = Math.PI * 2.0 * i / nbullets + offset;
-            var b: en.bu.MagicBall;
-            b = new en.bu.MagicBall(this, a, shootAng, speed / 30.0, 16737860);
+            var shootAng: Float = Math.PI * 2.0 * i / nbullets + offset;
+            var b: en.bu.MagicBall = new en.bu.MagicBall(this, a, shootAng, speed / 30.0, 16737860);
             b.init();
             b.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-            var fx2: Fx;
-            fx2 = this._level.fx;
-            var bCx: Int;
-            bCx = b.cx;
-            var bCx2: Float;
-            bCx2 = b.cx;
-            var bXr: Float;
-            bXr = b.xr;
-            var value: Float;
-            value = bCx2 + b.xr;
-            var bCy: Int;
-            bCy = b.cy;
-            var bCy2: Float;
-            bCy2 = b.cy;
-            var bYr: Float;
-            bYr = b.yr;
-            var value2: Float;
-            value2 = bCy2 + b.yr;
-            var bHei: Float;
-            bHei = b.hei;
+            var fx2: Fx = this._level.fx;
+            var bCx: Int = b.cx;
+            var bCx2: Float = b.cx;
+            var bXr: Float = b.xr;
+            var value: Float = bCx2 + b.xr;
+            var bCy: Int = b.cy;
+            var bCy2: Float = b.cy;
+            var bYr: Float = b.yr;
+            var value2: Float = bCy2 + b.yr;
+            var bHei: Float = b.hei;
             fx2.playAnimOld("shot", value * 24.0, value2 * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.maxDist = 480.0;
             b.tail = en.BulletTail.Line(7819992, 1.0, null);
-            var bSpr: HSprite;
-            bSpr = b.spr;
+            var bSpr: HSprite = b.spr;
             bSpr.scaleX = 1.0;
             bSpr.scaleY = 1.0;
             b.ignoreWalls = true;
@@ -623,8 +606,7 @@ class HandBase extends en.Mob {
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
                 this._level.viewport.bumpAng(1.57, 6.0);
                 super.cancelVelocities();
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("cineStomp");
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_giant_stomp_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
@@ -708,14 +690,10 @@ class HandBase extends en.Mob {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 flag = dist <= this.radius + e.radius;
@@ -726,8 +704,7 @@ class HandBase extends en.Mob {
             if (flag) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1614807040 | (this.__uid & 2097151);
-                var flag3: Bool = e1Cd._hasSetF(n, e.cd.baseFps, false);
-                flag2 = !flag3;
+                flag2 = !e1Cd._hasSetF(n, e.cd.baseFps, false);
             } else {
                 flag2 = false;
             }
@@ -770,14 +747,10 @@ class HandBase extends en.Mob {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var xPx: Float;
-                    xPx = (this.cx + this.xr) * 24.0;
-                    var centerY: Float;
-                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var eX: Float;
-                    eX = (e.cx + e.xr) * 24.0;
-                    var eCenterY: Float;
-                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 flag = dist <= this.radius + e.radius;
@@ -788,8 +761,7 @@ class HandBase extends en.Mob {
             if (flag) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1612709888 | (this.__uid & 2097151);
-                var flag3: Bool = e1Cd._hasSetF(n, e.cd.baseFps, false);
-                flag2 = !flag3;
+                flag2 = !e1Cd._hasSetF(n, e.cd.baseFps, false);
             } else {
                 flag2 = false;
             }
@@ -1107,8 +1079,7 @@ class HandBase extends en.Mob {
             var inf: Data.Mob_skill = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
             if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.unset("swiping");
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();

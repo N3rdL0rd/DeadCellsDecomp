@@ -62,21 +62,17 @@ class RepeledGrenade extends en.Grenade {
         }
         var targets: Array<Entity> = entitys;
         for (e in targets) {
-            var ratio: Float;
-            ratio = super.getIntensityFromDist(e, range);
+            var ratio: Float = super.getIntensityFromDist(e, range);
             var item: tool.InventItem;
             item = this.item;
-            var values: Array<Float>;
-            values = [90.0];
-            var rand: libs.Rand;
-            rand = null;
+            var values: Array<Float> = [90.0];
+            var rand: libs.Rand = null;
             var value: Float;
             if (values.length == 1) {
                 if (Cdb.NO_RANDOM) {
                     value = values[0];
                 } else {
-                    var value2: Float;
-                    value2 = values[0];
+                    var value2: Float = values[0];
                     var value3: Float;
                     if (rand == null) {
                         value3 = 0.9 + Math.random() * 0.20000000000000007;
@@ -86,23 +82,18 @@ class RepeledGrenade extends en.Grenade {
                         rand.seed = seed;
                         value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
-                    var value4: Float;
-                    value4 = value2 * value3;
+                    var value4: Float = value2 * value3;
                     var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
                     value = value5;
                 }
             } else {
                 if (rand == null) {
-                    var value6: Float;
-                    value6 = values[0];
-                    var value7: Float;
-                    value7 = values[1];
+                    var value6: Float = values[0];
+                    var value7: Float = values[1];
                     value = value6 + Math.random() * (value7 - value6);
                 } else {
-                    var value8: Float;
-                    value8 = values[0];
-                    var seed2: Float;
-                    seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                    var value8: Float = values[0];
+                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
                     rand.seed = seed2;
                     value = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
                 }

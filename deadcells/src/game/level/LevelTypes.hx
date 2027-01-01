@@ -34,8 +34,10 @@ class RoomRect {
             if (this.canOverlap && p.canOverlap) {
                 continue;
             }
-            var fit: Bool;
-            fit = this.x + dx >= p.x + p.wid - 1 || this.y + dy >= p.y + p.hei - 1 || p.x >= this.x + dx + this.wid - 1 || p.y >= this.y + dy + this.hei - 1;
+            var fit: Bool = this.x + dx >= p.x + p.wid - 1
+                || this.y + dy >= p.y + p.hei - 1
+                || p.x >= this.x + dx + this.wid - 1
+                || p.y >= this.y + dy + this.hei - 1;
             if (!fit) {
                 ret = false;
                 break;

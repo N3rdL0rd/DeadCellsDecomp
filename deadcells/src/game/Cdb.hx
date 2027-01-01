@@ -182,29 +182,22 @@ class Cdb {
     public static function getAllItemsInGame(needUnlock: Bool): Array<tool.InventItem> {
         var itemData: Data.Item;
         var itemData2: Data.Item;
-        var flag: Bool;
-        var flag2: Bool;
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         var varArr6_115 = Data.item.all;
         var varI6_115: Int = 0;
         while (true) {
             if (varI6_115 >= varArr6_115.length) break;
             var i = varArr6_115[varI6_115++];
-            var ii: tool.InventItem;
-            ii = tool.InventItem.fromItem(i.id.toString(), null);
+            var ii: tool.InventItem = tool.InventItem.fromItem(i.id.toString(), null);
             itemData = (ii.getItemData());
+            var flag: Bool;
             if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                 itemData2 = (ii.getItemData());
                 flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag = true;
             }
-            if (!flag) {
-                flag2 = ii.getItemData().group == Data.Item_group.Perk;
-            } else {
-                flag2 = true;
-            }
-            if (flag2 && i.droppable && (!needUnlock || i.cellCost > 0)) {
+            if ((flag || ii.getItemData().group == Data.Item_group.Perk) && i.droppable && (!needUnlock || i.cellCost > 0)) {
                 out.push(ii);
             } else {
                 if (ii.getItemData().group == Data.Item_group.Meta && i.cellCost > 0) {

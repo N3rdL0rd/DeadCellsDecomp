@@ -19,8 +19,7 @@ class LaserGlaive extends tool.Weapon {
             var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
             var cinfAnimSpd3: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd: Float;
-                cinfAnimSpd = cast(cinf.animSpd, Float);
+                var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd3 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
                 cinfAnimSpd3 = 1.0;
@@ -32,8 +31,7 @@ class LaserGlaive extends tool.Weapon {
             play.play(cinf.animId + "_endNoGlaive", 1, true);
             var cinfAnimSpd4: Float;
             if (cinf.animSpd != null) {
-                var cinfAnimSpd2: Float;
-                cinfAnimSpd2 = cast(cinf.animSpd, Float);
+                var cinfAnimSpd2: Float = cast(cinf.animSpd, Float);
                 cinfAnimSpd4 = (cinfAnimSpd2 < 0.0 ? -cinfAnimSpd2 : cinfAnimSpd2);
             } else {
                 cinfAnimSpd4 = 1.0;
@@ -69,26 +67,21 @@ class LaserGlaive extends tool.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var value2: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var n: Int;
-                n = (value2 > 0.0 ? 1 : -1);
-                var value3: Float;
-                value3 = 0.5 + (owner2.dx + owner2.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+                var n: Int = (value2 > 0.0 ? 1 : -1);
+                var value3: Float = 0.5 + (owner2.dx + owner2.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
                 var absDiff: Float;
                 if (owner2.get_pf() == null) {
                     absDiff = 0.0;
                 } else {
-                    var ownerCellX: Float;
-                    ownerCellX = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var diff: Float;
-                    diff = ownerCellX - left;
+                    var diff: Float = ownerCellX - left;
                     absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 if (value3 < absDiff) {
@@ -121,12 +114,10 @@ class LaserGlaive extends tool.Weapon {
                             power2 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
                         }
                     } else {
-                        var power5: Array<Float>;
-                        power5 = power;
+                        var power5: Array<Float> = power;
                         if (power5.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var power6: Float;
-                                power6 = power5[0];
+                                var power6: Float = power5[0];
                                 var value7: Float;
                                 if (rangeRng == null) {
                                     value7 = 0.9 + Math.random() * 0.20000000000000007;
@@ -136,8 +127,7 @@ class LaserGlaive extends tool.Weapon {
                                     rangeRng.seed = seed;
                                     value7 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var value8: Float;
-                                value8 = power6 * value7;
+                                var value8: Float = power6 * value7;
                                 var power: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
                                 power2 = power;
                             } else {
@@ -148,15 +138,12 @@ class LaserGlaive extends tool.Weapon {
                                 power2 = (power5[0] + power5[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var power7: Float;
-                                    power7 = power5[0];
+                                    var power7: Float = power5[0];
                                     var rangeUpper: Float = power5[1];
                                     power2 = power7 + Math.random() * (rangeUpper - power7);
                                 } else {
-                                    var power8: Float;
-                                    power8 = power5[0];
-                                    var seed2: Float;
-                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    var power8: Float = power5[0];
+                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
                                     rangeRng.seed = seed2;
                                     power2 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
                                 }

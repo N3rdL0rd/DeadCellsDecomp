@@ -23,13 +23,11 @@ class ThrowingAxeWeapon extends tool.Weapon {
                     if (owner._team == null) {
                         e = null;
                     } else {
-                        var team: tool.Team;
-                        team = owner._team;
+                        var team: tool.Team = owner._team;
                         e = team.opponentsIterator.reset(team);
                     }
                     while (e.hasNext()) {
-                        var e2: Entity;
-                        e2 = e.next();
+                        var e2: Entity = e.next();
                         if (this.canHit(e2, null)) {
                             this.hitFromWeapon(e2);
                         }

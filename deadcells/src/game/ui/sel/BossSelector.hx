@@ -241,8 +241,7 @@ class BossSelector extends GridSelector {
     public function getSectionIndex(index: Int): Int {
         var sectionsLength: Int = this.sections.length;
         for (i in 0...sectionsLength) {
-            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
-            section = this.sections[i];
+            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; } = this.sections[i];
             if (index >= section.firstIndex) {
                 if (i + 1 >= this.sections.length) {
                     return i;
@@ -387,10 +386,8 @@ class BossSelector extends GridSelector {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
-                var installMask: Int;
-                installMask = 0;
-                var n: Int;
-                n = 1;
+                var installMask: Int = 0;
+                var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
                         installMask = installMask | n;
@@ -420,14 +417,11 @@ class BossSelector extends GridSelector {
         if (installMaskCacheDirty) {
             var dlc3: String = bossData.level.dlcId.toString();
             if (dlc3 != null) {
-                var enumFromCdbId2: tool.DLCId;
-                enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
+                var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                 installMaskCacheDirty2 = tool.DLC.installMaskCacheDirty;
                 if (installMaskCacheDirty2) {
-                    var installMask2: Int;
-                    installMask2 = 0;
-                    var n2: Int;
-                    n2 = 1;
+                    var installMask2: Int = 0;
+                    var n2: Int = 1;
                     for (allEnum2 in Type.allEnums(tool.DLCId)) {
                         if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
                             installMask2 = installMask2 | n2;
@@ -472,8 +466,7 @@ class BossSelector extends GridSelector {
         var totalWidth: Int = Std.int(value);
         for (s in this.separators) {
             s.scaleX = totalWidth;
-            var pixelScale: Float;
-            pixelScale = this.get_pixelScale();
+            var pixelScale: Float = this.get_pixelScale();
             s.scaleY = pixelScale;
         }
         this.updateOrderList();
@@ -497,11 +490,8 @@ class BossSelector extends GridSelector {
     }
 
     public override function postUpdate(): Void {
-        var isPressed: Bool;
-        var isPressed2: Bool;
-        var isPressed3: Bool;
-        var isPressed4: Bool;
         super.postUpdate();
+        var isPressed2: Bool;
         if (this.controller != null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var __clAction1: Int = 21;
@@ -510,13 +500,11 @@ class BossSelector extends GridSelector {
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
                     var primary: Int = parent2.get_bindings().primary[__clAction1];
                     var isPressed5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
+                    var isPressed: Bool;
                     if (!isPressed5) {
                         var secondary: Int = parent2.get_bindings().secondary[__clAction1];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
-                            isPressed = false;
-                        } else {
-                            isPressed = hxd.Key.isPressed(secondary);
-                        }
+                        isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed = true;
                     }
@@ -538,6 +526,7 @@ class BossSelector extends GridSelector {
         if (isPressed2) {
             this.toggleAll();
         }
+        var isPressed4: Bool;
         if (this.controller != null) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var __clAction2: Int = 15;
@@ -546,13 +535,11 @@ class BossSelector extends GridSelector {
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
                     var primary2: Int = parent3.get_bindings().primary[__clAction2];
                     var isPressed6: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
+                    var isPressed3: Bool;
                     if (!isPressed6) {
                         var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
-                            isPressed3 = false;
-                        } else {
-                            isPressed3 = hxd.Key.isPressed(secondary2);
-                        }
+                        isPressed3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
+                            || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                     } else {
                         isPressed3 = true;
                     }
@@ -608,12 +595,9 @@ class BossSelector extends GridSelector {
         var choosedBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
         for (entry in this.pickedBoss) {
             if (entry.state > 0) {
-                var sectionIndex: Int;
-                sectionIndex = this.getSectionIndex(entry.idx);
-                var entryState: Int;
-                entryState = entry.state;
-                var bossRushBosses: Data.BossRush_bosses;
-                bossRushBosses = this.bossEntry.get(entry.idx);
+                var sectionIndex: Int = this.getSectionIndex(entry.idx);
+                var entryState: Int = entry.state;
+                var bossRushBosses: Data.BossRush_bosses = this.bossEntry.get(entry.idx);
                 choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: bossRushBosses });
             }
         }

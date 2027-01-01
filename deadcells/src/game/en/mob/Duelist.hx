@@ -169,27 +169,23 @@ class Duelist extends en.Mob {
         var propsDistance: Float = cast(this.dashBehindInf.props.distance, Float);
         var distBehind: Int = Std.int((propsDistance > 0.0 ? propsDistance + 0.5 : (propsDistance < 0.0 ? propsDistance - 0.5 : 0.0)));
         this.dashBehindAtk.canUse = () -> {
-        var flag: Bool;
         var dist: Float;
         var distSq: Float;
-        var flag2: Bool;
-        var rtMotionDefault2: Bool;
         var n: Int;
-        var flag3: Bool;
-    var rtMotionDefault: Bool;
         var levelMap: LevelMap;
-        var flag4: Bool;
         var n2: Int;
         if (this.aTarget == null || this.get_pf() == null) return false;
         {
             var aTarget2: Entity = this.aTarget;
             var dirTo: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+            var flag: Bool;
             if (!this.moveBlocked() && this.aTarget.get_pf() == this.get_pf()) {
                 var aTarget3: Entity = this.aTarget;
                 flag = this.aTarget.dir == (this == null ? aTarget3.dir : ((aTarget3.cx + aTarget3.xr : Float) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
             } else {
                 flag = false;
             }
+            var flag2: Bool;
             if (flag) {
                 var pf: Platform = this.get_pf();
                 var cx2: Int = this.cx;
@@ -212,6 +208,7 @@ class Duelist extends en.Mob {
             } else {
                 flag2 = false;
             }
+            var rtMotionDefault2: Bool;
             if (flag2) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var spotK: Int = 17;
@@ -220,12 +217,11 @@ class Duelist extends en.Mob {
                     rtMotionDefault2 = false;
                 } else {
                     var fastSpot: SpotFlags = levelMap2.fastSpots[idx];
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { rtMotionDefault2 = true; } else { rtMotionDefault2 = false; }
+                    rtMotionDefault2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
-                flag3 = !rtMotionDefault2;
-                rtMotionDefault2 = flag3;
+                rtMotionDefault2 = !rtMotionDefault2;
             } else {
-                rtMotionDefault = false;
+                var rtMotionDefault: Bool = false;
                 rtMotionDefault2 = rtMotionDefault;
             }
             if (rtMotionDefault2) {
@@ -235,11 +231,12 @@ class Duelist extends en.Mob {
             }
             var spotK2: Int = 17;
             var idx: Int = this.aTarget.cx + dirTo * distBehind + (this.get_pf().walkY - 1) * levelMap.wid;
+            var flag4: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag4 = false;
             } else {
                 var fastSpot2: SpotFlags = levelMap.fastSpots[idx];
-                if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
+                flag4 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
             }
             return !flag4;
         }
@@ -455,8 +452,7 @@ class Duelist extends en.Mob {
             }
             var flag3: Bool;
             if (aTargetAlive && Std.is(this.aTarget, en.Hero) && (cast this.aTarget : en.Hero).isChargingSkill()) {
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+                var aTarget3: Entity = this.aTarget;
                 var dir: Int;
                 dir = this.dir;
                 var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
@@ -466,8 +462,7 @@ class Duelist extends en.Mob {
             }
             var inRange2: Bool;
             if (flag3 && this.backDash.isReady() && !this.cd.has("dashing") && !this.cd.has("swapLock")) {
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
+                var aTarget4: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget4 == null) {
                     dist = 99999.0;
@@ -477,10 +472,8 @@ class Duelist extends en.Mob {
                         distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var dx: Float;
-                        dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var centerY: Float;
-                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
+                        var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -491,8 +484,7 @@ class Duelist extends en.Mob {
             }
             var inRange: Bool;
             if (inRange2) {
-                var dy: Float;
-                dy = this.cy - this.aTarget.cy;
+                var dy: Float = this.cy - this.aTarget.cy;
                 inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
             } else {
                 inRange = false;

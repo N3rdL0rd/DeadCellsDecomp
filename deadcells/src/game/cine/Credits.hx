@@ -164,17 +164,13 @@ class Section extends h2d.Flow {
         var f: h2d.Flow = null;
         for (f_it in this.nameFlows) {
             f = f_it;
-            var me: Main;
-            me = Main.ME;
-            var pixelScale2: Float;
-            pixelScale2 = me.pixelScale;
+            var me: Main = Main.ME;
+            var pixelScale2: Float = me.pixelScale;
             f.set_verticalSpacing(Std.int(me.pixelScale));
         }
         for (f in this.splitFlows) {
-            var me2: Main;
-            me2 = Main.ME;
-            var pixelScale3: Float;
-            pixelScale3 = me2.pixelScale;
+            var me2: Main = Main.ME;
+            var pixelScale3: Float = me2.pixelScale;
             f.set_horizontalSpacing(Std.int(8.0 * me2.pixelScale));
         }
         Section.BIG_SPACER_TILE.scaleToSize(Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale), Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale));
@@ -267,12 +263,7 @@ class Credits extends GameCinematic {
                     if (!i.hasTag("InstantBlueprint")) {
                         tool.log.LogUtils.logError("" + Std.string(i) + " must have BlueprintOnPick tag to be given at the end of the game!", cast { fileName: "src/cine/Credits.hx", lineNumber: 335, className: "cine.Credits", methodName: "new" });
                     } else {
-                        var unlocked: Bool;
-                        if (i.hasAffix("BlueprintOnPick")) {
-                            unlocked = pr.Game.ME.user.itemMeta.unlockItem(i.getKindId());
-                        } else {
-                            unlocked = false;
-                        }
+                        var unlocked: Bool = i.hasAffix("BlueprintOnPick") && pr.Game.ME.user.itemMeta.unlockItem(i.getKindId());
                         if (unlocked) {
                         this.delayer.addS(null, function() {
         var r: String = Cdb.getBlueprintRarity(i.getKindId());
@@ -670,8 +661,7 @@ class Credits extends GameCinematic {
                     if (!(lastY < customStageHeight)) {
                         break;
                     }
-                    var lastWasBig: Bool;
-                    lastWasBig = false;
+                    var lastWasBig: Bool = false;
                     if (this.activeSections.length > 0) {
                         lastWasBig = this.activeSections[this.activeSections.length - 1].lastWasBig;
                     }

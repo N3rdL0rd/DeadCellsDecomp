@@ -381,10 +381,8 @@ class FakeKillDooku extends GameCinematic {
                 });
                 var flag: Bool;
                 if (manager != null && manager.roomMiddle != null) {
-                    var cd2: Cooldown;
-                    cd2 = this.cd;
-                    var value: Float;
-                    value = 0.1 * this.cd.baseFps;
+                    var cd2: Cooldown = this.cd;
+                    var value: Float = 0.1 * this.cd.baseFps;
                     var flag2: Bool;
                     if (cd2.has("fallingRocks")) {
                         flag2 = true;

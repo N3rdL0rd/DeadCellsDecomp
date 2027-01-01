@@ -118,7 +118,6 @@ class Pointer extends Process {
         }
         super.update();
         var from: Entity = this.getPlayerEntity();
-        var flag: Bool;
         if (from == null || from.destroyed || this.e == null || this.e.destroyed) {
             this.destroyed = true;
             return;
@@ -128,10 +127,10 @@ class Pointer extends Process {
             var tx = this.e.get_globalSprX();
             var ty = this.e.get_globalSprY() - this.e.hei * 0.5 * this.e._level.scroller.scaleY;
             var a = Math.atan2(ty - fy, tx - fx);
+            var flag: Bool;
             if (!this.forceOnIt) {
                 if (!this.killOnReach) {
-                    var e3: Entity;
-                    e3 = this.e;
+                    var e3: Entity = this.e;
                     var dist: Float;
                     if (e3 == null) {
                         dist = 99999.0;
@@ -212,23 +211,17 @@ class Pointer extends Process {
         }
         if (!flag2) {
             if (Std.is(this.e, en.Loot)) {
-                var e5: Entity;
-                e5 = this.e;
-                var e2: Entity;
-                e2 = this.e;
+                var e5: Entity = this.e;
+                var e2: Entity = this.e;
                 pr.Game.ME.curLevel.fx.pointerArea((e5.cx + e5.xr) * 24.0 + this.areaOffsetX, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + this.areaOffsetY, 48.0, 7434167);
             } else {
                 if (Std.is(this.e, en.Mob)) {
-                    var e6: Entity;
-                    e6 = this.e;
-                    var e7: Entity;
-                    e7 = this.e;
+                    var e6: Entity = this.e;
+                    var e7: Entity = this.e;
                     pr.Game.ME.curLevel.fx.pointerArea((e6.cx + e6.xr) * 24.0 + this.areaOffsetX, (e7.cy + e7.yr) * 24.0 - e7.hei * 0.5 + this.areaOffsetY, 60.0, 12134183);
                 } else {
-                    var e8: Entity;
-                    e8 = this.e;
-                    var e9: Entity;
-                    e9 = this.e;
+                    var e8: Entity = this.e;
+                    var e9: Entity = this.e;
                     pr.Game.ME.curLevel.fx.pointerArea((e8.cx + e8.xr) * 24.0 + this.areaOffsetX, (e9.cy + e9.yr) * 24.0 - e9.hei * 0.5 + this.areaOffsetY, 72.0, 1486334);
                 }
             }
@@ -268,11 +261,9 @@ class Pointer extends Process {
             root3.alpha = alpha + value17;
             if (this.timer <= 0.0) {
                 this.timer = 0.0;
-                var root4: h2d.Layers;
-                root4 = this.root;
+                var root4: h2d.Layers = this.root;
                 root4.alpha -= 0.05;
-                var arrow6: HSprite;
-                arrow6 = this.arrow;
+                var arrow6: HSprite = this.arrow;
                 arrow6.alpha -= 0.05;
                 if (this.arrow.alpha <= 0.0) {
                     this.destroyed = true;

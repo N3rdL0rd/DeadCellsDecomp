@@ -34,33 +34,26 @@ class IceArmor extends Power {
             if (this.item == null) {
                 itemData = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 itemData = (item3.getItemData());
             }
             var castTime: Null<Float> = itemData.props.castTime;
             if (castTime != null && !(0.0 >= cast(castTime, Float))) {
                 this.owner.spr.get_anim().play("headPopStart", null, null);
-                var anim: AnimManager;
-                anim = this.owner.spr.get_anim();
-                var speed: Float;
-                speed = this.owner.spr.get_anim().getDurationS(60.0) / cast(castTime, Float);
+                var anim: AnimManager = this.owner.spr.get_anim();
+                var speed: Float = this.owner.spr.get_anim().getDurationS(60.0) / cast(castTime, Float);
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = speed;
                 }
                 this.owner.setAffectS(5, cast(castTime, Float));
                 (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2.setF("setArmor", cast(castTime, Float) * this.cd.baseFps, false);
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
-                var loadCache: hxd.res.Sound;
-                loadCache = hxd.Res.sfx.active.magic_cast1;
-                var owner3: Entity;
-                owner3 = this.owner;
-                var owner2: Entity;
-                owner2 = this.owner;
+                var loadCache: hxd.res.Sound = hxd.Res.sfx.active.magic_cast1;
+                var owner3: Entity = this.owner;
+                var owner2: Entity = this.owner;
                 lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, null, null, null);
             } else {
                 this.setArmor();
@@ -73,8 +66,7 @@ class IceArmor extends Power {
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
-                    var item4: tool.InventItem;
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     itemData2 = (item4.getItemData());
                 }
                 value2 = cast(castTime, Float) + super.getModifiedDuration(cast(itemData2.props.duration2, Float));
@@ -137,14 +129,12 @@ class IceArmor extends Power {
             ice.init();
             var sourceGrenade: en.Grenade = ice;
             if (ice.canTrigger() && !ice.destroyed && !ice.cd.has("triggerOnce")) {
-                var cd2: tool.Cooldown;
-                cd2 = ice.cd;
+                var cd2: tool.Cooldown = ice.cd;
                 var value: Float;
                 cd2.setF("triggerOnce", 99999.0 * ice.cd.baseFps, false);
                 ice.onTrigger();
                 if (ice.hasReceivedAffix("OilDeploy")) {
-                    var inf2: Data.Affix;
-                    inf2 = Data.affix.byId.get("OilDeploy");
+                    var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                     Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
             sourceGrenade._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
@@ -153,8 +143,7 @@ class IceArmor extends Power {
     });
                 }
                 if (ice.hasReceivedAffix("PoisonDeploy")) {
-                    var inf2: Data.Affix;
-                    inf2 = Data.affix.byId.get("PoisonDeploy");
+                    var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                     Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = sourceGrenade._level;
@@ -166,17 +155,12 @@ class IceArmor extends Power {
     });
                 }
                 if (ice.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
-                    var mobData: Data.Mob;
-                    mobData = Data.mob.byId.get("S_HeroChicken");
-                    var affixData: Data.Affix;
-                    affixData = Data.affix.byId.get("MiracleOfLife");
-                    var propsPower: Dynamic;
-                    propsPower = affixData.props.power;
+                    var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
+                    var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
+                    var propsPower: Dynamic = affixData.props.power;
                     var propsPower2: Float;
-                    var rand: libs.Rand;
-                    rand = null;
-                    var flag: Bool;
-                    flag = false;
+                    var rand: libs.Rand = null;
+                    var flag: Bool = false;
                     if (propsPower == null) {
                         propsPower2 = 0.0;
                     } else {
@@ -188,8 +172,7 @@ class IceArmor extends Power {
                             case TBool:
                                 propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var propsPower3: Array<Float>;
-                                propsPower3 = propsPower;
+                                var propsPower3: Array<Float> = propsPower;
                                 if (propsPower3.length == 1) {
                                     if (flag || Cdb.NO_RANDOM) {
                                         propsPower2 = propsPower3[0];
@@ -228,12 +211,10 @@ class IceArmor extends Power {
                                 propsPower2 = 0.0;
                         }
                     }
-                    var n: Int;
-                    n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
+                    var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero: en.Hero;
                     hero = pr.Game.ME.hero;
-                    var i: Int;
-                    i = 0;
+                    var i: Int = 0;
                     var n3: Int = n;
                     while (i < n3) {
                         i++;

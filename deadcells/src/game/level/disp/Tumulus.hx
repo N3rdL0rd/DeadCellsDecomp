@@ -138,8 +138,7 @@ class Tumulus extends BiomeDisp {
         var sbNormalPropsChildren: Array<h2d.Object> = cast this.sbNormalProps.children;
         var length: Int = sbNormalPropsChildren.length;
         for (i in 0...length) {
-            var e: h2d.Object;
-            e = sbNormalPropsChildren[i];
+            var e: h2d.Object = sbNormalPropsChildren[i];
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -306,7 +305,7 @@ class Tumulus extends BiomeDisp {
             var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             var horizontalOffset: Int = 0;
             var flipMode = TileFlipMode.None;
-            for(rect in rects2){var grassDistribution:Array<Int>; grassDistribution=this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
+            for(rect in rects2){var grassDistribution: Array<Int> = this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
                     var rng4: Rand = this.rng;
                     var seed2: Float = rng4.seed;
                     var seed: Float = (seed2 * 16807.0) % 2147483647.0;
@@ -327,12 +326,7 @@ class Tumulus extends BiomeDisp {
             var rects=rects2.filter(function(obj) return obj.wid>4);
             for(rect in rects){
                 var lmap6=this.lmap;var x=rect.x; var y=rect.y-2;
-                var flag:Bool;
-                if(x>=0 && x<lmap6.wid && y>=0 && y<lmap6.hei){
-                    flag=(lmap6.collisions[x+y*lmap6.wid]&1)!=0;
-                } else {
-                    flag = true;
-                }
+                var flag: Bool = x>=0 && x<lmap6.wid && y>=0 && y<lmap6.hei ? (lmap6.collisions[x+y*lmap6.wid]&1)!=0 : true;
                 if (flag) {
                     continue;
                 }
@@ -562,17 +556,13 @@ class Tumulus extends BiomeDisp {
     public function disposeAlcove(rects: Array<Rectangle>, spriteName: String, spriteWidth: Int): Void {
         var onGroundFlag: Int = 512;
         for (r in rects) {
-            var isOnGround: Bool;
-            isOnGround = true;
-            var rWid: Int;
-            rWid = r.wid;
+            var isOnGround: Bool = true;
+            var rWid: Int = r.wid;
             for (cx in 0...rWid) {
                 var lmap: LevelMap;
                 lmap = this.lmap;
-                var n: Int;
-                n = r.x + cx;
-                var n2: Int;
-                n2 = r.y + r.hei - 1;
+                var n: Int = r.x + cx;
+                var n2: Int = r.y + r.hei - 1;
                 var decoGrid: Int = (n >= 0 && n < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[n + n2 * lmap.wid] : 0);
                 if (decoGrid & 512 == 0) {
                     isOnGround = false;
@@ -580,13 +570,11 @@ class Tumulus extends BiomeDisp {
                 }
             }
             if (isOnGround) {
-                var spriteOffset: Int;
-                spriteOffset = 0;
+                var spriteOffset: Int = 0;
                 if (spriteWidth < r.wid) {
                     var rng: Rand;
                     rng = this.rng;
-                    var diff: Int;
-                    diff = r.wid - spriteWidth;
+                    var diff: Int = r.wid - spriteWidth;
                     var seed: Float;
                     seed = (rng.seed * 16807.0) % 2147483647.0;
                     rng.seed = seed;
@@ -719,8 +707,7 @@ class Tumulus extends BiomeDisp {
             case "floorJunk/pillar":
                 if (deckEntry.id > 1) {
                     fx = super.addLightFX("fxCandlePillar_" + deckEntry.id);
-                    var fxPivot3: SpritePivot;
-                    fxPivot3 = fx.pivot;
+                    var fxPivot3: SpritePivot = fx.pivot;
                     fxPivot3.centerFactorX = 0.0;
                     fxPivot3.centerFactorY = 1.0;
                     fxPivot3.usingFactor = true;
@@ -737,8 +724,7 @@ class Tumulus extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var animManager3: AnimManager;
-                    animManager3 = fx._animManager;
+                    var animManager3: AnimManager = fx._animManager;
                     if (!animManager3.destroyed && animManager3.stack.length > 0) {
                         animManager3.stack[animManager3.stack.length - 1].speed = 0.25;
                     }
@@ -748,8 +734,7 @@ class Tumulus extends BiomeDisp {
             case "floorJunk/vault":
                 if (deckEntry.id == 0) {
                     fx = super.addLightFX("fxCandleVault");
-                    var fxPivot4: SpritePivot;
-                    fxPivot4 = fx.pivot;
+                    var fxPivot4: SpritePivot = fx.pivot;
                     fxPivot4.centerFactorX = 0.0;
                     fxPivot4.centerFactorY = 1.0;
                     fxPivot4.usingFactor = true;
@@ -766,8 +751,7 @@ class Tumulus extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var animManager4: AnimManager;
-                    animManager4 = fx._animManager;
+                    var animManager4: AnimManager = fx._animManager;
                     if (!animManager4.destroyed && animManager4.stack.length > 0) {
                         animManager4.stack[animManager4.stack.length - 1].speed = 0.25;
                     }
@@ -790,40 +774,32 @@ class Tumulus extends BiomeDisp {
         } else {
             if (!(infos.name != Data.Level_parallaxKind.TU_FrontClouds && parallaxName != "TU_FrontClouds")) {
                 if (infos.visible) {
-                    var atlas: SpriteLib;
-                    atlas = this.level.slib;
+                    var atlas: SpriteLib = this.level.slib;
                     if (atlas.pages.length > 1) {
                         throw "Cannot access tile when there is multiple pages";
                     }
-                    var t: h2d.Tile;
-                    t = atlas.pages[0];
-                    var p: ParallaxGroup;
-                    p = super.createParallaxGroup(t, Const.DP_FOREGROUND, infos.scrollX, infos.scrollY);
+                    var t: h2d.Tile = atlas.pages[0];
+                    var p: ParallaxGroup = super.createParallaxGroup(t, Const.DP_FOREGROUND, infos.scrollX, infos.scrollY);
                     p.blendMode = h2d.BlendMode.Add;
                     if (infos.color != null) {
-                        var pColor: h3d.Vector;
-                        pColor = p.color;
-                        var n: Int;
-                        n = -16777216 | cast(infos.color, Int);
+                        var pColor: h3d.Vector = p.color;
+                        var n: Int = -16777216 | cast(infos.color, Int);
                         pColor.x = (n >> 16 & 255) / 255.0;
                         pColor.y = (n >> 8 & 255) / 255.0;
                         pColor.z = (n & 255) / 255.0;
                         pColor.w = (n >>> 24) / 255.0;
                     }
                     if (infos.props.alpha != null) {
-                        var propsAlpha: Null<Float>;
-                        propsAlpha = infos.props.alpha;
+                        var propsAlpha: Null<Float> = infos.props.alpha;
                         p.alpha = cast(propsAlpha, Float);
                     }
-                    var cloudTile: h2d.Tile;
-                    cloudTile = this.level.slib.getTile("bg/cloud0", 0.5, 0.5);
+                    var cloudTile: h2d.Tile = this.level.slib.getTile("bg/cloud0", 0.5, 0.5);
                     var lmapBounds: h2d.col.Bounds;
                     var bounds: h2d.col.Bounds;
                     lmapBounds = this.lmap.bounds;
                     var xMax: Float;
                     xMax = lmapBounds.xMax - lmapBounds.xMin;
-                    var lmapBounds2: h2d.col.Bounds;
-                    lmapBounds2 = this.lmap.bounds;
+                    var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
                     var yMax: Float;
                     yMax = lmapBounds2.yMax - lmapBounds2.yMin;
                     bounds = new h2d.col.Bounds();
@@ -831,28 +807,21 @@ class Tumulus extends BiomeDisp {
                     bounds.yMin = 0.0;
                     bounds.xMax = xMax;
                     bounds.yMax = yMax;
-                    var highDensity: Float;
-                    highDensity = cast(infos.props.topDensity, Float) / 10.0;
+                    var highDensity: Float = cast(infos.props.topDensity, Float) / 10.0;
                     var midDensity: Float;
                     midDensity = cast(infos.props.midDensity, Float) / 10.0;
-                    var highNClouds: Int;
-                    highNClouds = Std.int((bounds.xMax - bounds.xMin) / 24.0 * ((bounds.yMax - bounds.yMin) / 24.0) / 3.0 * highDensity);
-                    var midNClouds: Int;
-                    midNClouds = Std.int((bounds.xMax - bounds.xMin) / 24.0 * ((bounds.yMax - bounds.yMin) / 24.0) / 3.0 * midDensity);
-                    var highPoints: Array<h2d.col.Point>;
-                    highPoints = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, 0.0, bounds.xMax - bounds.xMin, (bounds.yMax - bounds.yMin) / 3.0, highNClouds);
-                    var highDiag: h2d.col.Voronoi.Diagram;
-                    highDiag = this.voronoi.compute(highPoints, bounds);
+                    var highNClouds: Int = Std.int((bounds.xMax - bounds.xMin) / 24.0 * ((bounds.yMax - bounds.yMin) / 24.0) / 3.0 * highDensity);
+                    var midNClouds: Int = Std.int((bounds.xMax - bounds.xMin) / 24.0 * ((bounds.yMax - bounds.yMin) / 24.0) / 3.0 * midDensity);
+                    var highPoints: Array<h2d.col.Point> = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, 0.0, bounds.xMax - bounds.xMin, (bounds.yMax - bounds.yMin) / 3.0, highNClouds);
+                    var highDiag: h2d.col.Voronoi.Diagram = this.voronoi.compute(highPoints, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
                     highDiag = tool.VoronoiExt.relax(this.voronoi, highDiag, bounds);
-                    var lowPoints: Array<h2d.col.Point>;
-                    lowPoints = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, (bounds.yMax - bounds.yMin) / 3.0, bounds.xMax - bounds.xMin, 2.0 * (bounds.yMax - bounds.yMin) / 3.0, midNClouds);
-                    var lowDiag: h2d.col.Voronoi.Diagram;
-                    lowDiag = this.voronoi.compute(lowPoints, bounds);
+                    var lowPoints: Array<h2d.col.Point> = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, (bounds.yMax - bounds.yMin) / 3.0, bounds.xMax - bounds.xMin, 2.0 * (bounds.yMax - bounds.yMin) / 3.0, midNClouds);
+                    var lowDiag: h2d.col.Voronoi.Diagram = this.voronoi.compute(lowPoints, bounds);
                     lowDiag = tool.VoronoiExt.relax(this.voronoi, lowDiag, bounds);
                     lowDiag = tool.VoronoiExt.relax(this.voronoi, lowDiag, bounds);
                     lowDiag = tool.VoronoiExt.relax(this.voronoi, lowDiag, bounds);
@@ -898,18 +867,15 @@ class Tumulus extends BiomeDisp {
             case "FlyingSword":
                 var rWid: Int = r.wid;
                 for (x in 0...rWid) {
-                    var rHei: Int;
-                    rHei = r.hei;
+                    var rHei: Int = r.hei;
                     for (y in 0...rHei) {
                         cx = r.x + x;
                         cy = r.y + y;
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
+                        var lmap2: LevelMap = this.lmap;
                         var decoGrid3: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                         var flag: Bool;
                         if (decoGrid3 & 512 != 0) {
-                            var lmap3: LevelMap;
-                            lmap3 = this.lmap;
+                            var lmap3: LevelMap = this.lmap;
                             var decoGrid4: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                             flag = decoGrid4 & 2 == 0;
                         } else {
@@ -917,14 +883,11 @@ class Tumulus extends BiomeDisp {
                         }
                         if (flag && Math.random() < 0.5) {
                             this.addTumulusCandle((cx + 0.5) * 24.0, (cy + 1) * 24, null);
-                            var lmap4: LevelMap;
-                            lmap4 = this.lmap;
-                            var cellIdx: Int;
-                            cellIdx = cx + cy * lmap4.wid;
+                            var lmap4: LevelMap = this.lmap;
+                            var cellIdx: Int = cx + cy * lmap4.wid;
                             var decoGrid: Array<Int>;
                             decoGrid = lmap4.decoGrid;
-                            var varrmw: Int;
-                            varrmw = decoGrid[cellIdx];
+                            var varrmw: Int = decoGrid[cellIdx];
                             decoGrid[cellIdx] = varrmw | 4;
                         }
                     }
@@ -936,8 +899,7 @@ class Tumulus extends BiomeDisp {
                     if (n2 >= ms.length) {
                         break;
                     }
-                    var m: Marker;
-                    m = ms[n2];
+                    var m: Marker = ms[n2];
                     n2++;
                     if (m.customId == "golgoth") {
                         cx = r.x + m.cx;
@@ -992,8 +954,10 @@ class Tumulus extends BiomeDisp {
                 cx = rx + room.x;
                 cy = ry + room.y;
                 var lmap2: LevelMap = this.lmap;
-                var flag: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true);
-                if (flag) {
+                if (cx >= 0
+                    && cx < lmap2.wid
+                    && cy >= 0
+                    && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true) {
                     continue;
                 }
                 var lmap3: LevelMap = this.lmap;
@@ -1034,11 +998,8 @@ class Tumulus extends BiomeDisp {
                 if (flag5) {
                     var lmap10: LevelMap = this.lmap;
                     var rpPos = cy + 1;
-                    if (cx >= 0 && cx < lmap10.wid && rpPos >= 0 && rpPos < lmap10.hei) {
-                        flag6 = lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
-                    } else {
-                        flag6 = true;
-                    }
+                    flag6 = !(cx >= 0 && cx < lmap10.wid && rpPos >= 0 && rpPos < lmap10.hei)
+                        || lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
                 } else {
                     flag6 = false;
                 }
@@ -1102,11 +1063,8 @@ class Tumulus extends BiomeDisp {
                     if (flag12) {
                         var lmap15: LevelMap = this.lmap;
                         var rpPos = cy + 1;
-                        if (cx >= 0 && cx < lmap15.wid && rpPos >= 0 && rpPos < lmap15.hei) {
-                            flag13 = lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
-                        } else {
-                            flag13 = true;
-                        }
+                        flag13 = !(cx >= 0 && cx < lmap15.wid && rpPos >= 0 && rpPos < lmap15.hei)
+                            || lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
                     } else {
                         flag13 = false;
                     }
@@ -1154,21 +1112,14 @@ class Tumulus extends BiomeDisp {
                     currentWidth++;
                     var tx: Int = cx + currentWidth * dx;
                     var lmap17: LevelMap = this.lmap;
-                    var flag16: Bool;
-                    if (tx >= 0 && tx < lmap17.wid && cy >= 0 && cy < lmap17.hei) {
-                        flag16 = lmap17.collisions[tx + cy*lmap17.wid] & 225 == 1;
-                    } else {
-                        flag16 = true;
-                    }
+                    var flag16: Bool = !(tx >= 0 && tx < lmap17.wid && cy >= 0 && cy < lmap17.hei)
+                        || lmap17.collisions[tx + cy*lmap17.wid] & 225 == 1;
                     var flag17: Bool;
                     if (!flag16) {
                         var lmap18: LevelMap = this.lmap;
                         var diff = cy - dy;
-                        if (tx >= 0 && tx < lmap18.wid && diff >= 0 && diff < lmap18.hei) {
-                            flag17 = lmap18.collisions[tx + diff*lmap18.wid] & 225 == 1;
-                        } else {
-                            flag17 = true;
-                        }
+                        flag17 = !(tx >= 0 && tx < lmap18.wid && diff >= 0 && diff < lmap18.hei)
+                            || lmap18.collisions[tx + diff*lmap18.wid] & 225 == 1;
                         valid = flag17;
                     } else {
                         flag17 = false;
@@ -1184,12 +1135,8 @@ class Tumulus extends BiomeDisp {
                     currentHeight++;
                     var ty: Int = cy + currentHeight * dy;
                     var lmap19: LevelMap = this.lmap;
-                    var flag18: Bool;
-                    if (cx >= 0 && cx < lmap19.wid && ty >= 0 && ty < lmap19.hei) {
-                        flag18 = lmap19.collisions[cx + ty*lmap19.wid] & 225 == 1;
-                    } else {
-                        flag18 = true;
-                    }
+                    var flag18: Bool = !(cx >= 0 && cx < lmap19.wid && ty >= 0 && ty < lmap19.hei)
+                        || lmap19.collisions[cx + ty*lmap19.wid] & 225 == 1;
                     var flag19:Bool;
                     if (flag18) {
                         var lmap20: LevelMap = this.lmap;
@@ -1212,13 +1159,9 @@ class Tumulus extends BiomeDisp {
                     }
                     if (flag19) {
                         var lmap21: LevelMap = this.lmap;
-                        var flag20: Bool;
                         var rpPos = cx - dx;
-                        if (rpPos >= 0 && rpPos < lmap21.wid && ty >= 0 && ty < lmap21.hei) {
-                            flag20 = lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
-                        } else {
-                            flag20 = true;
-                        }
+                        var flag20: Bool = !(rpPos >= 0 && rpPos < lmap21.wid && ty >= 0 && ty < lmap21.hei)
+                            || lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
                         var flag21: Bool;
                         if (!flag20) {
                             var lmap7: LevelMap = this.lmap;
@@ -1393,16 +1336,13 @@ class Tumulus extends BiomeDisp {
             var cy: Int = 0;
             var prevRoomHei: Int = room.hei - 1;
             for (i in 0...prevRoomHei) {
-                var ry: Int;
-                ry = room.hei - 1 - i;
+                var ry: Int = room.hei - 1 - i;
                 ry += room.y;
                 cy = ry;
                 var lmap: LevelMap;
                 lmap = this.lmap;
-                var n2: Int;
-                n2 = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
-                var n3: Int;
-                n3 = cx + n2;
+                var n2: Int = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
+                var n3: Int = cx + n2;
                 var decoGrid: Int = (cx + n2 >= 0 && cx + n2 < lmap.wid && ry >= 0 && ry < lmap.hei ? lmap.decoGrid[n3 + ry * lmap.wid] : 0);
                 if (decoGrid & 4194304 != 0) {
                     break;
@@ -1460,8 +1400,7 @@ class Tumulus extends BiomeDisp {
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
-                var cbColor: h3d.Vector;
-                cbColor = cb.color;
+                var cbColor: h3d.Vector = cb.color;
                 var cloudColor: h3d.Vector;
                 cloudColor = this.cloudColor;
                 cbColor.x = cloudColor.x;

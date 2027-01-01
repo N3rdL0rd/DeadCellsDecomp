@@ -191,8 +191,7 @@ class BibleBullet extends en.Bullet {
         var flag: Bool;
         if (!this.destroyed && e.canBeHitBy(this)) {
             if (this.parent != null && Std.is(this.parent, en.Hero)) {
-                var parent2: Entity;
-                parent2 = this.parent;
+                var parent2: Entity = this.parent;
                 flag = parent2.life > 0 && !parent2.destroyed;
             } else {
                 flag = true;
@@ -201,23 +200,20 @@ class BibleBullet extends en.Bullet {
             flag = false;
         }
         var parent3: Entity;
-        var flag2: Bool;
         var n: Null<Int>;
         var parent: Entity;
-        var hasColl: Bool;
         if (!flag) {
             return false;
         }
         parent3 = this.parent;
-        flag2 = false;
+        var flag2: Bool = false;
         n = null;
         parent = parent3;
+        var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             var levelMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
-            var eCx: Int;
-            eCx = e.cx;
-            var eCy: Int;
-            eCy = e.cy;
+            var eCx: Int = e.cx;
+            var eCy: Int = e.cy;
             hasColl = levelMap.hasColl(eCx, eCy);
         } else {
             hasColl = false;
@@ -253,16 +249,13 @@ class BibleBullet extends en.Bullet {
             var flag4: Bool;
             if (!flag3) {
                 var levelMap4: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                var n10: Int;
-                n10 = cast(n, Int);
-                var cellIdx: Int;
-                cellIdx = parentCx + parentCenterCy * levelMap4.wid;
+                var n10: Int = cast(n, Int);
+                var cellIdx: Int = parentCx + parentCenterCy * levelMap4.wid;
                 if (cellIdx >= levelMap4.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[cellIdx];
-                    if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                    flag4 = fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0;
                 }
             } else {
                 flag4 = true;
@@ -285,16 +278,13 @@ class BibleBullet extends en.Bullet {
                 var flag7: Bool;
                 if (!flag6) {
                     var levelMap7: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                    var n12: Int;
-                    n12 = cast(n, Int);
-                    var cellIdx: Int;
-                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    var n12: Int = cast(n, Int);
+                    var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
                     if (cellIdx >= levelMap7.fastSpots.length) {
                         flag7 = false;
                     } else {
-                        var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[cellIdx];
-                        if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
+                        var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                        flag7 = fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0;
                     }
                 } else {
                     flag7 = true;
@@ -318,12 +308,10 @@ class BibleBullet extends en.Bullet {
                 n9 = eCx;
             }
             if (n8 < n6) {
-                var n18: Int;
-                n18 = n6;
+                var n18: Int = n6;
                 n6 = n8;
                 n8 = n18;
-                var n19: Int;
-                n19 = n7;
+                var n19: Int = n7;
                 n7 = n9;
                 n9 = n19;
             }
@@ -352,17 +340,14 @@ class BibleBullet extends en.Bullet {
                     var flag10: Bool;
                     if (!flag9) {
                         var levelMap10: LevelMap = (parent._level == null ? null : parent._level.map);
-                        var n26: Int;
-                        n26 = cast(n, Int);
+                        var n26: Int = cast(n, Int);
                         var wid4: Int;
-                        var cellIdx: Int;
-                        cellIdx = n24 + i * levelMap10.wid;
+                        var cellIdx: Int = n24 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag10 = false;
                         } else {
-                            var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                            if (fastSpot3 != null && (n26 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n26 != 0) { flag10 = true; } else { flag10 = false; }
+                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                            flag10 = fastSpot3 != null && (n26 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n26 != 0;
                         }
                     } else {
                         flag10 = true;
@@ -371,8 +356,7 @@ class BibleBullet extends en.Bullet {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n23 - absDiff3;
+                    var diff: Int = n23 - absDiff3;
                     n23 = diff;
                     if (diff < 0) {
                         n24 += n25;
@@ -397,17 +381,14 @@ class BibleBullet extends en.Bullet {
                     var flag12: Bool;
                     if (!flag11) {
                         var levelMap13: LevelMap = (parent._level == null ? null : parent._level.map);
-                        var n29: Int;
-                        n29 = cast(n, Int);
+                        var n29: Int = cast(n, Int);
                         var wid7: Int;
-                        var cellIdx: Int;
-                        cellIdx = i2 + n24 * levelMap13.wid;
+                        var cellIdx: Int = i2 + n24 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag12 = false;
                         } else {
-                            var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                            if (fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0) { flag12 = true; } else { flag12 = false; }
+                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                            flag12 = fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0;
                         }
                     } else {
                         flag12 = true;
@@ -416,8 +397,7 @@ class BibleBullet extends en.Bullet {
                         result = false;
                         break;
                     }
-                    var diff: Int;
-                    diff = n23 - absDiff3;
+                    var diff: Int = n23 - absDiff3;
                     n23 = diff;
                     if (diff < 0) {
                         n24 += n25;
@@ -470,8 +450,7 @@ class BibleBullet extends en.Bullet {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n45 - absDiff2;
+                var diff: Int = n45 - absDiff2;
                 n45 = diff;
                 if (diff < 0) {
                     n46 += n47;
@@ -484,8 +463,7 @@ class BibleBullet extends en.Bullet {
                     result2 = false;
                     break;
                 }
-                var diff: Int;
-                diff = n45 - absDiff2;
+                var diff: Int = n45 - absDiff2;
                 n45 = diff;
                 if (diff < 0) {
                     n46 += n47;

@@ -54,15 +54,11 @@ class PrisonBatCine extends Entity {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        var flag: Bool;
-        if (Std.is(e, en.Mob) && e.canBeHitBy(this) && e.isOpponent(this._level.game.hero) && e._targetable) {
-            var cd2: tool.Cooldown = this.cd;
-            var flag2: Bool = cd2.hasSetF("hitBatDlcp" + e.__uid, 0.2 * this.cd.baseFps, false);
-            flag = !flag2;
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (Std.is(e, en.Mob)
+            && e.canBeHitBy(this)
+            && e.isOpponent(this._level.game.hero)
+            && e._targetable
+            && !this.cd.hasSetF("hitBatDlcp" + e.__uid, 0.2 * this.cd.baseFps, false)) {
             var gameHero: en.Hero = this._level.game.hero;
             e.bump((e == null ? gameHero.dir : ((e.cx + e.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * 0.11, 0.0, null);
             e.setAffectS(8, 1.5);

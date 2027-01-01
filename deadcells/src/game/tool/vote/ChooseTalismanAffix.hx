@@ -26,8 +26,7 @@ class ChooseTalismanAffix extends tool.TwitchVote {
                     if (n >= affixAll.length) {
                         break;
                     }
-                    var affixAll2: Data.Affix;
-                    affixAll2 = affixAll[n];
+                    var affixAll2: Data.Affix = affixAll[n];
                     n++;
                     if (affixAll2.pickForTwitch && talisman.canReceiveAffix(affixAll2.id.toString())) {
                         affixes.push(affixAll2);

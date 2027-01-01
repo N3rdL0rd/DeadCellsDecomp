@@ -6,8 +6,7 @@ class CdbTypeConverter {
         var colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = ([] : Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>);
         if (mobInfo.colorSwaps != null) {
             for (i in 0...mobInfo.colorSwaps.length) {
-                var colorSwapData: { var source: Int; var target: Int; var tolerance: Float; };
-                colorSwapData = (cast mobInfo.colorSwaps : Array<{ var source: Int; var target: Int; var tolerance: Float; }>)[i];
+                var colorSwapData: { var source: Int; var target: Int; var tolerance: Float; } = (cast mobInfo.colorSwaps : Array<{ var source: Int; var target: Int; var tolerance: Float; }>)[i];
                 colorsData.push({ source: colorSwapData.source, target: colorSwapData.target, tolerance: colorSwapData.tolerance });
             }
         }

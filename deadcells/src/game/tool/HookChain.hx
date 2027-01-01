@@ -134,15 +134,12 @@ class HookChain extends Process {
 
     public function colorize(c: Int): Void {
         for (e in this.parts) {
-            var eColor: h3d.Vector;
-            eColor = e.color;
-            var value: Null<Float>;
-            value = 1.0;
+            var eColor: h3d.Vector = e.color;
+            var value: Null<Float> = 1.0;
             if (value == null) {
                 value = 1.0;
             }
-            var color: Int;
-            color = Std.int(cast(value, Float) * 255.0) << 24 | c;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | c;
             eColor.x = (color >> 16 & 255) / 255.0;
             eColor.y = (color >> 8 & 255) / 255.0;
             eColor.z = (color & 255) / 255.0;
@@ -235,40 +232,29 @@ class HookChain extends Process {
             var grappling3: HSprite = this.grappling;
             grappling3.scaleX = this.dir;
             var cr: Null<Float> = this.tensionOverride != null ? this.tensionOverride : ({
-                var value: Float;
-                value = (this.maxChainLength * this.ratio - this.grapplingWid) / (this.maxChainLength - this.grapplingWid);
+                var value: Float = (this.maxChainLength * this.ratio - this.grapplingWid) / (this.maxChainLength - this.grapplingWid);
                 (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value) : Float);
             });
             var lastX: Float = 0.0;
             var lastY: Float = 0.0;
             var curve: Float = (1.0 - cast(cr, Float)) * this.maxChainLength * 0.3;
             for (i in 0...this.parts.length) {
-                var cur: HSprite;
-                cur = this.parts[i];
-                var r: Float;
-                r = i / (this.parts.length - 1);
+                var cur: HSprite = this.parts[i];
+                var r: Float = i / (this.parts.length - 1);
                 cur.x = this.dir * (this.maxChainLength * this.ratio - this.grapplingWid) * r;
-                var value2: Float;
-                value2 = Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-                var value3: Float;
-                value3 = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
+                var value2: Float = Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value3: Float = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.y = value2 + value3 * (1.0 - i / this.parts.length);
-                var curX: Float;
-                curX = cur.x;
-                var curY: Float;
-                curY = cur.y;
-                var dist: Float;
-                dist = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
+                var curX: Float = cur.x;
+                var curY: Float = cur.y;
+                var dist: Float = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
                 var iPoint: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
-                    var curFrameData: FrameData;
-                    curFrameData = cur.frameData;
+                    var curFrameData: FrameData = cur.frameData;
                     cur.rawTile.setPosition(curFrameData.x, curFrameData.y);
                     cur.rawTile.setSize(curFrameData.wid, curFrameData.hei);
-                    var realX2: Float;
-                    realX2 = curFrameData.realX;
-                    var realY2: Float;
-                    realY2 = curFrameData.realY;
+                    var realX2: Float = curFrameData.realX;
+                    var realY2: Float = curFrameData.realY;
                     var realWid: Float;
                     realWid = curFrameData.realWid;
                     var realHei: Float;
@@ -286,10 +272,8 @@ class HookChain extends Process {
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = cur.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = cur.rawTile.height;
+                    var rawTileWidth: Float = cur.rawTile.width;
+                    var rawTileHeight: Float = cur.rawTile.height;
                     iPoint = new h2d.col.IPoint();
                     var checkedPivot3 = cur.pivot;
                     if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
@@ -305,21 +289,17 @@ class HookChain extends Process {
                 }
                 cur.rawTile.dx = iPoint.x;
                 cur.rawTile.dy = iPoint.y;
-                var value5: Float;
-                value5 = dist / cur.rawTile.width;
+                var value5: Float = dist / cur.rawTile.width;
                 cur.scaleX = (value5 < 0.4 ? 0.4 : value5);
-                var rotation: Float;
-                rotation = Math.atan2(cur.y - lastY, cur.x - lastX);
+                var rotation: Float = Math.atan2(cur.y - lastY, cur.x - lastX);
                 cur.rotation = rotation;
                 lastX = cur.x;
                 lastY = cur.y;
             }
             var flag: Bool;
             if (this.enableOnionTrail && this.cd.has("extending")) {
-                var cd2: Pkg_libs_Cooldown;
-                cd2 = this.cd;
-                var value6: Float;
-                value6 = 0.02 * this.cd.baseFps;
+                var cd2: Pkg_libs_Cooldown = this.cd;
+                var value6: Float = 0.02 * this.cd.baseFps;
                 var flag2: Bool;
                 if (cd2.has("onionTrail")) {
                     flag2 = true;
@@ -332,8 +312,7 @@ class HookChain extends Process {
                 flag = false;
             }
             if (flag) {
-                var sp: HSprite;
-                sp = null;
+                var sp: HSprite = null;
                 for (o in this.onions) {
                     if (o.alpha <= 0.0) {
                         sp = o;
@@ -345,12 +324,9 @@ class HookChain extends Process {
                     this.owner._level.scroller.addChildAt(sp, Const.DP_ROOM_MAIN);
                     this.onions.push(sp);
                 }
-                var grapplingLib: SpriteLib;
-                grapplingLib = this.grappling.lib;
-                var grapplingGroupName: String;
-                grapplingGroupName = this.grappling.groupName;
-                var grapplingFrame: Int;
-                grapplingFrame = this.grappling.frame;
+                var grapplingLib: SpriteLib = this.grappling.lib;
+                var grapplingGroupName: String = this.grappling.groupName;
+                var grapplingFrame: Int = this.grappling.frame;
                                 sp.set(grapplingLib, grapplingGroupName, grapplingFrame);
                 sp.x = this.grappling.x + this.wrapper.x;
                 sp.y = this.grappling.y + this.wrapper.y;
@@ -523,11 +499,9 @@ class HookChain extends Process {
                 if (!(this.hookRadius + e.radius >= dist)) {
                     var value11 = (e.cx + e.xr) * 24.0 - (this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio);
                     var dx = (e.cx + e.xr) * 24.0 - lastGrapX;
-                    if ((value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0) {
-                        flag9 = true;
-                    } else {
-                        flag9 = false;
-                    }
+                    flag9 = (value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0))
+                        && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei
+                        && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
                 } else {
                     flag9 = true;
                 }

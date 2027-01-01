@@ -47,8 +47,7 @@ class Cavern extends BiomeDisp {
         var rubyRocks: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
-            var k2: String;
-            k2 = k.next();
+            var k2: String = k.next();
             var frames = (groups.get(k2) : LibGroup).frames;
             if (k2.indexOf("foliageGround", null) == 0) {
                 for (i in 0...frames.length) {
@@ -118,12 +117,9 @@ class Cavern extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "giantDecoBot":
                     super.addTile(this.groupBackWallProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
@@ -155,11 +151,8 @@ class Cavern extends BiomeDisp {
                 if (value) {
                     var lmap6: LevelMap = this.lmap;
                     var rightCx = cx + 1;
-                    if (rightCx >= 0 && rightCx < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                        flag = lmap6.collisions[rightCx + cy * lmap6.wid] & 225 == 1;
-                    } else {
-                        flag = true;
-                    }
+                    flag = !(rightCx >= 0 && rightCx < lmap6.wid && cy >= 0 && cy < lmap6.hei)
+                        || lmap6.collisions[rightCx + cy * lmap6.wid] & 225 == 1;
                 } else {
                     flag = false;
                 }
@@ -176,11 +169,8 @@ class Cavern extends BiomeDisp {
                 if (flag2) {
                     var lmap8: LevelMap = this.lmap;
                     var belowCy = cy + 1;
-                    if (cx >= 0 && cx < lmap8.wid && belowCy >= 0 && belowCy < lmap8.hei) {
-                        flag4 = lmap8.collisions[cx + belowCy * lmap8.wid] & 225 == 1;
-                    } else {
-                        flag4 = true;
-                    }
+                    flag4 = !(cx >= 0 && cx < lmap8.wid && belowCy >= 0 && belowCy < lmap8.hei)
+                        || lmap8.collisions[cx + belowCy * lmap8.wid] & 225 == 1;
                 } else {
                     flag4 = false;
                 }
@@ -198,11 +188,8 @@ class Cavern extends BiomeDisp {
                     var lmap10: LevelMap = this.lmap;
                     var rightCx = cx + 1;
                     var belowCy = cy + 1;
-                    if (rightCx >= 0 && rightCx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei) {
-                        flag7 = lmap10.collisions[rightCx + belowCy * lmap10.wid] & 225 == 1;
-                    } else {
-                        flag7 = true;
-                    }
+                    flag7 = !(rightCx >= 0 && rightCx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei)
+                        || lmap10.collisions[rightCx + belowCy * lmap10.wid] & 225 == 1;
                 } else {
                     flag7 = false;
                 }
@@ -376,21 +363,14 @@ class Cavern extends BiomeDisp {
             frameDeck.push(i);
         }
         for (i in 0...nalcoves) {
-            var frame: Null<Int>;
-            frame = frameDeck.pop();
+            var frame: Null<Int> = frameDeck.pop();
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var xminPx: Float;
-            xminPx = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var value2: Float;
-            value2 = xminPx + (margin + tile.width) * (i + 1);
-            var tileWidth2: Int;
-            tileWidth2 = tile.width;
-            var px: Int;
-            px = Std.int(value2 - (tile.width >> 1));
-            var t: h2d.Tile;
-            t = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, 262144, null, null, null, null);
+            var xminPx: Float = z.xmin * 24;
+            var tileWidth: Int = tile.width;
+            var value2: Float = xminPx + (margin + tile.width) * (i + 1);
+            var tileWidth2: Int = tile.width;
+            var px: Int = Std.int(value2 - (tile.width >> 1));
+            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, 262144, null, null, null, null);
             if (frame == 1 && t != null) {
                 super.addLantern(px - 16, floorY - 94, true);
             }
@@ -401,8 +381,7 @@ class Cavern extends BiomeDisp {
                     super.addTorch(lightX, lightY, null);
                 }
                 if (nalcoves == 1) {
-                    var n: Int;
-                    n = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                    var n: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
                     var rng: Rand;
                     rng = this.rng;
                     var seed: Float;
@@ -421,14 +400,11 @@ class Cavern extends BiomeDisp {
         var diff2: Int = z.ymax - z.ymin;
         for (i2 in 0...diff2) {
             for (i3 in 0...diff) {
-                var idx: Int;
-                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var idx: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
-                var n5: Int;
-                n5 = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int;
-                varrmw = decoGrid[idx];
+                var n5: Int = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int = decoGrid[idx];
                 decoGrid[idx] = varrmw | n5;
             }
         }
@@ -548,10 +524,8 @@ class Cavern extends BiomeDisp {
     public function checkMinLightDist(px: Float, py: Float, d: Float): Bool {
         var dd: Float = d * d;
         for (p in this.lightPoints) {
-            var pCx: Float;
-            pCx = p.cx;
-            var pCy: Float;
-            pCy = p.cy;
+            var pCx: Float = p.cx;
+            var pCy: Float = p.cy;
             if ((pCx - px) * (pCx - px) + (pCy - py) * (pCy - py) < dd) {
                 return false;
             }

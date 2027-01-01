@@ -53,7 +53,6 @@ class CannonBullet extends en.Bullet {
     }
 
     public function explode(bomb: Entity, a: tool.atk.AttackData): Void {
-        var pickFlag: Bool;
         var pickLimit: Null<Int>;
         this._level.fx.deflagration((bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 24.0 * cast(this.weaponProps.distance, Float), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
@@ -66,8 +65,7 @@ class CannonBullet extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e2: Entity;
-            e2 = e.next();
+            var e2: Entity = e.next();
             var distCase: Float;
             if (e2 == null) {
                 distCase = 99999.0;
@@ -76,81 +74,53 @@ class CannonBullet extends en.Bullet {
                 if (e2 == null) {
                     distSq = 99999.0;
                 } else {
-                    var bombCx2: Float;
-                    bombCx2 = bomb.cx;
-                    var value2: Float;
-                    value2 = bombCx2 + bomb.xr;
-                    var e1Cx2: Float;
-                    e1Cx2 = e2.cx;
-                    var value3: Float;
-                    value3 = value2 - (e1Cx2 + e2.xr);
-                    var bombCy2: Float;
-                    bombCy2 = bomb.cy;
-                    var value4: Float;
-                    value4 = bombCy2 + bomb.yr;
-                    var value5: Float;
-                    value5 = value4 - 0.020833333333333332 * bomb.hei;
-                    var e1Cy2: Float;
-                    e1Cy2 = e2.cy;
-                    var value6: Float;
-                    value6 = e1Cy2 + e2.yr;
-                    var value7: Float;
-                    value7 = value6 - 0.020833333333333332 * e2.hei;
+                    var bombCx2: Float = bomb.cx;
+                    var value2: Float = bombCx2 + bomb.xr;
+                    var e1Cx2: Float = e2.cx;
+                    var value3: Float = value2 - (e1Cx2 + e2.xr);
+                    var bombCy2: Float = bomb.cy;
+                    var value4: Float = bombCy2 + bomb.yr;
+                    var value5: Float = value4 - 0.020833333333333332 * bomb.hei;
+                    var e1Cy2: Float = e2.cy;
+                    var value6: Float = e1Cy2 + e2.yr;
+                    var value7: Float = value6 - 0.020833333333333332 * e2.hei;
                     distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
                 }
                 distCase = Math.sqrt(distSq);
             }
-            var canBeHitByThis: Bool;
-            canBeHitByThis = e2.canBeHitBy(bomb.parent);
+            var canBeHitByThis: Bool = e2.canBeHitBy(bomb.parent);
             var flag: Bool;
             if (e2.life > 0 && !e2.destroyed && canBeHitByThis && cast(this.weaponProps.distance, Float) >= distCase) {
-                pickFlag = false;
+                var pickFlag: Bool = false;
                 pickLimit = null;
                 var hasColl: Bool;
                 if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (bomb._level == null ? null : bomb._level.map);
-                    var e1Cx3: Int;
-                    e1Cx3 = e2.cx;
-                    var e1Cy3: Int;
-                    e1Cy3 = e2.cy;
+                    var e1Cx3: Int = e2.cx;
+                    var e1Cy3: Int = e2.cy;
                     hasColl = levelMap.hasColl(e1Cx3, e1Cy3);
                 } else {
                     hasColl = false;
                 }
                 if (hasColl) {
-                    var leftECx: Int;
-                    leftECx = e2.cx - 1;
+                    var leftECx: Int = e2.cx - 1;
                     flag = bomb.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || bomb.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var bombCx4: Float;
-                    bombCx4 = bomb.cx;
-                    var n2: Int;
-                    n2 = Std.int((bombCx4 + bomb.xr) * 24.0 / 24.0);
-                    var bombCy4: Float;
-                    bombCy4 = bomb.cy;
-                    var value8: Float;
-                    value8 = (bombCy4 + bomb.yr) * 24.0;
-                    var y: Int;
-                    y = Std.int((value8 - bomb.hei * 0.5) / 24.0);
-                    var e1Cx6: Float;
-                    e1Cx6 = e2.cx;
-                    var n4: Int;
-                    n4 = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
-                    var e1Cy6: Float;
-                    e1Cy6 = e2.cy;
-                    var value9: Float;
-                    value9 = (e1Cy6 + e2.yr) * 24.0;
-                    var y2: Int;
-                    y2 = Std.int((value9 - e2.hei * 0.5) / 24.0);
+                    var bombCx4: Float = bomb.cx;
+                    var n2: Int = Std.int((bombCx4 + bomb.xr) * 24.0 / 24.0);
+                    var bombCy4: Float = bomb.cy;
+                    var value8: Float = (bombCy4 + bomb.yr) * 24.0;
+                    var y: Int = Std.int((value8 - bomb.hei * 0.5) / 24.0);
+                    var e1Cx6: Float = e2.cx;
+                    var n4: Int = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
+                    var e1Cy6: Float = e2.cy;
+                    var value9: Float = (e1Cy6 + e2.yr) * 24.0;
+                    var y2: Int = Std.int((value9 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var n6: Int;
-                        n6 = n2;
-                        var n7: Int;
-                        n7 = y;
-                        var n8: Int;
-                        n8 = n4;
-                        var n9: Int;
-                        n9 = y2;
+                        var n6: Int = n2;
+                        var n7: Int = y;
+                        var n8: Int = n4;
+                        var n9: Int = y2;
                         var levelMap2: LevelMap = (bomb._level == null ? null : bomb._level.map);
                         var levelMap3: LevelMap;
                         var flag2: Bool;
@@ -184,18 +154,16 @@ class CannonBullet extends en.Bullet {
                         var flag3: Bool;
                         if (!flag2) {
                             var levelMap4: LevelMap = (bomb._level == null ? null : bomb._level.map);
-                            var pickLimit2: Int;
-                            pickLimit2 = cast(pickLimit, Int);
+                            var pickLimit2: Int = cast(pickLimit, Int);
                             var wid6: Int;
-                            var cellIdx: Int;
-                            cellIdx = n2 + y * levelMap4.wid;
+                            var cellIdx: Int = n2 + y * levelMap4.wid;
                             if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag3 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
-                                var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[cellIdx];
-                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag3 = true; } else { flag3 = false; }
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
+                                flag3 = fastSpot != null
+                                    && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0;
                             }
                         } else {
                             flag3 = true;
@@ -235,18 +203,16 @@ class CannonBullet extends en.Bullet {
                             var flag6: Bool;
                             if (!flag5) {
                                 var levelMap7: LevelMap = (bomb._level == null ? null : bomb._level.map);
-                                var pickLimit3: Int;
-                                pickLimit3 = cast(pickLimit, Int);
+                                var pickLimit3: Int = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var cellIdx: Int;
-                                cellIdx = n4 + y2 * levelMap7.wid;
+                                var cellIdx: Int = n4 + y2 * levelMap7.wid;
                                 if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag6 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
-                                    var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
-                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag6 = true; } else { flag6 = false; }
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
+                                    flag6 = fastSpot2 != null
+                                        && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0;
                                 }
                             } else {
                                 flag6 = true;
@@ -258,16 +224,11 @@ class CannonBullet extends en.Bullet {
                         if (flag4) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag7: Bool;
-                            flag7 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag7: Bool = absDy > absDiff;
                             if (flag7) {
                                 n6 = y;
                                 n7 = n2;
@@ -275,30 +236,22 @@ class CannonBullet extends en.Bullet {
                                 n9 = n4;
                             }
                             if (n8 < n6) {
-                                var n16: Int;
-                                n16 = n6;
+                                var n16: Int = n6;
                                 n6 = n8;
                                 n8 = n16;
-                                var n17: Int;
-                                n17 = n7;
+                                var n17: Int = n7;
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var diff2: Int;
-                            diff2 = n8 - n6;
-                            var diff3: Int;
-                            diff3 = n9 - n7;
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n22: Int;
-                            n22 = Math.floor(diff2 / 2.0);
-                            var n23: Int;
-                            n23 = n7;
-                            var n24: Int;
-                            n24 = (n7 < n9 ? 1 : -1);
-                            var flag8: Bool;
-                            flag8 = true;
+                            var n22: Int = Math.floor(diff2 / 2.0);
+                            var n23: Int = n7;
+                            var n24: Int = (n7 < n9 ? 1 : -1);
+                            var flag8: Bool = true;
                             if (flag7) {
                                 var n25: Int;
                                 for (i in n6...(n8 + 1)) {
@@ -335,18 +288,16 @@ class CannonBullet extends en.Bullet {
                                     var flag10: Bool;
                                     if (!flag9) {
                                         var levelMap10: LevelMap = (bomb._level == null ? null : bomb._level.map);
-                                        var pickLimit4: Int;
-                                        pickLimit4 = cast(pickLimit, Int);
+                                        var pickLimit4: Int = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = n23 + i * levelMap10.wid;
+                                        var cellIdx: Int = n23 + i * levelMap10.wid;
                                         if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag10 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
-                                            var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
-                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag10 = true; } else { flag10 = false; }
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
+                                            flag10 = fastSpot3 != null
+                                                && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0;
                                         }
                                     } else {
                                         flag10 = true;
@@ -355,8 +306,7 @@ class CannonBullet extends en.Bullet {
                                         flag8 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -399,18 +349,16 @@ class CannonBullet extends en.Bullet {
                                     var flag12: Bool;
                                     if (!flag11) {
                                         var levelMap13: LevelMap = (bomb._level == null ? null : bomb._level.map);
-                                        var pickLimit5: Int;
-                                        pickLimit5 = cast(pickLimit, Int);
+                                        var pickLimit5: Int = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var cellIdx: Int;
-                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        var cellIdx: Int = i2 + n23 * levelMap13.wid;
                                         if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
-                                            var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
-                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag12 = true; } else { flag12 = false; }
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
+                                            flag12 = fastSpot4 != null
+                                                && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0;
                                         }
                                     } else {
                                         flag12 = true;
@@ -419,8 +367,7 @@ class CannonBullet extends en.Bullet {
                                         flag8 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n22 - absDiff3;
+                                    var diff: Int = n22 - absDiff3;
                                     n22 = diff;
                                     if (diff < 0) {
                                         n23 += n24;
@@ -431,28 +378,19 @@ class CannonBullet extends en.Bullet {
                             flag = flag8;
                         }
                     } else {
-                        var n31: Int;
-                        n31 = n2;
-                        var n32: Int;
-                        n32 = y;
-                        var n33: Int;
-                        n33 = n4;
-                        var n34: Int;
-                        n34 = y2;
+                        var n31: Int = n2;
+                        var n32: Int = y;
+                        var n33: Int = n4;
+                        var n34: Int = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? bomb.isPositionEmptyWithoutOneWay : bomb.isPositionEmpty);
                         if (!(isPositionEmptyWithoutOneWay(n2, y) && isPositionEmptyWithoutOneWay(n4, y2))) {
                             flag = false;
                         } else {
-                            var dy: Int;
-                            dy = y2 - y;
-                            var diff: Int;
-                            diff = n4 - n2;
-                            var absDy: Int;
-                            absDy = (dy < 0 ? -dy : dy);
-                            var absDiff: Int;
-                            absDiff = (diff < 0 ? -diff : diff);
-                            var flag13: Bool;
-                            flag13 = absDy > absDiff;
+                            var dy: Int = y2 - y;
+                            var diff: Int = n4 - n2;
+                            var absDy: Int = (dy < 0 ? -dy : dy);
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var flag13: Bool = absDy > absDiff;
                             if (flag13) {
                                 n31 = y;
                                 n32 = n2;
@@ -460,30 +398,22 @@ class CannonBullet extends en.Bullet {
                                 n34 = n4;
                             }
                             if (n33 < n31) {
-                                var n39: Int;
-                                n39 = n31;
+                                var n39: Int = n31;
                                 n31 = n33;
                                 n33 = n39;
-                                var n40: Int;
-                                n40 = n32;
+                                var n40: Int = n32;
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var diff2: Int;
-                            diff2 = n33 - n31;
-                            var diff3: Int;
-                            diff3 = n34 - n32;
+                            var diff2: Int = n33 - n31;
+                            var diff3: Int = n34 - n32;
                             var absDiff3: Int;
                             var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
                             absDiff3 = Math.floor(absDiff2);
-                            var n45: Int;
-                            n45 = Math.floor(diff2 / 2.0);
-                            var n46: Int;
-                            n46 = n32;
-                            var n47: Int;
-                            n47 = (n32 < n34 ? 1 : -1);
-                            var flag14: Bool;
-                            flag14 = true;
+                            var n45: Int = Math.floor(diff2 / 2.0);
+                            var n46: Int = n32;
+                            var n47: Int = (n32 < n34 ? 1 : -1);
+                            var flag14: Bool = true;
                             if (flag13) {
                                 var n48: Int;
                                 for (i3 in n31...(n33 + 1)) {
@@ -491,8 +421,7 @@ class CannonBullet extends en.Bullet {
                                         flag14 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -506,8 +435,7 @@ class CannonBullet extends en.Bullet {
                                         flag14 = false;
                                         break;
                                     }
-                                    var diff: Int;
-                                    diff = n45 - absDiff3;
+                                    var diff: Int = n45 - absDiff3;
                                     n45 = diff;
                                     if (diff < 0) {
                                         n46 += n47;
@@ -540,23 +468,7 @@ class CannonBullet extends en.Bullet {
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-            if (genBit != null) {
-                flag15 = infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0;
-            } else {
-                if (lootBit != null) {
-                    flag15 = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0;
-                } else {
-                    if (n52 != null) {
-                        flag15 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n52, Int) != 0;
-                    } else {
-                        if (metaBit != null) {
-                            flag15 = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0;
-                        } else {
-                            flag15 = (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
-                        }
-                    }
-                }
-            }
+            flag15 = genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : n52 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n52, Int) != 0 : metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
         } else {
             flag15 = false;
         }
@@ -570,22 +482,14 @@ class CannonBullet extends en.Bullet {
                     if (entity == null) {
                         distSq = 99999.0;
                     } else {
-                        var cellX: Float;
-                        cellX = this.cx + this.xr;
-                        var entityCx: Float;
-                        entityCx = entity.cx;
-                        var value13: Float;
-                        value13 = cellX - (entityCx + entity.xr);
-                        var cellY: Float;
-                        cellY = this.cy + this.yr;
-                        var value15: Float;
-                        value15 = cellY - 0.020833333333333332 * this.hei;
-                        var entityCy: Float;
-                        entityCy = entity.cy;
-                        var value16: Float;
-                        value16 = entityCy + entity.yr;
-                        var value17: Float;
-                        value17 = value16 - 0.020833333333333332 * entity.hei;
+                        var cellX: Float = this.cx + this.xr;
+                        var entityCx: Float = entity.cx;
+                        var value13: Float = cellX - (entityCx + entity.xr);
+                        var cellY: Float = this.cy + this.yr;
+                        var value15: Float = cellY - 0.020833333333333332 * this.hei;
+                        var entityCy: Float = entity.cy;
+                        var value16: Float = entityCy + entity.yr;
+                        var value17: Float = value16 - 0.020833333333333332 * entity.hei;
                         distSq = value13 * value13 + (value15 - value17) * (value15 - value17);
                     }
                     dist = Math.sqrt(distSq);

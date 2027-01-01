@@ -294,8 +294,7 @@ class DebugPopUp extends Window {
             var isDownDir3: Bool = controller4.isDownDir(12);
             var flag: Bool;
             if (!isDownDir3) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
+                var controller5: tool.Controller.ControllerAccess = this.controller;
                 var isDownDir4: Bool = controller5.isDownDir(10);
                 flag = !isDownDir4;
             } else {
@@ -358,13 +357,7 @@ class DebugPopUp extends Window {
                 this.focus.onActivate();
             }
         }
-        var isPressed8: Bool;
-        if (this.cancelable) {
-            var controller15: tool.Controller.ControllerAccess = this.controller;
-            isPressed8 = controller15.isPressed(16);
-        } else {
-            isPressed8 = false;
-        }
+        var isPressed8: Bool = this.cancelable && this.controller.isPressed(16);
         if (isPressed8) {
             this.close();
             this.onCancel();

@@ -89,8 +89,7 @@ class Main extends Process {
     public function checkSaveCompat(): Void {
         if (tool.File.exists("user.dat")) {
             if (!tool.File.exists("user_0.dat")) {
-                var bytes: haxe.io.Bytes;
-                bytes = tool.File.getBytes("user.dat");
+                var bytes: haxe.io.Bytes = tool.File.getBytes("user.dat");
                 tool.File.saveBytes("user_0.dat", bytes);
             }
             tool.File.delete("user.dat");
@@ -235,8 +234,7 @@ class Main extends Process {
                 case NewBossRushGame(_, _, _, _):
                 case Debug(_, _, _):
                     if (this.options.debug != null && this.options.debug.level != null) {
-                        var lvl: Data.Level;
-                        lvl = Data.level.resolve(this.options.debug.level, true);
+                        var lvl: Data.Level = Data.level.resolve(this.options.debug.level, true);
                         var dispData2: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id.toString(), bossRuneActivated: (null:Null<Int>) });
                         dispData = dispData2;
                     } else {

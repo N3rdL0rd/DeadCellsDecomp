@@ -45,10 +45,8 @@ class Bridge extends BiomeDisp {
         for (room in levelMap.rooms) {
             for (marker in (cast room.markers : Array<Marker>)) {
                 if (marker.kind == "ReflectWater") {
-                    var xMin: Int;
-                    xMin = room.x + marker.cx;
-                    var yMin: Int;
-                    yMin = room.y + marker.cy;
+                    var xMin: Int = room.x + marker.cx;
+                    var yMin: Int = room.y + marker.cy;
                     if (flag || xMin < bounds.xMin) {
                         bounds.xMin = xMin;
                     }
@@ -152,10 +150,8 @@ class Bridge extends BiomeDisp {
             var wid2: Float = e.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var levelFx2: Float;
-                    levelFx2 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e.hei;
+                    var levelFx2: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e.hei;
                     if (!(y2 + hei2 < levelFx2)) {
                         return true;
                     }
@@ -241,10 +237,8 @@ class Bridge extends BiomeDisp {
             var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
-                    var value6: Float;
-                    value6 = viewport.y - (viewport.hei >> 1) - padding;
-                    var hei2: Float;
-                    hei2 = e2.hei;
+                    var value6: Float = viewport.y - (viewport.hei >> 1) - padding;
+                    var hei2: Float = e2.hei;
                     if (!(y2 + hei2 < value6)) {
                         return true;
                     }
@@ -286,12 +280,9 @@ class Bridge extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
                     super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
@@ -460,8 +451,7 @@ class Bridge extends BiomeDisp {
                 }
             }
             var animManager2: AnimManager = caustic._animManager;
-            var speed2: Float;
-            speed2 = 0.8 + this.rng.rand() * 0.19999999999999996;
+            var speed2: Float = 0.8 + this.rng.rand() * 0.19999999999999996;
             if (!animManager2.destroyed && animManager2.stack.length > 0) {
                 animManager2.stack[animManager2.stack.length - 1].speed = speed2;
             }
@@ -509,8 +499,7 @@ class Bridge extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var cosVal: Float;
-            cosVal = Math.cos(this.ftime * b.r + b.s);
+            var cosVal: Float = Math.cos(this.ftime * b.r + b.s);
             b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
         var vp: Viewport = this.level.viewport;
@@ -520,12 +509,10 @@ class Bridge extends BiomeDisp {
             this.moonGlow.alpha = 1.0;
         } else {
             if (vp.realX + vp.wid * 0.5 >= max) {
-                var value2: Float;
-                value2 = 1.0 - (vp.realX + vp.wid * 0.5 - max) / 100.0;
+                var value2: Float = 1.0 - (vp.realX + vp.wid * 0.5 - max) / 100.0;
                 this.moonGlow.alpha = 0.1 + 0.9 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
             } else {
-                var value3: Float;
-                value3 = (vp.realX - vp.wid * 0.5 - this.level.map.viewportRect.xMin * 24) / 100.0;
+                var value3: Float = (vp.realX - vp.wid * 0.5 - this.level.map.viewportRect.xMin * 24) / 100.0;
                 this.moonGlow.alpha = 0.1 + 0.9 * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             }
         }

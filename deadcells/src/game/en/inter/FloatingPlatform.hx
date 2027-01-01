@@ -82,64 +82,56 @@ class FloatingPlatform extends en.Interactive {
         var chei: Int = this.chei;
         for (dy in 0...chei) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var idx: Int;
-            idx = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap.wid;
+            var idx: Int = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap.wid;
             var flag: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag = false;
             } else {
-                var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[idx];
+                var fastSpot: SpotFlags = levelMap.fastSpots[idx];
                 var spotK: Int = 15;
-                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
+                flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             if (!flag) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 levelMap2.addSpot(15, this.get_leftX() - 1, this.get_floorY() + dy);
             }
             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-            var idx2: Int;
-            idx2 = this.get_rightX() + (this.get_floorY() + dy) * levelMap3.wid;
+            var idx2: Int = this.get_rightX() + (this.get_floorY() + dy) * levelMap3.wid;
             var flag2: Bool;
             if (idx2 >= levelMap3.fastSpots.length) {
                 flag2 = false;
             } else {
-                var fastSpot2: SpotFlags;
-                fastSpot2 = levelMap3.fastSpots[idx2];
+                var fastSpot2: SpotFlags = levelMap3.fastSpots[idx2];
                 var spotK2: Int = 14;
-                if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
+                flag2 = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
             }
             if (!flag2) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 levelMap4.addSpot(14, this.get_rightX(), this.get_floorY() + dy);
             }
             var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-            var idx3: Int;
-            idx3 = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap5.wid;
+            var idx3: Int = this.get_leftX() - 1 + (this.get_floorY() + dy) * levelMap5.wid;
             var flag3: Bool;
             if (idx3 >= levelMap5.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot3: SpotFlags;
-                fastSpot3 = levelMap5.fastSpots[idx3];
+                var fastSpot3: SpotFlags = levelMap5.fastSpots[idx3];
                 var spotK3: Int = 20;
-                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
+                flag3 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
             }
             if (!flag3) {
                 var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
                 levelMap6.addSpot(20, this.get_leftX() - 1, this.get_floorY() + dy);
             }
             var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
-            var idx4: Int;
-            idx4 = this.get_rightX() + (this.get_floorY() + dy) * levelMap7.wid;
+            var idx4: Int = this.get_rightX() + (this.get_floorY() + dy) * levelMap7.wid;
             var flag4: Bool;
             if (idx4 >= levelMap7.fastSpots.length) {
                 flag4 = false;
             } else {
-                var fastSpot4: SpotFlags;
-                fastSpot4 = levelMap7.fastSpots[idx4];
+                var fastSpot4: SpotFlags = levelMap7.fastSpots[idx4];
                 var spotK4: Int = 19;
-                if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag4 = true; } else { flag4 = false; }
+                flag4 = fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0;
             }
             if (!flag4) {
                 var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
@@ -148,13 +140,10 @@ class FloatingPlatform extends en.Interactive {
             var cwid: Int;
             cwid = this.cwid;
             for (dx in 0...cwid) {
-                var cdat: Int;
-                cdat = this.targetCol;
+                var cdat: Int = this.targetCol;
                 var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
-                var n5: Int;
-                n5 = this.get_leftX() + dx;
-                var n6: Int;
-                n6 = this.get_floorY() + dy;
+                var n5: Int = this.get_leftX() + dx;
+                var n6: Int = this.get_floorY() + dy;
                 levelMap9.collisions[n5 + n6 * levelMap9.wid] = cdat;
                 if (dy == 0) {
                     var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
@@ -171,7 +160,7 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var fastSpot5: SpotFlags = levelMap12.fastSpots[idx];
             var spotK5: Int = 15;
-            if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag5 = true; } else { flag5 = false; }
+            flag5 = fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0;
         }
         if (!flag5) {
             var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
@@ -185,7 +174,7 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var fastSpot6: SpotFlags = levelMap14.fastSpots[idx2];
             var spotK6: Int = 14;
-            if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag6 = true; } else { flag6 = false; }
+            flag6 = fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0;
         }
         if (!flag6) {
             var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
@@ -199,7 +188,7 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var fastSpot7: SpotFlags = levelMap16.fastSpots[idx3];
             var spotK7: Int = 20;
-            if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { flag7 = true; } else { flag7 = false; }
+            flag7 = fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0;
         }
         if (!flag7) {
             var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
@@ -213,7 +202,7 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var fastSpot8: SpotFlags = levelMap18.fastSpots[idx4];
             var spotK8: Int = 19;
-            if (fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0) { flag8 = true; } else { flag8 = false; }
+            flag8 = fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0;
         }
         if (!flag8) {
             var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
@@ -225,16 +214,15 @@ class FloatingPlatform extends en.Interactive {
         var nextCwid: Int;
         var levelMap: LevelMap;
         var idx: Int;
-        var flag: Bool;
         var fastSpot: SpotFlags;
         var n3: Int;
-        var flag2: Bool;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var nextChei: Int = this.chei + 1;
         for (dy in -1...nextChei) {
             nextCwid = this.cwid + 1;
             for (dx in -1...nextCwid) {
+                var flag2: Bool;
                 if (value) {
                     if (this._level == null) {
                         levelMap = null;
@@ -242,12 +230,13 @@ class FloatingPlatform extends en.Interactive {
                         levelMap = this._level.map;
                     }
                     idx = this.get_leftX() + dx + (this.lastCy + dy) * levelMap.wid;
+                    var flag: Bool;
                     if (idx >= levelMap.fastSpots.length) {
                         flag = false;
                     } else {
                         fastSpot = levelMap.fastSpots[idx];
                         var spotK9: Int = 23;
-                        if (fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0) { flag = true; } else { flag = false; }
+                        flag = fastSpot != null && (spotK9 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK9 != 0;
                     }
                     flag2 = !flag;
                 } else {
@@ -350,33 +339,22 @@ class FloatingPlatform extends en.Interactive {
         this._level.map.platforms.push(this.floatingPf);
         var platformGridLength: Int = this._level.map.platformGrid.length;
         for (i in 0...platformGridLength) {
-            var levelMap: LevelMap;
-            levelMap = this._level.map;
+            var levelMap: LevelMap = this._level.map;
             levelMap.platformGrid[i] = null;
         }
         for (pf in this._level.map.platforms) {
-            var n: Int;
-            n = pf.left + pf.wid - 1 + 1;
+            var n: Int = pf.left + pf.wid - 1 + 1;
             for (cx in pf.left...n) {
-                var mapPlatformGrid: Array<Platform>;
-                mapPlatformGrid = cast this._level.map.platformGrid;
-                var levelMap: LevelMap;
-                levelMap = this._level.map;
-                var wid2: Int;
-                wid2 = levelMap.wid;
-                var cellIdx: Int;
-                cellIdx = cx + (pf.walkY : Int) * levelMap.wid;
+                var mapPlatformGrid: Array<Platform> = cast this._level.map.platformGrid;
+                var levelMap: LevelMap = this._level.map;
+                var wid2: Int = levelMap.wid;
+                var cellIdx: Int = cx + (pf.walkY : Int) * levelMap.wid;
                 mapPlatformGrid[cellIdx] = pf;
-                var mapPlatformGrid2: Array<Platform>;
-                mapPlatformGrid2 = cast this._level.map.platformGrid;
-                var belowWalkY: Int;
-                belowWalkY = pf.walkY + 1;
-                var levelMap2: LevelMap;
-                levelMap2 = this._level.map;
-                var wid3: Int;
-                wid3 = levelMap2.wid;
-                var cellIdx2: Int;
-                cellIdx2 = cx + belowWalkY * levelMap2.wid;
+                var mapPlatformGrid2: Array<Platform> = cast this._level.map.platformGrid;
+                var belowWalkY: Int = pf.walkY + 1;
+                var levelMap2: LevelMap = this._level.map;
+                var wid3: Int = levelMap2.wid;
+                var cellIdx2: Int = cx + belowWalkY * levelMap2.wid;
                 mapPlatformGrid2[cellIdx2] = pf;
             }
         }
@@ -394,8 +372,7 @@ class FloatingPlatform extends en.Interactive {
             }
             var flag: Bool;
             if (e.cx >= this.get_leftX() && e.cx < this.get_rightX()) {
-                var value: Float;
-                value = (e.cy + e.yr) * 24.0 - this.get_rFootY();
+                var value: Float = (e.cy + e.yr) * 24.0 - this.get_rFootY();
                 flag = (value < 0.0 ? -value : value) <= 2.0;
             } else {
                 flag = false;
@@ -435,13 +412,11 @@ class FloatingPlatform extends en.Interactive {
             var value5: Float = this.attractPoint.cy + 0.5;
             var realAccelStep: Float = this.accelStep * Math.sqrt((cellX - value4) * (cellX - value4) + (centerY - value5) * (centerY - value5));
             if (this.cy < this.attractPoint.cy) {
-                var value6: Float;
-                value6 = this.dy + realAccelStep;
+                var value6: Float = this.dy + realAccelStep;
                 this.dy = (value6 < -3.0 ? -3.0 : (value6 > 3.0 ? 3.0 : value6));
             } else {
                 if (this.cy > this.attractPoint.cy) {
-                    var diff: Float;
-                    diff = this.dy - realAccelStep;
+                    var diff: Float = this.dy - realAccelStep;
                     this.dy = (diff < -3.0 ? -3.0 : (diff > 3.0 ? 3.0 : diff));
                 }
             }
