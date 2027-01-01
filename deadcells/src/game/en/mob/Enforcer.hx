@@ -22,10 +22,7 @@ class Enforcer extends en.Mob {
         this.hei = 43.2;
         this.radius = 24.0;
         var maxLife: Int = this.maxLife;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.shieldHealth = maxLife * cast(this._infos.props.prct, Float);
+        this.shieldHealth = maxLife * cast(this.infos.props.prct, Float);
         super.setAffectS(96, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
     }
 
@@ -1151,10 +1148,7 @@ class Enforcer extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var maxSpeed: Null<Float>;
         if (!this.shielded) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            maxSpeed = this._infos.props.maxSpeed;
+            maxSpeed = this.infos.props.maxSpeed;
         } else {
             maxSpeed = cast 1;
         }
@@ -1273,10 +1267,7 @@ class Enforcer extends en.Mob {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                inRange = dist <= cast(this._infos.props.near, Float);
+                inRange = dist <= cast(this.infos.props.near, Float);
             } else {
                 inRange = false;
             }
@@ -1300,10 +1291,7 @@ class Enforcer extends en.Mob {
             var inRange: Bool;
             if (dir == dir3) {
                 var dx: Float = b.cx + b.xr - (this.cx + this.xr);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                inRange = (dx < 0.0 ? -dx : dx) <= cast(this._infos.props.near, Float);
+                inRange = (dx < 0.0 ? -dx : dx) <= cast(this.infos.props.near, Float);
             } else {
                 inRange = false;
             }
@@ -1329,10 +1317,7 @@ class Enforcer extends en.Mob {
             var inRange: Bool;
             if (dir == dir3) {
                 var dx: Float = b.cx + b.xr - (this.cx + this.xr);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                inRange = (dx < 0.0 ? -dx : dx) <= cast(this._infos.props.near, Float);
+                inRange = (dx < 0.0 ? -dx : dx) <= cast(this.infos.props.near, Float);
             } else {
                 inRange = false;
             }

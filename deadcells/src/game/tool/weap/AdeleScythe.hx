@@ -23,24 +23,9 @@ class AdeleScythe extends tool.Weapon {
     }
 
     public static function isExclude(mob: en.Mob): Bool {
-        var flag: Bool;
-        if (!mob.isTrashMob()) {
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-        } else {
-            flag = true;
-        }
+        var flag: Bool = mob.isTrashMob() || mob.infos.genTags.has(Data.Mob_genTags.WorldBoss);
         var cannotChangeDir: Bool;
-        if (!flag) {
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            cannotChangeDir = cast(mob._infos.props.cannotChangeDir, Bool);
-        } else {
-            cannotChangeDir = true;
-        }
+        cannotChangeDir = flag || cast(mob.infos.props.cannotChangeDir, Bool);
         if (cannotChangeDir) {
             return true;
         }
@@ -453,14 +438,8 @@ class AdeleScythe extends tool.Weapon {
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = owner3;
                 var hasColl: Bool;
-                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = owner3.getLevelMap();
-                    var eCx2: Int = e.cx;
-                    var eCy2: Int = e.cy;
-                    hasColl = levelMap.hasColl(eCx2, eCy2);
-                } else {
-                    hasColl = false;
-                }
+                hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                    && owner3.getLevelMap().hasColl(e.cx, e.cy);
                 if (hasColl) {
                     flag10 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {

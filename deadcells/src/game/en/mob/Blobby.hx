@@ -1196,15 +1196,9 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
                 }
                 if (flag3) {
                     this._level.fx.aoeOil(x, y, ({
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        this._infos.flesh1;
+                        this.infos.flesh1;
                     }), ({
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        this._infos.flesh2;
+                        this.infos.flesh2;
                     }));
                 }
                 x += (0.75 + Math.random() * 0.25) * 24.0;

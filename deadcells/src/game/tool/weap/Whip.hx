@@ -529,14 +529,8 @@ class Whip extends tool.Weapon {
             n2 = null;
             owner = owner3;
             var hasColl: Bool;
-            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = owner3.getLevelMap();
-                var eCx2: Int = e.cx;
-                var eCy2: Int = e.cy;
-                hasColl = levelMap.hasColl(eCx2, eCy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                && owner3.getLevelMap().hasColl(e.cx, e.cy);
         if (hasColl) {
             if (!owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));

@@ -219,10 +219,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
         if (this.get_isFleeing()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            speed = this._infos.props.speed;
+            speed = this.infos.props.speed;
         } else {
             speed = cast 1;
         }
@@ -238,10 +235,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         if (hero == null) {
             return false;
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var dangerDist: Float = cast(this._infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * (((this.cx + this.xr) * 24.0 < (hero.cx + hero.xr) * 24.0 ? -1 : 1) == hero.dir ? 1.5 : 1.0);
+        var dangerDist: Float = cast(this.infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * (((this.cx + this.xr) * 24.0 < (hero.cx + hero.xr) * 24.0 ? -1 : 1) == hero.dir ? 1.5 : 1.0);
         if (hero == null) {
             dist = 99999.0;
         } else {

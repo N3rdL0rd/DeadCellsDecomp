@@ -367,10 +367,7 @@ class TargetHelper {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.Mob)) {
                 var tE: en.Mob = (cast t.e : en.Mob);
-                if (tE._infos == null) {
-                    tE._infos = Data.mob.byId.get(tE.type);
-                }
-                if (tE._infos.genTags.has(Data.Mob_genTags.Flying)) {
+                if (tE.infos.genTags.has(Data.Mob_genTags.Flying)) {
                     t.score += pow;
                 }
             }
@@ -383,10 +380,7 @@ class TargetHelper {
                 var flag: Bool;
                 if (!(cast t.e : en.Mob).elite) {
                     var tE: en.Mob = (cast t.e : en.Mob);
-                    if (tE._infos == null) {
-                        tE._infos = Data.mob.byId.get(tE.type);
-                    }
-                    flag = tE._infos.genTags.has(Data.Mob_genTags.WorldBoss);
+                    flag = tE.infos.genTags.has(Data.Mob_genTags.WorldBoss);
                 } else {
                     flag = true;
                 }
@@ -478,10 +472,7 @@ class TargetHelper {
             var canBeElite2: Bool;
             if (!t.out && Std.is(t.e, en.Mob)) {
                 tE = (cast t.e : en.Mob);
-                if (tE._infos == null) {
-                    tE._infos = Data.mob.byId.get(tE.type);
-                }
-                canBeElite2 = tE._infos.canBeElite;
+                canBeElite2 = tE.infos.canBeElite;
             } else {
                 canBeElite2 = false;
             }

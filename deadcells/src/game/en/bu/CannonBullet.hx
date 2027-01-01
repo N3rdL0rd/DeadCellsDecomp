@@ -94,14 +94,8 @@ class CannonBullet extends en.Bullet {
                 var pickFlag: Bool = false;
                 pickLimit = null;
                 var hasColl: Bool;
-                if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = bomb.getLevelMap();
-                    var e1Cx3: Int = e2.cx;
-                    var e1Cy3: Int = e2.cy;
-                    hasColl = levelMap.hasColl(e1Cx3, e1Cy3);
-                } else {
-                    hasColl = false;
-                }
+                hasColl = (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle))
+                    && bomb.getLevelMap().hasColl(e2.cx, e2.cy);
                 if (hasColl) {
                     var leftECx: Int = e2.cx - 1;
                     flag = bomb.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || bomb.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));

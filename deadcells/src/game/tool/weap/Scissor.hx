@@ -351,10 +351,7 @@ class Scissor extends tool.Weapon {
         var flag: Bool;
         if (Std.is(e, en.Mob) && atk.isSuccess() && e.life <= 0 && !(cast e : en.Mob).isTrashMob()) {
             var mob: en.Mob = (cast e : en.Mob);
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            flag = mob._infos.genTags.toInt() & (1 << (2 : UInt)) == 0;
+            flag = mob.infos.genTags.toInt() & (1 << (2 : UInt)) == 0;
         } else {
             flag = false;
         }

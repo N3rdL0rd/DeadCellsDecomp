@@ -87,10 +87,7 @@ class TimeKeeperShuriken extends en.Bullet {
                 var glowInnerColor: Null<Int>;
                 glowInnerColor = be3._infos.glowInnerColor;
                 var be2: en.mob.boss.TimeKeeper = this.be;
-                if (be2._infos == null) {
-                    be2._infos = Data.mob.byId.get(be2.type);
-                }
-                super.setGlowColor(cast(glowInnerColor, Int), be2._infos.glowOuterColor, null, sp);
+                super.setGlowColor(cast(glowInnerColor, Int), be2.infos.glowOuterColor, null, sp);
                 this._level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.be.onions.push(sp);
             }

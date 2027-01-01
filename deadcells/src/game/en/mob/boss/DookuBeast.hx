@@ -166,10 +166,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.rseed = new Rand(this._level.map.seed);
         this.currentBossCells = this._level.game.user.br_numActivated();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.hardModeBaseMult = cast(this._infos.props.range, Float);
+        this.hardModeBaseMult = cast(this.infos.props.range, Float);
         for (r in this._level.map.rooms) {
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "CustomSpot" && m.customId == "dookuBeastSpawn") {
@@ -241,10 +238,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function initLoots(): Void {
         if (!this._level.game.get_isInSubMode()) {
             var blueprintAddedCount: Int = 0;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            for (blueprint in this._infos.blueprints.castArray()) {
+            for (blueprint in this.infos.blueprints.castArray()) {
                 var dlc: String = blueprint.item.dlcId.toString();
                 var hasDlc: Bool;
                 if (dlc != null) {
@@ -285,10 +279,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            for (metaItem in this._infos.metaItems.castArray()) {
+            for (metaItem in this.infos.metaItems.castArray()) {
                 if (!this._level.game.hero.inventory.hasAspect() && !this.getUser().itemMeta.hasPermanentItem(metaItem.itemId.toString()) && this.getUser().br_getDifficulty() >= metaItem.minDifficulty) {
                     var item: tool.InventItem = tool.InventItem.fromItem(metaItem.itemId.toString(), null);
                     this.loots.push(LootType.InvItem(item));
@@ -297,10 +288,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this._level.game.isBossRush()) {
             var i: Int = 0;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var cellLoot: Null<Int> = this._infos.props.cellLoot;
+            var cellLoot: Null<Int> = this.infos.props.cellLoot;
             while (i < cast(cellLoot, Int)) {
                 i++;
                 super.addToLoot(LootType.GenericCell);

@@ -366,10 +366,7 @@ class Screamer extends en.Mob {
                     var dx: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
                     var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
                     var dist: Float = Math.sqrt(dx * dx + aTargetCenterY * aTargetCenterY);
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    inRange = dist < cast(this._infos.props.near, Float);
+                    inRange = dist < cast(this.infos.props.near, Float);
                 } else {
                     inRange = false;
                 }
@@ -567,10 +564,7 @@ class Screamer extends en.Mob {
             var gameLog: LogManager = this._level.game.log;
             var langT: GetText = Lang.t;
             var langT2: GetText = Lang.t;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            gameLog.textWithTitle(langT.get("Vous avez réveillé un ::name:: !", { _name: langT2.get(this._infos.name, null) }), Lang.t.get("Rattrapez le vite !", null), null, null);
+            gameLog.textWithTitle(langT.get("Vous avez réveillé un ::name:: !", { _name: langT2.get(this.infos.name, null) }), Lang.t.get("Rattrapez le vite !", null), null, null);
         }
     }
 

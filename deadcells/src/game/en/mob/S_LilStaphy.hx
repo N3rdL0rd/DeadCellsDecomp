@@ -150,29 +150,17 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         if (this.cd != null && this.cd.has("evolving")) {
             var headY: Float = super.get_headY();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsBounceMagnitude: Null<Float> = this._infos.props.bounceMagnitude;
+            var propsBounceMagnitude: Null<Float> = this.infos.props.bounceMagnitude;
             var t2: Float = this.t;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            return headY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 3.0);
+            return headY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this.infos.props.bounceFrequence, Float) * 3.0);
         }
         if (super.hasSkillCharging() || super.aiLocked()) {
             return super.get_headY();
         }
         var headY2: Float = super.get_headY();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var propsBounceMagnitude2: Null<Float> = this._infos.props.bounceMagnitude;
+        var propsBounceMagnitude2: Null<Float> = this.infos.props.bounceMagnitude;
         var t3: Float = this.t;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return headY2 + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
+        return headY2 + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this.infos.props.bounceFrequence, Float));
     }
 
     public override function getDepopSound(): hxd.res.Sound {
@@ -210,27 +198,12 @@ class S_LilStaphy extends en.pet.PetMob {
             this.paws[i] = new en.mob.Paw.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
             this.paws[i].set_segmentLength((this.get_isGrownUp() ? 12 : 8));
             var mode: en.mob.PawMode = en.mob.PawMode.Ground;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var fixedCD: Float = cast(this._infos.props.fixedCD, Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var startingCD: Float = i * (fixedCD + cast(this._infos.props.moveCD, Float)) / ((this.get_isGrownUp() ? 8 : 4));
+            var fixedCD: Float = cast(this.infos.props.fixedCD, Float);
+            var startingCD: Float = i * (fixedCD + cast(this.infos.props.moveCD, Float)) / ((this.get_isGrownUp() ? 8 : 4));
             this.paws[i].init(this._level, (this.get_isGrownUp() ? 6 : 4), (this.get_isGrownUp() ? 4 : 2), mode, startingCD, stepAng * i + stepAng + offset);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.paws[i].moveCD = cast(this._infos.props.moveCD, Float) * (this.get_isGrownUp() ? 2 : 1);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.paws[i].fixedCD = cast(this._infos.props.fixedCD, Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.paws[i].yStepOffset = cast(this._infos.props.yStepOffset, Float);
+            this.paws[i].moveCD = cast(this.infos.props.moveCD, Float) * (this.get_isGrownUp() ? 2 : 1);
+            this.paws[i].fixedCD = cast(this.infos.props.fixedCD, Float);
+            this.paws[i].yStepOffset = cast(this.infos.props.yStepOffset, Float);
             this.paws[i].set_hasClaw(withClaw);
         }
         this._level.scroller.over(this.spr);
@@ -241,15 +214,9 @@ class S_LilStaphy extends en.pet.PetMob {
         var lib: SpriteLib = Assets.lib.get("atlas/staphy.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("staphy_2_idleA", 1, this._infos.props.idleAnimSpeed, () -> this.get_isGrownUp());
+        anim.registerStateAnim("staphy_2_idleA", 1, this.infos.props.idleAnimSpeed, () -> this.get_isGrownUp());
         var anim2: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim2.registerStateAnim("staphy_1_idleA", 0, this._infos.props.idleAnimSpeed, null);
+        anim2.registerStateAnim("staphy_1_idleA", 0, this.infos.props.idleAnimSpeed, null);
         this.attackFxSpriteBatchGroup = new SpriteBatchGroup([Assets.fxWeapon], this.spr);
         this.attackFxSpriteBatchGroup.setBlendMode(h2d.BlendMode.Add);
         this.attackFxSpriteBatchGroup.setHasRotationScale(true);
@@ -367,10 +334,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
             if (pt != null) {
                 this.teleJump.defaultOnExecute(ratio);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var col: Int = cast(this._infos.flesh1, Int);
+                var col: Int = cast(this.infos.flesh1, Int);
                 this.cd.setS("tail", 99999.0, true);
                 var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2.unset("tailDelay");
@@ -2323,10 +2287,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     pawCooldown.setF("movingCD", paw.moveCD * paw.cd.baseFps, false);
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cd2.setF("stopPaws", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
+                    cd2.setF("stopPaws", cast(this.infos.props.delay, Float) * cd3.baseFps, false);
                 }
             }
         }
@@ -2392,10 +2353,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
     };
         var n: Int = this.spr.get_anim().stack[0].frames.length * 2;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var animLengthS: Float = n / (60.0 * cast(this._infos.props.speed, Float));
+        var animLengthS: Float = n / (60.0 * cast(this.infos.props.speed, Float));
         super.lockAiS(animLengthS + 0.1);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("evolving", animLengthS * this.cd.baseFps, false);

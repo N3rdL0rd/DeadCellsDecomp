@@ -70,14 +70,8 @@ class BossCell extends en.Loot {
             var n: Null<Int> = null;
             var by2: Entity = by;
             var hasColl: Bool;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = by.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && by.getLevelMap().hasColl(this.cx, this.cy);
         if (hasColl) {
             if (!by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>))) {
                 return by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));

@@ -74,16 +74,10 @@ class OldMobSkill extends OldSkill {
         this.index = 0;
         while (true) {
             var index: Int = this.index;
-            if (from._infos == null) {
-                from._infos = Data.mob.byId.get(from.type);
-            }
-            if (index >= from._infos.skill.length) {
+            if (index >= from.infos.skill.length) {
                 break;
             }
-            if (from._infos == null) {
-                from._infos = Data.mob.byId.get(from.type);
-            }
-            if (from._infos.skill[this.index].id == id) {
+            if (from.infos.skill[this.index].id == id) {
                 break;
             }
             this.index++;

@@ -2680,18 +2680,9 @@ class Collector extends en.mob.Boss {
             this.dmgSoftCapMin = this.dmgSoftCapMax = -1.0;
             return 4.0 + Math.random();
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.props.dmgSoftCap != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.dmgSoftCapMin = cast(this._infos.props.dmgSoftCap[0], Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.dmgSoftCapMax = cast(this._infos.props.dmgSoftCap[1], Float);
+        if (this.infos.props.dmgSoftCap != null) {
+            this.dmgSoftCapMin = cast(this.infos.props.dmgSoftCap[0], Float);
+            this.dmgSoftCapMax = cast(this.infos.props.dmgSoftCap[1], Float);
         }
         if (this.drinkPhase == 1) {
             return 1.0;
@@ -3281,20 +3272,9 @@ class Collector extends en.mob.Boss {
         var noHit: Null<Bool> = this._level.game.hero.noDamageDuringBossBattle;
         this._level.game.endGameLoots = this.loots.copy();
         this.kill();
-        var flag5: Bool;
-        if (cast(noHit, Bool)) {
-            var gameHero3: en.Hero = this._level.game.hero;
-            flag5 = gameHero3.getUser().itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null);
-        } else {
-            flag5 = false;
-        }
-        var noUnlockedItem: Bool;
-        if (flag5) {
-            var gameHero4: en.Hero = this._level.game.hero;
-            noUnlockedItem = !gameHero4.getUser().itemMeta.hasUnlockedItem("KingWhite");
-        } else {
-            noUnlockedItem = false;
-        }
+        var noUnlockedItem: Bool = cast(noHit, Bool)
+            && (this._level.game.hero.getUser().itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null))
+            && !this._level.game.hero.getUser().itemMeta.hasUnlockedItem("KingWhite");
         if (noUnlockedItem) {
             var gameHero5: en.Hero = this._level.game.hero;
             gameHero5.getUser().itemMeta.unlockItem("KingWhite");

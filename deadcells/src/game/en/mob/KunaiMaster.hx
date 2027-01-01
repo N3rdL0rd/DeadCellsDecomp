@@ -138,10 +138,7 @@ class KunaiMaster extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
         anim = this.spr.get_anim();
         anim.registerStateAnim("idle", 0, null, null);
         anim = this.spr.get_anim();
@@ -382,14 +379,8 @@ class KunaiMaster extends en.Mob {
             var n: Null<Int> = null;
             var entity: Entity = this;
             var hasColl: Bool;
-            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                var eCx2: Int = e.cx;
-                var eCy2: Int = e.cy;
-                hasColl = levelMap2.hasColl(eCx2, eCy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(e.cx, e.cy);
         if (hasColl) {
             if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));

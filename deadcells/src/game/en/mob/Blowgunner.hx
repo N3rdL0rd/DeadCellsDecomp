@@ -144,41 +144,13 @@ class Blowgunner extends en.Mob {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(cast(this.teleJumpInf.props.distance, Float))) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
             var levelMap: LevelMap = this.getLevelMap();
-            var noColl: Bool;
-            if (levelMap.platformGrid[element1.x + (element1.y + 1) * levelMap.wid] != this.get_pf()) {
-                var levelMap2: LevelMap = this.getLevelMap();
-                noColl = !(levelMap2.hasColl(element1.x, (element1.y - 1)));
-            } else {
-                noColl = false;
-            }
-            var noColl2: Bool;
-            if (noColl) {
-                var levelMap3: LevelMap = this.getLevelMap();
-                noColl2 = !(levelMap3.hasColl(element1.x, element1.y));
-            } else {
-                noColl2 = false;
-            }
+            var noColl: Bool = levelMap.platformGrid[element1.x + (element1.y + 1) * levelMap.wid] != this.get_pf()
+                && !(this.getLevelMap().hasColl(element1.x, (element1.y - 1)));
+            var noColl2: Bool = noColl && !(this.getLevelMap().hasColl(element1.x, element1.y));
             var hasColl: Bool;
-            if (noColl2) {
-                var levelMap4: LevelMap = this.getLevelMap();
-                hasColl = levelMap4.hasColl(element1.x, (element1.y + 1));
-            } else {
-                hasColl = false;
-            }
-            var hasColl2: Bool;
-            if (hasColl) {
-                var levelMap5: LevelMap = this.getLevelMap();
-                hasColl2 = levelMap5.hasColl((element1.x + 1), (element1.y + 1));
-            } else {
-                hasColl2 = false;
-            }
-            var hasColl3: Bool;
-            if (hasColl2) {
-                var levelMap6: LevelMap = this.getLevelMap();
-                hasColl3 = levelMap6.hasColl((element1.x - 1), (element1.y + 1));
-            } else {
-                hasColl3 = false;
-            }
+            hasColl = noColl2 && this.getLevelMap().hasColl(element1.x, (element1.y + 1));
+            var hasColl2: Bool = hasColl && this.getLevelMap().hasColl((element1.x + 1), (element1.y + 1));
+            var hasColl3: Bool = hasColl2 && this.getLevelMap().hasColl((element1.x - 1), (element1.y + 1));
             return hasColl3;
         });
         dh.score(function(element2) return element2.y > this.cy ? -100.0 : 0.0);

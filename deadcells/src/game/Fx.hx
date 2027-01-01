@@ -19683,10 +19683,7 @@ class Fx extends Process {
             base = 10166304;
             base2 = base;
         } else {
-            if (e._infos == null) {
-                e._infos = Data.mob.byId.get(e.type);
-            }
-            base = e._infos.flesh1;
+            base = e.infos.flesh1;
             base2 = base;
         }
         if (e._infos == null) {
@@ -19696,10 +19693,7 @@ class Fx extends Process {
         if (e._infos.flesh2 == null) {
             c1 = base;
         } else {
-            if (e._infos == null) {
-                e._infos = Data.mob.byId.get(e.type);
-            }
-            c1 = e._infos.flesh2;
+            c1 = e.infos.flesh2;
         }
         var n: Int = Std.int(clamp(e.hei * 0.6, 10.0, 35.0));
         for (i in 0...n) {
@@ -34236,10 +34230,7 @@ class Fx extends Process {
             base = 10166304;
             base2 = base;
         } else {
-            if (e._infos == null) {
-                e._infos = Data.mob.byId.get(e.type);
-            }
-            base = e._infos.flesh1;
+            base = e.infos.flesh1;
             base2 = base;
         }
         if (e._infos == null) {
@@ -34249,10 +34240,7 @@ class Fx extends Process {
         if (e._infos.flesh2 == null) {
             c1 = base;
         } else {
-            if (e._infos == null) {
-                e._infos = Data.mob.byId.get(e.type);
-            }
-            c1 = e._infos.flesh2;
+            c1 = e.infos.flesh2;
         }
         var n: Int = Std.int(clamp(e.hei * 0.6, 10.0, 35.0));
         for (i in 0...n) {

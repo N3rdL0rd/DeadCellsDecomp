@@ -460,10 +460,7 @@ class Richter extends en.Hero {
             if (atkData.source != null && Std.is(atkData.source, en.Mob)) {
                 userUserStats = this._level.game.user.userStats;
                 lastAtkDataSource = (cast this.lastAtkData.source : en.Mob);
-                if (lastAtkDataSource._infos == null) {
-                    lastAtkDataSource._infos = Data.mob.byId.get(lastAtkDataSource.type);
-                }
-                userUserStats.killedByMob(lastAtkDataSource._infos.id.toString());
+                userUserStats.killedByMob(lastAtkDataSource.infos.id.toString());
             } else {
                 var atkData2: tool.atk.AttackData = this.lastAtkData;
                 if (atkData2.source != null && Std.is(atkData2.source, en.LevelTrap)) {

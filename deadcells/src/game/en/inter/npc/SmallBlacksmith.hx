@@ -115,14 +115,8 @@ class SmallBlacksmith extends en.inter.Npc {
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
             var hasColl: Bool;
-            if (Std.is(gameHero, en.inter.Door) || Std.is(gameHero, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = gameHero.cx;
-                var cy2: Int = gameHero.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(gameHero, en.inter.Door) || Std.is(gameHero, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(gameHero.cx, gameHero.cy);
             if (hasColl) {
                 flag = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, (null : Null<Int>));
             } else {

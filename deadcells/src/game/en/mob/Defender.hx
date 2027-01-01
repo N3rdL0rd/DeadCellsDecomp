@@ -35,10 +35,7 @@ class Defender extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.isSuccess() && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setAffectS(8, cast(this._infos.props.directHitStunDuration, Float));
+            super.setAffectS(8, cast(this.infos.props.directHitStunDuration, Float));
         }
     }
 
@@ -770,14 +767,8 @@ class Defender extends en.Mob {
             if (protege3.life > 0 && !protege3.destroyed) {
                 var protege2: en.Mob = this.protege;
                 var hasColl: Bool;
-                if (!Std.is(protege2, en.inter.Door) && !Std.is(protege2, en.active.EtheralDoorSocle)) {
-                    hasColl = false;
-                } else {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx2: Int = protege2.cx;
-                    var cy2: Int = protege2.cy;
-                    hasColl = levelMap.hasColl(cx2, cy2);
-                }
+                hasColl = !(!Std.is(protege2, en.inter.Door) && !Std.is(protege2, en.active.EtheralDoorSocle))
+                    && this.getLevelMap().hasColl(protege2.cx, protege2.cy);
                 var flag2: Bool;
                 if (hasColl) {
                     flag2 = super.sightCheckCase(protege2.cx - 1, protege2.cy, (null : Null<Int>)) || super.sightCheckCase(protege2.cx + 1, protege2.cy, (null : Null<Int>));

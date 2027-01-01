@@ -173,16 +173,10 @@ class Mob extends Entity {
         this.hidden = false;
         this.disableSplatter = false;
         this.attackeds = new haxe.ds.IntMap<Bool>();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var props2: Data.Mob_props = this._infos.props;
+        var props2: Data.Mob_props = this.infos.props;
         var bumpResistance: Float;
         if (props2.bumpResistance != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            bumpResistance = cast(this._infos.props.bumpResistance, Float);
+            bumpResistance = cast(this.infos.props.bumpResistance, Float);
         } else {
             bumpResistance = 0.0;
         }
@@ -194,26 +188,14 @@ class Mob extends Entity {
         if (this._infos.weight == null) {
             baseWeight = 0.0;
         } else {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            baseWeight = cast(this._infos.weight, Float) * (0.8 + Math.random() * 0.3999999999999999);
+            baseWeight = cast(this.infos.weight, Float) * (0.8 + Math.random() * 0.3999999999999999);
         }
         this.baseWeight = baseWeight;
         this.hei = 48.0;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var props3: Data.Mob_props = this._infos.props;
+        var props3: Data.Mob_props = this.infos.props;
         if (props3.dmgSoftCap != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.dmgSoftCapMin = cast(this._infos.props.dmgSoftCap[0], Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.dmgSoftCapMax = cast(this._infos.props.dmgSoftCap[1], Float);
+            this.dmgSoftCapMin = cast(this.infos.props.dmgSoftCap[0], Float);
+            this.dmgSoftCapMax = cast(this.infos.props.dmgSoftCap[1], Float);
         }
         this.multGlobalCD = 1.0;
         this.colLayer = 2;
@@ -607,10 +589,7 @@ class Mob extends Entity {
     }
 
     public function get_flying(): Bool {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return this._infos.genTags.has(Data.Mob_genTags.Flying);
+        return this.infos.genTags.has(Data.Mob_genTags.Flying);
     }
 
     public function get_slowPerStack(): Float {
@@ -642,10 +621,7 @@ class Mob extends Entity {
 
     public override function initLife(v: Float, max: Null<Int>): Void {
         var mul: Float;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
+        if (this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             mul = 1.0 + this.getUser().br_getBossExtraLife();
         } else {
             if (this.elite) {
@@ -673,10 +649,7 @@ class Mob extends Entity {
         if (this._infos.props.moveSpeedMul == null) {
             moveSpeedMul = 1.0;
         } else {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            moveSpeedMul = cast(this._infos.props.moveSpeedMul, Float);
+            moveSpeedMul = cast(this.infos.props.moveSpeedMul, Float);
         }
         this.baseMoveSpeedMul = moveSpeedMul;
         if (this._infos == null) {
@@ -686,25 +659,13 @@ class Mob extends Entity {
         if (this._infos.props.movePauseMul == null) {
             movePauseMul = 1.0;
         } else {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            movePauseMul = cast(this._infos.props.movePauseMul, Float);
+            movePauseMul = cast(this.infos.props.movePauseMul, Float);
         }
         this.baseMovePauseMul = movePauseMul;
         super.init();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.glowInnerColor != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
+        if (this.infos.glowInnerColor != null) {
+            var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         }
         this.initSkills();
         this.initMove();
@@ -1034,10 +995,7 @@ class Mob extends Entity {
     }
 
     public function callInitLife(): Void {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var life2: Dynamic = this._infos.life;
+        var life2: Dynamic = this.infos.life;
         var rand: libs.Rand = null;
         var flag: Bool = false;
         var life3: Float;
@@ -1091,10 +1049,7 @@ class Mob extends Entity {
             }
         }
         var life: Int = Math.ceil(life3 * Main.ME.options.assistMode.enemyHealth);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (cast(this._infos.props.doNotScaleLife, Bool)) {
+        if (cast(this.infos.props.doNotScaleLife, Bool)) {
             this.initLife(life, null);
         } else {
             var scaleMobLifeToTier: Float = Const.scaleMobLifeToTier(life, this.trueLifeTier);
@@ -1113,10 +1068,7 @@ class Mob extends Entity {
         if (this.elite) {
             en.mob.EliteSideKick.preloadGfx();
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var emitterConfs: Array<Data.Mob_particles> = this._infos.particles;
+        var emitterConfs: Array<Data.Mob_particles> = this.infos.particles;
         if (emitterConfs.length > 0) {
             this.particleEmitters = ([] : Array<Emitter>);
             var i: Int = 0;
@@ -1239,10 +1191,7 @@ class Mob extends Entity {
     }
 
     public function applyColorSwap(): Void {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var colorSwapData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = tool.CdbTypeConverter.getColorSwapData(this._infos);
+        var colorSwapData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = tool.CdbTypeConverter.getColorSwapData(this.infos);
         if (colorSwapData.length > 0) {
             for (sprite in this.getMobSprites()) {
                 sprite.removeShader((cast sprite.getShader(ColorSwapping) : ColorSwapping));
@@ -1276,10 +1225,7 @@ class Mob extends Entity {
     public function isSideKick(): Bool {
         if (!Std.is(this, en.mob.EliteSideKick)) {
             if (this.affects[35].length <= 0) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                return cast(this._infos.props.isTrashMob, Bool);
+                return cast(this.infos.props.isTrashMob, Bool);
             }
         }
         return true;
@@ -1402,10 +1348,7 @@ class Mob extends Entity {
     }
 
     public function canBeElite(): Bool {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return this._infos.canBeElite;
+        return this.infos.canBeElite;
     }
 
     public function setElite(disableEliteSkill: Bool): Void {
@@ -1419,10 +1362,7 @@ class Mob extends Entity {
         super.setBrutalityTier(n);
         super.setSurvivalTier(n);
         super.setTacticTier(n);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var life: Dynamic = this._infos.life;
+        var life: Dynamic = this.infos.life;
         var rand: libs.Rand = null;
         var flag: Bool = false;
         if (life == null) {
@@ -1510,10 +1450,7 @@ class Mob extends Entity {
         }
         var outType: String;
         if (this._infos.canBeElite) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            outType = this._infos.id.toString();
+            outType = this.infos.id.toString();
         } else {
             outType = this.getAltEliteForm();
         }
@@ -1529,10 +1466,7 @@ class Mob extends Entity {
 
     public function initPokebombElite(e: en.Mob): en.Mob {
         var user: User = this.getUser();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        e.forcedBlueprint = user.getPokebombBlueprintFor(this._infos.id.toString(), cast this._level.game.hero.blueprints);
+        e.forcedBlueprint = user.getPokebombBlueprintFor(this.infos.id.toString(), cast this._level.game.hero.blueprints);
         e.setElite(true);
         e.eliteWakeUp(this.parent);
         e.setAffectS(60, 99999.0);
@@ -1568,10 +1502,7 @@ class Mob extends Entity {
             }
             return true;
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.props.cannotChangeDir == true) {
+        if (this.infos.props.cannotChangeDir == true) {
             return this.dir == d;
         }
         if (this.aiLocked() || this.isUnconscious() || this.moveBlocked()) {
@@ -1595,32 +1526,20 @@ class Mob extends Entity {
     }
 
     public function getVolteDelay(): Float {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.volteDelay == null) {
+        if (this.infos.volteDelay == null) {
             return 0.28;
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return cast(this._infos.volteDelay, Float);
+        return cast(this.infos.volteDelay, Float);
     }
 
     public override function lookAt(e: Entity): Void {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.props.cannotChangeDir != true) {
+        if (this.infos.props.cannotChangeDir != true) {
             super.lookAt(e);
         }
     }
 
     public function getOldSkillInfos(id: String): Data.Mob_skill {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var skill: Array<Data.Mob_skill> = this._infos.skill;
+        var skill: Array<Data.Mob_skill> = this.infos.skill;
         var i = 0;
         while (i < skill.length) {
             var s = skill[i++];
@@ -1632,10 +1551,7 @@ class Mob extends Entity {
     }
 
     public function getSkillInfos(id: String): Data.Mob_newSkill {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var newSkill:Array<Data.Mob_newSkill>=this._infos.newSkill;
+        var newSkill:Array<Data.Mob_newSkill>=this.infos.newSkill;
         var i = 0;
         while (i < newSkill.length) {
             var s = newSkill[i++];
@@ -1670,24 +1586,13 @@ class Mob extends Entity {
     }
 
     public function canUseAggressiveTeleport(): Bool {
-        var flag: Bool;
-        if (this.life > 0 && !this.destroyed && (this._level.game.user.br_hasAggressiveMobs() || this.cd.has("taunted")) && this._team == this._level.teamMob) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = !this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-        } else {
-            flag = false;
-        }
-        var flag2: Bool;
-        if (flag && !this.elite) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag2 = !this._infos.genTags.has(Data.Mob_genTags.NoTeleportIfAggressive);
-        } else {
-            flag2 = false;
-        }
+        var flag2: Bool = this.life > 0
+            && !this.destroyed
+            && (this._level.game.user.br_hasAggressiveMobs() || this.cd.has("taunted"))
+            && this._team == this._level.teamMob
+            && !this.infos.genTags.has(Data.Mob_genTags.WorldBoss)
+            && !this.elite
+            && !this.infos.genTags.has(Data.Mob_genTags.NoTeleportIfAggressive);
         var n: Null<Int>;
         var n2: Null<Int>;
         var n3: Null<Int>;
@@ -1737,10 +1642,7 @@ class Mob extends Entity {
             }
         }
         this.skills = ([] : Array<tool.skill.Skill>);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var newSkillList=this._infos.newSkill;var autoIndex=0;while(autoIndex<newSkillList.length){var attack=newSkillList[autoIndex++];
+        var newSkillList=this.infos.newSkill;var autoIndex=0;while(autoIndex<newSkillList.length){var attack=newSkillList[autoIndex++];
             if (attack.autoInit) {
                 new tool.skill.MobSkill(attack.id, this);
             }
@@ -4245,10 +4147,7 @@ class Mob extends Entity {
             if (flag) {
                 var gameLog: LogManager = this._level.game.log;
                 var langT: GetText = Lang.t;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                gameLog.elite(langT.get(this._infos.name, null));
+                gameLog.elite(langT.get(this.infos.name, null));
                 if (this._level.game.infection != null) {
                     this._level.game.infection.startGracePeriodFrom(this);
                 }
@@ -4382,16 +4281,7 @@ class Mob extends Entity {
             this.flawlessLoots.push(k);
         }
         this.loots.push(k);
-        var flag: Bool;
-        if (this.hasImportantLoot()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = !this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.hasImportantLoot() && !this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             this.customStatuses.remove("affectStar");
             this.refreshIcons();
             this.customStatuses.push("affectStar");
@@ -4531,10 +4421,7 @@ class Mob extends Entity {
     }
 
     public function hasTag(t: String): Bool {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var tags: Array<Data.Mob_mobTags> = this._infos.mobTags;
+        var tags: Array<Data.Mob_mobTags> = this.infos.mobTags;
         var i: Int = 0;
         while (i < tags.length) {
             if (tags[i++].tagId.toString() == t) {
@@ -4580,10 +4467,7 @@ class Mob extends Entity {
         cd2.setF("tempDeath", 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        cd3.setF("tempDeathRevive", cast(this._infos.props.immortalityDuration, Float) * (1 + this.revivals) * cd4.baseFps, false);
+        cd3.setF("tempDeathRevive", cast(this.infos.props.immortalityDuration, Float) * (1 + this.revivals) * cd4.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         super.disableRepellingForS(99999.0, true);
         if (this.lastAtkData != null) {
@@ -4608,10 +4492,7 @@ class Mob extends Entity {
         } else {
             if (this.revivals == 1) {
                 var maxLife: Int = this.maxLife;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var value: Float = maxLife * cast(this._infos.props.immortalityLifeMul, Float);
+                var value: Float = maxLife * cast(this.infos.props.immortalityLifeMul, Float);
                 if (value > 0.0) {
                     var n: Int = Std.int(value + 0.5);
                     var n2: Int = (n < value ? n + 1 : n);
@@ -4637,10 +4518,7 @@ class Mob extends Entity {
     }
 
     public function isTrashMob(): Bool {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return this._infos.props.isTrashMob == true;
+        return this.infos.props.isTrashMob == true;
     }
 
     public function markAsSuicided(): Void {
@@ -4737,10 +4615,7 @@ class Mob extends Entity {
         }
         if (!this._level.game.isTraining()) {
             var userUserStats: UserStats = this._level.game.user.userStats;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            userUserStats.mobKilled(this._infos.id.toString(), this.elite);
+            userUserStats.mobKilled(this.infos.id.toString(), this.elite);
             this.dropLoot();
         }
         if (!this.onDieDone && this.cd.has("accountedInMobCount")) {
@@ -4787,24 +4662,11 @@ class Mob extends Entity {
         } else {
             flag3 = false;
         }
-        var flag4: Bool;
-        if (flag3 && this._level.game.hero.inventory.hasItem("P_HealOnKill") && !this._level.game.hero.inventory.hasItem("P_Health")) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag4=!this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-        } else {
-            flag4 = false;
-        }
-        var flag5: Bool;
-        if (flag4) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag5 = this._infos.group != Data.Mob_group.MiniBoss;
-        } else {
-            flag5 = false;
-        }
+        var flag5: Bool = flag3
+            && this._level.game.hero.inventory.hasItem("P_HealOnKill")
+            && !this._level.game.hero.inventory.hasItem("P_Health")
+            && !this.infos.genTags.has(Data.Mob_genTags.WorldBoss)
+            && this.infos.group != Data.Mob_group.MiniBoss;
         var value3: Float;
         if (flag5) {
             var inf = Data.item.byId.get("P_HealOnKill");
@@ -4816,10 +4678,7 @@ class Mob extends Entity {
             } else {
                 pct = scaled;
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var life: Dynamic = this._infos.life; var lifeAmount:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(life==null) lifeAmount=0.0; else switch(Type.typeof(life)){ case TInt,TFloat:lifeAmount=cast(life,Float); case TBool:lifeAmount=cast(life,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = life; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)lifeAmount=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; lifeAmount=result; } }else if(fixed)lifeAmount=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; lifeAmount=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; lifeAmount=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: lifeAmount=cast(Std.parseInt("0x"+(life==null?null:Std.string(life)).substr(1,999)),Int); default:lifeAmount=0.0; } default:lifeAmount=0.0; } }
+            var life: Dynamic = this.infos.life; var lifeAmount:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(life==null) lifeAmount=0.0; else switch(Type.typeof(life)){ case TInt,TFloat:lifeAmount=cast(life,Float); case TBool:lifeAmount=cast(life,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = life; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)lifeAmount=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; lifeAmount=result; } }else if(fixed)lifeAmount=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; lifeAmount=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; lifeAmount=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: lifeAmount=cast(Std.parseInt("0x"+(life==null?null:Std.string(life)).substr(1,999)),Int); default:lifeAmount=0.0; } default:lifeAmount=0.0; } }
             var adaptScaling: Float = pct * (lifeAmount / cast(inf.props.life, Int)) * (1.0 - this._level.game.hero.life / this._level.game.hero.maxLife);
             var value4: Float = this._level.game.hero.maxLife * adaptScaling;
             var heal: Int;
@@ -5118,27 +4977,13 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var flag12: Bool;
-        if(this._infos.genTags.has(Data.Mob_genTags.WorldBoss)){
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag12=!this._infos.genTags.has(Data.Mob_genTags.WorldBossSideKick);
-        } else {
-            flag12 = false;
-        }
-        if (flag12 && this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
+        if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)
+            && !this.infos.genTags.has(Data.Mob_genTags.WorldBossSideKick)
+            && this._level.game.data._twitchMode
+            && Main.ME.options.twitchCommentary) {
             new tool.vote.Praise(Lang.t._("Le boss a été vaincu !"));
         }
-        var grenade: Bool;
-        if (this.affects[30].length <= 0) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            grenade = this._infos.props.immortalityDuration != null;
-        } else {
-            grenade = false;
-        }
+        var grenade: Bool = this.affects[30].length <= 0 && this.infos.props.immortalityDuration != null;
         if (grenade && this.lastAtkData != null) {
             if (this.affects[88].length <= 0) {
                 if (this.affects[23].length <= 0 && !this.elite) {
@@ -5402,14 +5247,7 @@ class Mob extends Entity {
                 }
             }
         }
-        var value13:Bool;    if (!this.isTrashMob()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            value13=!this._infos.genTags.has(Data.Mob_genTags.IgnoreCurseReduction);
-        } else {
-            value13 = false;
-        }
+        var value13: Bool = !this.isTrashMob() && !this.infos.genTags.has(Data.Mob_genTags.IgnoreCurseReduction);
         if (value13) {
             for (e in this._level.getEntities(en.Hero)) {
                 if (!e.destroyed && e._targetable && super.isOpponent(e) && e.curseCounter > 0) {
@@ -5563,24 +5401,10 @@ class Mob extends Entity {
         var flesh13: Null<Int>;
         var bytes2: hl.Bytes;
         var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
-        var hasFlesh: Bool;
-        if (this.useBodyParts && (!this.disableDeathSplatter || this.forceBodyPart)) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            hasFlesh = this._infos.flesh1 != null;
-        } else {
-            hasFlesh = false;
-        }
+        var hasFlesh: Bool = this.useBodyParts && (!this.disableDeathSplatter || this.forceBodyPart) && this.infos.flesh1 != null;
         if (hasFlesh) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            if (this._infos.flesh2 == null) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                flesh12 = this._infos.flesh1;
+            if (this.infos.flesh2 == null) {
+                flesh12 = this.infos.flesh1;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -5590,10 +5414,7 @@ class Mob extends Entity {
                 bytes.setI32(0 + 1 << 2, brightnessInt);
                 bodyPartArray = en.BodyPart.fromEntity(this, cast hl.types.ArrayBase.allocI32(bytes, 2), (this.sprScaleX + this.sprScaleY) * 0.5, null, null, null, null, null, null);
             } else {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                flesh13 = this._infos.flesh1;
+                flesh13 = this.infos.flesh1;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -5607,15 +5428,7 @@ class Mob extends Entity {
     }
 
     public function canBeNecromanced(): Bool {
-        var notCannotBeNecromanced: Bool;
-        if (this._team == this._level.teamMob) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            notCannotBeNecromanced = !cast(this._infos.props.cannotBeNecromanced, Bool);
-        } else {
-            notCannotBeNecromanced = false;
-        }
+        var notCannotBeNecromanced: Bool = this._team == this._level.teamMob && !cast(this.infos.props.cannotBeNecromanced, Bool);
         if (notCannotBeNecromanced) {
             if (this.affects[79].length <= 0) {
                 return (cast this._level.getEntities(en.mob.Necromant) : Array<Entity>).length > 0;
@@ -5628,10 +5441,7 @@ class Mob extends Entity {
         var level2: pr.Level = this._level;
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        (new en.NecromancySpot(level2, lastStablePtCx, lastStablePtCy, this._infos.id.toString())).init();
+        (new en.NecromancySpot(level2, lastStablePtCx, lastStablePtCy, this.infos.id.toString())).init();
     }
 
     public function reduceHeroInfection(): Void {
@@ -5650,10 +5460,7 @@ class Mob extends Entity {
             return;
         }
         var infectionToRemove: Float = 0.0;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
+        if (this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             infectionToRemove = this.infectionReductionOnBossKill;
         } else {
             if (this.elite) {
@@ -5722,15 +5529,9 @@ class Mob extends Entity {
             var hero: en.Hero = pr.Game.ME.hero;
             var inf = Data.item.byId.get("P_Execute_LowHealth");
             var propsPrct: Null<Float> = inf.props.prct;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var ratio: Float = cast(propsPrct, Float) * (this._infos.genTags.has(Data.Mob_genTags.WorldBoss) ? 0.5 : 1.0);
+            var ratio: Float = cast(propsPrct, Float) * (this.infos.genTags.has(Data.Mob_genTags.WorldBoss) ? 0.5 : 1.0);
             if (hasExecuteLowHealth && ratio >= super.getLifeRatio() || hasAssassin && hero.cd.has("invisiblityEnd")) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
+                if (this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
                     if (hasAssassin) {
                         return;
                     }
@@ -6006,10 +5807,7 @@ class Mob extends Entity {
         }
         if (this.life <= 0) {
             var game: pr.Game = this._level.game;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            game.addScore(this, this._infos.score * (this.elite ? this.scoreModeEliteValue : 1));
+            game.addScore(this, this.infos.score * (this.elite ? this.scoreModeEliteValue : 1));
         }
         if (a.hitResult == HitResult.Critical && this._level.game.hero != null) {
             ang = (a.dirSourceToTarget() == -1 ? 0.0 : 3.14) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
@@ -6084,15 +5882,8 @@ class Mob extends Entity {
             var rand: Float = Math.random() * 0.1 * this.getDiminishingFactor(8, 5, 10, null);
             this.setAffectS(9, rand);
         }
-        var hasHitDistort: Bool;
-        if (a.dmgType != DamageType.Physical && a.dmgType != DamageType.PhysicalAffect) {
-            hasHitDistort = false;
-        } else {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            hasHitDistort = this._infos.props.noHitDistort != true;
-        }
+        var hasHitDistort: Bool = !(a.dmgType != DamageType.Physical && a.dmgType != DamageType.PhysicalAffect)
+            && this.infos.props.noHitDistort != true;
         if (hasHitDistort) {
             this.hitDistort = 1.0;
         }
@@ -6597,15 +6388,10 @@ class Mob extends Entity {
         super.onTouch(e);
         if (!this.isUnconscious() && Std.is(e, en.Hero) && e.life > 0 && !e.destroyed && e._targetable && super.isOpponent(e)) {
             if (e.affects[48].length <= 0 && e.hasRepelling) {
-                var hasContactAttack: Bool;
-                if (!this.cd.has("recentContact") && !e.cd.has("contactHit") && !this.cd.has("contactHit")) {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    hasContactAttack = this._infos.props.noContactAttack != true;
-                } else {
-                    hasContactAttack = false;
-                }
+                var hasContactAttack: Bool = !this.cd.has("recentContact")
+                    && !e.cd.has("contactHit")
+                    && !this.cd.has("contactHit")
+                    && this.infos.props.noContactAttack != true;
                 if (hasContactAttack && !this._level.game.hasCinematic() && e.get_weight() * e.getAdjustedWeightFactor(this) < 99999.0) {
                     this.cd.setS("recentContact", (0.6 + Math.random() * 0.20000000000000007), false);
                     this.contactAttack(e);
@@ -7356,15 +7142,9 @@ class Mob extends Entity {
             var fx2: Fx = this._level.fx;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var parent2: en.mob.Necromant = (cast this.parent : en.mob.Necromant);
-            if (parent2._infos == null) {
-                parent2._infos = Data.mob.byId.get(parent2.type);
-            }
-            var glowOuterColor: Null<Int> = parent2._infos.glowOuterColor;
+            var glowOuterColor: Null<Int> = parent2.infos.glowOuterColor;
             var parent3: en.mob.Necromant = (cast this.parent : en.mob.Necromant);
-            if (parent3._infos == null) {
-                parent3._infos = Data.mob.byId.get(parent3.type);
-            }
-            var glowInnerColor: Null<Int> = parent3._infos.glowInnerColor;
+            var glowInnerColor: Null<Int> = parent3.infos.glowInnerColor;
             var necromant: Entity = this.parent;
             var ftime: Float = pr.Game.ME.ftime;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
@@ -7992,14 +7772,8 @@ class Mob extends Entity {
     }
 
     public override function onLand(floors: Float): Void {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.props.fallResistance != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            floors *= 1.0 - cast(this._infos.props.fallResistance, Float);
+        if (this.infos.props.fallResistance != null) {
+            floors *= 1.0 - cast(this.infos.props.fallResistance, Float);
         }
         if (this.affects[64].length > 0) {
             floors = 0.0;
@@ -8185,10 +7959,7 @@ class Mob extends Entity {
     }
 
     public override function getBumpResistanceFactor(): Float {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (!this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
+        if (!this.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             if (!this.elite && this.affects[104].length > 0) {
                 return 0.33 * super.getBumpResistanceFactor();
             }
@@ -9026,10 +8797,7 @@ class Mob extends Entity {
     }
 
     public function canBeBackStabbed(): Bool {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (!cast(this._infos.props.cannotBeBackstabbed, Bool)) {
+        if (!cast(this.infos.props.cannotBeBackstabbed, Bool)) {
             return this.affects[43].length <= 0;
         } else {
             return false;
@@ -9597,20 +9365,7 @@ class Mob extends Entity {
             } else {
                 nemesisTargetAlive = false;
             }
-            var flag4: Bool;
-            if (nemesisTargetAlive) {
-                if (!this.nemesisTarget.canBeDetected()) {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    flag4 = this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-                } else {
-                    flag4 = true;
-                }
-            } else {
-                flag4 = false;
-            }
-            if (flag4) {
+            if (nemesisTargetAlive && (this.nemesisTarget.canBeDetected() || this.infos.genTags.has(Data.Mob_genTags.WorldBoss))) {
                 this.setNemesisTarget(this.nemesisTarget);
             }
             if (this.elite) {
@@ -9638,16 +9393,7 @@ class Mob extends Entity {
                     if (this.canUseAggressiveTeleport()) {
                         this.aggressiveTeleportAi();
                     }
-                    var flag5: Bool;
-                    if (this.elite) {
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        flag5 = !this._infos.genTags.has(Data.Mob_genTags.NoTeleportIfElite);
-                    } else {
-                        flag5 = false;
-                    }
-                    if (flag5) {
+                    if (this.elite && !this.infos.genTags.has(Data.Mob_genTags.NoTeleportIfElite)) {
                         if (this.affects[34].length > 0 || this._level.game.user.br_hasAggressiveMobs()) {
                             this.eliteTeleportAi();
                         }
@@ -9687,14 +9433,10 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var hasColl: Bool;
-        if (!this._infos.genTags.has(Data.Mob_genTags.WorldBoss) && this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls) {
-            var levelMap: LevelMap = this.getLevelMap();
-            var cx3: Int = this.cx;
-            var cy2: Int = this.cy;
-            hasColl = levelMap.hasColl(cx3, cy2);
-        } else {
-            hasColl = false;
-        }
+        hasColl = !this._infos.genTags.has(Data.Mob_genTags.WorldBoss)
+            && this.collisionMode != CollisionMode.None
+            && this.collisionMode != CollisionMode.IgnoreWalls
+            && this.getLevelMap().hasColl(this.cx, this.cy);
         if (hasColl && !this.canCrawlThrought(this.cx, this.cy)) {
             if (!this.cd.has("inWall")) {
                 var cd3: tool.Cooldown = this.cd;
@@ -9812,15 +9554,8 @@ class Mob extends Entity {
         var pixelY: Float = (offset != null ? offset.y : (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (item in Bresenham.getDisc(cellX, cellY, pawRadius)) {
-            var noColl: Bool;
-            if (self.sightCheckCase(item.x, item.y, (null : Null<Int>))) {
-                var levelMap: LevelMap = self.getLevelMap();
-                var x2: Int = item.x;
-                var y2: Int = item.y;
-                noColl = !(levelMap.hasColl(x2, y2));
-            } else {
-                noColl = false;
-            }
+            var noColl: Bool = self.sightCheckCase(item.x, item.y, (null : Null<Int>))
+                && !(self.getLevelMap().hasColl(item.x, item.y));
             var hasColl: Bool;
             if (noColl) {
                 var levelMap2: LevelMap = self.getLevelMap();

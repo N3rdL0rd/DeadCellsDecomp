@@ -325,15 +325,10 @@ class CaptainChicken extends en.TwitchPet {
                     }
                     value = Math.sqrt(rpDist);
                 }
-                var noColl: Bool;
-                if (value <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx3: Int = this.cx;
-                    var cy2: Int = this.cy;
-                    noColl = !(levelMap.hasColl(cx3, cy2));
-                } else {
-                    noColl = false;
-                }
+                var noColl: Bool = value <= 7.0
+                    && bpf != null
+                    && bpf == this.parent.get_pf()
+                    && !(this.getLevelMap().hasColl(this.cx, this.cy));
                 if (noColl) {
                     this.stopFlight();
                 } else {

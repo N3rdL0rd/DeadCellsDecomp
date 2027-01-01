@@ -705,16 +705,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (this.manager.activeAmazon.length == 1) {
                     var cd5: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cd5.setF("nextSkill", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+                    cd5.setF("nextSkill", cast(this.infos.props.duration, Float) * cd3.baseFps, false);
                     var cd6: tool.Cooldown = this.cd;
                     var cd7: tool.Cooldown = this.cd;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cd6.setF("wait", cast(this._infos.props.duration, Float) * cd7.baseFps, false);
+                    cd6.setF("wait", cast(this.infos.props.duration, Float) * cd7.baseFps, false);
                 }
             case "wantCcAttack":
                 this.currentSkill = 0;
@@ -769,10 +763,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     cd4 = this.cd;
                     cd5 = this.cd;
                     infTeleportCharge2 = this.infTeleport.charge;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cd4.setF("nextIsDash", (infTeleportCharge2 + cast(this._infos.props.duration, Float)) * cd5.baseFps, false);
+                    cd4.setF("nextIsDash", (infTeleportCharge2 + cast(this.infos.props.duration, Float)) * cd5.baseFps, false);
                     return;
                 }
             } else {
@@ -784,10 +775,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 cd3 = this.cd;
                 cd2 = this.cd;
                 infTeleportCharge = this.infTeleport.charge;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                cd3.setF("nextIsDash", (infTeleportCharge + cast(this._infos.props.duration, Float)) * cd2.baseFps, false);
+                cd3.setF("nextIsDash", (infTeleportCharge + cast(this.infos.props.duration, Float)) * cd2.baseFps, false);
                 if (this.cd.has("dashPhaseInterrupt")) {
                     this.startClimbing();
                 }
@@ -1161,10 +1149,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                     var dir: Int;
                     dir = this.dir;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    this.dx = dir * cast(this._infos.props.speed, Float);
+                    this.dx = dir * cast(this.infos.props.speed, Float);
                     if (this.frict >= 0.99) {
                         super.enableAllPhysics();
                     }

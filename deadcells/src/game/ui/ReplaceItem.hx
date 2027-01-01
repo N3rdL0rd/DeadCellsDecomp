@@ -792,35 +792,7 @@ class ReplaceItem extends Process {
                     if (item3._itemData == null) {
                         var kindId:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind2: tool.InventItemKind = item3.kind;
-                        switch (kind2) {
-                            case Weapon(id):
-                                kindId = id;
-                            case Active(id):
-                                kindId = id;
-                            case Talisman(id):
-                                kindId = id;
-                            case BagItem(id):
-                                kindId = id;
-                            case __D_Passive:
-                                kindId = null;
-                            case Consumable(id):
-                                kindId = id;
-                            case PreciousLoot(id):
-                                kindId = id;
-                            case Meta(id):
-                                kindId = id;
-                            case Perk(id):
-                                kindId = id;
-                            case Skin(id):
-                                kindId = id;
-                            case Head(id):
-                                kindId = id;
-                            case Aspect(id):
-                                kindId = id;
-                            case BossRushStatueUnlock(id):
-                                kindId = id;
-                        }
+                        kindId = item3.getKindId();
                         item3._itemData = dataItem.byId.get(kindId);
                     }
                     itemData = (item3._itemData);
@@ -831,35 +803,7 @@ class ReplaceItem extends Process {
                         if (item4._itemData == null) {
                             var kindId:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind3: tool.InventItemKind = item4.kind;
-                            switch (kind3) {
-                                case Weapon(id):
-                                    kindId = id;
-                                case Active(id):
-                                    kindId = id;
-                                case Talisman(id):
-                                    kindId = id;
-                                case BagItem(id):
-                                    kindId = id;
-                                case __D_Passive:
-                                    kindId = null;
-                                case Consumable(id):
-                                    kindId = id;
-                                case PreciousLoot(id):
-                                    kindId = id;
-                                case Meta(id):
-                                    kindId = id;
-                                case Perk(id):
-                                    kindId = id;
-                                case Skin(id):
-                                    kindId = id;
-                                case Head(id):
-                                    kindId = id;
-                                case Aspect(id):
-                                    kindId = id;
-                                case BossRushStatueUnlock(id):
-                                    kindId = id;
-                            }
+                            kindId = item4.getKindId();
                             item4._itemData = dataItem2.byId.get(kindId);
                         }
                         itemData2 = (item4._itemData);

@@ -1050,10 +1050,7 @@ class Librarian extends en.Mob {
                 var framesToSec: Float = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
                 var laserBeamSkill2: OldSkill = this.laserBeamSkill;
                 var r: Float = framesToSec / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var range: Float = (cast(this._infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
+                var range: Float = (cast(this.infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
                 var dest3: tool.FPoint = this.dest;
                 var aTarget4: Entity = this.aTarget;
                 var x: Float = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
@@ -1130,10 +1127,7 @@ class Librarian extends en.Mob {
                 if (range < dist) {
                     var min: Float;
                     min = Math.min((dist - range) / (range * 3.0), 1.0);
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    speed = 1.0 + min * cast(this._infos.props.maxSpeed, Float);
+                    speed = 1.0 + min * cast(this.infos.props.maxSpeed, Float);
                 } else {
                     speed = 1.0;
                 }

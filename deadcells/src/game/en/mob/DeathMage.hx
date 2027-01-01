@@ -188,14 +188,8 @@ class DeathMage extends en.Mob {
         var book: HSprite = this.book;
         book.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         book.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor, outer: this._infos.glowOuterColor }];
+        var glowInnerColor: Int = cast(this.infos.glowInnerColor, Int);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor, outer: this.infos.glowOuterColor }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.book.addShader(glowShader) : GlowKey);
     }

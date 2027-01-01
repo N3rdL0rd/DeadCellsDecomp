@@ -117,14 +117,8 @@ class Shielder extends en.Mob {
                 }
                 if (!this.cd.hasSetS("tick", 0.2, false)) {
                     this.shieldingSomeone = false;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var propsRange: Null<Float> = this._infos.props.range;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var d2: Float = cast(propsRange, Float) * cast(this._infos.props.range, Float);
+                    var propsRange: Null<Float> = this.infos.props.range;
+                    var d2: Float = cast(propsRange, Float) * cast(this.infos.props.range, Float);
                     for (e in this._team.members) {
                         if (e == this) {
                             continue;
@@ -160,10 +154,7 @@ class Shielder extends en.Mob {
                             }
                             if (roomAt == roomAt2 && Std.is(e, en.Mob)) {
                                 var e2: en.Mob = (cast e : en.Mob);
-                                if (e2._infos == null) {
-                                    e2._infos = Data.mob.byId.get(e2.type);
-                                }
-                                if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob") && !e2.hidden) {
+                                if (!cast(e2.infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob") && !e2.hidden) {
                                     e2.setAffectS(28, 0.4);
                                     if (!this.isOnScreen && !e2.isOnScreen) {
                                         continue;

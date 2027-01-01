@@ -46,18 +46,9 @@ class Spiker extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
         super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.createLight(cast(this._infos.glowInnerColor, Int), cast 2, cast 8, null);
+        var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+        super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
+        super.createLight(cast(this.infos.glowInnerColor, Int), cast 2, cast 8, null);
     }
 
     public override function dispose(): Void {
@@ -531,25 +522,8 @@ class Spiker extends en.Mob {
             var diff: Float = this.right - baseX;
             var absDiff: Float = (diff < 0.0 ? -diff : diff);
             var propsDistance2: Float = cast(inf.props.distance, Float);
-            var hasColl2: Bool;
-            if (propsDistance2 >= absDiff) {
-                var levelMap5: LevelMap = this.getLevelMap();
-                var n9: Int = this.right + 1;
-                var n13: Int = this.tcy + 1;
-                hasColl2 = levelMap5.hasColl(n9, n13);
-            } else {
-                hasColl2 = false;
-            }
-            var flag4: Bool;
-            if (hasColl2) {
-                var levelMap6: LevelMap = this.getLevelMap();
-                var n14: Int = this.right + 1;
-                var tcy3: Int = this.tcy;
-                flag4 = !(levelMap6.hasColl(n14, tcy3));
-            } else {
-                flag4 = false;
-            }
-            if (!flag4) {
+            var hasColl2: Bool = propsDistance2 >= absDiff && this.getLevelMap().hasColl(this.right + 1, this.tcy + 1);
+            if (!(hasColl2 && !(this.getLevelMap().hasColl(this.right + 1, this.tcy)))) {
                 break;
             }
             var this4: en.mob.Spiker = this;

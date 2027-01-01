@@ -580,16 +580,7 @@ class HookChain extends Process {
                     if ((n7 >= 0 && n7 < levelMap.wid && hookedCy >= 0 && hookedCy < levelMap.hei ? levelMap.collisions[n7 + hookedCy * levelMap.wid] & 1 != 0 : true) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
                         this.hooked = null;
                     } else {
-                        var flag12: Bool;
-                        if (hookedMob != null) {
-                            if (hookedMob._infos == null) {
-                                hookedMob._infos = Data.mob.byId.get(hookedMob.type);
-                            }
-                            flag12 = hookedMob._infos.props.cannotBeHooked == true;
-                        } else {
-                            flag12 = false;
-                        }
-                        if (flag12) {
+                        if (hookedMob != null && hookedMob.infos.props.cannotBeHooked == true) {
                             var x: Float = this.hooked.get_shootX() - this.dir * this.maxChainLength * this.ratio;
                             this.owner.cx = Std.int(x / 24.0);
                             this.owner.xr = (x - this.owner.cx * 24) / 24.0;

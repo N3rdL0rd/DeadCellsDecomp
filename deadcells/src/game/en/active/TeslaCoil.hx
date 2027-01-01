@@ -501,40 +501,7 @@ class TeslaCoil extends en.active.Turret {
                         itemData8 = null;
                     } else {
                         var item3: tool.InventItem = this.item;
-                        if (item3._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind2: tool.InventItemKind = item3.kind;
-                            switch (kind2) {
-                                case Weapon(id):
-                                    enumParam = id;
-                                case Active(id):
-                                    enumParam = id;
-                                case Talisman(id):
-                                    enumParam = id;
-                                case BagItem(id):
-                                    enumParam = id;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(id):
-                                    enumParam = id;
-                                case PreciousLoot(id):
-                                    enumParam = id;
-                                case Meta(id):
-                                    enumParam = id;
-                                case Perk(id):
-                                    enumParam = id;
-                                case Skin(id):
-                                    enumParam = id;
-                                case Head(id):
-                                    enumParam = id;
-                                case Aspect(id):
-                                    enumParam = id;
-                                case BossRushStatueUnlock(id):
-                                    enumParam = id;
-                            }
-                            item3._itemData = dataItem.byId.get(enumParam);
-                        }
-                        itemData8 = (item3._itemData);
+                        itemData8 = (item3.getItemData());
                     }
                     aoeDurationS = rand * cast(itemData8.props.aoeDuration, Float);
                     if (this.item == null) {

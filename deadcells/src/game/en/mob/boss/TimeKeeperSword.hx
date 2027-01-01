@@ -423,10 +423,7 @@ class TimeKeeperSword extends Entity {
                 var glowInnerColor: Null<Int>;
                 glowInnerColor = be3._infos.glowInnerColor;
                 var be4: en.mob.boss.TimeKeeper = this.be;
-                if (be4._infos == null) {
-                    be4._infos = Data.mob.byId.get(be4.type);
-                }
-                be2.setGlowColor(cast(glowInnerColor, Int), be4._infos.glowOuterColor, null, sp);
+                be2.setGlowColor(cast(glowInnerColor, Int), be4.infos.glowOuterColor, null, sp);
                 this._level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.ots.push(sp);
             }

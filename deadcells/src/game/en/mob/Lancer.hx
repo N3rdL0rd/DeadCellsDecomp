@@ -139,16 +139,10 @@ class Lancer extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         if (this.areaHor == null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.areaHor = new tool.Area(cast(this._infos.props.range, Float) * 24.0, 18.0);
+            this.areaHor = new tool.Area(cast(this.infos.props.range, Float) * 24.0, 18.0);
             this.areaHor.setRelativePos(this, this.areaHor.widPx * 0.5, -10.0);
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.rangeVert = cast(this._infos.props.range, Float);
+        this.rangeVert = cast(this.infos.props.range, Float);
         this.atkFx = null;
         var r: Data.Mob_skill = super.getOldSkillInfos("cc1");
         var announced=false;
@@ -1181,10 +1175,7 @@ class Lancer extends en.Mob {
         }
     };
         if (this.areaVertUp == null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.areaVertUp = new tool.Area(18.0, cast(this._infos.props.range, Float) * 24.0);
+            this.areaVertUp = new tool.Area(18.0, cast(this.infos.props.range, Float) * 24.0);
             this.areaVertUp.setRelativePos(this, 15.0, -this.areaVertUp.heiPx * 0.5);
         }
         var inf3: Data.Mob_skill = super.getOldSkillInfos("ccTop");
@@ -1524,10 +1515,7 @@ class Lancer extends en.Mob {
         }
     };
         if (this.areaVertBot == null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.areaVertBot = new tool.Area(18.0, cast(this._infos.props.range, Float) * 24.0);
+            this.areaVertBot = new tool.Area(18.0, cast(this.infos.props.range, Float) * 24.0);
             this.areaVertBot.setRelativePos(this, 15.0, this.areaVertUp.heiPx * 0.5);
         }
         var inf4: Data.Mob_skill = super.getOldSkillInfos("ccBot");

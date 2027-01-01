@@ -209,10 +209,7 @@ class DoomBringer extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
         if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            speed = this._infos.props.speed;
+            speed = this.infos.props.speed;
         } else {
             speed = 1.0;
         }

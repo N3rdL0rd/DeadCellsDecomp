@@ -78,10 +78,7 @@ class Indulgence extends Power {
         this.owner._level.fx.playWeaponFx(this.owner, "fxIndulgence", 1.0, null, null, null);
         var targetMob: en.Mob = (cast this.target : en.Mob);
         targetMob.interruptSkills();
-        if (targetMob._infos == null) {
-            targetMob._infos = Data.mob.byId.get(targetMob.type);
-        }
-        if (!targetMob._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(targetMob, en.mob.AmazonBase)) {
+        if (!targetMob.infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(targetMob, en.mob.AmazonBase)) {
             targetMob.lockAiS(0.3);
         }
     }

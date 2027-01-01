@@ -762,113 +762,14 @@ class Decoy extends en.Mob {
         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind10: tool.InventItemKind;
         var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
-            item3._itemData = dataItem.byId.get(kindId);
-        }
-        var r: Float = 24.0 * cast(item3._itemData.props.distance, Float);
+        var r: Float = 24.0 * cast(item3.getItemData().props.distance, Float);
         this._level.fx.decoyExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r);
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
         this._level.viewport.shakeS(0.7, 1.5, 2.0);
         var item4: tool.InventItem = this.item;
-        if (item4._itemData == null) {
-            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind3: tool.InventItemKind = item4.kind;
-            switch (kind3) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
-            item4._itemData = dataItem2.byId.get(kindId);
-        }
-        var throwPow: Null<Float> = item4._itemData.props.bump;
+        var throwPow: Null<Float> = item4.getItemData().props.bump;
         var item5: tool.InventItem = this.item;
-        if (item5._itemData == null) {
-            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind4: tool.InventItemKind = item5.kind;
-            switch (kind4) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
-            item5._itemData = dataItem3.byId.get(kindId);
-        }
-        var n: Null<Int> = item5._itemData.props.count;
+        var n: Null<Int> = item5.getItemData().props.count;
         var n71: Int = 0;
         while (true) {
             if (n71 >= cast(n, Int)) {
@@ -882,35 +783,7 @@ class Decoy extends en.Mob {
             var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind5: tool.InventItemKind = item7.kind;
-                switch (kind5) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
+                kindId = item7.getKindId();
                 var byId2: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                 item7._itemData = dataItem4.byId.get(kindId);
             }

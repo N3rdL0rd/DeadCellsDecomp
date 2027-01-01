@@ -392,10 +392,7 @@ class Pokecharge extends Power {
                 user = pr.Game.ME.user;
                 var target: en.Mob;
                 target = this.target;
-                if (target._infos == null) {
-                    target._infos = Data.mob.byId.get(target.type);
-                }
-                k = user.getPokebombBlueprintFor(target._infos.id.toString(), (cast this.owner : en.Hero).blueprints);
+                k = user.getPokebombBlueprintFor(target.infos.id.toString(), (cast this.owner : en.Hero).blueprints);
             } else {
                 k = this.target.forcedBlueprint;
             }

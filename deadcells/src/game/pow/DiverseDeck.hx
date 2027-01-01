@@ -109,10 +109,7 @@ class DiverseDeckBase extends PassivePower {
         dh.score(function(element6) return element6.elite ? 10.0 : 0.0);
         dh.score(function(element7) return element7.aTarget == this.owner ? 5.0 : 0.0);
         dh.score(function(element8) {
-            if (element8._infos == null) {
-                element8._infos = Data.mob.byId.get(element8.type);
-            }
-            var life: Dynamic = element8._infos.life;
+            var life: Dynamic = element8.infos.life;
             var rand: libs.Rand = null;
             var flag3: Bool = false;
             var life3: Float;

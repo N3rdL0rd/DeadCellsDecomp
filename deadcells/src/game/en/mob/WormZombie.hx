@@ -71,10 +71,7 @@ class WormZombie extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("walk", 1, this._infos.props.moveSpeedMul, this.isWalking);
+        anim.registerStateAnim("walk", 1, this.infos.props.moveSpeedMul, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -213,10 +210,7 @@ class WormZombie extends en.Mob {
         if (this.aTarget != null) {
             worm.setNemesisTarget(this.aTarget);
         }
-        if (worm._infos == null) {
-            worm._infos = Data.mob.byId.get(worm.type);
-        }
-        var mInf: Data.Mob = worm._infos;
+        var mInf: Data.Mob = worm.infos;
         this._level.fx.dirtExplosion((worm.cx + worm.xr) * 24.0, (worm.cy + worm.yr) * 24.0 - worm.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         var hero2: en.Hero = pr.Game.ME.hero;
         var flag: Bool;

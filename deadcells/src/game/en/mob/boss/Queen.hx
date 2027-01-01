@@ -871,14 +871,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var this5: en.mob.boss.Queen = this;
                     var cy2: Int = this5.cy;
                     var belowCy: Int = cy2 + 1;
-                    var hasColl2: Bool;
-                    if (playDuration.hasColl(cx, belowCy)) {
-                        var levelMap2: LevelMap = this.getLevelMap();
-                        var cy3: Int = this.cy;
-                        hasColl2 = levelMap2.hasColl(cx, cy3);
-                    } else {
-                        hasColl2 = true;
-                    }
+                    var hasColl2: Bool = !playDuration.hasColl(cx, belowCy) || this.getLevelMap().hasColl(cx, this.cy);
                     if (hasColl2) {
                         break;
                     }
@@ -903,13 +896,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cy5: Int = grabAttack3.cy;
                     var belowCy: Int = cy5 + 1;
                     var hasColl: Bool;
-                    if (grabAttack2.hasColl(cx, belowCy)) {
-                        var levelMap3: LevelMap = this.getLevelMap();
-                        var cy6: Int = this.cy;
-                        hasColl = levelMap3.hasColl(cx, cy6);
-                    } else {
-                        hasColl = true;
-                    }
+                    hasColl = !grabAttack2.hasColl(cx, belowCy) || this.getLevelMap().hasColl(cx, this.cy);
                     if (hasColl) {
                         break;
                     }
@@ -5557,10 +5544,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var nemesisTarget3: Entity = this.nemesisTarget;
         var realHeroX: Float = (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 + (nemesisTarget3.dx + nemesisTarget3.bdx);
         var realDist: Float = Math.abs((this.cx + this.xr) * 24.0 - realHeroX);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var isFar: Bool = realDist >= cast(this._infos.props.far, Float) * 24.0;
+        var isFar: Bool = realDist >= cast(this.infos.props.far, Float) * 24.0;
         this.shieldAnnoyanceLevel += this.attackDealtMemory.parried;
         var rl: RandList<tool.skill.OldMobSkill> = new RandList(null, cast null);
         if (isFar) {
@@ -5611,10 +5595,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.nbCombo--;
         this.comboEnderDone = false;
         var shieldAnnoyanceLevel: Int = this.shieldAnnoyanceLevel;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var chanceOfShieldFury: Float = shieldAnnoyanceLevel / cast(this._infos.props.actionCost, Float);
+        var chanceOfShieldFury: Float = shieldAnnoyanceLevel / cast(this.infos.props.actionCost, Float);
         var alea: Float = Math.random();
         this.isAntiShieldCombo = alea < chanceOfShieldFury && !this.get_isInTutorialPhase();
         if (this.isAntiShieldCombo) {
@@ -6036,10 +6017,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    flag = dist > cast(this._infos.props.near, Float);
+                    flag = dist > cast(this.infos.props.near, Float);
                 } else {
                     flag = false;
                 }
@@ -6048,10 +6026,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var inRange: Bool;
                     if (this.nemesisTarget.cy < this.cy) {
                         var dist: Float = Math.abs(this.nemesisTarget.cx - this.cx);
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        inRange = dist < cast(this._infos.props.near, Float);
+                        inRange = dist < cast(this.infos.props.near, Float);
                     } else {
                         inRange = false;
                     }
@@ -6118,10 +6093,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (!this.detectedUrgentThreat() && !this.cd.has("defensiveStanceEnd")) {
                         var cdRecv = this.cd;
                         var cdFps = this.cd;
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        cdRecv.setF("defensiveStanceEnd", cast(this._infos.props.duration, Float) / ((this.bossLevel + 1) / 2.0) * cdFps.baseFps, false);
+                        cdRecv.setF("defensiveStanceEnd", cast(this.infos.props.duration, Float) / ((this.bossLevel + 1) / 2.0) * cdFps.baseFps, false);
                     }
                 }
             }
@@ -7298,19 +7270,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case 2, 4, 6:
                 delayMul = 0.1;
             case 3:
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                delayMul = this._infos.props.delay;
+                delayMul = this.infos.props.delay;
             case 5:
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var propsDelay: Null<Float> = this._infos.props.delay;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                delayMul = cast(propsDelay, Float) * cast(this._infos.props.delay, Float);
+                var propsDelay: Null<Float> = this.infos.props.delay;
+                delayMul = cast(propsDelay, Float) * cast(this.infos.props.delay, Float);
             default:
                 delayMul = 1.0;
         }
@@ -7324,19 +7287,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case 2, 4, 6:
                 speedMul = cast 3;
             case 3:
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                speedMul = this._infos.props.speed;
+                speedMul = this.infos.props.speed;
             case 5:
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var propsSpeed: Null<Float> = this._infos.props.speed;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                speedMul = cast(propsSpeed, Float) * cast(this._infos.props.speed, Float);
+                var propsSpeed: Null<Float> = this.infos.props.speed;
+                speedMul = cast(propsSpeed, Float) * cast(this.infos.props.speed, Float);
             default:
                 speedMul = 1.0;
         }

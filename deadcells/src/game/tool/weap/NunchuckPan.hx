@@ -387,14 +387,8 @@ class NunchuckPan extends tool.Weapon {
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = owner3;
                 var hasColl: Bool;
-                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = owner3.getLevelMap();
-                    var eCx2: Int = e.cx;
-                    var eCy2: Int = e.cy;
-                    hasColl = levelMap.hasColl(eCx2, eCy2);
-                } else {
-                    hasColl = false;
-                }
+                hasColl = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                    && owner3.getLevelMap().hasColl(e.cx, e.cy);
                 if (hasColl) {
                     flag8 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {

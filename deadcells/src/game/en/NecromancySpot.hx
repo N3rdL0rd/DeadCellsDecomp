@@ -230,15 +230,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var fx2: Fx = this._level.fx;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var activator2: en.mob.Necromant = this.activator;
-        if (activator2._infos == null) {
-            activator2._infos = Data.mob.byId.get(activator2.type);
-        }
-        var glowOuterColor: Null<Int> = activator2._infos.glowOuterColor;
+        var glowOuterColor: Null<Int> = activator2.infos.glowOuterColor;
         var activator3: en.mob.Necromant = this.activator;
-        if (activator3._infos == null) {
-            activator3._infos = Data.mob.byId.get(activator3.type);
-        }
-        var glowInnerColor: Null<Int> = activator3._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = activator3.infos.glowInnerColor;
         var necromant: en.mob.Necromant = this.activator;
         var soul: en.SmallSoul = this.smallSoul;
         var ftime: Float = pr.Game.ME.ftime;

@@ -226,10 +226,7 @@ class BeholderTtcl extends en.Mob {
         this.resistStun = this.bLevel * 0.2;
         var tLock: Int = 2;
         var oldRatio: Float = super.getLifeRatio();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var life: Dynamic = this._infos.life;
+        var life: Dynamic = this.infos.life;
         var rand: libs.Rand = null;
         var flag: Bool = false;
         var life3: Float;

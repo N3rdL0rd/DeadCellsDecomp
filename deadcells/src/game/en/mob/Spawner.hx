@@ -106,14 +106,8 @@ class Spawner extends en.Mob {
         var fx2: Fx = this._level.fx;
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        fx2.solidExplosion(xPx, centerY, cast(flesh, Int), cast(this._infos.flesh2, Int));
+        var flesh: Null<Int> = this.infos.flesh1;
+        fx2.solidExplosion(xPx, centerY, cast(flesh, Int), cast(this.infos.flesh2, Int));
         this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
         Splatter.explosion(this);
         var lAudio = this._level.lAudio;
@@ -348,10 +342,7 @@ class Spawner extends en.Mob {
         var flag: Bool;
         if (!this.cd.hasSetS("check", 0.1, false)) {
             var life: Int = this.life;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = life >= cast(this._infos.props.actionCost, Float) * 1.5;
+            flag = life >= cast(this.infos.props.actionCost, Float) * 1.5;
         } else {
             flag = false;
         }
@@ -477,9 +468,7 @@ class Spawner extends en.Mob {
                                 }
                                 this._level.fx.slimeGround(tx, ty, 16088594, 10634812, null);
                             }, 0.4);
-                            this.life -= Std.int(Const.scaleMobValueToTier(({ if (this._infos == null) {
-                                this._infos = Data.mob.byId.get(this.type);
-                            } this._infos; }).props.actionCost, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)));
+                            this.life -= Std.int(Const.scaleMobValueToTier(({ this.infos; }).props.actionCost, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)));
                             if (this.life <= 0) {
                                 this.onDie();
                             }

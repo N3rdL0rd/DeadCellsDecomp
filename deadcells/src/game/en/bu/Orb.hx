@@ -190,40 +190,7 @@ class Orb extends en.Bullet {
                     var parent3: Entity = this.parent;
                     var item2: tool.InventItem = this.item;
                     var item3: tool.InventItem = this.item;
-                    if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind2: tool.InventItemKind = item3.kind;
-                        switch (kind2) {
-                            case Weapon(id):
-                                enumParam = id;
-                            case Active(id):
-                                enumParam = id;
-                            case Talisman(id):
-                                enumParam = id;
-                            case BagItem(id):
-                                enumParam = id;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(id):
-                                enumParam = id;
-                            case PreciousLoot(id):
-                                enumParam = id;
-                            case Meta(id):
-                                enumParam = id;
-                            case Perk(id):
-                                enumParam = id;
-                            case Skin(id):
-                                enumParam = id;
-                            case Head(id):
-                                enumParam = id;
-                            case Aspect(id):
-                                enumParam = id;
-                            case BossRushStatueUnlock(id):
-                                enumParam = id;
-                        }
-                        item3._itemData = dataItem.byId.get(enumParam);
-                    }
-                    propsDps = item3._itemData.props.dps;
+                    propsDps = item3.getItemData().props.dps;
                     if (propsDps == null) {
                         propsDps2 = 0.0;
                     } else {

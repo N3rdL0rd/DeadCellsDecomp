@@ -38,24 +38,8 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
         var possibleMobs: Array<en.Mob> = ([] : Array<en.Mob>);
         for (item in this.parent._level.getEntities(en.Mob)) {
             var active: Bool;
-            if (item.isOnScreen) {
-                if (item._infos == null) {
-                    item._infos = Data.mob.byId.get(item.type);
-                }
-                active = item._infos.active;
-            } else {
-                active = false;
-            }
-            var flag: Bool;
-            if (active) {
-                if (item._infos == null) {
-                    item._infos = Data.mob.byId.get(item.type);
-                }
-                flag = item._infos.group != Data.Mob_group.Other;
-            } else {
-                flag = false;
-            }
-            if (flag && !item.cd.has("isClone")) {
+            active = item.isOnScreen && item.infos.active;
+            if (active && item.infos.group != Data.Mob_group.Other && !item.cd.has("isClone")) {
                 possibleMobs.push(item);
             }
         }

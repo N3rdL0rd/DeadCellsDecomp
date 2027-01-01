@@ -82,10 +82,7 @@ class HandHook extends tool.Weapon {
             e.colorBlink(propsColor, cast 1, 0.3);
             e.spr.get_anim().suspendForF(18.0);
             var mob: en.Mob = (cast e : en.Mob);
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            if (cast(mob._infos.props.bumpResistance, Float) < 1.0) {
+            if (cast(mob.infos.props.bumpResistance, Float) < 1.0) {
                 this.enemiesToDrag.push(e);
             }
         }

@@ -186,10 +186,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
             speed = super.getOldSkillInfos("roll").props.speed;
         } else {
             if (this.get_isRunning()) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                speed = this._infos.props.speed;
+                speed = this.infos.props.speed;
             } else {
                 speed = cast 1;
             }

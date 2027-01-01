@@ -118,10 +118,7 @@ class Rat extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("run", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        anim.registerStateAnim("run", 1, this.infos.props.walkAnimSpeed, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -230,14 +227,8 @@ class Rat extends en.Mob {
         atk.playReleaseSfx(null, null);
     };
         atk.dynOnInterrupt = function(r: Float) {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
+        var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+        this.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         this.spr.get_anim().stopWithStateAnims();
         var oldSkill: OldSkill = this.getOldSkill("nibble");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -296,10 +287,7 @@ class Rat extends en.Mob {
             if (this.aTarget != null) {
                 var aTarget2: Entity = this.aTarget;
                 var dx: Float = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                tooClose = (dx < 0.0 ? -dx : dx) <= cast(this._infos.props.near, Float);
+                tooClose = (dx < 0.0 ? -dx : dx) <= cast(this.infos.props.near, Float);
             } else {
                 tooClose = false;
             }
@@ -314,15 +302,9 @@ class Rat extends en.Mob {
                 }
                 var far: Float;
                 if (tooClose) {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    far = cast(this._infos.props.far, Float);
+                    far = cast(this.infos.props.far, Float);
                 } else {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var propsFar: Float = cast(this._infos.props.far, Float);
+                    var propsFar: Float = cast(this.infos.props.far, Float);
                     far = 3.0 + Math.random() * (propsFar - 3.0);
                 }
                 var pf: Platform = super.get_pf();
@@ -395,14 +377,8 @@ class Rat extends en.Mob {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "jumping") {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
+            var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         }
     }
 
@@ -432,14 +408,8 @@ class Rat extends en.Mob {
                 cd2.unset("jumping");
             }
             this.applyJumpHit();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
+            var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         }
     }
 

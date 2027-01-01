@@ -80,10 +80,7 @@ class SpikedSatyr extends en.Mob {
         this.spin = hSprite;
         this._level.scroller.addChildAt(this.spin, Const.DP_ROOM_MAIN_FX);
         var spin: HSprite = this.spin;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowOuterColor: Int = cast(this._infos.glowOuterColor, Int);
+        var glowOuterColor: Int = cast(this.infos.glowOuterColor, Int);
         spin.colorize(glowOuterColor);
         var value3: Float = Math.random() * 0.09999999999999998;
         this.sprScaleX = this.sprScaleY = 0.9 + value3;

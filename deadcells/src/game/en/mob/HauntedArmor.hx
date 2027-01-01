@@ -46,10 +46,7 @@ class HauntedArmor extends en.Mob {
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var dx: Float = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = (dx < 0.0 ? -dx : dx) > cast(this._infos.props.far, Float);
+            flag = (dx < 0.0 ? -dx : dx) > cast(this.infos.props.far, Float);
         } else {
             flag = false;
         }
@@ -69,10 +66,7 @@ class HauntedArmor extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
         if (this.shouldRun()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            speed = this._infos.props.speed;
+            speed = this.infos.props.speed;
         } else {
             speed = cast 1;
         }
@@ -251,10 +245,7 @@ class HauntedArmor extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            if (dist < cast(this._infos.props.near, Float) && this._level.game.hero.canBeDetected()) {
+            if (dist < cast(this.infos.props.near, Float) && this._level.game.hero.canBeDetected()) {
                 this.awake();
             }
         }
@@ -643,10 +634,7 @@ class HauntedArmor extends en.Mob {
     }
 
     public override function getAltEliteForm(): String {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return this._infos.id.toString();
+        return this.infos.id.toString();
     }
 
     public override function onEliteWakeUp(): Void {
@@ -1173,14 +1161,8 @@ class HauntedArmor extends en.Mob {
 
     public override function createBodyPart(): Array<en.BodyPart> {
         var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        bodyPartArray = en.BodyPart.fromEntity(this, [cast(flesh, Int), cast(this._infos.flesh2, Int)], (this.sprScaleX + this.sprScaleY) * 0.5, cast 1, false, null, false, "bodyPartHauntedArmor", null);
+        var flesh: Null<Int> = this.infos.flesh1;
+        bodyPartArray = en.BodyPart.fromEntity(this, [cast(flesh, Int), cast(this.infos.flesh2, Int)], (this.sprScaleX + this.sprScaleY) * 0.5, cast 1, false, null, false, "bodyPartHauntedArmor", null);
         return bodyPartArray;
     }
 
@@ -1251,14 +1233,8 @@ class HauntedArmorAxe extends Entity {
         super.set_easeSpritePos(true);
         var mobParent: en.Mob = (cast this.parent : en.Mob);
         if (mobParent != null) {
-            if (mobParent._infos == null) {
-                mobParent._infos = Data.mob.byId.get(mobParent.type);
-            }
-            var glowInnerColor: Null<Int> = mobParent._infos.glowInnerColor;
-            if (mobParent._infos == null) {
-                mobParent._infos = Data.mob.byId.get(mobParent.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), mobParent._infos.glowOuterColor, null, null);
+            var glowInnerColor: Null<Int> = mobParent.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), mobParent.infos.glowOuterColor, null, null);
         }
     }
 

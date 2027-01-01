@@ -1372,51 +1372,20 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             if (musicIntro != null) {
                 musicLoop.getData();
             }
-            var flag: Bool;
-            if (this.boss != null) {
-                var boss3: en.mob.Boss = this.boss;
-                if (boss3._infos == null) {
-                    boss3._infos = Data.mob.byId.get(boss3.type);
-                }
-                flag = boss3._infos.props.combatMusic != null;
-            } else {
-                flag = false;
-            }
-            if (flag) {
+            if (this.boss != null && this.boss.infos.props.combatMusic != null) {
                 var boss4: en.mob.Boss = this.boss;
-                if (boss4._infos == null) {
-                    boss4._infos = Data.mob.byId.get(boss4.type);
-                }
-                tool.MusicManager.preload(boss4._infos.props.combatMusic);
+                tool.MusicManager.preload(boss4.infos.props.combatMusic);
                 var boss2: en.mob.Boss = this.boss;
-                if (boss2._infos == null) {
-                    boss2._infos = Data.mob.byId.get(boss2.type);
-                }
-                tool.MusicManager.preload(boss2._infos.props.combatMusicIntro);
+                tool.MusicManager.preload(boss2.infos.props.combatMusicIntro);
             }
             Audio.ME.playMusic(musicLoop, musicIntro);
-            var hasCombatMusic: Bool;
-            if (this.alreadyInBossCombat()) {
-                var boss5: en.mob.Boss = this.boss;
-                if (boss5._infos == null) {
-                    boss5._infos = Data.mob.byId.get(boss5.type);
-                }
-                hasCombatMusic = boss5._infos.props.combatMusic != null;
-            } else {
-                hasCombatMusic = false;
-            }
+            var hasCombatMusic: Bool = this.alreadyInBossCombat() && this.boss.infos.props.combatMusic != null;
             if (hasCombatMusic) {
                 var me: Audio = Audio.ME;
                 var boss6: en.mob.Boss = this.boss;
-                if (boss6._infos == null) {
-                    boss6._infos = Data.mob.byId.get(boss6.type);
-                }
-                var loop: hxd.res.Sound = tool.MusicManager.get(boss6._infos.props.combatMusic, null);
+                var loop: hxd.res.Sound = tool.MusicManager.get(boss6.infos.props.combatMusic, null);
                 var boss7: en.mob.Boss = this.boss;
-                if (boss7._infos == null) {
-                    boss7._infos = Data.mob.byId.get(boss7.type);
-                }
-                me.overrideMusic(loop, tool.MusicManager.get(boss7._infos.props.combatMusicIntro, null), null);
+                me.overrideMusic(loop, tool.MusicManager.get(boss7.infos.props.combatMusicIntro, null), null);
             }
         }
         this.onMusicInitialized();
@@ -2146,35 +2115,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                     (new en.inter.VaniaAltar(this, cx, cy, i)).init();
                                 case "AnyUp", "BSUp", "BTUp", "BrutalityUp", "SurvivalUp", "TSUp", "TacticUp", "TwitchAnyUp", "TwitchBSUp", "TwitchBTUp", "TwitchTSUp":
                                     if (this.game.data._twitchMode && this.game.data.twitchCommunityScroll) {
-                                        var kindId:String;                                    var iKind2: tool.InventItemKind = i.kind;
-                                        switch (iKind2) {
-                                            case Weapon(id):
-                                                kindId = id;
-                                            case Active(id):
-                                                kindId = id;
-                                            case Talisman(id):
-                                                kindId = id;
-                                            case BagItem(id):
-                                                kindId = id;
-                                            case __D_Passive:
-                                                kindId = null;
-                                            case Consumable(id):
-                                                kindId = id;
-                                            case PreciousLoot(id):
-                                                kindId = id;
-                                            case Meta(id):
-                                                kindId = id;
-                                            case Perk(id):
-                                                kindId = id;
-                                            case Skin(id):
-                                                kindId = id;
-                                            case Head(id):
-                                                kindId = id;
-                                            case Aspect(id):
-                                                kindId = id;
-                                            case BossRushStatueUnlock(id):
-                                                kindId = id;
-                                        }
+                                        var kindId: String = i.getKindId();
                                         switch(kindId) { case null: {} default:
                                             switch (kindId) {
                                                 case "AnyUp":

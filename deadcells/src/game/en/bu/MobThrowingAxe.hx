@@ -51,14 +51,8 @@ class MobThrowingAxe extends en.Bullet {
         spr.set(null, "axe");
         this.rot = this.spr.rotation;
         var m: en.Mob = (cast this.parent : en.Mob);
-        if (m._infos == null) {
-            m._infos = Data.mob.byId.get(m.type);
-        }
-        var glowInnerColor: Null<Int> = m._infos.glowInnerColor;
-        if (m._infos == null) {
-            m._infos = Data.mob.byId.get(m.type);
-        }
-        super.setGlowColor(cast(glowInnerColor, Int), m._infos.glowOuterColor, null, null);
+        var glowInnerColor: Null<Int> = m.infos.glowInnerColor;
+        super.setGlowColor(cast(glowInnerColor, Int), m.infos.glowOuterColor, null, null);
         var retinas: Array<HSprite> = ([] : Array<HSprite>);
         retinas[2] = cast null;
         this.retinas = retinas;

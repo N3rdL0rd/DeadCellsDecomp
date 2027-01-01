@@ -39,10 +39,7 @@ class Golem extends en.Mob {
 
     public function setAngry(): Void {
         this.isAngry = true;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.setGlowColor(cast(this._infos.glowInnerColor, Int), 14025218, null, this.spr);
+        super.setGlowColor(cast(this.infos.glowInnerColor, Int), 14025218, null, this.spr);
         this.initSkills();
     }
 

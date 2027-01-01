@@ -255,14 +255,8 @@ class Merchant extends en.Interactive {
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
             var hasColl: Bool;
-            if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = gameHero2.cx;
-                var cy2: Int = gameHero2.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(gameHero2.cx, gameHero2.cy);
             if (hasColl) {
                 flag = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
             } else {

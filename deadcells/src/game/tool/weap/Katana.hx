@@ -140,10 +140,7 @@ class Katana extends tool.Weapon {
                             this.atkTpDmgMul += { var value4 = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float); (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)); };
                             if (Std.is(e2, en.Mob)) {
                                 var e1_2: en.Mob = (cast e2 : en.Mob);
-                                if (e1_2._infos == null) {
-                                    e1_2._infos = Data.mob.byId.get(e1_2.type);
-                                }
-                                if (!e1_2._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e2, en.mob.AmazonBase)) {
+                                if (!e1_2.infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e2, en.mob.AmazonBase)) {
                                     (cast e2 : en.Mob).lockAiS(0.7);
                                     (cast e2 : en.Mob).spr.get_anim().pauseCurrentAnim();
                                 }

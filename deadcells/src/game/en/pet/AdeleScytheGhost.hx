@@ -57,10 +57,7 @@ class AdeleScytheGhost extends en.Mob {
         this.detectsWater = false;
         this.sprData = sprData;
         var sprDataMob: en.Mob = sprData.mob;
-        if (sprDataMob._infos == null) {
-            sprDataMob._infos = Data.mob.byId.get(sprDataMob.type);
-        }
-        if (sprDataMob._infos.group == Data.Mob_group.Flying) {
+        if (sprDataMob.infos.group == Data.Mob_group.Flying) {
             this.isFlying = true;
             this.hasGravity = false;
             this.cy += this.flyingOffsetCy;
@@ -69,10 +66,7 @@ class AdeleScytheGhost extends en.Mob {
         this.radius = sprData.mob.radius;
         this.initSprState();
         var sprDataMob2: en.Mob = sprData.mob;
-        if (sprDataMob2._infos == null) {
-            sprDataMob2._infos = Data.mob.byId.get(sprDataMob2.type);
-        }
-        var life: Dynamic = sprDataMob2._infos.life;
+        var life: Dynamic = sprDataMob2.infos.life;
         var life3: Float;
         var rangeRng: libs.Rand = null;
         var rangeDeterministic: Bool = false;
@@ -152,10 +146,7 @@ class AdeleScytheGhost extends en.Mob {
         this.onScreenPadding = 20;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        cd2.setF("lifeSpan", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("lifeSpan", cast(this.infos.props.duration, Float) * cd3.baseFps, false);
         var length: Int = this._level.getEntities(en.pet.AdeleScytheGhost).length;
         if (length > 6) {
             for (g in this._level.getEntities(en.pet.AdeleScytheGhost)) {
@@ -186,10 +177,7 @@ class AdeleScytheGhost extends en.Mob {
         if (!this.isFlying && copiedStateAnim.group.indexOf("walk", null) != -1 || copiedStateAnim.group.indexOf("Walk", null) != -1) {
             this.walkAnim = copiedStateAnim.group;
             var copiedStateAnimSpd: Float = copiedStateAnim.spd;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.walkAnimSpd = copiedStateAnimSpd * cast(this._infos.props.moveSpeedMul, Float);
+            this.walkAnimSpd = copiedStateAnimSpd * cast(this.infos.props.moveSpeedMul, Float);
         }
     }
     if (!this.isFlying && this.walkAnim == null) {
@@ -199,10 +187,7 @@ class AdeleScytheGhost extends en.Mob {
             }
             this.walkAnim = copiedStateAnim.group;
             var copiedStateAnimSpd2: Float = copiedStateAnim.spd;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.walkAnimSpd = copiedStateAnimSpd2 * cast(this._infos.props.moveSpeedMul, Float);
+            this.walkAnimSpd = copiedStateAnimSpd2 * cast(this.infos.props.moveSpeedMul, Float);
         }
     }
     this.copiedNrmShader = this.sprData.mob.nrmShader;
@@ -467,10 +452,7 @@ class AdeleScytheGhost extends en.Mob {
         var cdInst4: Bool;
         if (this.sprData.mob != null) {
             var sprDataMob: en.Mob = this.sprData.mob;
-            if (sprDataMob._infos == null) {
-                sprDataMob._infos = Data.mob.byId.get(sprDataMob.type);
-            }
-            cdInst4 = sprDataMob._infos.group == Data.Mob_group.Flying;
+            cdInst4 = sprDataMob.infos.group == Data.Mob_group.Flying;
         } else {
             cdInst4 = false;
         }

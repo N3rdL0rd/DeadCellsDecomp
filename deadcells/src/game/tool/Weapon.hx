@@ -1442,15 +1442,8 @@ class Weapon {
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = owner3;
-                var hasColl2: Bool;
-                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = owner3.getLevelMap();
-                    var eCx2: Int = e.cx;
-                    var eCy2: Int = e.cy;
-                    hasColl2 = levelMap.hasColl(eCx2, eCy2);
-                } else {
-                    hasColl2 = false;
-                }
+                var hasColl2: Bool = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                    && owner3.getLevelMap().hasColl(e.cx, e.cy);
                 if (hasColl2) {
                     flag12 = (cast owner3 : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast owner3 : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
@@ -2440,14 +2433,8 @@ class Weapon {
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = owner2;
             var hasColl: Bool;
-            if (Std.is(b, en.inter.Door) || Std.is(b, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = owner2.getLevelMap();
-                var cx2: Int = bullet.cx;
-                var cy2: Int = bullet.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(b, en.inter.Door) || Std.is(b, en.active.EtheralDoorSocle))
+                && owner2.getLevelMap().hasColl(bullet.cx, bullet.cy);
             var flag: Bool;
             if (hasColl) {
                 flag = (cast owner2 : Entity).sightCheckCase(bullet.cx - 1, bullet.cy, (null : Null<Int>)) || (cast owner2 : Entity).sightCheckCase(bullet.cx + 1, bullet.cy, (null : Null<Int>));

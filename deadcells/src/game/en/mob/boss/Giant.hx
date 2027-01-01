@@ -222,10 +222,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.rightShoulderSlotPoints = [new h2d.col.Point(cast 87, cast 138), new h2d.col.Point(cast 110, cast 128), new h2d.col.Point(cast 131, cast 132)];
         this.leftEyePoint = new h2d.col.Point();
         this.rightEyePoint = new h2d.col.Point();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.moveSpeed = cast(this._infos.props.speed, Float);
+        this.moveSpeed = cast(this.infos.props.speed, Float);
         this.hands = [this.leftHand, this.rightHand];
         if (pr.Game.ME.isBossRush()) {
             pr.Game.ME.bossRush.registerBoss(this);

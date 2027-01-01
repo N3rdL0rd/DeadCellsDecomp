@@ -717,10 +717,7 @@ class ZDoor extends en.Interactive {
         if (this._level.game.isTraining() && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo")) {
             by.fullHeal();
             for (mob in by._level.getEntities(en.Mob)) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                if (mob._infos.id == Data.MobKind.Scarecrow) {
+                if (mob.infos.id == Data.MobKind.Scarecrow) {
                     continue;
                 }
                 mob.destroy();

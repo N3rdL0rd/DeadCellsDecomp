@@ -400,14 +400,8 @@ class Worm extends en.Mob {
                         var rtLimit0:Null<Int> = null;
                         var rtOwner0:Entity = this;
                         var hasColl: Bool;
-                        if (Std.is(aTarget4, en.inter.Door) || Std.is(aTarget4, en.active.EtheralDoorSocle)) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx4: Int = aTarget4.cx;
-                            var cy2: Int = aTarget4.cy;
-                            hasColl = levelMap.hasColl(cx4, cy2);
-                        } else {
-                            hasColl = false;
-                        }
+                        hasColl = (Std.is(aTarget4, en.inter.Door) || Std.is(aTarget4, en.active.EtheralDoorSocle))
+                            && this.getLevelMap().hasColl(aTarget4.cx, aTarget4.cy);
                         if (hasColl) {
                             flag3 = super.sightCheckCase(aTarget4.cx - 1, aTarget4.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget4.cx + 1, aTarget4.cy, (null : Null<Int>));
                         } else {

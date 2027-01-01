@@ -76,24 +76,12 @@ class Pokebomb extends en.gr.GrenadeSkill {
             this.dropItem(this.item);
         } else {
             var t: en.Mob = (cast t : en.Mob);
-            var flag: Bool;
-            if (!t.elite) {
-                if (t._infos == null) {
-                    t._infos = Data.mob.byId.get(t.type);
-                }
-                flag = t._infos.genTags.has(Data.Mob_genTags.WorldBoss);
-            } else {
-                flag = true;
-            }
-            if (flag) {
+            if (t.elite || t.infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
                 super.popError(Lang.t._("Cette créature ne peut être transformée !"), null);
                 this.dropItem(this.item);
             } else {
                 user = this.getUser();
-                if (t._infos == null) {
-                    t._infos = Data.mob.byId.get(t.type);
-                }
-                if (user.getPokebombBlueprintFor(t._infos.id.toString(), cast this._level.game.hero.blueprints) == null) {
+                if (user.getPokebombBlueprintFor(t.infos.id.toString(), cast this._level.game.hero.blueprints) == null) {
                     super.popError(Lang.t._("Aucun nouveau schéma à tirer de cette créature."), null);
                     this.dropItem(this.item);
                 } else {

@@ -1532,35 +1532,7 @@ class HUD extends Process {
             var item2: Data.Item;
             if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item.kind;
-                switch (kind2) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
+                kindId = item.getKindId();
                 var item2: Data.Item = dataItem.byId.get(kindId);
                 item._itemData = (item2);
             }

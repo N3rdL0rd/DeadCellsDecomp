@@ -52,10 +52,7 @@ class U28_VacuumCleaner extends en.Mob {
         super.init();
         this.bumpResistance = 0.0;
         this.spikes = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.light = super.createLight(cast(this._infos.glowInnerColor, Int), cast 0, cast 8, null);
+        this.light = super.createLight(cast(this.infos.glowInnerColor, Int), cast 0, cast 8, null);
     }
 
     public override function initGfx(): Void {
@@ -79,16 +76,10 @@ class U28_VacuumCleaner extends en.Mob {
                 super.initSprite((Assets.lib.get("atlas/GoldGorgerSmall.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerSmall0_n));
             case 1:
                 super.initSprite((Assets.lib.get("atlas/GoldGorgerMiddle.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerMiddle0_n));
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                super.setGlowColor(cast(this._infos.glowInnerColor, Int), 16768303, null, this.spr);
+                super.setGlowColor(cast(this.infos.glowInnerColor, Int), 16768303, null, this.spr);
             case 2:
                 super.initSprite((Assets.lib.get("atlas/GoldGorgerbig.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerbig0_n));
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                super.setGlowColor(cast(this._infos.glowInnerColor, Int), 16768303, null, this.spr);
+                super.setGlowColor(cast(this.infos.glowInnerColor, Int), 16768303, null, this.spr);
         }
         this.spr.get_anim().registerStateAnim("Stun", 11, null, function(): Bool {
         if (this.cd != null) {
@@ -215,18 +206,9 @@ class U28_VacuumCleaner extends en.Mob {
             cd3.unset("disableEliteSkill");
         }
         this.state = en.mob.VacuumState.OofSize;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var propsPickUpScale: Null<Float> = this._infos.props.pickUpScale;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var dyn: Float = cast(this._infos.props.evolveThreshold[1], Float);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.upgrade(1, Math.ceil(cast(propsPickUpScale, Float) * (dyn - cast(this._infos.props.evolveThreshold[0], Float))), cast 2, true);
+        var propsPickUpScale: Null<Float> = this.infos.props.pickUpScale;
+        var dyn: Float = cast(this.infos.props.evolveThreshold[1], Float);
+        this.upgrade(1, Math.ceil(cast(propsPickUpScale, Float) * (dyn - cast(this.infos.props.evolveThreshold[0], Float))), cast 2, true);
         super.setAffectResist(89, 0.5);
         super.setAffectResist(90, 0.5);
         super.setAffectResist(88, 0.5);
@@ -944,14 +926,8 @@ class U28_VacuumCleaner extends en.Mob {
                 var light3: tool.EntityLight = this.light;
                 light3.invalidateDebug = true;
                 light3.l.setColor(16768303);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                super.setAffectS(120, 99999.0, this._infos.props.armor, null);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                this.bumpResistance = cast(this._infos.props.bumpResistance, Float);
+                super.setAffectS(120, 99999.0, this.infos.props.armor, null);
+                this.bumpResistance = cast(this.infos.props.bumpResistance, Float);
                 this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 35, 16757319, 1.7);
             case 2:
                 this.hei = 91.19999999999999;
@@ -963,10 +939,7 @@ class U28_VacuumCleaner extends en.Mob {
                 var light5: tool.EntityLight = this.light;
                 light5.invalidateDebug = true;
                 light5.l.setColor(16711680);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                this.bumpResistance = cast(this._infos.props.bumpResistance, Float) * 2.0;
+                this.bumpResistance = cast(this.infos.props.bumpResistance, Float) * 2.0;
                 this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 55, 16757319, 2.0);
         }
     }
@@ -1008,14 +981,8 @@ class U28_VacuumCleaner extends en.Mob {
                 var dyn: Float = cast(this._infos.props.evolveThreshold[0], Float);
                 if (dyn < moneyValue) {
                     this.state = en.mob.VacuumState.Medium;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    propsPickUpScale = this._infos.props.pickUpScale;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    this.upgrade(0, Math.ceil(cast(propsPickUpScale, Float) * cast(this._infos.props.evolveThreshold[0], Float) + 120.0), 1.5);
+                    propsPickUpScale = this.infos.props.pickUpScale;
+                    this.upgrade(0, Math.ceil(cast(propsPickUpScale, Float) * cast(this.infos.props.evolveThreshold[0], Float) + 120.0), 1.5);
                 }
             case 1:
                 var moneyValue3: Int = this.moneyValue;
@@ -1026,18 +993,9 @@ class U28_VacuumCleaner extends en.Mob {
                 var dyn2: Float = cast(this._infos.props.evolveThreshold[1], Float);
                 if (dyn2 < moneyValue4) {
                     this.state = en.mob.VacuumState.OofSize;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    propsPickUpScale2 = this._infos.props.pickUpScale;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    dyn3 = cast(this._infos.props.evolveThreshold[1], Float);
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    this.upgrade(1, Math.ceil(cast(propsPickUpScale2, Float) * (dyn3 - cast(this._infos.props.evolveThreshold[0], Float))), cast 2);
+                    propsPickUpScale2 = this.infos.props.pickUpScale;
+                    dyn3 = cast(this.infos.props.evolveThreshold[1], Float);
+                    this.upgrade(1, Math.ceil(cast(propsPickUpScale2, Float) * (dyn3 - cast(this.infos.props.evolveThreshold[0], Float))), cast 2);
                 }
             case 2:
                 if (this.life < this.maxLife) {

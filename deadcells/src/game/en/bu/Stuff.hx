@@ -158,10 +158,7 @@ class Stuff extends en.Bullet {
             var parent4: Entity = this.parent;
             this._level.fx.katanaZeroHitLine((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, e == null ? parent4.dir : (parent4.cx + parent4.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1, this.ang);
             var mob: en.Mob = cast e;
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            if (!(cast(mob._infos.props.bumpResistance, Float) >= 1.0)) {
+            if (!(cast(mob.infos.props.bumpResistance, Float) >= 1.0)) {
                 var parent5: Entity = this.parent;
                 e.safeTpTo(e.cx + (e == null ? parent5.dir : (parent5.cx + parent5.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), e.cy, e.xr, e.yr, false);
                 var parent6: Entity = this.parent;

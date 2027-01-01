@@ -205,14 +205,8 @@ class Mimic extends en.Mob {
             var hideSpr: HSprite = this.hideSpr;
             hideSpr.x = (this.cx + this.xr) * 24.0;
             hideSpr.y = (this.cy + this.yr) * 24.0;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, this.hideSpr);
+            var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, this.hideSpr);
         }
     }
 
@@ -519,10 +513,7 @@ class Mimic extends en.Mob {
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = function(): Bool {
         var lifeRatio: Float = this.getLifeRatio();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return lifeRatio > cast(this._infos.props.prct, Float);
+        return lifeRatio > cast(this.infos.props.prct, Float);
     };
         var dynOnChargeStart: (Void -> AnimManager) = () -> {
         atk2.playChargeSfx(null, null);
@@ -724,10 +715,7 @@ class Mimic extends en.Mob {
         }
         super.behaviourAi();
         var lifeRatio: Float = super.getLifeRatio();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (cast(this._infos.props.prct, Float) >= lifeRatio && !super.isUnconscious()) {
+        if (cast(this.infos.props.prct, Float) >= lifeRatio && !super.isUnconscious()) {
             if (this.shouldExplode) {
                 this.explode.prepare(null);
             } else {

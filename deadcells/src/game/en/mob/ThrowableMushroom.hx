@@ -1119,10 +1119,7 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 return false;
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            return dist <= cast(this._infos.props.near, Float);
+            return dist <= cast(this.infos.props.near, Float);
         }
         return true;
     }
@@ -1146,14 +1143,8 @@ class ThrowableMushroom extends en.Mob {
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = aTarget2;
             var hasColl: Bool;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = aTarget2.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && aTarget2.getLevelMap().hasColl(this.cx, this.cy);
             if (hasColl) {
                 flag = (cast aTarget2 : Entity).sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || (cast aTarget2 : Entity).sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
@@ -1479,10 +1470,7 @@ class ThrowableMushroom extends en.Mob {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    targetSeeMe = dist <= cast(this._infos.props.near, Float);
+                    targetSeeMe = dist <= cast(this.infos.props.near, Float);
                 } else {
                     targetSeeMe = false;
                 }
@@ -1574,10 +1562,7 @@ class ThrowableMushroom extends en.Mob {
         cd2.unset("hiding");
         super.removeAllAffects(96);
         super.removeAllAffects(97);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.bumpResistance = cast(this._infos.props.bumpResistance, Float);
+        this.bumpResistance = cast(this.infos.props.bumpResistance, Float);
         this.hidingSkill.startCooldown(null);
     }
 

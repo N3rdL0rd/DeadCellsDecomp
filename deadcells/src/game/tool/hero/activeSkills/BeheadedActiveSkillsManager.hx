@@ -525,35 +525,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     case "DarknessLantern":
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind3: tool.InventItemKind = i.kind;
-                            switch (kind3) {
-                                case Weapon(id):
-                                    kindId = id;
-                                case Active(id):
-                                    kindId = id;
-                                case Talisman(id):
-                                    kindId = id;
-                                case BagItem(id):
-                                    kindId = id;
-                                case __D_Passive:
-                                    kindId = null;
-                                case Consumable(id):
-                                    kindId = id;
-                                case PreciousLoot(id):
-                                    kindId = id;
-                                case Meta(id):
-                                    kindId = id;
-                                case Perk(id):
-                                    kindId = id;
-                                case Skin(id):
-                                    kindId = id;
-                                case Head(id):
-                                    kindId = id;
-                                case Aspect(id):
-                                    kindId = id;
-                                case BossRushStatueUnlock(id):
-                                    kindId = id;
-                            }
+                            kindId = i.getKindId();
                             var itemData: Data.Item = dataItem.byId.get(kindId);
                             i._itemData = itemData;
                         }

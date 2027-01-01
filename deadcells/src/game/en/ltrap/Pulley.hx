@@ -714,14 +714,8 @@ class Pulley extends en.LevelTrap {
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = hero3;
             var hasColl: Bool;
-            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = hero3.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                && hero3.getLevelMap().hasColl(this.cx, this.cy);
             if (hasColl) {
                 flag9 = (cast hero3 : Entity).sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || (cast hero3 : Entity).sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {

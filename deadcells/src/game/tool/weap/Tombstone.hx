@@ -222,10 +222,7 @@ class Tombstone extends tool.Weapon {
         if (super.isLastCycle() && Std.is(e, en.Mob)) {
             if (e.life > 0) {
                 mob2 = (cast e : en.Mob);
-                if (mob2._infos == null) {
-                    mob2._infos = Data.mob.byId.get(mob2.type);
-                }
-                flag = mob2._infos.genTags.has(Data.Mob_genTags.WorldBoss);
+                flag = mob2.infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = true;
             }

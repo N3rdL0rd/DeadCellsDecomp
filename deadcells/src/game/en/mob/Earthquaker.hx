@@ -132,10 +132,7 @@ class Earthquaker extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", super.getOldSkillInfos("cc1").props.speed, null, null);
         this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", cast 2, null, null);
@@ -152,14 +149,8 @@ class Earthquaker extends en.Mob {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "spikeBlink") {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
+            var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         }
     }
 

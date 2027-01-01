@@ -32,14 +32,7 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         var possibleMobs: Array<en.Mob> = ([] : Array<en.Mob>);
         for (item in this.parent._level.getEntities(en.Mob)) {
             var canBeElite: Bool;
-            if (item.isOnScreen) {
-                if (item._infos == null) {
-                    item._infos = Data.mob.byId.get(item.type);
-                }
-                canBeElite = item._infos.canBeElite;
-            } else {
-                canBeElite = false;
-            }
+            canBeElite = item.isOnScreen && item.infos.canBeElite;
             if (canBeElite && !item.elite) {
                 possibleMobs.push(item);
             }

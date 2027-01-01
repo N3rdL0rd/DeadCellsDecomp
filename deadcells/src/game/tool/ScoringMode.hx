@@ -57,10 +57,7 @@ class ScoringMode {
         this.isBossBattle = true;
         ScoringInfo.ME.onResize();
         for (m in this.game.curLevel.getEntities(en.Mob)) {
-            if (m._infos == null) {
-                m._infos = Data.mob.byId.get(m.type);
-            }
-            if (m._infos.genTags.toInt() & (cast(1, Int) << cast(2, Int)) == 0) {
+            if (m.infos.genTags.toInt() & (cast(1, Int) << cast(2, Int)) == 0) {
                 m.destroy();
             }
         }

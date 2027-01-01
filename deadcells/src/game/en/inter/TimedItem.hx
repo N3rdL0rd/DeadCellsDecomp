@@ -319,35 +319,7 @@ class TimedItem extends en.Interactive {
                     }
                     str = (onlyName : LocaleString).add(rtSuffix);
             }
-            var itemKind2: tool.InventItemKind = this.item.kind;
-            switch (itemKind2) {
-                case Weapon(id):
-                    onlyName = id;
-                case Active(id):
-                    onlyName = id;
-                case Talisman(id):
-                    onlyName = id;
-                case BagItem(id):
-                    onlyName = id;
-                case __D_Passive:
-                    onlyName = null;
-                case Consumable(id):
-                    onlyName = id;
-                case PreciousLoot(id):
-                    onlyName = id;
-                case Meta(id):
-                    onlyName = id;
-                case Perk(id):
-                    onlyName = id;
-                case Skin(id):
-                    onlyName = id;
-                case Head(id):
-                    onlyName = id;
-                case Aspect(id):
-                    onlyName = id;
-                case BossRushStatueUnlock(id):
-                    onlyName = id;
-            }
+            onlyName = this.item.getKindId();
             minimap.track(this, null, null, null, null, item3, str, onlyName);
         }
     }
@@ -402,14 +374,8 @@ class TimedItem extends en.Interactive {
             flag2 = false;
             n = null;
             by2 = by;
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                hasColl = false;
-            } else {
-                var levelMap: LevelMap = by.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            }
+            hasColl = !(!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle))
+                && by.getLevelMap().hasColl(this.cx, this.cy);
         } else {
             return false;
         }

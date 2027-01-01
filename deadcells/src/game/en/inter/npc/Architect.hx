@@ -97,14 +97,8 @@ class Architect extends en.inter.Npc {
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = this;
             var hasColl: Bool;
-            if (Std.is(gameHero3, en.inter.Door) || Std.is(gameHero3, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = gameHero3.cx;
-                var cy2: Int = gameHero3.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(gameHero3, en.inter.Door) || Std.is(gameHero3, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(gameHero3.cx, gameHero3.cy);
             if (hasColl) {
                 flag3 = super.sightCheckCase(gameHero3.cx - 1, gameHero3.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero3.cx + 1, gameHero3.cy, (null : Null<Int>));
             } else {

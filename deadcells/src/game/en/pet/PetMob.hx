@@ -199,10 +199,7 @@ class PetMob extends en.Mob {
         var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
         if (pt != null && this.parent.get_pf() != this.get_pf()) {
             this.teleJump.defaultOnExecute(ratio);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var flesh: Int = cast(this._infos.flesh1, Int);
+            var flesh: Int = cast(this.infos.flesh1, Int);
             this.cd.setS("tail", 99999.0, true);
             var arg0Cd2: tool.Cooldown = this.cd;
             arg0Cd2.unset("tailDelay");
@@ -264,14 +261,8 @@ class PetMob extends en.Mob {
         var fx2: Fx = this._level.fx;
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
+        var flesh: Null<Int> = this.infos.flesh1;
+        fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this.infos.flesh2, Int));
         super.destroy();
         var flag: Bool;
         if ((cast this.parent : en.Hero) != null) {

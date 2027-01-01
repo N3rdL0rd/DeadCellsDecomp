@@ -1019,12 +1019,8 @@ class Hero extends Entity {
             var mob: en.Mob = (cast opponent : en.Mob);
             var flag: Bool;
             if (this.inventory.countItemKind("Pokebomb") > 0) {
-                var user: User;
-                user = this.getUser();
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag = user.getPokebombBlueprintFor(mob._infos.id.toString(), cast this.blueprints) != null;
+                var user: User = this.getUser();
+                flag = user.getPokebombBlueprintFor(mob.infos.id.toString(), cast this.blueprints) != null;
             } else {
                 flag = false;
             }
@@ -1750,10 +1746,7 @@ class Hero extends Entity {
                     }
                     mob = reset2.next();
                     var user: User = this.getUser();
-                    if (mob._infos == null) {
-                        mob._infos = Data.mob.byId.get(mob.type);
-                    }
-                    if (user.getPokebombBlueprintFor(mob._infos.id.toString(), cast this.blueprints) != null) {
+                    if (user.getPokebombBlueprintFor(mob.infos.id.toString(), cast this.blueprints) != null) {
                         mob.customStatuses.remove("pokeBombOk");
                         mob.refreshIcons();
                         mob.customStatuses.push("pokeBombOk");
@@ -6845,13 +6838,7 @@ class Hero extends Entity {
             var y: Int = this.cy;
             while (y > 0) {
                 var levelMap3: LevelMap = this.getLevelMap();
-                var flag3: Bool;
-                if (levelMap3.hasColl(x, y)) {
-                    var levelMap4: LevelMap = this.getLevelMap();
-                    flag3 = !(levelMap4.hasColl(x, y - 1));
-                } else {
-                    flag3 = false;
-                }
+                var flag3: Bool = levelMap3.hasColl(x, y) && !(this.getLevelMap().hasColl(x, y - 1));
                 var flag4: Bool;
                 if (flag3) {
                     var levelMap5: LevelMap = this.getLevelMap();
@@ -8044,10 +8031,7 @@ class Hero extends Entity {
             if (rtBatchAttack.source != null && Std.is(rtBatchAttack.source, en.Mob)) {
                 userUserStats = this._level.game.user.userStats;
                 lastAtkDataSource = (cast this.lastAtkData.source : en.Mob);
-                if (lastAtkDataSource._infos == null) {
-                    lastAtkDataSource._infos = Data.mob.byId.get(lastAtkDataSource.type);
-                }
-                userUserStats.killedByMob(lastAtkDataSource._infos.id.toString());
+                userUserStats.killedByMob(lastAtkDataSource.infos.id.toString());
             } else {
                 var rtBatchAttack = this.lastAtkData;
                 if (rtBatchAttack.source != null && Std.is(rtBatchAttack.source, en.LevelTrap)) {

@@ -86,14 +86,8 @@ class BarrelSpawner extends Entity {
                         var rtLimit:Null<Int> = null;
                         var rtOwner:Entity = this;
                         var hasColl: Bool;
-                        if (Std.is(hero, en.inter.Door) || Std.is(hero, en.active.EtheralDoorSocle)) {
-                            var levelMap: LevelMap = this.getLevelMap();
-                            var cx2: Int = hero.cx;
-                            var cy2: Int = hero.cy;
-                            hasColl = levelMap.hasColl(cx2, cy2);
-                        } else {
-                            hasColl = false;
-                        }
+                        hasColl = (Std.is(hero, en.inter.Door) || Std.is(hero, en.active.EtheralDoorSocle))
+                            && this.getLevelMap().hasColl(hero.cx, hero.cy);
                         if (hasColl) {
                             flag2 = super.sightCheckCase(hero.cx - 1, hero.cy, (null : Null<Int>)) || super.sightCheckCase(hero.cx + 1, hero.cy, (null : Null<Int>));
                         } else {

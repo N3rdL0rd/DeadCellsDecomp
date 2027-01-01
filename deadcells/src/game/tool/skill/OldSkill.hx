@@ -142,75 +142,14 @@ class OldSkill extends Process {
 
     public function useActiveItem(ii: tool.InventItem): Void {
         var kindId: String;
-        if (ii._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var iiKind: tool.InventItemKind = ii.kind;
-            switch (iiKind) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
-            ii._itemData = dataItem.byId.get(kindId);
-        }
-        var inf: Data.Item = ii._itemData;
+        var inf: Data.Item = ii.getItemData();
         if ((cast this.owner : en.Hero) != null && Std.is((cast this.owner : en.Hero), en.hero.Richter)) {
             this.setTimers(0.0, 0.0, null);
         } else {
             var flag: Bool;
             if ((cast this.owner : en.Hero) != null && (cast this.owner : en.Hero).inventory.hasItem("ASP_Tinker")) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var iiKind2: tool.InventItemKind = ii.kind;
-                switch (iiKind2) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
+                kindId = ii.getKindId();
                 flag = (cast dataItem2.byId.get(kindId) : Data.Item).group == Data.Item_group.DeployedTrap;
             } else {
                 flag = false;
@@ -320,10 +259,7 @@ class OldSkill extends Process {
         if (this.owner != null && !Std.is(this.owner, en.Hero)) {
             if (Std.is(this.owner, en.Mob)) {
                 var owner2: en.Mob = (cast this.owner : en.Mob);
-                if (owner2._infos == null) {
-                    owner2._infos = Data.mob.byId.get(owner2.type);
-                }
-                dontSpatialiseSounds = cast(owner2._infos.props.dontSpatialiseSounds, Bool);
+                dontSpatialiseSounds = cast(owner2.infos.props.dontSpatialiseSounds, Bool);
             } else {
                 dontSpatialiseSounds = false;
             }

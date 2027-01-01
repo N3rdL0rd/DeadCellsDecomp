@@ -90,15 +90,9 @@ class BoilerRoom extends en.Mob {
         }
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling() && this.aTarget != null) {
             var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsBounceMagnitude: Null<Float> = this._infos.props.bounceMagnitude;
+            var propsBounceMagnitude: Null<Float> = this.infos.props.bounceMagnitude;
             var t2: Float = this.t;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            return centerY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 2.0);
+            return centerY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this.infos.props.bounceFrequence, Float) * 2.0);
         }
         var centerY: Float;
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling()) {
@@ -111,10 +105,7 @@ class BoilerRoom extends en.Mob {
         }
         var propsBounceMagnitude2: Null<Float> = this._infos.props.bounceMagnitude;
         var t3: Float = this.t;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return centerY + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
+        return centerY + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this.infos.props.bounceFrequence, Float));
     }
 
     public override function get_globalUiX(): Float {
@@ -141,14 +132,8 @@ class BoilerRoom extends en.Mob {
         this.animPositionY = 0.0;
         this.initPaws();
         this.initEye();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var inner: Int = -16777216 | cast(this._infos.props.color, Int);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.setGlowColor(inner, -16777216 | cast(this._infos.props.color2, Int), null, null);
+        var inner: Int = -16777216 | cast(this.infos.props.color, Int);
+        super.setGlowColor(inner, -16777216 | cast(this.infos.props.color2, Int), null, null);
         this.path = ([] : Array<tool.CPoint>);
         this.moveTo = null;
         this.targetPoint = null;
@@ -205,14 +190,8 @@ class BoilerRoom extends en.Mob {
         this.eye.blendMode = h2d.BlendMode.Add;
         this.eyeGlowShader = new GlowKey(null);
         (cast this.eye.addShader(this.eyeGlowShader) : GlowKey);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var propsColor: Int = cast(this._infos.props.color, Int);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: propsColor, outer: this._infos.props.color2 }];
+        var propsColor: Int = cast(this.infos.props.color, Int);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: propsColor, outer: this.infos.props.color2 }];
         this.eyeGlowShader.setGlowDatas(colorsData);
         this._level.scroller.addChildAt(this.eye, Const.DP_ROOM_MAIN);
     }
@@ -234,37 +213,16 @@ class BoilerRoom extends en.Mob {
 	for (i in 0...(this.tentacleCount)) {
 		this.tentacles[i] = new en.mob.Paw.AnimatedPaw(this, (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas")), null, true);
 		var mode: en.mob.PawMode = (i < this.tentacleCount / 2.0 ? en.mob.PawMode.Ground : en.mob.PawMode.Ceiling);
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		var propsFixedCD: Null<Float> = this._infos.props.fixedCD;
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		var startingCD: Float = i * (cast(propsFixedCD, Float) + cast(this._infos.props.moveCD, Float)) / this.tentacleCount;
+		var propsFixedCD: Null<Float> = this.infos.props.fixedCD;
+		var startingCD: Float = i * (cast(propsFixedCD, Float) + cast(this.infos.props.moveCD, Float)) / this.tentacleCount;
 		this.tentacles[i].init(this._level, 8, 5, mode, startingCD, stepAng * i + stepAng / 2.0);
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		this.tentacles[i].moveCD = cast(this._infos.props.moveCD, Float);
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		this.tentacles[i].fixedCD = cast(this._infos.props.fixedCD, Float);
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		this.tentacles[i].yStepOffset = cast(this._infos.props.yStepOffset, Float);
+		this.tentacles[i].moveCD = cast(this.infos.props.moveCD, Float);
+		this.tentacles[i].fixedCD = cast(this.infos.props.fixedCD, Float);
+		this.tentacles[i].yStepOffset = cast(this.infos.props.yStepOffset, Float);
 		this.tentacles[i].set_hasClaw(true);
 		var paw: en.mob.Paw.AnimatedPaw = this.tentacles[i];
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-		if (this._infos == null) {
-			this._infos = Data.mob.byId.get(this.type);
-		}
-		paw.setGlowColor(cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
+		var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+		paw.setGlowColor(cast(glowInnerColor, Int), cast(this.infos.glowOuterColor, Int));
 	}
 	this._level.scroller.over(this.spr);
 }
@@ -302,10 +260,7 @@ class BoilerRoom extends en.Mob {
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("idle", 0, this._infos.props.idleAnimSpeed, null);
+        anim.registerStateAnim("idle", 0, this.infos.props.idleAnimSpeed, null);
         this.spr.get_anim().registerTransition("idle", "stun", "idleToStun", null, null, null);
     }
 
@@ -1272,19 +1227,13 @@ class BoilerRoom extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var runFactor: Null<Float>;
         if (this.aTarget != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            runFactor = this._infos.props.runFactor;
+            runFactor = this.infos.props.runFactor;
         } else {
             runFactor = cast 1;
         }
         var runFactor2: Null<Float>;
         if (this.isCrawling()) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            runFactor2 = this._infos.props.runFactor;
+            runFactor2 = this.infos.props.runFactor;
         } else {
             runFactor2 = cast 1;
         }
@@ -1370,10 +1319,7 @@ class BoilerRoom extends en.Mob {
                 dist = Math.sqrt(distSq);
             }
 
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        return dist <= (cast 15) * cast(this._infos.props.range, Float);
+        return dist <= (cast 15) * cast(this.infos.props.range, Float);
         } else {
             return false;
         }
@@ -3855,10 +3801,7 @@ class BoilerRoom extends en.Mob {
         var tentacleCd: tool.Cooldown;
         if (super.canMovePaws()) {
             if (this.aTarget != null) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                runFactor = this._infos.props.runFactor;
+                runFactor = this.infos.props.runFactor;
             } else {
                 runFactor = cast 1;
             }
@@ -3917,10 +3860,7 @@ class BoilerRoom extends en.Mob {
     public function updateGlow(): Void {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         if (this.aTarget == null && !this.black) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsColor: Int = cast(this._infos.props.color, Int);
+            var propsColor: Int = cast(this.infos.props.color, Int);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -3928,20 +3868,11 @@ class BoilerRoom extends en.Mob {
             nativeArray[0] = cast { inner: propsColor, outer: this._infos.props.color2 };
             colorsData = cast hl.types.ArrayObj.alloc(nativeArray);
             this.eyeGlowShader.setGlowDatas(colorsData);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsColor2: Null<Int> = this._infos.props.color;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(propsColor2, Int), this._infos.props.color2, null, null);
+            var propsColor2: Null<Int> = this.infos.props.color;
+            super.setGlowColor(cast(propsColor2, Int), this.infos.props.color2, null, null);
             for (i in 0...(this.tentacleCount)) {
                 var tentacle: en.mob.Paw.AnimatedPaw = this.tentacles[i];
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var propsColor3: Null<Int> = this._infos.props.color;
+                var propsColor3: Null<Int> = this.infos.props.color;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -3952,10 +3883,7 @@ class BoilerRoom extends en.Mob {
                 tentacle.setGlowColor(propsColor4, cast(props.color2, Int));
             }
         } else {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor2: Int = cast(this._infos.glowInnerColor, Int);
+            var glowInnerColor2: Int = cast(this.infos.glowInnerColor, Int);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -3963,24 +3891,12 @@ class BoilerRoom extends en.Mob {
             nativeArray2[0] = cast { inner: glowInnerColor2, outer: this._infos.glowOuterColor };
             colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
             this.eyeGlowShader.setGlowDatas(colorsData);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor3: Null<Int> = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(glowInnerColor3, Int), this._infos.glowOuterColor, null, null);
+            var glowInnerColor3: Null<Int> = this.infos.glowInnerColor;
+            super.setGlowColor(cast(glowInnerColor3, Int), this.infos.glowOuterColor, null, null);
             for (i in 0...(this.tentacleCount)) {
                 var tentacle2: en.mob.Paw.AnimatedPaw = this.tentacles[i];
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var glowInnerColor4: Null<Int> = this._infos.glowInnerColor;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                tentacle2.setGlowColor(cast(glowInnerColor4, Int), cast(this._infos.glowOuterColor, Int));
+                var glowInnerColor4: Null<Int> = this.infos.glowInnerColor;
+                tentacle2.setGlowColor(cast(glowInnerColor4, Int), cast(this.infos.glowOuterColor, Int));
             }
         }
     }

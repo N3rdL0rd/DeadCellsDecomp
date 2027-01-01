@@ -313,20 +313,8 @@ class Loot extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var flag: Bool;
-        if (this.magnetedTo != null) {
-            if (!this.magnetedTo.destroyed) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                flag = !(levelMap.hasColl(cx2, cy2)) && !this.canBePickedUpBy(this.magnetedTo);
-            } else {
-                flag = true;
-            }
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.magnetedTo != null
+            && (this.magnetedTo.destroyed || !(this.getLevelMap().hasColl(this.cx, this.cy)) && !this.canBePickedUpBy(this.magnetedTo))) {
             this.loseMagnet();
         }
         if (this.magnetedTo == null) {

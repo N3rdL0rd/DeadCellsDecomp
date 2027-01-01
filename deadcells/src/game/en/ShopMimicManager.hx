@@ -150,35 +150,7 @@ class ShopMimicManager extends Entity {
     public function getBonusAttackType(item: tool.InventItem): en.mob.BonusAttackType {
         var kindId: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-        var itemKind: tool.InventItemKind = item.kind;
-        switch (itemKind) {
-            case Weapon(id):
-                kindId = id;
-            case Active(id):
-                kindId = id;
-            case Talisman(id):
-                kindId = id;
-            case BagItem(id):
-                kindId = id;
-            case __D_Passive:
-                kindId = null;
-            case Consumable(id):
-                kindId = id;
-            case PreciousLoot(id):
-                kindId = id;
-            case Meta(id):
-                kindId = id;
-            case Perk(id):
-                kindId = id;
-            case Skin(id):
-                kindId = id;
-            case Head(id):
-                kindId = id;
-            case Aspect(id):
-                kindId = id;
-            case BossRushStatueUnlock(id):
-                kindId = id;
-        }
+        kindId = item.getKindId();
         var category: Int = (cast dataItem.byId.get(kindId) : Data.Item).group.toInt();
         switch (category) {
             case 0, 1, 3:

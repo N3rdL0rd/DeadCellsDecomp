@@ -41,16 +41,10 @@ class MobSkill extends tool.skill.Skill {
         this.index = 0;
         while (true) {
             var index: Int = this.index;
-            if (ownerMob._infos == null) {
-                ownerMob._infos = Data.mob.byId.get(ownerMob.type);
-            }
-            if (index >= ownerMob._infos.newSkill.length) {
+            if (index >= ownerMob.infos.newSkill.length) {
                 break;
             }
-            if (ownerMob._infos == null) {
-                ownerMob._infos = Data.mob.byId.get(ownerMob.type);
-            }
-            if (ownerMob._infos.newSkill[this.index].id == id) {
+            if (ownerMob.infos.newSkill[this.index].id == id) {
                 break;
             }
             this.index++;

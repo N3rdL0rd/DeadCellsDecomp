@@ -274,10 +274,7 @@ class Spikes extends en.LevelTrap {
         var insensitiveSpike: Bool;
         if (Std.is(e, en.Mob)) {
             var mob: en.Mob = (cast e : en.Mob);
-            if (mob._infos == null) {
-                mob._infos = Data.mob.byId.get(mob.type);
-            }
-            insensitiveSpike = cast(mob._infos.props.insensitiveSpike, Bool);
+            insensitiveSpike = cast(mob.infos.props.insensitiveSpike, Bool);
         } else {
             insensitiveSpike = false;
         }

@@ -26,10 +26,7 @@ class Imp extends en.Mob {
         this.setAffectS(64, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        cd2.setF("death", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("death", cast(this.infos.props.duration, Float) * cd3.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -88,10 +85,7 @@ class Imp extends en.Mob {
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
         if (x == 133 || x == 8 || x == 15 || x == 23) {
             var f: Float = super.getDiminishingFactor(71, 2, 3, (cast 5) * 3.0);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setAffectS(x, sec * cast(this._infos.props.prct, Float) * f, val, ignoreResist);
+            super.setAffectS(x, sec * cast(this.infos.props.prct, Float) * f, val, ignoreResist);
         } else {
             super.setAffectS(x, sec, val, ignoreResist);
         }

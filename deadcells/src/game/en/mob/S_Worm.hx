@@ -205,10 +205,7 @@ class S_Worm extends en.Mob {
         var flag: Bool;
         if (!(a.source != null && Std.is(a.source, en.Hero) || a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var random: Int = Std.random(100);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = random < cast(this._infos.props.directHitStunChance, Float) * 100.0;
+            flag = random < cast(this.infos.props.directHitStunChance, Float) * 100.0;
         } else {
             flag = false;
         }

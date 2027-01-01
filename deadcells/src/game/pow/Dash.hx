@@ -114,17 +114,8 @@ class Dash extends Power {
                                 flag3 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
             }
             var hasColl: Bool;
-            if (!flag3) {
-                var owner2: Entity = this.owner;
-                if (!((owner2.getLevelMap()).hasColl((o.cx + this.dir * i), o.cy))) {
-                    var owner3: Entity = this.owner;
-                    hasColl = (owner3.getLevelMap()).hasColl((o.cx + this.dir * i), (o.cy - 1));
-                } else {
-                    hasColl = true;
-                }
-            } else {
-                hasColl = false;
-            }
+            hasColl = !flag3
+                && ((this.owner.getLevelMap()).hasColl((o.cx + this.dir * i), o.cy) || (this.owner.getLevelMap()).hasColl((o.cx + this.dir * i), (o.cy - 1)));
             if (hasColl) {
                 var canGoThrough: Bool = false;
                 if (this.owner._level != null) {

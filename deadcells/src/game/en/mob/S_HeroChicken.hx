@@ -321,10 +321,7 @@ absDiff;
         if (a.source != null && Std.is(a.source, en.Mob)) {
             var mobTarget: Entity = (cast a.source : en.Mob).aTarget;
             if (mobTarget != null && mobTarget.__uid != this.__uid && !a.hasAnyTag([3, 9, 14, 24])) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                return cast(this._infos.props.prct, Float);
+                return cast(this.infos.props.prct, Float);
             }
         }
         return super.getDamageReduction(a);

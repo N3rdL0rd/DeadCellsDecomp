@@ -174,22 +174,14 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                 this.parent.setAffectS(8, cast(inf.props.duration, Float));
             }
         }
-        var hasDirectHitStunChance: Bool;
-        if (atk.hitResult != HitResult.Miss && atk.hitResult != HitResult.Block && (atk.hasTag(18) || atk.source != null && Std.is(atk.source, en.Hero) && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && atk.dmgType == DamageType.Physical) {
-            var parent7: en.Mob = this.parent;
-            if (parent7._infos == null) {
-                parent7._infos = Data.mob.byId.get(parent7.type);
-            }
-            hasDirectHitStunChance = parent7._infos.props.directHitStunChance != null;
-        } else {
-            hasDirectHitStunChance = false;
-        }
+        var hasDirectHitStunChance: Bool = atk.hitResult != HitResult.Miss
+            && atk.hitResult != HitResult.Block
+            && (atk.hasTag(18) || atk.source != null && Std.is(atk.source, en.Hero) && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29))
+            && atk.dmgType == DamageType.Physical
+            && this.parent.infos.props.directHitStunChance != null;
         if (hasDirectHitStunChance && atk.breachBonus > -1.0) {
             var parent8: en.Mob = this.parent;
-            if (parent8._infos == null) {
-                parent8._infos = Data.mob.byId.get(parent8.type);
-            }
-            var c: Float = cast(parent8._infos.props.directHitStunChance, Float) * (this.parent.elite ? 0.15 : 1.0);
+            var c: Float = cast(parent8.infos.props.directHitStunChance, Float) * (this.parent.elite ? 0.15 : 1.0);
             if (this.parent.elite) {
                 f = this.parent.getDiminishingFactor(5, 1, 5, null);
             } else {
@@ -198,18 +190,12 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
             if (Math.random() < c) {
                 parent9 = this.parent;
                 parent3 = this.parent;
-                if (parent3._infos == null) {
-                    parent3._infos = Data.mob.byId.get(parent3.type);
-                }
-                props = parent3._infos.props;
+                props = parent3.infos.props;
                 if (props.directHitStunDuration == null) {
                     directHitStunDuration = 0.45;
                 } else {
                     parent4 = this.parent;
-                    if (parent4._infos == null) {
-                        parent4._infos = Data.mob.byId.get(parent4.type);
-                    }
-                    directHitStunDuration = parent4._infos.props.directHitStunDuration;
+                    directHitStunDuration = parent4.infos.props.directHitStunDuration;
                 }
                 parent9.setAffectS(8, cast(directHitStunDuration, Float) * f);
             }

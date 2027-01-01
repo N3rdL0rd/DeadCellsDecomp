@@ -52,14 +52,7 @@ class AnchorAmmo extends Entity {
             var tries2: Int = tries;
             tries--;
             var hasColl: Bool;
-            if (tries2 > 0) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = this.cx;
-                var cy2: Int = this.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = tries2 > 0 && this.getLevelMap().hasColl(this.cx, this.cy);
             if (!hasColl) {
                 break;
             }

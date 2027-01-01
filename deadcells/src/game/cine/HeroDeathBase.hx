@@ -38,34 +38,8 @@ class HeroDeathBase extends GameCinematic {
         if (this.attacker != null) {
             var attacker: Entity = this.attacker;
             var mob: en.Mob = Std.downcast(attacker, en.Mob);
-            var flag: Bool;
-            if (mob != null) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag = mob._infos.props != null;
-            } else {
-                flag = false;
-            }
-            var hasHighlightOnKill: Bool;
-            if (flag) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                hasHighlightOnKill = mob._infos.props.highlightOnKill != null;
-            } else {
-                hasHighlightOnKill = false;
-            }
-            var flag3: Bool;
-            if (hasHighlightOnKill) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag3 = !cast(mob._infos.props.highlightOnKill, Bool);
-            } else {
-                flag3 = false;
-            }
-            if (flag3) {
+            var hasHighlightOnKill: Bool = mob != null && mob.infos.props != null && mob.infos.props.highlightOnKill != null;
+            if (hasHighlightOnKill && !cast(mob.infos.props.highlightOnKill, Bool)) {
                 this.attacker = null;
             }
         }

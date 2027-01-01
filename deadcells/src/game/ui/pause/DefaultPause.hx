@@ -2405,40 +2405,7 @@ class DefaultPause extends Pause {
             flowIcon.set_isVertical(true);
             flowIcon.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (Main.ME.options.tierIcons) {
-                if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var itemKind: tool.InventItemKind = item.kind;
-                    switch (itemKind) {
-                        case Weapon(id):
-                            enumParam = id;
-                        case Active(id):
-                            enumParam = id;
-                        case Talisman(id):
-                            enumParam = id;
-                        case BagItem(id):
-                            enumParam = id;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(id):
-                            enumParam = id;
-                        case PreciousLoot(id):
-                            enumParam = id;
-                        case Meta(id):
-                            enumParam = id;
-                        case Perk(id):
-                            enumParam = id;
-                        case Skin(id):
-                            enumParam = id;
-                        case Head(id):
-                            enumParam = id;
-                        case Aspect(id):
-                            enumParam = id;
-                        case BossRushStatueUnlock(id):
-                            enumParam = id;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                mainTier = item._itemData.tier1Id.toString();
+                mainTier = item.getItemData().tier1Id.toString();
                 enumParam = mainTier;
                 tierIcon = new TierIcon(mainTier, flowIcon);
                 scaleX = this.get_pixelScale() * 0.6;

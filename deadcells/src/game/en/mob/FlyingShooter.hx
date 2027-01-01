@@ -24,10 +24,7 @@ class FlyingShooter extends en.Mob {
         this.targetPt = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         this.wang = Math.random() * 6.28;
         var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var propsSpeed: Float = cast(this._infos.props.speed, Float);
+        var propsSpeed: Float = cast(this.infos.props.speed, Float);
         this.speed = rand * propsSpeed;
         this.wSpeed = this.speed * (0.2 + Math.random() * 0.14999999999999997);
         super.disableAllPhysics(true);
@@ -148,10 +145,7 @@ class FlyingShooter extends en.Mob {
         if (a.source != null && Std.is(a.source, en.Hero)) {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("autoChange");
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setAffectS(8, cast(this._infos.props.duration, Float));
+            super.setAffectS(8, cast(this.infos.props.duration, Float));
         }
     }
 

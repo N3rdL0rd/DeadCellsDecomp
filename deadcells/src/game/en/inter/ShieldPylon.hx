@@ -103,14 +103,8 @@ class ShieldPylon extends en.Interactive {
             var n:Null<Int> = null;
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
-            if (Std.is(shieldTarget3, en.inter.Door) || Std.is(shieldTarget3, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = shieldTarget3.cx;
-                var cy2: Int = shieldTarget3.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(shieldTarget3, en.inter.Door) || Std.is(shieldTarget3, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(shieldTarget3.cx, shieldTarget3.cy);
             var flag3: Bool;
             if (hasColl) {
                 flag3 = super.sightCheckCase(shieldTarget3.cx - 1, shieldTarget3.cy, (null : Null<Int>)) || super.sightCheckCase(shieldTarget3.cx + 1, shieldTarget3.cy, (null : Null<Int>));

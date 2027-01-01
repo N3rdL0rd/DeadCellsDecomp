@@ -479,10 +479,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
             if (pt != null && (this.parent.get_pf() != this.get_pf() || this.cd.has("explode"))) {
                 this.teleJump.defaultOnExecute(ratio);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var col: Int = cast(this._infos.flesh1, Int);
+                var col: Int = cast(this.infos.flesh1, Int);
                 this.cd.setS("tail", 99999.0, true);
                 var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2.unset("tailDelay");

@@ -71,10 +71,7 @@ class EliteSideKick extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("walk", 1, this._infos.props.moveSpeedMul, this.isWalking);
+        anim.registerStateAnim("walk", 1, this.infos.props.moveSpeedMul, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);

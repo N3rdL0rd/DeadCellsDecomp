@@ -121,10 +121,7 @@ class SewerTtcl extends en.Mob {
         var flag: Bool;
         if (this.bLevel < 2) {
             var random: Float = Math.random();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            flag = random < cast(this._infos.props.prct, Float);
+            flag = random < cast(this.infos.props.prct, Float);
         } else {
             flag = false;
         }
@@ -609,10 +606,7 @@ class SewerTtcl extends en.Mob {
         this.bLevel = (bLevel3 < 3 ? bLevel3 : 3);
         this.resistStun = this.bLevel * 0.2;
         var oldRatio: Float = super.getLifeRatio();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var life: Dynamic = this._infos.life;
+        var life: Dynamic = this.infos.life;
         var rand: libs.Rand = null;
         var flag: Bool = false;
         if (life == null) {

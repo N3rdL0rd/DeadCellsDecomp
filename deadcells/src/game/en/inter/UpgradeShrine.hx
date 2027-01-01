@@ -65,35 +65,7 @@ class UpgradeShrine extends en.Interactive {
         if (this.item == null) {
             k = this.brokenId;
         } else {
-            var itemKind: tool.InventItemKind = this.item.kind;
-            switch (itemKind) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
+            kindId = this.item.getKindId();
             if (kindId == null) {
                 k = "steleLow";
             } else {
@@ -152,35 +124,7 @@ class UpgradeShrine extends en.Interactive {
         e.colorize(color3);
         this.glows.push(e);
         if (this.item != null) {
-            var itemKind2: tool.InventItemKind = this.item.kind;
-            switch (itemKind2) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
+            kindId = this.item.getKindId();
             this.icon = Icon.createItemIcon(kindId, null);
             this.icon.setCenterRatio(0.5, cast 1);
             this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
@@ -381,35 +325,7 @@ class UpgradeShrine extends en.Interactive {
                     }
                     str = (onlyName : LocaleString).add(str13);
             }
-            var itemKind2: tool.InventItemKind = this.item.kind;
-            switch (itemKind2) {
-                case Weapon(id):
-                    onlyName = id;
-                case Active(id):
-                    onlyName = id;
-                case Talisman(id):
-                    onlyName = id;
-                case BagItem(id):
-                    onlyName = id;
-                case __D_Passive:
-                    onlyName = null;
-                case Consumable(id):
-                    onlyName = id;
-                case PreciousLoot(id):
-                    onlyName = id;
-                case Meta(id):
-                    onlyName = id;
-                case Perk(id):
-                    onlyName = id;
-                case Skin(id):
-                    onlyName = id;
-                case Head(id):
-                    onlyName = id;
-                case Aspect(id):
-                    onlyName = id;
-                case BossRushStatueUnlock(id):
-                    onlyName = id;
-            }
+            onlyName = this.item.getKindId();
             minimap.track(this, null, null, null, null, item3, str, onlyName);
         }
     }

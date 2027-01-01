@@ -38,10 +38,7 @@ class Shocker extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.setGlowColor(cast(this._infos.glowInnerColor, Int), null, null, null);
+        super.setGlowColor(cast(this.infos.glowInnerColor, Int), null, null, null);
     }
 
     public override function contactAttack(e: Entity): Void {
@@ -142,10 +139,7 @@ class Shocker extends en.Mob {
         if (!this.cd.has("shocking") && !super.hasSkillCharging() && this.cd.has("glowChanged")) {
             var cd3: tool.Cooldown = this.cd;
             cd3.unset("glowChanged");
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            super.setGlowColor(cast(this._infos.glowInnerColor, Int), null, null, null);
+            super.setGlowColor(cast(this.infos.glowInnerColor, Int), null, null, null);
         }
     }
 

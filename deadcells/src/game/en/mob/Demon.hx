@@ -371,16 +371,7 @@ class Demon extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var flag: Bool;
-        if (this.isFlying) {
-            var levelMap: LevelMap = this.getLevelMap();
-            var cx2: Int = this.cx;
-            var cy2: Int = this.cy;
-            flag = !(levelMap.hasColl(cx2, cy2));
-        } else {
-            flag = false;
-        }
-        if (flag && a.dmgType == DamageType.Physical) {
+        if (this.isFlying && !(this.getLevelMap().hasColl(this.cx, this.cy)) && a.dmgType == DamageType.Physical) {
             var r: Float = super.getDiminishingFactor(59, 3, 6, null);
             super.setAffectS(8, r);
             super.bump(-0.2 * a.dirSourceToTarget(), 0.0, null);
@@ -435,20 +426,11 @@ class Demon extends en.Mob {
         if (flag2) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            if (!cd2.hasSetF("demonHoverTime", cast(this._infos.props.speed, Float) * 2.0 * cd3.baseFps, false)) {
+            if (!cd2.hasSetF("demonHoverTime", cast(this.infos.props.speed, Float) * 2.0 * cd3.baseFps, false)) {
                 var gameTw2: Tweenie = this._level.game.tw;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                gameTw2.createS(this.hoverSprYOffset, 5.0, TType.TEase, cast(this._infos.props.speed, Float)).onEnd = function() {
+                gameTw2.createS(this.hoverSprYOffset, 5.0, TType.TEase, cast(this.infos.props.speed, Float)).onEnd = function() {
         var gameTw: Tweenie = this._level.game.tw;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        gameTw.createS(this.hoverSprYOffset, -5.0, TType.TEase, cast(this._infos.props.speed, Float));
+        gameTw.createS(this.hoverSprYOffset, -5.0, TType.TEase, cast(this.infos.props.speed, Float));
     };
             }
             var spr3: HSprite = this.spr;

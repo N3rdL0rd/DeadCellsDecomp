@@ -70,20 +70,14 @@ class AnchorGuy extends en.Mob {
         this.chain.canCollide = true;
         var chain: tool.Chain = this.chain;
         var level2: pr.Level = this._level;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        chain.init(level2, this._infos.props.chainSegmentCount, this, null);
+        chain.init(level2, this.infos.props.chainSegmentCount, this, null);
         this.chain.getEndX = () -> this.get_anchorPointX();
         this.chain.getEndY = () -> this.get_anchorPointY();
         this.chain.getStartX = () -> this.get_headX();
         this.chain.getStartY = () -> this.get_headY() + 10.0;
         this.chain.offsetY = -this.hei * 0.5;
         this.tenseChainLength = this.chain.getNbSegments() * this.chain.segmentLength * 0.9;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.runFactor = cast(this._infos.props.runFactor, Float);
+        this.runFactor = cast(this.infos.props.runFactor, Float);
     }
 
     public override function dispose(): Void {

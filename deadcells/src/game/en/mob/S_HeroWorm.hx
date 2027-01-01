@@ -158,14 +158,8 @@ class S_HeroWorm extends en.Mob {
             var fx2: Fx = this._level.fx;
             var cellX: Float = this.cx + this.xr;
             var cellY: Float = this.cy + this.yr;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var flesh: Null<Int> = this._infos.flesh1;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            fx2.slimeGroundWalk(cellX * 24.0, cellY * 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
+            var flesh: Null<Int> = this.infos.flesh1;
+            fx2.slimeGroundWalk(cellX * 24.0, cellY * 24.0, cast(flesh, Int), cast(this.infos.flesh2, Int));
         }
         if (this.cd.has("walking")) {
             this.distort += 0.3 * super.get_tmod();
@@ -347,14 +341,8 @@ absDiff;
         var fx2: Fx = this._level.fx;
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
+        var flesh: Null<Int> = this.infos.flesh1;
+        fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this.infos.flesh2, Int));
         super.destroy();
     }
 
@@ -394,10 +382,7 @@ absDiff;
         if (a.source != null && Std.is(a.source, en.Mob)) {
             var mobTarget: Entity = (cast a.source : en.Mob).aTarget;
             if (mobTarget != null && mobTarget.__uid != this.__uid && !a.hasAnyTag([3, 9, 14, 24])) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                return cast(this._infos.props.prct, Float);
+                return cast(this.infos.props.prct, Float);
             }
         }
         return super.getDamageReduction(a);

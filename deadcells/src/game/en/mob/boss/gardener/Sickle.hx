@@ -46,15 +46,9 @@ class Sickle extends en.Bullet {
         this.spr.get_anim().play("spin", null, null).loop(null);
         super.set_easeSpritePos(true);
         var from2: en.mob.boss.GardenerBoss = this.from;
-        if (from2._infos == null) {
-            from2._infos = Data.mob.byId.get(from2.type);
-        }
-        var glowInnerColor: Null<Int> = from2._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = from2.infos.glowInnerColor;
         var from3: en.mob.boss.GardenerBoss = this.from;
-        if (from3._infos == null) {
-            from3._infos = Data.mob.byId.get(from3.type);
-        }
-        super.setGlowColor(cast(glowInnerColor, Int), from3._infos.glowOuterColor, null, null);
+        super.setGlowColor(cast(glowInnerColor, Int), from3.infos.glowOuterColor, null, null);
         var spr2: HSprite = this.spr;
         spr2.rotation = 0.0;
         var spr3: HSprite = this.spr;

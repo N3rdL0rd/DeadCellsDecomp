@@ -446,16 +446,10 @@ class U28_Steal extends en.Mob {
     public override function getMoveSpeedMul(): Float {
         var speedMul: Float = 1.0;
         if (this.cd.has("run") && super.get_mvWalk().curJump == null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            speedMul = cast(this._infos.props.speed, Float);
+            speedMul = cast(this.infos.props.speed, Float);
         } else {
             if (this.aTarget != null) {
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                speedMul = cast(this._infos.props.speed, Float) / 2.5;
+                speedMul = cast(this.infos.props.speed, Float) / 2.5;
             }
         }
         speedMul = (this.onGoldPile ? 0.0 : speedMul);
@@ -561,10 +555,7 @@ class U28_Steal extends en.Mob {
                 var viewport: Viewport = this._level.viewport;
                 var cellX: Float = this.cx + this.xr;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var propsNear: Int = Std.int(cast(this._infos.props.near, Float));
+                var propsNear: Int = Std.int(cast(this.infos.props.near, Float));
                 var value3: Float = cellX * 24.0 - viewport.x;
                 if (((viewport.wid >> 1) + propsNear : Float) >= (value3 < 0.0 ? -value3 : value3)) {
                     var dy: Float = centerY - viewport.y;

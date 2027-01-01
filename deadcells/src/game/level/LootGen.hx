@@ -2664,7 +2664,7 @@ class LootGen {
                             }}
                     case "StartCC":
                         if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomCC"))&&(this.user.itemMeta.hasUnlockedItem("RandomCC")||this.lInfos.group==Data.Level_group.Scoring)&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)&&armoryCheck){
-                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { var iKind: tool.InventItemKind = regLoot.i.kind; switch (iKind) { case Weapon(id): kindId = id; case Active(id): kindId = id; case Talisman(id): kindId = id; case BagItem(id): kindId = id; case __D_Passive: kindId = null; case Consumable(id): kindId = id; case PreciousLoot(id): kindId = id; case Meta(id): kindId = id; case Perk(id): kindId = id; case Skin(id): kindId = id; case Head(id): kindId = id; case Aspect(id): kindId = id; case BossRushStatueUnlock(id): kindId = id; } if (kindId == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { if (regLoot.i.getKindId() == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
@@ -3190,42 +3190,11 @@ class LootGen {
             } else {
                 flag = false;
             }
-            var flag2: Bool;
-            if (flag) {
-                var kindId:String;            var prevIiKind2: tool.InventItemKind = prevIi.kind;
-                switch (prevIiKind2) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
-                flag2 = item2.id.toString() != kindId;
-            } else {
-                flag2 = false;
-            }
-            if (flag2 && !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).itemIsLocked(item2.id.toString())) && (item2.tier1Id.toString() == mainTier || item2.tier2Id.toString() == mainTier) && (self.user.itemMeta.hasUnlockedItem(item2.id.toString()) || self.lInfos.group == Data.Level_group.Scoring)) all.push(item2);
+            if (flag
+                && item2.id.toString() != prevIi.getKindId()
+                && !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).itemIsLocked(item2.id.toString()))
+                && (item2.tier1Id.toString() == mainTier || item2.tier2Id.toString() == mainTier)
+                && (self.user.itemMeta.hasUnlockedItem(item2.id.toString()) || self.lInfos.group == Data.Level_group.Scoring)) all.push(item2);
         }
         var allItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (item3 in all) {
@@ -4342,35 +4311,7 @@ class LootGen {
             }
         }
         if (stay) {
-            var iKind5: tool.InventItemKind = i.kind;
-            switch (iKind5) {
-                case Weapon(id):
-                    tier = id;
-                case Active(id):
-                    tier = id;
-                case Talisman(id):
-                    tier = id;
-                case BagItem(id):
-                    tier = id;
-                case __D_Passive:
-                    tier = null;
-                case Consumable(id):
-                    tier = id;
-                case PreciousLoot(id):
-                    tier = id;
-                case Meta(id):
-                    tier = id;
-                case Perk(id):
-                    tier = id;
-                case Skin(id):
-                    tier = id;
-                case Head(id):
-                    tier = id;
-                case Aspect(id):
-                    tier = id;
-                case BossRushStatueUnlock(id):
-                    tier = id;
-            }
+            tier = i.getKindId();
             stay = !pr.Game.ME.bossRush.isItemDisabled(tier);
         } else {
             stay = false;

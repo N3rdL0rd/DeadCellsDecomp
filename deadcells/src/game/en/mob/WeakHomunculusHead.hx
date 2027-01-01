@@ -48,10 +48,7 @@ class WeakHomunculusHead extends Entity {
         this.attachedToBody = attachedToBody;
         this.onHead = true;
         this.xr = 0.5;
-        if (body._infos == null) {
-            body._infos = Data.mob.byId.get(body.type);
-        }
-        this.color = cast(body._infos.flesh1, Int);
+        this.color = cast(body.infos.flesh1, Int);
         this.hei = 15.84;
         super.set_targetable(false);
         super.set_team(this._level.teamMob);
@@ -96,10 +93,7 @@ class WeakHomunculusHead extends Entity {
         for (i in 0...(this.parts.length)) {
             var e1: HSprite = Assets.gameElements.h_get("bodyPart", i % max, 0.5, 0.9);
             var body2: en.mob.BootlegHomunculus = this.body;
-            if (body2._infos == null) {
-                body2._infos = Data.mob.byId.get(body2.type);
-            }
-            var flesh: Int = cast(body2._infos.flesh2, Int);
+            var flesh: Int = cast(body2.infos.flesh2, Int);
             var e1Color: h3d.Vector = e1.color;
             var value: Null<Float> = 1.0;
             if (value == null) {
@@ -118,10 +112,7 @@ class WeakHomunculusHead extends Entity {
             var flesh2: Int;
             if (i % 3 == 0) {
                 var body3: en.mob.BootlegHomunculus = this.body;
-                if (body3._infos == null) {
-                    body3._infos = Data.mob.byId.get(body3.type);
-                }
-                flesh2 = cast(body3._infos.flesh2, Int);
+                flesh2 = cast(body3.infos.flesh2, Int);
             } else {
                 flesh2 = this.color;
             }
@@ -768,10 +759,7 @@ class WeakHomunculusHead extends Entity {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var body2: en.mob.BootlegHomunculus = this.body;
-            if (body2._infos == null) {
-                body2._infos = Data.mob.byId.get(body2.type);
-            }
-            var propsColor: Int = cast(body2._infos.props.color, Int);
+            var propsColor: Int = cast(body2.infos.props.color, Int);
             p.colorize(propsColor);
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
@@ -784,10 +772,7 @@ class WeakHomunculusHead extends Entity {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.pool.alloc(this.fxSb, assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var body4: en.mob.BootlegHomunculus = this.body;
-            if (body4._infos == null) {
-                body4._infos = Data.mob.byId.get(body4.type);
-            }
-            var propsColor2: Int = cast(body4._infos.props.color, Int);
+            var propsColor2: Int = cast(body4.infos.props.color, Int);
             p.colorize(propsColor2);
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();

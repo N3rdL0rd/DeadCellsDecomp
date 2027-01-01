@@ -1426,140 +1426,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var flag: Bool;
             if (a.sourceItem != null) {
-                var kindId:String;
-                var kind = a.sourceItem.kind;
-                switch (kind) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
+                var kindId: String = a.sourceItem.getKindId();
                 var flag2:Bool;
                 if (kindId != "DiverseDeckJuggernaut") {
                     var kindId:String;
-                    var kind2 = a.sourceItem.kind;
-                    switch (kind2) {
-                        case Weapon(id):
-                            kindId = id;
-                        case Active(id):
-                            kindId = id;
-                        case Talisman(id):
-                            kindId = id;
-                        case BagItem(id):
-                            kindId = id;
-                        case __D_Passive:
-                            kindId = null;
-                        case Consumable(id):
-                            kindId = id;
-                        case PreciousLoot(id):
-                            kindId = id;
-                        case Meta(id):
-                            kindId = id;
-                        case Perk(id):
-                            kindId = id;
-                        case Skin(id):
-                            kindId = id;
-                        case Head(id):
-                            kindId = id;
-                        case Aspect(id):
-                            kindId = id;
-                        case BossRushStatueUnlock(id):
-                            kindId = id;
-                    }
-                    flag2 = kindId == "DiverseDeckCatalyst";
+                    flag2 = a.sourceItem.getKindId() == "DiverseDeckCatalyst";
                 } else {
                     flag2 = true;
                 }
                 var flag3:Bool;
                 if (!flag2) {
                     var kindId:String;
-                    var kind3 = a.sourceItem.kind;
-                    switch (kind3) {
-                        case Weapon(id):
-                            kindId = id;
-                        case Active(id):
-                            kindId = id;
-                        case Talisman(id):
-                            kindId = id;
-                        case BagItem(id):
-                            kindId = id;
-                        case __D_Passive:
-                            kindId = null;
-                        case Consumable(id):
-                            kindId = id;
-                        case PreciousLoot(id):
-                            kindId = id;
-                        case Meta(id):
-                            kindId = id;
-                        case Perk(id):
-                            kindId = id;
-                        case Skin(id):
-                            kindId = id;
-                        case Head(id):
-                            kindId = id;
-                        case Aspect(id):
-                            kindId = id;
-                        case BossRushStatueUnlock(id):
-                            kindId = id;
-                    }
-                    flag3 = kindId == "DiverseDeckElectro";
+                    flag3 = a.sourceItem.getKindId() == "DiverseDeckElectro";
                 } else {
                     flag3 = true;
                 }
                 if (!flag3) {
                     var kindId:String;
-                    var kind4 = a.sourceItem.kind;
-                    switch (kind4) {
-                        case Weapon(id):
-                            kindId = id;
-                        case Active(id):
-                            kindId = id;
-                        case Talisman(id):
-                            kindId = id;
-                        case BagItem(id):
-                            kindId = id;
-                        case __D_Passive:
-                            kindId = null;
-                        case Consumable(id):
-                            kindId = id;
-                        case PreciousLoot(id):
-                            kindId = id;
-                        case Meta(id):
-                            kindId = id;
-                        case Perk(id):
-                            kindId = id;
-                        case Skin(id):
-                            kindId = id;
-                        case Head(id):
-                            kindId = id;
-                        case Aspect(id):
-                            kindId = id;
-                        case BossRushStatueUnlock(id):
-                            kindId = id;
-                    }
-                    flag = kindId == "DiverseDeckWatcher";
+                    flag = a.sourceItem.getKindId() == "DiverseDeckWatcher";
                 } else {
                     flag = true;
                 }
@@ -2009,10 +1893,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.lifeBar == null && !Std.is(this, en.Hero)) {
             if (Std.is(this, en.Mob)) {
                 var mob: en.Mob = (cast this : en.Mob);
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss) || Std.is(this, en.mob.Boss);
+                flag = mob.infos.genTags.has(Data.Mob_genTags.WorldBoss) || Std.is(this, en.mob.Boss);
             } else {
                 flag = false;
             }

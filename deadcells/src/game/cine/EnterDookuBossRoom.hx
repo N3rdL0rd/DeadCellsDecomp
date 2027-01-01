@@ -74,10 +74,7 @@ class EnterDookuBossRoom {
         if (this.boss != null) {
             var langT: GetText = Lang.t;
             var boss3: en.mob.Boss = this.boss;
-            if (boss3._infos == null) {
-                boss3._infos = Data.mob.byId.get(boss3.type);
-            }
-            var name: String = langT.get(boss3._infos.name, null);
+            var name: String = langT.get(boss3.infos.name, null);
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt3: Text = this.nameBossTxt;
@@ -178,22 +175,13 @@ class EnterDookuBossRoom {
             alucard.destroy();
         }
         var boss4: en.mob.Boss = this.boss;
-        if (boss4._infos == null) {
-            boss4._infos = Data.mob.byId.get(boss4.type);
-        }
-        var props: Data.Mob_props = boss4._infos.props;
+        var props: Data.Mob_props = boss4.infos.props;
         if (props.combatMusic != null && Audio.ME.getOverrideMusicPosition() == 0.0) {
             var me: Audio = Audio.ME;
             var boss2: en.mob.Boss = this.boss;
-            if (boss2._infos == null) {
-                boss2._infos = Data.mob.byId.get(boss2.type);
-            }
-            var loop: hxd.res.Sound = tool.MusicManager.get(boss2._infos.props.combatMusic, null);
+            var loop: hxd.res.Sound = tool.MusicManager.get(boss2.infos.props.combatMusic, null);
             var boss3: en.mob.Boss = this.boss;
-            if (boss3._infos == null) {
-                boss3._infos = Data.mob.byId.get(boss3.type);
-            }
-            me.overrideMusic(loop, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
+            me.overrideMusic(loop, tool.MusicManager.get(boss3.infos.props.combatMusicIntro, null), null);
         }
         this.boss._level.viewport.track(this.h, false);
         this.boss._level.viewport.cd.unset("turbo");

@@ -110,10 +110,7 @@ class Bomber extends en.Mob {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
         this.spr.get_anim().registerTransition("atkA", "*", "atkAIdle", null, null, null);
@@ -1206,16 +1203,7 @@ class Bomber extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var flag: Bool;
-        if (this.isFlying) {
-            var levelMap: LevelMap = this.getLevelMap();
-            var cx2: Int = this.cx;
-            var cy2: Int = this.cy;
-            flag = !(levelMap.hasColl(cx2, cy2));
-        } else {
-            flag = false;
-        }
-        if (flag && a.dmgType == DamageType.Physical) {
+        if (this.isFlying && !(this.getLevelMap().hasColl(this.cx, this.cy)) && a.dmgType == DamageType.Physical) {
             var r: Float = super.getDiminishingFactor(59, 2, 4, null);
             super.setAffectS(8, r);
             super.bump(-0.2 * a.dirSourceToTarget(), 0.0, null);

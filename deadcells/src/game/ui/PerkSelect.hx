@@ -2697,36 +2697,7 @@ class PerkSelect extends Process {
             subIcon.set_visible(true);
             icon.alpha = tName.alpha = tDesc.alpha = 0.5;
         } else {
-            var kindId: String;
-            var kind3: tool.InventItemKind = ii.kind;
-            switch (kind3) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
+            var kindId: String = ii.getKindId();
             if (!this.requirementsOk(kindId)) {
                                 {
                                         var rtSheet:SpriteLib = null;
@@ -3379,40 +3350,7 @@ class PerkSelect extends Process {
         var flag: Bool;
         if (this.perks[this.curPerkId].ii != null) {
             var ii2: tool.InventItem = this.perks[this.curPerkId].ii;
-            if (ii2._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = ii2.kind;
-                switch (kind2) {
-                    case Weapon(id):
-                        enumParam = id;
-                    case Active(id):
-                        enumParam = id;
-                    case Talisman(id):
-                        enumParam = id;
-                    case BagItem(id):
-                        enumParam = id;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(id):
-                        enumParam = id;
-                    case PreciousLoot(id):
-                        enumParam = id;
-                    case Meta(id):
-                        enumParam = id;
-                    case Perk(id):
-                        enumParam = id;
-                    case Skin(id):
-                        enumParam = id;
-                    case Head(id):
-                        enumParam = id;
-                    case Aspect(id):
-                        enumParam = id;
-                    case BossRushStatueUnlock(id):
-                        enumParam = id;
-                }
-                ii2._itemData = dataItem.byId.get(enumParam);
-            }
-            var tier12: String = ii2._itemData.tier1Id.toString();
+            var tier12: String = ii2.getItemData().tier1Id.toString();
             enumParam = "Brutality";
             if (tier12 != "Brutality") {
                 if (ii2._itemData == null) {

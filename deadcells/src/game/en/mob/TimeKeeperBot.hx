@@ -29,10 +29,7 @@ class TimeKeeperBot extends en.Mob {
         super(lvl, x, y, "TimeKeeperBot", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.hide(cast(this._infos.props.delay, Float));
+        this.hide(cast(this.infos.props.delay, Float));
     }
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.TimeKeeperBot {

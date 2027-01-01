@@ -123,10 +123,7 @@ class GodAxeBullet extends en.Bullet {
             var flag4: Bool;
             if (flag3 && Std.is(a.snappedEnt, en.Mob)) {
                 var aSnappedEnt: en.Mob = (cast a.snappedEnt : en.Mob);
-                if (aSnappedEnt._infos == null) {
-                    aSnappedEnt._infos = Data.mob.byId.get(aSnappedEnt.type);
-                }
-                flag4 = aSnappedEnt._infos.genTags.has(Data.Mob_genTags.WorldBoss) || (cast a.snappedEnt : en.Mob).elite;
+                flag4 = aSnappedEnt.infos.genTags.has(Data.Mob_genTags.WorldBoss) || (cast a.snappedEnt : en.Mob).elite;
             } else {
                 flag4 = false;
             }

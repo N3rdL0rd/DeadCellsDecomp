@@ -346,15 +346,9 @@ class Boss extends en.Mob {
         if (this._level.game.get_isInSubMode()) {
             return;
         }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this._infos.id.toString(), null);
+        var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this.infos.id.toString(), null);
         if (checkBoss) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var bossHead: String = tool.HeadCheckHelper.getBossHead(this._infos.id.toString());
+            var bossHead: String = tool.HeadCheckHelper.getBossHead(this.infos.id.toString());
             this.giveHeadFeedback(bossHead);
         }
         if (this._level.game.hero.shouldGetFlawlessAchievement() && this.flawlessHeadIndex >= 0) {

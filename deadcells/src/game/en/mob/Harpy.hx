@@ -91,10 +91,7 @@ class Harpy extends en.Mob {
 
     public function resetPhysicData(): Void {
         super.disableAllPhysics(true);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.baseWeight = cast(this._infos.weight, Float);
+        this.baseWeight = cast(this.infos.weight, Float);
         this.frict = 0.92;
         this.circularRepel = 0.02;
     }
@@ -955,10 +952,7 @@ class Harpy extends en.Mob {
         if (!flag && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.has("skillHooked")) {
             super.setAffectS(63, 4.0);
             super.enableAllPhysics();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.baseWeight = cast(this._infos.weight, Float);
+            this.baseWeight = cast(this.infos.weight, Float);
             var levelMap4: level.LevelMap = this.getLevelMap();
             var cx4: Int = this.cx;
             var cy3: Int = this.cy;

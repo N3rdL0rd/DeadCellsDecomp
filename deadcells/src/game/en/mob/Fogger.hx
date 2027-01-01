@@ -46,10 +46,7 @@ class Fogger extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var range:Float = cast(this._infos.props.range, Float) * 24.0;
+        var range:Float = cast(this.infos.props.range, Float) * 24.0;
         var viewport:Viewport = this._level.viewport;
         var x:Float = (this.cx + this.xr) * 24.0;
         var y:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -69,10 +66,7 @@ class Fogger extends en.Mob {
                 var fx2:Fx = this._level.fx;
                 var smokeX:Float = (this.cx + this.xr) * 24.0;
                 var smokeY:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                fx2.foggerSmoke(smokeX, smokeY, cast(this._infos.props.range, Float) * 24.0, (this._level.map.id == "PrisonDepths" ? 4091509 : 5074065));
+                fx2.foggerSmoke(smokeX, smokeY, cast(this.infos.props.range, Float) * 24.0, (this._level.map.id == "PrisonDepths" ? 4091509 : 5074065));
             }
         }
         var spr2:HSprite = this.spr;
@@ -98,14 +92,8 @@ class Fogger extends en.Mob {
                     this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5074065);
                 }
                 if (!this.cd.hasSetS("tick", 0.2, false)) {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var propsRange: Null<Float> = this._infos.props.range;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var d2: Float = cast(propsRange, Float) * cast(this._infos.props.range, Float);
+                    var propsRange: Null<Float> = this.infos.props.range;
+                    var d2: Float = cast(propsRange, Float) * cast(this.infos.props.range, Float);
                     for (e in this._team.members) {
                         if (e == this) {
                             continue;
@@ -126,10 +114,7 @@ class Fogger extends en.Mob {
                         }
                         if (!flag && Std.is(e, en.Mob)) {
                             var e2: en.Mob = (cast e : en.Mob);
-                            if (e2._infos == null) {
-                                e2._infos = Data.mob.byId.get(e2.type);
-                            }
-                            if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob")) {
+                            if (!cast(e2.infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob")) {
                                 e2.setAffectS(48, 0.3);
                             }
                         }

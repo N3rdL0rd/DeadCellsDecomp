@@ -981,15 +981,8 @@ class PureNail extends tool.Weapon {
             var throughOneWays2: Bool = throughOneWays;
             var n: Null<Int> = null;
             var owner: Entity = owner3;
-            var hasColl2: Bool;
-            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = owner3.getLevelMap();
-                var eCx2: Int = e.cx;
-                var eCy2: Int = e.cy;
-                hasColl2 = levelMap.hasColl(eCx2, eCy2);
-            } else {
-                hasColl2 = false;
-            }
+            var hasColl2: Bool = (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle))
+                && owner3.getLevelMap().hasColl(e.cx, e.cy);
         if (hasColl2) {
             if (!owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));

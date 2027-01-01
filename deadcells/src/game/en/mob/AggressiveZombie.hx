@@ -2177,14 +2177,8 @@ class AggressiveZombie extends en.Mob {
                     var dx: Float = this.cx + this.xr - (hero4.cx + hero4.xr);
                     absDx = (dx < 0.0 ? -dx : dx);
                 }
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var diff: Float = absDx - cast(this._infos.props.near, Float);
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                var propsFar: Float = cast(this._infos.props.far, Float);
+                var diff: Float = absDx - cast(this.infos.props.near, Float);
+                var propsFar: Float = cast(this.infos.props.far, Float);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }

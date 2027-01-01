@@ -117,82 +117,9 @@ class InventItem implements hxbit.Serializable {
     @:extern inline function set_ammo(v: Int): Int {
         var maxAmmo2: Int;
         var maxAmmo3: Int;
-        var flag: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            flag = false;
-        } else {
-            var kindId: String;
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
-                case Weapon(id):
-                    kindId = id;
-                case Active(id):
-                    kindId = id;
-                case Talisman(id):
-                    kindId = id;
-                case BagItem(id):
-                    kindId = id;
-                case __D_Passive:
-                    kindId = null;
-                case Consumable(id):
-                    kindId = id;
-                case PreciousLoot(id):
-                    kindId = id;
-                case Meta(id):
-                    kindId = id;
-                case Perk(id):
-                    kindId = id;
-                case Skin(id):
-                    kindId = id;
-                case Head(id):
-                    kindId = id;
-                case Aspect(id):
-                    kindId = id;
-                case BossRushStatueUnlock(id):
-                    kindId = id;
-            }
-            flag = kindId != null;
-                    }
-        var hasAmmo: Bool;
-        if (flag) {
-            if (this._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kindId: String;
-                var kind3: tool.InventItemKind = this.kind;
-                switch (kind3) {
-                    case Weapon(id):
-                        kindId = id;
-                    case Active(id):
-                        kindId = id;
-                    case Talisman(id):
-                        kindId = id;
-                    case BagItem(id):
-                        kindId = id;
-                    case __D_Passive:
-                        kindId = null;
-                    case Consumable(id):
-                        kindId = id;
-                    case PreciousLoot(id):
-                        kindId = id;
-                    case Meta(id):
-                        kindId = id;
-                    case Perk(id):
-                        kindId = id;
-                    case Skin(id):
-                        kindId = id;
-                    case Head(id):
-                        kindId = id;
-                    case Aspect(id):
-                        kindId = id;
-                    case BossRushStatueUnlock(id):
-                        kindId = id;
-                }
-                this._itemData = dataItem.byId.get(kindId);
-            }
-            hasAmmo = this._itemData.commonProps.ammo != null;
-        } else {
-            hasAmmo = false;
-        }
+        var hasAmmo: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)
+            && this.getKindId() != null
+            && this.getItemData().commonProps.ammo != null;
         if (hasAmmo) {
             var maxAmmo: Int = this.getMaxAmmo();
             if (v < 0) {
@@ -2882,36 +2809,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         if(hasFood) v *= (1.0 + cast((cast Data.item.byId.get("P_Food"):Data.Item).props.prct2,Float));
                     }
                     var kindId:String;
-                    var kind = this.kind;
-                    switch (kind) {
-                        case Weapon(id):
-                            kindId = id;
-                        case Active(id):
-                            kindId = id;
-                        case Talisman(id):
-                            kindId = id;
-                        case BagItem(id):
-                            kindId = id;
-                        case __D_Passive:
-                            kindId = null;
-                        case Consumable(id):
-                            kindId = id;
-                        case PreciousLoot(id):
-                            kindId = id;
-                        case Meta(id):
-                            kindId = id;
-                        case Perk(id):
-                            kindId = id;
-                        case Skin(id):
-                            kindId = id;
-                        case Head(id):
-                            kindId = id;
-                        case Aspect(id):
-                            kindId = id;
-                        case BossRushStatueUnlock(id):
-                            kindId = id;
-                    }
-                    if(kindId=="SpeedRunner" && cast(inf.props.prct2,Float)<v) v=cast(inf.props.prct2,Float); v*=100.0; } if(inf.commonProps.ceilToolTipValues==true){
+                    if(this.getKindId()=="SpeedRunner" && cast(inf.props.prct2,Float)<v) v=cast(inf.props.prct2,Float); v*=100.0; } if(inf.commonProps.ceilToolTipValues==true){
                     if (v > 0.0) {
                         var n11: Int = Std.int(v + 0.5);
                         var value15: Float = n11;

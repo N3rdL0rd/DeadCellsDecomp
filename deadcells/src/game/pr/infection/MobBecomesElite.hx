@@ -82,16 +82,13 @@ class MobBecomesElite extends pr.InfectionRule {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var flag2: Bool;
-                    if (dist < this.infectionRange && !mob.elite && mob.canBeElite()) {
-                        if (mob._infos == null) {
-                            mob._infos = Data.mob.byId.get(mob.type);
-                        }
-                        flag2 = mob._infos.group != Data.Mob_group.MiniBoss;
-                    } else {
-                        flag2 = false;
-                    }
-                    if (flag2 && mob.getLifeRatio() > 0.5 && !mob.cd.has("malaiseSpawnedMob") && !mob.hidden) {
+                    if (dist < this.infectionRange
+                        && !mob.elite
+                        && mob.canBeElite()
+                        && mob.infos.group != Data.Mob_group.MiniBoss
+                        && mob.getLifeRatio() > 0.5
+                        && !mob.cd.has("malaiseSpawnedMob")
+                        && !mob.hidden) {
                         this.currentMobTransformed = mob;
                         mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;

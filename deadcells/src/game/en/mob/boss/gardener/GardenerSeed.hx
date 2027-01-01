@@ -94,16 +94,7 @@ class GardenerSeed extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
-        if (this.inWall) {
-            var levelMap: LevelMap = this.getLevelMap();
-            var cx2: Int = this.cx;
-            var cy2: Int = this.cy;
-            flag = !(levelMap.hasColl(cx2, cy2));
-        } else {
-            flag = false;
-        }
-        if (flag) {
+        if (this.inWall && !(this.getLevelMap().hasColl(this.cx, this.cy))) {
             this.inWall = false;
         }
         super.fixedUpdate();

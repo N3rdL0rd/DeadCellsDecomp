@@ -332,35 +332,7 @@ class BiomeDisp extends LevelDisp {
                 var fromItem: tool.InventItem = tool.InventItem.fromItem(item3.id.toString(), null);
                 if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind2: tool.InventItemKind = fromItem.kind;
-                    switch (kind2) {
-                        case Weapon(id):
-                            enumParam = id;
-                        case Active(id):
-                            enumParam = id;
-                        case Talisman(id):
-                            enumParam = id;
-                        case BagItem(id):
-                            enumParam = id;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(id):
-                            enumParam = id;
-                        case PreciousLoot(id):
-                            enumParam = id;
-                        case Meta(id):
-                            enumParam = id;
-                        case Perk(id):
-                            enumParam = id;
-                        case Skin(id):
-                            enumParam = id;
-                        case Head(id):
-                            enumParam = id;
-                        case Aspect(id):
-                            enumParam = id;
-                        case BossRushStatueUnlock(id):
-                            enumParam = id;
-                    }
+                    enumParam = fromItem.getKindId();
                     itemData = dataItem.byId.get(enumParam);
                     fromItem._itemData = itemData;
                 }
@@ -415,35 +387,7 @@ class BiomeDisp extends LevelDisp {
             for (item5 in Cdb.getAllItemsInGame(true)) {
                 if (item5._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind3: tool.InventItemKind = item5.kind;
-                    switch (kind3) {
-                        case Weapon(id):
-                            enumParam = id;
-                        case Active(id):
-                            enumParam = id;
-                        case Talisman(id):
-                            enumParam = id;
-                        case BagItem(id):
-                            enumParam = id;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(id):
-                            enumParam = id;
-                        case PreciousLoot(id):
-                            enumParam = id;
-                        case Meta(id):
-                            enumParam = id;
-                        case Perk(id):
-                            enumParam = id;
-                        case Skin(id):
-                            enumParam = id;
-                        case Head(id):
-                            enumParam = id;
-                        case Aspect(id):
-                            enumParam = id;
-                        case BossRushStatueUnlock(id):
-                            enumParam = id;
-                    }
+                    enumParam = item5.getKindId();
                     itemData = dataItem2.byId.get(enumParam);
                     item5._itemData = itemData;
                 }
@@ -486,35 +430,7 @@ class BiomeDisp extends LevelDisp {
             }
             list = ([] : Array<String>);
             for (inventItem in inventItems) {
-                var kind4: tool.InventItemKind = inventItem.kind;
-                switch (kind4) {
-                    case Weapon(id):
-                        enumParam = id;
-                    case Active(id):
-                        enumParam = id;
-                    case Talisman(id):
-                        enumParam = id;
-                    case BagItem(id):
-                        enumParam = id;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(id):
-                        enumParam = id;
-                    case PreciousLoot(id):
-                        enumParam = id;
-                    case Meta(id):
-                        enumParam = id;
-                    case Perk(id):
-                        enumParam = id;
-                    case Skin(id):
-                        enumParam = id;
-                    case Head(id):
-                        enumParam = id;
-                    case Aspect(id):
-                        enumParam = id;
-                    case BossRushStatueUnlock(id):
-                        enumParam = id;
-                }
+                enumParam = inventItem.getKindId();
                 list.push(enumParam);
             }
             itemsNeeded = list;

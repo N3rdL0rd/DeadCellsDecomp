@@ -427,14 +427,8 @@ class Stomper extends en.Mob {
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = this;
                 var hasColl: Bool;
-                if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
-                    var levelMap: LevelMap = this.getLevelMap();
-                    var cx3: Int = aTarget2.cx;
-                    var cy2: Int = aTarget2.cy;
-                    hasColl = levelMap.hasColl(cx3, cy2);
-                } else {
-                    hasColl = false;
-                }
+                hasColl = (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle))
+                    && this.getLevelMap().hasColl(aTarget2.cx, aTarget2.cy);
                 if (hasColl) {
                     flag2 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, (null : Null<Int>));
                 } else {

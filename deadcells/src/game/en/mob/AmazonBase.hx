@@ -122,30 +122,15 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function setAmazonGlow(): Void {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        if (this._infos.glowInnerColor != null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor2: Int = cast(this._infos.glowInnerColor, Int);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
+        if (this.infos.glowInnerColor != null) {
+            var glowInnerColor2: Int = cast(this.infos.glowInnerColor, Int);
             var glow = {
                 inner: glowInnerColor2,
-                outer: this._infos.glowOuterColor,
+                outer: this.infos.glowOuterColor,
                 key: (en.mob.AmazonBase.FLASK_GLOW_KEY : Null<Int>)
             };
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor3: Int = cast(this._infos.glowInnerColor, Int);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [glow, { inner: glowInnerColor3, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
+            var glowInnerColor3: Int = cast(this.infos.glowInnerColor, Int);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [glow, { inner: glowInnerColor3, outer: this.infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
             super.setGlowDatas(colorsData, null);
         }
     }
@@ -968,10 +953,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             lootgen.initPools();
             var item: tool.InventItem = tool.InventItem.fromItem("GreedGem", null);
             var i: Int = 0;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsGemDropSize: Null<Int> = this._infos.props.gemDropSize;
+            var propsGemDropSize: Null<Int> = this.infos.props.gemDropSize;
             while (i < cast(propsGemDropSize, Int)) {
                 i++;
                 super.addToLoot(LootType.InvItem(item));
@@ -995,10 +977,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 checkBoss = tool.HeadCheckHelper.checkBoss(this._infos.id.toString(), null);
                 if (checkBoss) {
                     var gameLog: LogManager = this._level.game.log;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    gameLog.head(tool.HeadCheckHelper.getBossHead(this._infos.id.toString()));
+                    gameLog.head(tool.HeadCheckHelper.getBossHead(this.infos.id.toString()));
                 }
                 if (hero.life == 1 && tool.HeadCheckHelper.unlockHead("BlowTorchBlack")) {
                     this._level.game.log.head("BlowTorchBlack");

@@ -625,10 +625,7 @@ class BoneThrower extends en.Mob {
 
     public override function createBodyPart(): Array<en.BodyPart> {
         var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
+        var flesh: Null<Int> = this.infos.flesh1;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }

@@ -108,10 +108,7 @@ class GiantKiller extends tool.Weapon {
         if (Std.is(e, en.Mob)) {
             if (!(cast e : en.Mob).elite) {
                 var mob: en.Mob = (cast e : en.Mob);
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag = mob._infos.genTags.toInt() & (1 << (2 : UInt)) != 0;
+                flag = mob.infos.genTags.toInt() & (1 << (2 : UInt)) != 0;
             } else {
                 flag = true;
             }

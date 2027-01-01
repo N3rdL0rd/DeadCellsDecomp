@@ -34,10 +34,7 @@ class Skull extends en.Mob {
         cd2.setF("oscillationLock", this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        cd3.setF("alive", cast(this._infos.props.duration, Float) * cd4.baseFps, false);
+        cd3.setF("alive", cast(this.infos.props.duration, Float) * cd4.baseFps, false);
         var cd5: tool.Cooldown = this.cd;
         var cd6: tool.Cooldown = this.cd;
         cd5.setF("charging", cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * cd6.baseFps, false);
@@ -157,7 +154,7 @@ class Skull extends en.Mob {
         this.dir = this.moveDir;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
-            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd.getRatio("slow")) * super.getMoveSpeedMul();
+            this.dx += this.dir * (({ this.infos; }).props.maxSpeed - (({ this.infos; }).props.maxSpeed - ({ this.infos; }).props.minSpeed) * this.cd.getRatio("slow")) * super.getMoveSpeedMul();
             var s: Float = 0.04 * super.getMoveSpeedMul();
             if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 > this.floatLineY + 5.0) {
                 this.dy -= s;
@@ -189,13 +186,7 @@ class Skull extends en.Mob {
                 this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
             }
         }
-        var noColl: Bool;
-        if (!this.cd.has("charging")) {
-            var levelMap6: LevelMap = this.getLevelMap();
-            noColl = !(levelMap6.hasColl(this.cx, this.cy));
-        } else {
-            noColl = false;
-        }
+        var noColl: Bool = !this.cd.has("charging") && !(this.getLevelMap().hasColl(this.cx, this.cy));
         if (noColl) {
             var e: tool.Team.TeamIterator;
             if (this._team == null) {

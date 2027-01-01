@@ -1156,14 +1156,8 @@ class ItemDrop extends en.Interactive {
                 var rtLimit:Null<Int> = null;
                 var rtOwner:Entity = by;
                 var hasColl: Bool;
-                if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
-                    var levelMap5: LevelMap = by.getLevelMap();
-                    var cx3: Int = this.cx;
-                    var cy3: Int = this.cy;
-                    hasColl = levelMap5.hasColl(cx3, cy3);
-                } else {
-                    hasColl = false;
-                }
+                hasColl = (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle))
+                    && by.getLevelMap().hasColl(this.cx, this.cy);
                 if (hasColl) {
                     flag2 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
                 } else {

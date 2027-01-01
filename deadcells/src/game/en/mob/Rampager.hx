@@ -318,10 +318,7 @@ class Rampager extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
         if (this.cd.has("rampage") && super.get_mvWalk().curJump == null) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            speed = this._infos.props.speed;
+            speed = this.infos.props.speed;
         } else {
             speed = cast 1;
         }
@@ -421,10 +418,7 @@ class Rampager extends en.Mob {
                     viewport = this._level.viewport;
                     var cellX: Float = this.cx + this.xr;
                     var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    var propsNear: Int = Std.int(cast(this._infos.props.near, Float));
+                    var propsNear: Int = Std.int(cast(this.infos.props.near, Float));
                     var value3: Float = cellX * 24.0 - viewport.x;
                     if (((viewport.wid >> 1) + propsNear : Float) >= (value3 < 0.0 ? -value3 : value3)) {
                         var dy: Float = centerY - viewport.y;
@@ -561,14 +555,8 @@ class Rampager extends en.Mob {
             var n:Null<Int> = null;
             var roundtripReceiver:Entity = this;
             var hasColl: Bool;
-            if (Std.is(aTarget3, en.inter.Door) || Std.is(aTarget3, en.active.EtheralDoorSocle)) {
-                var levelMap: LevelMap = this.getLevelMap();
-                var cx2: Int = aTarget3.cx;
-                var cy2: Int = aTarget3.cy;
-                hasColl = levelMap.hasColl(cx2, cy2);
-            } else {
-                hasColl = false;
-            }
+            hasColl = (Std.is(aTarget3, en.inter.Door) || Std.is(aTarget3, en.active.EtheralDoorSocle))
+                && this.getLevelMap().hasColl(aTarget3.cx, aTarget3.cy);
             if (hasColl) {
                 flag2 = super.sightCheckCase(aTarget3.cx - 1, aTarget3.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget3.cx + 1, aTarget3.cy, (null : Null<Int>));
             } else {

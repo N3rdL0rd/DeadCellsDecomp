@@ -412,10 +412,7 @@ class Necromant extends en.Mob {
             } else {
                 return true;
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            return dist <= cast(this._infos.props.near, Float);
+            return dist <= cast(this.infos.props.near, Float);
         }
         return false;
     }
