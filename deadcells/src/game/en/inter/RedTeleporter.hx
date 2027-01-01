@@ -109,10 +109,7 @@ class RedTeleporter extends en.Interactive {
 
     public override function canBeActivated(by: en.Hero): Bool {
         if (super.canBeActivated(by)) {
-            var flag: Bool = false;
-            var n: Null<Int> = null;
-            var by2: Entity = by;
-            return by.sightCheck(this, flag);
+            return by.sightCheck(this);
         }
         return false;
     }

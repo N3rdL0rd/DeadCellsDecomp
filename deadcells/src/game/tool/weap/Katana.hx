@@ -271,11 +271,10 @@ class Katana extends tool.Weapon {
             }
             var flag2: Bool;
             if (flag && e2.canBeHit()) {
-                var pickFlag: Bool = false;
                 var pickLimit: Null<Int> = null;
                 var owner7: en.Hero = this.owner;
                 flag = false;
-                flag2 = owner7.sightCheck(e2, pickFlag);
+                flag2 = owner7.sightCheck(e2);
             } else {
                 flag = false;
                 flag2 = false;

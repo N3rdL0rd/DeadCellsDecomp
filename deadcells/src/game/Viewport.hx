@@ -933,8 +933,7 @@ class Viewport extends Process implements hxbit.Serializable {
                     }
                     var tr0_var361_2: Bool;
                     if (inRange) {
-                        var tracked17: Entity = this.tracked;
-                        tr0_var361_2 = tracked17.sightCheck(e);
+                        tr0_var361_2 = this.tracked.sightCheck(e);
                     } else {
                         tr0_var361_2 = false;
                     }
@@ -985,8 +984,7 @@ class Viewport extends Process implements hxbit.Serializable {
                         }
                         var tr1_var361_2: Bool;
                         if (inRange) {
-                            var tracked19: Entity = this.tracked;
-                            tr1_var361_2 = tracked19.sightCheck(e);
+                            tr1_var361_2 = this.tracked.sightCheck(e);
                         } else {
                             tr1_var361_2 = false;
                         }
@@ -1033,8 +1031,7 @@ class Viewport extends Process implements hxbit.Serializable {
                             }
                             var tr2_var361_2: Bool;
                             if (inRange) {
-                                var tracked21: Entity = this.tracked;
-                                tr2_var361_2 = tracked21.sightCheck(e);
+                                tr2_var361_2 = this.tracked.sightCheck(e);
                             } else {
                                 tr2_var361_2 = false;
                             }
@@ -1081,8 +1078,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 }
                                 var tr3_var361_2: Bool;
                                 if (flag11) {
-                                    var tracked23: Entity = this.tracked;
-                                    tr3_var361_2 = tracked23.sightCheck(e);
+                                    tr3_var361_2 = this.tracked.sightCheck(e);
                                 } else {
                                     tr3_var361_2 = false;
                                 }
@@ -1192,8 +1188,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 var tr4_var361_2: Bool;
                                                 if (focusEntity.isActive) {
                                                     if (!focusEntity.focusThroughCollision) {
-                                                        var tracked28: Entity = this.tracked;
-                                                        tr4_var361_2 = tracked28.sightCheck(e);
+                                                        tr4_var361_2 = this.tracked.sightCheck(e);
                                                     } else {
                                                         tr4_var361_2 = true;
                                                     }

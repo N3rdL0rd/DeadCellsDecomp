@@ -184,7 +184,6 @@ class OldMobSkill extends OldSkill {
     }
 
     public function getTouchingAreaFor(e: Entity): tool.Area {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var flag: Bool;
         if (this.owner != null) {
@@ -199,7 +198,7 @@ class OldMobSkill extends OldSkill {
         var flag2: Bool;
         if (!this.canTriggerThroughWall) {
             var flag3: Bool;
-            flag3 = this.owner.sightCheck(e, pickFlag);
+            flag3 = this.owner.sightCheck(e);
             flag2 = !flag3;
         } else {
             flag2 = false;

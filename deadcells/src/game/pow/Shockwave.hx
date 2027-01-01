@@ -153,8 +153,7 @@ class Shockwave extends Power {
                 isSuccess = !(e11Cx3 >= 0 && e11Cx3 < levelMap.wid && e11Cy3 >= 0 && e11Cy3 < levelMap.hei)
                     || levelMap.collisions[e11Cx3 + e11Cy3 * levelMap.wid] & 1 != 0;
                 if (!isSuccess) {
-                    var owner11: Entity = this.owner;
-                    tr0_var361_2 = owner11.sightCheck(e);
+                    tr0_var361_2 = this.owner.sightCheck(e);
                 } else {
                     isSuccess = true;
                     tr0_var361_2 = isSuccess;

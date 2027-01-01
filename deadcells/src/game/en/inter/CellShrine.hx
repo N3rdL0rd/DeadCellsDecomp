@@ -191,10 +191,7 @@ class CellShrine extends en.Interactive {
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap.hasColl(cx3, cy2))) {
-                var flag3: Bool = false;
-                var n: Null<Int> = null;
-                var by2: Entity = by;
-                return by.sightCheck(this, flag3);
+                return by.sightCheck(this);
             }
             return true;
         }

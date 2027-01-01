@@ -221,8 +221,7 @@ class DamageAura extends Power {
             }
             var tr0_var361_2: Bool;
             if (flag && !e2.cd.has("dmgAura")) {
-                var owner7: Entity = this.owner;
-                tr0_var361_2 = owner7.sightCheck(e2);
+                tr0_var361_2 = this.owner.sightCheck(e2);
             } else {
                 tr0_var361_2 = false;
             }

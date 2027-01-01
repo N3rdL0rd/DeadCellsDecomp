@@ -525,10 +525,9 @@ class Whip extends tool.Weapon {
         var n2: Null<Int>;
         var owner: Entity;
             owner3 = this.owner;
-            var flag10: Bool = false;
             n2 = null;
             owner = owner3;
-            return owner3.sightCheck(e, flag10);
+            return owner3.sightCheck(e);
             }
             return true;
         }

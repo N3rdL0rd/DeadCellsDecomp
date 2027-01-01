@@ -648,8 +648,7 @@ class LightningRod extends Power {
                 }
                 var tr1_var361_2: Bool;
                 if (cast(range, Float) >= dist) {
-                    var rod15: en.Rod = this.rod;
-                    tr1_var361_2 = rod15.sightCheck(entity);
+                    tr1_var361_2 = this.rod.sightCheck(entity);
                 } else {
                     tr1_var361_2 = false;
                 }

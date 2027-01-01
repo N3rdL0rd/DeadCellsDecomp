@@ -368,10 +368,7 @@ class KunaiMaster extends en.Mob {
             noColl = false;
         }
         if (noColl) {
-            var flag2: Bool = false;
-            var n: Null<Int> = null;
-            var entity: Entity = this;
-            return this.sightCheck(e, flag2);
+            return this.sightCheck(e);
         }
         return false;
     }

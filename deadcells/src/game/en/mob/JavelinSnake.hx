@@ -171,10 +171,7 @@ class JavelinSnake extends en.Mob {
         }
         var noColl: Bool = flag2 && !(this.getLevelMap().hasColl(e.cx, e.cy));
         if (noColl) {
-            var flag4: Bool = false;
-            var n3: Null<Int> = null;
-            var entity: Entity = this;
-            return this.sightCheck(e, flag4);
+            return this.sightCheck(e);
             }
         return false;
 }

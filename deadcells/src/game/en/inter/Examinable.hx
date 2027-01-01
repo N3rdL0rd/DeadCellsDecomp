@@ -124,10 +124,7 @@ class Examinable extends en.Interactive {
             flag = false;
         }
         if (flag && !this.cd.has("autoUse")) {
-            var flag2: Bool = false;
-            var n2: Null<Int> = null;
-            var by2: Entity = by;
-            return by.sightCheck(this, flag2);
+            return by.sightCheck(this);
         }
         return false;
     }

@@ -16,7 +16,6 @@ class BaseballBat extends tool.Weapon {
     }
 
     public override function onBeforeCurSkillPrepare(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         super.onBeforeCurSkillPrepare();
         var owner2: en.Hero = this.owner;
@@ -328,7 +327,7 @@ class BaseballBat extends tool.Weapon {
             }
             var flag13: Bool;
             if (flag) {
-                flag13 = this.owner.sightCheck(e, pickFlag);
+                flag13 = this.owner.sightCheck(e);
             } else {
                 flag13 = false;
             }

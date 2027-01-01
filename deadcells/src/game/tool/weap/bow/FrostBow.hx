@@ -47,7 +47,6 @@ class FrostBow extends tool.weap.BaseBow {
         var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(c, 1.2 * cast(value3, Float), 5.0 * rand, 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
-    var pickFlag: Bool = false;
     var pickLimit: Null<Int> = null;
                 this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
                 this.owner._level.fx.smallIceExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.getTailColor());
@@ -99,7 +98,7 @@ class FrostBow extends tool.weap.BaseBow {
                         }
                         var sightCheckCase: Bool;
                         if (inRange) {
-                            sightCheckCase = b.sightCheck(ee2, pickFlag);
+                            sightCheckCase = b.sightCheck(ee2);
                         } else {
                             sightCheckCase = false;
                         }

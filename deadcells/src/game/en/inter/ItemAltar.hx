@@ -323,10 +323,7 @@ class ItemAltar extends en.Interactive {
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(levelMap.hasColl(cx2, cy2))) {
-                var flag2: Bool = false;
-                var n: Null<Int> = null;
-                var by2: Entity = by;
-                return by.sightCheck(this, flag2);
+                return by.sightCheck(this);
             }
             return true;
         }

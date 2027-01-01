@@ -258,7 +258,6 @@ class TeleJump extends tool.skill.OldMobSkill {
     }
 
     public dynamic function onJumpEnd(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         this.owner.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         var owner4: Entity = this.owner;
@@ -339,7 +338,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             }
             var flag2: Bool;
             if (flag) {
-                flag2 = this.owner.sightCheck(e, pickFlag);
+                flag2 = this.owner.sightCheck(e);
             } else {
                 flag2 = false;
             }

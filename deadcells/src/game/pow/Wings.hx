@@ -50,7 +50,6 @@ class Wings extends Power {
     }
 
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         if (!atk.hasTag(17)) {
             return;
@@ -109,7 +108,7 @@ class Wings extends Power {
             var flag2: Bool;
             if (!flag) {
                 var flag4: Bool;
-                flag4 = target.sightCheck(e, pickFlag);
+                flag4 = target.sightCheck(e);
                 flag2 = !flag4;
             } else {
                 flag2 = true;

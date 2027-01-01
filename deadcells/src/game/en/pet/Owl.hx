@@ -1317,7 +1317,6 @@ class Owl extends en.Pet {
     }
 
     public override function initTarget(): Void {
-        var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
         var itemData: Data.Item;
         var props: Data.Item_props;
@@ -1384,7 +1383,7 @@ class Owl extends en.Pet {
             }
             var flag3: Bool;
             if (flag) {
-                flag3 = this.parent.sightCheck(e, probeFlag);
+                flag3 = this.parent.sightCheck(e);
             } else {
                 flag3 = false;
             }

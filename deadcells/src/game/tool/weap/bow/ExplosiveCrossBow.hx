@@ -79,8 +79,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             }
             var flag2: Bool;
             if (flag) {
-                var sightSelf: en.Bullet = b;
-                flag2 = sightSelf.sightCheck(e);
+                flag2 = b.sightCheck(e);
             } else {
                 flag2 = false;
             }

@@ -330,10 +330,9 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         var owner: Entity;
 
             owner3 = this.owner;
-            var flag12: Bool = false;
             n2 = null;
             owner = owner3;
-            return owner3.sightCheck(e, flag12);
+            return owner3.sightCheck(e);
         } else {
             return true;
         }
@@ -427,8 +426,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var flag4: Bool;
             if (inRange && e2.canBeHitBy(this.owner)) {
-                var sightSelf: en.Hero = this.owner;
-                flag4 = sightSelf.sightCheck(e2);
+                flag4 = this.owner.sightCheck(e2);
             } else {
                 flag4 = false;
             }
