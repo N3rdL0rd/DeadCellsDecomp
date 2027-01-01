@@ -30,58 +30,7 @@ class AttackUtils {
     }
 
     public static function createFromCollector(source: en.mob.boss.Collector, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var baseDmg2: Float;
-        if (baseDmg == null) {
-            baseDmg2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(baseDmg);
-            switch (typeof) {
-                case TInt, TFloat:
-                    baseDmg2 = cast(baseDmg, Float);
-                case TBool:
-                    baseDmg2 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var baseDmg3: Array<Float> = baseDmg;
-                    if (baseDmg3.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            baseDmg2 = baseDmg3[0];
-                        } else {
-                            var baseDmg4: Float = baseDmg3[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value2: Float = baseDmg4 * value;
-                            baseDmg2 = (Type.typeof(baseDmg3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                        }
-                    } else {
-                        if (flag) {
-                            baseDmg2 = (baseDmg3[0] + baseDmg3[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var baseDmg5: Float = baseDmg3[0];
-                                var baseDmg6: Float = baseDmg3[1];
-                                baseDmg2 = baseDmg5 + Math.random() * (baseDmg6 - baseDmg5);
-                            } else {
-                                var baseDmg7: Float = baseDmg3[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                baseDmg2 = baseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (baseDmg3[1] - baseDmg7);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    baseDmg2 = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
-                default:
-                    baseDmg2 = 0.0;
-            }
-        }
+        var baseDmg2: Float = Const.toFloat(baseDmg);
         baseDmg = Const.scaleCollectorBossDamage(baseDmg2);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, baseDmg, tier);
         if (source != null && source._level.game.isTraining()) {
@@ -236,58 +185,7 @@ class AttackUtils {
             atkSource = null;
         }
         var atkBaseDmg: Dynamic = atk.baseDmg;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var dmg: Float;
-        if (atkBaseDmg == null) {
-            dmg = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(atkBaseDmg);
-            switch (typeof) {
-                case TInt, TFloat:
-                    dmg = cast(atkBaseDmg, Float);
-                case TBool:
-                    dmg = (cast(atkBaseDmg, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var atkBaseDmg2: Array<Float> = atkBaseDmg;
-                    if (atkBaseDmg2.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            dmg = atkBaseDmg2[0];
-                        } else {
-                            var atkBaseDmg3: Float = atkBaseDmg2[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value2: Float = atkBaseDmg3 * value;
-                            dmg = (Type.typeof(atkBaseDmg2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                        }
-                    } else {
-                        if (flag) {
-                            dmg = (atkBaseDmg2[0] + atkBaseDmg2[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var atkBaseDmg4: Float = atkBaseDmg2[0];
-                                var atkBaseDmg5: Float = atkBaseDmg2[1];
-                                dmg = atkBaseDmg4 + Math.random() * (atkBaseDmg5 - atkBaseDmg4);
-                            } else {
-                                var atkBaseDmg6: Float = atkBaseDmg2[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                dmg = atkBaseDmg6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (atkBaseDmg2[1] - atkBaseDmg6);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    dmg = cast(Std.parseInt("0x" + (atkBaseDmg == null ? null : Std.string(atkBaseDmg)).substr(1, 999)), Int);
-                default:
-                    dmg = 0.0;
-            }
-        }
+        var dmg: Float = Const.toFloat(atkBaseDmg);
         var missedDmg: Float = 0.0;
         dmg *= atk.dmgMultiplier;
         var dmgScaledAdd: Float = 0.0;

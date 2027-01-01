@@ -145,53 +145,7 @@ class Cannon extends en.active.Turret {
             itemData3 = (item3.getItemData());
         }
         var propsDps: Dynamic = itemData3.props.dps;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        if (propsDps == null) {
-            propsDps2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(propsDps);
-            switch (typeof) {
-                case TInt, TFloat:
-                    propsDps2 = cast(propsDps, Float);
-                case TBool:
-                    propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var propsDps3: Array<Float> = propsDps;
-                        if (propsDps3.length == 1) {
-                            if (flag || Cdb.NO_RANDOM) {
-                                propsDps2 = propsDps3[0];
-                            } else {
-                                var propsDp: Float = propsDps3[0];
-                                if (rand == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    value = 0.9 + rand.rand() * 0.20000000000000007;
-                                }
-                                var value6: Float = propsDp * value;
-                                propsDps4 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                propsDps2 = propsDps4;
-                            }
-                        } else {
-                            if (flag) {
-                                propsDps2 = (propsDps3[0] + propsDps3[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var propsDp2: Float = propsDps3[0];
-                                    var propsDp3: Float = propsDps3[1];
-                                    propsDps2 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
-                                } else {
-                                    var propsDp4: Float = propsDps3[0];
-                                    propsDps2 = propsDp4 + rand.rand() * (propsDps3[1] - propsDp4);
-                                }
-                            }
-                        }
-                case TClass(String):
-                    propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                default:
-                    propsDps2 = 0.0;
-            }
-        }
+        propsDps2 = Const.toFloat(propsDps);
         if (this.item == null) {
             itemData = null;
         } else {

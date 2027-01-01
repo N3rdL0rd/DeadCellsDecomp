@@ -337,55 +337,7 @@ class CollectorBomb extends en.Grenade {
         }
         var propsDistance: Float = cast(inf.props.distance, Float);
         var propsPower: Dynamic = inf.props.power2;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (propsPower == null) {
-            propsPower3 = 0.0;
-        } else {
-            switch (Type.typeof(propsPower)) {
-                case TInt, TFloat:
-                    propsPower3 = cast(propsPower, Float);
-                case TBool:
-                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                        var propsPower4: Array<Float> = propsPower;
-                        if (propsPower4.length == 1) {
-                            if (rangeDeterministic || Cdb.NO_RANDOM) {
-                                propsPower3 = propsPower4[0];
-                            } else {
-                                var propsPower5: Float = propsPower4[0];
-                                if (rangeRng == null) {
-                                    value2 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value10: Float = propsPower5 * value2;
-                                propsPower3 = ((Type.typeof(propsPower4[0]) == Type.ValueType.TInt ? Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) : value10) : Float);
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                propsPower3 = (propsPower4[0] + propsPower4[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var propsPower6: Float = propsPower4[0];
-                                    var hi: Float = propsPower4[1];
-                                    propsPower3 = propsPower6 + Math.random() * (hi - propsPower6);
-                                } else {
-                                    var propsPower7: Float = propsPower4[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    propsPower3 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower7);
-                                }
-                            }
-                        }
-                case TClass(String):
-                            propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    propsPower3 = 0.0;
-            }
-        }
+        propsPower3 = Const.toFloat(propsPower);
         if (!(0.0 >= propsPower3) && this._level != null) {
             for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {

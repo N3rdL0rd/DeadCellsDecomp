@@ -829,70 +829,8 @@ class AmazonManager extends Entity {
                     var heroDiffWithFlames: Float = (hero8.cy + hero8.yr) * 24.0 - this.fireTargetY;
                     var value3: Float = (heroDiffWithFlames - this.fireHitMinDamageDist * 24.0) / (this.fireHitMaxDamageDist * 24.0 - this.fireHitMinDamageDist * 24.0);
                     var distanceCoeff: Float = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
-                    var values: Array<Float> = [5.0];
-                    var rpRng2: libs.Rand = null;
-                    var value4: Float;
-                    if (values.length == 1) {
-                        if (Cdb.NO_RANDOM) {
-                            value4 = values[0];
-                        } else {
-                            var value5: Float = values[0];
-                            var value6: Float;
-                            if (rpRng2 == null) {
-                                value6 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rpRng2.seed * 16807.0) % 2147483647.0;
-                                rpRng2.seed = seed;
-                                value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value7: Float = value5 * value6;
-                            var value8: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
-                            value4 = value8;
-                        }
-                    } else {
-                        if (rpRng2 == null) {
-                            var value9: Float = values[0];
-                            var rpHigh2: Float = values[1];
-                            value4 = value9 + Math.random() * (rpHigh2 - value9);
-                        } else {
-                            var value10: Float = values[0];
-                            var seed2: Float = (rpRng2.seed * 16807.0) % 2147483647.0;
-                            rpRng2.seed = seed2;
-                            value4 = value10 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value10);
-                        }
-                    }
-                    var values2: Array<Float> = [20.0];
-                    var rpRng: libs.Rand = null;
-                    var value11: Float;
-                    if (values2.length == 1) {
-                        if (Cdb.NO_RANDOM) {
-                            value11 = values2[0];
-                        } else {
-                            var value12: Float = values2[0];
-                            var value13: Float;
-                            if (rpRng == null) {
-                                value13 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed3: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                rpRng.seed = seed3;
-                                value13 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value14: Float = value12 * value13;
-                            var value15: Float = (Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
-                            value11 = value15;
-                        }
-                    } else {
-                        if (rpRng == null) {
-                            var value16: Float = values2[0];
-                            var rpHigh: Float = values2[1];
-                            value11 = value16 + Math.random() * (rpHigh - value16);
-                        } else {
-                            var value17: Float = values2[0];
-                            var seed4: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                            rpRng.seed = seed4;
-                            value11 = value17 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (values2[1] - value17);
-                        }
-                    }
+                    var value4: Float = Const.rollRange([5.0]);
+                    var value11: Float = Const.rollRange([20.0]);
                     var dmg: Float = value4 + (value11 - value4) * distanceCoeff;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
                     a.addTag(7);

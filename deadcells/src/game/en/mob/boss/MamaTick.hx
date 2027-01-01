@@ -1995,63 +1995,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var spitInfRadius: Float = this.spitInf.radius;
         var spitInfPower: Dynamic = this.spitInf.power;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (spitInfPower == null) {
-            spitInfPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(spitInfPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    spitInfPower2 = cast(spitInfPower, Float);
-                case TBool:
-                    spitInfPower2 = (cast(spitInfPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var39):
-                    if (var39 != hl.types.ArrayBase) {
-                        if (var39 != String) {
-                            spitInfPower2 = 0.0;
-                        } else {
-                            spitInfPower2 = cast(Std.parseInt("0x" + ((spitInfPower == null ? null : Std.string(spitInfPower))).substr(1, 999)), Int);
-                        }
-                    } else {
-                        var spitInfPower3: Array<Float> = spitInfPower;
-                        if (spitInfPower3.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var spitInfPower4: Float = spitInfPower3[0];
-                                if (rangeRng == null) {
-                                    value2 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value10: Float = spitInfPower4 * value2;
-                                var spitInfPower: Float = (Type.typeof(spitInfPower3[0]) == Type.ValueType.TInt ? Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) : value10);
-                                spitInfPower2 = spitInfPower;
-                            } else {
-                                spitInfPower2 = spitInfPower3[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                spitInfPower2 = (spitInfPower3[0] + spitInfPower3[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var spitInfPower5: Float = spitInfPower3[0];
-                                    var rangeUpper: Float = spitInfPower3[1];
-                                    spitInfPower2 = spitInfPower5 + Math.random() * (rangeUpper - spitInfPower5);
-                                } else {
-                                    var spitInfPower6: Float = spitInfPower3[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    spitInfPower2 = spitInfPower6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (spitInfPower3[1] - spitInfPower6);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    spitInfPower2 = 0.0;
-            }
-        }
+        spitInfPower2 = Const.toFloat(spitInfPower);
         if (!(0.0 >= spitInfPower2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {

@@ -131,43 +131,7 @@ class CarnivorousPlant extends en.LevelTrap {
         cd3.unset("open");
         this.setCollisionState(false);
         this.setClosedSprites();
-        var values: Array<Float> = [30.0];
-        var rpRng2: libs.Rand = null;
-        var dmg: Float;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                dmg = values[0];
-            } else {
-                var value: Float = values[0];
-                var value2: Float;
-                if (rpRng2 == null) {
-                    value2 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    var seed: Float = (rpRng2.seed * 16807.0) % 2147483647.0;
-                    rpRng2.seed = seed;
-                    value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                }
-                var value3: Float = value * value2;
-                var value4: Float;
-                if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                    value4 = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
-                } else {
-                    value4 = value3;
-                }
-                dmg = value4;
-            }
-        } else {
-            if (rpRng2 == null) {
-                var value5: Float = values[0];
-                var rpHigh2: Float = values[1];
-                dmg = value5 + Math.random() * (rpHigh2 - value5);
-            } else {
-                var value6: Float = values[0];
-                var seed2: Float = (rpRng2.seed * 16807.0) % 2147483647.0;
-                rpRng2.seed = seed2;
-                dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
-            }
-        }
+        var dmg: Float = Const.rollRange([30.0]);
         var bump: Float = Const.value1("CarnivorousPlantBump");
         var a: tool.atk.AttackData;
         for (e in this._level.getEntities(en.Mob)) {
@@ -818,42 +782,7 @@ class CarnivorousPlant extends en.LevelTrap {
             flag8 = false;
         }
         if (flag8) {
-            var values2: Array<Float> = [25.0];
-            var rpRng: libs.Rand = null;
-            if (values2.length == 1) {
-                if (Cdb.NO_RANDOM) {
-                    dmg = values2[0];
-                } else {
-                    var value94: Float = values2[0];
-                    var value95: Float;
-                    if (rpRng == null) {
-                        value95 = 0.9 + Math.random() * 0.20000000000000007;
-                    } else {
-                        var seed3: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                        rpRng.seed = seed3;
-                        value95 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                    }
-                    var value96: Float = value94 * value95;
-                    var value97: Float;
-                    if (Type.typeof(values2[0]) == Type.ValueType.TInt) {
-                        value97 = Std.int((value96 > 0.0 ? value96 + 0.5 : (value96 < 0.0 ? value96 - 0.5 : 0.0)));
-                    } else {
-                        value97 = value96;
-                    }
-                    dmg = value97;
-                }
-            } else {
-                if (rpRng == null) {
-                    var value98: Float = values2[0];
-                    var rpHigh: Float = values2[1];
-                    dmg = value98 + Math.random() * (rpHigh - value98);
-                } else {
-                    var value99: Float = values2[0];
-                    var seed4: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                    rpRng.seed = seed4;
-                    dmg = value99 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (values2[1] - value99);
-                }
-            }
+            dmg = Const.rollRange([25.0]);
             a = tool.atk.AttackUtils.createFromMob(this, dmg, null);
             a.addTag(19);
             a.addTag(7);

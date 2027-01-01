@@ -95,39 +95,7 @@ class FlyingCrow extends en.Mob {
         var cd: Float;
         if (!e.cd.has("FlyingCrowHit")) {
             if (e.affects[11].length <= 0) {
-                var values: Array<Float> = [5.0];
-                var dmg: Float;
-                var rangeRng: libs.Rand = null;
-                if (values.length == 1) {
-                    if (Cdb.NO_RANDOM) {
-                        dmg = values[0];
-                    } else {
-                        var value: Float = values[0];
-                        var value2: Float;
-                        if (rangeRng == null) {
-                            value2 = 0.9 + Math.random() * 0.20000000000000007;
-                        } else {
-                            var seed: Float;
-                            seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                            rangeRng.seed = seed;
-                            value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                        }
-                        var value3: Float = value * value2;
-                        var dmg2: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                        dmg = dmg2;
-                    }
-                } else {
-                    if (rangeRng == null) {
-                        var value5: Float = values[0];
-                        var rangeUpper: Float = values[1];
-                        dmg = value5 + Math.random() * (rangeUpper - value5);
-                    } else {
-                        var value6: Float = values[0];
-                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                        rangeRng.seed = seed2;
-                        dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
-                    }
-                }
+                var dmg: Float = Const.rollRange([5.0]);
                 cd = cast Const.value1("TrapFlyingCrow");
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
                 a.addTag(19);

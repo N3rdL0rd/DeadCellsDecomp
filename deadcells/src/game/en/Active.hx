@@ -261,58 +261,7 @@ class Active extends Entity {
                 }
                 var propsRadius: Float = cast(x2.props.radius, Float);
                 var propsPower: Dynamic = x2.props.power;
-                var trR1_var2: libs.Rand = null;
-                var trR1_var3: Bool = false;
-                var propsPower2: Float;
-                if (propsPower == null) {
-                    propsPower2 = 0.0;
-                } else {
-                    var trR1_typeof2: Type.ValueType = Type.typeof(propsPower);
-                    switch (trR1_typeof2) {
-                        case TInt, TFloat:
-                            propsPower2 = cast(propsPower, Float);
-                        case TBool:
-                            propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR1_var15: Array<Float> = propsPower;
-                            if (trR1_var15.length == 1) {
-                                if (trR1_var3 || Cdb.NO_RANDOM) {
-                                    propsPower2 = trR1_var15[0];
-                                } else {
-                                    var trR1_var41: Float = trR1_var15[0];
-                                    var trR1_var19: Float;
-                                    if (trR1_var2 == null) {
-                                        trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                        trR1_var2.seed = trR1_var51;
-                                        trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                    propsPower2 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                }
-                            } else {
-                                if (trR1_var3) {
-                                    propsPower2 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                } else {
-                                    if (trR1_var2 == null) {
-                                        var trR1_var94: Float = trR1_var15[0];
-                                        var trR1_var100: Float = trR1_var15[1];
-                                        propsPower2 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                    } else {
-                                        var trR1_var110: Float = trR1_var15[0];
-                                        var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                        trR1_var2.seed = trR1_var118;
-                                        propsPower2 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                        default:
-                            propsPower2 = 0.0;
-                    }
-                }
+                var propsPower2: Float = Const.toFloat(propsPower);
                 if (!(0.0 >= propsPower2) && g._level != null) {
                     var rpGen:Null<Int>=null;var rpLoot:Null<Int>=null;
                     var n2: Null<Int> = 5;

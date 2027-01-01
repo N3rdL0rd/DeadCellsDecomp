@@ -1921,38 +1921,7 @@ class Weapon {
                                 pitch = ((cast(pitchData, Bool) == true ? 1.0 : 0.0) : Float);
                             case TClass(Array):
                                 var pitchData2: Array<Float> = pitchData;
-                                if (pitchData2.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        pitch = pitchData2[0];
-                                    } else {
-                                        var pitchData3: Float = pitchData2[0];
-                                        var value: Float;
-                                        if (rand == null) {
-                                            value = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value2: Float = pitchData3 * value;
-                                        pitch = ((Type.typeof(pitchData2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2) : Float);
-                                    }
-                                } else {
-                                    if (flag) {
-                                        pitch = (pitchData2[0] + pitchData2[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var pitchData4: Float = pitchData2[0];
-                                            var pitchData5: Float = pitchData2[1];
-                                            pitch = pitchData4 + Math.random() * (pitchData5 - pitchData4);
-                                        } else {
-                                            var pitchData6: Float = pitchData2[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            pitch = pitchData6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (pitchData2[1] - pitchData6);
-                                        }
-                                    }
-                                }
+                                pitch = Const.rollTier(pitchData2, flag);
                             case TClass(String):
                                 pitch = Std.parseInt("0x" + (pitchData == null ? null : Std.string(pitchData)).substr(1, 999));
                             default:

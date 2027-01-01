@@ -479,64 +479,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var propsWidth: Null<Float> = inf.props.width;
         var power: Dynamic = inf.power;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(power);
-            switch (typeof) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(var20):
-                    if (!(var20 != hl.types.ArrayBase)) {
-                        var power4: Array<Float> = power;
-                        if (power4.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var power5: Float = power4[0];
-                                if (rangeRng == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value2: Float = power5 * value;
-                                var power: Float = (Type.typeof(power4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                power3 = power;
-                            } else {
-                                power3 = power4[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                power3 = (power4[0] + power4[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var power6: Float = power4[0];
-                                    var rangeUpper: Float = power4[1];
-                                    power3 = power6 + Math.random() * (rangeUpper - power6);
-                                } else {
-                                    var power7: Float = power4[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    power3 = power7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power4[1] - power7);
-                                }
-                            }
-                        }
-                    } else {
-                        if (var20 != String) {
-                            power3 = 0.0;
-                        } else {
-                            var power8: String = (power == null ? null : Std.string(power));
-                            power3 = cast(Std.parseInt("0x" + power8.substr(1, 999)), Int);
-                        }
-                    }
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         this.doCutLineAttack(cutLine, cast(propsWidth, Float), power3 * this.bossRushModifiers.sliceDamageMul);
         cutLine.isActive = false;
         return;
@@ -4547,7 +4490,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             s.startCooldown(null);
         }
         super.onBreach(a);
-        super.setAffectS(8, 1.4 * 2.0);
+        super.setAffectS(8, Const.value0("BreachStun") * 2.0);
     }
 
     public override function dispose(): Void {
@@ -4643,40 +4586,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.outOfScreenDeath(this, 13417215);
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.queen_fall, this, null, null, null);
         super.removeAllAffects(22);
-        var values: Array<Float> = [500.0];
-        var rangeRng: libs.Rand = null;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value = values[0];
-            } else {
-                value2 = values[0];
-                if (rangeRng == null) {
-                    value3 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                    rangeRng.seed = seed;
-                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                }
-                value4 = value2 * value3;
-                if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                    value5 = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
-                } else {
-                    value5 = value4;
-                }
-                value = value5;
-            }
-        } else {
-            if (rangeRng == null) {
-                value6 = values[0];
-                var rangeUpper: Float = values[1];
-                value = value6 + Math.random() * (rangeUpper - value6);
-            } else {
-                value7 = values[0];
-                seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                rangeRng.seed = seed2;
-                value = value7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value7);
-            }
-        }
+        value = Const.rollRange([500.0]);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, value, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         a.dmgType = DamageType.Fall;
         a.addTag(3);

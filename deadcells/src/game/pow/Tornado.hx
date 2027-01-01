@@ -834,58 +834,7 @@ class Tornado extends Power {
                         itemData7 = (item10.getItemData());
                     }
                     var propsDps: Dynamic = itemData7.props.dps;
-                    var propsDps2: Float;
-                    var rand: libs.Rand = null;
-                    var flag6: Bool = false;
-                    if (propsDps == null) {
-                        propsDps2 = 0.0;
-                    } else {
-                        var typeof2D: Type.ValueType = Type.typeof(propsDps);
-                        switch (typeof2D) {
-                            case TInt, TFloat:
-                                propsDps2 = cast(propsDps, Float);
-                            case TBool:
-                                propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var propsDps3: Array<Float> = propsDps;
-                                if (propsDps3.length == 1) {
-                                    if (flag6 || Cdb.NO_RANDOM) {
-                                        propsDps2 = propsDps3[0];
-                                    } else {
-                                        var propsDp: Float = propsDps3[0];
-                                        var value8: Float;
-                                        if (rand == null) {
-                                            value8 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value8 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value9: Float = propsDp * value8;
-                                        propsDps2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) : value9);
-                                    }
-                                } else {
-                                    if (flag6) {
-                                        propsDps2 = (propsDps3[0] + propsDps3[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var propsDp2: Float = propsDps3[0];
-                                            var propsDp3: Float = propsDps3[1];
-                                            propsDps2 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
-                                        } else {
-                                            var propsDp4: Float = propsDps3[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsDps2 = propsDp4 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps3[1] - propsDp4);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                            default:
-                                propsDps2 = 0.0;
-                        }
-                    }
+                    var propsDps2: Float = Const.toFloat(propsDps);
                     var itemData8: Data.Item;
                     if (this.item == null) {
                         itemData8 = null;

@@ -195,58 +195,7 @@ class BouncingStoneBullet extends en.Bullet {
         var parent: Entity = this.parent;
         var baseInventItem: tool.InventItem = this.baseInventItem;
         var propsPower: Dynamic = this.itemInf.props.power;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var propsPower2: Float;
-        if (propsPower == null) {
-            propsPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(propsPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    propsPower2 = cast(propsPower, Float);
-                case TBool:
-                    propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var propsPower3: Array<Float> = propsPower;
-                    if (propsPower3.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            propsPower2 = propsPower3[0];
-                        } else {
-                            var propsPower4: Float = propsPower3[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value2: Float = propsPower4 * value;
-                            propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                        }
-                    } else {
-                        if (flag) {
-                            propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var propsPower5: Float = propsPower3[0];
-                                var propsPower6: Float = propsPower3[1];
-                                propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                            } else {
-                                var propsPower7: Float = propsPower3[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    propsPower2 = 0.0;
-            }
-        }
+        var propsPower2: Float = Const.toFloat(propsPower);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent, baseInventItem, Std.int(propsPower2 * (1.0 / (this.splitCount + 2))));
         atk.addTag(14);
         atk.addTag(7);

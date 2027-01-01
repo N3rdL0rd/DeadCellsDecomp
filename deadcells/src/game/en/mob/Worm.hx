@@ -171,64 +171,7 @@ class Worm extends en.Mob {
         }
         var radius: Float = inf.radius;
         var power: Dynamic = inf.power;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(power);
-            switch (typeof) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(var35):
-                    if (var35 != hl.types.ArrayBase) {
-                        if (var35 != String) {
-                            power3 = 0.0;
-                        } else {
-                            var power4: String = (power == null ? null : Std.string(power));
-                            power3 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var power5: Array<Float> = power;
-                        if (power5.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var power6: Float = power5[0];
-                                if (rangeRng == null) {
-                                    value7 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value7 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value12: Float = power6 * value7;
-                                var power: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) : value12);
-                                power3 = power;
-                            } else {
-                                power3 = power5[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                power3 = (power5[0] + power5[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var power7: Float = power5[0];
-                                    var rangeUpper: Float = power5[1];
-                                    power3 = power7 + Math.random() * (rangeUpper - power7);
-                                } else {
-                                    var power8: Float = power5[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    power3 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         if (!(0.0 >= power3) && g._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;

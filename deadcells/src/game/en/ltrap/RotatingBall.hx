@@ -195,38 +195,7 @@ class RotatingBall extends en.LevelTrap {
             var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
             if (this.bRadius + e.radius >= dist && !e.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
-                var values: Array<Float> = [15.0];
-                var rand: libs.Rand = null;
-                var value6: Float;
-                if (values.length == 1) {
-                    if (Cdb.NO_RANDOM) {
-                        value6 = values[0];
-                    } else {
-                        var value7: Float = values[0];
-                        var value8: Float;
-                        if (rand == null) {
-                            value8 = 0.9 + Math.random() * 0.20000000000000007;
-                        } else {
-                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                            rand.seed = seed;
-                            value8 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                        }
-                        var value9: Float = value7 * value8;
-                        value6 = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) : value9);
-                    }
-                } else {
-                    if (rand == null) {
-                        var value10: Float = values[0];
-                        var value11: Float = values[1];
-                        value6 = value10 + Math.random() * (value11 - value10);
-                    } else {
-                        var value12: Float = values[0];
-                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                        rand.seed = seed2;
-                        var value13: Float = values[1];
-                        value6 = value12 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value13 - value12);
-                    }
-                }
+                var value6: Float = Const.rollRange([15.0]);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value6, null);
                 a.addTag(19);
                 tool.atk.AttackUtils.hit(a, e);

@@ -110,52 +110,7 @@ class DiverseDeckBase extends PassivePower {
         dh.score(function(element7) return element7.aTarget == this.owner ? 5.0 : 0.0);
         dh.score(function(element8) {
             var life: Dynamic = element8.infos.life;
-            var rand: libs.Rand = null;
-            var flag3: Bool = false;
-            var life3: Float;
-            if (life == null) {
-                life3 = 0.0;
-            } else {
-                switch (Type.typeof(life)) {
-                    case TInt, TFloat:
-                        life3 = cast(life, Float);
-                    case TBool:
-                        life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var37):
-                        if (var37 != hl.types.ArrayBase) {
-                            if (var37 != String) {
-                                life3 = 0.0;
-                            } else {
-                                life3 = cast(Std.parseInt("0x" + ((life == null ? null : Std.string(life))).substr(1, 999)), Int);
-                            }
-                        } else {
-                            var life4: Array<Float> = life;
-                            if (life4.length == 1) {
-                                if (flag3 || Cdb.NO_RANDOM) {
-                                    life3 = life4[0];
-                                } else {
-                                    var rand: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
-                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((rand > 0.0 ? rand + 0.5 : (rand < 0.0 ? rand - 0.5 : 0.0))) : rand));
-                                }
-                            } else {
-                                if (flag3) {
-                                    life3 = (life4[0] + life4[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var life5: Float = life4[0];
-                                        var life6: Float = life4[1];
-                                        life3 = life5 + Math.random() * (life6 - life5);
-                                    } else {
-                                        var life7: Float = life4[0];
-                                        life3 = life7 + rand.rand() * (life4[1] - life7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        life3 = 0.0;
-                }
-            }
+            var life3: Float = Const.toFloat(life);
             return life3 / 50.0;
         });
         dh.score(function(element9) {

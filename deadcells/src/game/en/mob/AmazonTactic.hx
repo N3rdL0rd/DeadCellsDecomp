@@ -1280,59 +1280,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var dist: Float = Math.sqrt((targetHeroX - atkX) * (targetHeroX - atkX) + (targetHeroCenterY - atkY) * (targetHeroCenterY - atkY));
                 if (cast(inf.props.width, Float) * 24.0 + targetHero.radius >= dist) {
                     var infPower: Dynamic = inf.power;
-                    var rand: libs.Rand = null;
-                    var flag: Bool = false;
-                    var infPower2: Float;
-                    if (infPower == null) {
-                        infPower2 = 0.0;
-                    } else {
-                        var typeof: Type.ValueType;
-                        typeof = Type.typeof(infPower);
-                        switch (typeof) {
-                            case TInt, TFloat:
-                                infPower2 = cast(infPower, Float);
-                            case TBool:
-                                infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var infPower3: Array<Float> = infPower;
-                                if (infPower3.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        infPower2 = infPower3[0];
-                                    } else {
-                                        var infPower4: Float = infPower3[0];
-                                        var value4: Float;
-                                        if (rand == null) {
-                                            value4 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value5: Float = infPower4 * value4;
-                                        infPower2 = (Type.typeof(infPower3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    }
-                                } else {
-                                    if (flag) {
-                                        infPower2 = (infPower3[0] + infPower3[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var infPower5: Float = infPower3[0];
-                                            var infPower6: Float = infPower3[1];
-                                            infPower2 = infPower5 + Math.random() * (infPower6 - infPower5);
-                                        } else {
-                                            var infPower7: Float = infPower3[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            infPower2 = infPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower3[1] - infPower7);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                            default:
-                                infPower2 = 0.0;
-                        }
-                    }
+                    var infPower2: Float = Const.toFloat(infPower);
                     var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                     atkData.addTag(7);
                     tool.atk.AttackUtils.hit(atkData, targetHero);

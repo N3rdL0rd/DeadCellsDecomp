@@ -4923,34 +4923,7 @@ class LootGen {
             mob = mob2;
             if (mob.m.elite && !Data.mob.byId.get(mob.m.kind).genTags.has(Data.Mob_genTags.NoGold)) {
                 var mobM: Mob = mob.m;
-                var values: Array<Float> = [500.0];
-                var rseed4: Rand = this.rseed;
-                var value2: Float;
-                if (values.length == 1) {
-                    if (Cdb.NO_RANDOM) {
-                        value2 = values[0];
-                    } else {
-                        var value3: Float = values[0];
-                        var value4: Float;
-                        if (rseed4 == null) {
-                            value4 = 0.9 + Math.random() * 0.20000000000000007;
-                        } else {
-                            value4 = 0.9 + rseed4.rand() * 0.20000000000000007;
-                        }
-                        var value5: Float = value3 * value4;
-                        var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                        value2 = value6;
-                    }
-                } else {
-                    if (rseed4 == null) {
-                        var value7: Float = values[0];
-                        var value8: Float = values[1];
-                        value2 = value7 + Math.random() * (value8 - value7);
-                    } else {
-                        var value9: Float = values[0];
-                        value2 = value9 + rseed4.rand() * (values[1] - value9);
-                    }
-                }
+                var value2: Float = Const.rollRange([500.0], this.rseed);
                 addMoneyToMob(mobM, Std.int(value2));
             }
         }
@@ -4968,34 +4941,7 @@ class LootGen {
             }
         }
         this.rseed = new Rand(this.baseSeed + 8);
-        var values2: Array<Float> = [350.0];
-        var rseed6: Rand = this.rseed;
-        var value10: Float;
-        if (values2.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value10 = values2[0];
-            } else {
-                var value11: Float = values2[0];
-                var value12: Float;
-                if (rseed6 == null) {
-                    value12 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    value12 = 0.9 + rseed6.rand() * 0.20000000000000007;
-                }
-                var value13: Float = value11 * value12;
-                var value14: Float = (Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) : value13);
-                value10 = value14;
-            }
-        } else {
-            if (rseed6 == null) {
-                var value15: Float = values2[0];
-                var value16: Float = values2[1];
-                value10 = value15 + Math.random() * (value16 - value15);
-            } else {
-                var value17: Float = values2[0];
-                value10 = value17 + rseed6.rand() * (values2[1] - value17);
-            }
-        }
+        var value10: Float = Const.rollRange([350.0], this.rseed);
         avg = Std.int(value10);
         var nbStacks: Int = Const.getIdealMobTier(libs.MLib.round(minimumGold / avg));
         if (minimumGold > 0) {

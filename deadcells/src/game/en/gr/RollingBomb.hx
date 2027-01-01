@@ -119,59 +119,7 @@ class RollingBomb extends en.Grenade {
                 var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
                 var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic = affixData.props.power;
-                var propsPower2: Float;
-                var rand: libs.Rand = null;
-                var flag: Bool = false;
-                if (propsPower == null) {
-                    propsPower2 = 0.0;
-                } else {
-                    var typeof: Type.ValueType;
-                    typeof = Type.typeof(propsPower);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            propsPower2 = cast(propsPower, Float);
-                        case TBool:
-                            propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var propsPower3: Array<Float> = propsPower;
-                            if (propsPower3.length == 1) {
-                                if (flag || Cdb.NO_RANDOM) {
-                                    propsPower2 = propsPower3[0];
-                                } else {
-                                    var propsPower4: Float = propsPower3[0];
-                                    var value3: Float;
-                                    if (rand == null) {
-                                        value3 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value4: Float = propsPower4 * value3;
-                                    propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
-                                }
-                            } else {
-                                if (flag) {
-                                    propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsPower5: Float = propsPower3[0];
-                                        var propsPower6: Float = propsPower3[1];
-                                        propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                    } else {
-                                        var propsPower7: Float = propsPower3[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                        default:
-                            propsPower2 = 0.0;
-                    }
-                }
+                var propsPower2: Float = Const.toFloat(propsPower);
                 var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
@@ -228,53 +176,7 @@ class RollingBomb extends en.Grenade {
                         var affix3 = Data.affix.byId.get("MiracleOfLife");
                         var power: Dynamic = affix3.props.power;
                         var randomSource:libs.Rand=null; var average=false; var power2: Float;
-                        if (power == null) {
-                            power2 = 0.0;
-                        } else {
-                            var valueType: Type.ValueType = Type.typeof(power);
-                            switch (valueType) {
-                                case TInt, TFloat:
-                                    power2 = cast(power, Float);
-                                case TBool:
-                                    power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var power3: Array<Float> = power;
-                                    if (power3.length == 1) {
-                                        if(average||Cdb.NO_RANDOM){power2 = power3[0];}else{
-                                            var power4: Float = power3[0];
-                                            var value2: Float;
-                                            if (randomSource == null) {
-                                                value2 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var seed: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                                randomSource.seed = seed;
-                                                value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var value3: Float = power4 * value2;
-                                            var power:Float = if(Type.typeof(power3[0])==Type.ValueType.TInt) Std.int((value3>0.?value3+0.5:(value3<0.?value3-0.5:0.))) else value3;power2=power;
-                                        }
-                                    } else {
-                                        if (average) {
-                                            power2 = (power3[0] + power3[1]) * 0.5;
-                                        } else {
-                                            if (randomSource == null) {
-                                                var power5: Float = power3[0];
-                                                var hi=power3[1];
-                                                power2 = power5 + Math.random() * (hi - power5);
-                                            } else {
-                                                var power6: Float = power3[0];
-                                                var seed2: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                                randomSource.seed = seed2;
-                                                power2 = power6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power3[1] - power6);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    power2=cast(Std.parseInt("0x"+(power==null?null:Std.string(power)).substr(1,999)),Int);
-                                default:
-                                    power2 = 0.0;
-                            }
-                        }
+                        power2 = Const.toFloat(power, randomSource);
                         var n: Int = Std.int((power2 > 0.0 ? power2 + 0.5 : (power2 < 0.0 ? power2 - 0.5 : 0.0)));
                         var hero: en.Hero = pr.Game.ME.hero;
                         for(idx in 0...n){
@@ -353,59 +255,7 @@ class RollingBomb extends en.Grenade {
                     var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
                     var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic = affixData.props.power;
-                    var propsPower2: Float;
-                    var rand: libs.Rand = null;
-                    var flag: Bool = false;
-                    if (propsPower == null) {
-                        propsPower2 = 0.0;
-                    } else {
-                        var typeof: Type.ValueType;
-                        typeof = Type.typeof(propsPower);
-                        switch (typeof) {
-                            case TInt, TFloat:
-                                propsPower2 = cast(propsPower, Float);
-                            case TBool:
-                                propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var propsPower3: Array<Float> = propsPower;
-                                if (propsPower3.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        propsPower2 = propsPower3[0];
-                                    } else {
-                                        var propsPower4: Float = propsPower3[0];
-                                        var value3: Float;
-                                        if (rand == null) {
-                                            value3 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value4: Float = propsPower4 * value3;
-                                        propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
-                                    }
-                                } else {
-                                    if (flag) {
-                                        propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var propsPower5: Float = propsPower3[0];
-                                            var propsPower6: Float = propsPower3[1];
-                                            propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                        } else {
-                                            var propsPower7: Float = propsPower3[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                            default:
-                                propsPower2 = 0.0;
-                        }
-                    }
+                    var propsPower2: Float = Const.toFloat(propsPower);
                     var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero: en.Hero;
                     hero = pr.Game.ME.hero;

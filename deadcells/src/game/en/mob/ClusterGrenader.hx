@@ -548,67 +548,7 @@ class ClusterGrenader extends en.Mob {
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
-        var infPower2: Float;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (infPower == null) {
-            infPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(infPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    infPower2 = cast(infPower, Float);
-                case TBool:
-                    infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var38):
-                    if (var38 != hl.types.ArrayBase) {
-                        if (var38 != String) {
-                            infPower2 = 0.0;
-                        } else {
-                            var infPower3: String = (infPower == null ? null : Std.string(infPower));
-                            infPower2 = cast(Std.parseInt("0x" + infPower3.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var infPower4: Array<Float> = infPower;
-                        if (infPower4.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var infPower5: Float = infPower4[0];
-                                var value6: Float;
-                                if (rangeRng == null) {
-                                    value6 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float;
-                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value7: Float = infPower5 * value6;
-                                var infPower: Float = (Type.typeof(infPower4[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
-                                infPower2 = infPower;
-                            } else {
-                                infPower2 = infPower4[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                infPower2 = (infPower4[0] + infPower4[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var infPower6: Float = infPower4[0];
-                                    var rangeUpper: Float = infPower4[1];
-                                    infPower2 = infPower6 + Math.random() * (rangeUpper - infPower6);
-                                } else {
-                                    var infPower7: Float = infPower4[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    infPower2 = infPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower4[1] - infPower7);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    infPower2 = 0.0;
-            }
-        }
+        var infPower2: Float = Const.toFloat(infPower);
         if (!(0.0 >= infPower2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 var dist: Float;

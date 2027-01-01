@@ -324,57 +324,7 @@ class DiveAttack extends tool.HeroMainSkill {
         var stomperDmgMult: Float;
         if (this.hero.inventory.hasItem("ASP_Stomper")) {
             var propsPrct: Dynamic = Data.item.byId.get("ASP_Stomper").props.prct;
-            var rand: libs.Rand = null;
-            var flag2: Bool = false;
-            if (propsPrct == null) {
-                stomperDmgMult = 0.0;
-            } else {
-                var typeof2D: Type.ValueType = Type.typeof(propsPrct);
-                switch (typeof2D) {
-                    case TInt, TFloat:
-                        stomperDmgMult = cast(propsPrct, Float);
-                    case TBool:
-                        stomperDmgMult = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var propsPrct2: Array<Float> = propsPrct;
-                        if (propsPrct2.length == 1) {
-                            if (flag2 || Cdb.NO_RANDOM) {
-                                stomperDmgMult = propsPrct2[0];
-                            } else {
-                                var propsPrct3: Float = propsPrct2[0];
-                                var value3: Float;
-                                if (rand == null) {
-                                    value3 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed;
-                                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value4: Float = propsPrct3 * value3;
-                                stomperDmgMult = (Type.typeof(propsPrct2[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
-                            }
-                        } else {
-                            if (flag2) {
-                                stomperDmgMult = (propsPrct2[0] + propsPrct2[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var propsPrct4: Float = propsPrct2[0];
-                                    var propsPrct5: Float = propsPrct2[1];
-                                    stomperDmgMult = propsPrct4 + Math.random() * (propsPrct5 - propsPrct4);
-                                } else {
-                                    var propsPrct6: Float = propsPrct2[0];
-                                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed2;
-                                    stomperDmgMult = propsPrct6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct2[1] - propsPrct6);
-                                }
-                            }
-                        }
-                    case TClass(String):
-                        stomperDmgMult = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
-                    default:
-                        stomperDmgMult = 0.0;
-                }
-            }
+            stomperDmgMult = Const.toFloat(propsPrct);
         } else {
             stomperDmgMult = 1.0;
         }

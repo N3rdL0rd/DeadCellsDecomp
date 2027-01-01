@@ -99,70 +99,7 @@ class PerfectHalberd extends tool.Weapon {
         if (a.isSuccess()) {
             if (this.item.hasAffix("AlmostPerfect")) {
                 propsPrct = Data.affix.byId.get("DevilMayComb").props.prct2;
-                if (propsPrct == null) {
-                    propsPrct3 = 0.0;
-                } else {
-                    typeof = Type.typeof(propsPrct);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            propsPrct3 = cast(propsPrct, Float);
-                        case TBool:
-                            propsPrct3 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var22):
-                            if (var22 != hl.types.ArrayBase) {
-                                if (var22 != String) {
-                                    propsPrct3 = 0.0;
-                                } else {
-                                    if (propsPrct == null) {
-                                        propsPrct4 = null;
-                                    } else {
-                                        propsPrct4 = Std.string(propsPrct);
-                                    }
-                                    propsPrct3 = cast(Std.parseInt("0x" + propsPrct4.substr(1, 999)), Int);
-                                }
-                            } else {
-                                propsPrct5 = cast cast propsPrct;
-                                if (propsPrct5.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        propsPrct3 = propsPrct5[0];
-                                    } else {
-                                        propsPrct6 = propsPrct5[0];
-                                        if (rand == null) {
-                                            value = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            seed = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        value2 = propsPrct6 * value;
-                                        if (Type.typeof(propsPrct5[0]) == Type.ValueType.TInt) {
-                                            value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
-                                        } else {
-                                            value3 = value2;
-                                        }
-                                        propsPrct3 = value3;
-                                    }
-                                } else {
-                                    if (flag) {
-                                        propsPrct3 = (propsPrct5[0] + propsPrct5[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            propsPrct7 = propsPrct5[0];
-                                            var propsPrct9: Float = propsPrct5[1];
-                                            propsPrct3 = propsPrct7 + Math.random() * (propsPrct9 - propsPrct7);
-                                        } else {
-                                            propsPrct8 = propsPrct5[0];
-                                            seed2 = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsPrct3 = propsPrct8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct5[1] - propsPrct8);
-                                        }
-                                    }
-                                }
-                            }
-                        default:
-                            propsPrct3 = 0.0;
-                    }
-                }
+                propsPrct3 = Const.toFloat(propsPrct, flag);
                 almostPerfectDelay = propsPrct3 + 0.5;
                 ownerCd = this.owner.cd;
                 ownerCd.setF("perfectHalberdHitDelay", almostPerfectDelay * this.owner.cd.baseFps, false);

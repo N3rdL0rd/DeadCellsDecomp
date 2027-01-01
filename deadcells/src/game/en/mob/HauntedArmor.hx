@@ -412,58 +412,7 @@ class HauntedArmor extends en.Mob {
         var dist: Float = dist2 + cast(this.throwInf.props.distance, Float);
         var speed: Float = Math.sqrt(this.gravity * dist / (2.0 * Math.cos(angle) * Math.sin(angle)));
         var throwInfPower: Dynamic = this.throwInf.power;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var throwInfPower2: Float;
-        if (throwInfPower == null) {
-            throwInfPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(throwInfPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    throwInfPower2 = cast(throwInfPower, Float);
-                case TBool:
-                    throwInfPower2 = (cast(throwInfPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var throwInfPower3: Array<Float> = throwInfPower;
-                    if (throwInfPower3.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            throwInfPower2 = throwInfPower3[0];
-                        } else {
-                            var throwInfPower4: Float = throwInfPower3[0];
-                            var value6: Float;
-                            if (rand == null) {
-                                value6 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value7: Float = throwInfPower4 * value6;
-                            throwInfPower2 = (Type.typeof(throwInfPower3[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
-                        }
-                    } else {
-                        if (flag) {
-                            throwInfPower2 = (throwInfPower3[0] + throwInfPower3[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var throwInfPower5: Float = throwInfPower3[0];
-                                var throwInfPower6: Float = throwInfPower3[1];
-                                throwInfPower2 = throwInfPower5 + Math.random() * (throwInfPower6 - throwInfPower5);
-                            } else {
-                                var throwInfPower7: Float = throwInfPower3[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                throwInfPower2 = throwInfPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (throwInfPower3[1] - throwInfPower7);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    throwInfPower2 = cast(Std.parseInt("0x" + (throwInfPower == null ? null : Std.string(throwInfPower)).substr(1, 999)), Int);
-                default:
-                    throwInfPower2 = 0.0;
-            }
-        }
+        var throwInfPower2: Float = Const.toFloat(throwInfPower);
         (new en.mob.HauntedArmor.HauntedArmorAxe(this, angle, speed, throwInfPower2, cast(this.throwInf.props.tick, Float), cast(this.throwInf.props.power2, Float))).init();
     }
 

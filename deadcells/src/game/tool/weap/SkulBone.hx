@@ -212,58 +212,7 @@ class SkulBone extends tool.Weapon {
         }
         if (this.item.hasAffix("Whirlwind") && super.isLastCycle() && atk.isSuccess() && e.life <= 0) {
             var propsDuration: Null<Float> = Data.affix.byId.get("Whirlwind").props.duration;
-            if (propsDuration == null) {
-                dur = 0.0;
-            } else {
-                var typeof: Type.ValueType = Type.typeof(propsDuration);
-                switch (typeof) {
-                    case TInt, TFloat:
-                        dur = cast(propsDuration, Float);
-                    case TBool:
-                        dur = (cast(propsDuration, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var33):
-                        if (var33 != hl.types.ArrayBase) {
-                            if (var33 != String) {
-                                dur = 0.0;
-                            } else {
-                                propsDuration2 = (propsDuration == null ? null : Std.string(propsDuration));
-                                dur = cast(Std.parseInt("0x" + propsDuration2.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var propsDuration3: Array<Float> = cast cast propsDuration;
-                            if (propsDuration3.length == 1) {
-                                if (flag || Cdb.NO_RANDOM) {
-                                    dur = propsDuration3[0];
-                                } else {
-                                    var propsDuration4: Float = propsDuration3[0];
-                                    if (rand == null) {
-                                        value = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        value = 0.9 + rand.rand() * 0.20000000000000007;
-                                    }
-                                    var value3: Float = propsDuration4 * value;
-                                    dur2 = (Type.typeof(propsDuration3[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                    dur = dur2;
-                                }
-                            } else {
-                                if (flag) {
-                                    dur = (propsDuration3[0] + propsDuration3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsDuration5: Float = propsDuration3[0];
-                                        var propsDuration6: Float = propsDuration3[1];
-                                        dur = propsDuration5 + Math.random() * (propsDuration6 - propsDuration5);
-                                    } else {
-                                        var propsDuration7: Float = propsDuration3[0];
-                                        dur = propsDuration7 + rand.rand() * (propsDuration3[1] - propsDuration7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        dur = 0.0;
-                }
-            }
+            dur = Const.toFloat(propsDuration, flag);
             this.addWhirlwindDur(dur);
         }
     }

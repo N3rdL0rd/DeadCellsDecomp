@@ -1889,58 +1889,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
-        var rand: libs.Rand = null;
-        var flag2: Bool = false;
-        var infPower2: Float;
-        if (infPower == null) {
-            infPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(infPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    infPower2 = cast(infPower, Float);
-                case TBool:
-                    infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var infPower3: Array<Float> = infPower;
-                    if (infPower3.length == 1) {
-                        if (flag2 || Cdb.NO_RANDOM) {
-                            infPower2 = infPower3[0];
-                        } else {
-                            var infPower4: Float = infPower3[0];
-                            var value6: Float;
-                            if (rand == null) {
-                                value6 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value7: Float = infPower4 * value6;
-                            infPower2 = (Type.typeof(infPower3[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
-                        }
-                    } else {
-                        if (flag2) {
-                            infPower2 = (infPower3[0] + infPower3[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var infPower5: Float = infPower3[0];
-                                var infPower6: Float = infPower3[1];
-                                infPower2 = infPower5 + Math.random() * (infPower6 - infPower5);
-                            } else {
-                                var infPower7: Float = infPower3[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                infPower2 = infPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower3[1] - infPower7);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                default:
-                    infPower2 = 0.0;
-            }
-        }
+        var infPower2: Float = Const.toFloat(infPower);
         if (!(0.0 >= infPower2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 var dist: Float;

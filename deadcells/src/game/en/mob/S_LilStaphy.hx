@@ -586,58 +586,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     var item2: tool.InventItem = this3.item;
                     var inf4: Data.Mob_skill = inf;
                     var power3: Dynamic = inf4.power;
-                    var power: Float;
-                    var trR0_var2: libs.Rand = null;
-                    var trR0_var3: Bool = false;
-                    if (power3 == null) {
-                        power = 0.0;
-                    } else {
-                        var trR0_typeof2: Type.ValueType = Type.typeof(power3);
-                        switch (trR0_typeof2) {
-                            case TInt, TFloat:
-                                power = cast(power3, Float);
-                            case TBool:
-                                power = (cast(power3, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR0_var15: Array<Float> = power3;
-                                if (trR0_var15.length == 1) {
-                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        power = trR0_var15[0];
-                                    } else {
-                                        var trR0_var41: Float = trR0_var15[0];
-                                        var trR0_var19: Float;
-                                        if (trR0_var2 == null) {
-                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var51;
-                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        power = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                    }
-                                } else {
-                                    if (trR0_var3) {
-                                        power = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR0_var2 == null) {
-                                            var trR0_var94: Float = trR0_var15[0];
-                                            var trR0_var100: Float = trR0_var15[1];
-                                            power = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                        } else {
-                                            var trR0_var110: Float = trR0_var15[0];
-                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var118;
-                                            power = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                power = cast(Std.parseInt("0x" + (power3 == null ? null : Std.string(power3)).substr(1, 999)), Int);
-                            default:
-                                power = 0.0;
-                        }
-                    }
+                    var power: Float = Const.toFloat(power3);
                     var this4: en.mob.S_LilStaphy = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this4, item2, power);
                     if (opponent2.affects[89].length > 0) {
@@ -867,58 +816,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         item = this6.item;
                         var inf5: Data.Mob_skill = inf;
                         var power4: Dynamic = inf5.power;
-                        var power5: Float;
-                        var trR1_var2: libs.Rand = null;
-                        var trR1_var3: Bool = false;
-                        if (power4 == null) {
-                            power5 = 0.0;
-                        } else {
-                            var trR1_typeof2: Type.ValueType = Type.typeof(power4);
-                            switch (trR1_typeof2) {
-                                case TInt, TFloat:
-                                    power5 = cast(power4, Float);
-                                case TBool:
-                                    power5 = (cast(power4, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var trR1_var15: Array<Float> = power4;
-                                    if (trR1_var15.length == 1) {
-                                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            power5 = trR1_var15[0];
-                                        } else {
-                                            var trR1_var41: Float = trR1_var15[0];
-                                            var trR1_var19: Float;
-                                            if (trR1_var2 == null) {
-                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var51;
-                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            power5 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                        }
-                                    } else {
-                                        if (trR1_var3) {
-                                            power5 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                        } else {
-                                            if (trR1_var2 == null) {
-                                                var trR1_var94: Float = trR1_var15[0];
-                                                var trR1_var100: Float = trR1_var15[1];
-                                                power5 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                            } else {
-                                                var trR1_var110: Float = trR1_var15[0];
-                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var118;
-                                                power5 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    power5 = cast(Std.parseInt("0x" + (power4 == null ? null : Std.string(power4)).substr(1, 999)), Int);
-                                default:
-                                    power5 = 0.0;
-                            }
-                        }
+                        var power5: Float = Const.toFloat(power4);
                         var this7: en.mob.S_LilStaphy = this;
                         atk = tool.atk.AttackUtils.createFromHeroItem(this7, item, power5);
                         tool.atk.AttackUtils.hit(atk, entity);
@@ -1156,58 +1054,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     var item2: tool.InventItem = this3.item;
                     var inf4: Data.Mob_skill = inf1;
                     var power3: Dynamic = inf4.power;
-                    var power: Float;
-                    var trR0_var2: libs.Rand = null;
-                    var trR0_var3: Bool = false;
-                    if (power3 == null) {
-                        power = 0.0;
-                    } else {
-                        var trR0_typeof2: Type.ValueType = Type.typeof(power3);
-                        switch (trR0_typeof2) {
-                            case TInt, TFloat:
-                                power = cast(power3, Float);
-                            case TBool:
-                                power = (cast(power3, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR0_var15: Array<Float> = power3;
-                                if (trR0_var15.length == 1) {
-                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        power = trR0_var15[0];
-                                    } else {
-                                        var trR0_var41: Float = trR0_var15[0];
-                                        var trR0_var19: Float;
-                                        if (trR0_var2 == null) {
-                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var51;
-                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        power = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                    }
-                                } else {
-                                    if (trR0_var3) {
-                                        power = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR0_var2 == null) {
-                                            var trR0_var94: Float = trR0_var15[0];
-                                            var trR0_var100: Float = trR0_var15[1];
-                                            power = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                        } else {
-                                            var trR0_var110: Float = trR0_var15[0];
-                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var118;
-                                            power = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                power = cast(Std.parseInt("0x" + (power3 == null ? null : Std.string(power3)).substr(1, 999)), Int);
-                            default:
-                                power = 0.0;
-                        }
-                    }
+                    var power: Float = Const.toFloat(power3);
                     var this4: en.mob.S_LilStaphy = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this4, item2, power);
                     if (opponent2.affects[89].length > 0) {
@@ -1437,58 +1284,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         item = this6.item;
                         var inf5: Data.Mob_skill = inf1;
                         var power4: Dynamic = inf5.power;
-                        var power5: Float;
-                        var trR1_var2: libs.Rand = null;
-                        var trR1_var3: Bool = false;
-                        if (power4 == null) {
-                            power5 = 0.0;
-                        } else {
-                            var trR1_typeof2: Type.ValueType = Type.typeof(power4);
-                            switch (trR1_typeof2) {
-                                case TInt, TFloat:
-                                    power5 = cast(power4, Float);
-                                case TBool:
-                                    power5 = (cast(power4, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var trR1_var15: Array<Float> = power4;
-                                    if (trR1_var15.length == 1) {
-                                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            power5 = trR1_var15[0];
-                                        } else {
-                                            var trR1_var41: Float = trR1_var15[0];
-                                            var trR1_var19: Float;
-                                            if (trR1_var2 == null) {
-                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var51;
-                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            power5 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                        }
-                                    } else {
-                                        if (trR1_var3) {
-                                            power5 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                        } else {
-                                            if (trR1_var2 == null) {
-                                                var trR1_var94: Float = trR1_var15[0];
-                                                var trR1_var100: Float = trR1_var15[1];
-                                                power5 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                            } else {
-                                                var trR1_var110: Float = trR1_var15[0];
-                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var118;
-                                                power5 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    power5 = cast(Std.parseInt("0x" + (power4 == null ? null : Std.string(power4)).substr(1, 999)), Int);
-                                default:
-                                    power5 = 0.0;
-                            }
-                        }
+                        var power5: Float = Const.toFloat(power4);
                         var this7: en.mob.S_LilStaphy = this;
                         atk = tool.atk.AttackUtils.createFromHeroItem(this7, item, power5);
                         tool.atk.AttackUtils.hit(atk, entity);
@@ -1527,57 +1323,7 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this.aTarget != null && inf == this.aTarget) {
                 var item2: tool.InventItem = this.item;
                 var power2: Dynamic = inf2.power;
-                var trR4_var2: libs.Rand = null;
-                var trR4_var3: Bool = false;
-                if (power2 == null) {
-                    power6 = 0.0;
-                } else {
-                    var trR4_typeof2: Type.ValueType = Type.typeof(power2);
-                    switch (trR4_typeof2) {
-                        case TInt, TFloat:
-                            power6 = cast(power2, Float);
-                        case TBool:
-                            power6 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR4_var15: Array<Float> = power2;
-                            if (trR4_var15.length == 1) {
-                                if (trR4_var3 || Cdb.NO_RANDOM) {
-                                    power6 = trR4_var15[0];
-                                } else {
-                                    var trR4_var41: Float = trR4_var15[0];
-                                    var trR4_var19: Float;
-                                    if (trR4_var2 == null) {
-                                        trR4_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR4_var51: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
-                                        trR4_var2.seed = trR4_var51;
-                                        trR4_var19 = 0.9 + ((Std.int(trR4_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR4_var63: Float = trR4_var41 * trR4_var19;
-                                    power6 = (Type.typeof(trR4_var15[0]) == Type.ValueType.TInt ? Std.int((trR4_var63 > 0.0 ? trR4_var63 + 0.5 : (trR4_var63 < 0.0 ? trR4_var63 - 0.5 : 0.0))) : trR4_var63);
-                                }
-                            } else {
-                                if (trR4_var3) {
-                                    power6 = (trR4_var15[0] + trR4_var15[1]) * 0.5;
-                                } else {
-                                    if (trR4_var2 == null) {
-                                        var trR4_var94: Float = trR4_var15[0];
-                                        var trR4_var100: Float = trR4_var15[1];
-                                        power6 = trR4_var94 + Math.random() * (trR4_var100 - trR4_var94);
-                                    } else {
-                                        var trR4_var110: Float = trR4_var15[0];
-                                        var trR4_var118: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
-                                        trR4_var2.seed = trR4_var118;
-                                        power6 = trR4_var110 + ((Std.int(trR4_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR4_var15[1] - trR4_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            power6 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
-                        default:
-                            power6 = 0.0;
-                    }
-                }
+                power6 = Const.toFloat(power2);
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, power6);
                 var length: Int = this.aTarget.affects[89].length;
                 if (length > 0) {
@@ -1621,57 +1367,7 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this.aTarget != null && inf == this.aTarget) {
                 var item2: tool.InventItem = this.item;
                 var power2: Dynamic = inf3.power;
-                var trR5_var2: libs.Rand = null;
-                var trR5_var3: Bool = false;
-                if (power2 == null) {
-                    power6 = 0.0;
-                } else {
-                    var trR5_typeof2: Type.ValueType = Type.typeof(power2);
-                    switch (trR5_typeof2) {
-                        case TInt, TFloat:
-                            power6 = cast(power2, Float);
-                        case TBool:
-                            power6 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR5_var15: Array<Float> = power2;
-                            if (trR5_var15.length == 1) {
-                                if (trR5_var3 || Cdb.NO_RANDOM) {
-                                    power6 = trR5_var15[0];
-                                } else {
-                                    var trR5_var41: Float = trR5_var15[0];
-                                    var trR5_var19: Float;
-                                    if (trR5_var2 == null) {
-                                        trR5_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR5_var51: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
-                                        trR5_var2.seed = trR5_var51;
-                                        trR5_var19 = 0.9 + ((Std.int(trR5_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR5_var63: Float = trR5_var41 * trR5_var19;
-                                    power6 = (Type.typeof(trR5_var15[0]) == Type.ValueType.TInt ? Std.int((trR5_var63 > 0.0 ? trR5_var63 + 0.5 : (trR5_var63 < 0.0 ? trR5_var63 - 0.5 : 0.0))) : trR5_var63);
-                                }
-                            } else {
-                                if (trR5_var3) {
-                                    power6 = (trR5_var15[0] + trR5_var15[1]) * 0.5;
-                                } else {
-                                    if (trR5_var2 == null) {
-                                        var trR5_var94: Float = trR5_var15[0];
-                                        var trR5_var100: Float = trR5_var15[1];
-                                        power6 = trR5_var94 + Math.random() * (trR5_var100 - trR5_var94);
-                                    } else {
-                                        var trR5_var110: Float = trR5_var15[0];
-                                        var trR5_var118: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
-                                        trR5_var2.seed = trR5_var118;
-                                        power6 = trR5_var110 + ((Std.int(trR5_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR5_var15[1] - trR5_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            power6 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
-                        default:
-                            power6 = 0.0;
-                    }
-                }
+                power6 = Const.toFloat(power2);
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, power6);
                 var length: Int = this.aTarget.affects[89].length;
                 if (length > 0) {

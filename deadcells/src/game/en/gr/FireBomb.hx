@@ -91,46 +91,7 @@ class FireBomb extends en.gr.GrenadeSkill {
         var value6: Float = cast(item9.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float);
         var item10: tool.InventItem = this.item;
         var propsPower: Dynamic = item10.getItemData().props.power;
-        var rng: libs.Rand = null;
-        var avg: Bool = false;
-        if (propsPower == null) {
-            propsPower2 = 0.0;
-        } else {
-            switch (Type.typeof(propsPower)) {
-                case TInt, TFloat:
-                    propsPower2 = cast(propsPower, Float);
-                case TBool:
-                    propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var values: Array<Float> = propsPower;
-                    if (values.length == 1) {
-                        if (avg || Cdb.NO_RANDOM) {
-                            propsPower2 = values[0];
-                        } else {
-                            var base: Float = values[0];
-                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            propsPower2 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                        }
-                    } else {
-                        if (avg) {
-                            propsPower2 = (values[0] + values[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                propsPower2 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                propsPower2 = low + rng.rand() * (values[1] - low);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    propsPower2 = 0.0;
-            }
-        }
+        propsPower2 = Const.toFloat(propsPower);
         if (!(0.0 >= propsPower2) && this._level != null) {
             var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;

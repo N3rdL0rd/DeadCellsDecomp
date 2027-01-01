@@ -85,55 +85,7 @@ class LoreDeco {
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
                     var doParse:Float;
-                    if (doParse2 == null) {
-                        doParse = 0.0;
-                    } else {
-                        var trR0_typeof2: Type.ValueType = Type.typeof(doParse2);
-                        switch (trR0_typeof2) {
-                            case TInt, TFloat:
-                                doParse = cast(doParse2, Float);
-                            case TBool:
-                                doParse = (cast(doParse2, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR0_var15: Array<Float> = doParse2;
-                                if (trR0_var15.length == 1) {
-                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        doParse = trR0_var15[0];
-                                    } else {
-                                        var trR0_var41: Float = trR0_var15[0];
-                                        var trR0_var19: Float;
-                                        if (trR0_var2 == null) {
-                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var51;
-                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        doParse = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                    }
-                                } else {
-                                    if (trR0_var3) {
-                                        doParse = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR0_var2 == null) {
-                                            var trR0_var94: Float = trR0_var15[0];
-                                            var trR0_var100: Float = trR0_var15[1];
-                                            doParse = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                        } else {
-                                            var trR0_var110: Float = trR0_var15[0];
-                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var118;
-                                            doParse = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                doParse = cast(Std.parseInt("0x" + (doParse2 == null ? null : Std.string(doParse2)).substr(1, 999)), Int);
-                            default:
-                                doParse = 0.0;
-                        }
-                    }
+                    doParse = Const.toFloat(doParse2, trR0_var3);
                     var frame = Std.int(doParse);
                     var flag2: Bool;
                     if (shouldUseNoBlood) {
@@ -182,55 +134,7 @@ class LoreDeco {
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;
                         var doParse:Float;
-                        if (doParse3 == null) {
-                            doParse = 0.0;
-                        } else {
-                            var trR1_typeof2: Type.ValueType = Type.typeof(doParse3);
-                            switch (trR1_typeof2) {
-                                case TInt, TFloat:
-                                    doParse = cast(doParse3, Float);
-                                case TBool:
-                                    doParse = (cast(doParse3, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var trR1_var15: Array<Float> = doParse3;
-                                    if (trR1_var15.length == 1) {
-                                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            doParse = trR1_var15[0];
-                                        } else {
-                                            var trR1_var41: Float = trR1_var15[0];
-                                            var trR1_var19: Float;
-                                            if (trR1_var2 == null) {
-                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var51;
-                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            doParse = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                        }
-                                    } else {
-                                        if (trR1_var3) {
-                                            doParse = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                        } else {
-                                            if (trR1_var2 == null) {
-                                                var trR1_var94: Float = trR1_var15[0];
-                                                var trR1_var100: Float = trR1_var15[1];
-                                                doParse = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                            } else {
-                                                var trR1_var110: Float = trR1_var15[0];
-                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var118;
-                                                doParse = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    doParse = cast(Std.parseInt("0x" + (doParse3 == null ? null : Std.string(doParse3)).substr(1, 999)), Int);
-                                default:
-                                    doParse = 0.0;
-                            }
-                        }
+                        doParse = Const.toFloat(doParse3, trR1_var3);
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = doParse;
                         }
@@ -357,58 +261,7 @@ class LoreDeco {
         }
         if (m.rotation != null && m.rotation.length > 0) {
             var doParse4: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(m.rotation)).doParse());
-            var trR2_var2: libs.Rand = null;
-            var trR2_var3: Bool = false;
-            var ang: Float;
-            if (doParse4 == null) {
-                ang = 0.0;
-            } else {
-                var trR2_typeof2: Type.ValueType = Type.typeof(doParse4);
-                switch (trR2_typeof2) {
-                    case TInt, TFloat:
-                        ang = cast(doParse4, Float);
-                    case TBool:
-                        ang = (cast(doParse4, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var trR2_var15: Array<Float> = doParse4;
-                        if (trR2_var15.length == 1) {
-                            if (trR2_var3 || Cdb.NO_RANDOM) {
-                                ang = trR2_var15[0];
-                            } else {
-                                var trR2_var41: Float = trR2_var15[0];
-                                var trR2_var19: Float;
-                                if (trR2_var2 == null) {
-                                    trR2_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var trR2_var51: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                    trR2_var2.seed = trR2_var51;
-                                    trR2_var19 = 0.9 + ((Std.int(trR2_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var trR2_var63: Float = trR2_var41 * trR2_var19;
-                                ang = (Type.typeof(trR2_var15[0]) == Type.ValueType.TInt ? Std.int((trR2_var63 > 0.0 ? trR2_var63 + 0.5 : (trR2_var63 < 0.0 ? trR2_var63 - 0.5 : 0.0))) : trR2_var63);
-                            }
-                        } else {
-                            if (trR2_var3) {
-                                ang = (trR2_var15[0] + trR2_var15[1]) * 0.5;
-                            } else {
-                                if (trR2_var2 == null) {
-                                    var trR2_var94: Float = trR2_var15[0];
-                                    var trR2_var100: Float = trR2_var15[1];
-                                    ang = trR2_var94 + Math.random() * (trR2_var100 - trR2_var94);
-                                } else {
-                                    var trR2_var110: Float = trR2_var15[0];
-                                    var trR2_var118: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                    trR2_var2.seed = trR2_var118;
-                                    ang = trR2_var110 + ((Std.int(trR2_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR2_var15[1] - trR2_var110);
-                                }
-                            }
-                        }
-                    case TClass(String):
-                        ang = cast(Std.parseInt("0x" + (doParse4 == null ? null : Std.string(doParse4)).substr(1, 999)), Int);
-                    default:
-                        ang = 0.0;
-                }
-            }
+            var ang: Float = Const.toFloat(doParse4);
             var sprite3: HSprite = this.sprite;
             sprite3.rotation = ang * 0.017453292519943295;
         }

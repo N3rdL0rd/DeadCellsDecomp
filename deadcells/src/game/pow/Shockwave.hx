@@ -194,58 +194,7 @@ class Shockwave extends Power {
                         itemData7 = (item10.getItemData());
                     }
                     var propsPower2: Dynamic = itemData7.props.power2;
-                    var trR0_var2: libs.Rand = null;
-                    var trR0_var3: Bool = false;
-                    var propsPower: Float;
-                    if (propsPower2 == null) {
-                        propsPower = 0.0;
-                    } else {
-                        var trR0_typeof2: Type.ValueType = Type.typeof(propsPower2);
-                        switch (trR0_typeof2) {
-                            case TInt, TFloat:
-                                propsPower = cast(propsPower2, Float);
-                            case TBool:
-                                propsPower = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR0_var15: Array<Float> = propsPower2;
-                                if (trR0_var15.length == 1) {
-                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        propsPower = trR0_var15[0];
-                                    } else {
-                                        var trR0_var41: Float = trR0_var15[0];
-                                        var trR0_var19: Float;
-                                        if (trR0_var2 == null) {
-                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var51;
-                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        propsPower = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                    }
-                                } else {
-                                    if (trR0_var3) {
-                                        propsPower = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR0_var2 == null) {
-                                            var trR0_var94: Float = trR0_var15[0];
-                                            var trR0_var100: Float = trR0_var15[1];
-                                            propsPower = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                        } else {
-                                            var trR0_var110: Float = trR0_var15[0];
-                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var118;
-                                            propsPower = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPower = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
-                            default:
-                                propsPower = 0.0;
-                        }
-                    }
+                    var propsPower: Float = Const.toFloat(propsPower2);
                     e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower, this.tier) * (1.0 + this.item.getDamageBonus()), null);
                     if (a.hasAffix("SuperBump")) {
                         var owner13: Entity = this.owner;

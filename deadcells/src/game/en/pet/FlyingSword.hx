@@ -462,58 +462,7 @@ class FlyingSword extends en.Pet {
             itemData = this._baseInfCache;
         }
         var propsDps: Dynamic = itemData.props.dps;
-        var trR0_var2: libs.Rand = null;
-        var trR0_var3: Bool = false;
-        var propsDps2: Float;
-        if (propsDps == null) {
-            propsDps2 = 0.0;
-        } else {
-            var trR0_typeof2: Type.ValueType = Type.typeof(propsDps);
-            switch (trR0_typeof2) {
-                case TInt, TFloat:
-                    propsDps2 = cast(propsDps, Float);
-                case TBool:
-                    propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR0_var15: Array<Float> = propsDps;
-                    if (trR0_var15.length == 1) {
-                        if (trR0_var3 || Cdb.NO_RANDOM) {
-                            propsDps2 = trR0_var15[0];
-                        } else {
-                            var trR0_var41: Float = trR0_var15[0];
-                            var trR0_var19: Float;
-                            if (trR0_var2 == null) {
-                                trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var51;
-                                trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR0_var63: Float = trR0_var41 * trR0_var19;
-                            propsDps2 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                        }
-                    } else {
-                        if (trR0_var3) {
-                            propsDps2 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                        } else {
-                            if (trR0_var2 == null) {
-                                var trR0_var94: Float = trR0_var15[0];
-                                var trR0_var100: Float = trR0_var15[1];
-                                propsDps2 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                            } else {
-                                var trR0_var110: Float = trR0_var15[0];
-                                var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var118;
-                                propsDps2 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                default:
-                    propsDps2 = 0.0;
-            }
-        }
+        var propsDps2: Float = Const.toFloat(propsDps);
         var damage: Float = propsDps2 * chargeCD;
         var parent: Entity = this.parent;
         var e: tool.Team.TeamIterator;

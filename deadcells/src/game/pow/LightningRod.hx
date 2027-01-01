@@ -541,58 +541,7 @@ class LightningRod extends Power {
                 itemData3 = (item6.getItemData());
             }
             var propsPower: Dynamic = itemData3.props.power;
-            var propsPower3: Float;
-            var rand: libs.Rand = null;
-            var flag4: Bool = false;
-            if (propsPower == null) {
-                propsPower3 = 0.0;
-            } else {
-                var typeof2D: Type.ValueType = Type.typeof(propsPower);
-                switch (typeof2D) {
-                    case TInt, TFloat:
-                        propsPower3 = cast(propsPower, Float);
-                    case TBool:
-                        propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var propsPower4: Array<Float> = propsPower;
-                        if (propsPower4.length == 1) {
-                            if (flag4 || Cdb.NO_RANDOM) {
-                                propsPower3 = propsPower4[0];
-                            } else {
-                                var propsPower5: Float = propsPower4[0];
-                                var value8: Float;
-                                if (rand == null) {
-                                    value8 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed;
-                                    value8 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value9: Float = propsPower5 * value8;
-                                propsPower3 = (Type.typeof(propsPower4[0]) == Type.ValueType.TInt ? Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) : value9);
-                            }
-                        } else {
-                            if (flag4) {
-                                propsPower3 = (propsPower4[0] + propsPower4[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var propsPower6: Float = propsPower4[0];
-                                    var propsPower7: Float = propsPower4[1];
-                                    propsPower3 = propsPower6 + Math.random() * (propsPower7 - propsPower6);
-                                } else {
-                                    var propsPower8: Float = propsPower4[0];
-                                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed2;
-                                    propsPower3 = propsPower8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower8);
-                                }
-                            }
-                        }
-                    case TClass(String):
-                        propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                    default:
-                        propsPower3 = 0.0;
-                }
-            }
+            var propsPower3: Float = Const.toFloat(propsPower);
             atk = tool.atk.AttackUtils.createFromHeroItem(owner3, item5, propsPower3);
             atk.addTag(14);
             var electricity: DamageType = DamageType.Electricity;
@@ -872,58 +821,7 @@ class LightningRod extends Power {
                         itemData5 = (item10.getItemData());
                     }
                     var propsPower2: Dynamic = itemData5.props.power;
-                    var propsPower9: Float;
-                    var rand: libs.Rand = null;
-                    var flag4: Bool = false;
-                    if (propsPower2 == null) {
-                        propsPower9 = 0.0;
-                    } else {
-                        var typeof2D: Type.ValueType = Type.typeof(propsPower2);
-                        switch (typeof2D) {
-                            case TInt, TFloat:
-                                propsPower9 = cast(propsPower2, Float);
-                            case TBool:
-                                propsPower9 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var propsPower4: Array<Float> = propsPower2;
-                                if (propsPower4.length == 1) {
-                                    if (flag4 || Cdb.NO_RANDOM) {
-                                        propsPower9 = propsPower4[0];
-                                    } else {
-                                        var propsPower5: Float = propsPower4[0];
-                                        var value8: Float;
-                                        if (rand == null) {
-                                            value8 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value8 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value9: Float = propsPower5 * value8;
-                                        propsPower9 = (Type.typeof(propsPower4[0]) == Type.ValueType.TInt ? Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) : value9);
-                                    }
-                                } else {
-                                    if (flag4) {
-                                        propsPower9 = (propsPower4[0] + propsPower4[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var propsPower6: Float = propsPower4[0];
-                                            var propsPower7: Float = propsPower4[1];
-                                            propsPower9 = propsPower6 + Math.random() * (propsPower7 - propsPower6);
-                                        } else {
-                                            var propsPower8: Float = propsPower4[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsPower9 = propsPower8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower8);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPower9 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
-                            default:
-                                propsPower9 = 0.0;
-                        }
-                    }
+                    var propsPower9: Float = Const.toFloat(propsPower2);
                     atk = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, propsPower9);
                     tool.atk.AttackUtils.hit(atk, entity);
                 }

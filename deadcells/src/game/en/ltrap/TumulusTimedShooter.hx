@@ -74,39 +74,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         fx2.warningTumulusTrap(this, (cast Const.value0("TumulusTimedShooterFX")) * 24.0, (cast Const.value1("TumulusTimedShooterFX")) * 24.0, sinVal, r, Const.color("TumulusTimedShooterFX"));
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
-        var value2: Float;
-        var values: Array<Float> = [15.0];
-        var rand: libs.Rand = null;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value2 = values[0];
-            } else {
-                var value3: Float = values[0];
-                var value4: Float;
-                if (rand == null) {
-                    value4 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    var seed: Float;
-                    seed = (rand.seed * 16807.0) % 2147483647.0;
-                    rand.seed = seed;
-                    value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                }
-                var value5: Float = value3 * value4;
-                var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                value2 = value6;
-            }
-        } else {
-            if (rand == null) {
-                var value7: Float = values[0];
-                var value8: Float = values[1];
-                value2 = value7 + Math.random() * (value8 - value7);
-            } else {
-                var value9: Float = values[0];
-                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                rand.seed = seed2;
-                value2 = value9 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value9);
-            }
-        }
+        var value2: Float = Const.rollRange([15.0]);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value2, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.ang, 0.5)).init();

@@ -97,58 +97,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 && (discharge || !e.cd.hasSetF("thunderShieldZap", cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false))) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var propsDps: Dynamic = this.itemInf.props.dps;
-                var propsDps2: Float;
-                var rand: libs.Rand = null;
-                var flag: Bool = false;
-                if (propsDps == null) {
-                    propsDps2 = 0.0;
-                } else {
-                    var typeof: Type.ValueType = Type.typeof(propsDps);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            propsDps2 = cast(propsDps, Float);
-                        case TBool:
-                            propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var propsDps3: Array<Float> = propsDps;
-                            if (propsDps3.length == 1) {
-                                if (flag || Cdb.NO_RANDOM) {
-                                    propsDps2 = propsDps3[0];
-                                } else {
-                                    var value: Float = propsDps3[0];
-                                    var value5: Float;
-                                    if (rand == null) {
-                                        value5 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value5 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value2: Float = value * value5;
-                                    propsDps2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                }
-                            } else {
-                                if (flag) {
-                                    propsDps2 = (propsDps3[0] + propsDps3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsDp: Float = propsDps3[0];
-                                        var propsDp2: Float = propsDps3[1];
-                                        propsDps2 = propsDp + Math.random() * (propsDp2 - propsDp);
-                                    } else {
-                                        var propsDp3: Float = propsDps3[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        propsDps2 = propsDp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps3[1] - propsDp3);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                        default:
-                            propsDps2 = 0.0;
-                    }
-                }
+                var propsDps2: Float = Const.toFloat(propsDps);
                 var prct: Null<Float>;
                 if (discharge) {
                     var itemInf4: Data.Item = this.itemInf;
@@ -713,69 +662,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var infProps: Data.Item_props = inf.props;
                     var propsDps: Dynamic = inf.props.dps;
-                    var propsDps3: Float;
-                    if (propsDps == null) {
-                        propsDps3 = 0.0;
-                    } else {
-                        var typeof2: Type.ValueType = Type.typeof(propsDps);
-                        switch (typeof2) {
-                            case TInt, TFloat:
-                                propsDps3 = cast(propsDps, Float);
-                            case TBool:
-                                propsDps3 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var112):
-                                if (var112 != hl.types.ArrayBase) {
-                                    if (var112 != String) {
-                                        propsDps3 = 0.0;
-                                    } else {
-                                        var propsDps4: String = (propsDps == null ? null : Std.string(propsDps));
-                                        propsDps3 = cast(Std.parseInt("0x" + propsDps4.substr(1, 999)), Int);
-                                    }
-                                } else {
-                                    var propsDps2: Array<Float> = propsDps;
-                                    if (propsDps2.length == 1) {
-                                        if (pickFlag || Cdb.NO_RANDOM) {
-                                            propsDps3 = propsDps2[0];
-                                        } else {
-                                            var propsDp: Float = propsDps2[0];
-                                            var value74: Float;
-                                            if (omitted == null) {
-                                                value74 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var seed2: Float = null.seed;
-                                                var seed: Float;
-                                                seed = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = seed;
-                                                value74 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var value75: Float = propsDp * value74;
-                                            var typeof3: Type.ValueType = Type.typeof(propsDps2[0]);
-                                            var tInt: Type.ValueType = Type.ValueType.TInt;
-                                            var propsDps: Float = (typeof3 == tInt ? Std.int((value75 > 0.0 ? value75 + 0.5 : (value75 < 0.0 ? value75 - 0.5 : 0.0))) : value75);
-                                            propsDps3 = propsDps;
-                                        }
-                                    } else {
-                                        if (pickFlag) {
-                                            propsDps3 = (propsDps2[0] + propsDps2[1]) * 0.5;
-                                        } else {
-                                            if (omitted == null) {
-                                                var propsDp2: Float = propsDps2[0];
-                                                var propsDp3: Float = propsDps2[1];
-                                                propsDps3 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
-                                            } else {
-                                                var propsDp4: Float = propsDps2[0];
-                                                var seed3: Float = null.seed;
-                                                var seed4: Float = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = seed4;
-                                                propsDps3 = propsDp4 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps2[1] - propsDp4);
-                                            }
-                                        }
-                                    }
-                                }
-                            default:
-                                propsDps3 = 0.0;
-                        }
-                    }
+                    var propsDps3: Float = Const.toFloat(propsDps, pickFlag);
                     a.overrideBaseDamage(propsDps3 * cast(inf.props.tick, Float));
                     a.removeTag(1);
                     a.addTag(14);

@@ -63,49 +63,7 @@ class BulletBomb extends en.LevelTrap {
         var c: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
         for (i in 0...n) {
             var values: Array<Float>;
-            values = [15.0];
-            var value8: Float;
-            var rangeRng: libs.Rand = null;
-            if (values.length == 1) {
-                if (Cdb.NO_RANDOM) {
-                    value8 = values[0];
-                } else {
-                    var value9: Float;
-                    value9 = values[0];
-                    var value10: Float;
-                    if (rangeRng == null) {
-                        value10 = 0.9 + Math.random() * 0.20000000000000007;
-                    } else {
-                        var seed: Float;
-                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                        rangeRng.seed = seed;
-                        value10 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                    }
-                    var value11: Float;
-                    value11 = value9 * value10;
-                    var value12: Float;
-                    if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                        value12 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0)));
-                    } else {
-                        value12 = value11;
-                    }
-                    value8 = value12;
-                }
-            } else {
-                if (rangeRng == null) {
-                    var value13: Float;
-                    value13 = values[0];
-                    var rangeUpper: Float = values[1];
-                    value8 = value13 + Math.random() * (rangeUpper - value13);
-                } else {
-                    var value14: Float;
-                    value14 = values[0];
-                    var seed2: Float;
-                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                    rangeRng.seed = seed2;
-                    value8 = value14 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value14);
-                }
-            }
+            var value8: Float = Const.rollRange([15.0]);
             var a: tool.atk.AttackData;
             a = tool.atk.AttackUtils.createFromMob(this, value8, null);
             a.addTag(19);

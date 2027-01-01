@@ -331,34 +331,7 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public function hitHero(e: Entity, axeID: Int): Void {
-        var values: Array<Float> = [15.0];
-        var rand: libs.Rand = null;
-        var value: Float;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value = values[0];
-            } else {
-                var value2: Float = values[0];
-                var value3: Float;
-                if (rand == null) {
-                    value3 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    value3 = 0.9 + rand.rand() * 0.20000000000000007;
-                }
-                var value4: Float = value2 * value3;
-                var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
-                value = value5;
-            }
-        } else {
-            if (rand == null) {
-                var value6: Float = values[0];
-                var value7: Float = values[1];
-                value = value6 + Math.random() * (value7 - value6);
-            } else {
-                var value8: Float = values[0];
-                value = value8 + rand.rand() * (values[1] - value8);
-            }
-        }
+        var value: Float = Const.rollRange([15.0]);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value, null);
         a.addTag(19);
         tool.atk.AttackUtils.hit(a, e);

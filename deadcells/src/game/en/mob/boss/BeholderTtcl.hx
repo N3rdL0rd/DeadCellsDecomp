@@ -227,53 +227,7 @@ class BeholderTtcl extends en.Mob {
         var tLock: Int = 2;
         var oldRatio: Float = super.getLifeRatio();
         var life: Dynamic = this.infos.life;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var life3: Float;
-        if (life == null) {
-            life3 = 0.0;
-        } else {
-            switch (Type.typeof(life)) {
-                case TInt, TFloat:
-                    life3 = cast(life, Float);
-                case TBool:
-                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var life4: Array<Float> = life;
-                    if (life4.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            life3 = life4[0];
-                        } else {
-                            var first: Float = life4[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                value = 0.9 + rand.rand() * 0.20000000000000007;
-                            }
-                            var value2: Float = first * value;
-                            life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
-                        }
-                    } else {
-                        if (flag) {
-                            life3 = (life4[0] + life4[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var life5: Float = life4[0];
-                                var life6: Float = life4[1];
-                                life3 = life5 + Math.random() * (life6 - life5);
-                            } else {
-                                var life7: Float = life4[0];
-                                life3 = life7 + rand.rand() * (life4[1] - life7);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    life3 = cast(Std.parseInt("0x" + ((life == null ? null : Std.string(life))).substr(1, 999)), Int);
-                default:
-                    life3 = 0.0;
-            }
-        }
+        var life3: Float = Const.toFloat(life);
         super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         super.cleanDOT();

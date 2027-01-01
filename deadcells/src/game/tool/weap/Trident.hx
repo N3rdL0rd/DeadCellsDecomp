@@ -533,58 +533,7 @@ class Trident extends tool.Weapon {
             if (flag10) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var infPower: Dynamic = inf.power;
-                var trR0_var2: libs.Rand = null;
-                var trR0_var3: Bool = false;
-                var infPower2: Float;
-                if (infPower == null) {
-                    infPower2 = 0.0;
-                } else {
-                    var trR0_typeof2: Type.ValueType = Type.typeof(infPower);
-                    switch (trR0_typeof2) {
-                        case TInt, TFloat:
-                            infPower2 = cast(infPower, Float);
-                        case TBool:
-                            infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR0_var15: Array<Float> = infPower;
-                            if (trR0_var15.length == 1) {
-                                if (trR0_var3 || Cdb.NO_RANDOM) {
-                                    infPower2 = trR0_var15[0];
-                                } else {
-                                    var trR0_var41: Float = trR0_var15[0];
-                                    var trR0_var19: Float;
-                                    if (trR0_var2 == null) {
-                                        trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                        trR0_var2.seed = trR0_var51;
-                                        trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                    infPower2 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                }
-                            } else {
-                                if (trR0_var3) {
-                                    infPower2 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                } else {
-                                    if (trR0_var2 == null) {
-                                        var trR0_var94: Float = trR0_var15[0];
-                                        var trR0_var100: Float = trR0_var15[1];
-                                        infPower2 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                    } else {
-                                        var trR0_var110: Float = trR0_var15[0];
-                                        var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                        trR0_var2.seed = trR0_var118;
-                                        infPower2 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                        default:
-                            infPower2 = 0.0;
-                    }
-                }
+                var infPower2: Float = Const.toFloat(infPower);
                 atk.overrideBaseDamage(infPower2 / inf.charge * cast(inf.props.tick, Float));
                 if (this.isCrit) {
                     atk.setTag(2, true);

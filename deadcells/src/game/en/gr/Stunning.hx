@@ -75,54 +75,7 @@ class Stunning extends en.gr.GrenadeSkill {
         var value10: Float = cast(item8.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float);
         var item9: tool.InventItem = this.item;
         var propsPower: Dynamic = item9.getItemData().props.power;
-        var valueRnd: libs.Rand = null;
-        var valueAvg: Bool = false;
-        if (propsPower == null) {
-            propsPower2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(propsPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    propsPower2 = cast(propsPower, Float);
-                case TBool:
-                    propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                        var propsPower3: Array<Float> = propsPower;
-                        if (propsPower3.length == 1) {
-                            if (valueAvg || Cdb.NO_RANDOM) {
-                                propsPower2 = propsPower3[0];
-                            } else {
-                                var propsPower4: Float = propsPower3[0];
-                                if (valueRnd == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    value = 0.9 + valueRnd.rand() * 0.20000000000000007;
-                                }
-                                var value11: Float = propsPower4 * value;
-                                var propsPower: Float = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
-                                propsPower2 = propsPower;
-                            }
-                        } else {
-                            if (valueAvg) {
-                                propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                            } else {
-                                if (valueRnd == null) {
-                                    var propsPower5: Float = propsPower3[0];
-                                    var propsPower6: Float = propsPower3[1];
-                                    propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                } else {
-                                    var propsPower7: Float = propsPower3[0];
-                                    propsPower2 = propsPower7 + valueRnd.rand() * (propsPower3[1] - propsPower7);
-                                }
-                            }
-                        }
-                case TClass(String):
-                    enumParam = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
-                    propsPower2 = cast(Std.parseInt("0x" + enumParam), Int);
-                default:
-                    propsPower2 = 0.0;
-            }
-        }
+        propsPower2 = Const.toFloat(propsPower);
         if (!(0.0 >= propsPower2) && this._level != null) {
             var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;

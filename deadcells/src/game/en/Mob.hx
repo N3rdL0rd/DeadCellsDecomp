@@ -996,58 +996,7 @@ class Mob extends Entity {
 
     public function callInitLife(): Void {
         var life2: Dynamic = this.infos.life;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var life3: Float;
-        if (life2 == null) {
-            life3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(life2);
-            switch (typeof) {
-                case TInt, TFloat:
-                    life3 = cast(life2, Float);
-                case TBool:
-                    life3 = (cast(life2, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var life4: Array<Float> = life2;
-                    if (life4.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            life3 = life4[0];
-                        } else {
-                            var life5: Float = life4[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed;
-                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value2: Float = life5 * value;
-                            life3 = (Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                        }
-                    } else {
-                        if (flag) {
-                            life3 = (life4[0] + life4[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var life6: Float = life4[0];
-                                var life7: Float = life4[1];
-                                life3 = life6 + Math.random() * (life7 - life6);
-                            } else {
-                                var life8: Float = life4[0];
-                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = seed2;
-                                life3 = life8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (life4[1] - life8);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    life3 = cast(Std.parseInt("0x" + (life2 == null ? null : Std.string(life2)).substr(1, 999)), Int);
-                default:
-                    life3 = 0.0;
-            }
-        }
+        var life3: Float = Const.toFloat(life2);
         var life: Int = Math.ceil(life3 * Main.ME.options.assistMode.enemyHealth);
         if (cast(this.infos.props.doNotScaleLife, Bool)) {
             this.initLife(life, null);
@@ -1363,53 +1312,7 @@ class Mob extends Entity {
         super.setSurvivalTier(n);
         super.setTacticTier(n);
         var life: Dynamic = this.infos.life;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        if (life == null) {
-            life3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(life);
-            switch (typeof) {
-                case TInt, TFloat:
-                    life3 = cast(life, Float);
-                case TBool:
-                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var life4: Array<Float> = life;
-                    if (life4.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            life3 = life4[0];
-                        } else {
-                            var life5: Float = life4[0];
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                value = 0.9 + rand.rand() * 0.20000000000000007;
-                            }
-                            var value2: Float = life5 * value;
-                            var life: Float = (Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                            life3 = life;
-                        }
-                    } else {
-                        if (flag) {
-                            life3 = (life4[0] + life4[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var life6: Float = life4[0];
-                                var life7: Float = life4[1];
-                                life3 = life6 + Math.random() * (life7 - life6);
-                            } else {
-                                var life8: Float = life4[0];
-                                life3 = life8 + rand.rand() * (life4[1] - life8);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    life3 = cast(Std.parseInt("0x" + (life == null ? null : Std.string(life)).substr(1, 999)), Int);
-                default:
-                    life3 = 0.0;
-            }
-        }
+        life3 = Const.toFloat(life);
         var scaleMobLifeToTier: Float = Const.scaleMobLifeToTier(life3 + 420.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         this.initLife(scaleMobLifeToTier, null);
         var bumpResistance: Float = this.bumpResistance;
@@ -1881,58 +1784,7 @@ class Mob extends Entity {
                                 var propsRange: Float = cast(inf.props.range, Int);
                                 if (e1Radius + propsRange >= dist) {
                                     propsDps = inf.props.dps;
-                                    var propsDps2: Float;
-                                    var trR0_var2: libs.Rand = null;
-                                    var trR0_var3: Bool = false;
-                                    if (propsDps == null) {
-                                        propsDps2 = 0.0;
-                                    } else {
-                                        var trR0_typeof2: Type.ValueType = Type.typeof(propsDps);
-                                        switch (trR0_typeof2) {
-                                            case TInt, TFloat:
-                                                propsDps2 = cast(propsDps, Float);
-                                            case TBool:
-                                                propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                                            case TClass(Array):
-                                                var trR0_var15: Array<Float> = propsDps;
-                                                if (trR0_var15.length == 1) {
-                                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                                        propsDps2 = trR0_var15[0];
-                                                    } else {
-                                                        var trR0_var41: Float = trR0_var15[0];
-                                                        var trR0_var19: Float;
-                                                        if (trR0_var2 == null) {
-                                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                                        } else {
-                                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                                            trR0_var2.seed = trR0_var51;
-                                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                                        }
-                                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                                        propsDps2 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                                    }
-                                                } else {
-                                                    if (trR0_var3) {
-                                                        propsDps2 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                                    } else {
-                                                        if (trR0_var2 == null) {
-                                                            var trR0_var94: Float = trR0_var15[0];
-                                                            var trR0_var100: Float = trR0_var15[1];
-                                                            propsDps2 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                                        } else {
-                                                            var trR0_var110: Float = trR0_var15[0];
-                                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                                            trR0_var2.seed = trR0_var118;
-                                                            propsDps2 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                                        }
-                                                    }
-                                                }
-                                            case TClass(String):
-                                                propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                                            default:
-                                                propsDps2 = 0.0;
-                                        }
-                                    }
+                                    var propsDps2: Float = Const.toFloat(propsDps);
                                     a = tool.atk.AttackUtils.createFromMob(this, propsDps2 * cast(inf.props.tick, Float), null);
                                     a.addTags([6, 0]);
                                     tool.atk.AttackUtils.hit(a, e2);
@@ -2015,58 +1867,7 @@ class Mob extends Entity {
                                 }
                                 if (inf.radius * 24.0 + e2.radius >= dist) {
                                     propsDps = inf.props.dps;
-                                    var propsDps4: Float;
-                                    var trR1_var2: libs.Rand = null;
-                                    var trR1_var3: Bool = false;
-                                    if (propsDps == null) {
-                                        propsDps4 = 0.0;
-                                    } else {
-                                        var trR1_typeof2: Type.ValueType = Type.typeof(propsDps);
-                                        switch (trR1_typeof2) {
-                                            case TInt, TFloat:
-                                                propsDps4 = cast(propsDps, Float);
-                                            case TBool:
-                                                propsDps4 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                                            case TClass(Array):
-                                                var trR1_var15: Array<Float> = propsDps;
-                                                if (trR1_var15.length == 1) {
-                                                    if (trR1_var3 || Cdb.NO_RANDOM) {
-                                                        propsDps4 = trR1_var15[0];
-                                                    } else {
-                                                        var trR1_var41: Float = trR1_var15[0];
-                                                        var trR1_var19: Float;
-                                                        if (trR1_var2 == null) {
-                                                            trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                                        } else {
-                                                            var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                            trR1_var2.seed = trR1_var51;
-                                                            trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                                        }
-                                                        var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                                        propsDps4 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                                    }
-                                                } else {
-                                                    if (trR1_var3) {
-                                                        propsDps4 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                                    } else {
-                                                        if (trR1_var2 == null) {
-                                                            var trR1_var94: Float = trR1_var15[0];
-                                                            var trR1_var100: Float = trR1_var15[1];
-                                                            propsDps4 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                                        } else {
-                                                            var trR1_var110: Float = trR1_var15[0];
-                                                            var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                            trR1_var2.seed = trR1_var118;
-                                                            propsDps4 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                                        }
-                                                    }
-                                                }
-                                            case TClass(String):
-                                                propsDps4 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                                            default:
-                                                propsDps4 = 0.0;
-                                        }
-                                    }
+                                    var propsDps4: Float = Const.toFloat(propsDps);
                                     a = tool.atk.AttackUtils.createFromMob(this, propsDps4 * cast(inf.props.tick, Float), null);
                                     a.addTag(7);
                                     a.addTags([6, 0]);
@@ -2225,58 +2026,7 @@ class Mob extends Entity {
                         if (tr0_var361_2) {
                             inf2 = inf;
                             propsDps = inf2.props.dps;
-                            var propsDps3: Float;
-                            var trR2_var2: libs.Rand = null;
-                            var trR2_var3: Bool = false;
-                            if (propsDps == null) {
-                                propsDps3 = 0.0;
-                            } else {
-                                var trR2_typeof2: Type.ValueType = Type.typeof(propsDps);
-                                switch (trR2_typeof2) {
-                                    case TInt, TFloat:
-                                        propsDps3 = cast(propsDps, Float);
-                                    case TBool:
-                                        propsDps3 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                                    case TClass(Array):
-                                        var trR2_var15: Array<Float> = propsDps;
-                                        if (trR2_var15.length == 1) {
-                                            if (trR2_var3 || Cdb.NO_RANDOM) {
-                                                propsDps3 = trR2_var15[0];
-                                            } else {
-                                                var trR2_var41: Float = trR2_var15[0];
-                                                var trR2_var19: Float;
-                                                if (trR2_var2 == null) {
-                                                    trR2_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                                } else {
-                                                    var trR2_var51: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                                    trR2_var2.seed = trR2_var51;
-                                                    trR2_var19 = 0.9 + ((Std.int(trR2_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                                }
-                                                var trR2_var63: Float = trR2_var41 * trR2_var19;
-                                                propsDps3 = (Type.typeof(trR2_var15[0]) == Type.ValueType.TInt ? Std.int((trR2_var63 > 0.0 ? trR2_var63 + 0.5 : (trR2_var63 < 0.0 ? trR2_var63 - 0.5 : 0.0))) : trR2_var63);
-                                            }
-                                        } else {
-                                            if (trR2_var3) {
-                                                propsDps3 = (trR2_var15[0] + trR2_var15[1]) * 0.5;
-                                            } else {
-                                                if (trR2_var2 == null) {
-                                                    var trR2_var94: Float = trR2_var15[0];
-                                                    var trR2_var100: Float = trR2_var15[1];
-                                                    propsDps3 = trR2_var94 + Math.random() * (trR2_var100 - trR2_var94);
-                                                } else {
-                                                    var trR2_var110: Float = trR2_var15[0];
-                                                    var trR2_var118: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                                    trR2_var2.seed = trR2_var118;
-                                                    propsDps3 = trR2_var110 + ((Std.int(trR2_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR2_var15[1] - trR2_var110);
-                                                }
-                                            }
-                                        }
-                                    case TClass(String):
-                                        propsDps3 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                                    default:
-                                        propsDps3 = 0.0;
-                                }
-                            }
+                            var propsDps3: Float = Const.toFloat(propsDps);
                             var this9: en.Mob = this;
                             inf3 = inf;
                             a = tool.atk.AttackUtils.createFromMob(this9, propsDps3 * cast(inf3.props.tick, Float), null);
@@ -2792,57 +2542,7 @@ class Mob extends Entity {
                             }
                             if (flag42) {
                                 propsDps = inf.props.dps;
-                                var trR3_var2: libs.Rand = null;
-                                var trR3_var3: Bool = false;
-                                if (propsDps == null) {
-                                    propsDps5 = 0.0;
-                                } else {
-                                    var trR3_typeof2: Type.ValueType = Type.typeof(propsDps);
-                                    switch (trR3_typeof2) {
-                                        case TInt, TFloat:
-                                            propsDps5 = cast(propsDps, Float);
-                                        case TBool:
-                                            propsDps5 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                                        case TClass(Array):
-                                            var trR3_var15: Array<Float> = propsDps;
-                                            if (trR3_var15.length == 1) {
-                                                if (trR3_var3 || Cdb.NO_RANDOM) {
-                                                    propsDps5 = trR3_var15[0];
-                                                } else {
-                                                    var trR3_var41: Float = trR3_var15[0];
-                                                    var trR3_var19: Float;
-                                                    if (trR3_var2 == null) {
-                                                        trR3_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                                    } else {
-                                                        var trR3_var51: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
-                                                        trR3_var2.seed = trR3_var51;
-                                                        trR3_var19 = 0.9 + ((Std.int(trR3_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                                    }
-                                                    var trR3_var63: Float = trR3_var41 * trR3_var19;
-                                                    propsDps5 = (Type.typeof(trR3_var15[0]) == Type.ValueType.TInt ? Std.int((trR3_var63 > 0.0 ? trR3_var63 + 0.5 : (trR3_var63 < 0.0 ? trR3_var63 - 0.5 : 0.0))) : trR3_var63);
-                                                }
-                                            } else {
-                                                if (trR3_var3) {
-                                                    propsDps5 = (trR3_var15[0] + trR3_var15[1]) * 0.5;
-                                                } else {
-                                                    if (trR3_var2 == null) {
-                                                        var trR3_var94: Float = trR3_var15[0];
-                                                        var trR3_var100: Float = trR3_var15[1];
-                                                        propsDps5 = trR3_var94 + Math.random() * (trR3_var100 - trR3_var94);
-                                                    } else {
-                                                        var trR3_var110: Float = trR3_var15[0];
-                                                        var trR3_var118: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
-                                                        trR3_var2.seed = trR3_var118;
-                                                        propsDps5 = trR3_var110 + ((Std.int(trR3_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR3_var15[1] - trR3_var110);
-                                                    }
-                                                }
-                                            }
-                                        case TClass(String):
-                                            propsDps5 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
-                                        default:
-                                            propsDps5 = 0.0;
-                                    }
-                                }
+                                propsDps5 = Const.toFloat(propsDps);
                                 a = tool.atk.AttackUtils.createFromMob(this, propsDps5 * cast(inf.props.tick, Float), null);
                                 a.addTag(7);
                                 a.addTags([6, 0]);
@@ -5041,58 +4741,7 @@ class Mob extends Entity {
                 if (hero.affects[41].length > 0) {
                     inf = Data.item.byId.get("P_DodgeHeal");
                     var propsPrct: Null<Float> = inf.props.prct;
-                    var trR1_var2: libs.Rand = null;
-                    var trR1_var3: Bool = false;
-                    var propsPrct4: Float;
-                    if (propsPrct == null) {
-                        propsPrct4 = 0.0;
-                    } else {
-                        var trR1_typeof2: Type.ValueType = Type.typeof(propsPrct);
-                        switch (trR1_typeof2) {
-                            case TInt, TFloat:
-                                propsPrct4 = cast(propsPrct, Float);
-                            case TBool:
-                                propsPrct4 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR1_var15: Array<Float> = cast cast propsPrct;
-                                if (trR1_var15.length == 1) {
-                                    if (trR1_var3 || Cdb.NO_RANDOM) {
-                                        propsPrct4 = trR1_var15[0];
-                                    } else {
-                                        var trR1_var41: Float = trR1_var15[0];
-                                        var trR1_var19: Float;
-                                        if (trR1_var2 == null) {
-                                            trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var51;
-                                            trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                        propsPrct4 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                    }
-                                } else {
-                                    if (trR1_var3) {
-                                        propsPrct4 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR1_var2 == null) {
-                                            var trR1_var94: Float = trR1_var15[0];
-                                            var trR1_var100: Float = trR1_var15[1];
-                                            propsPrct4 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                        } else {
-                                            var trR1_var110: Float = trR1_var15[0];
-                                            var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var118;
-                                            propsPrct4 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPrct4 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
-                            default:
-                                propsPrct4 = 0.0;
-                        }
-                    }
+                    var propsPrct4: Float = Const.toFloat(propsPrct);
                     var pct = Const.scaleValueToTier(propsPrct4, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     var aBaseDmg: Dynamic = a.baseDmg;
                     var rpUnused1:libs.Rand = null;
@@ -5130,58 +4779,7 @@ class Mob extends Entity {
             if (hero.life < hero.maxLife && hero.inventory.hasItem("P_SpeedHeal") && hero.hasAnySpeedBuff()) {
                 inf = Data.item.byId.get("P_SpeedHeal");
                 var propsPrct2: Null<Float> = inf.props.prct;
-                var trR1_var2: libs.Rand = null;
-                var trR1_var3: Bool = false;
-                var propsPrct5: Float;
-                if (propsPrct2 == null) {
-                    propsPrct5 = 0.0;
-                } else {
-                    var trR1_typeof2: Type.ValueType = Type.typeof(propsPrct2);
-                    switch (trR1_typeof2) {
-                        case TInt, TFloat:
-                            propsPrct5 = cast(propsPrct2, Float);
-                        case TBool:
-                            propsPrct5 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR1_var15: Array<Float> = cast cast propsPrct2;
-                            if (trR1_var15.length == 1) {
-                                if (trR1_var3 || Cdb.NO_RANDOM) {
-                                    propsPrct5 = trR1_var15[0];
-                                } else {
-                                    var trR1_var41: Float = trR1_var15[0];
-                                    var trR1_var19: Float;
-                                    if (trR1_var2 == null) {
-                                        trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                        trR1_var2.seed = trR1_var51;
-                                        trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                    propsPrct5 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                }
-                            } else {
-                                if (trR1_var3) {
-                                    propsPrct5 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                } else {
-                                    if (trR1_var2 == null) {
-                                        var trR1_var94: Float = trR1_var15[0];
-                                        var trR1_var100: Float = trR1_var15[1];
-                                        propsPrct5 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                    } else {
-                                        var trR1_var110: Float = trR1_var15[0];
-                                        var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                        trR1_var2.seed = trR1_var118;
-                                        propsPrct5 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsPrct5 = cast(Std.parseInt("0x" + (propsPrct2 == null ? null : Std.string(propsPrct2)).substr(1, 999)), Int);
-                        default:
-                            propsPrct5 = 0.0;
-                    }
-                }
+                var propsPrct5: Float = Const.toFloat(propsPrct2);
                 var pct = Const.scaleValueToTier(propsPrct5, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                 var aBaseDmg2: Dynamic = a.baseDmg;
                 var rpUnused2:libs.Rand = null;
@@ -5222,55 +4820,7 @@ class Mob extends Entity {
                     var trR1_var2: libs.Rand = null;
                     var trR1_var3: Bool = false;
                     var pct:Float;
-                    if (propsPrct3 == null) {
-                        pct = 0.0;
-                    } else {
-                        var trR1_typeof2: Type.ValueType = Type.typeof(propsPrct3);
-                        switch (trR1_typeof2) {
-                            case TInt, TFloat:
-                                pct = cast(propsPrct3, Float);
-                            case TBool:
-                                pct = (cast(propsPrct3, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR1_var15: Array<Float> = cast cast propsPrct3;
-                                if (trR1_var15.length == 1) {
-                                    if (trR1_var3 || Cdb.NO_RANDOM) {
-                                        pct = trR1_var15[0];
-                                    } else {
-                                        var trR1_var41: Float = trR1_var15[0];
-                                        var trR1_var19: Float;
-                                        if (trR1_var2 == null) {
-                                            trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var51;
-                                            trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                        pct = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                    }
-                                } else {
-                                    if (trR1_var3) {
-                                        pct = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR1_var2 == null) {
-                                            var trR1_var94: Float = trR1_var15[0];
-                                            var trR1_var100: Float = trR1_var15[1];
-                                            pct = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                        } else {
-                                            var trR1_var110: Float = trR1_var15[0];
-                                            var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var118;
-                                            pct = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                pct = cast(Std.parseInt("0x" + (propsPrct3 == null ? null : Std.string(propsPrct3)).substr(1, 999)), Int);
-                            default:
-                                pct = 0.0;
-                        }
-                    }
+                    pct = Const.toFloat(propsPrct3, trR1_var3);
                     var                 value = this._level.game.hero.maxLife * pct;
                     var n8: Int;
                     if (value > 0.0) {
@@ -6003,7 +5553,7 @@ class Mob extends Entity {
         }
         var stomperDmgMult: Float;
         if (this._level.game.hero.inventory.hasItem("ASP_Stomper")) {
-            var stomperDmgMult2: Float = Cdb.toFloat(Data.item.byId.get("ASP_Stomper").props.prct);
+            var stomperDmgMult2: Float = Const.toFloat(Data.item.byId.get("ASP_Stomper").props.prct);
             stomperDmgMult = stomperDmgMult2;
         } else {
             stomperDmgMult = 1.0;

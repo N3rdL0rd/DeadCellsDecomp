@@ -152,10 +152,10 @@ class Loot extends Entity {
         }
         @:bypassAccessor this.floating = true;
         this.baseWeight = 0.0;
-        if ((cast -1) <= 0.0) {
+        if ((cast Const.value0("LootDuration")) <= 0.0) {
             this.lifeTimer = -1.0;
         } else {
-            this.lifeTimer = 60.0 * (cast -1);
+            this.lifeTimer = 60.0 * (cast Const.value0("LootDuration"));
         }
         this.magnetedTo = null;
         super.set_easeSpritePos(true);

@@ -86,67 +86,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var n: Int = n2 + n5;
         if (n > 0) {
             var propsPrct2: Null<Float> = Data.affix.byId.get("DoubleDamage").props.prct2;
-            var propsPrct: Float;
-            var rangeRng: libs.Rand = null;
-            var rangeDeterministic: Bool = false;
-            if (propsPrct2 == null) {
-                propsPrct = 0.0;
-            } else {
-                var typeof2: Type.ValueType = Type.typeof(propsPrct2);
-                switch (typeof2) {
-                    case TInt, TFloat:
-                        propsPrct = cast(propsPrct2, Float);
-                    case TBool:
-                        propsPrct = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var42):
-                        if (var42 != hl.types.ArrayBase) {
-                            if (var42 != String) {
-                                propsPrct = 0.0;
-                            } else {
-                                var propsPrct3: String = (propsPrct2 == null ? null : Std.string(propsPrct2));
-                                propsPrct = cast(Std.parseInt("0x" + propsPrct3.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var propsPrct4: Array<Float> = cast cast propsPrct2;
-                            if (propsPrct4.length == 1) {
-                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                    var propsPrct5: Float = propsPrct4[0];
-                                    var value: Float;
-                                    if (rangeRng == null) {
-                                        value = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float;
-                                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = seed;
-                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value2: Float = propsPrct5 * value;
-                                    var propsPrct2: Float = (Type.typeof(propsPrct4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                    propsPrct = propsPrct2;
-                                } else {
-                                    propsPrct = propsPrct4[0];
-                                }
-                            } else {
-                                if (rangeDeterministic) {
-                                    propsPrct = (propsPrct4[0] + propsPrct4[1]) * 0.5;
-                                } else {
-                                    if (rangeRng == null) {
-                                        var propsPrct6: Float = propsPrct4[0];
-                                        var rangeUpper: Float = propsPrct4[1];
-                                        propsPrct = propsPrct6 + Math.random() * (rangeUpper - propsPrct6);
-                                    } else {
-                                        var propsPrct7: Float = propsPrct4[0];
-                                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = seed2;
-                                        propsPrct = propsPrct7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct4[1] - propsPrct7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        propsPrct = 0.0;
-                }
-            }
+            var propsPrct: Float = Const.toFloat(propsPrct2);
             dmgBonusMul += n * propsPrct;
         }
         var inventory3: tool.Inventory = this.parent.inventory;
@@ -196,66 +136,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         n = n7 + n10;
         if (n > 0) {
             var propsPrct22: Null<Float> = Data.affix.byId.get("QuadDamage").props.prct2;
-            var propsPrct8: Float;
-            var rangeRng2: libs.Rand = null;
-            var rangeDeterministic2: Bool = false;
-            if (propsPrct22 == null) {
-                propsPrct8 = 0.0;
-            } else {
-                var typeof3: Type.ValueType = Type.typeof(propsPrct22);
-                switch (typeof3) {
-                    case TInt, TFloat:
-                        propsPrct8 = cast(propsPrct22, Float);
-                    case TBool:
-                        propsPrct8 = (cast(propsPrct22, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var312):
-                        if (var312 != hl.types.ArrayBase) {
-                            if (var312 != String) {
-                                propsPrct8 = 0.0;
-                            } else {
-                                var propsPrct9: String = (propsPrct22 == null ? null : Std.string(propsPrct22));
-                                propsPrct8 = cast(Std.parseInt("0x" + propsPrct9.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var propsPrct10: Array<Float> = cast cast propsPrct22;
-                            if (propsPrct10.length == 1) {
-                                if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                    var propsPrct11: Float = propsPrct10[0];
-                                    var value4: Float;
-                                    if (rangeRng2 == null) {
-                                        value4 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed3: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = seed3;
-                                        value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value5: Float = propsPrct11 * value4;
-                                    var propsPrct: Float = (Type.typeof(propsPrct10[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    propsPrct8 = propsPrct;
-                                } else {
-                                    propsPrct8 = propsPrct10[0];
-                                }
-                            } else {
-                                if (rangeDeterministic2) {
-                                    propsPrct8 = (propsPrct10[0] + propsPrct10[1]) * 0.5;
-                                } else {
-                                    if (rangeRng2 == null) {
-                                        var propsPrct12: Float = propsPrct10[0];
-                                        var rangeUpper2: Float = propsPrct10[1];
-                                        propsPrct8 = propsPrct12 + Math.random() * (rangeUpper2 - propsPrct12);
-                                    } else {
-                                        var propsPrct13: Float = propsPrct10[0];
-                                        var seed4: Float = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = seed4;
-                                        propsPrct8 = propsPrct13 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct10[1] - propsPrct13);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        propsPrct8 = 0.0;
-                }
-            }
+            var propsPrct8: Float = Const.toFloat(propsPrct22);
             dmgBonusMul += n * propsPrct8;
         }
         var inventory4: tool.Inventory = this.parent.inventory;
@@ -305,66 +186,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         n = n12 + n15;
         if (n > 0) {
             var propsPrct23: Null<Float> = Data.affix.byId.get("Leech").props.prct2;
-            var propsPrct14: Float;
-            var rangeRng3: libs.Rand = null;
-            var rangeDeterministic3: Bool = false;
-            if (propsPrct23 == null) {
-                propsPrct14 = 0.0;
-            } else {
-                var typeof4: Type.ValueType = Type.typeof(propsPrct23);
-                switch (typeof4) {
-                    case TInt, TFloat:
-                        propsPrct14 = cast(propsPrct23, Float);
-                    case TBool:
-                        propsPrct14 = (cast(propsPrct23, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var511):
-                        if (var511 != hl.types.ArrayBase) {
-                            if (var511 != String) {
-                                propsPrct14 = 0.0;
-                            } else {
-                                var propsPrct15: String = (propsPrct23 == null ? null : Std.string(propsPrct23));
-                                propsPrct14 = cast(Std.parseInt("0x" + propsPrct15.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var propsPrct16: Array<Float> = cast cast propsPrct23;
-                            if (propsPrct16.length == 1) {
-                                if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
-                                    var propsPrct17: Float = propsPrct16[0];
-                                    var value7: Float;
-                                    if (rangeRng3 == null) {
-                                        value7 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed5: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
-                                        rangeRng3.seed = seed5;
-                                        value7 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value8: Float = propsPrct17 * value7;
-                                    var propsPrct: Float = (Type.typeof(propsPrct16[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                    propsPrct14 = propsPrct;
-                                } else {
-                                    propsPrct14 = propsPrct16[0];
-                                }
-                            } else {
-                                if (rangeDeterministic3) {
-                                    propsPrct14 = (propsPrct16[0] + propsPrct16[1]) * 0.5;
-                                } else {
-                                    if (rangeRng3 == null) {
-                                        var propsPrct18: Float = propsPrct16[0];
-                                        var rangeUpper3: Float = propsPrct16[1];
-                                        propsPrct14 = propsPrct18 + Math.random() * (rangeUpper3 - propsPrct18);
-                                    } else {
-                                        var propsPrct19: Float = propsPrct16[0];
-                                        var seed6: Float = (rangeRng3.seed * 16807.0) % 2147483647.0;
-                                        rangeRng3.seed = seed6;
-                                        propsPrct14 = propsPrct19 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct16[1] - propsPrct19);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        propsPrct14 = 0.0;
-                }
-            }
+            var propsPrct14: Float = Const.toFloat(propsPrct23);
             dmgBonusMul += n * propsPrct14;
         }
         return dmgBonusMul;

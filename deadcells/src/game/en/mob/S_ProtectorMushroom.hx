@@ -543,58 +543,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var item2: tool.InventItem = this2.item;
                     var inf3: Data.Mob_skill = inf;
                     var power3: Dynamic = inf3.power;
-                    var trR0_var2: libs.Rand = null;
-                    var trR0_var3: Bool = false;
-                    var power: Float;
-                    if (power3 == null) {
-                        power = 0.0;
-                    } else {
-                        var trR0_typeof2: Type.ValueType = Type.typeof(power3);
-                        switch (trR0_typeof2) {
-                            case TInt, TFloat:
-                                power = cast(power3, Float);
-                            case TBool:
-                                power = (cast(power3, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR0_var15: Array<Float> = power3;
-                                if (trR0_var15.length == 1) {
-                                    if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        power = trR0_var15[0];
-                                    } else {
-                                        var trR0_var41: Float = trR0_var15[0];
-                                        var trR0_var19: Float;
-                                        if (trR0_var2 == null) {
-                                            trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var51;
-                                            trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        power = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                    }
-                                } else {
-                                    if (trR0_var3) {
-                                        power = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR0_var2 == null) {
-                                            var trR0_var94: Float = trR0_var15[0];
-                                            var trR0_var100: Float = trR0_var15[1];
-                                            power = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                        } else {
-                                            var trR0_var110: Float = trR0_var15[0];
-                                            var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                            trR0_var2.seed = trR0_var118;
-                                            power = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                power = cast(Std.parseInt("0x" + (power3 == null ? null : Std.string(power3)).substr(1, 999)), Int);
-                            default:
-                                power = 0.0;
-                        }
-                    }
+                    var power: Float = Const.toFloat(power3);
                     var this3: en.mob.S_ProtectorMushroom = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this3, item2, power * ratio);
                     tool.atk.AttackUtils.hit(atk, target);
@@ -706,58 +655,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                         var item3: tool.InventItem = this14.item;
                         inf2 = inf;
                         var power4: Dynamic = inf2.power;
-                        var trR1_var2: libs.Rand = null;
-                        var trR1_var3: Bool = false;
-                        var power2: Float;
-                        if (power4 == null) {
-                            power2 = 0.0;
-                        } else {
-                            var trR1_typeof2: Type.ValueType = Type.typeof(power4);
-                            switch (trR1_typeof2) {
-                                case TInt, TFloat:
-                                    power2 = cast(power4, Float);
-                                case TBool:
-                                    power2 = (cast(power4, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var trR1_var15: Array<Float> = power4;
-                                    if (trR1_var15.length == 1) {
-                                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            power2 = trR1_var15[0];
-                                        } else {
-                                            var trR1_var41: Float = trR1_var15[0];
-                                            var trR1_var19: Float;
-                                            if (trR1_var2 == null) {
-                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var51;
-                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            power2 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                        }
-                                    } else {
-                                        if (trR1_var3) {
-                                            power2 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                        } else {
-                                            if (trR1_var2 == null) {
-                                                var trR1_var94: Float = trR1_var15[0];
-                                                var trR1_var100: Float = trR1_var15[1];
-                                                power2 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                            } else {
-                                                var trR1_var110: Float = trR1_var15[0];
-                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var118;
-                                                power2 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    power2 = cast(Std.parseInt("0x" + (power4 == null ? null : Std.string(power4)).substr(1, 999)), Int);
-                                default:
-                                    power2 = 0.0;
-                            }
-                        }
+                        var power2: Float = Const.toFloat(power4);
                         var this15: en.mob.S_ProtectorMushroom = this;
                         atk = tool.atk.AttackUtils.createFromHeroItem(this15, item3, power2 * ratio);
                         tool.atk.AttackUtils.hit(atk, entity);
@@ -885,54 +783,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     e.bump(cast(this.chargingSkillInf.props.x, Float) * this.dir * nnFactor, cast(this.chargingSkillInf.props.y, Float) * nnFactor, null);
                     e.setAffectS(8, factor * 0.5);
                     var propsPower: Dynamic = this.chargingSkillInf.props.power2;
-                    var propsPower3: Float;
-                    var rangeRng: libs.Rand = null;
-                    var rangeDeterministic: Bool = false;
-                    if (propsPower == null) {
-                        propsPower3 = 0.0;
-                    } else {
-                        switch (Type.typeof(propsPower)) {
-                            case TInt, TFloat:
-                                propsPower3 = cast(propsPower, Float);
-                            case TBool:
-                                propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var range: Array<Float> = propsPower;
-                                if (range.length == 1) {
-                                    if (rangeDeterministic || Cdb.NO_RANDOM) {
-                                        propsPower3 = range[0];
-                                    } else {
-                                        var first: Float = range[0];
-                                        var spread: Float;
-                                        if (rangeRng == null) {
-                                            spread = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            spread = 0.9 + rangeRng.rand() * 0.20000000000000007;
-                                        }
-                                        var scaled: Float = first * spread;
-                                        var rounded: Float = (Type.typeof(range[0]) == Type.ValueType.TInt ? Std.int((scaled > 0.0 ? scaled + 0.5 : (scaled < 0.0 ? scaled - 0.5 : 0.0))) : scaled);
-                                        propsPower3 = rounded;
-                                    }
-                                } else {
-                                    if (rangeDeterministic) {
-                                        propsPower3 = (range[0] + range[1]) * 0.5;
-                                    } else {
-                                        if (rangeRng == null) {
-                                            var low: Float = range[0];
-                                            var high: Float = range[1];
-                                            propsPower3 = low + Math.random() * (high - low);
-                                        } else {
-                                            var low2: Float = range[0];
-                                            propsPower3 = low2 + rangeRng.rand() * (range[1] - low2);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPower3 = cast(Std.parseInt("0x" + ((propsPower == null ? null : Std.string(propsPower))).substr(1, 999)), Int);
-                            default:
-                                propsPower3 = 0.0;
-                        }
-                    }
+                    var propsPower3: Float = Const.toFloat(propsPower);
                     var tierF: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
                     e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower3, Std.int(tierF)) * (1.0 + this.item.getDamageBonus()) * nnFactor, null);
                     e.cd.setF("friendlyHardyBumped", cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);

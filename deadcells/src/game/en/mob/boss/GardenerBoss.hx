@@ -508,57 +508,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = e.power;
-        var trR0_var2: libs.Rand = null;
-        var trR0_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR0_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR0_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR0_var15: Array<Float> = power;
-                    if (trR0_var15.length == 1) {
-                        if (trR0_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR0_var15[0];
-                        } else {
-                            var trR0_var41: Float = trR0_var15[0];
-                            var trR0_var19: Float;
-                            if (trR0_var2 == null) {
-                                trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var51;
-                                trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR0_var63: Float = trR0_var41 * trR0_var19;
-                            power3 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                        }
-                    } else {
-                        if (trR0_var3) {
-                            power3 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                        } else {
-                            if (trR0_var2 == null) {
-                                var trR0_var94: Float = trR0_var15[0];
-                                var trR0_var100: Float = trR0_var15[1];
-                                power3 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                            } else {
-                                var trR0_var110: Float = trR0_var15[0];
-                                var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var118;
-                                power3 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e2);
         return;
     };
@@ -607,57 +557,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf.power;
-        var trR1_var2: libs.Rand = null;
-        var trR1_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR1_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR1_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR1_var15: Array<Float> = power;
-                    if (trR1_var15.length == 1) {
-                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR1_var15[0];
-                        } else {
-                            var trR1_var41: Float = trR1_var15[0];
-                            var trR1_var19: Float;
-                            if (trR1_var2 == null) {
-                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                trR1_var2.seed = trR1_var51;
-                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                            power3 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                        }
-                    } else {
-                        if (trR1_var3) {
-                            power3 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                        } else {
-                            if (trR1_var2 == null) {
-                                var trR1_var94: Float = trR1_var15[0];
-                                var trR1_var100: Float = trR1_var15[1];
-                                power3 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                            } else {
-                                var trR1_var110: Float = trR1_var15[0];
-                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                trR1_var2.seed = trR1_var118;
-                                power3 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, null);
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
@@ -692,57 +592,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf2.power;
-        var trR2_var2: libs.Rand = null;
-        var trR2_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR2_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR2_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR2_var15: Array<Float> = power;
-                    if (trR2_var15.length == 1) {
-                        if (trR2_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR2_var15[0];
-                        } else {
-                            var trR2_var41: Float = trR2_var15[0];
-                            var trR2_var19: Float;
-                            if (trR2_var2 == null) {
-                                trR2_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR2_var51: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                trR2_var2.seed = trR2_var51;
-                                trR2_var19 = 0.9 + ((Std.int(trR2_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR2_var63: Float = trR2_var41 * trR2_var19;
-                            power3 = (Type.typeof(trR2_var15[0]) == Type.ValueType.TInt ? Std.int((trR2_var63 > 0.0 ? trR2_var63 + 0.5 : (trR2_var63 < 0.0 ? trR2_var63 - 0.5 : 0.0))) : trR2_var63);
-                        }
-                    } else {
-                        if (trR2_var3) {
-                            power3 = (trR2_var15[0] + trR2_var15[1]) * 0.5;
-                        } else {
-                            if (trR2_var2 == null) {
-                                var trR2_var94: Float = trR2_var15[0];
-                                var trR2_var100: Float = trR2_var15[1];
-                                power3 = trR2_var94 + Math.random() * (trR2_var100 - trR2_var94);
-                            } else {
-                                var trR2_var110: Float = trR2_var15[0];
-                                var trR2_var118: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
-                                trR2_var2.seed = trR2_var118;
-                                power3 = trR2_var110 + ((Std.int(trR2_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR2_var15[1] - trR2_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
@@ -775,57 +625,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf3.power;
-        var trR3_var2: libs.Rand = null;
-        var trR3_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR3_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR3_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR3_var15: Array<Float> = power;
-                    if (trR3_var15.length == 1) {
-                        if (trR3_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR3_var15[0];
-                        } else {
-                            var trR3_var41: Float = trR3_var15[0];
-                            var trR3_var19: Float;
-                            if (trR3_var2 == null) {
-                                trR3_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR3_var51: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
-                                trR3_var2.seed = trR3_var51;
-                                trR3_var19 = 0.9 + ((Std.int(trR3_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR3_var63: Float = trR3_var41 * trR3_var19;
-                            power3 = (Type.typeof(trR3_var15[0]) == Type.ValueType.TInt ? Std.int((trR3_var63 > 0.0 ? trR3_var63 + 0.5 : (trR3_var63 < 0.0 ? trR3_var63 - 0.5 : 0.0))) : trR3_var63);
-                        }
-                    } else {
-                        if (trR3_var3) {
-                            power3 = (trR3_var15[0] + trR3_var15[1]) * 0.5;
-                        } else {
-                            if (trR3_var2 == null) {
-                                var trR3_var94: Float = trR3_var15[0];
-                                var trR3_var100: Float = trR3_var15[1];
-                                power3 = trR3_var94 + Math.random() * (trR3_var100 - trR3_var94);
-                            } else {
-                                var trR3_var110: Float = trR3_var15[0];
-                                var trR3_var118: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
-                                trR3_var2.seed = trR3_var118;
-                                power3 = trR3_var110 + ((Std.int(trR3_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR3_var15[1] - trR3_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
@@ -876,57 +676,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value13: Float;
         var value14: Float;
         var power: Dynamic = inf4.power;
-        var trR4_var2: libs.Rand = null;
-        var trR4_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR4_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR4_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR4_var15: Array<Float> = power;
-                    if (trR4_var15.length == 1) {
-                        if (trR4_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR4_var15[0];
-                        } else {
-                            var trR4_var41: Float = trR4_var15[0];
-                            var trR4_var19: Float;
-                            if (trR4_var2 == null) {
-                                trR4_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR4_var51: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
-                                trR4_var2.seed = trR4_var51;
-                                trR4_var19 = 0.9 + ((Std.int(trR4_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR4_var63: Float = trR4_var41 * trR4_var19;
-                            power3 = (Type.typeof(trR4_var15[0]) == Type.ValueType.TInt ? Std.int((trR4_var63 > 0.0 ? trR4_var63 + 0.5 : (trR4_var63 < 0.0 ? trR4_var63 - 0.5 : 0.0))) : trR4_var63);
-                        }
-                    } else {
-                        if (trR4_var3) {
-                            power3 = (trR4_var15[0] + trR4_var15[1]) * 0.5;
-                        } else {
-                            if (trR4_var2 == null) {
-                                var trR4_var94: Float = trR4_var15[0];
-                                var trR4_var100: Float = trR4_var15[1];
-                                power3 = trR4_var94 + Math.random() * (trR4_var100 - trR4_var94);
-                            } else {
-                                var trR4_var110: Float = trR4_var15[0];
-                                var trR4_var118: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
-                                trR4_var2.seed = trR4_var118;
-                                power3 = trR4_var110 + ((Std.int(trR4_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR4_var15[1] - trR4_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         if (a.isSuccess() && Std.is(e, en.Hero)) {
             this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shovel_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -977,57 +727,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf5.power;
-        var trR5_var2: libs.Rand = null;
-        var trR5_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR5_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR5_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR5_var15: Array<Float> = power;
-                    if (trR5_var15.length == 1) {
-                        if (trR5_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR5_var15[0];
-                        } else {
-                            var trR5_var41: Float = trR5_var15[0];
-                            var trR5_var19: Float;
-                            if (trR5_var2 == null) {
-                                trR5_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR5_var51: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
-                                trR5_var2.seed = trR5_var51;
-                                trR5_var19 = 0.9 + ((Std.int(trR5_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR5_var63: Float = trR5_var41 * trR5_var19;
-                            power3 = (Type.typeof(trR5_var15[0]) == Type.ValueType.TInt ? Std.int((trR5_var63 > 0.0 ? trR5_var63 + 0.5 : (trR5_var63 < 0.0 ? trR5_var63 - 0.5 : 0.0))) : trR5_var63);
-                        }
-                    } else {
-                        if (trR5_var3) {
-                            power3 = (trR5_var15[0] + trR5_var15[1]) * 0.5;
-                        } else {
-                            if (trR5_var2 == null) {
-                                var trR5_var94: Float = trR5_var15[0];
-                                var trR5_var100: Float = trR5_var15[1];
-                                power3 = trR5_var94 + Math.random() * (trR5_var100 - trR5_var94);
-                            } else {
-                                var trR5_var110: Float = trR5_var15[0];
-                                var trR5_var118: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
-                                trR5_var2.seed = trR5_var118;
-                                power3 = trR5_var110 + ((Std.int(trR5_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR5_var15[1] - trR5_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
@@ -1077,57 +777,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 e = this.getOldSkillInfos("sickle");
                 infPower = e.power;
-                var trR6_var2: libs.Rand = null;
-                var trR6_var3: Bool = false;
-                if (infPower == null) {
-                    infPower2 = 0.0;
-                } else {
-                    var trR6_typeof2: Type.ValueType = Type.typeof(infPower);
-                    switch (trR6_typeof2) {
-                        case TInt, TFloat:
-                            infPower2 = cast(infPower, Float);
-                        case TBool:
-                            infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR6_var15: Array<Float> = infPower;
-                            if (trR6_var15.length == 1) {
-                                if (trR6_var3 || Cdb.NO_RANDOM) {
-                                    infPower2 = trR6_var15[0];
-                                } else {
-                                    var trR6_var41: Float = trR6_var15[0];
-                                    var trR6_var19: Float;
-                                    if (trR6_var2 == null) {
-                                        trR6_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR6_var51: Float = (trR6_var2.seed * 16807.0) % 2147483647.0;
-                                        trR6_var2.seed = trR6_var51;
-                                        trR6_var19 = 0.9 + ((Std.int(trR6_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR6_var63: Float = trR6_var41 * trR6_var19;
-                                    infPower2 = (Type.typeof(trR6_var15[0]) == Type.ValueType.TInt ? Std.int((trR6_var63 > 0.0 ? trR6_var63 + 0.5 : (trR6_var63 < 0.0 ? trR6_var63 - 0.5 : 0.0))) : trR6_var63);
-                                }
-                            } else {
-                                if (trR6_var3) {
-                                    infPower2 = (trR6_var15[0] + trR6_var15[1]) * 0.5;
-                                } else {
-                                    if (trR6_var2 == null) {
-                                        var trR6_var94: Float = trR6_var15[0];
-                                        var trR6_var100: Float = trR6_var15[1];
-                                        infPower2 = trR6_var94 + Math.random() * (trR6_var100 - trR6_var94);
-                                    } else {
-                                        var trR6_var110: Float = trR6_var15[0];
-                                        var trR6_var118: Float = (trR6_var2.seed * 16807.0) % 2147483647.0;
-                                        trR6_var2.seed = trR6_var118;
-                                        infPower2 = trR6_var110 + ((Std.int(trR6_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR6_var15[1] - trR6_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                        default:
-                            infPower2 = 0.0;
-                    }
-                }
+                infPower2 = Const.toFloat(infPower);
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
                 sickle.cd.setS("disabled", 0.1, false);
@@ -1159,57 +809,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf7.power;
-        var trR7_var2: libs.Rand = null;
-        var trR7_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR7_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR7_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR7_var15: Array<Float> = power;
-                    if (trR7_var15.length == 1) {
-                        if (trR7_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR7_var15[0];
-                        } else {
-                            var trR7_var41: Float = trR7_var15[0];
-                            var trR7_var19: Float;
-                            if (trR7_var2 == null) {
-                                trR7_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR7_var51: Float = (trR7_var2.seed * 16807.0) % 2147483647.0;
-                                trR7_var2.seed = trR7_var51;
-                                trR7_var19 = 0.9 + ((Std.int(trR7_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR7_var63: Float = trR7_var41 * trR7_var19;
-                            power3 = (Type.typeof(trR7_var15[0]) == Type.ValueType.TInt ? Std.int((trR7_var63 > 0.0 ? trR7_var63 + 0.5 : (trR7_var63 < 0.0 ? trR7_var63 - 0.5 : 0.0))) : trR7_var63);
-                        }
-                    } else {
-                        if (trR7_var3) {
-                            power3 = (trR7_var15[0] + trR7_var15[1]) * 0.5;
-                        } else {
-                            if (trR7_var2 == null) {
-                                var trR7_var94: Float = trR7_var15[0];
-                                var trR7_var100: Float = trR7_var15[1];
-                                power3 = trR7_var94 + Math.random() * (trR7_var100 - trR7_var94);
-                            } else {
-                                var trR7_var110: Float = trR7_var15[0];
-                                var trR7_var118: Float = (trR7_var2.seed * 16807.0) % 2147483647.0;
-                                trR7_var2.seed = trR7_var118;
-                                power3 = trR7_var110 + ((Std.int(trR7_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR7_var15[1] - trR7_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, null);
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
@@ -1253,57 +853,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 e = this.getOldSkillInfos("sickle");
                 infPower = e.power;
-                var trR8_var2: libs.Rand = null;
-                var trR8_var3: Bool = false;
-                if (infPower == null) {
-                    infPower2 = 0.0;
-                } else {
-                    var trR8_typeof2: Type.ValueType = Type.typeof(infPower);
-                    switch (trR8_typeof2) {
-                        case TInt, TFloat:
-                            infPower2 = cast(infPower, Float);
-                        case TBool:
-                            infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR8_var15: Array<Float> = infPower;
-                            if (trR8_var15.length == 1) {
-                                if (trR8_var3 || Cdb.NO_RANDOM) {
-                                    infPower2 = trR8_var15[0];
-                                } else {
-                                    var trR8_var41: Float = trR8_var15[0];
-                                    var trR8_var19: Float;
-                                    if (trR8_var2 == null) {
-                                        trR8_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR8_var51: Float = (trR8_var2.seed * 16807.0) % 2147483647.0;
-                                        trR8_var2.seed = trR8_var51;
-                                        trR8_var19 = 0.9 + ((Std.int(trR8_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR8_var63: Float = trR8_var41 * trR8_var19;
-                                    infPower2 = (Type.typeof(trR8_var15[0]) == Type.ValueType.TInt ? Std.int((trR8_var63 > 0.0 ? trR8_var63 + 0.5 : (trR8_var63 < 0.0 ? trR8_var63 - 0.5 : 0.0))) : trR8_var63);
-                                }
-                            } else {
-                                if (trR8_var3) {
-                                    infPower2 = (trR8_var15[0] + trR8_var15[1]) * 0.5;
-                                } else {
-                                    if (trR8_var2 == null) {
-                                        var trR8_var94: Float = trR8_var15[0];
-                                        var trR8_var100: Float = trR8_var15[1];
-                                        infPower2 = trR8_var94 + Math.random() * (trR8_var100 - trR8_var94);
-                                    } else {
-                                        var trR8_var110: Float = trR8_var15[0];
-                                        var trR8_var118: Float = (trR8_var2.seed * 16807.0) % 2147483647.0;
-                                        trR8_var2.seed = trR8_var118;
-                                        infPower2 = trR8_var110 + ((Std.int(trR8_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR8_var15[1] - trR8_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                        default:
-                            infPower2 = 0.0;
-                    }
-                }
+                infPower2 = Const.toFloat(infPower);
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
                 sickle.cd.setS("disabled", 0.1, false);
@@ -1330,57 +880,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         var value6: Float;
         var power: Dynamic = inf9.power;
-        var trR9_var2: libs.Rand = null;
-        var trR9_var3: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var trR9_typeof2: Type.ValueType = Type.typeof(power);
-            switch (trR9_typeof2) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR9_var15: Array<Float> = power;
-                    if (trR9_var15.length == 1) {
-                        if (trR9_var3 || Cdb.NO_RANDOM) {
-                            power3 = trR9_var15[0];
-                        } else {
-                            var trR9_var41: Float = trR9_var15[0];
-                            var trR9_var19: Float;
-                            if (trR9_var2 == null) {
-                                trR9_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR9_var51: Float = (trR9_var2.seed * 16807.0) % 2147483647.0;
-                                trR9_var2.seed = trR9_var51;
-                                trR9_var19 = 0.9 + ((Std.int(trR9_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR9_var63: Float = trR9_var41 * trR9_var19;
-                            power3 = (Type.typeof(trR9_var15[0]) == Type.ValueType.TInt ? Std.int((trR9_var63 > 0.0 ? trR9_var63 + 0.5 : (trR9_var63 < 0.0 ? trR9_var63 - 0.5 : 0.0))) : trR9_var63);
-                        }
-                    } else {
-                        if (trR9_var3) {
-                            power3 = (trR9_var15[0] + trR9_var15[1]) * 0.5;
-                        } else {
-                            if (trR9_var2 == null) {
-                                var trR9_var94: Float = trR9_var15[0];
-                                var trR9_var100: Float = trR9_var15[1];
-                                power3 = trR9_var94 + Math.random() * (trR9_var100 - trR9_var94);
-                            } else {
-                                var trR9_var110: Float = trR9_var15[0];
-                                var trR9_var118: Float = (trR9_var2.seed * 16807.0) % 2147483647.0;
-                                trR9_var2.seed = trR9_var118;
-                                power3 = trR9_var110 + ((Std.int(trR9_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR9_var15[1] - trR9_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, null);
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
@@ -2539,7 +2039,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dx = 0.0;
         this.dy = 0.0;
         this.onCeilingPitchFork = false;
-        this.gravity = 0.065 * 2.0;
+        this.gravity = Const.value0("Gravity") * 2.0;
         this.hasGravity = true;
     }
 
@@ -3046,57 +2546,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.action = en.mob.boss.BossAction.Attack;
             var inf: Data.Mob_skill = super.getOldSkillInfos("sickle");
             var infPower: Dynamic = inf.power;
-            var trR0_var2: libs.Rand = null;
-            var trR0_var3: Bool = false;
-            if (infPower == null) {
-                infPower2 = 0.0;
-            } else {
-                var trR0_typeof2: Type.ValueType = Type.typeof(infPower);
-                switch (trR0_typeof2) {
-                    case TInt, TFloat:
-                        infPower2 = cast(infPower, Float);
-                    case TBool:
-                        infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var trR0_var15: Array<Float> = infPower;
-                        if (trR0_var15.length == 1) {
-                            if (trR0_var3 || Cdb.NO_RANDOM) {
-                                infPower2 = trR0_var15[0];
-                            } else {
-                                var trR0_var41: Float = trR0_var15[0];
-                                var trR0_var19: Float;
-                                if (trR0_var2 == null) {
-                                    trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                    trR0_var2.seed = trR0_var51;
-                                    trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                infPower2 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                            }
-                        } else {
-                            if (trR0_var3) {
-                                infPower2 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                            } else {
-                                if (trR0_var2 == null) {
-                                    var trR0_var94: Float = trR0_var15[0];
-                                    var trR0_var100: Float = trR0_var15[1];
-                                    infPower2 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                } else {
-                                    var trR0_var110: Float = trR0_var15[0];
-                                    var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                    trR0_var2.seed = trR0_var118;
-                                    infPower2 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                }
-                            }
-                        }
-                    case TClass(String):
-                        infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
-                    default:
-                        infPower2 = 0.0;
-                }
-            }
+            infPower2 = Const.toFloat(infPower);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
             {
                 var angle: Float = Math.PI / 4.0;

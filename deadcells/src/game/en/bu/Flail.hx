@@ -96,39 +96,7 @@ class Flail extends Entity {
                 var checkedCd470 = this.cd;
                 if (!cd2._hasSetF(n, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false)) {
                     var owner3: en.mob.OrbLauncher = this.owner;
-                    var values: Array<Float> = [80.0];
-                    var value2: Float;
-                    var rangeRng: libs.Rand = null;
-                    if (values.length == 1) {
-                        if (Cdb.NO_RANDOM) {
-                            value2 = values[0];
-                        } else {
-                            var value3: Float = values[0];
-                            var value4: Float;
-                            if (rangeRng == null) {
-                                value4 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float;
-                                seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                rangeRng.seed = seed;
-                                value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value5: Float = value3 * value4;
-                            var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                            value2 = value6;
-                        }
-                    } else {
-                        if (rangeRng == null) {
-                            var value7: Float = values[0];
-                            var rangeUpper: Float = values[1];
-                            value2 = value7 + Math.random() * (rangeUpper - value7);
-                        } else {
-                            var value8: Float = values[0];
-                            var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                            rangeRng.seed = seed2;
-                            value2 = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
-                        }
-                    }
+                    var value2: Float = Const.rollRange([80.0]);
                     var owner2: en.mob.OrbLauncher = this.owner;
                     ad = tool.atk.AttackUtils.createFromHero(owner3, value2 / 2.0, Std.int((owner2.brutalityTier + owner2.survivalTier + owner2.tacticTier) / 3.0));
                     ad.carrier = this;

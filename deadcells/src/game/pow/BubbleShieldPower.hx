@@ -16,42 +16,7 @@ class BubbleShieldPower extends Power {
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var values: Array<Float> = [80.0];
         var rtRand:libs.Rand = null;
-        var value: Float;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value = values[0];
-            } else {
-                var value2: Float = values[0];
-                var value3: Float;
-                if (rtRand == null) {
-                    value3 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    var seed: Float;
-                    seed = (rtRand.seed * 16807.0) % 2147483647.0;
-                    rtRand.seed = seed;
-                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                }
-                var value4: Float = value2 * value3;
-                var value5: Float;
-                if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                    value5 = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
-                } else {
-                    value5 = value4;
-                }
-                value = value5;
-            }
-        } else {
-            if (rtRand == null) {
-                var value6: Float = values[0];
-                var rtUpper = values[1];
-                value = value6 + Math.random() * (rtUpper - value6);
-            } else {
-                var value7: Float = values[0];
-                var seed2: Float = (rtRand.seed * 16807.0) % 2147483647.0;
-                rtRand.seed = seed2;
-                value = value7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value7);
-            }
-        }
+        var value: Float = Const.rollRange(values);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner, item, value);
         var source: Entity = sourceAtk.source;
         var ang: Float;
@@ -1100,58 +1065,7 @@ class BubbleShieldPower extends Power {
                     }
                 }
                 var propsDuration: Dynamic = Data.affix.byId.get("ParryStreak").props.duration;
-                var secPerStreak: Float;
-                var rand2: libs.Rand = null;
-                var flag: Bool = false;
-                if (propsDuration == null) {
-                    secPerStreak = 0.0;
-                } else {
-                    var typeof2D: Type.ValueType = Type.typeof(propsDuration);
-                    switch (typeof2D) {
-                        case TInt, TFloat:
-                            secPerStreak = cast(propsDuration, Float);
-                        case TBool:
-                            secPerStreak = (cast(propsDuration, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var propsDuration2: Array<Float> = propsDuration;
-                            if (propsDuration2.length == 1) {
-                                if (flag || Cdb.NO_RANDOM) {
-                                    secPerStreak = propsDuration2[0];
-                                } else {
-                                    var propsDuration3: Float = propsDuration2[0];
-                                    var value27: Float;
-                                    if (rand2 == null) {
-                                        value27 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand2.seed * 16807.0) % 2147483647.0;
-                                        rand2.seed = seed;
-                                        value27 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value28: Float = propsDuration3 * value27;
-                                    secPerStreak = (Type.typeof(propsDuration2[0]) == Type.ValueType.TInt ? Std.int((value28 > 0.0 ? value28 + 0.5 : (value28 < 0.0 ? value28 - 0.5 : 0.0))) : value28);
-                                }
-                            } else {
-                                if (flag) {
-                                    secPerStreak = (propsDuration2[0] + propsDuration2[1]) * 0.5;
-                                } else {
-                                    if (rand2 == null) {
-                                        var propsDuration4: Float = propsDuration2[0];
-                                        var propsDuration5: Float = propsDuration2[1];
-                                        secPerStreak = propsDuration4 + Math.random() * (propsDuration5 - propsDuration4);
-                                    } else {
-                                        var propsDuration6: Float = propsDuration2[0];
-                                        var seed2: Float = (rand2.seed * 16807.0) % 2147483647.0;
-                                        rand2.seed = seed2;
-                                        secPerStreak = propsDuration6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDuration2[1] - propsDuration6);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            secPerStreak = cast(Std.parseInt("0x" + (propsDuration == null ? null : Std.string(propsDuration)).substr(1, 999)), Int);
-                        default:
-                            secPerStreak = 0.0;
-                    }
-                }
+                var secPerStreak: Float = Const.toFloat(propsDuration);
                 (cast this.owner : en.Hero).reduceCooldownForItem(this.item, parryStreak * secPerStreak);
                 this.item.removeAllAffixes("GenericCounter");
             }

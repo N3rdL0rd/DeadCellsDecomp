@@ -93,67 +93,7 @@ class LaserGlaive extends tool.Weapon {
         var spd: Null<Float> = (props3.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power: Dynamic = super.get_curSkillInf().power;
-        var power2: Float;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (power == null) {
-            power2 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(power);
-            switch (typeof) {
-                case TInt, TFloat:
-                    power2 = cast(power, Float);
-                case TBool:
-                    power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(var36):
-                    if (var36 != hl.types.ArrayBase) {
-                        if (var36 != String) {
-                            power2 = 0.0;
-                        } else {
-                            var power4: String = (power == null ? null : Std.string(power));
-                            power2 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var power5: Array<Float> = power;
-                        if (power5.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var power6: Float = power5[0];
-                                var value7: Float;
-                                if (rangeRng == null) {
-                                    value7 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float;
-                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value7 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value8: Float = power6 * value7;
-                                var power: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                power2 = power;
-                            } else {
-                                power2 = power5[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                power2 = (power5[0] + power5[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var power7: Float = power5[0];
-                                    var rangeUpper: Float = power5[1];
-                                    power2 = power7 + Math.random() * (rangeUpper - power7);
-                                } else {
-                                    var power8: Float = power5[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    power2 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    power2 = 0.0;
-            }
-        }
+        var power2: Float = Const.toFloat(power);
         atk.overrideBaseDamage(power2);
         atk.addTag(14);
         atk.breachBonus = (super.isLastCycle() ? 0.5 : -0.8);

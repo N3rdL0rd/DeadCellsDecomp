@@ -63,59 +63,7 @@ class ChickenGrenade extends en.Grenade {
                 var mobData: Data.Mob = Data.mob.byId.get("S_HeroChicken");
                 var affixData: Data.Affix = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic = affixData.props.power;
-                var propsPower2: Float;
-                var rand: libs.Rand = null;
-                var flag: Bool = false;
-                if (propsPower == null) {
-                    propsPower2 = 0.0;
-                } else {
-                    var typeof: Type.ValueType;
-                    typeof = Type.typeof(propsPower);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            propsPower2 = cast(propsPower, Float);
-                        case TBool:
-                            propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var propsPower3: Array<Float> = propsPower;
-                            if (propsPower3.length == 1) {
-                                if (flag || Cdb.NO_RANDOM) {
-                                    propsPower2 = propsPower3[0];
-                                } else {
-                                    var propsPower4: Float = propsPower3[0];
-                                    var value2: Float;
-                                    if (rand == null) {
-                                        value2 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value3: Float = propsPower4 * value2;
-                                    propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                }
-                            } else {
-                                if (flag) {
-                                    propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsPower5: Float = propsPower3[0];
-                                        var propsPower6: Float = propsPower3[1];
-                                        propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                    } else {
-                                        var propsPower7: Float = propsPower3[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                        default:
-                            propsPower2 = 0.0;
-                    }
-                }
+                var propsPower2: Float = Const.toFloat(propsPower);
                 var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
@@ -176,46 +124,7 @@ class ChickenGrenade extends en.Grenade {
             var power2: Dynamic = power;
             var power3: Float;
             var value: Float;
-            var rng: libs.Rand = null;
-        var avg: Bool = false;
-        if (power2 == null) {
-            power3 = 0.0;
-        } else {
-            switch (Type.typeof(power2)) {
-                case TInt, TFloat:
-                    power3 = cast(power2, Float);
-                case TBool:
-                    power3 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var values: Array<Float> = power2;
-                    if (values.length == 1) {
-                        if (avg || Cdb.NO_RANDOM) {
-                            power3 = values[0];
-                        } else {
-                            var base: Float = values[0];
-                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            power3 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                        }
-                    } else {
-                        if (avg) {
-                            power3 = (values[0] + values[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                power3 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                power3 = low + rng.rand() * (values[1] - low);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power2);
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroItem(parentHero, parentItem, power3 * ratio);
             if (e.affects[129].length > 0) {

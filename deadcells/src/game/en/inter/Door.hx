@@ -820,80 +820,14 @@ class Door extends en.Interactive {
                         if (e._team == this._level.teamHero) {
                             values = [10.0];
                             var randomSource:libs.Rand=null;
-                            if (values.length == 1) {
-                                if (Cdb.NO_RANDOM) {
-                                    value6 = values[0];
-                                } else {
-                                    var value9: Float = values[0];
-                                    var value10: Float;
-                                    if (randomSource == null) {
-                                        value10 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                        randomSource.seed = seed;
-                                        value10 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value11: Float = value9 * value10;
-                                    var value12: Float;
-                                    if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                                        value12 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0)));
-                                    } else {
-                                        value12 = value11;
-                                    }
-                                    value6 = value12;
-                                }
-                            } else {
-                                if (randomSource == null) {
-                                    var value13: Float = values[0];
-                                    var upper=values[1];
-                                    value6 = value13 + Math.random() * (upper - value13);
-                                } else {
-                                    var value14: Float = values[0];
-                                    var seed2: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                    randomSource.seed = seed2;
-                                    value6 = value14 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value14);
-                                }
-                            }
+                            value6 = Const.rollRange(values, randomSource);
                             a = tool.atk.AttackUtils.createFromMob(this, value6, null);
                             a.addTag(9);
                             tool.atk.AttackUtils.hit(a, e);
                         } else {
                             values2 = [135.0];
                             var randomSource:libs.Rand=null;
-                            if (values2.length == 1) {
-                                if (Cdb.NO_RANDOM) {
-                                    value7 = values2[0];
-                                } else {
-                                    var value15: Float = values2[0];
-                                    var value16: Float;
-                                    if (randomSource == null) {
-                                        value16 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed3: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                        randomSource.seed = seed3;
-                                        value16 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value17: Float = value15 * value16;
-                                    var value18: Float;
-                                    if (Type.typeof(values2[0]) == Type.ValueType.TInt) {
-                                        value18 = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0)));
-                                    } else {
-                                        value18 = value17;
-                                    }
-                                    value7 = value18;
-                                }
-                            } else {
-                                if (randomSource == null) {
-                                    var value19: Float = values2[0];
-                                    var upper=values2[1];
-                                    value7 = value19 + Math.random() * (upper - value19);
-                                } else {
-                                    var value20: Float = values2[0];
-                                    var seed4: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                    randomSource.seed = seed4;
-                                    value7 = value20 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (values2[1] - value20);
-                                }
-                            }
+                            value7 = Const.rollRange(values2, randomSource);
                             this2 = this;
                             gameHero = this2._level.game.hero;
                             var brutalityTier: Int = gameHero.brutalityTier;

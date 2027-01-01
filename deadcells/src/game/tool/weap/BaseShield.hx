@@ -30,42 +30,7 @@ class BaseShield extends tool.Weapon {
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var values: Array<Float> = [80.0];
         var rtRand:libs.Rand = null;
-        var value: Float;
-        if (values.length == 1) {
-            if (Cdb.NO_RANDOM) {
-                value = values[0];
-            } else {
-                var value2: Float = values[0];
-                var value3: Float;
-                if (rtRand == null) {
-                    value3 = 0.9 + Math.random() * 0.20000000000000007;
-                } else {
-                    var seed: Float;
-                    seed = (rtRand.seed * 16807.0) % 2147483647.0;
-                    rtRand.seed = seed;
-                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                }
-                var value4: Float = value2 * value3;
-                var value5: Float;
-                if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                    value5 = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
-                } else {
-                    value5 = value4;
-                }
-                value = value5;
-            }
-        } else {
-            if (rtRand == null) {
-                var value6: Float = values[0];
-                var rtUpper = values[1];
-                value = value6 + Math.random() * (rtUpper - value6);
-            } else {
-                var value7: Float = values[0];
-                var seed2: Float = (rtRand.seed * 16807.0) % 2147483647.0;
-                rtRand.seed = seed2;
-                value = value7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value7);
-            }
-        }
+        var value: Float = Const.rollRange(values);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner, item, value);
         atk.addTag(1);
         var source: Entity = sourceAtk.source;

@@ -135,59 +135,7 @@ class CrossBow extends tool.weap.BaseBow {
         var n: Int = this.angs.length;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power: Dynamic = super.get_curSkillInf().power;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        var initialDmg: Float;
-        if (power == null) {
-            initialDmg = 0.0;
-        } else {
-            switch (Type.typeof(power)) {
-                case TInt, TFloat:
-                    initialDmg = cast(power, Float);
-                case TBool:
-                    initialDmg = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(var22):
-                    if (var22 != hl.types.ArrayBase) {
-                        if (var22 != String) {
-                            initialDmg = 0.0;
-                        } else {
-                            initialDmg = cast(Std.parseInt("0x" + ((power == null ? null : Std.string(power))).substr(1, 999)), Int);
-                        }
-                    } else {
-                        var power3: Array<Float> = power;
-                        if (power3.length == 1) {
-                            if (flag || Cdb.NO_RANDOM) {
-                                initialDmg = power3[0];
-                            } else {
-                                var base: Float = power3[0];
-                                var value: Float;
-                                if (rand == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    value = 0.9 + rand.rand() * 0.20000000000000007;
-                                }
-                                var value2: Float = base * value;
-                                initialDmg = ((Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
-                            }
-                        } else {
-                            if (flag) {
-                                initialDmg = (power3[0] + power3[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var power4: Float = power3[0];
-                                    var power5: Float = power3[1];
-                                    initialDmg = power4 + Math.random() * (power5 - power4);
-                                } else {
-                                    var power6: Float = power3[0];
-                                    initialDmg = power6 + rand.rand() * (power3[1] - power6);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    initialDmg = 0.0;
-            }
-        }
+        var initialDmg: Float = Const.toFloat(power);
         atk.overrideBaseDamage(initialDmg / n);
         atk.setTag(2, this.owner.cd.has("crossBowCrit"));
         this.owner.cd.unset("crossBowCrit");

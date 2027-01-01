@@ -403,53 +403,7 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkill.dynOnExecute = function(value: Float): Void {
             var item2: tool.InventItem = this.item;
             var power: Dynamic = randomClawSkillInf.power;
-            var power3: Float;
-            if (power == null) {
-                power3 = 0.0;
-            } else {
-                switch (Type.typeof(power)) {
-                    case TInt, TFloat:
-                        power3 = cast(power, Float);
-                    case TBool:
-                        power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var power2: Array<Float> = power;
-                        var rng: libs.Rand = null;
-                        var det: Bool = false;
-                        if (power2.length == 1) {
-                            if (det || Cdb.NO_RANDOM) {
-                                power3 = power2[0];
-                            } else {
-                                var first: Float = power2[0];
-                                var spread: Float;
-                                if (rng == null) {
-                                    spread = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                                    rng.seed = nextSeed;
-                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var rolled: Float = first * spread;
-                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
-                            }
-                        } else if (det) {
-                            power3 = (power2[0] + power2[1]) * 0.5;
-                        } else if (rng == null) {
-                            var low: Float = power2[0];
-                            var high: Float = power2[1];
-                            power3 = low + Math.random() * (high - low);
-                        } else {
-                            var base: Float = power2[0];
-                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                            rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
-                        }
-                    case TClass(String):
-                        power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                    default:
-                        power3 = 0.0;
-                }
-            }
+            var power3: Float = Const.toFloat(power);
             var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, power3 * this.statusMultiplier);
             var parent2: Entity = this.parent;
             var e: tool.Team.TeamIterator;
@@ -473,53 +427,7 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkillFollowUp.dynOnExecute = function(value: Float): Void {
             var item2: tool.InventItem = this.item;
             var power: Dynamic = randomClawSkillFollowUpInf.power;
-            var power3: Float;
-            if (power == null) {
-                power3 = 0.0;
-            } else {
-                switch (Type.typeof(power)) {
-                    case TInt, TFloat:
-                        power3 = cast(power, Float);
-                    case TBool:
-                        power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var power2: Array<Float> = power;
-                        var rng: libs.Rand = null;
-                        var det: Bool = false;
-                        if (power2.length == 1) {
-                            if (det || Cdb.NO_RANDOM) {
-                                power3 = power2[0];
-                            } else {
-                                var first: Float = power2[0];
-                                var spread: Float;
-                                if (rng == null) {
-                                    spread = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                                    rng.seed = nextSeed;
-                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var rolled: Float = first * spread;
-                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
-                            }
-                        } else if (det) {
-                            power3 = (power2[0] + power2[1]) * 0.5;
-                        } else if (rng == null) {
-                            var low: Float = power2[0];
-                            var high: Float = power2[1];
-                            power3 = low + Math.random() * (high - low);
-                        } else {
-                            var base: Float = power2[0];
-                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                            rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
-                        }
-                    case TClass(String):
-                        power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                    default:
-                        power3 = 0.0;
-                }
-            }
+            var power3: Float = Const.toFloat(power);
             var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, power3 * this.statusMultiplier);
             var parent2: Entity = this.parent;
             var e: tool.Team.TeamIterator;
@@ -552,53 +460,7 @@ class S_Cat extends en.pet.PetMob {
             var e: tool.Team.TeamIterator;
             var item2: tool.InventItem = this.item;
             var power: Dynamic = randomClawSkillBInf.power;
-            var power3: Float;
-            if (power == null) {
-                power3 = 0.0;
-            } else {
-                switch (Type.typeof(power)) {
-                    case TInt, TFloat:
-                        power3 = cast(power, Float);
-                    case TBool:
-                        power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var power2: Array<Float> = power;
-                        var rng: libs.Rand = null;
-                        var det: Bool = false;
-                        if (power2.length == 1) {
-                            if (det || Cdb.NO_RANDOM) {
-                                power3 = power2[0];
-                            } else {
-                                var first: Float = power2[0];
-                                var spread: Float;
-                                if (rng == null) {
-                                    spread = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                                    rng.seed = nextSeed;
-                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var rolled: Float = first * spread;
-                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
-                            }
-                        } else if (det) {
-                            power3 = (power2[0] + power2[1]) * 0.5;
-                        } else if (rng == null) {
-                            var low: Float = power2[0];
-                            var high: Float = power2[1];
-                            power3 = low + Math.random() * (high - low);
-                        } else {
-                            var base: Float = power2[0];
-                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                            rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
-                        }
-                    case TClass(String):
-                        power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                    default:
-                        power3 = 0.0;
-                }
-            }
+            var power3: Float = Const.toFloat(power);
             var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, power3 * this.statusMultiplier);
             var parent2: Entity = this.parent;
             if (parent2._team == null) {
@@ -1808,62 +1670,7 @@ class S_Cat extends en.pet.PetMob {
         var dir: Int;
         var item2: tool.InventItem = this.item;
         var furySkillInfPower: Dynamic = this.furySkillInf.power;
-        var rand: libs.Rand = null;
-        var flag2: Bool = false;
-        var furySkillInfPower3: Float;
-        if (furySkillInfPower == null) {
-            furySkillInfPower3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(furySkillInfPower);
-            switch (typeof) {
-                case TInt, TFloat:
-                    furySkillInfPower3 = cast(furySkillInfPower, Float);
-                case TBool:
-                    furySkillInfPower3 = (cast(furySkillInfPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (!(var15 != hl.types.ArrayBase)) {
-                        var furySkillInfPower2: Array<Float> = furySkillInfPower;
-                        if (furySkillInfPower2.length == 1) {
-                            if (flag2 || Cdb.NO_RANDOM) {
-                                furySkillInfPower3 = furySkillInfPower2[0];
-                            } else {
-                                var furySkillInfPower4: Float = furySkillInfPower2[0];
-                                if (rand == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    value = 0.9 + rand.rand() * 0.20000000000000007;
-                                }
-                                var value3: Float = furySkillInfPower4 * value;
-                                furySkillInfPower5 = (Type.typeof(furySkillInfPower2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                furySkillInfPower3 = furySkillInfPower5;
-                            }
-                        } else {
-                            if (flag2) {
-                                furySkillInfPower3 = (furySkillInfPower2[0] + furySkillInfPower2[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var furySkillInfPower5: Float = furySkillInfPower2[0];
-                                    var furySkillInfPower6: Float = furySkillInfPower2[1];
-                                    furySkillInfPower3 = furySkillInfPower5 + Math.random() * (furySkillInfPower6 - furySkillInfPower5);
-                                } else {
-                                    var furySkillInfPower7: Float = furySkillInfPower2[0];
-                                    furySkillInfPower3 = furySkillInfPower7 + rand.rand() * (furySkillInfPower2[1] - furySkillInfPower7);
-                                }
-                            }
-                        }
-                    } else {
-                        if (var15 != String) {
-                            furySkillInfPower3 = 0.0;
-                        } else {
-                            var furySkillInfPower8: String = (furySkillInfPower == null ? null : Std.string(furySkillInfPower));
-                            substr = furySkillInfPower8.substr(1, 999);
-                            furySkillInfPower3 = cast(Std.parseInt("0x" + substr), Int);
-                        }
-                    }
-                default:
-                    furySkillInfPower3 = 0.0;
-            }
-        }
+        var furySkillInfPower3: Float = Const.toFloat(furySkillInfPower);
         var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, furySkillInfPower3 * this.statusMultiplier);
         var parent: Entity = this.parent;
         if (parent._team == null) {

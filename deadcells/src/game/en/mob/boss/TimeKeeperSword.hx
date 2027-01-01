@@ -322,60 +322,7 @@ class TimeKeeperSword extends Entity {
             }
             if (flag8) {
                 var power: Dynamic = this.be.getOldSkillInfos("swordRain").power;
-                var rand: libs.Rand = null;
-                var flag10: Bool = false;
-                var power3: Float;
-                if (power == null) {
-                    power3 = 0.0;
-                } else {
-                    var typeof: Type.ValueType;
-                    typeof = Type.typeof(power);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            power3 = cast(power, Float);
-                        case TBool:
-                            power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var power4: Array<Float> = power;
-                            if (power4.length == 1) {
-                                if (flag10 || Cdb.NO_RANDOM) {
-                                    power3 = power4[0];
-                                } else {
-                                    var power5: Float = power4[0];
-                                    var value18: Float;
-                                    if (rand == null) {
-                                        value18 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float;
-                                        seed = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value18 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value19: Float = power5 * value18;
-                                    power3 = (Type.typeof(power4[0]) == Type.ValueType.TInt ? Std.int((value19 > 0.0 ? value19 + 0.5 : (value19 < 0.0 ? value19 - 0.5 : 0.0))) : value19);
-                                }
-                            } else {
-                                if (flag10) {
-                                    power3 = (power4[0] + power4[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var power6: Float = power4[0];
-                                        var power7: Float = power4[1];
-                                        power3 = power6 + Math.random() * (power7 - power6);
-                                    } else {
-                                        var power8: Float = power4[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        power3 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power4[1] - power8);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                        default:
-                            power3 = 0.0;
-                    }
-                }
+                var power3: Float = Const.toFloat(power);
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, this.be.brutalityTier);
                 ad.addTag(9);
                 tool.atk.AttackUtils.hit(ad, o);

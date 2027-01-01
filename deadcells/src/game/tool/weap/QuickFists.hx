@@ -197,64 +197,7 @@ class QuickFists extends tool.Weapon {
         }
         for (target in entitiesToHit) {
             var propsPower: Dynamic = affInf.props.power;
-            var rand: libs.Rand = null;
-            var flag16: Bool = false;
-            var dmg: Float;
-            if (propsPower == null) {
-                dmg = 0.0;
-            } else {
-                typeof = Type.typeof(propsPower);
-                switch (typeof) {
-                    case TInt, TFloat:
-                        dmg = cast(propsPower, Float);
-                    case TBool:
-                        dmg = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(flag2):
-                        if (flag2 != hl.types.ArrayBase) {
-                            if (flag2 != String) {
-                                dmg = 0.0;
-                            } else {
-                                var propsPower2: String = (propsPower == null ? null : Std.string(propsPower));
-                                dmg = cast(Std.parseInt("0x" + propsPower2.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var propsPower3: Array<Float> = propsPower;
-                            if (propsPower3.length == 1) {
-                                if (flag16 || Cdb.NO_RANDOM) {
-                                    dmg = propsPower3[0];
-                                } else {
-                                    var propsPower4: Float = propsPower3[0];
-                                    var value5: Float;
-                                    if (rand == null) {
-                                        value5 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        value5 = 0.9 + rand.rand() * 0.20000000000000007;
-                                    }
-                                    var value6: Float = propsPower4 * value5;
-                                    var dmg2: Float = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                    dmg = dmg2;
-                                }
-                            } else {
-                                if (flag16) {
-                                    dmg = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsPower5: Float = propsPower3[0];
-                                        var propsPower6: Float = propsPower3[1];
-                                        dmg = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                    } else {
-                                        var propsPower7: Float = propsPower3[0];
-                                        rtLimit2 = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = rtLimit2;
-                                        dmg = propsPower7 + ((Std.int(rtLimit2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        dmg = 0.0;
-                }
-            }
+            var dmg: Float = Const.toFloat(propsPower);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, dmg);
             atk.addTag(14);
             atk.addTag(2);

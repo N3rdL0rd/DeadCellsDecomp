@@ -336,7 +336,7 @@ class CaptainChicken extends en.TwitchPet {
                         this.dx *= 0.3;
                         this.dy *= 0.3;
                         if (this.ty > (this.cy+this.yr)*24.) {
-                            super.bump(0.0, ({var magnitude:Float=Const.value0("TwitchChickenVBump"); -magnitude;}) * (0.9 + Math.random() * 0.20000000000000007), null);
+                            super.bump(0.0, -Const.value0("TwitchChickenVBump") * (0.9 + Math.random() * 0.20000000000000007), null);
                         } else {
                             super.bump(0.0, Const.value0("TwitchChickenVBump") * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
@@ -494,94 +494,10 @@ class CaptainChicken extends en.TwitchPet {
                     cd7.unset("chickPicking");
                     var values: Array<Float> = [100.0];
                     var rpRand:libs.Rand = null;
-                    var dps: Float;
-                    if (values.length == 1) {
-                        if (Cdb.NO_RANDOM) {
-                            dps = values[0];
-                        } else {
-                            var value14: Float = values[0];
-                            var value15: Float;
-                            if (rpRand == null) {
-                                value15 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var seed: Float = (rpRand.seed * 16807.0) % 2147483647.0;
-                                rpRand.seed = seed;
-                                value15 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var value16: Float = value14 * value15;
-                            var value17: Float;
-                            if (Type.typeof(values[0]) == Type.ValueType.TInt) {
-                                value17 = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
-                            } else {
-                                value17 = value16;
-                            }
-                            dps = value17;
-                        }
-                    } else {
-                        if (rpRand == null) {
-                            var value18: Float = values[0];
-                            var high = values[1]; dps = value18 + Math.random() * (high-value18);
-                        } else {
-                            var value19: Float = values[0];
-                            var seed2: Float = (rpRand.seed * 16807.0) % 2147483647.0;
-                            rpRand.seed = seed2;
-                            dps = value19 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value19);
-                        }
-                    }
+                    var dps: Float = Const.rollRange(values);
                     var tick: Float = Const.value1("TwitchModChickenDmg");
                     var dps2: Dynamic = dps;
-                    var trR1_var2: libs.Rand = null;
-                    var trR1_var3: Bool = false;
-                    var dps3: Float;
-                    if (dps2 == null) {
-                        dps3 = 0.0;
-                    } else {
-                        var trR1_typeof2: Type.ValueType = Type.typeof(dps2);
-                        switch (trR1_typeof2) {
-                            case TInt, TFloat:
-                                dps3 = cast(dps2, Float);
-                            case TBool:
-                                dps3 = (cast(dps2, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var trR1_var15: Array<Float> = dps2;
-                                if (trR1_var15.length == 1) {
-                                    if (trR1_var3 || Cdb.NO_RANDOM) {
-                                        dps3 = trR1_var15[0];
-                                    } else {
-                                        var trR1_var41: Float = trR1_var15[0];
-                                        var trR1_var19: Float;
-                                        if (trR1_var2 == null) {
-                                            trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var51;
-                                            trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                        dps3 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                    }
-                                } else {
-                                    if (trR1_var3) {
-                                        dps3 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                    } else {
-                                        if (trR1_var2 == null) {
-                                            var trR1_var94: Float = trR1_var15[0];
-                                            var trR1_var100: Float = trR1_var15[1];
-                                            dps3 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                        } else {
-                                            var trR1_var110: Float = trR1_var15[0];
-                                            var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                            trR1_var2.seed = trR1_var118;
-                                            dps3 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                dps3 = cast(Std.parseInt("0x" + (dps2 == null ? null : Std.string(dps2)).substr(1, 999)), Int);
-                            default:
-                                dps3 = 0.0;
-                        }
-                    }
+                    var dps3: Float = Const.toFloat(dps2);
                     var gameHero6: en.Hero = this._level.game.hero;
                     var brutalityTier: Int = gameHero6.brutalityTier;
                     var survivalTier: Int = gameHero6.survivalTier;

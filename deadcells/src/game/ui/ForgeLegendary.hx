@@ -431,7 +431,7 @@ class ForgeLegendary extends Process {
     };
         }
         var rpMin = 0.0;
-        if (rpMin < 0.05 && Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) != old) {
+        if (rpMin < Const.value0("ForgeUpgradeRatioSteps") && Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) != old) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.upgrade_new_item, null);
         } else {
             var cd3: Cooldown = this.cd;

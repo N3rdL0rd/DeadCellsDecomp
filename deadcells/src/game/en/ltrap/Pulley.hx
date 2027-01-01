@@ -1090,11 +1090,11 @@ class Pulley extends en.LevelTrap {
         this.chainRight.updateNbSegments(Math.floor(this.heightChainRight / 12.0), Std.int(this.heightChainRight % 12.0));
         if (this.heightChainRight >= this.maxLengthChain && this.directionPlacement == 1) {
             this.chainRight.setMode(tool.ChainMode.ForwardKinematic);
-            this.chainRight.gravity = 0.065 * 2.0;
+            this.chainRight.gravity = Const.value0("Gravity") * 2.0;
         }
         if (this.heightChainLeft >= this.maxLengthChain && this.directionPlacement == -1) {
             this.chainLeft.setMode(tool.ChainMode.ForwardKinematic);
-            this.chainLeft.gravity = 0.065 * 2.0;
+            this.chainLeft.gravity = Const.value0("Gravity") * 2.0;
         }
     }
 

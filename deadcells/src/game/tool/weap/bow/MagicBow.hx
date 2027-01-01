@@ -111,59 +111,7 @@ class MagicBow extends tool.weap.BaseBow {
             }
         }
         var dmgPower: Dynamic = atk.baseDmg;
-        var dmgRng: libs.Rand = null;
-        var dmgDet: Bool = false;
-        var dmgPower2: Float;
-        if (dmgPower == null) {
-            dmgPower2 = 0.0;
-        } else {
-            switch (Type.typeof(dmgPower)) {
-                case TInt, TFloat:
-                    dmgPower2 = cast(dmgPower, Float);
-                case TBool:
-                    dmgPower2 = (cast(dmgPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(dmgCls):
-                    if (dmgCls != hl.types.ArrayBase) {
-                        if (dmgCls != String) {
-                            dmgPower2 = 0.0;
-                        } else {
-                            dmgPower2 = cast(Std.parseInt("0x" + ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999)), Int);
-                        }
-                    } else {
-                        var dmgArr: Array<Float> = dmgPower;
-                        if (dmgArr.length == 1) {
-                            if (dmgDet || Cdb.NO_RANDOM) {
-                                dmgPower2 = dmgArr[0];
-                            } else {
-                                var dmgBase: Float = dmgArr[0];
-                                var dmgFactor: Float;
-                                if (dmgRng == null) {
-                                    dmgFactor = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    dmgFactor = 0.9 + dmgRng.rand() * 0.20000000000000007;
-                                }
-                                var dmgVal: Float = dmgBase * dmgFactor;
-                                dmgPower2 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
-                            }
-                        } else {
-                            if (dmgDet) {
-                                dmgPower2 = (dmgArr[0] + dmgArr[1]) * 0.5;
-                            } else {
-                                if (dmgRng == null) {
-                                    var dmgLo: Float = dmgArr[0];
-                                    var dmgHi: Float = dmgArr[1];
-                                    dmgPower2 = dmgLo + Math.random() * (dmgHi - dmgLo);
-                                } else {
-                                    var dmgLow: Float = dmgArr[0];
-                                    dmgPower2 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    dmgPower2 = 0.0;
-            }
-        }
+        var dmgPower2: Float = Const.toFloat(dmgPower);
         atk.overrideBaseDamage(dmgPower2 * Math.pow(cast(comboBuffMultiplier, Float), hitCount));
         return;
     };

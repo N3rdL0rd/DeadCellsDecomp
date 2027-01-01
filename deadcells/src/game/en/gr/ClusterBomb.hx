@@ -56,44 +56,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var propsPower: Dynamic = item12.getItemData().props.power;
             var rng: libs.Rand = null;
         var avg: Bool = false;
-        if (propsPower == null) {
-            propsPower3 = 0.0;
-        } else {
-            switch (Type.typeof(propsPower)) {
-                case TInt, TFloat:
-                    propsPower3 = cast(propsPower, Float);
-                case TBool:
-                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var values: Array<Float> = propsPower;
-                    if (values.length == 1) {
-                        if (avg || Cdb.NO_RANDOM) {
-                            propsPower3 = values[0];
-                        } else {
-                            var base: Float = values[0];
-                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            propsPower3 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                        }
-                    } else {
-                        if (avg) {
-                            propsPower3 = (values[0] + values[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                propsPower3 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                propsPower3 = low + rng.rand() * (values[1] - low);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    propsPower3 = 0.0;
-            }
-        }
+        propsPower3 = Const.toFloat(propsPower, avg);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
             tool.atk.AttackUtils.hit(atk, e);
             var item6: tool.InventItem = this.item;
@@ -106,46 +69,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var maxRangeCase: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float);
         var item14: tool.InventItem = this.item;
         var propsPower2: Dynamic = item14.getItemData().props.power;
-        var rng: libs.Rand = null;
-        var avg: Bool = false;
-        if (propsPower2 == null) {
-            propsPower4 = 0.0;
-        } else {
-            switch (Type.typeof(propsPower2)) {
-                case TInt, TFloat:
-                    propsPower4 = cast(propsPower2, Float);
-                case TBool:
-                    propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var values: Array<Float> = propsPower2;
-                    if (values.length == 1) {
-                        if (avg || Cdb.NO_RANDOM) {
-                            propsPower4 = values[0];
-                        } else {
-                            var base: Float = values[0];
-                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            propsPower4 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                        }
-                    } else {
-                        if (avg) {
-                            propsPower4 = (values[0] + values[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                propsPower4 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                propsPower4 = low + rng.rand() * (values[1] - low);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsPower4 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
-                default:
-                    propsPower4 = 0.0;
-            }
-        }
+        propsPower4 = Const.toFloat(propsPower2);
         if (!(0.0 >= propsPower4) && this._level != null) {
             var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;

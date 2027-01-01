@@ -56,58 +56,7 @@ class Comb extends tool.Weapon {
             if (flag4) {
                 var atkDmgMultiplier: Float = atk.dmgMultiplier;
                 var propsPrct2: Dynamic = Data.affix.byId.get("DevilMayComb").props.prct2;
-                var propsPrct3: Float;
-                var rand: libs.Rand = null;
-                var flag6: Bool = false;
-                if (propsPrct2 == null) {
-                    propsPrct3 = 0.0;
-                } else {
-                    var typeof2A: Type.ValueType = Type.typeof(propsPrct2);
-                    switch (typeof2A) {
-                        case TInt, TFloat:
-                            propsPrct3 = cast(propsPrct2, Float);
-                        case TBool:
-                            propsPrct3 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var propsPrct4: Array<Float> = propsPrct2;
-                            if (propsPrct4.length == 1) {
-                                if (flag6 || Cdb.NO_RANDOM) {
-                                    propsPrct3 = propsPrct4[0];
-                                } else {
-                                    var propsPrct5: Float = propsPrct4[0];
-                                    var value: Float;
-                                    if (rand == null) {
-                                        value = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value2: Float = propsPrct5 * value;
-                                    propsPrct3 = (Type.typeof(propsPrct4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                }
-                            } else {
-                                if (flag6) {
-                                    propsPrct3 = (propsPrct4[0] + propsPrct4[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var propsPrct7: Float = propsPrct4[0];
-                                        var propsPrct8: Float = propsPrct4[1];
-                                        propsPrct3 = propsPrct7 + Math.random() * (propsPrct8 - propsPrct7);
-                                    } else {
-                                        var propsPrct9: Float = propsPrct4[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        propsPrct3 = propsPrct9 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct4[1] - propsPrct9);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            propsPrct3 = cast(Std.parseInt("0x" + (propsPrct2 == null ? null : Std.string(propsPrct2)).substr(1, 999)), Int);
-                        default:
-                            propsPrct3 = 0.0;
-                    }
-                }
+                var propsPrct3: Float = Const.toFloat(propsPrct2);
                 atk.dmgMultiplier = atkDmgMultiplier + propsPrct3;
             } else {
                 var owner3: en.Hero = this.owner;
@@ -120,58 +69,7 @@ class Comb extends tool.Weapon {
                     }
                     var atkDmgMultiplier2: Float = atk.dmgMultiplier;
                     var propsPrct: Dynamic = Data.affix.byId.get("DevilMayComb").props.prct;
-                    var propsPrct6: Float;
-                    var rand2: libs.Rand = null;
-                    var flag9: Bool = false;
-                    if (propsPrct == null) {
-                        propsPrct6 = 0.0;
-                    } else {
-                        var typeof2B: Type.ValueType = Type.typeof(propsPrct);
-                        switch (typeof2B) {
-                            case TInt, TFloat:
-                                propsPrct6 = cast(propsPrct, Float);
-                            case TBool:
-                                propsPrct6 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var propsPrct10: Array<Float> = propsPrct;
-                                if (propsPrct10.length == 1) {
-                                    if (flag9 || Cdb.NO_RANDOM) {
-                                        propsPrct6 = propsPrct10[0];
-                                    } else {
-                                        var propsPrct11: Float = propsPrct10[0];
-                                        var value3: Float;
-                                        if (rand2 == null) {
-                                            value3 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed3: Float = (rand2.seed * 16807.0) % 2147483647.0;
-                                            rand2.seed = seed3;
-                                            value3 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value4: Float = propsPrct11 * value3;
-                                        propsPrct6 = (Type.typeof(propsPrct10[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
-                                    }
-                                } else {
-                                    if (flag9) {
-                                        propsPrct6 = (propsPrct10[0] + propsPrct10[1]) * 0.5;
-                                    } else {
-                                        if (rand2 == null) {
-                                            var propsPrct12: Float = propsPrct10[0];
-                                            var propsPrct13: Float = propsPrct10[1];
-                                            propsPrct6 = propsPrct12 + Math.random() * (propsPrct13 - propsPrct12);
-                                        } else {
-                                            var propsPrct14: Float = propsPrct10[0];
-                                            var seed4: Float = (rand2.seed * 16807.0) % 2147483647.0;
-                                            rand2.seed = seed4;
-                                            propsPrct6 = propsPrct14 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct10[1] - propsPrct14);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPrct6 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
-                            default:
-                                propsPrct6 = 0.0;
-                        }
-                    }
+                    var propsPrct6: Float = Const.toFloat(propsPrct);
                     atk.dmgMultiplier = atkDmgMultiplier2 + propsPrct6;
                 }
             }

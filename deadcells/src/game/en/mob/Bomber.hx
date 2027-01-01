@@ -233,58 +233,7 @@ class Bomber extends en.Mob {
                 }
                 var radius: Float = inf3.radius;
                 var power: Dynamic = inf3.power;
-                var trR0_var2: libs.Rand = null;
-                var trR0_var3: Bool = false;
-                var power3: Float;
-                if (power == null) {
-                    power3 = 0.0;
-                } else {
-                    var trR0_typeof2: Type.ValueType = Type.typeof(power);
-                    switch (trR0_typeof2) {
-                        case TInt, TFloat:
-                            power3 = cast(power, Float);
-                        case TBool:
-                            power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var trR0_var15: Array<Float> = power;
-                            if (trR0_var15.length == 1) {
-                                if (trR0_var3 || Cdb.NO_RANDOM) {
-                                    power3 = trR0_var15[0];
-                                } else {
-                                    var trR0_var41: Float = trR0_var15[0];
-                                    var trR0_var19: Float;
-                                    if (trR0_var2 == null) {
-                                        trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                        trR0_var2.seed = trR0_var51;
-                                        trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                    power3 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                                }
-                            } else {
-                                if (trR0_var3) {
-                                    power3 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                                } else {
-                                    if (trR0_var2 == null) {
-                                        var trR0_var94: Float = trR0_var15[0];
-                                        var trR0_var100: Float = trR0_var15[1];
-                                        power3 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                                    } else {
-                                        var trR0_var110: Float = trR0_var15[0];
-                                        var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                        trR0_var2.seed = trR0_var118;
-                                        power3 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                        default:
-                            power3 = 0.0;
-                    }
-                }
+                var power3: Float = Const.toFloat(power);
                 if (!(0.0 >= power3) && g._level != null) {
                     for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                         var dist: Float;

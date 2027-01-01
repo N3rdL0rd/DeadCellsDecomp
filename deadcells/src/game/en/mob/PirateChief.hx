@@ -424,7 +424,7 @@ class PirateChief extends en.Mob {
                         }
                     } else {
                         var infPower4: Array<Float> = infPower;
-                        infPower3 = Cdb.rollTier(infPower4);
+                        infPower3 = Const.rollTier(infPower4);
                     }
                 default:
                     infPower3 = 0.0;

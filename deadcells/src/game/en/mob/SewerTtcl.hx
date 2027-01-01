@@ -603,53 +603,7 @@ class SewerTtcl extends en.Mob {
         this.resistStun = this.bLevel * 0.2;
         var oldRatio: Float = super.getLifeRatio();
         var life: Dynamic = this.infos.life;
-        var rand: libs.Rand = null;
-        var flag: Bool = false;
-        if (life == null) {
-            life3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(life);
-            switch (typeof) {
-                case TInt, TFloat:
-                    life3 = cast(life, Float);
-                case TBool:
-                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var life4: Array<Float> = life;
-                    if (life4.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            life3 = life4[0];
-                        } else {
-                            var life5: Float = life4[0];
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                value = 0.9 + rand.rand() * 0.20000000000000007;
-                            }
-                            var value2: Float = life5 * value;
-                            var life: Float = (Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                            life3 = life;
-                        }
-                    } else {
-                        if (flag) {
-                            life3 = (life4[0] + life4[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var life6: Float = life4[0];
-                                var life7: Float = life4[1];
-                                life3 = life6 + Math.random() * (life7 - life6);
-                            } else {
-                                var life8: Float = life4[0];
-                                life3 = life8 + rand.rand() * (life4[1] - life8);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    life3 = cast(Std.parseInt("0x" + (life == null ? null : Std.string(life)).substr(1, 999)), Int);
-                default:
-                    life3 = 0.0;
-            }
-        }
+        life3 = Const.toFloat(life);
         super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         if (this.iceClones != null) {

@@ -66,7 +66,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         super.preHitResultUpdate(atk);
         if (atk.hitResult != HitResult.Miss) {
             var parent: en.Mob = this.parent;
-            var threshold: Float = Const.scaleMobLifeToTier(5.0, Std.int((parent.brutalityTier + parent.survivalTier + parent.tacticTier) / 3.0));
+            var threshold: Float = Const.scaleMobLifeToTier((Const.value0("IceBreakThreshold") : Float), Std.int((parent.brutalityTier + parent.survivalTier + parent.tacticTier) / 3.0));
             if (this.parent.affects[23].length > 0 && !atk.hasTag(13) && atk.dmgType != DamageType.ExtraDamage && (threshold < atk.finalDmg || atk.dmgType == DamageType.Fire) && atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Bleed && atk.dmgType != DamageType.Frost && (!this.parent.hasReceivedAffix("StrongIce") || Math.random() < cast(Data.affix.byId.get("StrongIce").props.prct, Float))) {
                 this.parent.removeAllAffects(23);
                 var hero: en.Hero;
@@ -74,59 +74,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                 if (hero.inventory.hasItem("ASP_Shatter")) {
                     var inf: Data.Item = Data.item.byId.get("ASP_Shatter");
                     var propsPower: Dynamic = inf.props.power;
-                    var propsPower2: Float;
-                    var rand: libs.Rand = null;
-                    var flag: Bool = false;
-                    if (propsPower == null) {
-                        propsPower2 = 0.0;
-                    } else {
-                        var typeof: Type.ValueType;
-                        typeof = Type.typeof(propsPower);
-                        switch (typeof) {
-                            case TInt, TFloat:
-                                propsPower2 = cast(propsPower, Float);
-                            case TBool:
-                                propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(Array):
-                                var propsPower3: Array<Float> = propsPower;
-                                if (propsPower3.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        propsPower2 = propsPower3[0];
-                                    } else {
-                                        var propsPower4: Float = propsPower3[0];
-                                        var value: Float;
-                                        if (rand == null) {
-                                            value = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value2: Float = propsPower4 * value;
-                                        propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                    }
-                                } else {
-                                    if (flag) {
-                                        propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var propsPower5: Float = propsPower3[0];
-                                            var propsPower6: Float = propsPower3[1];
-                                            propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
-                                        } else {
-                                            var propsPower7: Float = propsPower3[0];
-                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
-                                        }
-                                    }
-                                }
-                            case TClass(String):
-                                propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                            default:
-                                propsPower2 = 0.0;
-                        }
-                    }
+                    var propsPower2: Float = Const.toFloat(propsPower);
                     var heroBrutalityTier: Int = hero.brutalityTier;
                     var heroSurvivalTier: Int = hero.survivalTier;
                     var heroTacticTier: Int = hero.tacticTier;

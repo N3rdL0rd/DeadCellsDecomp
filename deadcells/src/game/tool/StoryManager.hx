@@ -136,7 +136,7 @@ class StoryManager implements hxbit.Serializable {
         var last: Int = (cast this.loreRoomRunIds : haxe.Constraints.IMap<String, Int>).get(r);
         var lastRun: Float = last;
         var now: Int = (Main.ME != null ? Main.ME.user : null) != null && (Main.ME != null ? Main.ME.user : null).game != null ? Main.ME.user.game.data.curRunId : -1;
-        var delay: Int = 5;
+        var delay: Int = Const.value0("LoreRecentDelta");
         return lastRun >= (now : Float) - delay;
     }
 

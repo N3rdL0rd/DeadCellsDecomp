@@ -155,7 +155,7 @@ class TriggerTrap extends en.LevelTrap {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "triggerCD") {
-            var _tween: Tween = this.tw.createS(this.ang, this.endingAng, TType.TBurnIn, 0.5);
+            var _tween: Tween = this.tw.createS(this.ang, this.endingAng, TType.TBurnIn, Const.value0("TriggerTrapValues"));
             var tween: Tween = _tween;
             _tween.onUpdateT = function(t: Float) {
         if (this.triggered && t > 0.7) {
@@ -225,27 +225,7 @@ class TriggerTrap extends en.LevelTrap {
                     if (Std.is(e2, en.Hero)) {
                         var hero: en.Hero;
                         hero = this._level.game.hero;
-                        var values: Array<Float> = [15.0];
-                        var rng: libs.Rand = null;
-                        var value6: Float;
-                        if (values.length == 1) {
-                            if (Cdb.NO_RANDOM) {
-                                value6 = values[0];
-                            } else {
-                                var base: Float = values[0];
-                                var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                                value6 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                            }
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                value6 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                value6 = low + rng.rand() * (values[1] - low);
-                            }
-                        }
+                        var value6: Float = Const.rollRange([15.0]);
                         a = tool.atk.AttackUtils.createFromMob(this, value6, null);
                         a.addTag(19);
                         tool.atk.AttackUtils.hit(a, hero);
@@ -263,27 +243,7 @@ class TriggerTrap extends en.LevelTrap {
                     } else {
                         if (Std.is(e2, en.Mob)) {
                             var mob: en.Mob = (cast e2 : en.Mob);
-                            var values2: Array<Float> = [30.0];
-                        var rng: libs.Rand = null;
-                        var value7: Float;
-                        if (values2.length == 1) {
-                            if (Cdb.NO_RANDOM) {
-                                value7 = values2[0];
-                            } else {
-                                var base: Float = values2[0];
-                                var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                                value7 = ((Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                            }
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values2[0];
-                                var high: Float = values2[1];
-                                value7 = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values2[0];
-                                value7 = low + rng.rand() * (values2[1] - low);
-                            }
-                        }
+                        var value7: Float = Const.rollRange([30.0]);
                             a = tool.atk.AttackUtils.createFromHero(this, value7, Std.int((mob.brutalityTier + mob.survivalTier + mob.tacticTier) / 3.0));
                             tool.atk.AttackUtils.hit(a, mob);
                             if (a.isSuccess()) {
@@ -327,7 +287,7 @@ class TriggerTrap extends en.LevelTrap {
         if (!this.hit) {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
 
-            var _tween: Tween = this.tw.createS(this.globalAlpha, 0.0, TType.TBurn, 0.5);
+            var _tween: Tween = this.tw.createS(this.globalAlpha, 0.0, TType.TBurn, Const.value0("TriggerTrapValues"));
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;

@@ -3884,58 +3884,7 @@ class NewItemDesc extends h2d.Layers {
         var seed2: Float;
         var v: Float = 0.0;
         if (this.ii.hasTag("NoTierScaling")) {
-            var rand: libs.Rand = null;
-            var flag2: Bool = false;
-            if (_value == null) {
-                v = 0.0;
-            } else {
-                var typeof: Type.ValueType;
-                typeof = Type.typeof(_value);
-                switch (typeof) {
-                    case TInt, TFloat:
-                        v = cast(_value, Float);
-                    case TBool:
-                        v = (cast(_value, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                        var str: Array<Float> = _value;
-                        if (str.length == 1) {
-                            if (flag2 || Cdb.NO_RANDOM) {
-                                v = str[0];
-                            } else {
-                                var str8: Float = str[0];
-                                var value: Float;
-                                if (rand == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed;
-                                    value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value2: Float = str8 * value;
-                                v = (Type.typeof(str[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                            }
-                        } else {
-                            if (flag2) {
-                                v = (str[0] + str[1]) * 0.5;
-                            } else {
-                                if (rand == null) {
-                                    var str9: Float = str[0];
-                                    var str11: Float = str[1];
-                                    v = str9 + Math.random() * (str11 - str9);
-                                } else {
-                                    var str10: Float = str[0];
-                                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                    rand.seed = seed2;
-                                    v = str10 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (str[1] - str10);
-                                }
-                            }
-                        }
-                    case TClass(String):
-                        v = cast(Std.parseInt("0x" + (_value == null ? null : Std.string(_value)).substr(1, 999)), Int);
-                    default:
-                        v = 0.0;
-                }
-            }
+            v = Const.toFloat(_value);
         } else {
             v = Const.scaleHeroValueToTier(_value, _tier);
         }

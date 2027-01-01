@@ -187,71 +187,7 @@ class Orb extends en.Bullet {
                     var item2: tool.InventItem = this.item;
                     var item3: tool.InventItem = this.item;
                     propsDps = item3.getItemData().props.dps;
-                    if (propsDps == null) {
-                        propsDps2 = 0.0;
-                    } else {
-                        typeof = Type.typeof(propsDps);
-                        switch (typeof) {
-                            case TInt, TFloat:
-                                propsDps2 = cast(propsDps, Float);
-                            case TBool:
-                                propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var45):
-                                if (var45 != hl.types.ArrayBase) {
-                                    if (var45 != String) {
-                                        propsDps2 = 0.0;
-                                    } else {
-                                        if (propsDps == null) {
-                                            propsDps3 = null;
-                                        } else {
-                                            propsDps3 = Std.string(propsDps);
-                                        }
-                                        enumParam = propsDps3.substr(1, 999);
-                                        propsDps2 = cast(Std.parseInt("0x" + enumParam), Int);
-                                    }
-                                } else {
-                                    propsDps4 = propsDps;
-                                    if (propsDps4.length == 1) {
-                                        if (flag || Cdb.NO_RANDOM) {
-                                            propsDps2 = propsDps4[0];
-                                        } else {
-                                            propsDp = propsDps4[0];
-                                            if (rand == null) {
-                                                value = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                seed = (rand.seed * 16807.0) % 2147483647.0;
-                                                rand.seed = seed;
-                                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            value2 = propsDp * value;
-                                            if (Type.typeof(propsDps4[0]) == Type.ValueType.TInt) {
-                                                value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
-                                            } else {
-                                                value3 = value2;
-                                            }
-                                            propsDps2 = value3;
-                                        }
-                                    } else {
-                                        if (flag) {
-                                            propsDps2 = (propsDps4[0] + propsDps4[1]) * 0.5;
-                                        } else {
-                                            if (rand == null) {
-                                                propsDp2 = propsDps4[0];
-                                                var propsDp4: Float = propsDps4[1];
-                                                propsDps2 = propsDp2 + Math.random() * (propsDp4 - propsDp2);
-                                            } else {
-                                                propsDp3 = propsDps4[0];
-                                                seed2 = (rand.seed * 16807.0) % 2147483647.0;
-                                                rand.seed = seed2;
-                                                propsDps2 = propsDp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps4[1] - propsDp3);
-                                            }
-                                        }
-                                    }
-                                }
-                            default:
-                                propsDps2 = 0.0;
-                        }
-                    }
+                    propsDps2 = Const.toFloat(propsDps, flag);
                     item4 = this.item;
                     if (item4._itemData == null) {
                         dataItem2 = Data.item;

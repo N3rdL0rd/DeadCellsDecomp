@@ -437,54 +437,7 @@ class LeapingDuelyst extends en.Mob {
         }
         var radius: Float = inf.radius;
         var power: Dynamic = inf.power;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (power == null) {
-            power2 = 0.0;
-        } else {
-            switch (Type.typeof(power)) {
-                case TInt, TFloat:
-                    power2 = cast(power, Float);
-                case TBool:
-                    power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var power3: Array<Float> = power;
-                    var rng: libs.Rand = rangeRng;
-                    var det: Bool = rangeDeterministic;
-                    if (power3.length == 1) {
-                        if (det || Cdb.NO_RANDOM) {
-                            power2 = power3[0];
-                        } else {
-                            var first: Float = power3[0];
-                            var spread: Float;
-                            if (rng == null) {
-                                spread = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                                rng.seed = nextSeed;
-                                spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var rolled: Float = first * spread;
-                            power2 = (Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
-                        }
-                    } else if (det) {
-                        power2 = (power3[0] + power3[1]) * 0.5;
-                    } else if (rng == null) {
-                        var low: Float = power3[0];
-                        var high: Float = power3[1];
-                        power2 = low + Math.random() * (high - low);
-                    } else {
-                        var base: Float = power3[0];
-                        var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
-                        rng.seed = rolledSeed;
-                        power2 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power3[1] - base);
-                    }
-                case TClass(String):
-                    power2 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power2 = 0.0;
-            }
-        }
+        power2 = Const.toFloat(power);
         if (!(0.0 >= power2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {

@@ -49,59 +49,7 @@ class Shark extends en.Bullet {
                 var _atk: tool.atk.AttackData = this.atk;
                 var baseDmg: Dynamic;
                 baseDmg = _atk.baseDmg;
-                var rand: libs.Rand = null;
-                var flag2: Bool = false;
-                var baseDamage: Float;
-                if (baseDmg == null) {
-                    baseDamage = 0.0;
-                } else {
-                    var typeof: Type.ValueType;
-                    typeof = Type.typeof(baseDmg);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            baseDamage = cast(baseDmg, Float);
-                        case TBool:
-                            baseDamage = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                            var baseDmg3: Array<Float> = baseDmg;
-                            if (baseDmg3.length == 1) {
-                                if (flag2 || Cdb.NO_RANDOM) {
-                                    baseDamage = baseDmg3[0];
-                                } else {
-                                    var baseDmg4: Float = baseDmg3[0];
-                                    var value: Float;
-                                    if (rand == null) {
-                                        value = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed;
-                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value2: Float = baseDmg4 * value;
-                                    baseDamage = (Type.typeof(baseDmg3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                }
-                            } else {
-                                if (flag2) {
-                                    baseDamage = (baseDmg3[0] + baseDmg3[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var baseDmg5: Float = baseDmg3[0];
-                                        var baseDmg6: Float = baseDmg3[1];
-                                        baseDamage = baseDmg5 + Math.random() * (baseDmg6 - baseDmg5);
-                                    } else {
-                                        var baseDmg7: Float = baseDmg3[0];
-                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = seed2;
-                                        baseDamage = baseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (baseDmg3[1] - baseDmg7);
-                                    }
-                                }
-                            }
-                        case TClass(String):
-                            baseDamage = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
-                        default:
-                            baseDamage = 0.0;
-                    }
-                }
+                var baseDamage: Float = Const.toFloat(baseDmg);
                 _atk.overrideBaseDamage(baseDamage / 4.0);
             }
         }

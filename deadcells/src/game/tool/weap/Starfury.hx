@@ -90,78 +90,7 @@ class Starfury extends tool.Weapon {
             if (this.item.hasAffix("DoubleBullets")) {
                 n++;
                 var atkBaseDmg: Dynamic = atk.baseDmg;
-                var atkBaseDmg2: Float;
-                var rangeRng: libs.Rand = null;
-                var rangeDeterministic: Bool = false;
-                if (atkBaseDmg == null) {
-                    atkBaseDmg2 = 0.0;
-                } else {
-                    var typeof: Type.ValueType;
-                    typeof = Type.typeof(atkBaseDmg);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            atkBaseDmg2 = cast(atkBaseDmg, Float);
-                        case TBool:
-                            atkBaseDmg2 = (cast(atkBaseDmg, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var23):
-                            if (var23 != hl.types.ArrayBase) {
-                                if (var23 != String) {
-                                    atkBaseDmg2 = 0.0;
-                                } else {
-                                    var atkBaseDmg3: String;
-                                    if (atkBaseDmg == null) {
-                                        atkBaseDmg3 = null;
-                                    } else {
-                                        atkBaseDmg3 = Std.string(atkBaseDmg);
-                                    }
-                                    atkBaseDmg2 = cast(Std.parseInt("0x" + atkBaseDmg3.substr(1, 999)), Int);
-                                }
-                            } else {
-                                var atkBaseDmg4: Array<Float> = atkBaseDmg;
-                                if (atkBaseDmg4.length == 1) {
-                                    if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                        var atkBaseDmg5: Float = atkBaseDmg4[0];
-                                        var value: Float;
-                                        if (rangeRng == null) {
-                                            value = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed: Float;
-                                            seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                            rangeRng.seed = seed;
-                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var value2: Float = atkBaseDmg5 * value;
-                                        var value3: Float;
-                                        if (Type.typeof(atkBaseDmg4[0]) == Type.ValueType.TInt) {
-                                            value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
-                                        } else {
-                                            value3 = value2;
-                                        }
-                                        atkBaseDmg2 = value3;
-                                    } else {
-                                        atkBaseDmg2 = atkBaseDmg4[0];
-                                    }
-                                } else {
-                                    if (rangeDeterministic) {
-                                        atkBaseDmg2 = (atkBaseDmg4[0] + atkBaseDmg4[1]) * 0.5;
-                                    } else {
-                                        if (rangeRng == null) {
-                                            var atkBaseDmg6: Float = atkBaseDmg4[0];
-                                            var rangeUpper: Float = atkBaseDmg4[1];
-                                            atkBaseDmg2 = atkBaseDmg6 + Math.random() * (rangeUpper - atkBaseDmg6);
-                                        } else {
-                                            var atkBaseDmg7: Float = atkBaseDmg4[0];
-                                            var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                            rangeRng.seed = seed2;
-                                            atkBaseDmg2 = atkBaseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (atkBaseDmg4[1] - atkBaseDmg7);
-                                        }
-                                    }
-                                }
-                            }
-                        default:
-                            atkBaseDmg2 = 0.0;
-                    }
-                }
+                var atkBaseDmg2: Float = Const.toFloat(atkBaseDmg);
                 atk.overrideBaseDamage(atkBaseDmg2 * 0.6);
             }
             var i: Int = 0;

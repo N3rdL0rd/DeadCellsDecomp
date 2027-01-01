@@ -433,7 +433,7 @@ class Dodge extends tool.HeroMainSkill {
                     var propsDuration: Null<Float> = inf.props.duration;
                     var rand: libs.Rand = null;
                     var flag2: Bool = false;
-                    var toFloat: Float = Cdb.toFloat(propsDuration);
+                    var toFloat: Float = Const.toFloat(propsDuration);
                     var duration: Float = Const.scaleValueToTier(toFloat, this.hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     duration = Math.min(cast(inf.commonProps.scaledValueCap, Float), duration);
                     e2.setAffectS(133, duration, inf.props.count, null);

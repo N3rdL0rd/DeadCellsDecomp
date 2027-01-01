@@ -305,54 +305,7 @@ class Hammer extends en.Mob {
         }
         var radius: Float = inf3.radius;
         var power: Dynamic = inf3.power;
-        var rng: libs.Rand = null;
-        var det: Bool = false;
-        if (power == null) {
-            power3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(power);
-            switch (typeof) {
-                case TInt, TFloat:
-                    power3 = cast(power, Float);
-                case TBool:
-                    power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var range: Array<Float> = power;
-                    if (range.length == 1) {
-                        if (det || Cdb.NO_RANDOM) {
-                            power3 = range[0];
-                        } else {
-                            var first: Float = range[0];
-                            var spread: Float;
-                            if (rng == null) {
-                                spread = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                spread = 0.9 + rng.rand() * 0.20000000000000007;
-                            }
-                            var scaled: Float = first * spread;
-                            var rounded: Float = (Type.typeof(range[0]) == Type.ValueType.TInt ? Std.int((scaled > 0.0 ? scaled + 0.5 : (scaled < 0.0 ? scaled - 0.5 : 0.0))) : scaled);
-                            power3 = rounded;
-                        }
-                    } else {
-                        if (det) {
-                            power3 = (range[0] + range[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = range[0];
-                                var high: Float = range[1];
-                                power3 = low + Math.random() * (high - low);
-                            } else {
-                                var low2: Float = range[0];
-                                power3 = low2 + rng.rand() * (range[1] - low2);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
-                default:
-                    power3 = 0.0;
-            }
-        }
+        power3 = Const.toFloat(power);
         if (!(0.0 >= power3) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {

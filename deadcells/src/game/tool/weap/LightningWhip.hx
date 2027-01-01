@@ -154,59 +154,7 @@ class LightningWhip extends tool.Weapon {
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var power: Dynamic;
                 power = super.get_curSkillInf().power;
-                var rand: libs.Rand = null;
-                var flag2: Bool = false;
-                var power2: Float;
-                if (power == null) {
-                    power2 = 0.0;
-                } else {
-                    switch (Type.typeof(power)) {
-                        case TInt, TFloat:
-                            power2 = cast(power, Float);
-                        case TBool:
-                            power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var71):
-                            if (var71 != hl.types.ArrayBase) {
-                                if (var71 != String) {
-                                    power2 = 0.0;
-                                } else {
-                                    power2 = cast(Std.parseInt("0x" + ((power == null ? null : Std.string(power))).substr(1, 999)), Int);
-                                }
-                            } else {
-                                var power3: Array<Float> = power;
-                                if (power3.length == 1) {
-                                    if (flag2 || Cdb.NO_RANDOM) {
-                                        power2 = power3[0];
-                                    } else {
-                                        var base: Float = power3[0];
-                                        var value6: Float;
-                                        if (rand == null) {
-                                            value6 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            value6 = 0.9 + rand.rand() * 0.20000000000000007;
-                                        }
-                                        var value7: Float = base * value6;
-                                        power2 = ((Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7));
-                                    }
-                                } else {
-                                    if (flag2) {
-                                        power2 = (power3[0] + power3[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            var power5: Float = power3[0];
-                                            var power6: Float = power3[1];
-                                            power2 = power5 + Math.random() * (power6 - power5);
-                                        } else {
-                                            var power7: Float = power3[0];
-                                            power2 = power7 + rand.rand() * (power3[1] - power7);
-                                        }
-                                    }
-                                }
-                            }
-                        default:
-                            power2 = 0.0;
-                    }
-                }
+                var power2: Float = Const.toFloat(power);
                 a.overrideBaseDamage(power2 * cast(this.itemInf.props.prct, Float));
                 a.dmgType = DamageType.Electricity;
                 a.addTag(7);
@@ -244,78 +192,7 @@ class LightningWhip extends tool.Weapon {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var power: Dynamic;
                     power = super.get_curSkillInf().power;
-                    var power3: Float;
-                    var rangeRng: libs.Rand = null;
-                    var rangeDeterministic: Bool = false;
-                    if (power == null) {
-                        power3 = 0.0;
-                    } else {
-                        var typeof: Type.ValueType;
-                        typeof = Type.typeof(power);
-                        switch (typeof) {
-                            case TInt, TFloat:
-                                power3 = cast(power, Float);
-                            case TBool:
-                                power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var42):
-                                if (var42 != hl.types.ArrayBase) {
-                                    if (var42 != String) {
-                                        power3 = 0.0;
-                                    } else {
-                                        var power4: String;
-                                        if (power == null) {
-                                            power4 = null;
-                                        } else {
-                                            power4 = Std.string(power);
-                                        }
-                                        power3 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
-                                    }
-                                } else {
-                                    var power5: Array<Float> = power;
-                                    if (power5.length == 1) {
-                                        if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                            var power6: Float = power5[0];
-                                            var value: Float;
-                                            if (rangeRng == null) {
-                                                value = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var seed: Float;
-                                                seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                                rangeRng.seed = seed;
-                                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var value2: Float = power6 * value;
-                                            var value3: Float;
-                                            if (Type.typeof(power5[0]) == Type.ValueType.TInt) {
-                                                value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
-                                            } else {
-                                                value3 = value2;
-                                            }
-                                            power3 = value3;
-                                        } else {
-                                            power3 = power5[0];
-                                        }
-                                    } else {
-                                        if (rangeDeterministic) {
-                                            power3 = (power5[0] + power5[1]) * 0.5;
-                                        } else {
-                                            if (rangeRng == null) {
-                                                var power7: Float = power5[0];
-                                                var rangeUpper: Float = power5[1];
-                                                power3 = power7 + Math.random() * (rangeUpper - power7);
-                                            } else {
-                                                var power8: Float = power5[0];
-                                                var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                                rangeRng.seed = seed2;
-                                                power3 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
-                                            }
-                                        }
-                                    }
-                                }
-                            default:
-                                power3 = 0.0;
-                        }
-                    }
+                    var power3: Float = Const.toFloat(power);
                     a.overrideBaseDamage(power3 * cast(this.itemInf.props.prct, Float));
                     tool.atk.AttackUtils.hit(a, entity);
                     break;

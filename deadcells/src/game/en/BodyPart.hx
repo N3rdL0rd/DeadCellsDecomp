@@ -498,47 +498,7 @@ class BodyPart extends Entity {
                 }
                 if (flag2) {
                     var propsPower: Dynamic = inf.props.power;
-                    var dmg: Float;
-                    var rng: libs.Rand = null;
-        var avg: Bool = false;
-        if (propsPower == null) {
-            dmg = 0.0;
-        } else {
-            switch (Type.typeof(propsPower)) {
-                case TInt, TFloat:
-                    dmg = cast(propsPower, Float);
-                case TBool:
-                    dmg = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var values: Array<Float> = propsPower;
-                    if (values.length == 1) {
-                        if (avg || Cdb.NO_RANDOM) {
-                            dmg = values[0];
-                        } else {
-                            var base: Float = values[0];
-                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            dmg = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
-                        }
-                    } else {
-                        if (avg) {
-                            dmg = (values[0] + values[1]) * 0.5;
-                        } else {
-                            if (rng == null) {
-                                var low: Float = values[0];
-                                var high: Float = values[1];
-                                dmg = low + Math.random() * (high - low);
-                            } else {
-                                var low: Float = values[0];
-                                dmg = low + rng.rand() * (values[1] - low);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    dmg = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    dmg = 0.0;
-            }
-        }
+        var dmg: Float = Const.toFloat(propsPower);
                     var n48: Int = this.brutalityTier + this.survivalTier;
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHero(this, dmg, Std.int((n48 + this.tacticTier) / 3.0));

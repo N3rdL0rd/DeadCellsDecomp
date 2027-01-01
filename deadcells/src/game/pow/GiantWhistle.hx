@@ -200,52 +200,7 @@ class GiantWhistle extends Power {
         dh.score(function(element7) return element7.aTarget == this.owner ? 5.0 : 0.0);
         dh.score(function(element8) {
             var life: Dynamic = element8.infos.life;
-            var rand: libs.Rand = null;
-            var flag3: Bool = false;
-            var life3: Float;
-            if (life == null) {
-                life3 = 0.0;
-            } else {
-                switch (Type.typeof(life)) {
-                    case TInt, TFloat:
-                        life3 = cast(life, Float);
-                    case TBool:
-                        life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var37):
-                        if (var37 != hl.types.ArrayBase) {
-                            if (var37 != String) {
-                                life3 = 0.0;
-                            } else {
-                                life3 = cast(Std.parseInt("0x" + ((life == null ? null : Std.string(life))).substr(1, 999)), Int);
-                            }
-                        } else {
-                            var life4: Array<Float> = life;
-                            if (life4.length == 1) {
-                                if (flag3 || Cdb.NO_RANDOM) {
-                                    life3 = life4[0];
-                                } else {
-                                    var rand: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
-                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((rand > 0.0 ? rand + 0.5 : (rand < 0.0 ? rand - 0.5 : 0.0))) : rand));
-                                }
-                            } else {
-                                if (flag3) {
-                                    life3 = (life4[0] + life4[1]) * 0.5;
-                                } else {
-                                    if (rand == null) {
-                                        var life5: Float = life4[0];
-                                        var life6: Float = life4[1];
-                                        life3 = life5 + Math.random() * (life6 - life5);
-                                    } else {
-                                        var life7: Float = life4[0];
-                                        life3 = life7 + rand.rand() * (life4[1] - life7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        life3 = 0.0;
-                }
-            }
+            var life3: Float = Const.toFloat(life);
             return life3 / 50.0;
         });
         dh.score(function(element9) {
@@ -282,58 +237,7 @@ class GiantWhistle extends Power {
             itemData = (item4.getItemData());
         }
         var propsPower: Dynamic = itemData.props.power;
-        var propsPower3: Float;
-        var trR0_var2: libs.Rand = null;
-        var trR0_var3: Bool = false;
-        if (propsPower == null) {
-            propsPower3 = 0.0;
-        } else {
-            var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
-            switch (trR0_typeof2) {
-                case TInt, TFloat:
-                    propsPower3 = cast(propsPower, Float);
-                case TBool:
-                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(Array):
-                    var trR0_var15: Array<Float> = propsPower;
-                    if (trR0_var15.length == 1) {
-                        if (trR0_var3 || Cdb.NO_RANDOM) {
-                            propsPower3 = trR0_var15[0];
-                        } else {
-                            var trR0_var41: Float = trR0_var15[0];
-                            var trR0_var19: Float;
-                            if (trR0_var2 == null) {
-                                trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var51;
-                                trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                            }
-                            var trR0_var63: Float = trR0_var41 * trR0_var19;
-                            propsPower3 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
-                        }
-                    } else {
-                        if (trR0_var3) {
-                            propsPower3 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
-                        } else {
-                            if (trR0_var2 == null) {
-                                var trR0_var94: Float = trR0_var15[0];
-                                var trR0_var100: Float = trR0_var15[1];
-                                propsPower3 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
-                            } else {
-                                var trR0_var110: Float = trR0_var15[0];
-                                var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
-                                trR0_var2.seed = trR0_var118;
-                                propsPower3 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
-                            }
-                        }
-                    }
-                case TClass(String):
-                    propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                default:
-                    propsPower3 = 0.0;
-            }
-        }
+        var propsPower3: Float = Const.toFloat(propsPower);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, propsPower3);
         a.addTag(14);
         a.addTag(7);
@@ -500,58 +404,7 @@ class GiantWhistle extends Power {
                             itemData8 = (item12.getItemData());
                         }
                         var propsPower2: Dynamic = itemData8.props.power;
-                        var propsPower4: Float;
-                        var trR1_var2: libs.Rand = null;
-                        var trR1_var3: Bool = false;
-                        if (propsPower2 == null) {
-                            propsPower4 = 0.0;
-                        } else {
-                            var trR1_typeof2: Type.ValueType = Type.typeof(propsPower2);
-                            switch (trR1_typeof2) {
-                                case TInt, TFloat:
-                                    propsPower4 = cast(propsPower2, Float);
-                                case TBool:
-                                    propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                                case TClass(Array):
-                                    var trR1_var15: Array<Float> = propsPower2;
-                                    if (trR1_var15.length == 1) {
-                                        if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            propsPower4 = trR1_var15[0];
-                                        } else {
-                                            var trR1_var41: Float = trR1_var15[0];
-                                            var trR1_var19: Float;
-                                            if (trR1_var2 == null) {
-                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var51;
-                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            propsPower4 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
-                                        }
-                                    } else {
-                                        if (trR1_var3) {
-                                            propsPower4 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
-                                        } else {
-                                            if (trR1_var2 == null) {
-                                                var trR1_var94: Float = trR1_var15[0];
-                                                var trR1_var100: Float = trR1_var15[1];
-                                                propsPower4 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
-                                            } else {
-                                                var trR1_var110: Float = trR1_var15[0];
-                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
-                                                trR1_var2.seed = trR1_var118;
-                                                propsPower4 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
-                                            }
-                                        }
-                                    }
-                                case TClass(String):
-                                    propsPower4 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
-                                default:
-                                    propsPower4 = 0.0;
-                            }
-                        }
+                        var propsPower4: Float = Const.toFloat(propsPower2);
                         a = tool.atk.AttackUtils.createFromHeroItem(owner4, item11, propsPower4);
                         tool.atk.AttackUtils.hit(a, entity);
                     }

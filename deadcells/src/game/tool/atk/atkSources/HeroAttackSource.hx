@@ -65,68 +65,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         }
         if (atk.hasAffix("GoldDamageBuff")) {
             var obj: Dynamic = cast(Data.affix.byId.get("GoldDamageBuff").props.prct, Float) * this.parent._level.game.data.money / 100.0;
-            var obj2: Float;
-            var rangeRng: libs.Rand = null;
-            var rangeDeterministic: Bool = false;
-            if (obj == null) {
-                obj2 = 0.0;
-            } else {
-                var typeof: Type.ValueType;
-                typeof = Type.typeof(obj);
-                switch (typeof) {
-                    case TInt, TFloat:
-                        obj2 = cast(obj, Float);
-                    case TBool:
-                        obj2 = (cast(obj, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var34):
-                        if (var34 != hl.types.ArrayBase) {
-                            if (var34 != String) {
-                                obj2 = 0.0;
-                            } else {
-                                var obj3: String = (obj == null ? null : Std.string(obj));
-                                obj2 = cast(Std.parseInt("0x" + obj3.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var obj4: Array<Float> = obj;
-                            if (obj4.length == 1) {
-                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                    var obj5: Float = obj4[0];
-                                    var value: Float;
-                                    if (rangeRng == null) {
-                                        value = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var seed: Float;
-                                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = seed;
-                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var value2: Float = obj5 * value;
-                                    var value3: Float = (Type.typeof(obj4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                    obj2 = value3;
-                                } else {
-                                    obj2 = obj4[0];
-                                }
-                            } else {
-                                if (rangeDeterministic) {
-                                    obj2 = (obj4[0] + obj4[1]) * 0.5;
-                                } else {
-                                    if (rangeRng == null) {
-                                        var obj6: Float = obj4[0];
-                                        var rangeUpper: Float = obj4[1];
-                                        obj2 = obj6 + Math.random() * (rangeUpper - obj6);
-                                    } else {
-                                        var obj7: Float = obj4[0];
-                                        var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = seed2;
-                                        obj2 = obj7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (obj4[1] - obj7);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        obj2 = 0.0;
-                }
-            }
+            var obj2: Float = Const.toFloat(obj);
             dmgBonusMul += obj2;
         }
         if (this.parent.affects[135].length > 0) {
@@ -291,58 +230,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             if (this.parent.inventory.hasItem("P_DmgParry")) {
                 inf = Data.item.byId.get("P_DmgParry");
                 var propsPower: Dynamic = inf.props.power;
-                var propsPower2: Float;
-                var rangeRng: libs.Rand = null;
-                var rangeDeterministic: Bool = false;
-                if (propsPower == null) {
-                    propsPower2 = 0.0;
-                } else {
-                    var typeof2: Type.ValueType = Type.typeof(propsPower);
-                    switch (typeof2) {
-                        case TInt, TFloat:
-                            propsPower2 = cast(propsPower, Float);
-                        case TBool:
-                            propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                                var propsPower3: Array<Float> = propsPower;
-                                if (propsPower3.length == 1) {
-                                    if (rangeDeterministic || Cdb.NO_RANDOM) {
-                                        propsPower2 = propsPower3[0];
-                                    } else {
-                                        var propsPower4: Float = propsPower3[0];
-                                        var value: Float;
-                                        var value2: Float;
-                                        if (rangeRng == null) {
-                                            value = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            value = 0.9 + rangeRng.rand() * 0.20000000000000007;
-                                        }
-                                        value2 = propsPower4 * value;
-                                        var propsPower: Float = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                        propsPower2 = propsPower;
-                                    }
-                                } else {
-                                    if (rangeDeterministic) {
-                                        propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
-                                    } else {
-                                        if (rangeRng == null) {
-                                            var propsPower5: Float = propsPower3[0];
-                                            var rangeUpper: Float = propsPower3[1];
-                                            propsPower2 = propsPower5 + Math.random() * (rangeUpper - propsPower5);
-                                        } else {
-                                            var propsPower6: Float = propsPower3[0];
-                                            propsPower2 = propsPower6 + rangeRng.rand() * (propsPower3[1] - propsPower6);
-                                        }
-                                    }
-                                }
-                        case TClass(String):
-                                    propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
-                        case TClass(_):
-                                    propsPower2 = 0.0;
-                        default:
-                            propsPower2 = 0.0;
-                    }
-                }
+                var propsPower2: Float = Const.toFloat(propsPower);
                 var dmg: Float = Const.scaleHeroValueToTier(propsPower2, this.parent.getRelevantPerkTier(inf.id.toString()));
                 this.parent.setAffectS(108, cast(inf.props.duration, Float), dmg, null);
                 var cd2: tool.Cooldown = this.parent.cd;
@@ -356,57 +244,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             });
             if (flag) {
                 var propsPrct: Null<Float> = inf.props.prct;
-                var propsPrct2: Float;
-                var rangeRng2: libs.Rand = null;
-                var rangeDeterministic2: Bool = false;
-                if (propsPrct == null) {
-                    propsPrct2 = 0.0;
-                } else {
-                    var typeof3: Type.ValueType = Type.typeof(propsPrct);
-                    switch (typeof3) {
-                        case TInt, TFloat:
-                            propsPrct2 = cast(propsPrct, Float);
-                        case TBool:
-                            propsPrct2 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                        case TClass(Array):
-                                var propsPrct3: Array<Float> = cast cast propsPrct;
-                                if (propsPrct3.length == 1) {
-                                    if (rangeDeterministic2 || Cdb.NO_RANDOM) {
-                                        propsPrct2 = propsPrct3[0];
-                                    } else {
-                                        var propsPrct4: Float = propsPrct3[0];
-                                        var value5: Float;
-                                        if (rangeRng2 == null) {
-                                            value5 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            value5 = 0.9 + rangeRng2.rand() * 0.20000000000000007;
-                                        }
-                                        var value6: Float = propsPrct4 * value5;
-                                        var propsPrct: Float = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                        propsPrct2 = propsPrct;
-                                    }
-                                } else {
-                                    if (rangeDeterministic2) {
-                                        propsPrct2 = (propsPrct3[0] + propsPrct3[1]) * 0.5;
-                                    } else {
-                                        if (rangeRng2 == null) {
-                                            var propsPrct5: Float = propsPrct3[0];
-                                            var rangeUpper2: Float = propsPrct3[1];
-                                            propsPrct2 = propsPrct5 + Math.random() * (rangeUpper2 - propsPrct5);
-                                        } else {
-                                            var propsPrct6: Float = propsPrct3[0];
-                                            propsPrct2 = propsPrct6 + rangeRng2.rand() * (propsPrct3[1] - propsPrct6);
-                                        }
-                                    }
-                                }
-                        case TClass(String):
-                                    propsPrct2 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
-                        case TClass(_):
-                                    propsPrct2 = 0.0;
-                        default:
-                            propsPrct2 = 0.0;
-                    }
-                }
+                var propsPrct2: Float = Const.toFloat(propsPrct);
                 var scaleValueToTier: Float = Const.scaleValueToTier(propsPrct2, this.parent.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                 var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
                 var pct: Float = (scaleValueToTier < commonPropsScaledValueCap ? scaleValueToTier : commonPropsScaledValueCap);
@@ -689,70 +527,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             if (!atk.hasTag(13) && this.parent.inventory.countItemKind("P_DmgFirstHit") > 0 && !atk.hasTag(12) && targetIsMob && !target.cd.has("firstHitDealtAlready")) {
                 inf = Data.item.byId.get("P_DmgFirstHit");
                 propsPower = inf.props.power;
-                if (propsPower == null) {
-                    propsPower2 = 0.0;
-                } else {
-                    typeof = Type.typeof(propsPower);
-                    switch (typeof) {
-                        case TInt, TFloat:
-                            propsPower2 = cast(propsPower, Float);
-                        case TBool:
-                            propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var48):
-                            if (var48 != hl.types.ArrayBase) {
-                                if (var48 != String) {
-                                    propsPower2 = 0.0;
-                                } else {
-                                    if (propsPower == null) {
-                                        propsPower3 = null;
-                                    } else {
-                                        propsPower3 = Std.string(propsPower);
-                                    }
-                                    propsPower2 = cast(Std.parseInt("0x" + propsPower3.substr(1, 999)), Int);
-                                }
-                            } else {
-                                propsPower4 = propsPower;
-                                if (propsPower4.length == 1) {
-                                    if (flag || Cdb.NO_RANDOM) {
-                                        propsPower2 = propsPower4[0];
-                                    } else {
-                                        propsPower5 = propsPower4[0];
-                                        if (rand == null) {
-                                            value2 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            seed = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed;
-                                            value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        value3 = propsPower5 * value2;
-                                        if (Type.typeof(propsPower4[0]) == Type.ValueType.TInt) {
-                                            value4 = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
-                                        } else {
-                                            value4 = value3;
-                                        }
-                                        propsPower2 = value4;
-                                    }
-                                } else {
-                                    if (flag) {
-                                        propsPower2 = (propsPower4[0] + propsPower4[1]) * 0.5;
-                                    } else {
-                                        if (rand == null) {
-                                            propsPower6 = propsPower4[0];
-                                            var propsPower8: Float = propsPower4[1];
-                                            propsPower2 = propsPower6 + Math.random() * (propsPower8 - propsPower6);
-                                        } else {
-                                            propsPower7 = propsPower4[0];
-                                            seed2 = (rand.seed * 16807.0) % 2147483647.0;
-                                            rand.seed = seed2;
-                                            propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower7);
-                                        }
-                                    }
-                                }
-                            }
-                        default:
-                            propsPower2 = 0.0;
-                    }
-                }
+                propsPower2 = Const.toFloat(propsPower, flag);
                 damages = Const.scaleHeroValueToTier(propsPower2, this.parent.getRelevantPerkTier(inf.id.toString()));
                 a = tool.atk.AttackUtils.createFromHero(null, damages, 1);
                 a.dmgType = DamageType.ExtraDamage;

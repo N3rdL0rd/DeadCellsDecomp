@@ -310,56 +310,7 @@ class Exit extends en.Interactive {
         if (by.inventory.hasItem("ASP_Damned")) {
             var inf = Data.item.byId.get("ASP_Damned");
             var propsCount: Null<Int> = inf.props.count;
-            var rand: libs.Rand = null;
-            var flag: Bool = false;
-            var count: Float;
-            if (propsCount == null) {
-                count = 0.0;
-            } else {
-                var typeof: Type.ValueType;
-                typeof = Type.typeof(propsCount);
-                switch (typeof) {
-                    case TInt, TFloat:
-                    count = cast(propsCount, Float);
-                    case TBool:
-                    count = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                    var propsCount2: Array<Float> = cast cast propsCount;
-                    if (propsCount2.length == 1) {
-                        if (flag || Cdb.NO_RANDOM) {
-                            count = propsCount2[0];
-                        } else {
-                            var propsCount3: Float = propsCount2[0];
-                            var value: Float;
-                            if (rand == null) {
-                                value = 0.9 + Math.random() * 0.20000000000000007;
-                            } else {
-                                value = 0.9 + rand.rand() * 0.20000000000000007;
-                            }
-                            var value2: Float = propsCount3 * value;
-                            var count2: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                            count = count2;
-                        }
-                    } else {
-                        if (flag) {
-                            count = (propsCount2[0] + propsCount2[1]) * 0.5;
-                        } else {
-                            if (rand == null) {
-                                var propsCount4: Float = propsCount2[0];
-                                var propsCount5: Float = propsCount2[1];
-                                count = propsCount4 + Math.random() * (propsCount5 - propsCount4);
-                            } else {
-                                var propsCount6: Float = propsCount2[0];
-                                count = propsCount6 + rand.rand() * (propsCount2[1] - propsCount6);
-                            }
-                        }
-                    }
-                    case TClass(String):
-                    count = cast(Std.parseInt("0x" + (propsCount == null ? null : Std.string(propsCount)).substr(1, 999)), Int);
-                    default:
-                    count = 0.0;
-                }
-            }
+            var count: Float = Const.toFloat(propsCount);
             this._level.game.cursedChestsSpawnMul = Std.int(count);
         }
         var dlcId: String = Data.level.byId.get(this.destLevel).dlcId.toString();

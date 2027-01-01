@@ -67,67 +67,7 @@ class AdeleScytheGhost extends en.Mob {
         this.initSprState();
         var sprDataMob2: en.Mob = sprData.mob;
         var life: Dynamic = sprDataMob2.infos.life;
-        var life3: Float;
-        var rangeRng: libs.Rand = null;
-        var rangeDeterministic: Bool = false;
-        if (life == null) {
-            life3 = 0.0;
-        } else {
-            var typeof: Type.ValueType = Type.typeof(life);
-            switch (typeof) {
-                case TInt, TFloat:
-                    life3 = cast(life, Float);
-                case TBool:
-                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
-                case TClass(var32):
-                    if (var32 != hl.types.ArrayBase) {
-                        if (var32 != String) {
-                            life3 = 0.0;
-                        } else {
-                            var life4: String = (life == null ? null : Std.string(life));
-                            life3 = cast(Std.parseInt("0x" + life4.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var life5: Array<Float> = life;
-                        if (life5.length == 1) {
-                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var life6: Float = life5[0];
-                                var value: Float;
-                                if (rangeRng == null) {
-                                    value = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var seed: Float;
-                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed;
-                                    value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var value2: Float = life6 * value;
-                                var life: Float = (Type.typeof(life5[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                life3 = life;
-                            } else {
-                                life3 = life5[0];
-                            }
-                        } else {
-                            if (rangeDeterministic) {
-                                life3 = (life5[0] + life5[1]) * 0.5;
-                            } else {
-                                if (rangeRng == null) {
-                                    var life7: Float = life5[0];
-                                    var rangeUpper: Float = life5[1];
-                                    life3 = life7 + Math.random() * (rangeUpper - life7);
-                                } else {
-                                    var life8: Float = life5[0];
-                                    var seed2: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = seed2;
-                                    life3 = life8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (life5[1] - life8);
-                                }
-                            }
-                        }
-                    }
-                default:
-                    life3 = 0.0;
-            }
-        }
+        var life3: Float = Const.toFloat(life);
         var minHpMul: Float = this.minHpMul;
         var maxHpMul: Float = this.maxHpMul;
         var hpMul: Float;
@@ -609,47 +549,7 @@ class AdeleScytheGhost extends en.Mob {
                 ratio = minMul + (1.0 - minMul : Float) * (1.0 - (dist - cast(fullDamageDist, Int)) / (this.explosionInf.radius - cast(fullDamageDist, Int)));
             }
             var explosionInfPower: Dynamic = this.explosionInf.power;
-            var rangeRng: libs.Rand = null;
-            var rangeDeterministic: Bool = false;
-            if (explosionInfPower == null) {
-                explosionInfPower2 = 0.0;
-            } else {
-                switch (Type.typeof(explosionInfPower)) {
-                    case TInt, TFloat:
-                        explosionInfPower2 = cast(explosionInfPower, Float);
-                    case TBool:
-                        explosionInfPower2 = (cast(explosionInfPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(Array):
-                            var explosionInfPower3: Array<Float> = explosionInfPower;
-                            if (explosionInfPower3.length == 1) {
-                                if (rangeDeterministic || Cdb.NO_RANDOM) {
-                                    explosionInfPower2 = explosionInfPower3[0];
-                                } else {
-                                    var explosionInfPower4: Float = explosionInfPower3[0];
-                                    var value8: Float = (rangeRng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rangeRng.rand() * 0.20000000000000007);
-                                    var value9: Float = explosionInfPower4 * value8;
-                                    explosionInfPower2 = (Type.typeof(explosionInfPower3[0]) == Type.ValueType.TInt ? Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) : value9);
-                                }
-                            } else {
-                                if (rangeDeterministic) {
-                                    explosionInfPower2 = (explosionInfPower3[0] + explosionInfPower3[1]) * 0.5;
-                                } else {
-                                    if (rangeRng == null) {
-                                        var explosionInfPower5: Float = explosionInfPower3[0];
-                                        var rangeUpper: Float = explosionInfPower3[1];
-                                        explosionInfPower2 = explosionInfPower5 + Math.random() * (rangeUpper - explosionInfPower5);
-                                    } else {
-                                        var explosionInfPower6: Float = explosionInfPower3[0];
-                                        explosionInfPower2 = explosionInfPower6 + rangeRng.rand() * (explosionInfPower3[1] - explosionInfPower6);
-                                    }
-                                }
-                            }
-                    case TClass(String):
-                        explosionInfPower2 = cast(Std.parseInt("0x" + (explosionInfPower : String).substr(1, 999)), Int);
-                    default:
-                        explosionInfPower2 = 0.0;
-                }
-            }
+            explosionInfPower2 = Const.toFloat(explosionInfPower);
             var dmg: Float = explosionInfPower2 * this.dmgMul * ratio;
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem((cast this.parent : en.Hero), this.item, dmg);
             atk.addTag(14);
