@@ -346,6 +346,12 @@ class Viewport extends Process implements hxbit.Serializable {
         this.cd.unset("slow");
     }
 
+    /** Whether the rectangle at (`left`, `top`) reaches within `margin` pixels of the screen. **/
+    extern public inline function isRectOnScreen(left: Float, top: Float, width: Float, height: Float, ?margin: Int = 100): Bool {
+        return !(this.x + (this.wid >> 1) + margin < left) && !(left + width < this.x - (this.wid >> 1) - margin)
+            && !(this.y + (this.hei >> 1) + margin < top) && !(top + height < this.y - (this.hei >> 1) - margin);
+    }
+
     extern public inline function slowDown(seconds: Float, ?speed: Float = -1): Void {
         this.customSlowSpeed = speed;
         this.cd.setS("slow", seconds);

@@ -289,7 +289,7 @@ class CastleAlchemy extends Castle {
             var roomY: Float = (gr.room.y : Int) * 24;
             var wid: Int;
             wid = levelViewport.wid;
-            gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
+            gr.mask.set_visible(levelViewport.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24));
             if (gr.mask.visible) {
                 var grRoom: Room = gr.room;
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;

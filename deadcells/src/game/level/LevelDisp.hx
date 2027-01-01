@@ -1243,7 +1243,7 @@ class LevelDisp extends Process {
                     xMin = bounds.xMin;
                     var yMin: Float;
                     yMin = bounds.yMin;
-                    flag = !(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < xMin) && !(xMin + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < yMin) && !(yMin + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - (cast 100));
+                    flag = levelViewport.isRectOnScreen(xMin, yMin, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
                 }
                 decoSprite.set_visible(flag);
             }

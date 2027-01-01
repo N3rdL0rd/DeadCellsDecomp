@@ -341,7 +341,7 @@ class ParallaxLayer {
             var value: Float = e.x + e.cullX;
             var eCullY: Float = e.cullY;
             var value2: Float = e.y + e.cullY;
-            e.visible = !(parentView.x + (parentView.wid >> 1) + (cast 100) < value) && !(value + e.cullW < parentView.x - (parentView.wid >> 1) - (cast 100)) && !(parentView.y + (parentView.hei >> 1) + (cast 100) < value2) && !(value2 + e.cullH < parentView.y - (parentView.hei >> 1) - (cast 100));
+            e.visible = parentView.isRectOnScreen(value, value2, e.cullW, e.cullH);
             var eNext: h2d.SpriteBatch.BatchElement = e.next;
             e = Std.downcast(eNext, ParallaxElement);
         }

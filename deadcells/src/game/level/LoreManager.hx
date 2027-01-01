@@ -1442,7 +1442,7 @@ class LoreManager implements hxbit.Serializable {
         var viewport: Viewport = this.get_viewport();
         var rX: Float = this.r.x * 24;
         var rY: Float = this.r.y * 24;
-        this.set_visible(!(viewport.x + (viewport.wid >> 1) + (cast 100) < rX) && !(rX + this.r.wid * 24 < viewport.x - (viewport.wid >> 1) - (cast 100)) && !(viewport.y + (viewport.hei >> 1) + (cast 100) < rY) && !(rY + this.r.hei * 24 < viewport.y - (viewport.hei >> 1) - (cast 100)));
+        this.set_visible(viewport.isRectOnScreen(rX, rY, this.r.wid * 24, this.r.hei * 24));
         return this.visible;
     }
 

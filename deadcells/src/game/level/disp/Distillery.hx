@@ -426,7 +426,6 @@ class Distillery extends BiomeDisp {
     }
 
     public function addFloorWallJunks(): Void {
-        var framesLength: Int;
         var tile: h2d.Tile;
         var value: Float;
         var tileWidth: Int;
@@ -1057,7 +1056,7 @@ class Distillery extends BiomeDisp {
         for (gr in this.godRays) {
             var roomX: Float = (gr.room.x : Int) * 24;
             var roomY: Float = (gr.room.y : Int) * 24;
-            gr.mask.set_visible(!(vp.x + (vp.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < vp.y - (vp.hei >> 1) - (cast 100)));
+            gr.mask.set_visible(vp.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24));
             if (gr.mask.visible) {
                 var grRoom: Room = gr.room;
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;

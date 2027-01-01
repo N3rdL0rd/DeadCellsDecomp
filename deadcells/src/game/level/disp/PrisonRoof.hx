@@ -1273,7 +1273,7 @@ class PrisonRoof extends BiomeDisp {
             batchElement = be.next;
             var value: Float = be.x + be.t.dx;
             var value2: Float = be.y + be.t.dy;
-            be.visible = !(vp.x + (vp.wid >> 1) + (cast 100) < value) && !(value + be.t.width < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < value2) && !(value2 + be.t.height < vp.y - (vp.hei >> 1) - (cast 100));
+            be.visible = vp.isRectOnScreen(value, value2, be.t.width, be.t.height);
         }
     }
 }

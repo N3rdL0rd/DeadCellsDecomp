@@ -2234,7 +2234,7 @@ class Shipwreck extends DynamicBiomeDisp {
         for (gr in this.godRays) {
             var maskX: Float = gr.mask.x;
             var maskY: Float = gr.mask.y;
-            gr.mask.set_visible(!(vp.x + (vp.wid >> 1) + (cast 100) < maskX) && !(maskX + gr.mask.width < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < maskY) && !(maskY + gr.mask.height < vp.y - (vp.hei >> 1) - (cast 100)));
+            gr.mask.set_visible(vp.isRectOnScreen(maskX, maskY, gr.mask.width, gr.mask.height));
             gr.sb.set_visible(gr.mask.visible);
             if (gr.mask.visible && gr.room != null) {
                 var ymin: Int = (gr.room.y < this.horizonCY ? this.horizonCY : gr.room.y);
@@ -2266,7 +2266,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 xMin = bounds.xMin;
                 var yMin: Float;
                 yMin = bounds.yMin;
-                flag = !(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < xMin) && !(xMin + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < yMin) && !(yMin + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - (cast 100));
+                flag = levelViewport.isRectOnScreen(xMin, yMin, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
             blorgSprite.set_visible(flag);
         }
@@ -2284,7 +2284,7 @@ class Shipwreck extends DynamicBiomeDisp {
             } else {
                 var xMin2: Float = bounds.xMin;
                 var yMin2: Float = bounds.yMin;
-                flag = !(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < xMin2) && !(xMin2 + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < yMin2) && !(yMin2 + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - (cast 100));
+                flag = levelViewport.isRectOnScreen(xMin2, yMin2, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
             bmp.set_visible(flag);
         }
@@ -2297,7 +2297,7 @@ class Shipwreck extends DynamicBiomeDisp {
             } else {
                 var xMin3: Float = bounds2.xMin;
                 var yMin3: Float = bounds2.yMin;
-                flag2 = !(levelViewport2.x + (levelViewport2.wid >> 1) + (cast 100) < xMin3) && !(xMin3 + (bounds2.xMax - bounds2.xMin) < levelViewport2.x - (levelViewport2.wid >> 1) - (cast 100)) && !(levelViewport2.y + (levelViewport2.hei >> 1) + (cast 100) < yMin3) && !(yMin3 + (bounds2.yMax - bounds2.yMin) < levelViewport2.y - (levelViewport2.hei >> 1) - (cast 100));
+                flag2 = levelViewport2.isRectOnScreen(xMin3, yMin3, (bounds2.xMax - bounds2.xMin), (bounds2.yMax - bounds2.yMin));
             }
             bmp.set_visible(flag2);
         }
@@ -2314,7 +2314,7 @@ class Shipwreck extends DynamicBiomeDisp {
             } else {
                 var xMin2: Float = bounds.xMin;
                 var yMin2: Float = bounds.yMin;
-                flag = !(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < xMin2) && !(xMin2 + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < yMin2) && !(yMin2 + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - (cast 100));
+                flag = levelViewport.isRectOnScreen(xMin2, yMin2, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
             dioramaFog.set_visible(flag);
         }
@@ -2328,7 +2328,7 @@ class Shipwreck extends DynamicBiomeDisp {
             } else {
                 var xMin3: Float = bounds2.xMin;
                 var yMin3: Float = bounds2.yMin;
-                flag2 = !(levelViewport2.x + (levelViewport2.wid >> 1) + (cast 100) < xMin3) && !(xMin3 + (bounds2.xMax - bounds2.xMin) < levelViewport2.x - (levelViewport2.wid >> 1) - (cast 100)) && !(levelViewport2.y + (levelViewport2.hei >> 1) + (cast 100) < yMin3) && !(yMin3 + (bounds2.yMax - bounds2.yMin) < levelViewport2.y - (levelViewport2.hei >> 1) - (cast 100));
+                flag2 = levelViewport2.isRectOnScreen(xMin3, yMin3, (bounds2.xMax - bounds2.xMin), (bounds2.yMax - bounds2.yMin));
             }
             dioramaDarkness.set_visible(flag2);
         }
