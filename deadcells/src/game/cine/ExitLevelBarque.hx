@@ -74,7 +74,7 @@ class ExitLevelBarque extends GameCinematic {
 
     public function resetHeroBeforeTransition(): Void {
         this.hero.collisionMode = CollisionMode.Normal;
-        this.hero.frict = 0.3;
+        this.hero.frict = Const.value0("EntityFriction");
         this.hero.setDepth(Const.DP_ROOM_MAIN_HERO);
     }
 }

@@ -224,7 +224,7 @@ class HiddenGroundBlock extends en.Interactive {
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
-        this._level.game.addScore(this, Std.int(cast 20));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreHiddenBlock")));
         var flag2: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -347,7 +347,7 @@ class HiddenGroundBlock extends en.Interactive {
             }
             if (gameHeroAlive) {
                 var heroCd: tool.Cooldown = this._level.game.hero.cd;
-                heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
+                heroCd.setF("sawSecretRecently", (cast Const.value0("TwitchRecentSecretTimeout")) * this._level.game.hero.cd.baseFps, false);
             }
             var cosVal: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
             this.rune.alpha = 0.4 * int + cosVal * int * 0.1;

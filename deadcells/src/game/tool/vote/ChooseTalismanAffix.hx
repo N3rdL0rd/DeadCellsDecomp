@@ -34,7 +34,7 @@ class ChooseTalismanAffix extends tool.TwitchVote {
                 }
                 var pool: Array<Data.Affix> = affixes;
                 i = 0;
-                while (i < Std.int(cast 0)) {
+                while (i < Std.int(cast Const.value0("TwitchTalismanOptions"))) {
                     if (pool.length <= 0) {
                         break;
                     }

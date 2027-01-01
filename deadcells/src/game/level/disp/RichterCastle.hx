@@ -12,7 +12,7 @@ class RichterCastle extends DookuCastle {
     public function new(p: pr.Level, map: LevelMap) {
         super(p, map);
         Assets.loadAtlas(DynamicLoadAtlas.FxMedusa);
-        this.level.scroller.vignetteAmount = 0.3;
+        this.level.scroller.vignetteAmount = Const.value0("RichterModeVignettingPower");
         this.level.scroller.vignetteIsAnimated = true;
     }
 

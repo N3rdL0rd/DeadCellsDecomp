@@ -229,7 +229,7 @@ class Curser extends en.Mob {
         } else {
             value5 = 1.0;
         }
-        return dist <= (cast 15) * value5;
+        return dist <= (cast Const.value0("DetectRange")) * value5;
         } else {
             return false;
         }

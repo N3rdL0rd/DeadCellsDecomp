@@ -76,7 +76,7 @@ class HorizontalTurret extends en.active.Turret {
 
     public override function initStats(): Void {
         super.initStats();
-        this.rangeCase = Std.int(Std.int(cast 11) * 1.5);
+        this.rangeCase = Std.int(Std.int(cast Const.value0("ShootRange")) * 1.5);
         var nextRangeCase: Int = this.rangeCase + 1;
         for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);

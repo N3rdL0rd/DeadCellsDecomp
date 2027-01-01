@@ -371,7 +371,7 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         rects = rectangles;
         for (r in rects) {
-            if (Math.random() < (cast 0)) {
+            if (Math.random() < (cast Const.value0("ShipwreckTorchDensity"))) {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var rX: Int = r.x;
@@ -404,7 +404,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 if (this.horizonCY >= r.y && r.y + r.hei >= this.horizonCY) {
                     continue;
                 }
-                if (Math.random() < 0.7) {
+                if (Math.random() < Const.value0("ShipwreckWindowDensity")) {
                     var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(r.wid, r.hei, windowSpriteSizes);
                     var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
                     if (Math.random() > 0.5) {
@@ -505,7 +505,7 @@ class Shipwreck extends DynamicBiomeDisp {
             blorgSpriteSizes.reverse();
             blorgGlowSpriteSizes.reverse();
             for (r in rects) {
-                if (Math.random() < 0.6) {
+                if (Math.random() < Const.value0("ShipwreckBlorgDensity")) {
                     var withGlow: Bool = Math.random() > 0.5;
                     var cx: Int = r.x;
                     var cy: Int = r.y;

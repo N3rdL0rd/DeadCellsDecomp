@@ -120,7 +120,7 @@ class Arbiter extends en.Mob {
         var baseDir: Int = this.dir;
         var inf: Data.Mob_skill = super.getOldSkillInfos("shoot0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addSurroundingCircle(cast 11);
+        atk.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk.canUse = () -> !this.cd.has("shootLock");
         atk.dynOnChargeStart = () -> {
         var value: Float;
@@ -410,7 +410,7 @@ class Arbiter extends en.Mob {
     };
         var inf4: Data.Mob_skill = super.getOldSkillInfos("shoot1");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
-        atk3.addSurroundingCircle(cast 11);
+        atk3.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk3.dynOnChargeStart = () -> {
         atk3.playChargeSfx(null, null);
         var angDelta2: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
@@ -440,7 +440,7 @@ class Arbiter extends en.Mob {
         };
         var inf2: Data.Mob_skill = super.getOldSkillInfos("shoot2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        atk2.addSurroundingCircle(cast 11);
+        atk2.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk2.dynOnChargeStart = () -> {
         atk2.playChargeSfx(null, null);
         var angDelta2: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
@@ -618,7 +618,7 @@ class Arbiter extends en.Mob {
                 var eCd: tool.Cooldown = e.cd;
                 eCd.setF("deathGiftHit", 0.4 * e.cd.baseFps, false);
             };
-            b.maxDist = (cast 11) * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
             b.tail = en.BulletTail.Line(c, 1.0, null);
             bSpr = b.spr;
             bSpr.scaleX = 1.0;
@@ -698,7 +698,7 @@ class Arbiter extends en.Mob {
         } else {
             value5 = 1.0;
         }
-        return dist <= (cast 15) * value5;
+        return dist <= (cast Const.value0("DetectRange")) * value5;
         } else {
             return false;
         }
@@ -760,7 +760,7 @@ class Arbiter extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if ((cast 11) >= dist) {
+            if ((cast Const.value0("ShootRange")) >= dist) {
                 var oldSkill: OldSkill = super.getOldSkill("shoot0");
                 var a: tool.skill.OldMobSkill;
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -802,7 +802,7 @@ class Arbiter extends en.Mob {
                     dist = Math.sqrt(distSq);
                 }
                 var flag3: Bool;
-                if ((cast 11) - cast(inf.props.distance, Float) >= dist) {
+                if ((cast Const.value0("ShootRange")) - cast(inf.props.distance, Float) >= dist) {
                     var aTarget2: Entity = this.aTarget;
                     var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                     var absDiff: Float;
@@ -851,7 +851,7 @@ class Arbiter extends en.Mob {
                 }
                 if (absDiff <= 1.0) {
                     super.lookAtDelayed(this.aTarget);
-                    super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                    super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                 } else {
                     var move: tool.AutoMove;
                     move = this.move;

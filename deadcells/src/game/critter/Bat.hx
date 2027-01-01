@@ -96,7 +96,7 @@ class Bat extends Critter {
         }
         spr4._animManager.stopWithStateAnims();
         var spr5: HSpriteBE = this.spr;
-        spr5.colorize(0);
+        spr5.colorize(Const.color("TransitionMaskColor"));
         if (Bat.flySounds == null) {
             Bat.flySounds = [hxd.Res.sfx.env.bat_fly1, hxd.Res.sfx.env.bat_fly2, hxd.Res.sfx.env.bat_fly3];
         }

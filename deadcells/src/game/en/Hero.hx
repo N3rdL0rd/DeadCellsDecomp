@@ -241,7 +241,7 @@ class Hero extends Entity {
     }
 
     public function get_darknessCounterMax(): Float {
-        return (cast 12) * 30.0;
+        return (cast Const.value0("DarknessHitDelay")) * 30.0;
     }
 
     public function reduceDarkness(factor: Float): Void {
@@ -441,7 +441,7 @@ class Hero extends Entity {
         if (!this.awake) {
             return;
         }
-        this.speedComboRun = 0.4;
+        this.speedComboRun = Const.value0("SpeedComboRun");
         this.cd.setF("lifeFeedback", this.cd.baseFps, false);
         this.controller = Boot.ME.controller.createAccess("hero", null);
         this.controller.rightDeadZone = cast 0;
@@ -523,28 +523,28 @@ class Hero extends Entity {
     }
 
     public function initCDBData(): Void {
-        this.heroLightIntensityMin = cast 1;
-        this.heroLightIntensityMax = 2.2;
-        this.cameraTiltDelay = 0.6;
-        this.poisonedWaterDelay = 0.21;
-        this.modBloodthirstMinLife = 0.1;
-        this.modBloodthirstDamageValue = 0.03;
-        this.modBloodthirstDamageDelay = 0.33;
-        this.darknessHitPowerMin = 0.1;
-        this.darknessHitPowerMax = cast 6;
-        this.darknessHitPowerMaxRatio = cast 2;
-        this.infectionMobLeftPercentage = 0.1;
-        this.infectionReductionOnMobKill = 1.8;
-        this.infectionMax = Std.int(cast 500);
-        this.infectionTierCount = Std.int(cast 10);
+        this.heroLightIntensityMin = cast Const.value0("HeroLightIntensity");
+        this.heroLightIntensityMax = Const.value1("HeroLightIntensity");
+        this.cameraTiltDelay = Const.value0("CameraTiltDelay");
+        this.poisonedWaterDelay = Const.value0("PoisonedWaterDelay");
+        this.modBloodthirstMinLife = Const.value0("TwitchModBloodMinLife");
+        this.modBloodthirstDamageValue = Const.value0("TwitchModBloodDmg");
+        this.modBloodthirstDamageDelay = Const.value1("TwitchModBloodDmg");
+        this.darknessHitPowerMin = Const.value0("DarknessHitPower");
+        this.darknessHitPowerMax = cast Const.value1("DarknessHitPower");
+        this.darknessHitPowerMaxRatio = cast Const.value0("DarknessHitPowerOverflowRatio");
+        this.infectionMobLeftPercentage = Const.value0("InfectedPercentMobsLeft");
+        this.infectionReductionOnMobKill = Const.value0("InfectionKilledMobBonus");
+        this.infectionMax = Std.int(cast Const.value0("InfectionBaseMax"));
+        this.infectionTierCount = Std.int(cast Const.value0("TierInfectionCount"));
         var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("InfectionSpeed"));
         var infectionSpeedReductions: Array<Float> = (truelleData == null ? null : truelleData.value0);
         this.infectionSpeedReductions = infectionSpeedReductions;
         var truelleData2: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("InfectionSpeed"));
         var values: Array<Float> = (truelleData2 == null ? null : truelleData2.value1);
         this.infectionSpeedMobLeftPercentages = values;
-        this.homonculusMainColor = 7519055;
-        this.perfectKillsCount = Std.int(cast 60);
+        this.homonculusMainColor = Const.color("HomunculusColor1");
+        this.perfectKillsCount = Std.int(cast Const.value0("PerfectKillsCount"));
     }
 
     public override function initSpeechDeck(): Void {
@@ -869,7 +869,7 @@ class Hero extends Entity {
         if (this.inventory.hasItem("P_ScaledHealth")) {
             return Data.item.byId.get("P_ScaledHealth").props.limit;
         }
-        return 0.35;
+        return Const.value0("InfectionIncLimit");
     }
 
     public function addInfection(n: Float, notify: Null<Bool> = true, forced: Null<Bool> = false): Void {
@@ -1158,7 +1158,7 @@ class Hero extends Entity {
         this.selfLight = super.createConfLight("Hero");
         super.enableBar(65344, false);
         this.curTrail = 0;
-        var n: Int = Std.int(cast 30);
+        var n: Int = Std.int(cast Const.value0("MaxHeroTrailLength"));
         var trail: Array<HSprite> = ([] : Array<HSprite>);
         if (n > 0) {
             trail[n - 1] = cast null;
@@ -4807,7 +4807,7 @@ class Hero extends Entity {
             }
         }
         if (this._level.game.hasGameplayMod(GameplayMod.FullPoison) && a.dmgType == DamageType.Physical) {
-            this.setAffectS(90, cast 2, Const.scaleMobValueToTier(((cast 3) : Float), this._level.map.mobDmgTier), null);
+            this.setAffectS(90, cast Const.value1("TwitchModPoisonDmg"), Const.scaleMobValueToTier(((cast Const.value0("TwitchModPoisonDmg")) : Float), this._level.map.mobDmgTier), null);
         }
         this.cd.setS("tail", 0.3, true);
         this.cd.unset("tailDelay");
@@ -4941,7 +4941,7 @@ class Hero extends Entity {
     public function checkCursedWeaponHit(a: tool.atk.AttackData): Void {
         if (a.isSuccess() && a.dmgType != DamageType.DarkMatter && !a.hasTag(11)) {
             if (this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetS("suddenDeath", (cast Const.value1("SuddenDeathPrevention")), false)) {
+                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * Const.value0("SuddenDeathPrevention") && !this.cd.hasSetS("suddenDeath", (cast Const.value1("SuddenDeathPrevention")), false)) {
                     this.life = 1;
                     this.oneHitProtectionTrigger();
                     return;
@@ -5197,7 +5197,7 @@ class Hero extends Entity {
         var pct: Float;
         var value: Float;
         var value2: Float;
-        this._level.game.log.text(this._level.game.isScoring() ? Lang.t.get("Malédiction levée (::pts:: points !)",{ _pts: Std.int(cast 25) }) : Lang.t._("Malédiction levée."), null, null, null);
+        this._level.game.log.text(this._level.game.isScoring() ? Lang.t.get("Malédiction levée (::pts:: points !)",{ _pts: Std.int(cast Const.value0("ScoreEndCurse")) }) : Lang.t._("Malédiction levée."), null, null, null);
         if (this.cd.has("curseEndSound")) {
             Audio.ME.playJingle(Audio.a.get("U35_CurseEnd", SoundType.GpFeedback));
         } else {
@@ -5210,7 +5210,7 @@ class Hero extends Entity {
         var userStats: UserStats = this.getUser().userStats;
         userStats.set_curseSurvived(userStats.curseSurvived + 1);
         if (this._level.game.isScoring()) {
-            this._level.game.addScore(this, Std.int(cast 25) * this._level.game.scoring.curseMult);
+            this._level.game.addScore(this, Std.int(cast Const.value0("ScoreEndCurse")) * this._level.game.scoring.curseMult);
             this._level.game.scoring.curseMult = 0;
         }
         if (this.inventory.hasItem("P_Curse")) {
@@ -5257,7 +5257,7 @@ class Hero extends Entity {
                 e2.setAffectS(8, 0.5 + Math.random() * 0.5);
             }
         }
-        this.setAffectS(28, 0.4);
+        this.setAffectS(28, Const.value1("SuddenDeathPreventionTime"));
     }
 
     public function applyDamnedVigorEffect(): Void {
@@ -5292,7 +5292,7 @@ class Hero extends Entity {
                 return true;
             }
             var flag: Bool;
-            if (prevLife >= this.maxLife * 0.25 || this.cd.has("suddenDeathComboProtection")) {
+            if (prevLife >= this.maxLife * Const.value0("SuddenDeathPrevention") || this.cd.has("suddenDeathComboProtection")) {
                 var cd2: tool.Cooldown = this.cd;
                 var frames: Float = Const.value1("SuddenDeathPrevention") * this.cd.baseFps;
                 var flag2: Bool;
@@ -6451,9 +6451,9 @@ class Hero extends Entity {
         cd2.setF("rallyEffectMaintain", this.get_infos().props.rallyLossTick * cd3.baseFps, false);
         var prevLife: Int = this.life;
         super.applyAttackResult(a);
-        var preventDeathThreshold: Float = this.maxLife * 0.25;
+        var preventDeathThreshold: Float = this.maxLife * Const.value0("SuddenDeathPrevention");
         if (this.life > 0 && !this.cd.has("suddenDeath") && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
-            this.cd.setS("suddenDeathComboProtection", 0.6, false);
+            this.cd.setS("suddenDeathComboProtection", Const.value0("SuddenDeathPreventionTime"), false);
         }
         this.heroSignals.attackReceivedSignal.dispatch(a);
         if (a.hitResult == HitResult.Block) {
@@ -6947,7 +6947,7 @@ class Hero extends Entity {
         this._level.fx.outOfScreenDeath(this, 16735067);
         super.removeAllAffects(22);
         if (this._level.map.infos.id != Data.LevelKind.T_Queen) {
-            var d: Float = cast 30;
+            var d: Float = cast Const.value0("HeroFatalFallDamage");
             var levelMap: LevelMap = this.getLevelMap();
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, d, levelMap.mobDmgTier);
             a.dmgType = DamageType.Fall;

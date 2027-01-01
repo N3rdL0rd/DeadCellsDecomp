@@ -19,7 +19,7 @@ class TimedShooter extends en.LevelTrap {
         super(lvl, x, y);
         this.xr = 0.5;
         this.oldTime = this._level.game.ftime;
-        this.tickS = 1.5;
+        this.tickS = Const.value0("TimedShooterFreq");
         this.offsetF = cast(offsetS, Float) * 60.0;
         this.ang = a;
         this.radius = 14.399999999999999;
@@ -66,7 +66,7 @@ class TimedShooter extends en.LevelTrap {
     public override function init(): Void {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
-        this.shoot.setTimers(0.4, 0.0, null);
+        this.shoot.setTimers(Const.value0("TimedShooterCharge"), 0.0, null);
         this.shoot.dynOnChargeStart = function() {
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         };
@@ -79,13 +79,13 @@ class TimedShooter extends en.LevelTrap {
             this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 6.0, null);
             atk.addTag(19);
-            var n: Int = Std.int(cast 3);
+            var n: Int = Std.int(cast Const.value0("TimedShooterCount"));
             for (i in 0...n) {
-                b = new en.bu.MagicMissile(this, atk, this.ang, 0.8, 4789228, true);
+                b = new en.bu.MagicMissile(this, atk, this.ang, Const.value0("TimedShooterSpeed"), 4789228, true);
                 b.init();
                 d = -6.0 + 12 * i / (n - 1);
                 b.offsetOrigin(Math.cos(this.ang + 1.57) * d, Math.sin(this.ang + 1.57) * d);
-                value = i * 0.12;
+                value = i * Const.value1("TimedShooterCount");
                 b.bulletDelayF = (value <= 0.0 ? 0.0 : 60.0 * value);
                 b.maxDist = 17280.0;
                 b.hasSound = false;

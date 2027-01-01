@@ -43,7 +43,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.hero._level.scroller.addChildAt(this.containerBack, Const.DP_FOREGROUND);
         this.containerFront = new TopFx(null);
         this.hero._level.scroller.addChildAt(this.containerFront, Const.DP_MAX);
-        this.maskBack = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.containerBack);
+        this.maskBack = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), this.containerBack);
         var maskBackTile: h2d.Tile = this.maskBack.tile;
         maskBackTile.dx = -Std.int(0.5 * maskBackTile.width);
         maskBackTile.dy = -Std.int(0.5 * maskBackTile.height);
@@ -79,7 +79,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.fxSb = new HSpriteBatch(assetsFx.pages[0], null);
         this.fxSb.hasRotationScale = true;
         this.containerBack.addChild(this.fxSb);
-        this.maskFront = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.containerFront);
+        this.maskFront = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), this.containerFront);
         var maskFrontTile: h2d.Tile = this.maskFront.tile;
         maskFrontTile.dx = -Std.int(0.5 * maskFrontTile.width);
         maskFrontTile.dy = -Std.int(0.5 * maskFrontTile.height);

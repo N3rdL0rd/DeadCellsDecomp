@@ -162,7 +162,7 @@ class PerkMaster extends en.inter.Npc {
         if (perkItems.length == 0) {
             return 0;
         }
-        var maxTotalPerk: Int = (this._level.game.data.cgData != null && this._level.game.data.cgData.mutationLimit > -1 ? this._level.game.data.cgData.mutationLimit : Std.int(cast 3));
+        var maxTotalPerk: Int = (this._level.game.data.cgData != null && this._level.game.data.cgData.mutationLimit > -1 ? this._level.game.data.cgData.mutationLimit : Std.int(cast Const.value0("MaxPerks")));
         var maxPerkHere: Int = this.maxPerkHere;
         var maxTotalPerk2: Int = (maxTotalPerk < maxPerkHere ? maxTotalPerk : maxPerkHere);
         return maxTotalPerk2 - this._level.game.hero.inventory.countItemGroup(12);

@@ -296,7 +296,7 @@ class TreasureChest extends en.Interactive {
         if (this.isOpen) {
             return;
         }
-        this._level.game.addScore(this, Std.int(cast 20));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreTreasureChest")));
         this.isOpen = true;
         super.set_targetable(false);
         this.baseWeight = 0.0;

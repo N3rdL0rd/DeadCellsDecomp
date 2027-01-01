@@ -24,8 +24,8 @@ class BankATMButton extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, onShop: Bool) {
         super(lvl, x, y);
         this.onShop = onShop;
-        this.baseMoneyValue = Std.int(cast 2000);
-        this.useLeft = Std.int(cast 10);
+        this.baseMoneyValue = Std.int(cast Const.value0("BankMoneyBaseLendAmount"));
+        this.useLeft = Std.int(cast Const.value0("BankMoneyMachineUses"));
     }
 
     public override function init(): Void {

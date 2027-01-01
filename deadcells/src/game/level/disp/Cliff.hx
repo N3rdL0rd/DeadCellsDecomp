@@ -454,14 +454,14 @@ class Cliff extends DynamicBiomeDisp {
                     var diff: Float = px - c.px;
                     var diff2: Float = py - c.py;
                     var dist: Float = Math.sqrt(diff * diff + diff2 * diff2);
-                    var value9:Float=(cast 20:Float)*24.0;
+                    var value9:Float=(cast Const.value0("CliffBigCuve"):Float)*24.0;
                     if (value9 >= dist) {
                         abort = true;
                     }
                 }
                 var spriteName: String = "cuves/" + (zone.roof ? "roof" : "wall") + "CuveBig";
                 var broken: Bool;
-                if (placedCuves.length >= Std.int(cast 3)) {
+                if (placedCuves.length >= Std.int(cast Const.value1("CliffBigCuve"))) {
                     {                var rng4: Rand = this.rng;
                         var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = seed3;
@@ -543,14 +543,14 @@ class Cliff extends DynamicBiomeDisp {
             decoZone.xmax=item.x+item.wid;
             var y2: Int = item.y;
             decoZone.ymin = y2;
-            decoZone.ymax = item.y + Std.int(cast 4);
+            decoZone.ymax = item.y + Std.int(cast Const.value1("CliffFabricMinSize"));
             var lmap17: LevelMap = self.lmap;
             decoZone.init(lmap17);
             zones.push(decoZone);
         }
         var decoZones: Array<DecoZone> = ([] : Array<DecoZone>);
         for (item2 in (cast zones:Array<DecoZone>)) {
-            if (item2.flags & 64 == 0 && item2.xmax - item2.xmin >= Std.int(cast 6) && item2.ymax - item2.ymin >= Std.int(cast 4)) {
+            if (item2.flags & 64 == 0 && item2.xmax - item2.xmin >= Std.int(cast Const.value0("CliffFabricMinSize")) && item2.ymax - item2.ymin >= Std.int(cast Const.value1("CliffFabricMinSize"))) {
                 decoZones.push(item2);
             }
         }
@@ -576,10 +576,10 @@ class Cliff extends DynamicBiomeDisp {
             z.xmax=r.x+r.wid;
             var rY5: Int = r.y;
             z.ymin = rY5;
-            z.ymax = r.y + Std.int(cast 4);
+            z.ymax = r.y + Std.int(cast Const.value1("CliffFabricMinSize"));
             var lmap18: LevelMap = this.lmap;
             z.init(lmap18);
-            if(z.flags & 64 !=0 || z.xmax-z.xmin<Std.int(cast 6)||z.ymax-z.ymin<Std.int(cast 4))continue;{
+            if(z.flags & 64 !=0 || z.xmax-z.xmin<Std.int(cast Const.value0("CliffFabricMinSize"))||z.ymax-z.ymin<Std.int(cast Const.value1("CliffFabricMinSize")))continue;{
                 this.addFabric(z, true, null);
             }
         }
@@ -587,11 +587,11 @@ class Cliff extends DynamicBiomeDisp {
         var placedLightedCuves: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
         var globalBrokenCuveId: Int = 0;
         this.placedBrokenCuves = ([] : Array<{ var curIntensity: Float; var fxAsset: h2d.Tile; var id: Int; var light: PointLight; var px: Float; var py: Float; }>);
-        var nearBorderRatioMax: Float = 0.9;
-        var minNbCuves: Int = Std.int(cast 2);
-        var maxNbCuves: Int = Std.int(cast 7);
-        var cuveWidth: Float = cast 80;
-        var lightedCuvesDensity: Float = 0.4;
+        var nearBorderRatioMax: Float = Const.value0("CliffCuveGenThreshold");
+        var minNbCuves: Int = Std.int(cast Const.value0("CliffCuveNumber"));
+        var maxNbCuves: Int = Std.int(cast Const.value1("CliffCuveNumber"));
+        var cuveWidth: Float = cast Const.value0("CliffCuveDensity");
+        var lightedCuvesDensity: Float = Const.value1("CliffCuveDensity");
         for (pf in this.lmap.platforms) {
             var pfWid: Int = pf.wid;
             var value10: Float = ((pfWid : Int) - 2) * 24 / cuveWidth;
@@ -946,7 +946,7 @@ class Cliff extends DynamicBiomeDisp {
             var rng2: Rand = this.rng;
             var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = seed;
-            hasLeftCorner = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (cast 1);
+            hasLeftCorner = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (cast Const.value0("CliffFabricCornerChance"));
         } else {
             hasLeftCorner = false;
         }
@@ -988,7 +988,7 @@ class Cliff extends DynamicBiomeDisp {
             var rng3: Rand = this.rng;
             var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed2;
-            hasRightCorner2 = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < (cast 1);
+            hasRightCorner2 = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < (cast Const.value0("CliffFabricCornerChance"));
             hasRightCorner = hasRightCorner2;
         } else {
             hasRightCorner2 = false;
@@ -1024,7 +1024,7 @@ class Cliff extends DynamicBiomeDisp {
                 z.xmax -= rightCornerCWid;
             }
         }
-        var size: Int = Std.int(cast 6);
+        var size: Int = Std.int(cast Const.value0("CliffFabricMinSize"));
         var nFabric: Int = Std.int((z.xmax - z.xmin) / size);
         if (nFabric == 0) {
             return;
@@ -1205,7 +1205,7 @@ class Cliff extends DynamicBiomeDisp {
     public function addScroller(z: DecoZone): Void {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
-        if (this.getNearBorderRatioAtPos(cx * 24, cy * 24) > 0.4) {
+        if (this.getNearBorderRatioAtPos(cx * 24, cy * 24) > Const.value1("CliffScrollerMinDist")) {
             return;
         }
         for (scroller in this.placedScroller) {
@@ -1703,7 +1703,7 @@ class Cliff extends DynamicBiomeDisp {
         var radius: Int = this.level.viewport.wid * 3;
         var intensity: Float = this.getLightningFlashPower() * 10.0;
         if (intensity > 0.0) {
-            FlashLight.create(this.level, flashPosX, flashPosY, Data.biome.byId.get("Cliff").ambient, radius, intensity, duration, 0.2);
+            FlashLight.create(this.level, flashPosX, flashPosY, Data.biome.byId.get("Cliff").ambient, radius, intensity, duration, Const.value0("CliffLightningFlashDepth"));
         }
         if (this.countLightningFlash == 0) {
             this.thunder(0, false);
@@ -1781,9 +1781,9 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function thunder(index: Int, lowPitch: Bool): Void {
-    this.cd.setS("thunder" + index, (index + 1) * 0.33, true, () -> {
+    this.cd.setS("thunder" + index, (index + 1) * Const.value0("CliffParallaxThunder"), true, () -> {
         var ratio: Float = this.getCurrentNearBorderRatio();
-        var volume: Float = ratio * (1.0 - index * 0.1);
+        var volume: Float = ratio * (1.0 - index * Const.value1("CliffParallaxThunder"));
         if (volume > 0.0) {
             var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
             var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
@@ -1906,7 +1906,7 @@ class Cliff extends DynamicBiomeDisp {
 
     public function lightningFx(spriteBatch: HSpriteBatch, inf: Data.Level_parallax): Void {
         var rng2: Rand = this.rng;
-        var n: Int = Std.int(cast 3) - 1;
+        var n: Int = Std.int(cast Const.value0("CliffNbLightningFx")) - 1;
         var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = seed;
         var i: Int = ((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int);
@@ -2077,12 +2077,12 @@ class Cliff extends DynamicBiomeDisp {
         }
         var lightningParallaxesLength: Int = this.lightningParallaxes.length;
         for (i in 0...lightningParallaxesLength) {
-            var ratio: Float = 0.15 - 0.05 * i;
+            var ratio: Float = Const.value0("CliffParallaxLightningFlashOverflow") - Const.value1("CliffParallaxLightningFlashOverflow") * i;
             var minAlpha: Float = lightningFlashPower * ratio;
             var lightningParallaxesLength2: Int = this.lightningParallaxes.length;
             for (j in 0...lightningParallaxesLength2) {
                 var diff: Float = i - j;
-                ratio = 0.15 - 0.05 * (diff < 0.0 ? -diff : diff);
+                ratio = Const.value0("CliffParallaxLightningFlashOverflow") - Const.value1("CliffParallaxLightningFlashOverflow") * (diff < 0.0 ? -diff : diff);
                 var value2: Float = this.lightningParallaxes[j].curAlpha * ratio;
                 var minAlpha2: Float = (minAlpha < value2 ? value2 : minAlpha);
                 minAlpha = minAlpha2;

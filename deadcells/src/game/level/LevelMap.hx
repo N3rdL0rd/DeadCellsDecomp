@@ -898,7 +898,7 @@ class LevelMap implements hxbit.Serializable {
                     }
                 }
                 for (cx in lx...(rx+1)) {
-                    var cy: Int = maxY + Std.int(cast 8);
+                    var cy: Int = maxY + Std.int(cast Const.value0("FatalFallY"));
                     this.addSpot(12, cx, cy);
                     this.addSpot(12, cx, cy + 1);
                     this.addSpot(12, cx, cy + 2);

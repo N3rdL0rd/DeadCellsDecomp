@@ -761,7 +761,7 @@ class LegendaryAltar extends en.Interactive {
                 if (flag2) {
                     this.locked = true;
                     this._level.fx.legendaryAltarLink(super.get_headX(), super.get_headY() - 8.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 0.2, 15695888, 2107752);
-                    e.setAffectS(120, 0.4, 0.33, null);
+                    e.setAffectS(120, 0.4, Const.value0("LegendaryAltarDmgReduction"), null);
                 }
             }
         }

@@ -60,7 +60,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var a: Float = value + angDir * (Math.random() * propsBump2);
         var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, 1, "smallArrow");
         b.shootFromWeapon(this, 0, -2);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.1 + Math.random() * 0.30000000000000004, null);
         var bSpr: HSprite = b.spr;
         var ctlGroup: SpriteLib = null;
@@ -153,7 +153,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var mainWeapon: tool.Weapon = super.getMainWeapon();
             var item: tool.InventItem = mainWeapon.item;
             b.itemAmmoRef = item;
-            b.maxDist = (cast 11) * 10.0 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 10.0 * 24.0;
             var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             {
             var fxPropsFxInnerColor: Int = cast(curSkillInf.fxProps.fxInnerColor, Int);

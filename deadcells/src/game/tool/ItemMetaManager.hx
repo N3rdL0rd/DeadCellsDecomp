@@ -563,7 +563,7 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function getHealingsCount(): Int {
-        return Std.int(cast 0) + (this.hasUnlockedItem("Flask4") ? 4 : (this.hasUnlockedItem("Flask3") ? 3 : (this.hasUnlockedItem("Flask2") ? 2 : (this.hasUnlockedItem("Flask1") ? 1 : 0))));
+        return Std.int(cast Const.value0("StartFlaskCount")) + (this.hasUnlockedItem("Flask4") ? 4 : (this.hasUnlockedItem("Flask3") ? 3 : (this.hasUnlockedItem("Flask2") ? 2 : (this.hasUnlockedItem("Flask1") ? 1 : 0))));
     }
 
     public function getRecycleCount(): Int {
@@ -729,11 +729,11 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getUnlockedLootRatio(upLevel: Int): Float {
-        return Std.int(this.f_getRawInvestedRatio(upLevel) / 0.05) * 0.05;
+        return Std.int(this.f_getRawInvestedRatio(upLevel) / Const.value0("ForgeUpgradeRatioSteps")) * Const.value0("ForgeUpgradeRatioSteps");
     }
 
     public function f_getIngameLootRatio(upLevel: Int): Float {
-        return Std.int(this.f_getRawInvestedRatio(upLevel) / 0.05) * 0.05;
+        return Std.int(this.f_getRawInvestedRatio(upLevel) / Const.value0("ForgeUpgradeRatioSteps")) * Const.value0("ForgeUpgradeRatioSteps");
     }
 
     public function f_getMaxLootRatio(upLevel: Int): Float {

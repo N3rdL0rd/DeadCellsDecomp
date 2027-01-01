@@ -192,7 +192,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 dist = Math.sqrt(distSq);
             }
-            isCloseRange = dist <= (cast 4);
+            isCloseRange = dist <= (cast Const.value0("CloseRangeDistance"));
         } else {
             isCloseRange = false;
         }
@@ -589,7 +589,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 dist = Math.sqrt(distSq);
             }
-            isCloseRange = dist <= (cast 4);
+            isCloseRange = dist <= (cast Const.value0("CloseRangeDistance"));
         } else {
             isCloseRange = true;
         }

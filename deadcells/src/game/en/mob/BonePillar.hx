@@ -52,7 +52,7 @@ class BonePillar extends en.Mob {
         super.initSkills();
         var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addFrontRect(cast 15, 10.0, null, null, true);
+        atk.addFrontRect(cast Const.value0("DetectRange"), 10.0, null, null, true);
         atk.dynOnChargeStart = () -> {
         var aTarget: Entity = this.aTarget;
         this.atkDir = (aTarget == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0) ? -1 : 1));
@@ -89,7 +89,7 @@ class BonePillar extends en.Mob {
         var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
         b.init();
         b.initOrigin(startX, startY);
-        b.maxDist = (cast 11) * 2.0 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
         b.canHit = (f2: Entity) -> !f2.cd.has("arrowHit" + this.__uid);
@@ -100,7 +100,7 @@ class BonePillar extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var d: Float = cast 15;
+        var d: Float = cast Const.value0("DetectRange");
         var dist: Float;
         if (e == null) {
             dist = 99999.0;

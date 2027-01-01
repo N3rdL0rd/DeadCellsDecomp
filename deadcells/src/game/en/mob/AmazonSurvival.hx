@@ -250,7 +250,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     this.spr.get_anim().play("jumpDown", null, null).loop(null);
                 }
                 this.dx *= 0.05;
-                this.frict = 0.3;
+                this.frict = Const.value0("EntityFriction");
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
                 this.baseWeight = 1.0;
@@ -297,7 +297,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.cd.setF("teleport", this.cd.baseFps, false);
         this.hasGravity = true;
         this.baseWeight = 1.0;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         this.collisionMode = CollisionMode.Normal;
         this.spr.get_anim().play(inf.chargeAnim, null, null);
         atk.playChargeSfx(null, null);

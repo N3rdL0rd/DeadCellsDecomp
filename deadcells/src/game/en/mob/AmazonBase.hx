@@ -1005,7 +1005,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     if (item == null) {
                         continue;
                     }
-                    lootgen.finalizeItem(item, Std.int(cast 1), this.getRoom(), ["boss"]);
+                    lootgen.finalizeItem(item, Std.int(cast Const.value0("BossBonusItemLevel")), this.getRoom(), ["boss"]);
                     var user7: User = this.getUser();
                     var n: Int = user7.itemMeta.f_getMaxUpgradeLevel() + 1;
                     for (up in 1...n) {

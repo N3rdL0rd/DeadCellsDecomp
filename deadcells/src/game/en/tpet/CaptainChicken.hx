@@ -211,7 +211,7 @@ class CaptainChicken extends en.TwitchPet {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.None;
-        this.frict = 0.8;
+        this.frict = Const.value0("TwitchChickenFrict");
         this.dx *= 0.3;
         this.dy *= 0.3;
         super.setDepth(Const.DP_FOREGROUND);
@@ -221,7 +221,7 @@ class CaptainChicken extends en.TwitchPet {
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("flying");
         this.collisionMode = CollisionMode.Normal;
-        this.frict = 0.9;
+        this.frict = Const.value1("TwitchChickenFrict");
         if (this.spr != null) {
             super.setDepth(Const.DP_ROOM_MAIN);
         }
@@ -352,7 +352,7 @@ class CaptainChicken extends en.TwitchPet {
                 var ty2: Float = this.ty;
                 var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (yPx - ty2) * (yPx - ty2));
                 if (d > 5.0) {
-                    var spd: Float = 0.1 * (d > 144.0 ? 1.5 : 1.0);
+                    var spd: Float = Const.value0("TwitchChickenSpeed") * (d > 144.0 ? 1.5 : 1.0);
                     var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                     this.dx += Math.cos(a) * spd;
                     this.dy += Math.sin(a) * spd;
@@ -371,7 +371,7 @@ class CaptainChicken extends en.TwitchPet {
                 if (flag3) {
                     var value7: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value7 < 0.0 ? -value7 : value7) > 66.0) {
-                        super.bump(0.4 * (0.9 + Math.random() * 0.20000000000000007) * (this.tx > (this.cx+this.xr)*24.0 ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
+                        super.bump(Const.value0("TwitchChickenHBump") * (0.9 + Math.random() * 0.20000000000000007) * (this.tx > (this.cx+this.xr)*24.0 ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
                     } else {
                         this.dx *= 0.6;
                     }
@@ -430,7 +430,7 @@ class CaptainChicken extends en.TwitchPet {
                             }
                             dist = Math.sqrt(distSq);
                         }
-                        flag5 = dist <= (cast 7);
+                        flag5 = dist <= (cast Const.value0("TwitchModChickenRange"));
                     } else {
                         flag5 = false;
                     }
@@ -846,7 +846,7 @@ class CaptainChicken extends en.TwitchPet {
                             dps = value19 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value19);
                         }
                     }
-                    var tick: Float = 0.7;
+                    var tick: Float = Const.value1("TwitchModChickenDmg");
                     var dps2: Dynamic = dps;
                     var trR1_var2: libs.Rand = null;
                     var trR1_var3: Bool = false;
@@ -922,7 +922,7 @@ class CaptainChicken extends en.TwitchPet {
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);
                     this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
-                    this.cd.setF("atkLock", 0.7*this.cd.baseFps, false);
+                    this.cd.setF("atkLock", Const.value1("TwitchModChickenDmg")*this.cd.baseFps, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);
                     this.cd.setF("gravityLock", 0.2*this.cd.baseFps, false);

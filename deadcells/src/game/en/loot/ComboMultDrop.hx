@@ -14,7 +14,7 @@ class ComboMultDrop extends en.Loot {
 
     public static var __eclids: Array<Int> = [46918, 35645, 38538];
 
-    public var col: Int = 895743;
+    public var col: Int = Const.color("ScoreColorDark");
     public var icon: Icon;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -49,7 +49,7 @@ class ComboMultDrop extends en.Loot {
 
     public override function pickUp(h: en.Hero): Void {
         super.pickUp(h);
-        h.setAffectS(103, cast 15, cast 0, null);
+        h.setAffectS(103, cast Const.value0("ScoreBonusDuration"), cast 0, null);
         this._level.fx.pickUpUpgrade(h, this.col, null);
         h.setHeadMode(tool.HeadMode.Electric(this.col, this.col), 0.5, null);
         var value: Null<Float> = 0.2;

@@ -16,12 +16,12 @@ class MarkBow extends tool.weap.BaseBow {
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var ang: Float = super.getBowTargetAng(cast 11, null, null);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var owner: en.Hero = this.owner;
         var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "markArrow");

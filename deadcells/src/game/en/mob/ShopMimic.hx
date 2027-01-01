@@ -1101,7 +1101,7 @@ class ShopMimic extends en.Mob {
             var flag7: Bool;
             if (!announced2) {
                 var hook: OldSkill = this.hook;
-                flag7 = (((hook.chargeF > 0.0 ? hook.framesToSec(hook.chargeF) : 0.0)) : Float) <= 0.32;
+                flag7 = (((hook.chargeF > 0.0 ? hook.framesToSec(hook.chargeF) : 0.0)) : Float) <= Const.value0("MobAttackAnnounce");
             } else {
                 flag7 = false;
             }

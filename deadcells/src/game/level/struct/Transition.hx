@@ -15,7 +15,7 @@ class Transition extends level.LevelStruct {
     }
 
     public function get_bankChance(): Float {
-        return (this.lInfos.worldDepth + 1) / (cast 7);
+        return (this.lInfos.worldDepth + 1) / (cast Const.value0("BankMaxDepth"));
     }
 
     public override function applyDifficulty(): Void {

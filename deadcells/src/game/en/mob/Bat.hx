@@ -39,7 +39,7 @@ class Bat extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        this.detectionRange = cast 15;
+        this.detectionRange = cast Const.value0("DetectRange");
     }
 
     public override function initMove(): Void {

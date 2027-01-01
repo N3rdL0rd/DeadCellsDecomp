@@ -476,7 +476,7 @@ class Hammer extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
-        if ((cast 15) >= dist) {
+        if ((cast Const.value0("DetectRange")) >= dist) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;

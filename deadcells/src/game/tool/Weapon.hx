@@ -3935,7 +3935,7 @@ class Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var n: Int = 392167424 | (this.item.permanentId & 2097151);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var value: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
+        var value: Float = (this.item.hasTag("LongerComboWindow") ? Const.value1("WeaponChainLoss") : cast Const.value0("WeaponChainLoss"));
         ownerCd._setF(n, value * ownerCd2.baseFps, false);
     }
 

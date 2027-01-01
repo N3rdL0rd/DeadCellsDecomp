@@ -203,8 +203,8 @@ class Demon extends en.Mob {
         return;
     };
         this.remainingShots = 0;
-        var a: tool.Area = new tool.Area((cast 11) * 24.0 - 60.0, cast 96);
-        a.setRelativePos(this, (cast 11) * 24.0 * 0.5 + 60.0, 48.0);
+        var a: tool.Area = new tool.Area((cast Const.value0("ShootRange")) * 24.0 - 60.0, cast 96);
+        a.setRelativePos(this, (cast Const.value0("ShootRange")) * 24.0 * 0.5 + 60.0, 48.0);
         var inf3: Data.Mob_skill = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.canUse = () -> this.isFlying && !this.cd.has("airShootLock") && this.remainingShots > 0;
@@ -287,7 +287,7 @@ class Demon extends en.Mob {
         b.init();
         b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5);
         this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
         b.onBlock = (this_) -> this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
@@ -302,7 +302,7 @@ class Demon extends en.Mob {
         b2.init();
         b2.setPosPixel((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5 + 22.0);
         this._level.fx.playAnimOld("shot", (b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, this.dir, null, null, null);
-        b2.maxDist = (cast 11) * 24.0;
+        b2.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b2.tail = en.BulletTail.Line(16711680, 1.0, null);
         b2.sprScaleX = b2.sprScaleY = 0.5;
         b2.onBlock = (this_) -> this._level.fx.deflagration((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, 26.400000000000002, 16777088, 16739328);
@@ -466,7 +466,7 @@ class Demon extends en.Mob {
         this.isFlying = false;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         this.fallStartY = (this.cy + this.yr) * 24.0;
         if (safely) {
             super.setAffectS(63, 3.0);

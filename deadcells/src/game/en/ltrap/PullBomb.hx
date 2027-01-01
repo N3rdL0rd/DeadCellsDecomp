@@ -15,7 +15,7 @@ class PullBomb extends en.LevelTrap {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = this.yr = 0.5;
-        this.radius = 24.0 * (cast 4);
+        this.radius = 24.0 * (cast Const.value0("PullBombRadius"));
         this.hei = 24.0;
         super.disableAllPhysics();
     }
@@ -29,7 +29,7 @@ class PullBomb extends en.LevelTrap {
     public override function init(): Void {
         super.init();
         this.skill = new OldSkill("shoot", this, null);
-        this.skill.setTimers(1.15, cast 12, null);
+        this.skill.setTimers(Const.value0("PullBombTiming"), cast Const.value1("PullBombTiming"), null);
         this.skill.dynOnChargeStart = function() {
         this._level.fx.pullTrapTrigger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 4308567);
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -84,7 +84,7 @@ class PullBomb extends en.LevelTrap {
                 a.dmgType = DamageType.Electricity;
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e.setAffectS(8, this.isOpponent(e) ? 0.5 : 1.5);
+                    e.setAffectS(8, this.isOpponent(e) ? Const.value1("PullBombHeroDmg") : Const.value1("PullBombMobDmg"));
                 }
             }
         }
@@ -577,7 +577,7 @@ class PullBomb extends en.LevelTrap {
                     var value7: Float = value6 - e2.hei * 0.5;
                     dist = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - value7) * (value4 - value7));
                 }
-                if (24.0 * (cast 10) + e2.radius >= dist) {
+                if (24.0 * (cast Const.value1("PullBombRadius")) + e2.radius >= dist) {
                     var warnLevel: Float;
                     warnLevel = this.warnLevel;
                     var dist: Float;
@@ -612,7 +612,7 @@ class PullBomb extends en.LevelTrap {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value16: Float = 1.0 - (dist - (cast 4)) / ((cast 10) - (cast 4));
+                    var value16: Float = 1.0 - (dist - (cast Const.value0("PullBombRadius"))) / ((cast Const.value1("PullBombRadius")) - (cast Const.value0("PullBombRadius")));
                     var warnLevel3: Float = (value16 < warnLevel ? warnLevel : value16);
                     this.warnLevel = warnLevel3;
                 }

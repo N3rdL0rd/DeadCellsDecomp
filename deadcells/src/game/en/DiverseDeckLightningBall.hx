@@ -160,7 +160,7 @@ class DiverseDeckLightningBall extends Entity {
                 itemData = (item3.getItemData());
             }
             var dotDmg: Float = parentHero.getDoTValue(powerItem, itemData.props.dps, e, null);
-            e.setAffectS(91, cast 3, dotDmg, null);
+            e.setAffectS(91, cast Const.value0("ShockAffectDuration"), dotDmg, null);
             var i: Int = 0;
             var power4: pow.DiverseDeck.DiverseDeckBase = this.power;
             if (power4.item == null) {

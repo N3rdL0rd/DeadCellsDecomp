@@ -215,7 +215,7 @@ class BeholderTtcl extends en.Mob {
             }
         }
         if (x == 24) {
-            this.fxSweep.get_anim().genSpeed = (isActive ? 0.05 : 0.5);
+            this.fxSweep.get_anim().genSpeed = (isActive ? Const.value0("TimeDistorsionMul") : 0.5);
         }
     }
 

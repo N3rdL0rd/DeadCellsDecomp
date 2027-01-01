@@ -20,9 +20,9 @@ class MoneyDoor extends en.inter.Door {
         this.hei = 96.0;
         this.radius = 24.0;
         if (customId == 1) {
-            super.initLife(Const.scaleMobLifeToTier((cast 550 : Float), this._level.map.mobDmgTier), null);
+            super.initLife(Const.scaleMobLifeToTier((cast Const.value1("MoneyDoorLife") : Float), this._level.map.mobDmgTier), null);
         } else {
-            super.initLife(Const.scaleMobLifeToTier((cast 290 : Float), this._level.map.mobDmgTier), null);
+            super.initLife(Const.scaleMobLifeToTier((cast Const.value0("MoneyDoorLife") : Float), this._level.map.mobDmgTier), null);
         }
         super.set_closed(true);
         super.set_breakable(cast(this.get_curse(), Int) > 0);
@@ -82,7 +82,7 @@ class MoneyDoor extends en.inter.Door {
         var face: HSprite = this.face;
                 face.set(null, "goldDoorBroken");
         this._level.game.hero.curse(cast(this.get_curse(), Int), null);
-        this._level.game.addScore(this, Std.int(cast 25));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreGoldDoor")));
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -105,7 +105,7 @@ class MoneyDoor extends en.inter.Door {
         }
         this._level.fx.customMask(15979416, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         super.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), 400, 0.8);
-        this._level.game.addScore(this, Std.int(cast 25));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreGoldDoor")));
         super.disableBar();
     }
 

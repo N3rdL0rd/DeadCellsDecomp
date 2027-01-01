@@ -71,7 +71,7 @@ class BatDasher extends en.mob.Bat {
         if (this.shouldDecideAttackAngle(atk)) {
             this.decideChargeAng();
         } else {
-            if (((atk.chargeF : Float) > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0) > 0.35) {
+            if (((atk.chargeF : Float) > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0) > Const.value0("AngDecisionDelay")) {
                 aTarget = this.aTarget;
                 dir = ((aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir) {
@@ -471,7 +471,7 @@ class BatDasher extends en.mob.Bat {
             } else {
                 var s: Float = this.chargeSpeed;
                 if (this.affects[24].length > 0) {
-                    s *= 0.05;
+                    s *= Const.value0("TimeDistorsionMul");
                 }
                 if (this.affects[133].length > 0) {
                     s *= super.get_slowFactor();

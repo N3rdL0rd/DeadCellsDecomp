@@ -519,7 +519,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 var isSuccess: Bool = a.isSuccess();
                 if (isSuccess && discharge) {
                     e.setAffectS(8, cast(this.itemInf.props.duration2, Float));
-                    e.setAffectS(91, (3:Int), Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                    e.setAffectS(91, (Const.value0("ShockAffectDuration"):Int), Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                 }
                 var i: Int = 0;
                 var n: Int = (discharge ? 3 : 1);

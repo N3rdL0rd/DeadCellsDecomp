@@ -296,7 +296,7 @@ class RichterPause extends Pause {
                         });
                     }
                     this.destroyed = true;
-                    Audio.ME.stopMusic(0.3);
+                    Audio.ME.stopMusic(Const.value0("Transition"));
                     Main.ME.writeSave();
                     Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
                     return;
@@ -649,9 +649,9 @@ class RichterPause extends Pause {
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4273 = this.cd;
-                cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer4273.baseFps, true, null);
+                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer4273.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
-                cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(11)) : Bool)
                 && !this.cd.has("moveLock") : this.controller.isPressedDir(11);
@@ -685,9 +685,9 @@ class RichterPause extends Pause {
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8653 = this.cd;
-                cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer8653.baseFps, true, null);
+                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer8653.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
-                cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(12);

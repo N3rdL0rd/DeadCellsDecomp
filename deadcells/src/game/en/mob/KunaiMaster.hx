@@ -366,7 +366,7 @@ class KunaiMaster extends en.Mob {
             dist = Math.sqrt(distSq);
         }
         var noColl: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
+        if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
@@ -775,7 +775,7 @@ class KunaiMaster extends en.Mob {
         var p: HParticle = this._level.fx.playAnimOld("shot", super.get_shootX() + Math.cos(ang) * 30.0, this.get_shootY() + Math.sin(ang) * 30.0, this.dir, null, null, null);
         p.scaleX = 1.0;
         p.rotation = ang;
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(310637, 1.0, null);
         var bSpr: HSprite = b.spr;
         bSpr.set(null, "kunai");

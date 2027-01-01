@@ -62,8 +62,8 @@ class Bank extends BiomeDisp {
 
     public function addStoneStamps(): Void {
         var perlin: hxd.Perlin = new hxd.Perlin();
-        var scale: Float = 0.8;
-        var threshold: Float = 0.5;
+        var scale: Float = Const.value1("BankStoneStamp");
+        var threshold: Float = Const.value0("BankStoneStamp");
         var flags: Int = 16777216;
         for (y in 0...(this.lmap.hei >> 1)) {
             for (x in 0...(this.lmap.wid >> 1)) {
@@ -148,7 +148,7 @@ class Bank extends BiomeDisp {
             var hei: Int = (r.hei - 1) * 24;
             var ds: h2d.Graphics = new h2d.Graphics(null);
             ds.blendMode = h2d.BlendMode.Alpha;
-            ds.beginFill(1114154, 0.4);
+            ds.beginFill(Const.color("BankChallengeDarkness"), Const.value0("BankChallengeDarkness"));
             ds.drawRect(posX, posY, wid, hei);
             ds.endFill();
             this.level.scroller.addChildAt(ds, Const.DP_ROOM_BACK);
@@ -257,7 +257,7 @@ class Bank extends BiomeDisp {
                 grad.y = (r.y + m.cy) * 24;
                 grad.scaleX = 2.0;
                 grad.scaleY = 2.5;
-                grad.alpha = 0.4;
+                grad.alpha = Const.value0("BankChallengeDarkness");
                 this.level.scroller.addChildAt(grad, Const.DP_ROOM_BACK);
             }
         }
@@ -541,7 +541,7 @@ class Bank extends BiomeDisp {
         }
         rects = rectangles;
         for (r in rects) {
-            if (Math.random() < 0.5) {
+            if (Math.random() < Const.value0("BankTorchDensity")) {
                 super.addTorch((r.x + r.wid * 0.5) * 24.0, (r.y + r.hei - 2) * 24, null);
             }
         }
@@ -584,7 +584,7 @@ class Bank extends BiomeDisp {
     }
 
     public override function addCeilingStamps(name: String, scale: Null<Float> = 0.15, ratio: Null<Float>): Void {
-        super.addCeilingStamps(name, scale, cast 1);
+        super.addCeilingStamps(name, scale, cast Const.value0("BankCeilingStamp"));
     }
 
     public override function addCeilingStampTile(cx: Int, cy: Int, t: h2d.Tile): Void {

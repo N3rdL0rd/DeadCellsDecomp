@@ -66,7 +66,7 @@ class Ammo extends en.Loot {
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, team: tool.Team) {
         super(lvl, x, y);
         this.item = i;
-        this.magnetDist = cast 99;
+        this.magnetDist = cast Const.value0("AmmoMagnetDist");
         this.magnetMaxDurationS = 0.7;
         this.tailColor = 16749082;
         if (this.spr != null) {
@@ -197,7 +197,7 @@ class Ammo extends en.Loot {
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("snapMaintain", (cast 12) * this.cd.baseFps, false);
+        cd2.setF("snapMaintain", (cast Const.value0("AmmoAutoDrop")) * this.cd.baseFps, false);
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         super.disableAllPhysics();
@@ -533,7 +533,7 @@ class Ammo extends en.Loot {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if (!(3.5 >= dist)) {
+            if (!(Const.value0("AmmoManualPickDist") >= dist)) {
                 if (homunculusEnts.length > 0) {
                     homunculusEnt = homunculusEnts[0];
                     if (homunculusEnt == null) {
@@ -548,7 +548,7 @@ class Ammo extends en.Loot {
                         }
                         value5 = Math.sqrt(distSq2);
                     }
-                    flag4 = value5 <= 3.5;
+                    flag4 = value5 <= Const.value0("AmmoManualPickDist");
                 } else {
                     flag4 = false;
                 }

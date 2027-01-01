@@ -36,7 +36,7 @@ class PreciseBow extends tool.weap.BaseBow {
         var b: en.Bullet = en.Bullet.shoot(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14), 1.1, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = ((super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? en.BulletTail.Line(cast(c, Int), 0.8 + Math.random() * 0.09999999999999998, cast 2) : en.BulletTail.Dots(cast(c, Int))));
         var bSpr: HSprite = b.spr;
         var slib: SpriteLib = null;

@@ -50,7 +50,7 @@ class TriggeredDoor extends en.inter.Door {
             roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
         if (roomAt2.rType == "Collector") {
-            super.initLife(Std.int(cast 2), null);
+            super.initLife(Std.int(cast Const.value0("CollectorDoorLife")), null);
             super.setAffectS(26, 99999.0);
             super.set_breakable(true);
             var user: User = this.getUser();

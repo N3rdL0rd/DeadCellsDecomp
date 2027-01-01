@@ -870,7 +870,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 itemData7 = (item10._itemData);
                             }
-                            e.setAffectS(91, cast 3, itemData7.props.dps2, null);
+                            e.setAffectS(91, cast Const.value0("ShockAffectDuration"), itemData7.props.dps2, null);
                         }
                     }
                 }

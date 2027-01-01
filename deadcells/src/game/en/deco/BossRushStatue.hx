@@ -150,13 +150,13 @@ class BossRushStatue extends Entity {
         this.basementFireRight.set_visible(statueState.basement == 3);
         var loop2: AnimManager = this.cap.get_anim().play("statueBRCap" + statueState.cap, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.1;
+            loop2.stack[loop2.stack.length - 1].speed = Const.value0("BossRushStatue");
         }
         this.capTop.setFrame(statueState.cap);
         this.pant.set(null, statueState.getPantSpriteName());
         var loop3: AnimManager = this.skirt.get_anim().play("statueBRSkirt" + statueState.skirt, null, null).loop(null);
         if (!loop3.destroyed && loop3.stack.length > 0) {
-            loop3.stack[loop3.stack.length - 1].speed = 0.1;
+            loop3.stack[loop3.stack.length - 1].speed = Const.value0("BossRushStatue");
         }
         {
             var skullFrame: Int = statueState.skull - 1;

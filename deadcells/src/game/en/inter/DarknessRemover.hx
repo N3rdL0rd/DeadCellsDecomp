@@ -37,7 +37,7 @@ class DarknessRemover extends en.Interactive {
         this.baseWeight = 0.0;
         this.active = this.permanent;
         this.depleted = false;
-        var maxRadius: Float = (r == null ? (cast 8) * 24.0 * (0.9 + Math.random() * 0.20000000000000007) : cast(r, Float) * 24.0);
+        var maxRadius: Float = (r == null ? (cast Const.value0("FreeDarknessRemover")) * 24.0 * (0.9 + Math.random() * 0.20000000000000007) : cast(r, Float) * 24.0);
         this.maxRadius = maxRadius;
         this.onScreenPadding = 300;
     }
@@ -184,7 +184,7 @@ class DarknessRemover extends en.Interactive {
         }
         this.active = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("alive", (cast 35) * this.cd.baseFps, false);
+        cd2.setF("alive", (cast Const.value1("FreeDarknessRemover")) * this.cd.baseFps, false);
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crypt_light, super.get_headX(), super.get_headY(), null, null, null);

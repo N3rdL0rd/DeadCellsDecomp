@@ -273,7 +273,7 @@ absDiff;
         if (this.cd.has("jumping")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("jumping");
-            this.frict = 0.3;
+            this.frict = Const.value0("EntityFriction");
         }
     }
 

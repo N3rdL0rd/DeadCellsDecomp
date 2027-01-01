@@ -414,7 +414,7 @@ class MobsGen {
             noFlag = false;
         }
         if (noFlag) {
-            this.minMobs = Std.int(cast 60);
+            this.minMobs = Std.int(cast Const.value0("PerfectKillsCount"));
             if (this.lInfos.props.minPerfectKillsMobCount != null) {
                 this.minMobs *= cast(this.lInfos.props.minPerfectKillsMobCount, Float);
             }

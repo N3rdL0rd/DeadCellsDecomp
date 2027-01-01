@@ -14,7 +14,7 @@ class BulletBomb extends en.LevelTrap {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = this.yr = 0.5;
-        this.radius = 24.0 * (cast 4);
+        this.radius = 24.0 * (cast Const.value0("TrapBombRadius"));
         this.hei = 24.0;
         super.disableAllPhysics();
     }
@@ -27,14 +27,14 @@ class BulletBomb extends en.LevelTrap {
     public override function init(): Void {
         super.init();
         this.shootSkill = new OldSkill("shoot", this, null);
-        this.shootSkill.setTimers(0.75, 2.5, null);
+        this.shootSkill.setTimers(Const.value0("TrapBombTiming"), Const.value1("TrapBombTiming"), null);
         this.shootSkill.dynOnChargeStart = function() {
         this._level.fx.bombTrapTrigger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16711680);
         this.baseAng = Math.random() * 6.28;
     };
         this.shootSkill.dynOnCharging = function(r): Void { this._level.fx.bombTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 3443659); };
         this.shootSkill.dynOnExecute = function(_arg) {
-            this.scount = Std.int(cast 5);
+            this.scount = Std.int(cast Const.value0("TrapBombShooting"));
         };
     }
 
@@ -51,9 +51,9 @@ class BulletBomb extends en.LevelTrap {
     }
 
     public function shoot(): Void {
-        var ang: Float = this.baseAng + 6.28 / (cast 10) * (1.0 - this.scount / Std.int(cast 5));
-        var n: Int = Std.int(cast 10);
-        var value: Float = this.scount / Std.int(cast 5);
+        var ang: Float = this.baseAng + 6.28 / (cast Const.value0("TrapBombBullets")) * (1.0 - this.scount / Std.int(cast Const.value0("TrapBombShooting")));
+        var n: Int = Std.int(cast Const.value0("TrapBombBullets"));
+        var value: Float = this.scount / Std.int(cast Const.value0("TrapBombShooting"));
         var red: Float = 16044299 >>> 16;
         var mixedRed: Float = red + ((16273415 >>> 16) - red) * value;
         var green: Float = 16044299 >>> 8 & 255;
@@ -110,9 +110,9 @@ class BulletBomb extends en.LevelTrap {
             a = tool.atk.AttackUtils.createFromMob(this, value8, null);
             a.addTag(19);
             var b: en.bu.MagicMissile;
-            b = new en.bu.MagicMissile(this, a, ang + 6.28 * i / n, 0.7, c, i % 2 == 0);
+            b = new en.bu.MagicMissile(this, a, ang + 6.28 * i / n, Const.value0("TrapBombSpeed"), c, i % 2 == 0);
             b.init();
-            b.maxDist = (cast 11) * 4.0 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 4.0 * 24.0;
             var value15: Float;
             value15 = 0.3 * i / (n - 1);
             b.bulletDelayF = (0.03 + value15 <= 0.0 ? 0.0 : 60.0 * (0.03 + value15));
@@ -154,7 +154,7 @@ class BulletBomb extends en.LevelTrap {
                 }
             }
         }
-        if (this.scount > 0 && !this.cd.hasSetS("shoot", 0.3, false)) {
+        if (this.scount > 0 && !this.cd.hasSetS("shoot", Const.value1("TrapBombShooting"), false)) {
             this.shoot();
             this.scount--;
         }

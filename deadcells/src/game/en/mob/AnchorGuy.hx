@@ -663,7 +663,7 @@ class AnchorGuy extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var distanceMax: Float = cast 15;
+        var distanceMax: Float = cast Const.value0("DetectRange");
         var roomAt: Room;
         if (this._level == null) {
             roomAt = null;

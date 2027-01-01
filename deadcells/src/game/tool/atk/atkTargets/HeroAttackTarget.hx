@@ -431,7 +431,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 reduce += cast(Data.affix.byId.get("BulletArmor").props.prct, Float) * n;
             }
         }
-        var reduce2: Float = (reduce > 0.3 ? 0.3 : reduce);
+        var reduce2: Float = (reduce > Const.value0("MaxDamageReduction") ? Const.value0("MaxDamageReduction") : reduce);
         var dmgReduceMul2: Float = dmgReduceMul * (1.0 - reduce2);
         dmgReduceMul = dmgReduceMul2;
         if (this.parent.affects[117].length > 0) {
@@ -462,10 +462,10 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 this.parent.setAffectS(72, cast(inf.props.duration, Float));
                 return this.parent.maxLife * cast(inf.props.prct, Float);
             }
-            return this.parent.maxLife * 0.3;
+            return this.parent.maxLife * Const.value0("TrapDamageMax");
         }
         if (atk.dmgType == DamageType.Fall) {
-            return this.parent.maxLife * 0.15;
+            return this.parent.maxLife * Const.value0("HeroFallDamageMax");
         }
         return super.computeDamageCap(atk);
     }

@@ -17,11 +17,11 @@ class InfiniteBow extends tool.weap.BaseBow {
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
-        var ang: Float = super.getBowTargetAng(cast 11, null, null);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), (atk.hasTag(2) ? 1.5 : 0.7), null);
         b.spr.set(null, atk.hasTag(2) ? "markArrow" : "smallArrow");
         var bSpr: HSprite = b.spr;

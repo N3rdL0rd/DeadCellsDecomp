@@ -896,13 +896,13 @@ class CollectorPanel extends Process {
         var value: Float;
         if (this.cd.has("investFast")) {
             var value2: Float = this.adds / 30.0;
-            value = 0.06 * (1.0 - 0.95 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)));
+            value = Const.value1("MenuAutoFire") * (1.0 - 0.95 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)));
         } else {
-            value = 0.2;
+            value = Const.value0("MenuAutoFire");
         }
         cd3.setF("investLock", value * cd2.baseFps, true, null);
         var cd4: Cooldown = this.cd;
-        cd4.setF("investFast", 0.3 * this.cd.baseFps, true, null);
+        cd4.setF("investFast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
         this.adds++;
         return true;
     }
@@ -1156,8 +1156,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryDecSel();
                     var cooldownOwner2 = this.cd;
                     var cooldownRate2 = this.cd;
-                    cooldownOwner2.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate2.baseFps, true, null);
-                    this.cd.setS("moveFast", 0.3, true, null);
+                    cooldownOwner2.setF("moveLock", (this.cd.has("moveFast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cooldownRate2.baseFps, true, null);
+                    this.cd.setS("moveFast", Const.value0("MenuAutoFireDelay"), true, null);
                 }
                 var metaList5: MetaList = this.metaList;
                 var flag2: Bool;
@@ -1206,8 +1206,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryIncSel();
                     var cooldownOwner = this.cd;
                     var cooldownRate = this.cd;
-                    cooldownOwner.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate.baseFps, true, null);
-                    this.cd.setS("moveFast", 0.3, true, null);
+                    cooldownOwner.setF("moveLock", (this.cd.has("moveFast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cooldownRate.baseFps, true, null);
+                    this.cd.setS("moveFast", Const.value0("MenuAutoFireDelay"), true, null);
                 } else {
                     var isDownDir3: Bool = this.controller.isDownDir(10);
                     var flag3: Bool;

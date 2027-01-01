@@ -295,7 +295,7 @@ class CursedChest extends en.Interactive {
         if (this.isOpen) {
             return;
         }
-        this._level.game.addScore(this, Std.int(cast 5));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreCursedChest")));
         this.isOpen = true;
         super.set_targetable(false);
         this.baseWeight = 0.0;
@@ -369,7 +369,7 @@ class CursedChest extends en.Interactive {
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "curse":
-                this._level.game.hero.curse(this._level.game.data.cgData != null && this._level.game.data.cgData.cursedChestNumCurse >= 0 ? this._level.game.data.cgData.cursedChestNumCurse : Std.int(cast 10), null);
+                this._level.game.hero.curse(this._level.game.data.cgData != null && this._level.game.data.cgData.cursedChestNumCurse >= 0 ? this._level.game.data.cgData.cursedChestNumCurse : Std.int(cast Const.value1("CursedChest")), null);
             case "dropContent":
                 var c: tool.InventItem = this.contents.shift();
                 if (c != null) {

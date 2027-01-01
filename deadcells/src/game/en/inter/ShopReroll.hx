@@ -28,7 +28,7 @@ class ShopReroll extends en.Interactive {
         super.setAffectS(31, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("initDelay", 0.5 * this.cd.baseFps, false);
-        this.remainUses = Std.int(cast 4);
+        this.remainUses = Std.int(cast Const.value0("MaxShopRerolls"));
     }
 
     public override function setDepth(layer: Int): Void {
@@ -502,9 +502,9 @@ class ShopReroll extends en.Interactive {
             }
         }
         var x: Int = this.boothX;
-        var n: Int = Std.int(cast 3);
+        var n: Int = Std.int(cast Const.value0("MaxShopItems"));
         var i: Int = 0;
-        var rerollAffixCount: Int = Std.int(cast 4) + 1 - this.remainUses;
+        var rerollAffixCount: Int = Std.int(cast Const.value0("MaxShopRerolls")) + 1 - this.remainUses;
         var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
         while (n > 0) {
             var roomAt: Room;
@@ -549,7 +549,7 @@ class ShopReroll extends en.Interactive {
                 var value2: Float = eCy3 + e.yr;
                 var eHei: Float = e.hei;
                 fx2.shopReroll(value * 24.0, value2 * 24.0 - e.hei * 0.5, 16754176);
-                x += Std.int(cast 3);
+                x += Std.int(cast Const.value0("ShopItemDistance"));
                 n--;
                 var roomAt3: Room;
                 if (this._level == null) {

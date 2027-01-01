@@ -126,7 +126,7 @@ class Harpy extends en.Mob {
                 this.decideChargeAng();
             } else {
                 var framesToSec: Float = atk.chargeF > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0;
-                if (framesToSec > 0.35) {
+                if (framesToSec > Const.value0("AngDecisionDelay")) {
                     var aTarget: Entity = this.aTarget;
                     var dir: Int = aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1);
                     this.dir = dir;
@@ -301,7 +301,7 @@ class Harpy extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
-        if (dist < (cast 15) * 0.7) {
+        if (dist < (cast Const.value0("DetectRange")) * 0.7) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
@@ -653,7 +653,7 @@ class Harpy extends en.Mob {
                     flag = false;
                 }
                 if (flag) {
-                    e.addThreat(this.aTarget, (cast 3) / 30.0, cast 25);
+                    e.addThreat(this.aTarget, (cast Const.value0("DetectThreat")) / 30.0, cast Const.value1("DetectThreat"));
                 }
             }
             this._level.fx.batWakeUp(this);

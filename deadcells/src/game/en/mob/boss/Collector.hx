@@ -630,7 +630,7 @@ class Collector extends en.mob.Boss {
         if (!announced7) {
             var bigStompSkill: OldSkill = this.bigStompSkill;
             announced6 = bigStompSkill.chargeF > 0.0 ? bigStompSkill.framesToSec(bigStompSkill.chargeF) : 0.0;
-            flag = announced6 <= 0.32;
+            flag = announced6 <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }
@@ -959,7 +959,7 @@ class Collector extends en.mob.Boss {
             } else {
                 framesToSec2 = 0.0;
             }
-            flag = framesToSec2 <= 0.32;
+            flag = framesToSec2 <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }
@@ -1099,7 +1099,7 @@ class Collector extends en.mob.Boss {
             } else {
                 framesToSec3 = 0.0;
             }
-            flag = framesToSec3 <= 0.32;
+            flag = framesToSec3 <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }
@@ -1438,7 +1438,7 @@ class Collector extends en.mob.Boss {
             } else {
                 framesToSec2 = 0.0;
             }
-            flag = framesToSec2 <= 0.32;
+            flag = framesToSec2 <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }
@@ -1500,7 +1500,7 @@ class Collector extends en.mob.Boss {
             } else {
                 framesToSec = 0.0;
             }
-            flag = framesToSec <= 0.32;
+            flag = framesToSec <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }

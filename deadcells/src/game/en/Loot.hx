@@ -149,8 +149,8 @@ class Loot extends Entity {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.tailColor = 33023;
-        this.magnetDist = 1.5;
-        this.pickDist = cast 1;
+        this.magnetDist = Const.value0("LootMagnetDist");
+        this.pickDist = cast Const.value0("LootPickDist");
         if (this.spr != null) {
             var sprPivot: SpritePivot = this.spr.pivot;
             sprPivot.centerFactorX = 0.5;

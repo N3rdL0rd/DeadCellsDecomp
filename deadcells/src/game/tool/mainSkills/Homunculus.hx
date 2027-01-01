@@ -45,7 +45,7 @@ class Homunculus extends tool.HeroMainSkill {
                 var metaBit: Null<Int> = 0;
                 var visualBit: Null<Int> = null;
                 var infosFlagsProps: Data.Level_flagsProps = this.hero._level.map.infos.flagsProps;
-                !(genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > 0.1;
+                !(genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > Const.value0("HomSkill");
             }) : false)) {
                 this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
                 return false;

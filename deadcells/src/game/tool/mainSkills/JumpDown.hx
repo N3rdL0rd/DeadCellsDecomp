@@ -15,7 +15,7 @@ class JumpDown extends tool.HeroMainSkill {
 
     public override function init(): Void {
         super.init();
-        this.holdNormalJumpLock = 0.3;
+        this.holdNormalJumpLock = Const.value0("HeroHoldNormalJumpLock");
         this.blackboard = (cast this.hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard) : tool.mainSkills.blackboards.JumpBlackBoard);
     }
 
@@ -219,7 +219,7 @@ class JumpDown extends tool.HeroMainSkill {
                     if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
                     }
-                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", Const.value0("DiveAttackDoubleTapTime") * this.hero.cd.baseFps, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;

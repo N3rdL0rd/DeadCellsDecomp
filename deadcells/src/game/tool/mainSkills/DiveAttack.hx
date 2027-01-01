@@ -114,7 +114,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
                     }
-                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", Const.value0("DiveAttackDoubleTapTime") * this.hero.cd.baseFps, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;

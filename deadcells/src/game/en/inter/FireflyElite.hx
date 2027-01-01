@@ -81,7 +81,7 @@ class FireflyElite extends en.Interactive {
         this.shootAng = shootAng;
         var t: Float = this.skillInf.charge;
         this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), t, 15176728);
-        this._level.fx.linePreviewFaded(this.get_shootX(), this.get_shootY(), this.shootAng, (cast 11) * 24.0, t, 15418388, null);
+        this._level.fx.linePreviewFaded(this.get_shootX(), this.get_shootY(), this.shootAng, (cast Const.value0("ShootRange")) * 24.0, t, 15418388, null);
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
         this.shootCount = cast(this.skillInf.props.count, Int);

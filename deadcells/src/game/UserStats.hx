@@ -545,7 +545,7 @@ class UserStats implements hxbit.Serializable {
         if (by.inventory.hasItem("EvilSword")) {
             Achievements.setAchievement(EAchievement.EQUIP_ENDGAME_CURSEDSWORD);
         }
-        if (pr.Game.ME.data.debt >= Std.int(cast 2000) * Std.int(cast 10)) {
+        if (pr.Game.ME.data.debt >= Std.int(cast Const.value0("BankMoneyBaseLendAmount")) * Std.int(cast Const.value0("BankMoneyMachineUses"))) {
             Achievements.setAchievement(EAchievement.FEAT_DEBT);
         }
         if (pr.Game.ME.user.br_numActivated() >= 1) {

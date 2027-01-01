@@ -1828,7 +1828,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var xPx: Float = (this.cx + this.xr) * 24.0;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var dist: Float = Math.sqrt((xPx - eOffX) * (xPx - eOffX) + (centerY - eOffY) * (centerY - eOffY));
-                var value7: Float = dist / ((cast 18) * 24.0);
+                var value7: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var fx: Float = n;
                 var fy: Float = n2;
                 e.render(fx, fy, value - 20.0, ty, (value7 < 0.0 ? 0.0 : (value7 > 1.0 ? 1.0 : value7)));
@@ -1860,7 +1860,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var xPx: Float = (this.cx + this.xr) * 24.0;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var dist: Float = Math.sqrt((xPx - eOffX2) * (xPx - eOffX2) + (centerY - eOffY2) * (centerY - eOffY2));
-                var value16: Float = dist / ((cast 18) * 24.0);
+                var value16: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var fx: Float = n3;
                 var fy: Float = n4;
                 e.render(fx, fy, value10 - 20.0, ty, (value16 < 0.0 ? 0.0 : (value16 > 1.0 ? 1.0 : value16)));
@@ -1892,7 +1892,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var xPx: Float = (this.cx + this.xr) * 24.0;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var dist: Float = Math.sqrt((xPx - eOffX3) * (xPx - eOffX3) + (centerY - eOffY3) * (centerY - eOffY3));
-                var value25: Float = dist / ((cast 18) / 2.0 * 24.0);
+                var value25: Float = dist / ((cast Const.value0("HomMaxDist")) / 2.0 * 24.0);
                 var fx: Float = n5;
                 var fy: Float = n6;
                 e.render(fx, fy, value19 - 20.0, ty, (value25 < 0.0 ? 0.0 : (value25 > 1.0 ? 1.0 : value25)));
@@ -1924,7 +1924,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var xPx: Float = (this.cx + this.xr) * 24.0;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var dist: Float = Math.sqrt((xPx - eOffX4) * (xPx - eOffX4) + (centerY - eOffY4) * (centerY - eOffY4));
-                var value34: Float = dist / ((cast 18) / 2.0 * 24.0);
+                var value34: Float = dist / ((cast Const.value0("HomMaxDist")) / 2.0 * 24.0);
                 var dx2: Float = dx;
                 var fy: Float = n8;
                 e.render(dx2, fy, value28 + 20.0, ty, (value34 < 0.0 ? 0.0 : (value34 > 1.0 ? 1.0 : value34)));
@@ -1956,7 +1956,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var xPx: Float = (this.cx + this.xr) * 24.0;
                 var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var dist: Float = Math.sqrt((xPx - eOffX5) * (xPx - eOffX5) + (centerY - eOffY5) * (centerY - eOffY5));
-                var value43: Float = dist / ((cast 18) * 24.0);
+                var value43: Float = dist / ((cast Const.value0("HomMaxDist")) * 24.0);
                 var dx2: Float = dx;
                 var fy: Float = n10;
                 e.render(dx2, fy, value37 + 20.0, ty, (value43 < 0.0 ? 0.0 : (value43 > 1.0 ? 1.0 : value43)));
@@ -1989,7 +1989,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var eOffY6: Float = e.offY;
                     var xPx: Float = (this.cx + this.xr) * 24.0;
                     var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value52: Float = Math.sqrt((xPx - eOffX6) * (xPx - eOffX6) + (centerY - eOffY6) * (centerY - eOffY6)) / ((cast 18) * 24.0);
+                    var value52: Float = Math.sqrt((xPx - eOffX6) * (xPx - eOffX6) + (centerY - eOffY6) * (centerY - eOffY6)) / ((cast Const.value0("HomMaxDist")) * 24.0);
                     value49 = (value52 < 0.0 ? 0.0 : (value52 > 1.0 ? 1.0 : value52));
                 }
                 var fx: Float = n11;

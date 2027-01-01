@@ -1059,7 +1059,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             var ldatFlagsProps: Data.Level_flagsProps = ldat.flagsProps;
         this.scroller = new LightedLayers(this, (n2 != null ? ldatFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : (n3 != null ? ldatFlagsProps.lootFlags.toInt() & 1 << cast(n3, Int) != 0 : (n4 != null ? ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(n4, Int) != 0 : (n5 != null ? ldatFlagsProps.metaFlags.toInt() & 1 << cast(n5, Int) != 0 : n6 == null || ldatFlagsProps.visualFlags.toInt() & 1 << cast(n6, Int) != 0)))));
         var bgAlpha: Float = 255.0;
-        this.scroller.backgroundColor = Std.int(bgAlpha) << 24 | 11265535;
+        this.scroller.backgroundColor = Std.int(bgAlpha) << 24 | Const.color("EngineBgColor");
         this.root.addChildAt(this.scroller, Const.ROOT_DP_MAIN);
         tool.OnionSkin.alloc(this, 128);
         Boot.tryRender();
@@ -1201,7 +1201,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             (cast this.sbPendulum_ChainBack.addShader(glowShader) : GlowKey);
             (cast this.sbPendulum_ChainFront.addShader(glowShader) : GlowKey);
         }
-        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), null);
+        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), null);
         var maskTile: h2d.Tile = this.mask.tile;
         maskTile.dx = -Std.int(0.5 * maskTile.width);
         maskTile.dy = -Std.int(0.5 * maskTile.height);
@@ -2237,13 +2237,13 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                 if (trapped) {
                                     e.isTrapped = true;
                                     var i: Int = 0;
-                                    var n9: Int = Std.int(cast 5);
+                                    var n9: Int = Std.int(cast Const.value0("FakeBigTreasureMobs"));
                                     while (i < n9) {
                                         i++;
                                         e.addMobContent("Zombie");
                                     }
                                     var i2 = 0;
-                                    var n10: Int = Std.int(cast 12);
+                                    var n10: Int = Std.int(cast Const.value1("FakeBigTreasureMobs"));
                                     while (i2 < n10) {
                                         i2++;
                                         e.addMobContent("S_Fly");
@@ -2409,7 +2409,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     var dir: Int = (enter != null && enter.cx > m.cx + (m.width >> 1) ? 1 : -1);
                     var shopStall = new en.deco.ShopStall(this,r.x+m.cx+(m.width>>1),r.y+m.cy+(m.height-1),dir,type);
                     shopStall.init();
-                    var nitems = Std.int(cast 3);
+                    var nitems = Std.int(cast Const.value0("MaxShopItems"));
                     var twid = 3 * (nitems - 1) + 1 + 6;
                     var offX: Int = m.width - twid >> 1;
                     var cx = r.x + m.cx + offX + (dir == 1 ? 0 : 6);
@@ -2438,40 +2438,40 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                     n2++;
                                     var oldShopCategory: en.inter.OldShopCategory = new en.inter.OldShopCategory(this, cx, cy, group);
                                     oldShopCategory.init();
-                                    cx += Std.int(cast 3);
+                                    cx += Std.int(cast Const.value0("ShopItemDistance"));
                                 }
                                 (new en.inter.OldShopCategory(this, cx, cy, null)).init();
                             } else {
                                 var gid: String = "Brutality";
                                 var shopCategory: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory.init();
-                                cx += Std.int(cast 3);
+                                cx += Std.int(cast Const.value0("ShopItemDistance"));
                                 gid = "Tactic";
                                 var shopCategory2: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory2.init();
-                                cx += Std.int(cast 3);
+                                cx += Std.int(cast Const.value0("ShopItemDistance"));
                                 gid = "Survival";
                                 var shopCategory3: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory3.init();
-                                cx += Std.int(cast 3);
+                                cx += Std.int(cast Const.value0("ShopItemDistance"));
                                 (new en.inter.ShopCategory(this, cx, cy, null)).init();
                             }
                             if (hasReroll) {
-                                var shopReroll = new en.inter.ShopReroll(this,baseX+Std.int(cast 3)*Std.int(cast 3),cy,baseX);
+                                var shopReroll = new en.inter.ShopReroll(this,baseX+Std.int(cast Const.value0("ShopItemDistance"))*Std.int(cast Const.value0("ShopItemDistance")),cy,baseX);
                                 shopReroll.init();
                                 shopReroll.visible = false;
                             }
                         } else {
-                            var n: Int = Std.int(cast 3);
+                            var n: Int = Std.int(cast Const.value0("MaxShopItems"));
                             while(n > 0 && mdat.items.length > 0) { var mi = mdat.items.shift();
                                 var cy: Int = this.map.getGroundY(cx, r.y + m.cy);
-                                var shopBooth = new en.inter.ShopBooth(this,cx,cy,mi.i,this.game.isBossRush()? Std.int(cast 1750):mi.p);
+                                var shopBooth = new en.inter.ShopBooth(this,cx,cy,mi.i,this.game.isBossRush()? Std.int(cast Const.value0("BRShopPrice")):mi.p);
                                 shopBooth.init();
-                                cx += Std.int(cast 3);
+                                cx += Std.int(cast Const.value0("ShopItemDistance"));
                                 n--;
                             }
                             if (hasReroll) {
-                                (new en.inter.ShopReroll(this,baseX+Std.int(cast 3)*Std.int(cast 3),cy,baseX)).init();
+                                (new en.inter.ShopReroll(this,baseX+Std.int(cast Const.value0("ShopItemDistance"))*Std.int(cast Const.value0("ShopItemDistance")),cy,baseX)).init();
                             }
                         }
                     }
@@ -4544,7 +4544,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     if ((if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
                         var radius: Float = Std.parseFloat(m.customId);
                         if (Math.isNaN(radius) || radius == 0.0) {
-                            radius = cast 8;
+                            radius = cast Const.value0("FreeDarknessRemover");
                         }
                         var flag: Null<Bool> = radius < 0.0;
                         if (flag == null) {

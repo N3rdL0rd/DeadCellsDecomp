@@ -131,7 +131,7 @@ class GoldNugget extends en.Interactive {
             remain -= cval;
             i++;
         }
-        this._level.game.addScore(this, Std.int(cast 8));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreGoldNugget")));
         super.onDie();
     }
 

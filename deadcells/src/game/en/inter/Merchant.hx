@@ -94,7 +94,7 @@ class Merchant extends en.Interactive {
             desk.scaleX = -this.dir;
             this._level.scroller.addChildAt(desk, Const.DP_ROOM_BACK_DECO);
         } else {
-            var mimicTransTime: Float = 0.6;
+            var mimicTransTime: Float = Const.value0("ShopMimicTransformationTime");
             switch (Type.enumIndex(this.type)) {
                 case 2:
                     this.initSprite(Assets.lib.get("atlas/merchantHeal.atlas"), "npcMerchantHealIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);

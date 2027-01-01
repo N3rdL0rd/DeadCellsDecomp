@@ -66,10 +66,10 @@ class BubbleShieldPower extends Power {
             } else {
                 dir = (cBullet.dx > 0.0 ? 1 : -1);
             }
-            ang += 0.3 * dir;
+            ang += Const.value0("CounteredRock") * dir;
         }
         ang += Math.random() * 0.01 * (Std.random(2) * 2 - 1);
-        var speed: Float = (cBullet.isHeavy ? 1.5 : 1.0);
+        var speed: Float = (cBullet.isHeavy ? Const.value1("CounteredRock") : 1.0);
         var color: Int = (cBullet.isHeavy ? 16754944 : (cBullet.ignoreWalls ? 685301 : 2219619));
         var b: en.bu.CounteredBullet = new en.bu.CounteredBullet(owner, cBullet, atk, ang, speed, color);
         b.init();

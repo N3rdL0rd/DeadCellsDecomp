@@ -1874,7 +1874,7 @@ class Options extends OptionsBase {
                             super.addToggleWidget(Lang.t._("Activer le contrôle du Boss"), Lang.t._("Un spectateur tiré au sort parmis ceux s'étant proposé sera le Boss et pourra lancer certaines attaques spéciales !"), function(): Bool {
                                 return Main.ME.options.twitchBoss = !Main.ME.options.twitchBoss;
                             }, Main.ME.options.twitchBoss, this.scrollerFlow);
-                            if (Std.int(cast 3) > 0) {
+                            if (Std.int(cast Const.value0("TwitchGameplayOptions")) > 0) {
                                 super.addToggleWidget(Lang.t._("Activer les modifications de niveau"), Lang.t._("A chaque niveau de transition, les spectateurs pourront choisir une modification (bonne ou mauvaise !) pour le prochain niveau !"), function(): Bool {
                                     return Main.ME.options.twitchLevelsMods = !Main.ME.options.twitchLevelsMods;
                                 }, Main.ME.options.twitchLevelsMods, this.scrollerFlow);
@@ -1888,7 +1888,7 @@ class Options extends OptionsBase {
                             super.addToggleWidget(Lang.t._("Activer les aides aux secrets"), Lang.t._("Les spectateurs pourront vous signaler si ils ont remarqué un secret (mais pas son emplacement, ah ah !)."), function(): Bool {
                                 return Main.ME.options.twitchSecretTip = !Main.ME.options.twitchSecretTip;
                             }, Main.ME.options.twitchSecretTip, this.scrollerFlow);
-                            if (Std.int(cast 0) > 0) {
+                            if (Std.int(cast Const.value0("TwitchTalismanOptions")) > 0) {
                                 super.addToggleWidget(Lang.t._("Activer les améliorations permanentes du Talisman"), Lang.t._("A chaque niveau de transition, les spectateurs choisiront quel amélioration apporter à votre Talisman."), function(): Bool {
                                     return Main.ME.options.twitchTalismanAffix = !Main.ME.options.twitchTalismanAffix;
                                 }, Main.ME.options.twitchTalismanAffix, this.scrollerFlow);

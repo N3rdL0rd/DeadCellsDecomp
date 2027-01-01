@@ -1319,7 +1319,7 @@ class BoilerRoom extends en.Mob {
                 dist = Math.sqrt(distSq);
             }
 
-        return dist <= (cast 15) * cast(this.infos.props.range, Float);
+        return dist <= (cast Const.value0("DetectRange")) * cast(this.infos.props.range, Float);
         } else {
             return false;
         }

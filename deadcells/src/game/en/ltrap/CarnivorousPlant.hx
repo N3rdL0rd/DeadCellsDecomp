@@ -172,7 +172,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
             }
         }
-        var bump: Float = -0.5;
+        var bump: Float = Const.value1("CarnivorousPlantBump");
         var a: tool.atk.AttackData;
         for (e in this._level.getEntities(en.Mob)) {
             var hitArea2: tool.Area = this.hitArea;
@@ -1096,7 +1096,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var flag: Bool;
         if (!this.announced && this.cd.has("close")) {
             var frames: Float = this.cd.getF("close");
-            flag = frames / this.cd.baseFps <= 0.32;
+            flag = frames / this.cd.baseFps <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }

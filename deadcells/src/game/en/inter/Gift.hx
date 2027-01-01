@@ -17,7 +17,7 @@ class Gift extends en.Interactive {
         this.hei = 60.0;
         this.radius = 36.0;
         this.baseWeight = 6.0;
-        super.initLife(Std.int(cast 250), null);
+        super.initLife(Std.int(cast Const.value0("ChristmasGift")), null);
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
         this.dontStopBullets = true;
@@ -133,7 +133,7 @@ class Gift extends en.Interactive {
     }
 
     public override function onDie(): Void {
-		this._level.game.hero.curse(Std.int(cast 5), null);
+		this._level.game.hero.curse(Std.int(cast Const.value1("ChristmasGift")), null);
 		var e: en.inter.GiftSub = new en.inter.GiftSub(this._level, this.cx, this.cy);
 		e.init();
 		e.xr = this.xr;

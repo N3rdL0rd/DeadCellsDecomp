@@ -71,7 +71,7 @@ class AttackData {
         this.targetFreezeCast = 0.0;
         this.dmgMultiplier = 1.0;
         this.useHeroScaling = s != null && s._team == s._level.teamHero;
-        this.critMul = cast 2;
+        this.critMul = cast Const.value0("CriticalHitMul");
         this.hitResult = HitResult.Normal;
         this.dmgType = DamageType.Physical;
         this.affixes = null;

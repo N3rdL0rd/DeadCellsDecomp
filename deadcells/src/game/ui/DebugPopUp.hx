@@ -278,8 +278,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getPreviousInteractive(this.focus));
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps1.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller3.isDownDir(12);
@@ -287,8 +287,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getNextInteractive(this.focus));
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps2.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller4.isDownDir(12);
@@ -339,8 +339,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getRightInteractive(this.focus));
                 var cdRecv3 = this.cd;
                 var cdFps3 = this.cd;
-                cdRecv3.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps3.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv3.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps3.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir2: Bool = controller12.isPressedDir(11);
@@ -348,8 +348,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getLeftInteractive(this.focus));
                 var cdRecv4 = this.cd;
                 var cdFps4 = this.cd;
-                cdRecv4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps4.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps4.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var isPressed7: Bool = controller13.isPressed(14);

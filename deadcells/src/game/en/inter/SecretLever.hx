@@ -221,7 +221,7 @@ class SecretLever extends en.Interactive {
             }
             if (flag && this.int >= 0.1) {
                 var heroCd: tool.Cooldown = this._level.game.hero.cd;
-                heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
+                heroCd.setF("sawSecretRecently", (cast Const.value0("TwitchRecentSecretTimeout")) * this._level.game.hero.cd.baseFps, false);
             }
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = this.int;

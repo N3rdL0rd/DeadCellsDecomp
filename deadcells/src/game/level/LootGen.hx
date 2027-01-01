@@ -697,7 +697,7 @@ class LootGen {
             var rseed: Rand = this.rseed;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
-            flag3 = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.06;
+            flag3 = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < Const.value0("LegendaryEliteDrop");
         } else {
             flag3 = false;
         }
@@ -774,11 +774,11 @@ class LootGen {
         return false;
     });
             if (weaponLoot != null) {
-                this.finalizeItem(weaponLoot, Std.int(cast 1), boss.r, ["boss"]);
+                this.finalizeItem(weaponLoot, Std.int(cast Const.value0("BossBonusItemLevel")), boss.r, ["boss"]);
                 boss.m.loots.push(LootType.InvItem(weaponLoot));
             }
             if (activeLoot != null) {
-                this.finalizeItem(activeLoot, Std.int(cast 1), boss.r, ["boss"]);
+                this.finalizeItem(activeLoot, Std.int(cast Const.value0("BossBonusItemLevel")), boss.r, ["boss"]);
                 boss.m.loots.push(LootType.InvItem(activeLoot));
             }
             return;
@@ -812,7 +812,7 @@ class LootGen {
                 }
                 continue;
             }
-            this.finalizeItem(item, Std.int(cast 1), boss.r, ["boss"]);
+            this.finalizeItem(item, Std.int(cast Const.value0("BossBonusItemLevel")), boss.r, ["boss"]);
             boss.m.loots.push(LootType.InvItem(item));
         }
     }
@@ -894,7 +894,7 @@ class LootGen {
                     };
                     total * (1.0 + value * value2);};
                 total2 *= 1.0 + this.lInfos.cellBonus;
-                total2 *= 0.25;
+                total2 *= Const.value0("CellMobRatio");
                 total = Std.int((total2 > 0.0 ? total2 + 0.5 : (total2 < 0.0 ? total2 - 0.5 : 0.0)));
                 while(total>0.0 && mobPool.length>0) {
                     var mob:{var m:Mob;var r:Room;} = this.rseed.arraySplice((cast mobPool:Array<Dynamic>));
@@ -1074,7 +1074,7 @@ class LootGen {
             var rseed6: Rand = this.rseed;
             var seed6: Float = (rseed6.seed * 16807.0) % 2147483647.0;
             rseed6.seed = seed6;
-            flag6 = ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 <= 0.03;
+            flag6 = ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 <= Const.value0("CellBonusChance");
         } else {
             flag6 = false;
         }
@@ -1116,7 +1116,7 @@ class LootGen {
                 var seed4: Float = rseed8.seed;
                 var seed7: Float = (seed4 * 16807.0) % 2147483647.0;
                 rseed8.seed = seed7;
-                if (((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 < 0.25) {
+                if (((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 < Const.value0("CellBonusIncentiveRatio")) {
                     var mobEntryM: Mob = mobEntry.m;
                     mobEntryM.loots.push(LootType.GenericCellBonus);
                 }
@@ -1124,7 +1124,7 @@ class LootGen {
                 var seed5: Float = rseed9.seed;
                 var seed8: Float = (seed5 * 16807.0) % 2147483647.0;
                 rseed9.seed = seed8;
-                if (((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
+                if (((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 < Const.value0("GoldBonusIncentiveRatio")) {
                     this.addGemToMob(mobEntry, gems.draw(null));
                 }
             }
@@ -1520,7 +1520,7 @@ class LootGen {
         this.generateLootOnMobs();
         this.rseed = new Rand(this.baseSeed + 12);
         if (this.lFlags & (1 << ((0:Int)))==0
-            && this.rseed.rand()<0.2
+            && this.rseed.rand()<Const.value0("ChallengePortalChance")
             && this.lInfos.group != Data.Level_group.Challenge
             && this.lInfos.group != Data.Level_group.Scoring
             && (pr.Game.ME == null || !pr.Game.ME.isBossRush())) {
@@ -1546,7 +1546,7 @@ class LootGen {
             var rect: tool.CRect;
             var wid: Float;
             if (room.rTemplate == "BaseZChallengeTreasure") {
-                var rect=room.getMarkerRect("SpecialEquipment",null);var gems=this.createGemPack(Std.int((1000:Float)),5);var xOff=-2;for(gem in gems.gems){var item=this.finalizeItem(gem,null,room,["zChallenge"]);this.addFreeItemAt(room,Std.int(rect.cx+rect.wid*0.5)+xOff++,rect.cy+rect.hei-1,item,null);}}
+                var rect=room.getMarkerRect("SpecialEquipment",null);var gems=this.createGemPack(Std.int((Const.value1("PerfectKillsCount"):Float)),5);var xOff=-2;for(gem in gems.gems){var item=this.finalizeItem(gem,null,room,["zChallenge"]);this.addFreeItemAt(room,Std.int(rect.cx+rect.wid*0.5)+xOff++,rect.cy+rect.hei-1,item,null);}}
             switch(room.rType){
                 case "CursedTreasure":
                     if(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).freeObjectDisabled)this.fillRoomLootsWithCursedChestContent(room);
@@ -1606,16 +1606,16 @@ class LootGen {
                                 if (item == null) {
                                     continue;
                                 }
-                                value5 = cast 0;
+                                value5 = cast Const.value0("TimedDoorColorlessItem");
                                 if (value5 != 0.0) {
-                                    this.finalizeItem(item, Std.int(cast 2), room, ["multiTreas", "timed", "colorless"]);
+                                    this.finalizeItem(item, Std.int(cast Const.value0("TimedDoorItemLevelBonus")), room, ["multiTreas", "timed", "colorless"]);
                                 } else {
-                                    this.finalizeItem(item, Std.int(cast 2), room, ["multiTreas", "timed"]);
+                                    this.finalizeItem(item, Std.int(cast Const.value0("TimedDoorItemLevelBonus")), room, ["multiTreas", "timed"]);
                                 }
                                 if(itemUpgradeBonus>0&&item.canBeForged()){
                                     this.upgradeAndRerollItem(item, itemUpgradeBonus);
                                 }
-                                value6 = cast 0;
+                                value6 = cast Const.value0("TimedDoorColorlessItem");
                                 if (value6 != 0.0 && item.canReceiveAffix("Colorless")) {
                                     item.addAffix("Colorless");
                                 }
@@ -1672,14 +1672,14 @@ class LootGen {
                                     props3 = lInfos11.props;
                                     perfectKillsBetterReward2 = props3.perfectKillsBetterReward;
                                     if(cast(perfectKillsBetterReward2,Bool)){
-                                        this.finalizeLegendaryItem(item,Std.int((2:Float)),(null:Room),null);
+                                        this.finalizeLegendaryItem(item,Std.int((Const.value0("TimedDoorItemLevelBonus"):Float)),(null:Room),null);
                                     } else {
-                                        if((0:Float)!=0.0){this.finalizeItem(item,Std.int((2:Float))+bonusItemLevelBank,room,["multiTreas","kills","colorless"]);}else{this.finalizeItem(item,Std.int((2:Float))+bonusItemLevelBank,room,["multiTreas","kills"]);
+                                        if((Const.value0("TimedDoorColorlessItem"):Float)!=0.0){this.finalizeItem(item,Std.int((Const.value0("TimedDoorItemLevelBonus"):Float))+bonusItemLevelBank,room,["multiTreas","kills","colorless"]);}else{this.finalizeItem(item,Std.int((Const.value0("TimedDoorItemLevelBonus"):Float))+bonusItemLevelBank,room,["multiTreas","kills"]);
                                         }
                                         if(itemUpgradeBonus>0&&item.canBeForged()){
                                             this.upgradeAndRerollItem(item, itemUpgradeBonus);
                                         }
-                                        var value17:Float=cast 0;
+                                        var value17:Float=cast Const.value0("TimedDoorColorlessItem");
                                         if (value17 != 0.0 && item.canReceiveAffix("Colorless")) {
                                             item.addAffix("Colorless");
                                         }
@@ -1928,7 +1928,7 @@ class LootGen {
                 }
                 type = null;
                 shopItems = ([] : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>);
-                var rerolls=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopRerolls"))&&this.user.itemMeta.hasUnlockedItem("ShopRerolls")?Std.int((4:Float)):0;var hasCats=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopCategories"))&&this.user.itemMeta.hasUnlockedItem("ShopCategories")&&(pr.Game.ME==null||!pr.Game.ME.isBossRush());
+                var rerolls=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopRerolls"))&&this.user.itemMeta.hasUnlockedItem("ShopRerolls")?Std.int((Const.value0("MaxShopRerolls"):Float)):0;var hasCats=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopCategories"))&&this.user.itemMeta.hasUnlockedItem("ShopCategories")&&(pr.Game.ME==null||!pr.Game.ME.isBossRush());
                 var isActiveType: Bool = false;
                 if (room.genData != null && room.genData.forcedMerchantType != null) {
                     var genDataForcedMerchantType: MerchantType = room.genData.forcedMerchantType;
@@ -2460,20 +2460,20 @@ class LootGen {
                         var ncells=
                         if (room.rType == "TimedTreasure") {
                             var rseed10: Rand = this.rseed;
-                            var value43=Std.int((5:Float));var value14=Std.int((7:Float));
+                            var value43=Std.int((Const.value0("GenericCellTreasure"):Float));var value14=Std.int((Const.value1("GenericCellTreasure"):Float));
                             var seed2: Float = (rseed10.seed * 16807.0) % 2147483647.0;
                             rseed10.seed = seed2;
                             (value43 + (Std.int(seed2) & 1073741823) % ((value14-value43+1):Int)) * this.lootLevel;
                         } else {
                             if(room.rGroup==49){
                                 var rseed11: Rand = this.rseed;
-                                var value43=Std.int((5:Float));var value14=Std.int((7:Float));
+                                var value43=Std.int((Const.value0("AncientTempleCellTreasure"):Float));var value14=Std.int((Const.value1("AncientTempleCellTreasure"):Float));
                                 var seed3: Float = (rseed11.seed * 16807.0) % 2147483647.0;
                                 rseed11.seed = seed3;
                                 (value43 + (Std.int(seed3) & 1073741823) % ((value14-value43+1):Int));
                             } else {
                                 var rseed12: Rand = this.rseed;
-                                var value43=Std.int((5:Float));var value14=Std.int((7:Float));
+                                var value43=Std.int((Const.value0("GenericCellTreasure"):Float));var value14=Std.int((Const.value1("GenericCellTreasure"):Float));
                                 var seed4: Float = (rseed12.seed * 16807.0) % 2147483647.0;
                                 rseed12.seed = seed4;
                                 var value44=(value43 + (Std.int(seed4) & 1073741823) % ((value14-value43+1):Int));
@@ -2494,7 +2494,7 @@ class LootGen {
                             }
                         };
                         if (room.rTemplate == "BaseZChallengeTreasure") {
-                            ncells=Std.int((20:Float));
+                            ncells=Std.int((Const.value0("ZChallengeCells"):Float));
                         }
                         if (marker.customId != null && marker.customId != "") {
                             var parseInt: Null<Int> = Std.parseInt(marker.customId);
@@ -2800,7 +2800,7 @@ class LootGen {
         var content: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         var item: tool.InventItem = this.pickAny(3, 2, 0);
         if (item != null) {
-            this.finalizeItem(item, Std.int(cast 1), room, ["cursed", "colorless"]);
+            this.finalizeItem(item, Std.int(cast Const.value0("CursedItemBonusLevel")), room, ["cursed", "colorless"]);
             if (item.canReceiveAffix("Colorless")) {
                 item.addAffix("Colorless");
             }
@@ -2808,7 +2808,7 @@ class LootGen {
                 item.addAffix("Cursed");
             }
             if (item.canReceiveAffix("QualityUp")) {
-                var upLevel: Int = (this.user.br_hasDifficultyBonus() ? Std.int(cast 3) : Std.int(cast 2));
+                var upLevel: Int = (this.user.br_hasDifficultyBonus() ? Std.int(cast Const.value1("CursedItemUpgradeLevel")) : Std.int(cast Const.value0("CursedItemUpgradeLevel")));
                 this.upgradeAndRerollItem(item, upLevel);
             }
             content.push(item);
@@ -2830,7 +2830,7 @@ class LootGen {
             var rseed: Rand = this.rseed;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
-            if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.25) {
+            if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < Const.value0("CursedChest")) {
                 item = tool.InventItem.fromItem((this.lInfos.group == Data.Level_group.Scoring ? "BigGemScore" : "HugeGem"), this.lootLevel);
                 content.push(item);
                 this.finalizeItem(item, null, room, ["cursed"]);
@@ -2905,9 +2905,9 @@ class LootGen {
             var items: Array<tool.InventItem>;
             var n: Int;
             var i: Int;
-            if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.04 && this.lInfos.group != Data.Level_group.Scoring && !this.isBank) {
+            if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < Const.value0("FakeBigTreasureChance") && this.lInfos.group != Data.Level_group.Scoring && !this.isBank) {
                 items = ([] : Array<tool.InventItem>);
-                n = Std.int(cast 8);
+                n = Std.int(cast Const.value0("FakeBigTreasureCells"));
                 i = 0;
                 while (i < n) {
                     i++;
@@ -2969,7 +2969,7 @@ class LootGen {
                 var rseed3: Rand = this.rseed;
                 var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
                 rseed3.seed = seed2;
-                if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.15 && this.lInfos.group != Data.Level_group.Scoring || this.isBank) {
+                if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < Const.value1("TreasureCells") && this.lInfos.group != Data.Level_group.Scoring || this.isBank) {
                     if (this.isBank) {
                         if (Data.truelle == null) {
                             c = null;
@@ -3039,7 +3039,7 @@ class LootGen {
                         }
                         n = Std.int(cValue2);
                     } else {
-                        n = Std.int(cast 5);
+                        n = Std.int(cast Const.value0("TreasureCells"));
                     }
                     i = 0;
                     while (i < n) {
@@ -4708,7 +4708,7 @@ class LootGen {
             var i: tool.InventItem;
             switch (roomRType) {
                 case "BuyableCellBonus":
-                    moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast 2500), Std.int(cast 25), null);
+                    moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast Const.value0("CellBonusDoor")), Std.int(cast Const.value0("CellBonusDoorCurse")), null);
                 case "BuyableTreasure":
                     var value: Float;
                     var item: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -4755,23 +4755,23 @@ class LootGen {
                             neverCompensateCost = true;
                         }
                         compensate = (neverCompensateCost ? 0.0 : 0.66);
-                        moneyDoorCosts += this.initMoneyDoor(room, i, (i == null ? 0.0 : i.getDefaultPriceWithAffixes() * 0.66), Std.int(cast 10), compensate);
+                        moneyDoorCosts += this.initMoneyDoor(room, i, (i == null ? 0.0 : i.getDefaultPriceWithAffixes() * Const.value0("ItemDoorDiscount")), Std.int(cast Const.value0("DefaultDoorCurse")), compensate);
                     }
                 case "ImmortalityShrine":
-                    moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast 3000), Std.int(cast 40), null);
+                    moneyDoorCosts += this.initMoneyDoor(room, null, Std.int(cast Const.value0("YoloDoor")), Std.int(cast Const.value1("YoloDoor")), null);
             }
             var roomRTemplate: String = room.rTemplate;
             switch (roomRTemplate) {
                 case "BankMoneyDoor_Floor4":
-                    var value2: Float = Std.int(cast 2000) + (cast(100,Int):Float) * (this.lootLevel - 1);
-                    var rounded:Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));                moneyDoorCosts += this.initMoneyDoor(room, null, rounded, Std.int(cast 15), null);
+                    var value2: Float = Std.int(cast Const.value0("U28_BankGoldDoor")) + (cast(100,Int):Float) * (this.lootLevel - 1);
+                    var rounded:Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));                moneyDoorCosts += this.initMoneyDoor(room, null, rounded, Std.int(cast Const.value0("U28_BankGoldDoorCurse")), null);
                 case "BankSpecial4":
-                    var value3: Float = Std.int(cast 500) + (cast(100,Int):Float) * (this.lootLevel - 1);
-                    var rounded:Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));                moneyDoorCosts += this.initMoneyDoor(room, null, rounded, Std.int(cast 5), null);
+                    var value3: Float = Std.int(cast Const.value1("U28_BankGoldDoor")) + (cast(100,Int):Float) * (this.lootLevel - 1);
+                    var rounded:Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));                moneyDoorCosts += this.initMoneyDoor(room, null, rounded, Std.int(cast Const.value1("U28_BankGoldDoorCurse")), null);
                 case "CryptEntrance":
                     if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).chargedObjectDisabled)) {
                         i = this.getFirstFreeItemDataIn(room);
-                        moneyDoorCosts += this.initMoneyDoor(room, i, i.getDefaultPriceWithAffixes(), Std.int(cast 30), null);}
+                        moneyDoorCosts += this.initMoneyDoor(room, i, i.getDefaultPriceWithAffixes(), Std.int(cast Const.value0("CryptLanternDoorCurse")), null);}
                 case "SpecializedShopMap", "SpecializedShopPoke", "SpecializedShopSkin":
                     if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).chargedObjectDisabled)) {
                         i = this.getFirstFreeItemDataIn(room);
@@ -4811,7 +4811,7 @@ class LootGen {
                             }
                             compensate = (cast(i._itemData.commonProps.neverCompensateCost, Bool) ? 0.0 : 0.66);
                             var value4: Float;
-                            moneyDoorCosts += this.initMoneyDoor(room, i, (i == null ? 0.0 : i.getDefaultPriceWithoutAffixes()), Std.int(cast 50), compensate);}}
+                            moneyDoorCosts += this.initMoneyDoor(room, i, (i == null ? 0.0 : i.getDefaultPriceWithoutAffixes()), Std.int(cast Const.value0("SpecializedShopDoorCurse")), compensate);}}
                 default:
                     continue;
             }
@@ -4908,7 +4908,7 @@ class LootGen {
         var minimumGold: Int = this.getMinimumGoldAmount();
         this.generateHiddenGems("SmallGem");
         var rseed2: Rand = this.rseed;
-        this.generateHiddenGems((rseed2.rand() < 0.3 ? "MediumGem" : "SmallGem"));
+        this.generateHiddenGems((rseed2.rand() < Const.value0("HiddenGemGen") ? "MediumGem" : "SmallGem"));
         minimumGold -= this.specificGemOnMobs();
         minimumGold -= this.randomGemOnMobs();
         this.rareCursedGemOnMobs();
@@ -4957,7 +4957,7 @@ class LootGen {
         this.rseed = new Rand(this.baseSeed + 7);
         var rseed5: Rand = this.rseed;
         var avg: Int = libs.MLib.round((0.5 + rseed5.rand() * 0.09999999999999998) * minimumGold / this.mobs.length);
-        var minAvg: Int = Std.int(cast 20);
+        var minAvg: Int = Std.int(cast Const.value0("MinGoldOnMobs"));
         var avg2: Int = (minAvg < avg ? avg : minAvg);
         avg = avg2;
         for (mob in this.mobs) {
@@ -5025,15 +5025,15 @@ class LootGen {
             switch (kind.group.toInt()) {
                 case 0, 1, 2, 3:
                     if (this.user != null && this.user.itemMeta.hasUnlockedItem(kind.id.toString())) {
-                        proba = Std.int(cast 15);
+                        proba = Std.int(cast Const.value0("LegendaryUnlockedActives"));
                     } else {
-                        proba = Std.int(cast 2);
+                        proba = Std.int(cast Const.value0("LegendaryLockedActives"));
                     }
                 case 4, 5, 6:
                     if (this.user != null && this.user.itemMeta.hasUnlockedItem(kind.id.toString())) {
-                        proba = Std.int(cast 40);
+                        proba = Std.int(cast Const.value0("LegendaryUnlockedWeapons"));
                     } else {
-                        proba = Std.int(cast 3);
+                        proba = Std.int(cast Const.value0("LegendaryLockedWeapons"));
                     }
                 default:
                     proba = 0;
@@ -5060,8 +5060,8 @@ class LootGen {
     public function generateLegendaries(): Void {
         var rpSelf = this;
         var legendaryAltarBonus: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.data.legendaryAltarBonus);
-        var bonus: Float = legendaryAltarBonus * 0.15;
-        var chance: Float = 0.02 + bonus;
+        var bonus: Float = legendaryAltarBonus * Const.value0("LegendaryAltarBonus");
+        var chance: Float = Const.value0("LegendaryAltarBase") + bonus;
         var rseed2: Rand = this.rseed;
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
@@ -5117,7 +5117,7 @@ class LootGen {
                     break;
                 }
                 var room: Room = dh.getBest();
-                var bonus: Int = Math.round(cast 1);
+                var bonus: Int = Math.round(cast Const.value0("LegendaryAltarLevelBonus"));
                 var item = this.createLegendaryItem(bonus);
                 var pfs: Array<Platform> = room.map.getRoomPlatforms(room.id, true);
                 var pts: Array<{ var pf: Platform; var x: Int; }> = ([] : Array<{ var pf: Platform; var x: Int; }>);
@@ -5211,8 +5211,8 @@ class LootGen {
             }
         }
         var legendaryMobBonus: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.data.legendaryMobBonus);
-        var bonus = legendaryMobBonus * 0.02;
-        var chance = 0.01 + bonus;
+        var bonus = legendaryMobBonus * Const.value0("LegendaryMobBonus");
+        var chance = Const.value0("LegendaryMobBase") + bonus;
         var rseed5: Rand = this.rseed;
         var seed4: Float = (rseed5.seed * 16807.0) % 2147483647.0;
         rseed5.seed = seed4;
@@ -5251,9 +5251,9 @@ class LootGen {
 
     public function makeGearShop(pool: tool.ItemPool, hasCats: Bool, rerolls: Int, shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, itemGroups: Array<Int>): Void {
         if(!((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null) && ((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).chargedObjectDisabled)){
-            var itemCounts=(rerolls+1)*Std.int(cast 3);
+            var itemCounts=(rerolls+1)*Std.int(cast Const.value0("MaxShopItems"));
             if(hasCats){ if(!((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null) && ((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).oldShopCategories)){
-                    {var t="Brutality";for(r in 0...rerolls+1)for(i in 0...Std.int(cast 3)){
+                    {var t="Brutality";for(r in 0...rerolls+1)for(i in 0...Std.int(cast Const.value0("MaxShopItems"))){
                             var item:tool.InventItem;
                             if(itemGroups!=null){
                                 var selected=[for(el in shopItems)if(el.cat==t)el];
@@ -5415,7 +5415,7 @@ class LootGen {
                             }
                             this._addToShop(shopItems,item,t,null);
                         }}
-                    {var t="Tactic";for(r in 0...rerolls+1)for(i in 0...Std.int(cast 3)){
+                    {var t="Tactic";for(r in 0...rerolls+1)for(i in 0...Std.int(cast Const.value0("MaxShopItems"))){
                             var item:tool.InventItem;
                             if(itemGroups!=null){
                                 var selected=[for(el in shopItems)if(el.cat==t)el];
@@ -5577,7 +5577,7 @@ class LootGen {
                             }
                             this._addToShop(shopItems,item,t,null);
                         }}
-                    {var t="Survival";for(r in 0...rerolls+1)for(i in 0...Std.int(cast 3)){
+                    {var t="Survival";for(r in 0...rerolls+1)for(i in 0...Std.int(cast Const.value0("MaxShopItems"))){
                             var item:tool.InventItem;
                             if(itemGroups!=null){
                                 var selected=[for(el in shopItems)if(el.cat==t)el];
@@ -5740,18 +5740,18 @@ class LootGen {
                             this._addToShop(shopItems,item,t,null);
                         }}
                 }else{
-                    for(group in itemGroups)for(r in 0...rerolls+1)for(i in 0...Std.int(cast 3)){
+                    for(group in itemGroups)for(r in 0...rerolls+1)for(i in 0...Std.int(cast Const.value0("MaxShopItems"))){
                         var item=pool.drawCond(i->i.isGroup(group));
                         this._addToShop(shopItems,item,null,group);
                     }
                 }
             }else{
-                for(r in 0...rerolls+1)for(i in 0...Std.int(cast 3)){
+                for(r in 0...rerolls+1)for(i in 0...Std.int(cast Const.value0("MaxShopItems"))){
                     var item=itemGroups!=null?this.getRandomItemFromGroups(pool,itemGroups,itemCounts,shopItems,null):pool.draw();
                     this._addToShop(shopItems,item,null,null);
                 }
             }
-            var tooFew=shopItems.length<rerolls*Std.int(cast 3)*(hasCats?3:1);
+            var tooFew=shopItems.length<rerolls*Std.int(cast Const.value0("MaxShopItems"))*(hasCats?3:1);
         }
     }
 
@@ -5807,7 +5807,7 @@ class LootGen {
         }
         this._addToShop(shopItems, this.pickHealing(0, 1, false), null, null);
         i = 0;
-        n = Std.int(cast 3) - shopItems.length;
+        n = Std.int(cast Const.value0("MaxShopItems")) - shopItems.length;
         while (i < n) {
             i++;
             this._addToShop(shopItems, this.pickHealing(1, 0, false), null, null);
@@ -5816,7 +5816,7 @@ class LootGen {
 
     public function finalizeShop(type: MerchantType, mItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, room: Room, isMimic: Bool = false): Void {
         if (mItems.length > 0) {
-            var n: Int = Std.int(cast 2);
+            var n: Int = Std.int(cast Const.value0("ShopItemBonus"));
             var itemLevelBonus: Null<Int> = (room.genData.itemLevelBonus != null ? room.genData.itemLevelBonus : 0);
             var iLevelBonus: Int = n + cast(itemLevelBonus, Int);
             var goldImpactRatio: Float = 1.0 / mItems.length;

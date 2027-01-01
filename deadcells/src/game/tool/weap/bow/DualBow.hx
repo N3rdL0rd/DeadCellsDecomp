@@ -152,7 +152,7 @@ class DualBow extends tool.weap.BaseBow {
             var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06, "smallArrow");
             b.enableHeroFalling(null);
             b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));
-            b.maxDist = (cast 11) * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
             var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor3: Int = cast(curSkillInf.glowColor, Int);
             var line: en.BulletTail = en.BulletTail.Line(glowColor3, 0.3, null);

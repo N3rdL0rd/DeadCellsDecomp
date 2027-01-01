@@ -15,7 +15,7 @@ class Shooter extends en.LevelTrap {
 
     public function new(lvl: pr.Level, x: Int, y: Int, shootAng: Float, coolDown: Null<Float>) {
         super(lvl, x, y);
-        var coolDown2: Float = (coolDown == null ? cast 1 : cast(coolDown, Float));
+        var coolDown2: Float = (coolDown == null ? cast Const.value1("TrapShooter") : cast(coolDown, Float));
         this.coolDown = coolDown2;
         this.shootAng = shootAng;
         super.set_team(this._level.teamMob);

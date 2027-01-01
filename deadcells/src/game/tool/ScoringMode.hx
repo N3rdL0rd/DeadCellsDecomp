@@ -72,7 +72,7 @@ class ScoringMode {
     public function getBonusPoints(): Int {
         var bonus: Int = 0;
         if (this.game.hero.countAffect(103) > 0) {
-            bonus = this.game.hero.countAffect(103) * Std.int(cast 5);
+            bonus = this.game.hero.countAffect(103) * Std.int(cast Const.value0("ScoreBonus"));
         }
         return bonus;
     }

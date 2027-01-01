@@ -23,7 +23,7 @@ class RichterDeath extends HeroDeathBase {
         this.wrapper = new h2d.Object(this.root);
         var titleLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
         this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, titleLib);
-        this.titleMask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.root);
+        this.titleMask = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), this.root);
         this.wrapper.alpha = 0.0;
         this.titleMask.alpha = 0.0;
         super.sendDeathStats();

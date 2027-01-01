@@ -415,7 +415,7 @@ class AdeleScytheGhost extends en.Mob {
         this.cd.unset("noContactExplosion");
         this.enableAllPhysics();
         this.baseWeight = 0.0;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         this.hasGravity = false;
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
             this.tw.createS(this.spr.alpha, 0.0, this.teleportInf.charge);

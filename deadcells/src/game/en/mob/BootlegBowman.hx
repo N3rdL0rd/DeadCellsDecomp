@@ -153,7 +153,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         super.initSkills();
         var inf: Data.Mob_skill = super.getOldSkillInfos("bowShoot");
         this.bowAtk = super.createOldMobSkill(inf);
-        this.bowAtk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        this.bowAtk.addFrontRect((Const.value0("ShootRange") : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.bowAtk.dynOnAttackAnim = () -> {
         this.bowAtk.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
@@ -176,7 +176,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                     b.init();
                     b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
                     this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-                    b.maxDist = (cast 11) * 2.0 * 24.0;
+                    b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
                     b.canHit = (value) -> !value.cd.has("arrowHit" + this.__uid);

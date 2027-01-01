@@ -17,8 +17,8 @@ class ElbowBlades extends tool.Weapon {
         this.owner.bdx = 0.0;
     };
         var restoreFriction: (Void -> Void) = function() {
-        this.owner.frict = 0.3;
-        this.owner.bumpFrict = 0.82;
+        this.owner.frict = Const.value0("EntityFriction");
+        this.owner.bumpFrict = Const.value0("EntityBumpFriction");
         this.owner.hasRepelling = true;
     };
         restoreFriction();

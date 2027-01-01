@@ -324,7 +324,7 @@ class User implements hxbit.Serializable {
     }
 
     public function br_exitsLocked(): Bool {
-        return Data.difficulty.all[this.br_numActivated()].exitsLocked && (cast 0) != 0.0;
+        return Data.difficulty.all[this.br_numActivated()].exitsLocked && (cast Const.value0("LockedExits")) != 0.0;
     }
 
     public function br_getForgeCappedRatio(upLevel: Int): Float {

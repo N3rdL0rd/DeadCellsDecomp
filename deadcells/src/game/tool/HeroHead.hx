@@ -994,7 +994,7 @@ class HeroHead implements hxbit.Serializable {
         var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxSmallStar: tool.FxTileCache.FxTile = assetsFxTile._fxSmallStar[Std.random(assetsFxTile._fxSmallStar.length)];
-        var color: Int = 13049661;
+        var color: Int = Const.color("HeroEyeHalo");
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -1558,7 +1558,7 @@ class HeroHead implements hxbit.Serializable {
             tx = this.headNormalSb.x;
             ty = this.headNormalSb.y;
             eyeShine = this.hero.eyeShine;
-            c = (eyeShine ? 16760576 : 15073280);
+            c = (eyeShine ? Const.color("HeroEyeDot") : 15073280);
             fxClass = this.hero._level.fx;
             clamp = MLib.fclamp;
             ceil = MLib.ceil;

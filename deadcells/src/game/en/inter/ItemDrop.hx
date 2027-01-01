@@ -593,7 +593,7 @@ class ItemDrop extends en.Interactive {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                inRange = dist <= (cast 10);
+                inRange = dist <= (cast Const.value0("ItemTooltipSafeRange"));
             } else {
                 inRange = false;
             }
@@ -2066,7 +2066,7 @@ class ItemDrop extends en.Interactive {
                 var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
                 dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
-            flag10 = dist <= (24.0 : Float) * 0.8;
+            flag10 = dist <= (24.0 : Float) * Const.value0("GemAutoPickDist");
         } else {
             flag10 = false;
         }

@@ -50,7 +50,7 @@ class RepeledGrenade extends en.Grenade {
 
     public override dynamic function onTrigger(): Void {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
-        var range: Float = cast 5;
+        var range: Float = cast Const.value1("RepeledGrenade");
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(range, null);

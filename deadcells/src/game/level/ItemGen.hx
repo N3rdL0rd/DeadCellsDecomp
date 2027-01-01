@@ -94,7 +94,7 @@ class ItemGen {
             var rseed: Rand = this.rseed;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
-            flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (cast 0);
+            flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (cast Const.value0("DefensiveItemChance"));
         } else {
             flag = false;
         }

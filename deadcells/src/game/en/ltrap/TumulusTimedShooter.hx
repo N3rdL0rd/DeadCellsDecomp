@@ -66,12 +66,12 @@ class TumulusTimedShooter extends en.LevelTrap {
     public override function init(): Void {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
-        this.shoot.setTimers(0.4, 0.0, null);
+        this.shoot.setTimers(Const.value0("TimedShooterCharge"), 0.0, null);
         this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_shot_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.shoot.dynOnCharging = function(r: Float) {
         var fx2: Fx = this._level.fx;
         var sinVal: Float = Math.sin(this.ang);
-        fx2.warningTumulusTrap(this, (cast 1) * 24.0, (cast 10) * 24.0, sinVal, r, 16755097);
+        fx2.warningTumulusTrap(this, (cast Const.value0("TumulusTimedShooterFX")) * 24.0, (cast Const.value1("TumulusTimedShooterFX")) * 24.0, sinVal, r, Const.color("TumulusTimedShooterFX"));
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
         var value2: Float;

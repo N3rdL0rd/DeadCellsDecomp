@@ -84,7 +84,7 @@ class Imp extends en.Mob {
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
         if (x == 133 || x == 8 || x == 15 || x == 23) {
-            var f: Float = super.getDiminishingFactor(71, 2, 3, (cast 5) * 3.0);
+            var f: Float = super.getDiminishingFactor(71, 2, 3, (cast Const.value0("DiminishingReturnsFalloff")) * 3.0);
             super.setAffectS(x, sec * cast(this.infos.props.prct, Float) * f, val, ignoreResist);
         } else {
             super.setAffectS(x, sec, val, ignoreResist);

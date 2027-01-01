@@ -400,8 +400,8 @@ class Minimoth extends en.Mob {
                         }
                     }
                 } else {
-                    if ((cast 11) < distTo) {
-                        this.move.goto(this.aTarget.cx - Std.int(cast 11) * dirTo, super.get_pf().walkY);
+                    if ((cast Const.value0("ShootRange")) < distTo) {
+                        this.move.goto(this.aTarget.cx - Std.int(cast Const.value0("ShootRange")) * dirTo, super.get_pf().walkY);
                     } else {
                         this.move.stop();
                     }
@@ -427,7 +427,7 @@ class Minimoth extends en.Mob {
                     }
                     if (absDiff <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
-                        super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                        super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                     } else {
                         this.move.goto(({ var pf5: Platform = super.get_pf(); dirTo == -1 ? pf5.left : pf5.left + pf5.wid - 1; }), super.get_pf().walkY);
                     }

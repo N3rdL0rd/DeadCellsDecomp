@@ -1032,7 +1032,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
         if (a.source != null && (Std.is(a.source, en.ltrap.Spikes) || Std.is(a.source, en.ltrap.AutoRetractableSpikes) || Std.is(a.source, en.ltrap.RetractableSpikes) || Std.is(a.source, en.ltrap.TriggeredSpikes))) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd.setF("spikeHit", (cast 2) * this.hero.cd.baseFps, false);
+            heroCd.setF("spikeHit", (cast Const.value1("TrapSpikesHero")) * this.hero.cd.baseFps, false);
             this.hero.bumpAwayFrom(a.source, 1.5, null);
         }
         return true;

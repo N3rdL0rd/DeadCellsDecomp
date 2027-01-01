@@ -219,7 +219,7 @@ class Archer extends en.Mob {
     super.initSkills();
     var inf = super.getOldSkillInfos("shoot");
     var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-    atk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+    atk.addFrontRect((Const.value0("ShootRange") : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
     atk.dynOnAttackAnim = () -> {
         atk.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.execAnim, null, null);
@@ -241,7 +241,7 @@ class Archer extends en.Mob {
             var diffHeight: Float = i * 22 - (this.elite ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
             b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-            b.maxDist = (cast 11) * 2.0 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.sprScaleX = b.sprScaleY = 1.0;
             b.canHit = function(e: Entity): Bool {
@@ -289,7 +289,7 @@ class Archer extends en.Mob {
             dist = Math.sqrt(distSq);
         }
         var noColl: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
+        if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
@@ -650,7 +650,7 @@ class Archer extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var d: Float = (cast 11) * 0.75;
+            var d: Float = (cast Const.value0("ShootRange")) * 0.75;
             var aTarget3: Entity = this.aTarget;
             var dist: Float;
             if (aTarget3 == null) {
@@ -667,7 +667,7 @@ class Archer extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if ((cast 11) * 0.75 >= dist) {
+            if ((cast Const.value0("ShootRange")) * 0.75 >= dist) {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget4: Entity = this.aTarget;
                     var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
@@ -764,7 +764,7 @@ class Archer extends en.Mob {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                if ((cast 11) < dist) {
+                if ((cast Const.value0("ShootRange")) < dist) {
                     var aTarget9: Entity = this.aTarget;
                     var dir3: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
                     var absDiff: Float;
@@ -784,7 +784,7 @@ class Archer extends en.Mob {
                     }
                     if (absDiff <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
-                        super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                        super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                     } else {
                         var move: tool.AutoMove;
                         move = this.move;

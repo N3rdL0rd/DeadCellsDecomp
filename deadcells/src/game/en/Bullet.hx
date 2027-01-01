@@ -72,7 +72,7 @@ class Bullet extends Entity {
         this.tail = en.BulletTail.None;
         this.parent = from;
         super.set_team(from._team);
-        this.maxDist = (cast 11) * 24.0;
+        this.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         this.collisionMode = CollisionMode.None;
         this.hasGravity = false;
         this.frict = 1.0;

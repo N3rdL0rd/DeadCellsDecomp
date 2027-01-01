@@ -333,7 +333,7 @@ class Console extends h2d.Console {
         super.addAlias("t", "tiers");
         super.addAlias("tier", "tiers");
         super.addCommand("chkTier", "Test tiers", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-            var n: Int = Std.int(cast 75);
+            var n: Int = Std.int(cast Const.value0("HeroLifeCacheMaxTier"));
             var tid: String = "Brutality";
             this.log("--- " + tid + " ---------------------", null);
             var cache: Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);

@@ -28,7 +28,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         super.set_closed(true);
         super.set_breakable(true);
         this.autoClose = false;
-        this.baseMoneyValue = Std.int(cast 2000);
+        this.baseMoneyValue = Std.int(cast Const.value0("BankMoneyBaseLendAmount"));
     }
 
     public function get_allATMs(): Array<en.inter.BankATMButton> {
@@ -71,7 +71,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
                 face.set(null, "goldExitDoorBroken");
         var moneyLeftToPay: Int = this._level.game.data.debt;
         if (moneyLeftToPay > 0) {
-            this._level.game.hero.curse(Std.int(moneyLeftToPay * 0.005), null);
+            this._level.game.hero.curse(Std.int(moneyLeftToPay * Const.value0("BankMoneyLentCurseMultiplier")), null);
         }
         this.onResolve();
         this._level.game.hud.setDebtCountVisibility(false);

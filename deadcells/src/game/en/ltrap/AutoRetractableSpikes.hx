@@ -14,9 +14,9 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var tIn2: Float = (tIn != -1.0 ? tIn : cast 1);
+        var tIn2: Float = (tIn != -1.0 ? tIn : cast Const.value0("TrapARSpikesStayIn"));
         this.tIn = tIn2;
-        this.tOut = (tOut != -1.0 ? tOut : 0.5);
+        this.tOut = (tOut != -1.0 ? tOut : Const.value0("TrapARSpikesStayOut"));
     }
 
     public override function goIn(instant: Bool): Void {

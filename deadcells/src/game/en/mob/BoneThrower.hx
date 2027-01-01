@@ -237,7 +237,7 @@ class BoneThrower extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var maxRange: Int = Std.int(cast 11);
+        var maxRange: Int = Std.int(cast Const.value0("ShootRange"));
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
         var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
@@ -417,8 +417,8 @@ class BoneThrower extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var safeDist: Float = (cast 11) * 0.65;
-            var jumpDist: Float = (cast 11) * 0.27;
+            var safeDist: Float = (cast Const.value0("ShootRange")) * 0.65;
+            var jumpDist: Float = (cast Const.value0("ShootRange")) * 0.27;
             var aTarget5: Entity = this.aTarget;
             var dist: Float;
             if (aTarget5 == null) {
@@ -546,7 +546,7 @@ class BoneThrower extends en.Mob {
                                 }
                                 dist = Math.sqrt(distSq);
                             }
-                            if ((cast 11) < dist) {
+                            if ((cast Const.value0("ShootRange")) < dist) {
                                 var aTarget4: Entity = this.aTarget;
                                 var dir2: Int = (aTarget4 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0) ? -1 : 1));
                                 var absDiff: Float;
@@ -566,7 +566,7 @@ class BoneThrower extends en.Mob {
                                 }
                                 if (absDiff <= 1.0) {
                                     super.lookAtDelayed(this.aTarget);
-                                    super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                                    super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                                 } else {
                                     var move2: tool.AutoMove = this.move;
                                     var pf4: Platform = super.get_pf();
@@ -614,7 +614,7 @@ class BoneThrower extends en.Mob {
                                 var aTarget11: Entity = this.aTarget;
                                 move3.goto((((aTarget11 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0) ? -1 : 1)) == -1) ? pf7.left : pf7.left + pf7.wid - 1), this.cy);
                             } else {
-                                super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                                super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                             }
                         }
                     }

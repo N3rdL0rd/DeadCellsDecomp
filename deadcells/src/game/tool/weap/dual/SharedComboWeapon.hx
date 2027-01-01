@@ -58,7 +58,7 @@ class SharedComboWeapon extends tool.Weapon {
 
     public override function setCycleLossCD(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd.setF("atkCycleLossShared", (cast 1) * this.owner.cd.baseFps, false);
+        ownerCd.setF("atkCycleLossShared", (cast Const.value0("WeaponChainLoss")) * this.owner.cd.baseFps, false);
     }
 
     public override function hasCycleLossCD(): Bool {

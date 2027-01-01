@@ -114,7 +114,7 @@ class LightningWall extends en.LevelTrap {
             this.len++;
         }
         var len: Int = this.len;
-        var n: Int = Std.int(cast 15);
+        var n: Int = Std.int(cast Const.value0("LightningWallMaxLength"));
         var len3: Int = (len < n ? len : n);
         this.len = len3;
     }
@@ -350,7 +350,7 @@ class LightningWall extends en.LevelTrap {
         var flag: Bool;
         if (this.cd.has("charging")) {
             var frames: Float = this.cd.getF("charging");
-            flag = frames / this.cd.baseFps <= (cast 0) * 0.5;
+            flag = frames / this.cd.baseFps <= (cast Const.value1("LightningWallTiming")) * 0.5;
         } else {
             flag = false;
         }
@@ -363,7 +363,7 @@ class LightningWall extends en.LevelTrap {
         super.fixedUpdate();
         if (!this.cd.has("active") && !this.cd.has("charging")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("charging", (cast 0) * this.cd.baseFps, false);
+            cd2.setF("charging", (cast Const.value1("LightningWallTiming")) * this.cd.baseFps, false);
         }
         if (this.cd.has("active") && !this.isOutOfGame) {
             for (e in this._level.getEntities(Entity)) {
@@ -414,14 +414,14 @@ class LightningWall extends en.LevelTrap {
                         flag3 = false;
                     }
                     if (flag3) {
-                        var amount:Int = 10;
+                        var amount:Int = Const.value0("LightningWallDmg");
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, (amount:Float), null);
                         a.addTag(7);
                         a.addTag(9);
                         tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
                             var f: Float = e.getDiminishingFactor(64, 1, 5, null);
-                            e.setAffectS(8, 0.2 * f);
+                            e.setAffectS(8, Const.value0("LightningWallStun") * f);
                             if (Std.is(e, en.Hero)) {
                                 (cast e : en.Hero).cancelMainSkills(null);
                                 (cast e : en.Hero).stopClimbing();
@@ -441,7 +441,7 @@ class LightningWall extends en.LevelTrap {
                                 e.bump(0.0, Const.value0("LightningWallBump") * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
                         }
                         cd = e.cd;
-                        cd.setF("lWallHit", 0.1 * e.cd.baseFps, false);
+                        cd.setF("lWallHit", Const.value1("LightningWallDmg") * e.cd.baseFps, false);
                         cd3 = this.cd;
                         cd3.setF("hitSomething", 0.25 * this.cd.baseFps, false);
                         var r = (Std.is(e, en.Mob) || Std.is(e, en.Hero)) ? 1.0 : 0.1;

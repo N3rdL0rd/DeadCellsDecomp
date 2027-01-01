@@ -178,7 +178,7 @@ class ClusterGrenader extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var maxRange: Int = Std.int(cast 11);
+        var maxRange: Int = Std.int(cast Const.value0("ShootRange"));
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
         var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
@@ -701,7 +701,7 @@ class ClusterGrenader extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var safeDist: Float = (cast 11) * 0.6;
+            var safeDist: Float = (cast Const.value0("ShootRange")) * 0.6;
             var aTarget3: Entity = this.aTarget;
             if (aTarget3 == null) {
                 dist = 99999.0;
@@ -783,7 +783,7 @@ class ClusterGrenader extends en.Mob {
                             }
                             value6 = Math.sqrt(distSq3);
                         }
-                        if ((cast 11) < value6) {
+                        if ((cast Const.value0("ShootRange")) < value6) {
                             aTarget2 = this.aTarget;
                             var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                             if (super.get_pf() == null) {
@@ -801,7 +801,7 @@ class ClusterGrenader extends en.Mob {
                             }
                             if (absDiff2 <= 1.0) {
                                 super.lookAtDelayed(this.aTarget);
-                                super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                                super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                             } else {
                                 move = this.move;
                                 pf4 = super.get_pf();
@@ -846,7 +846,7 @@ class ClusterGrenader extends en.Mob {
                                 aTarget8 = this.aTarget;
                                 move3.goto(((aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1)) == -1 ? pf7.left : pf7.left + pf7.wid - 1), this.cy);
                             } else {
-                                super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                                super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                             }
                         }
                     }

@@ -1351,8 +1351,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu + 1, false);
             var owner = this.cd;
             var cdFps = this.cd;
-            owner.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps.baseFps, true, null);
-            this.cd.setS("fast", 0.3, true, null);
+            owner.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps.baseFps, true, null);
+            this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
         }
         var isPressedDir2: Bool;
         if (!this.newsSelected) {
@@ -1370,8 +1370,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu - 1, false);
             var cdA = this.cd;
             var cdB = this.cd;
-            cdA.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdB.baseFps, true, null);
-            this.cd.setS("fast", 0.3, true, null);
+            cdA.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdB.baseFps, true, null);
+            this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir3: Bool = controller9.isPressedDir(11);

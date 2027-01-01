@@ -204,7 +204,7 @@ class InventItem implements hxbit.Serializable {
         var hero: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
         var isRichter: Bool = hero != null && Std.is(hero, en.hero.Richter);
         var itemLevel: Int = this._itemLevel;
-        var n: Int = (this.hasAffix("Legendary") && !isRichter ? Std.int(cast 6) : this.getUpgradeLevel() * Std.int(cast 2));
+        var n: Int = (this.hasAffix("Legendary") && !isRichter ? Std.int(cast Const.value0("BonusItemLevelLegendary")) : this.getUpgradeLevel() * Std.int(cast Const.value0("BonusItemLevelPerUpgrade")));
         return itemLevel + n;
     }
 
@@ -612,9 +612,9 @@ class InventItem implements hxbit.Serializable {
         if (!this.hasDamageBonus()) {
             return 0.0;
         }
-        var ratio: Float = (this.getAdjustedItemLevel() - 1) / (Std.int(cast 19) - 1);
-        var scrollCompensation: Float = 0.75 * ratio;
-        return this.getStatBonusCount() * 0.25 + scrollCompensation;
+        var ratio: Float = (this.getAdjustedItemLevel() - 1) / (Std.int(cast Const.value0("ItemScrollCompensation")) - 1);
+        var scrollCompensation: Float = Const.value1("ItemScrollCompensation") * ratio;
+        return this.getStatBonusCount() * Const.value0("ItemDamageBonus") + scrollCompensation;
     }
 
     public function canBeForged(): Bool {
@@ -626,9 +626,9 @@ class InventItem implements hxbit.Serializable {
             return 0;
         }
         if (pr.Game.ME.isBossRush()) {
-            return Std.int(cast 200);
+            return Std.int(cast Const.value0("BRShopWeaponAffixRerollPrice"));
         }
-        var round: Int = Std.int(cast 10);
+        var round: Int = Std.int(cast Const.value1("ForgeRerollCost"));
         var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRerollCost"));
         var values: Array<Float> = (truelleData == null ? null : truelleData.value0);
         var ratio: Float = values[this.hasAffix("Legendary") ? 4 : this.getUpgradeLevel()];
@@ -650,9 +650,9 @@ class InventItem implements hxbit.Serializable {
             return 0;
         }
         if (pr.Game.ME.isBossRush()) {
-            return Std.int(cast 800);
+            return Std.int(cast Const.value0("BRUpgradePrice"));
         }
-        var round: Int = Std.int(cast 10);
+        var round: Int = Std.int(cast Const.value1("ForgeRefineCost"));
         var defaultPriceWithAffixes: Int = this.getDefaultPriceWithAffixes();
         var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRefineCost"));
         var defaultPriceWithAffixes2: Float = defaultPriceWithAffixes;
@@ -676,7 +676,7 @@ class InventItem implements hxbit.Serializable {
             return 0.0;
         }
         var statBonusCount: Int = this.getStatBonusCount();
-        return statBonusCount * (this.getItemData().group == Data.Item_group.Talisman ? 0.05 : 0.01);
+        return statBonusCount * (this.getItemData().group == Data.Item_group.Talisman ? Const.value0("TalismanDamageReduction") : Const.value0("WeaponActiveDamageReduction"));
     }
 
     public function hasLevels(): Bool {
@@ -1020,7 +1020,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                 return false;
             }
         }
-        if (cast(aInf.commonProps.isDmgAffix, Bool) && countDamageAffixes >= Std.int(cast 2)) {
+        if (cast(aInf.commonProps.isDmgAffix, Bool) && countDamageAffixes >= Std.int(cast Const.value0("MaxDamageAffixes"))) {
             return false;
         }
         return true;
@@ -4378,11 +4378,11 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
     }
 
     public function getBrPriceWithAffixes(): Int {
-        var p: Float = Std.int(cast 1750);
+        var p: Float = Std.int(cast Const.value0("BRShopPrice"));
         var mul: Float = 1.0;
         for (k in this.affixes) {
             if (Data.affix.byId.get(k).id == Data.AffixKind.ShopRerolled) {
-                mul += 0.1;
+                mul += Const.value0("BRShopRerollPrice");
             }
         }
         p *= mul;
@@ -5276,7 +5276,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var props: Data.Item_props = this.getItemData().props;
         var v: Null<Float>;
         if (props.prct == null) {
-            v = 0.75;
+            v = Const.value0("DefaultShieldAbsorb");
         } else {
             v = this.getItemData().props.prct;
         }
@@ -5762,7 +5762,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         power = 0.0;
                 }
             }
-            var value3: Float = cast 2;
+            var value3: Float = cast Const.value0("CriticalHitMul");
             var critMul: Float;
             var critMul2: Null<Float> = (c.critMul != null ? c.critMul : cast 1);
             critMul = value3 * cast(critMul2, Float);

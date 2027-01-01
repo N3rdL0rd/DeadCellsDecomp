@@ -225,7 +225,7 @@ class AnimatedPaw {
         var enumIndex: Int = Type.enumIndex(this.mode);
         switch (enumIndex) {
             case 0:
-                this.paw.gravity = 0.065;
+                this.paw.gravity = Const.value0("Gravity");
             case 1:
                 this.paw.gravity = -0.065;
         }

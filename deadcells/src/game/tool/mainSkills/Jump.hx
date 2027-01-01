@@ -15,7 +15,7 @@ class Jump extends tool.HeroMainSkill {
 
     public override function init(): Void {
         super.init();
-        this.holdNormalJumpLock = 0.3;
+        this.holdNormalJumpLock = Const.value0("HeroHoldNormalJumpLock");
         this.blackboard = (cast this.hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard) : tool.mainSkills.blackboards.JumpBlackBoard);
     }
 

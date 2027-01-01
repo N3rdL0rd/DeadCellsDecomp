@@ -427,7 +427,7 @@ class Exit extends en.Interactive {
                     var lastMainLevel: { var id: String; var t: Float; } = dataGameTimePerLevel[dataGameTimePerLevel.length - 1];
                     if (lastMainLevel != null) {
                         var lastMainLevelInfo: Data.Level = Data.level.byId.get(lastMainLevel.id);
-                        var probDelta: Float = 0.1 / lastMainLevelInfo.nextLevels.length;
+                        var probDelta: Float = Const.value0("ExplorationIncentiveProb") / lastMainLevelInfo.nextLevels.length;
                         var nextLevels = lastMainLevelInfo.nextLevels;
                         var index: Int = 0;
                         while (index < nextLevels.length) {

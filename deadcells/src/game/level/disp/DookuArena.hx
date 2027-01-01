@@ -138,7 +138,7 @@ class DookuArena extends DynamicBiomeDisp {
         this.parralaxesPhase2.push("DBA_leftColumn");
         this.parralaxesPhase2.push("DBA_rightColumn");
         this.parralaxesPhase2.push("DBA_rampRedAmbiant");
-        this.foDissolveSpeed = 0.06;
+        this.foDissolveSpeed = Const.value0("DookuFallingObjDissolve");
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
         this.sbBgTop = new TopFx(null);
         this.sbBgTop.blendMode = h2d.BlendMode.Add;
@@ -585,8 +585,8 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
         var cd2: Cooldown = this.cd;
-        cd2.setF("thunderSoundDelay" + thunderDepth, (thunderDepth + 1) * 0.6 * this.cd.baseFps, true, () -> {
-            var volume: Float = 1.0 - thunderDepth * 0.1;
+        cd2.setF("thunderSoundDelay" + thunderDepth, (thunderDepth + 1) * Const.value0("DookuParallaxThunder") * this.cd.baseFps, true, () -> {
+            var volume: Float = 1.0 - thunderDepth * Const.value1("DookuParallaxThunder");
             if (volume > 0.0) {
                 var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
                 var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);

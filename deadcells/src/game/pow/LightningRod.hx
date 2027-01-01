@@ -967,7 +967,7 @@ class LightningRod extends Power {
                     itemData4 = (item8.getItemData());
                 }
                 var dotDmg = owner5.getDoTValue(item7, itemData4.props.dps, e, null);
-                e.setAffectS(91, (cast 3 : Float), dotDmg, null);
+                e.setAffectS(91, (cast Const.value0("ShockAffectDuration") : Float), dotDmg, null);
                 if (Std.is(e, en.Mob) && e.cd.has("inWater")) {
                     Achievements.setAchievement(EAchievement.FEAT_LIGHTNING_WATER_KILL);
                 }

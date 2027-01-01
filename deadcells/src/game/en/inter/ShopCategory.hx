@@ -520,7 +520,7 @@ class ShopCategory extends en.Interactive {
             }
         }
         var x: Int = left;
-        var n: Int = Std.int(cast 3);
+        var n: Int = Std.int(cast Const.value0("MaxShopItems"));
         var i: Int = 0;
         while (n > 0) {
             var roomAt: Room;
@@ -558,7 +558,7 @@ class ShopCategory extends en.Interactive {
                 var e1Hei: Float = e.hei;
                 fx2.shopReroll(value * 24.0, value2 * 24.0 - e.hei * 0.5, 16754176);
                 n--;
-                x += Std.int(cast 3);
+                x += Std.int(cast Const.value0("ShopItemDistance"));
                 var roomAt3: Room;
                 if (this._level == null) {
                     roomAt3 = null;

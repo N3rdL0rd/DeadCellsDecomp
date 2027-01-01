@@ -276,7 +276,7 @@ class HauntedArmor extends en.Mob {
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         var levelMap14: LevelMap;
         var absDx: Float;
-        var d: Float = (super.isFacing(e) ? cast 15 : cast 7);
+        var d: Float = (super.isFacing(e) ? cast Const.value0("DetectRange") : cast Const.value1("DetectRange"));
         if (e == null) {
             dist = 99999.0;
         } else {
@@ -1037,7 +1037,7 @@ class HauntedArmor extends en.Mob {
                 return;
             }
         }
-        super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+        super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
     }
 
     public override function canApplyRepelling(): Bool {

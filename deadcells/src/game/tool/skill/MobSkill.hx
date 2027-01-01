@@ -521,7 +521,7 @@ class MobSkill extends tool.skill.Skill {
         this.announced = false;
         if (!this.ignoreGlobalCD) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("globalSkillCD", (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            ownerCd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 

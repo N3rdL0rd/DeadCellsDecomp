@@ -137,7 +137,7 @@ class Rat extends Critter {
         pivot.isUndefined = false;
         spr9.updateTile();
         var spr11: HSpriteBE = this.spr;
-        spr11.colorize(0);
+        spr11.colorize(Const.color("TransitionMaskColor"));
     }
 
     public override function postUpdate(): Void {

@@ -679,10 +679,10 @@ class Mob extends Entity {
     }
 
     public function initCDBData(): Void {
-        this.thawMaxStacks = Std.int((5 : Float));
-        this.thawMinDiminushingFactor = Std.int((15 : Float));
-        this.thawMaxDiminushingFactor = Std.int((25 : Float));
-        this.moveWalkSpeed = 0.07;
+        this.thawMaxStacks = Std.int((Const.value0("Thaw") : Float));
+        this.thawMinDiminushingFactor = Std.int((Const.value0("ThawDiminishingFactor") : Float));
+        this.thawMaxDiminushingFactor = Std.int((Const.value1("ThawDiminishingFactor") : Float));
+        this.moveWalkSpeed = Const.value0("MobMoveSpeed");
         var values: Array<Float> = [0.3];
         var rand: libs.Rand = null;
         var value: Float;
@@ -716,7 +716,7 @@ class Mob extends Entity {
             }
         }
         this.moveWalkPause = value;
-        this.threatDistanceAttack = (15 : Float);
+        this.threatDistanceAttack = (Const.value0("ThreatDistanceAttack") : Float);
         var c: Data.Truelle;
         if (Data.truelle == null) {
             c = null;
@@ -777,28 +777,28 @@ class Mob extends Entity {
             }
         }
         this.threatChangeTargetThreshold = cValue3;
-        this.threatDecrease = (16 : Float);
-        this.threatDecreaseDelayLastIncrement = 1.7;
-        this.threatIncrementStep = (3 : Float);
-        this.threatMaxScore = (25 : Float);
-        this.threatTouchIncrementStep = (15 : Float);
-        this.threatTouchMaxScore = (50 : Float);
-        this.detectRangeFacing = (15 : Float);
-        this.detectRangeBehind = (7 : Float);
-        this.poisonPropagationRange = Std.int((5 : Float));
-        this.poisonMinDuration = 0.4;
-        this.poisonDamageRatio = 0.75;
-        this.poisonCountLimit = Std.int((5 : Float));
-        this.poisonAOEDuration = (2 : Float);
-        this.poisonAOEDotDuration = (5 : Float);
-        this.infectionReductionOnMobKill = 1.8;
-        this.infectionReductionOnEliteKill = (25 : Float);
-        this.infectionReductionOnBossKill = (250 : Float);
-        this.breachDamageThreshold = (100 : Float);
-        this.breachStunDuration = 1.4;
-        this.breachDamageReduction = (20 : Float);
-        this.fallSplashDamageFactor = 0.5;
-        this.fallSplashDamageRange = (2 : Float);
+        this.threatDecrease = (Const.value0("ThreatDecrease") : Float);
+        this.threatDecreaseDelayLastIncrement = Const.value1("ThreatDecrease");
+        this.threatIncrementStep = (Const.value0("DetectThreat") : Float);
+        this.threatMaxScore = (Const.value1("DetectThreat") : Float);
+        this.threatTouchIncrementStep = (Const.value0("TouchThreat") : Float);
+        this.threatTouchMaxScore = (Const.value1("TouchThreat") : Float);
+        this.detectRangeFacing = (Const.value0("DetectRange") : Float);
+        this.detectRangeBehind = (Const.value1("DetectRange") : Float);
+        this.poisonPropagationRange = Std.int((Const.value0("PoisonAffectPropagation") : Float));
+        this.poisonMinDuration = Const.value1("PoisonAffectPropagation");
+        this.poisonDamageRatio = Const.value0("PoisonAffectPropagationRatio");
+        this.poisonCountLimit = Std.int((Const.value1("PoisonAffectPropagationRatio") : Float));
+        this.poisonAOEDuration = (Const.value0("PoisonAffectAOEDuration") : Float);
+        this.poisonAOEDotDuration = (Const.value1("PoisonAffectAOEDuration") : Float);
+        this.infectionReductionOnMobKill = Const.value0("InfectionKilledMobBonus");
+        this.infectionReductionOnEliteKill = (Const.value1("InfectionKilledMobBonus") : Float);
+        this.infectionReductionOnBossKill = (Const.value0("InfectionKilledBossBonus") : Float);
+        this.breachDamageThreshold = (Const.value0("BreachThreshold") : Float);
+        this.breachStunDuration = Const.value0("BreachStun");
+        this.breachDamageReduction = (Const.value0("BreachDecay") : Float);
+        this.fallSplashDamageFactor = Const.value0("FallSplashDamage");
+        this.fallSplashDamageRange = (Const.value1("FallSplashDamage") : Float);
         var values2: Array<Float> = [100.0];
         var rand3: libs.Rand = null;
         var value10: Float;
@@ -927,10 +927,10 @@ class Mob extends Entity {
             }
         }
         this.fallMobForceSplashDamage = value31;
-        this.modBloodthirstHealPercentage = 0.05;
-        this.modBloodthirstHealSuspend = (4 : Float);
-        this.modDeathGrenadeTimer = (1 : Float);
-        this.modDeathGrenadeRadius = 2.5;
+        this.modBloodthirstHealPercentage = Const.value0("TwitchModBloodKillHeal");
+        this.modBloodthirstHealSuspend = (Const.value1("TwitchModBloodKillHeal") : Float);
+        this.modDeathGrenadeTimer = (Const.value0("TwitchModBombTimer") : Float);
+        this.modDeathGrenadeRadius = Const.value0("TwitchModBombRadius");
         var values5: Array<Float> = [5.0];
         var rand7: libs.Rand = null;
         var value38: Float;
@@ -963,15 +963,15 @@ class Mob extends Entity {
             }
         }
         this.modDeathGrenadeDamage = value38;
-        this.bleedMaxStack = Std.int((5 : Float));
-        this.scoreModeEliteValue = Std.int((5 : Float));
-        this.diminishingReturnFallOff = (5 : Float);
-        this.timeDistorsionFactor = 0.05;
-        this.petrificationFallDamageFactor = 1.5;
-        this.lockAttackAngleDelay = 0.35;
-        this.darknessReductionOnKill = 0.11;
-        this.wetStatusDuration = (10 : Float);
-        this.isHitAddInfection = (0 : Float) >= 1.0;
+        this.bleedMaxStack = Std.int((Const.value0("BleedAffectMaxStack") : Float));
+        this.scoreModeEliteValue = Std.int((Const.value0("ScoreEliteMob") : Float));
+        this.diminishingReturnFallOff = (Const.value0("DiminishingReturnsFalloff") : Float);
+        this.timeDistorsionFactor = Const.value0("TwitchModBloodKillHeal");
+        this.petrificationFallDamageFactor = Const.value0("PetrifactionFallMultiplier");
+        this.lockAttackAngleDelay = Const.value0("AngDecisionDelay");
+        this.darknessReductionOnKill = Const.value0("DarknessReductionOnKill");
+        this.wetStatusDuration = (Const.value0("WetDurationOutOfWater") : Float);
+        this.isHitAddInfection = (Const.value0("MobHitAddInfection") : Float) >= 1.0;
     }
 
     public function onMobAlphaChanged(oldVal: Float, newVal: Float): Void {
@@ -6978,7 +6978,7 @@ class Mob extends Entity {
 
     public function thawStackExplosion(): Void {
         super.removeAllAffects(133);
-        var range: Float = cast 4;
+        var range: Float = cast Const.value1("ThawExplosion");
         Bresenham.iterateDisc(this.cx, this.cy, Std.int(range), function(x: Int, y: Int) {
         var levelMap: LevelMap;
         var levelMap2: LevelMap = this.getLevelMap();
@@ -6990,11 +6990,11 @@ class Mob extends Entity {
             flag = false;
         }
         if (flag && this.sightCheckCase(x, y, (null : Null<Bool>), null)) {
-            this._level.addTickAreaAffectS(x, y, 92, cast 1, 0.0);
+            this._level.addTickAreaAffectS(x, y, 92, cast Const.value0("ThawExplosion"), 0.0);
         }
     });
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Const.color("IceColor"));
-        this.setAffectS(23, (cast 1) * this.getDiminishingFactor(76, 1, 3, null));
+        this.setAffectS(23, (cast Const.value0("ThawExplosion")) * this.getDiminishingFactor(76, 1, 3, null));
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, cast 1, 1.5, null);
         this._level.viewport.shakeS(0.2, 0.2, 0.2);
         Boot.ME.slowMo(0.05, 0.3, null, null);
@@ -7073,7 +7073,7 @@ class Mob extends Entity {
         } else {
             slowFactor = 1.0;
         }
-        return value * slowFactor * (this.affects[24].length > 0 ? 0.05 : 1.0);
+        return value * slowFactor * (this.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
     }
 
     public override function postUpdate(): Void {

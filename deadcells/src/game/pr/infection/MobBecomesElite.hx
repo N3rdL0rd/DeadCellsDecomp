@@ -11,8 +11,8 @@ class MobBecomesElite extends pr.InfectionRule {
 
     public function new(infection: pr.Infection, ruleId: String) {
         super(infection, ruleId);
-        this.infectionRange = cast 7;
-        this.infectionDelay = cast 4;
+        this.infectionRange = cast Const.value0("InfectionMobBecomesEliteRange");
+        this.infectionDelay = cast Const.value0("InfectionMobBecomesEliteDelay");
     }
 
     public override function checkData(): Void {

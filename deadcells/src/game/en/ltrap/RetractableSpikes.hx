@@ -8,9 +8,9 @@ class RetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float = 0.0, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var tIn2: Float = (tIn != -1.0 ? tIn : cast 1);
+        var tIn2: Float = (tIn != -1.0 ? tIn : cast Const.value0("TrapRSpikesGoIn"));
         this.tIn = tIn2;
-        this.tOut = (tOut != -1.0 ? tOut : 0.4);
+        this.tOut = (tOut != -1.0 ? tOut : Const.value0("TrapRSpikesGoOut"));
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {

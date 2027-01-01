@@ -331,6 +331,6 @@ class Heal extends tool.HeroMainSkill {
     }
 
     public function setFlaskGlow(): Void {
-        this.hero.setGlowColor(13006047, null, null, null);
+        this.hero.setGlowColor(Const.color("DefaultFlaskSkillColor"), null, null, null);
     }
 }

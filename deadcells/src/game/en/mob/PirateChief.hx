@@ -245,7 +245,7 @@ class PirateChief extends en.Mob {
             this.bashAtk.dynOnCharging = (r) -> {
             var ready = if (!announced) {
                 var attack = this.bashAtk;
-                (attack.chargeF > 0.0 ? attack.framesToSec(attack.chargeF) : 0.0) <= 0.32;
+                (attack.chargeF > 0.0 ? attack.framesToSec(attack.chargeF) : 0.0) <= Const.value0("MobAttackAnnounce");
             } else false;
             if (ready) {
                 announced = true;
@@ -721,7 +721,7 @@ class PirateChief extends en.Mob {
             dist = Math.sqrt(distSq);
         }
         var flag: Bool;
-        if ((cast 15) >= dist) {
+        if ((cast Const.value0("DetectRange")) >= dist) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = this;
@@ -2930,7 +2930,7 @@ class PirateChief extends en.Mob {
                         }
                         if (absDiff <= 1.0) {
                             super.lookAtDelayed(this.aTarget);
-                            this.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                            this.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                         } else {
                             var move: tool.AutoMove;
                             move = this.move;

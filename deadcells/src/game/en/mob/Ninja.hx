@@ -672,7 +672,7 @@ class Ninja extends en.Mob {
                     }
                     if (absDiff <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
-                        super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                        super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                     } else {
                         var move: tool.AutoMove;
                         move = this.move;

@@ -215,7 +215,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.dmgType == DamageType.Fire) {
             if (this.parent.affects[94].length > 0) {
-                dmgBonusMul += 0.12;
+                dmgBonusMul += Const.value0("FireOnOilBonus");
             }
         }
         if (atk.hasAffix("PoisonDamageWeap")) {
@@ -904,7 +904,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                         var parent8: Entity = this.parent;
                         parent8.setAffectS(89, Const.scaleHeroValueToTier(Data.affix.byId.get("BleedOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, Data.affix.byId.get("BleedOnHit").props.duration, null);
                     case 8:
-                        this.parent.setAffectS(91, Const.scaleHeroValueToTier(Data.affix.byId.get("RandomEffect").props.power, atk.sourceTier) * atk.dmgMultiplier, cast 3, null);
+                        this.parent.setAffectS(91, Const.scaleHeroValueToTier(Data.affix.byId.get("RandomEffect").props.power, atk.sourceTier) * atk.dmgMultiplier, cast Const.value0("ShockAffectDuration"), null);
                     default:
                         tool.log.LogUtils.logError("Random effect length too large, pls change irnd range", cast { fileName: "src/tool/atk/AttackTarget.hx", lineNumber: 319, className: "tool.atk.AttackTargetImpl", methodName: "postHitResultUpdate" });
                 }

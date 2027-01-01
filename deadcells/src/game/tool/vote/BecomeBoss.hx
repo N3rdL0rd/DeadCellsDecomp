@@ -66,7 +66,7 @@ class BecomeBoss extends tool.TwitchVote {
             var u: String = all[Std.random(all.length)];
             var displayName: String = (this.userDisplayNames != null && this.userDisplayNames.exists(u)) ? this.userDisplayNames.get(u) : "@" + u;
             super.send(Lang.t._("Le Boss est ::user:: !",{ user: displayName }));
-            super.send(Lang.t._("::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !",{ cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", t: (20 : Float), user: displayName }));
+            super.send(Lang.t._("::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !",{ cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", t: (Const.value0("TwitchBossActionCooldown") : Float), user: displayName }));
             pr.Game.ME.log.twitch(Lang.t._("Le Boss est ::user:: !",{ user: displayName }), null, null, Assets.getItem("Flask1"));
             pr.Game.ME.data.twitchBossUser = u;
             pr.Game.ME.data.twitchBossDisplayName = displayName;

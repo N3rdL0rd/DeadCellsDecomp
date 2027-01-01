@@ -25,7 +25,7 @@ class Torch extends en.Bullet {
         super(from, atk, ang, 0.65, null);
         this.fireActive = true;
         this.radius = 14.399999999999999;
-        this.maxDist = (cast 11) * 24.0;
+        this.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         this.hasGravity = true;
         this.gravity = Const.value0("Gravity") * 0.85;
         this.endGravity = this.gravity * 1.3;

@@ -65,7 +65,7 @@ class Wings extends Power {
             itemData = (item4.getItemData());
         }
         var dotDmg: Float = owner2.getDoTValue(item3, itemData.props.dps2, target, null);
-        target.setAffectS(91, cast 3, dotDmg, null);
+        target.setAffectS(91, cast Const.value0("ShockAffectDuration"), dotDmg, null);
         var owner4: Entity = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner4._team == null) {

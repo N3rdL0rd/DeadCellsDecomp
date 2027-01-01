@@ -293,7 +293,7 @@ class HiddenBlock extends en.Interactive {
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
-        this._level.game.addScore(this, Std.int(cast 20));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreHiddenBlock")));
         var flag2: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -454,7 +454,7 @@ class HiddenBlock extends en.Interactive {
                             }
                             if (roomAt3.rType != "TubeEntrance") {
                                 var heroCd: tool.Cooldown = this._level.game.hero.cd;
-                                heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
+                                heroCd.setF("sawSecretRecently", (cast Const.value0("TwitchRecentSecretTimeout")) * this._level.game.hero.cd.baseFps, false);
                             }
                         }
                     }

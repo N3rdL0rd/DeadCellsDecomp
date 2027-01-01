@@ -96,7 +96,7 @@ class Cannon extends en.active.Turret {
             itemData = (item.getItemData());
         }
         this.powerDistMul = cast(itemData.props.range, Float);
-        this.rangeCase = Std.int(cast 11);
+        this.rangeCase = Std.int(cast Const.value0("ShootRange"));
         var nextRangeCase: Int = this.rangeCase + 1;
         for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);

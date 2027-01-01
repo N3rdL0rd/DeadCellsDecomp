@@ -3868,7 +3868,7 @@ class PerkSelect extends Process {
     }
 
     public function getMaxPerksHere(): Int {
-        var maxTotalPerk: Int = (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.mutationLimit > -1 ? pr.Game.ME.data.cgData.mutationLimit : Std.int(cast 3));
+        var maxTotalPerk: Int = (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.mutationLimit > -1 ? pr.Game.ME.data.cgData.mutationLimit : Std.int(cast Const.value0("MaxPerks")));
         var maxPerkHere: Int = (Std.is(this.source, en.inter.npc.PerkMaster) ? (cast this.source : en.inter.npc.PerkMaster).maxPerkHere : 99);
         return (maxTotalPerk < maxPerkHere ? maxTotalPerk : maxPerkHere);
     }
@@ -4162,8 +4162,8 @@ class PerkSelect extends Process {
                 this.select(this.curPerkId + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps1.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var isPressedDir2: Bool;
             if (this.curPerkId > 0) {
@@ -4183,8 +4183,8 @@ class PerkSelect extends Process {
                 this.select(this.curPerkId - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps2.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller10.isDownDir(12);

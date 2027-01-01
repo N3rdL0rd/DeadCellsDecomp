@@ -60,7 +60,7 @@ class BarrelSpawner extends Entity {
             this.elapsedTime = 0.0;
             this.announced = false;
         } else {
-            if (!this.announced && this.elapsedTime >= this.cooldown - 0.32) {
+            if (!this.announced && this.elapsedTime >= this.cooldown - Const.value0("MobAttackAnnounce")) {
                 var flag: Bool;
                 if (this._level.viewport != null) {
                     var viewport: Viewport;

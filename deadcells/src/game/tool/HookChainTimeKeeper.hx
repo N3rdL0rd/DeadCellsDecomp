@@ -312,7 +312,7 @@ class HookChainTimeKeeper extends Process {
 
     public override function update(): Void {
         super.update();
-        this.speedMod = (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
+        this.speedMod = (this.owner.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
         var owner2: en.Mob = this.owner;
         if (owner2.life <= 0 || owner2.destroyed) {
             this.destroyed = true;

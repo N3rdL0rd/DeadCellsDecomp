@@ -24,7 +24,7 @@ class GoldOre extends en.Loot {
         super(lvl, x, y);
         this.fromCombo = combo;
         this.value = cast(val, Int);
-        this.magnetDist = cast 7;
+        this.magnetDist = cast Const.value0("GoldMagnetDist");
         this.tailColor = 16749082;
         this.needSightToMagnet = false;
         this.detectsWater = false;

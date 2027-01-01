@@ -347,7 +347,7 @@ class HookChain extends Process {
 
     public override function update(): Void {
         super.update();
-        this.speedMod = (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
+        this.speedMod = (this.owner.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
         var owner4: Entity = this.owner;
         if (owner4.life <= 0 || owner4.destroyed) {
             this.destroyed = true;

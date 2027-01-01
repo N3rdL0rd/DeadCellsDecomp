@@ -436,13 +436,13 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
-        var ang: Float = super.getBowTargetAng(cast 11, null, false);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.overrideBaseDamage(0);
         var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
         bSpr.set(null, "explosiveArrow");

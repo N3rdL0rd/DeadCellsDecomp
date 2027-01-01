@@ -681,10 +681,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var base: Float = this.circularRepel * (r * 2.0 - Math.sqrt(d)) * 0.041666666666666664;
             var cachedCoef: Float = Math.cos(a) * base;
             var ratio: Float = super.get_weight() * super.getAdjustedWeightFactor(e) / (e.get_weight() * e.getAdjustedWeightFactor(this));
-            if (ratio <= 0.2) {
+            if (ratio <= Const.value0("CircularCollWeightThresholdMin")) {
                 ratio = 0.0;
             }
-            if (ratio >= 0.8) {
+            if (ratio >= Const.value0("CircularCollWeightThresholdMax")) {
                 ratio = 1.0;
             }
             e.dx += cachedCoef * ratio;

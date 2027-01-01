@@ -218,7 +218,7 @@ class TriggerTrap extends en.LevelTrap {
                 var offsetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
                 var eX: Float = (e2.cx + e2.xr) * 24.0;
                 var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                if (Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
+                if (Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;

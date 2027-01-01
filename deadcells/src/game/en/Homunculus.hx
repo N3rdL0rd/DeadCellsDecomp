@@ -121,7 +121,7 @@ class Homunculus extends Entity {
 
     public override function init(): Void {
         super.init();
-        this.holdNormalJumpLock = 0.3;
+        this.holdNormalJumpLock = Const.value0("HeroHoldNormalJumpLock");
         this.isHoldJumpLock = false;
     }
 
@@ -183,7 +183,7 @@ class Homunculus extends Entity {
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;
-        this.eye.colorize(16760576);
+        this.eye.colorize(Const.color("HeroEyeDot"));
         var eye3: HSprite = this.eye;
         eye3.x = (this.cx + this.xr) * 24.0;
         eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -733,8 +733,8 @@ class Homunculus extends Entity {
                     var cd6: tool.Cooldown = this.cd;
                     cd6.unset("wasOnGround");
                     this.cd.setF("doubleJump", 0.06*this.cd.baseFps, false);
-                    this.dy= -(0.4:Float);
-                    this.jumpExtra = Std.int(cast 3);
+                    this.dy= -(Const.value0("HomJump"):Float);
+                    this.jumpExtra = Std.int(cast Const.value1("HomJumpExtra"));
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     if (Main.ME.options.holdToJump) {
                         this.isHoldJumpLock = true;
@@ -762,7 +762,7 @@ class Homunculus extends Entity {
                 }
                 if (flag10 && (!Main.ME.options.holdToJump || !this.isHoldJumpLock)) {
                     this.cd.setF("doubleJump", 99999.*this.cd.baseFps, false);
-                    this.dy= -(0.8:Float);
+                    this.dy= -(Const.value0("HomDoubleJump"):Float);
                     this.fallStartY = (this.cy + this.yr) * 24.0;
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     this._level.fx.homunculusJump(this, this.color);
@@ -1723,7 +1723,7 @@ class Homunculus extends Entity {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var value59: Float = dist / (cast 18);
+                    var value59: Float = dist / (cast Const.value0("HomMaxDist"));
                     value56 = (value59 < 0.0 ? 0.0 : (value59 > 1.0 ? 1.0 : value59));
                 }
                 e.render(fx, fy, headX2, headY2, value56);
@@ -2230,7 +2230,7 @@ class Homunculus extends Entity {
                 && this.controller.isDown(0);
             if (jumpKeyDown && this.jumpExtra > 0) {
                 this.jumpExtra--;
-                this.dy -= 0.15;
+                this.dy -= Const.value0("HomJumpExtra");
             }
             var flag5: Bool;
             if (this.jumpExtra > 0) {
@@ -2545,7 +2545,7 @@ class Homunculus extends Entity {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                flag23 = dist >= (cast 18) * 0.8;
+                flag23 = dist >= (cast Const.value0("HomMaxDist")) * 0.8;
             } else {
                 flag23 = false;
             }
@@ -2568,7 +2568,7 @@ class Homunculus extends Entity {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var t: Float = (dist - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
+                var t: Float = (dist - (cast Const.value0("HomMaxDist")) * 0.8) / ((cast Const.value1("HomMaxDist")) - (cast Const.value0("HomMaxDist")) * 0.8);
                 if (!this.wallClimbing) {
                     this.dx += Math.cos(a) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
                 } else {
@@ -2942,7 +2942,7 @@ class Homunculus extends Entity {
             var e: en.Mob = dh.getBest();
             if (e != null) {
                 var cd8: tool.Cooldown = this.cd;
-                cd8.setF("grabLimit", (cast 8) * this.cd.baseFps, false);
+                cd8.setF("grabLimit", (cast Const.value0("HomGrabDuration")) * this.cd.baseFps, false);
                 this.releaseItem(false);
                 this.controlsToHero();
                 this.victim = e;
@@ -2950,9 +2950,9 @@ class Homunculus extends Entity {
                 this.collisionMode = CollisionMode.None;
                 var cd9: tool.Cooldown = this.cd;
                 cd9.unset("dashing");
-                var stunDuration=0.15;            if (stunDuration > 0.) {
+                var stunDuration=Const.value0("HomRoot");            if (stunDuration > 0.) {
                     var cd10: tool.Cooldown = this.cd;
-                    cd10.setF("maintainRoot", 0.15 * this.cd.baseFps, false);
+                    cd10.setF("maintainRoot", Const.value0("HomRoot") * this.cd.baseFps, false);
                 }
                 var cd11: tool.Cooldown = this.cd;
                 cd11.setF("victimChk", 99999.0 * this.cd.baseFps, false);
@@ -3209,7 +3209,7 @@ class Homunculus extends Entity {
                 return false;
             }
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd.setF("grabLimit", (cast 8) * this.cd.baseFps, false);
+            arg0Cd.setF("grabLimit", (cast Const.value0("HomGrabDuration")) * this.cd.baseFps, false);
             this.releaseItem(false);
             this.grabbed = e;
             var arg0Cd2: tool.Cooldown = this.cd;
@@ -3265,7 +3265,7 @@ class Homunculus extends Entity {
                 }
                 dist = Math.sqrt(distSq);
             }
-            tooFar = dist >= (cast 22);
+            tooFar = dist >= (cast Const.value1("HomMaxDist"));
         } else {
             tooFar = false;
         }
@@ -3279,11 +3279,11 @@ class Homunculus extends Entity {
                 if (this.cd.has("maintainRoot")) {
                     this.victim.setAffectS(15, 0.1);
                 }
-                var stunDuration=0.15;            if (stunDuration > 0. && (cast 0) != 0.0) {
-                    this.victim.setAffectS(15, 0.15);
+                var stunDuration=Const.value0("HomRoot");            if (stunDuration > 0. && (cast Const.value1("HomRoot")) != 0.0) {
+                    this.victim.setAffectS(15, Const.value0("HomRoot"));
                 }
-                if (!this.cd.hasSetS("atk", 0.2, false)) {
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, (cast 60) * 0.2, null);
+                if (!this.cd.hasSetS("atk", Const.value1("HomDPS"), false)) {
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, (cast Const.value0("HomDPS")) * Const.value1("HomDPS"), null);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, this.victim);
                     if (this._level.game.user.br_hasAggressiveMobs() && Std.is(this.victim, en.Mob)) {

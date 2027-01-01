@@ -86,7 +86,7 @@ class Lightning extends tool.Weapon {
         }
         this.ticks++;
         var c:Null<Int> = ratio < cast(super.get_curSkillInf().props.threshold, Float) ? super.get_curSkillInf().glowColor : ((cast(super.get_curSkillInf().props.scale,Float) >= ratio ? 16762368 : (!(this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) ? 16728064 : 16711680)):Int);
-        var range: Int = Std.int(cast 11);
+        var range: Int = Std.int(cast Const.value0("ShootRange"));
         var item: tool.InventItem = this.item;
         var inf: Data.Item = item.getItemData();
         var owner12: en.Hero = this.owner;
@@ -108,7 +108,7 @@ class Lightning extends tool.Weapon {
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess()) {
                 var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
-                e.setAffectS(91, cast 3, dotDmg, null);
+                e.setAffectS(91, cast Const.value0("ShockAffectDuration"), dotDmg, null);
                 if (!e.cd.has("lightningStun")) {
                     var d: Float = 0.1 + Math.random() * 0.19999999999999998;
                     e.setAffectS(16, d);

@@ -522,7 +522,7 @@ class LevelStruct {
         }
         if (this.lInfos.props.perfectKillsDoor != null) {
             door = this.createNode(type, templateId, group, null).addToList(doors, null);
-            var n: Int = Std.int(cast(this.lInfos.props.perfectKillsDoor, Float) * Std.int(cast 60));
+            var n: Int = Std.int(cast(this.lInfos.props.perfectKillsDoor, Float) * Std.int(cast Const.value0("PerfectKillsCount")));
             door.addGenData({ zDoorType: ZDoorType.PerfectKills(n) });
             var n2: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
             this.createNode("MultiTreasure", null, null, null).addGenData({ killsMultiTreasure: true }).set_parent(n2);

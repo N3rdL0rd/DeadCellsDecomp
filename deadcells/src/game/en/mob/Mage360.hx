@@ -247,7 +247,7 @@ class Mage360 extends en.Mob {
         var shootAng: Null<Float> = 0.0;
         var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addSurroundingCircle(cast 11);
+        atk.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk.dynOnAttackAnim = function() {
         this.spr.get_anim().play("cast", null, null).loop(null);
         this.lookAt(this.aTarget);
@@ -350,7 +350,7 @@ class Mage360 extends en.Mob {
             var b: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
             b.init();
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.tail = en.BulletTail.Line(7819992, 1.0, null);
             var spr: HSprite = b.spr;
             spr.scaleX = 1.0;
@@ -487,7 +487,7 @@ class Mage360 extends en.Mob {
         } else {
             value5 = 1.0;
         }
-        return dist <= (cast 15) * value5;
+        return dist <= (cast Const.value0("DetectRange")) * value5;
         } else {
             return false;
         }
@@ -563,7 +563,7 @@ class Mage360 extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if ((cast 11) >= dist) {
+            if ((cast Const.value0("ShootRange")) >= dist) {
                 var oldSkill: OldSkill = super.getOldSkill("shoot");
                 var a: tool.skill.OldMobSkill;
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -605,7 +605,7 @@ class Mage360 extends en.Mob {
                     dist = Math.sqrt(distSq);
                 }
                 var flag3: Bool;
-                if ((cast 11) - cast(inf.props.distance, Float) >= dist) {
+                if ((cast Const.value0("ShootRange")) - cast(inf.props.distance, Float) >= dist) {
                     var aTarget2: Entity = this.aTarget;
                     var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                     var absDiff: Float;
@@ -654,7 +654,7 @@ class Mage360 extends en.Mob {
                 }
                 if (absDiff <= 1.0) {
                     super.lookAtDelayed(this.aTarget);
-                    super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                    super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                 } else {
                     var move: tool.AutoMove;
                     move = this.move;

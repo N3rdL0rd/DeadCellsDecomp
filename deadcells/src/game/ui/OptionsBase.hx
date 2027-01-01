@@ -1402,9 +1402,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3.setF("sliderMoveLock", (this.cd.has("sliderFast") ? 0.06 : 0.2) * cd2.baseFps, true, null);
+            cd3.setF("sliderMoveLock", (this.cd.has("sliderFast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4.setF("sliderFast", 0.3 * this.cd.baseFps, true, null);
+            cd4.setF("sliderFast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var isDownDir2: Bool = controller3.isDownDir(13);
@@ -1413,9 +1413,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5.setF("sliderMoveLock", (this.cd.has("sliderFast") ? 0.06 : 0.2) * cd6.baseFps, true, null);
+            cd5.setF("sliderMoveLock", (this.cd.has("sliderFast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7.setF("sliderFast", 0.3 * this.cd.baseFps, true, null);
+            cd7.setF("sliderFast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
         }
         if (!this.controller.isDownDir(13) && !this.controller.isDownDir(11)) {
             this.cd.unset("sliderFast");
@@ -1820,7 +1820,7 @@ class OptionsBase extends Process {
     };
         var nextEntry: ((Bool) -> Void) = function(decrease: Bool): Void {
             var cd2: Cooldown = this.cd;
-            var value3: Float = 0.2 * this.cd.baseFps;
+            var value3: Float = Const.value0("MenuAutoFire") * this.cd.baseFps;
             var flag: Bool;
             if (cd2.has("listMoveLock")) {
                 flag = true;
@@ -2113,9 +2113,9 @@ class OptionsBase extends Process {
                     }
                     var cd2: Cooldown = this.cd;
                     var rtTimer1238 = this.cd;
-                    cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1238.baseFps, true, null);
+                    cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer1238.baseFps, true, null);
                     var cd3: Cooldown = this.cd;
-                    cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                    cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
                 }
                 var flag3: Bool;
                 if (this.curWidgetId > 0) {
@@ -2134,9 +2134,9 @@ class OptionsBase extends Process {
                     }
                     var cd4: Cooldown = this.cd;
                     var rtTimer2453 = this.cd;
-                    cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer2453.baseFps, true, null);
+                    cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer2453.baseFps, true, null);
                     var cd5: Cooldown = this.cd;
-                    cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                    cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
                 }
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var flag5: Bool = (!controller7.isInputLocked() && controller7.parent.isDownDir(actDown));

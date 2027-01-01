@@ -422,8 +422,8 @@ class OldSkill extends Process {
         }
         var castspeedmult: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.CASTSPEEDMULT : 1.0);
         var value: Float = slowFactor * castspeedmult;
-        var value2: Float = (this.owner.affects[10].length > 0 ? cast 2 : 1.0);
-        return value / value2 * (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
+        var value2: Float = (this.owner.affects[10].length > 0 ? cast Const.value0("SlowCast") : 1.0);
+        return value / value2 * (this.owner.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
     }
 
     public function getCooldownSpeed(): Float {

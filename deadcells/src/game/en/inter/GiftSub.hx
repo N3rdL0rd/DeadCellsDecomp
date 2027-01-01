@@ -12,7 +12,7 @@ class GiftSub extends en.Interactive {
         super(lvl, x, y);
         this.hei = 40.8;
         this.radius = 24.0;
-        super.initLife(Std.int(cast 250), null);
+        super.initLife(Std.int(cast Const.value0("ChristmasGift")), null);
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("giftTalk", this.cd.baseFps, false);

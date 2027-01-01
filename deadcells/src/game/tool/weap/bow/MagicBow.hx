@@ -43,7 +43,7 @@ class MagicBow extends tool.weap.BaseBow {
             bullet.init();
             var spreadStartPos: Float = (arrowsToShoot - 1.0) * cast(spreadPosOffset, Float) / 2.0;
             bullet.shootFromWeapon(this, 0.0, (-spreadStartPos + cast(spreadPosOffset, Float) * i) * this.owner.dir);
-            bullet.maxDist = (cast 11) * 24.0;
+            bullet.maxDist = (cast Const.value0("ShootRange")) * 24.0;
             var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             var line: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
             bullet.tail = line;

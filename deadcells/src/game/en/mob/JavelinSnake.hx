@@ -181,7 +181,7 @@ class JavelinSnake extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var distanceMax: Float = cast 15;
+            var distanceMax: Float = cast Const.value0("DetectRange");
             flag2 = dist <= distanceMax * ((this.affects[33].length > 0 ? 1 : 2) : Int);
         } else {
             flag2 = false;

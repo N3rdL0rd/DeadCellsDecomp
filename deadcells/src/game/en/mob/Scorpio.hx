@@ -227,7 +227,7 @@ class Scorpio extends en.Mob {
     };
         var inf2: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        atk2.addFrontRect(cast 11, 3.0, null, null, null);
+        atk2.addFrontRect(cast Const.value0("ShootRange"), 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("SpitLoad", null, null).loop(null);
         atk2.playChargeSfx(null, null);

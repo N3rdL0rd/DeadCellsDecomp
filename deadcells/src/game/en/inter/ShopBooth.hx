@@ -484,7 +484,7 @@ class ShopBooth extends en.Interactive {
         if (icon != null && icon.parent != null) {
             icon.parent.removeChild(icon);
         }
-        this._level.game.addScore(this, Std.int(cast 50));
+        this._level.game.addScore(this, Std.int(cast Const.value0("ScoreShopPurchase")));
         super.destroy();
     }
 

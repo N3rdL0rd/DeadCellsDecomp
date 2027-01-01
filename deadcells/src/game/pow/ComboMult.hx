@@ -4,7 +4,7 @@ package pow;
 import ui.ScoreTip;
 
 class ComboMult extends Power {
-    @:s public var col: Int = 895743;
+    @:s public var col: Int = Const.color("ScoreColorDark");
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);

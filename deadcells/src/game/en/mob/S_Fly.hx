@@ -125,7 +125,7 @@ class S_Fly extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
-        if (dist < (cast 15) * 0.6) {
+        if (dist < (cast Const.value0("DetectRange")) * 0.6) {
             var flag: Bool = false;
             var n: Null<Int> = null;
             var entity: Entity = this;
@@ -495,7 +495,7 @@ class S_Fly extends en.Mob {
                     flag = false;
                 }
                 if (flag) {
-                    e.addThreat(this.aTarget, (cast 3) / 30.0, cast 25);
+                    e.addThreat(this.aTarget, (cast Const.value0("DetectThreat")) / 30.0, cast Const.value1("DetectThreat"));
                 }
             }
             this._level.fx.batWakeUp(this);

@@ -519,7 +519,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!announced4) {
                 var frontAttk: OldSkill = this.frontAttk;
                 var framesToSec2: Float = (frontAttk.chargeF > 0.0 ? frontAttk.framesToSec(frontAttk.chargeF) : 0.0);
-                flag = framesToSec2 <= 0.32;
+                flag = framesToSec2 <= Const.value0("MobAttackAnnounce");
             } else {
                 flag = false;
             }
@@ -862,7 +862,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec2 = 0.0;
                 }
-                flag = framesToSec2 <= 0.32;
+                flag = framesToSec2 <= Const.value0("MobAttackAnnounce");
             } else {
                 flag = false;
             }
@@ -985,7 +985,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec2 = 0.0;
                 }
-                flag = framesToSec2 <= 0.32;
+                flag = framesToSec2 <= Const.value0("MobAttackAnnounce");
             } else {
                 flag = false;
             }

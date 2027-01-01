@@ -151,7 +151,7 @@ class WormZombie extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("hurl");
         if (inf2 != null) {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-            var range: Int = Std.int(cast 11);
+            var range: Int = Std.int(cast Const.value0("ShootRange"));
             atk.addFrontRect(range, 3.0, inf2.props.distance, null, null);
             atk.addAboveRect(range, 8.0, cast 2, true);
             atk.canUse = () -> {

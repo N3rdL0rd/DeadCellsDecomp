@@ -354,7 +354,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.tpResistance(true);
                 this.hasGravity = true;
                 this.baseWeight = 1.0;
-                this.frict = 0.3;
+                this.frict = Const.value0("EntityFriction");
                 this.collisionMode = CollisionMode.Normal;
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
@@ -1050,7 +1050,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         };
         var inf3: Data.Mob_skill = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk3.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk3.addFrontRect((Const.value0("ShootRange"):Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
             var this10: en.Hero;
             var x2: Float;
@@ -1165,7 +1165,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         var b: en.Bullet = en.Bullet.shoot(this, a, this.angle + 3.141592653589793, 0.5, "smallArrow");
                         var diffHeight: Float = 5.0;
                         b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
-                        b.maxDist = (cast 11) * 2.0 * 24.0;
+                        b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
                         b.tail = en.BulletTail.Line(16772710, 1.0, null);
                         var bSpr: HSprite = b.spr;
                         bSpr.set(null, "amazonArrow");
@@ -1536,7 +1536,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             dist = Math.sqrt(distSq);
         }
         var noColl: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
+        if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;

@@ -423,7 +423,7 @@ class Main extends Process {
                 this.initLoading();
             }
             this.showLoading(col, dispData);
-            var delay: Float = 0.3;
+            var delay: Float = Const.value0("Transition");
             this.tw.createS(this.mask.alpha, 0>1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float)).end(function() {
                 this.curProcess.destroyed = true;
                 this.curProcess = null;
@@ -435,7 +435,7 @@ class Main extends Process {
                     this.curProcess = next();
                     if (this.curProcess != null) {
                         this.hideLoading();
-                        var delay: Float = cast 1;
+                        var delay: Float = cast Const.value1("Transition");
                         this.tw.createS(this.mask.alpha, 0.0, TType.TEaseOut, delay).end(function() {
                             this.mask.set_visible(false);
                         });
@@ -488,7 +488,7 @@ class Main extends Process {
     public function fadeIn(col: Null<Int>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }, multFade: Float = 1.0, onEnd: (Void -> Void)): Void {
         this.mask.set_visible(true);
         this.showLoading(col, dispData);
-        var delay: Float = cast 1;
+        var delay: Float = cast Const.value1("Transition");
         this.tw.createS(this.mask.alpha, 0>1.0, TType.TEaseIn, delay * multFade).end(function() {
         if (onEnd != null) {
             onEnd();
@@ -499,7 +499,7 @@ class Main extends Process {
     public function fadeOut(multFade: Float = 1.0): Void {
         this.mask.set_visible(true);
         this.hideLoading();
-        var delay: Float = cast 1;
+        var delay: Float = cast Const.value1("Transition");
         this.tw.createS(this.mask.alpha, 1>0.0, TType.TEaseOut, delay * multFade).end(function() {
             this.mask.set_visible(false);
         });
@@ -508,7 +508,7 @@ class Main extends Process {
     public override function onResize(): Void {
         super.onResize();
         var stage: hxd.Window = hxd.Window.getInstance();
-        this.pixelScale = Math.max(1.0, (cast 3) * (Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0)));
+        this.pixelScale = Math.max(1.0, (cast Const.value0("PixelScale")) * (Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0)));
         this.pixelScale = Math.floor(this.pixelScale * 4.0) / 4.0;
         var width: Int = stage.get_width();
         var n: Int = Std.int(this.pixelScale * Viewport.NATIVE_WIDTH);

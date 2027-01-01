@@ -95,7 +95,7 @@ class GameData implements hxbit.Serializable {
         this.gameTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
         this.gameFlags = new haxe.ds.StringMap<Int>();
         this.inventory = new tool.Inventory();
-        this.inventory.add(tool.InventItem.fromItem((this._twitchMode && Std.int(cast 0) > 0 && this.twitchTalismanAffix ? "TwitchTalisman" : "PrisonerCloth"), null).addAffix("StartItem"));
+        this.inventory.add(tool.InventItem.fromItem((this._twitchMode && Std.int(cast Const.value0("TwitchTalismanOptions")) > 0 && this.twitchTalismanAffix ? "TwitchTalisman" : "PrisonerCloth"), null).addAffix("StartItem"));
         if (Main.ME.options.debug == null || lvl.group == Data.Level_group.Scoring || this.cgData != null && this.cgData.hasCustomStartEquipment()) {
             if (lvl.group == Data.Level_group.Scoring || this.cgData == null && !user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData != null && !this.cgData.hasCustomStartEquipment() && (!user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData.itemIsLocked("RandomCC"))) {
                 var ii: tool.InventItem = tool.InventItem.fromItem("StartSword", null);

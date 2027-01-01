@@ -252,7 +252,7 @@ class Mushroom extends en.Interactive {
             this.spr.get_anim().suspend();
             this.spr.get_anim().pauseCurrentAnim();
         }
-        super.setGlowColor(6692408, 6692408, null, null);
+        super.setGlowColor(Const.color("MushroomFx"), Const.color("MushroomFx"), null, null);
         super.set_easeSpritePos(true);
         if (this.coll == null) {
             var levelMap: LevelMap = this.getLevelMap();

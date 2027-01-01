@@ -24,13 +24,13 @@ class ChooseNextGameplay extends tool.TwitchVote {
         for (gp in pr.Game.ME.gameplayMods) {
             all.remove(Std.string(gp));
         }
-        if (all.length < Std.int(cast 3)) {
+        if (all.length < Std.int(cast Const.value0("TwitchGameplayOptions"))) {
             super.destroy();
             return;
         }
         Lib.shuffleArray((cast all : Array<Dynamic>), Std.random);
         var i: Int = 0;
-        var n: Int = Std.int(cast 3);
+        var n: Int = Std.int(cast Const.value0("TwitchGameplayOptions"));
         while (i < n) {
             i++;
             var k: String = all.shift();

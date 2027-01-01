@@ -371,7 +371,7 @@ class TwitchIrc {
 
     public function countRecentActiveUsers(): Int {
         var n: Int = 0;
-        var t: Float = Sys.time() - (cast 60);
+        var t: Float = Sys.time() - (cast Const.value0("TwitchActiveUsersTimeout"));
         var k: { function hasNext(): Bool; function next(): String; } = this.recentMessages.keys();
         while (k.hasNext()) {
             var k2: String = k.next();

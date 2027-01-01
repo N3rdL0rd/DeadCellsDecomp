@@ -1058,7 +1058,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         }
                         if (absDiff <= 1.0) {
                             super.lookAtDelayed(this.aTarget);
-                            super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                            super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                         } else {
                             if (super.get_pf() != null) {
                                 var move: tool.AutoMove;

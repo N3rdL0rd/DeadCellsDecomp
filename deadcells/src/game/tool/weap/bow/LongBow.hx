@@ -14,13 +14,13 @@ class LongBow extends tool.weap.BaseBow {
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
-        var ang: Float = super.getBowTargetAng(cast 11, null, false);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, false);
         var owner: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang, 1, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "bumperArrow");

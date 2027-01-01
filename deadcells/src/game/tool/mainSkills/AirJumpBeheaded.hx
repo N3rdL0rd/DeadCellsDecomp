@@ -12,7 +12,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
 
     public override function onStart(): Void {
         var pow: Float = (super.get_airJumps() == 0 ? 1.0 : 0.6);
-        this.holdDoubleJumpLock = 0.2 * pow;
+        this.holdDoubleJumpLock = Const.value0("HeroHoldDoubleJumpLock") * pow;
         super.onStart();
         var self = this;
         this.hero.ignoreGround = null;

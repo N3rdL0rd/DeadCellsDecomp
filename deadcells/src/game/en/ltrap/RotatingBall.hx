@@ -194,7 +194,7 @@ class RotatingBall extends en.LevelTrap {
             var eX: Float = (e.cx + e.xr) * 24.0;
             var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
-            if (this.bRadius + e.radius >= dist && !e.cd.hasSetS("ballHit", (cast 1), false)) {
+            if (this.bRadius + e.radius >= dist && !e.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 var values: Array<Float> = [15.0];
                 var rand: libs.Rand = null;
                 var value6: Float;

@@ -31,11 +31,11 @@ class CeilTurret extends en.active.Turret {
         this.frict = 0.9;
         this.snapTimer = 0.0;
         this.snapped = false;
-        this.rangeCase = Std.int(Std.int(cast 11) * 1.5);
+        this.rangeCase = Std.int(Std.int(cast Const.value0("ShootRange")) * 1.5);
         this.powerDistMul = 1.5;
         super.set_targetable(false);
         this.launchCy = cy;
-        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<h2d.col.IPoint>));
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast Const.value0("ShootRange")) * 0.7)) : Array<h2d.col.IPoint>));
         for (i2 in 0...dh.elementsCount) {
             var flag: Bool;
             if (!dh.all[i2].out) {

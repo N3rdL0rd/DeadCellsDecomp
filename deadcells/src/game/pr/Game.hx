@@ -1120,8 +1120,8 @@ class Game extends Process implements hxbit.Serializable {
                             e.setNemesisTarget(this.hero);
                         }
                     case "rain":
-                        var n = Std.int(cast 25);
-                        var wid = 24.0 * (cast 20);
+                        var n = Std.int(cast Const.value0("TwitchBossRain"));
+                        var wid = 24.0 * (cast Const.value1("TwitchBossRain"));
                         for (i in 0...n) {
                             if (Data.truelle == null) {
                                 truelleData = null;
@@ -1134,9 +1134,9 @@ class Game extends Process implements hxbit.Serializable {
                             b.init();
                             b.initOrigin((boss.cx + boss.xr) * 24.0 - 120.0 - wid * 0.5 + i / (n - 1) * wid + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5 - 360.0);
                             b.ignoreWalls = true;
-                            b.maxDist = (cast 11) * 4.0 * 24.0;
+                            b.maxDist = (cast Const.value0("ShootRange")) * 4.0 * 24.0;
                             var rand: Float;
-                            var amount:Float=cast 3;rand=Math.random()*amount;
+                            var amount:Float=cast Const.value0("TwitchBossRainDelay");rand=Math.random()*amount;
                             b.bulletDelayF = (rand <= 0.0 ? 0.0 : 60.0 * rand);
                         }
                     case "zombies":
@@ -1153,7 +1153,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (keywordIsValid) {
                     var cd3: Cooldown = this.cd;
                     var value8: Float;
-                    cd3.setF("twitchBossAction", (cast 20) * this.cd.baseFps, true, null);
+                    cd3.setF("twitchBossAction", (cast Const.value0("TwitchBossActionCooldown")) * this.cd.baseFps, true, null);
                 }
                 if (this.cd.has("twitchBossAction")) {
                     var getCdObject2: CdInst = this.cd._getCdObject(251658240);
@@ -1191,7 +1191,7 @@ class Game extends Process implements hxbit.Serializable {
             this.twitchParallelSubscribers--;
         }
         var twitchParallelSubscribers: Int = this.twitchParallelSubscribers;
-        var twitchParallelSubscribers2: Int = Std.int(cast 6);
+        var twitchParallelSubscribers2: Int = Std.int(cast Const.value0("TwitchMaxParallelSub"));
         var twitchParallelSubscribers3: Int;
         if (twitchParallelSubscribers < 0) {
             twitchParallelSubscribers3 = 0;
@@ -1203,10 +1203,10 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         this.twitchParallelSubscribers = twitchParallelSubscribers3;
-        var min: Float = cast 5;
-        var max: Float = cast 30;
+        var min: Float = cast Const.value0("TwitchNewSubscriberDuration");
+        var max: Float = cast Const.value1("TwitchNewSubscriberDuration");
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("newSubscriber", (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps, false);
+        heroCd.setF("newSubscriber", (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast Const.value0("TwitchMaxParallelSub"))) * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
         var frames: Float = this.hero.cd.getF("newSubscriber");
@@ -1275,13 +1275,13 @@ class Game extends Process implements hxbit.Serializable {
             var tc: en.inter.TreasureChest = lvl.getEntities(en.inter.TreasureChest)[0];
             tc.addContent(item);
             var i: Int = 0;
-            var n: Int = Std.int(cast 8);
+            var n: Int = Std.int(cast Const.value0("ChallengePortalCells"));
             var n2: Int = n * lvl.map.lootLevel;
             while (i < n2) {
                 i++;
                 tc.addContent(tool.InventItem.fromItem("Cell", null));
             }
-            if ((cast 1) != 0.0) {
+            if ((cast Const.value0("ChallengePortalScroll")) != 0.0) {
                 tc.addContent(tool.InventItem.fromItem((this.data._twitchMode && this.data.twitchCommunityScroll ? "TwitchAnyUp" : "AnyUp"), null));
             }
             if (!this.user.itemMeta.hasRevealedItem("P_Caltrops")) {
@@ -1301,7 +1301,7 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function canSpawnEvents(): Bool {
-        if (this.user.userStats.runs >= Std.int(cast 6)) {
+        if (this.user.userStats.runs >= Std.int(cast Const.value0("EventsMinRunCount"))) {
             return !this.get_isInSubMode();
         }
         return false;
@@ -1567,7 +1567,7 @@ class Game extends Process implements hxbit.Serializable {
             if (this.nextCursedLevels.indexOf(id, null) != -1 || ui.Console.ME.flags.exists("allCursedLevels")) {
                 this.data.currentCursedLevel = id;
                 this.cursedLevelsCount++;
-                this.cursedChestsBonusChance = 0.1;
+                this.cursedChestsBonusChance = Const.value0("CursedLevelCursedChestBonusChance");
             }
             if (this.data.currentCursedLevel == id) {
                 isCursedLevel = true;
@@ -1624,8 +1624,8 @@ class Game extends Process implements hxbit.Serializable {
             }
             var cursedMobs: Array<Data.Mob> = mobs;
             var rseed: Rand = new Rand(this.data.gameSeed + lInfos.worldDepth);
-            var count: Int = Std.int(cast 9);
-            var maxVariation: Int = Std.int(cast 2);
+            var count: Int = Std.int(cast Const.value0("CursedMobsPerCursedLevel"));
+            var maxVariation: Int = Std.int(cast Const.value1("CursedMobsPerCursedLevel"));
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
             count += ((Std.int(seed) & 1073741823) : Int) % ((maxVariation + 1) : Int);
@@ -1656,7 +1656,7 @@ class Game extends Process implements hxbit.Serializable {
             Boot.tryRender();
         }
         if (isCursedLevel) {
-            var lootBonus: Int = Std.int(cast 1);
+            var lootBonus: Int = Std.int(cast Const.value0("CursedLevelLootBonus"));
             for (map in maps) {
                 map.lootLevel += lootBonus;
             }
@@ -1823,7 +1823,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
             if (this.curLevel.map.infos.group == Data.Level_group.Transition) {
-                if (this.data.twitchLevelsMods && Std.int(cast 3) > 0) {
+                if (this.data.twitchLevelsMods && Std.int(cast Const.value0("TwitchGameplayOptions")) > 0) {
                     var flag:Bool;                if (this.curLevel.map.infos.transitionToId != null) {
                         flag=!{var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=null;var meta:Null<Int>=0;var visual:Null<Int>=null;
                             var fp=(this.curLevel.map.infos:Data.Level).transitionTo.flagsProps;
@@ -1835,7 +1835,7 @@ class Game extends Process implements hxbit.Serializable {
                         new tool.vote.ChooseNextGameplay();
                     }
                 }
-                if (this.data.twitchTalismanAffix && Std.int(cast 0) > 0 && this.curLevel.map.id != "PrisonDepths") {
+                if (this.data.twitchTalismanAffix && Std.int(cast Const.value0("TwitchTalismanOptions")) > 0 && this.curLevel.map.id != "PrisonDepths") {
                     new tool.vote.ChooseTalismanAffix(this.curLevel.map.infos.worldDepth%2==0?tool.vote.VoteAffixType.Affix:tool.vote.VoteAffixType.Tier);
                 }
             } else {
@@ -2118,7 +2118,7 @@ class Game extends Process implements hxbit.Serializable {
                 element2;
                 var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed;
-                return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.1;
+                return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * Const.value0("ExplorationBonusIncentiveLevelRand");
             });
             var chosen: String = dh.getBest();
             this.data.currentIncentivizedLevel = (chosen == null ? null : chosen);
@@ -2184,7 +2184,7 @@ class Game extends Process implements hxbit.Serializable {
                 return;
             }
             var rseed: Rand = new Rand(this.data.gameSeed + lInfos.worldDepth);
-            var chanceToCurse: Float = 0.25;
+            var chanceToCurse: Float = Const.value0("ChanceForCursedLevel");
             var localMaxCursedLevelsCount: Int = nextPossibleLevels.length - 1;
             Lib.shuffleArray((cast nextPossibleLevels : Array<Dynamic>), rseed.random);
             for (nextPossibleLevel in nextPossibleLevels) {

@@ -899,7 +899,7 @@ class Chicken extends en.Pet {
         cd2.unset("flying");
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         if (this.spr != null) {
             super.setDepth(Const.DP_ROOM_MAIN);
         }

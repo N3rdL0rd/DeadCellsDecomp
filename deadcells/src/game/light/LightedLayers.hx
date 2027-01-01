@@ -961,8 +961,8 @@ class LightedLayers extends h2d.Layers {
                     this.smokeMask.set_filter(h3d.mat.Data.Filter.Nearest);
                 }
                 s2.vignetteAmount = this.vignetteAmount;
-                s2.vignetteDeadArea = 0.5;
-                s2.vignetteMaxArea = cast 0;
+                s2.vignetteDeadArea = Const.value0("RichterModeVignettingArea");
+                s2.vignetteMaxArea = cast Const.value1("RichterModeVignettingArea");
                 var invScale=0.00392156862745098;            s2.vignetteColor = new h3d.Vector(33.0 * invScale, 117.0 * invScale, 212.0 * invScale, 0.0 * invScale);
                 s2.vignetteTexture = this.smokeMask;
                 s2.vignetteIsAnimated = (this.vignetteIsAnimated ? 1.0 : 0.0);

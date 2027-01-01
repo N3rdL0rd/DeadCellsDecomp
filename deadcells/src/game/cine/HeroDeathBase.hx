@@ -22,7 +22,7 @@ class HeroDeathBase extends GameCinematic {
         pr.Game.ME.data.stopGameTime = true;
         this.container = new TopFx(null);
         this.hero._level.scroller.addChildAt(this.container, Const.DP_FOREGROUND);
-        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.container);
+        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), this.container);
         var maskTile: h2d.Tile = this.mask.tile;
         maskTile.dx = -Std.int(0.5 * maskTile.width);
         maskTile.dy = -Std.int(0.5 * maskTile.height);

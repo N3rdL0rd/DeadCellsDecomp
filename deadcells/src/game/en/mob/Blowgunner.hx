@@ -264,7 +264,7 @@ class Blowgunner extends en.Mob {
         this.shootOffsetDist = cast(inf.props.distance, Float);
         this.shootOffsetX = cast(inf.props.x, Float);
         this.shootOffsetY = cast(inf.props.y, Float);
-        this.shoot.addSurroundingCircle(cast 11);
+        this.shoot.addSurroundingCircle(cast Const.value0("ShootRange"));
         this.shoot.dynOnChargeStart = function(): Void {
             for (e in this._level.getEntities(en.mob.Blowgunner)) {
                 var a: tool.skill.OldMobSkill = e.shoot;
@@ -466,7 +466,7 @@ class Blowgunner extends en.Mob {
             bSpr2.scaleX *= 5.0;
             bSpr2.scaleY *= 5.0;
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.tail = en.BulletTail.Line(color, 1.0, null);
             var value18: Null<Float> = cast 2;
             if (value18 == null) {
@@ -894,7 +894,7 @@ class Blowgunner extends en.Mob {
         }
         {
         var noColl: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
+        if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;

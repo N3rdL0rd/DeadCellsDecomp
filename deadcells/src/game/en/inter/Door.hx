@@ -734,7 +734,7 @@ class Door extends en.Interactive {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
-        if (this.maxLife > 3 && prevLife >= this.maxLife * 0.25 && !this.cd.hasSetF("suddenDeath", (cast 20) * this.cd.baseFps, false)) {
+        if (this.maxLife > 3 && prevLife >= this.maxLife * Const.value0("DoorOneShotPrevention") && !this.cd.hasSetF("suddenDeath", (cast Const.value1("DoorOneShotPrevention")) * this.cd.baseFps, false)) {
             super.heal(5 + Std.random(6));
             return true;
         }
@@ -802,12 +802,12 @@ class Door extends en.Interactive {
         if (this._level.game.hasGameplayMod(GameplayMod.ExplodingDoors)) {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
-            g.cd.setF("gTimer", (cast 1)*g.cd.baseFps, false);
+            g.cd.setF("gTimer", (cast Const.value0("TwitchModDoorTimer"))*g.cd.baseFps, false);
             g.dx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var ySpeed = 0.3+Math.random()*0.2;
             g.dy = -ySpeed;
             var fx: Fx = this._level.fx;
-            var r: Float = cast 6;
+            var r: Float = cast Const.value0("TwitchModDoorRadius");
             var all: Array<Entity> = this._level.entities;
             g.onAboutToExplode = () -> fx.warnCircle((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 0.3, null);
             g.onTrigger = () -> {

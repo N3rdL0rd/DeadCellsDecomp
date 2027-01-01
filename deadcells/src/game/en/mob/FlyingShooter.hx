@@ -56,7 +56,7 @@ class FlyingShooter extends en.Mob {
         super.initSkills();
         var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addSurroundingCircle(cast 11);
+        atk.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk.canUseOn = function(e: Entity): Bool {
         var dist: Float;
         var arg0TargetPt: tool.FPoint = this.targetPt;
@@ -109,7 +109,7 @@ class FlyingShooter extends en.Mob {
                     var b: en.Bullet = new en.Bullet(this, atk, a, speed, "smallArrow");
                     b.init();
                     b.offsetOrigin(Math.cos(a + 1.57) * off, Math.sin(a + 1.57) * off);
-                    b.maxDist = (cast 11) * 1.5 * 24.0;
+                    b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
                     b.tail = en.BulletTail.Line(16722731, 0.7, null);
                     b.sprScaleX = b.sprScaleY = 0.75;
                     b.onBulletHit = function(entity: Entity, e: tool.atk.AttackData) {
@@ -137,7 +137,7 @@ class FlyingShooter extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
-        return dist <= (cast 15);
+        return dist <= (cast Const.value0("DetectRange"));
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {

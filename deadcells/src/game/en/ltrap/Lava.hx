@@ -412,7 +412,7 @@ class Lava extends en.LevelTrap {
                     }
                     if (Std.is(e, en.Hero)) {
                         e2 = (cast e : en.Hero);
-                        a = tool.atk.AttackUtils.createFromMob(this, (30 : Float), null);
+                        a = tool.atk.AttackUtils.createFromMob(this, (Const.value0("LavaDmg") : Float), null);
                         a.addTag(19);
                         a.addTag(8);
                         a.addTag(7);

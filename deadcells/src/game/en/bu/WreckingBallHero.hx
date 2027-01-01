@@ -34,7 +34,7 @@ class WreckingBallHero extends en.Bullet {
         this.isGoingBackToHero = _isGoingBackToHero;
         this.ignoreWalls = _isGoingBackToHero;
         this.ignoreOneWays = _isGoingBackToHero;
-        var value: Float = (_isGoingBackToHero ? 99999.0 : cast 11);
+        var value: Float = (_isGoingBackToHero ? 99999.0 : cast Const.value0("ShootRange"));
         this.maxDist = value * 24.0;
     }
 

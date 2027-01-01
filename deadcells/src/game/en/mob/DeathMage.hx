@@ -220,7 +220,7 @@ class DeathMage extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         this.atk = atk;
         atk.canUse = () -> !this.cd.has("blinking");
-        atk.addSurroundingCircle((cast 11) * 1.5);
+        atk.addSurroundingCircle((cast Const.value0("ShootRange")) * 1.5);
         atk.canUseOn = (e) -> {
         var dir: Float = this.cx - e.cx;
         return (dir < 0.0 ? -dir : dir) >= cast(inf.props.triggerDistance, Float);
@@ -461,7 +461,7 @@ class DeathMage extends en.Mob {
             }
             dist = Math.sqrt(distSq);
         }
-        return dist <= (cast 15) * (this.affects[33].length > 0 ? 0.4 : 1.0);
+        return dist <= (cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.4 : 1.0);
     }
 
     public override function postUpdate(): Void {

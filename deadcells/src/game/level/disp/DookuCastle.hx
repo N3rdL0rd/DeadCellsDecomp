@@ -1119,11 +1119,11 @@ class DookuCastle extends BiomeDisp {
     public function addBigRoomBackground(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         var BG_SPEED_X: Float = 0.85;
         var BG_SPEED_Y: Float = 1.0;
-        var BG_SATURATION: Float = -0.5;
-        var BG_LIGHTNESS: Float = -0.12;
-        var BG_CONTRAST: Float = -0.3;
-        var BG_COLOR: Int = 3736933;
-        var BG_COLOR_ALPHA: Float = 0.25;
+        var BG_SATURATION: Float = Const.value0("Tmp01");
+        var BG_LIGHTNESS: Float = Const.value0("Tmp02");
+        var BG_CONTRAST: Float = Const.value0("Tmp03");
+        var BG_COLOR: Int = Const.color("Tmp04");
+        var BG_COLOR_ALPHA: Float = Const.value0("Tmp04");
         var roomWidth: Int = (xmax - xmin) * 24;
         var roomHeight: Int = (ymax - ymin) * 24;
         var roomX: Int = xmin * 24;

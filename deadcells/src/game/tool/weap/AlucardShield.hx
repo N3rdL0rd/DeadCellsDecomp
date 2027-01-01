@@ -219,7 +219,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var value16: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
+        var value16: Float = (this.item.hasTag("LongerComboWindow") ? Const.value1("WeaponChainLoss") : cast Const.value0("WeaponChainLoss"));
         cd2.setF("specialAtk", value16 * cd3.baseFps, false);
         return anyHit;
     }

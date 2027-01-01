@@ -22,7 +22,7 @@ class HeroDeathDLCP extends HeroDeathBase {
         super(e, lostBody);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
         this.wrapper = new h2d.Object(this.root);
-        this.titleMask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.root);
+        this.titleMask = new h2d.Bitmap(h2d.Tile.fromColor(Const.color("TransitionMaskColor"), 1, 1, null, null), this.root);
         this.wrapper.alpha = 0.0;
         this.titleMask.alpha = 0.0;
         super.sendDeathStats();

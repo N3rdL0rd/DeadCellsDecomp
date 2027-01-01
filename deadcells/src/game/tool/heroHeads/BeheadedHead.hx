@@ -64,7 +64,7 @@ class BeheadedHead extends tool.HeroHead {
                 var color: h3d.Vector;
                 color = eye.color;
                 var value: Null<Float> = 1.0;
-                var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | (flag ? 16760576 : 16711680);
+                var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | (flag ? Const.color("HeroEyeDot") : 16711680);
                 color.x = (color2 >> 16 & 255) / 255.0;
                 color.y = (color2 >> 8 & 255) / 255.0;
                 color.z = (color2 & 255) / 255.0;
@@ -73,7 +73,7 @@ class BeheadedHead extends tool.HeroHead {
             if (this.eye.visible && !this.cd.has("eyeShine") && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
-                super.eyeShine(16760576);
+                super.eyeShine(Const.color("HeroEyeDot"));
             }
         }
     }
@@ -269,7 +269,7 @@ class BeheadedHead extends tool.HeroHead {
             cos = Math.cos;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
-            var eyeColor: Int = 13049661;
+            var eyeColor: Int = Const.color("HeroEyeHalo");
             clamp = MLib.fclamp;
             ceil = MLib.ceil;
             brightnessInt = Color.brightnessInt;

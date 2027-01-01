@@ -109,7 +109,7 @@ class Crow extends Critter {
         }
         spr6._animManager.stopWithStateAnims();
         var spr7: HSpriteBE = this.spr;
-        spr7.colorize(0);
+        spr7.colorize(Const.color("TransitionMaskColor"));
         if (Crow.flySounds == null) {
             Crow.flySounds = [hxd.Res.sfx.env.bird_fly1, hxd.Res.sfx.env.bird_fly2];
         }

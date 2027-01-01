@@ -289,7 +289,7 @@ class Spikes extends en.LevelTrap {
         } else {
             dmg = Cdb.rollRange([22.0]);
         }
-        cd = (Std.is(e, en.Mob) ? 0.2 : cast 2);
+        cd = (Std.is(e, en.Mob) ? Const.value1("TrapSpikesMob") : cast Const.value1("TrapSpikesHero"));
         if (e.collisionMode == CollisionMode.WallGrab) {
             cd *= 0.6;
         }

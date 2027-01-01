@@ -82,7 +82,7 @@ class GroundPart extends Entity {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (this.canDamage
-            && !this.cd.hasSetF("hit" + e.__uid, 0.5 * this.cd.baseFps, false)
+            && !this.cd.hasSetF("hit" + e.__uid, Const.value1("BrokenGroundDamage") * this.cd.baseFps, false)
             && e.canBeHitBy(this)
             && this.canHit
             && e._team == this._level.teamMob
@@ -123,7 +123,7 @@ class GroundPart extends Entity {
             }
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, value2, null, e);
             if (a.isSuccess()) {
-                e.setAffectS(8, cast 4);
+                e.setAffectS(8, cast Const.value0("BrokenGroundStun"));
             }
         }
     }

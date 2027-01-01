@@ -876,7 +876,7 @@ class TPSword extends tool.Weapon {
         this.owner.tryToPlayAtkSound();
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2.setF("specialAtk", ((this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1)) * cd3.baseFps, false);
+        cd2.setF("specialAtk", ((this.item.hasTag("LongerComboWindow") ? Const.value1("WeaponChainLoss") : cast Const.value0("WeaponChainLoss"))) * cd3.baseFps, false);
         return anyHit;
     }
 

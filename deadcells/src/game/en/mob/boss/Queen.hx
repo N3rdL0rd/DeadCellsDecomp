@@ -4821,7 +4821,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleX = this.dir;
             p.playAnimAndKill(fxQueen, fxId, speed);
             p.set_lifeS(3.0);
-            p.a = cast 1;
+            p.a = cast Const.value1("QueenFxBlendMode");
             var ret: { var p: HParticle; var skill: OldSkill; var speed: Float; } = { p: p, skill: skill, speed: speed };
             p.animSpd = speed * skill.getCastSpeed();
             this.registeredFx.push(ret);
@@ -5365,10 +5365,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 dir = (cBullet.dx > 0.0 ? 1 : -1);
             }
-            ang += 0.3 * dir;
+            ang += Const.value0("CounteredRock") * dir;
         }
         ang += Math.random() * 0.01 * (Std.random(2) * 2 - 1);
-        var speed: Float = (cBullet.isHeavy ? 1.5 : 1.0);
+        var speed: Float = (cBullet.isHeavy ? Const.value1("CounteredRock") : 1.0);
         var color: Int = 16711680;
         cBullet.dx = Math.cos(ang) * 0.9 * speed;
         cBullet.dy = Math.sin(ang) * 0.9 * speed;
@@ -6345,7 +6345,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getBlendMode(): h2d.BlendMode {
-        var n: Int = Std.int(cast 2);
+        var n: Int = Std.int(cast Const.value0("QueenFxBlendMode"));
         switch (n) {
             case 0:
                 return h2d.BlendMode.None;
@@ -7382,7 +7382,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eye6.scaleY = 1.0;
         if (this.eye.visible && !this.cd.has("eyeShine")) {
             var cd2=this.cd;cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
-            this.eyeShine(16760576);
+            this.eyeShine(Const.color("HeroEyeDot"));
         }
         var eyeLeft2: HSprite = this.eyeLeft;
         eyeLeft2.x = this.eye.x - (this.eyeDir > 0.0 ? 3 : 2);
@@ -7390,7 +7390,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeLeft3.y = this.eye.y;
         this.eyeLeft.colorize(Const.color("QueenEyeDot"));
         var eyeLeft4: HSprite = this.eyeLeft;
-        eyeLeft4.scaleX = cast 1;
+        eyeLeft4.scaleX = cast Const.value1("QueenEyeScale");
         var eyeLeft5: HSprite = this.eyeLeft;
         eyeLeft5.scaleY = 1.0;
         var eyeRight2: HSprite = this.eyeRight;
@@ -7399,7 +7399,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeRight3.y = this.eye.y;
         this.eyeRight.colorize(Const.color("QueenEyeDot"));
         var eyeRight4: HSprite = this.eyeRight;
-        eyeRight4.scaleX = cast 1;
+        eyeRight4.scaleX = cast Const.value1("QueenEyeScale");
         var eyeRight5: HSprite = this.eyeRight;
         eyeRight5.scaleY = 1.0;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -7601,7 +7601,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cos = Math.cos;
                     var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
                     var fxDotWhite4: tool.FxTileCache.FxTile = assetsFxTile4._fxDotWhite[Std.random(assetsFxTile4._fxDotWhite.length)];
-                    var eyeBase=5311095;
+                    var eyeBase=Const.color("QueenEyeHalo");
                     var clamp = MLib.fclamp;
                     var ceil = MLib.ceil;
                     var brightnessInt = Color.brightnessInt;
@@ -7982,7 +7982,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxSmallStar: tool.FxTileCache.FxTile = assetsFxTile._fxSmallStar[Std.random(assetsFxTile._fxSmallStar.length)];
-        var color: Int = 5311095;
+        var color: Int = Const.color("QueenEyeHalo");
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;

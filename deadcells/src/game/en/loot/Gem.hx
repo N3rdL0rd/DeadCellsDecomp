@@ -25,7 +25,7 @@ class Gem extends en.Loot {
         super(lvl, x, y);
         this.value = val;
         this.fromCombo = combo;
-        this.magnetDist = cast 7;
+        this.magnetDist = cast Const.value0("GoldMagnetDist");
         this.tailColor = 16749082;
         if (this.spr != null) {
             var sprPivot: SpritePivot = this.spr.pivot;

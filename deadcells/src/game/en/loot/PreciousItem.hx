@@ -20,7 +20,7 @@ class PreciousItem extends en.Loot {
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
         super(lvl, x, y);
         this.item = i;
-        this.magnetDist = cast 8;
+        this.magnetDist = cast Const.value0("PreciousItemMagnetDist");
         if (this.spr != null) {
             var sprPivot: SpritePivot = this.spr.pivot;
             sprPivot.centerFactorX = 0.5;

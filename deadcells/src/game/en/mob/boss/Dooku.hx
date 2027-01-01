@@ -1400,7 +1400,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (x != 8 && x != 15 && x != 23) {
                 super.setAffectS(x, sec, val, ignoreResist);
             } else {
-                var f: Float = super.getDiminishingFactor(72, 2, 5, (cast 5) * 2.0);
+                var f: Float = super.getDiminishingFactor(72, 2, 5, (cast Const.value0("DiminishingReturnsFalloff")) * 2.0);
                 super.setAffectS(x, sec * f, val, ignoreResist);
             }
             return;

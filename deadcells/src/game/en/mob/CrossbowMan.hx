@@ -186,7 +186,7 @@ class CrossbowMan extends en.Mob {
         var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.has("melee");
-        atk.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk.addFrontRect((Const.value0("ShootRange"):Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
         var dir3: Int;
         var flag: Bool;
@@ -231,7 +231,7 @@ class CrossbowMan extends en.Mob {
         };
         var inf4: Data.Mob_skill = super.getOldSkillInfos("ark2");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
-        atk3.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk3.addFrontRect((Const.value0("ShootRange"):Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
         var flag: Bool;
         if (this.moveBlocked()) {
@@ -338,7 +338,7 @@ class CrossbowMan extends en.Mob {
             b.noCounterBullet = true;
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.enableHeroFalling(null);
-            b.maxDist = (cast 11) * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.spr.set(null, "explosiveArrow");
             b.ammoSkin = "brokenExplosiveArrow";
@@ -940,7 +940,7 @@ class CrossbowMan extends en.Mob {
             dist = Math.sqrt(distSq);
         }
         var noColl: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
+        if ((cast Const.value0("DetectRange")) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap = this.getLevelMap();
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
@@ -1332,7 +1332,7 @@ class CrossbowMan extends en.Mob {
             if (flag2) {
                 return;
             }
-            var d: Float = (cast 11) * 0.75;
+            var d: Float = (cast Const.value0("ShootRange")) * 0.75;
             var aTarget4: Entity = this.aTarget;
             var dist: Float;
             if (aTarget4 == null) {
@@ -1375,7 +1375,7 @@ class CrossbowMan extends en.Mob {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                if ((cast 11) * 0.75 >= dist && !super.hasSkillCharging()) {
+                if ((cast Const.value0("ShootRange")) * 0.75 >= dist && !super.hasSkillCharging()) {
                     if (super.lookAtDelayed(this.aTarget) && !super.moveBlocked()) {
                         var aTarget6: Entity = this.aTarget;
                         var dir4: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
@@ -1472,7 +1472,7 @@ class CrossbowMan extends en.Mob {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    if ((cast 11) < dist && !super.hasSkillCharging()) {
+                    if ((cast Const.value0("ShootRange")) < dist && !super.hasSkillCharging()) {
                         var aTarget11: Entity = this.aTarget;
                         var dir6: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
                         var absDiff: Float;
@@ -1494,7 +1494,7 @@ class CrossbowMan extends en.Mob {
                             if (!super.moveBlocked()) {
                                 super.lookAtDelayed(this.aTarget);
                             }
-                            super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
+                            super.reduceThreat(this.aTarget, (cast Const.value0("DetectThreat")) * 2.0 / 30.0);
                         } else {
                             var move: tool.AutoMove;
                             move = this.move;

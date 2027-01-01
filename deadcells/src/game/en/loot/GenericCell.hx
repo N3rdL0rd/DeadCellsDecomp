@@ -37,7 +37,7 @@ class GenericCell extends en.Loot {
         this.hei = 24.0;
         this.radius = this.hei * 0.6;
         this.lifeTimer = -1.0;
-        this.magnetDist = cast 7;
+        this.magnetDist = cast Const.value0("GoldMagnetDist");
         if (this.spr != null) {
             var sprPivot: SpritePivot = this.spr.pivot;
             sprPivot.centerFactorX = 0.5;

@@ -613,7 +613,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 rseed.seed = seed3;
                 var value: Float = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    anim.stack[anim.stack.length - 1].speed = (0.2 + value * 0.8) * (isActive ? 0.05 : 1.0);
+                    anim.stack[anim.stack.length - 1].speed = (0.2 + value * 0.8) * (isActive ? Const.value0("TimeDistorsionMul") : 1.0);
                 }
             }
         }
@@ -1145,7 +1145,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setGlobalCD(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("globalAttackCD", (cast 1) * this.multGlobalCD * this.cd.baseFps, false);
+        cd2.setF("globalAttackCD", (cast Const.value0("GlobalMobAttackCD")) * this.multGlobalCD * this.cd.baseFps, false);
     }
 
     public override function initMove(): Void {
@@ -1743,7 +1743,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function postUpdate(): Void {
         if (this.canBreath) {
             if (this.affects[23].length <= 0) {
-                this.sprScaleX = this.sprScaleY = 1.0 + super.get_tmod() * Math.cos(Std.int(pr.Game.ME.ftime) / this.speedBreathing) * 0.02 * (this.affects[24].length > 0 ? 0.05 : 1.0);
+                this.sprScaleX = this.sprScaleY = 1.0 + super.get_tmod() * Math.cos(Std.int(pr.Game.ME.ftime) / this.speedBreathing) * 0.02 * (this.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
             }
         }
         var eyeReflect2: HSprite = this.eyeReflect;
@@ -1753,8 +1753,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor eyeReflect2.y = this.eye.y;
         super.postUpdate();
         if (this.life > 0 && !super.moveBlocked()) {
-            this.xr += Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.015 * (this.affects[24].length > 0 ? 0.05 : 1.0) * super.get_tmod();
-            this.yr += Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.012 * (this.affects[24].length > 0 ? 0.05 : 1.0) * super.get_tmod();
+            this.xr += Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.015 * (this.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0) * super.get_tmod();
+            this.yr += Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.012 * (this.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0) * super.get_tmod();
         }
         var contMandible2: h2d.Layers = this.contMandible;
         contMandible2.posChanged = true;
@@ -1773,7 +1773,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor cont.y = this.spr.y;
         if (this.affects[23].length <= 0) {
             var mouth: HSprite = this.mouth;
-            var scaleX: Float = 1.0 + super.get_tmod() * Math.cos(Std.int(pr.Game.ME.ftime) / (this.speedBreathing * 2)) * 0.05 * (this.affects[24].length > 0 ? 0.05 : 1.0);
+            var scaleX: Float = 1.0 + super.get_tmod() * Math.cos(Std.int(pr.Game.ME.ftime) / (this.speedBreathing * 2)) * Const.value0("TimeDistorsionMul") * (this.affects[24].length > 0 ? Const.value0("TimeDistorsionMul") : 1.0);
             mouth.posChanged = true;
             @:bypassAccessor mouth.scaleX = scaleX;
             mouth.posChanged = true;
@@ -2311,8 +2311,8 @@ private class Anchor {
                     this.dy = 0.0;
                 }
         }
-        this.dx *= 0.3;
-        this.dy *= 0.3;
+        this.dx *= Const.value0("EntityFriction");
+        this.dy *= Const.value0("EntityFriction");
         var dx2: Float = this.dx;
         if ((dx2 < 0.0 ? -dx2 : dx2) <= 0.01) {
             this.dx = 0.0;

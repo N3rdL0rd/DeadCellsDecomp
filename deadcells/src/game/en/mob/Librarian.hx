@@ -109,7 +109,7 @@ class Librarian extends en.Mob {
             } else {
                 framesToSec = 0.0;
             }
-            flag = framesToSec <= 0.32;
+            flag = framesToSec <= Const.value0("MobAttackAnnounce");
         } else {
             flag = false;
         }
@@ -581,7 +581,7 @@ class Librarian extends en.Mob {
             dist = Math.sqrt(distSq);
         }
         var tr0_var361_2: Bool;
-        if ((cast 7) >= dist) {
+        if ((cast Const.value1("DetectRange")) >= dist) {
             var levelMap: level.LevelMap;
             var levelMap2: level.LevelMap;
             var levelMap3: level.LevelMap;

@@ -331,7 +331,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.visible = true;
         this.initLife(1.0, null);
         this.bonusLife = 0;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         this.tempFrict = -1.0;
         this.bumpFrict = 0.82;
         this.tempBumpFrict = -1.0;
@@ -1160,7 +1160,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.diminishingReturns[key] = v;
         if (overrideResetTime == null || 0.0 < cast(overrideResetTime, Float)) {
-            var resetTime: Null<Float> = (overrideResetTime != null && cast(overrideResetTime, Float) > 0.0 ? overrideResetTime : cast 5);
+            var resetTime: Null<Float> = (overrideResetTime != null && cast(overrideResetTime, Float) > 0.0 ? overrideResetTime : cast Const.value0("DiminishingReturnsFalloff"));
             this.diminishingReturnsTimers[key] = 60.0 * cast(resetTime, Float);
         }
         if (fullPowerUses >= v) {
@@ -1706,7 +1706,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.lifeBar != null) {
             return;
         }
-        this.lifeBar = new LifeBar(c, Std.int(cast 15), Std.int(cast 5), this._level.sbUi);
+        this.lifeBar = new LifeBar(c, Std.int(cast Const.value0("EntityLifeBar")), Std.int(cast Const.value1("EntityLifeBar")), this._level.sbUi);
         this.lifeBar.init(this.maxLife, null);
     }
 
@@ -2336,8 +2336,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (this.spr._animManager != null) {
                     this.spr.get_anim().suspend();
                 }
-                this.tempFrict = 0.3;
-                this.tempBumpFrict = 0.82;
+                this.tempFrict = Const.value0("PetrifactionTempFriction");
+                this.tempBumpFrict = Const.value1("PetrifactionTempFriction");
             } else {
                 for (c in this.rockClones) {
                     c.e.set_visible(false);
@@ -2726,7 +2726,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             return;
         }
         var color: Int = -13238180;
-        var nbClones: Int = Std.int(cast 3) * 4;
+        var nbClones: Int = Std.int(cast Const.value0("NecroAura")) * 4;
         var n: Int = nbClones + 2;
         var e: HSprite;
         var necromancyClones3: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
@@ -2756,7 +2756,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var value5: Float = cast(value, Float) * colorB / 255.0;
             e.set_colorMatrix(h3d.Matrix.L([cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0]));
             e.blendMode = h2d.BlendMode.Add;
-            e.alpha = 0.1;
+            e.alpha = Const.value1("NecroAura");
             e.set_visible(this.affects[79].length > 0);
             var value6: Float = i / 4.0;
             var distPixel: Int;
@@ -2781,7 +2781,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             };
             necromancyClones[i] = { e: e, offX: distPixel * signX, offY: distPixel * signY, scaleBonus: cast 0, notActualClone: false, followHead: false };
         }
-        var distHalo: Float = -(cast 1) * this.sprScaleY * 24.0;
+        var distHalo: Float = -(cast Const.value1("NecroHalo")) * this.sprScaleY * 24.0;
         var colorHalo: Int = -3505411;
         var e1: HSprite = Assets.fx.h_get("fxRaisedHalo", 0, 0.5, 0.0);
         this._level.scroller.addChildAt(e1, this.curLayer);
@@ -2795,7 +2795,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this._level.scroller.addChildAt(e11, this.curLayer);
         this._level.scroller.under(e11);
         e11.blendMode = h2d.BlendMode.Add;
-        e11.alpha = 0.5;
+        e11.alpha = Const.value0("NecroHalo");
         e11.set_visible(this.affects[79].length > 0);
         this.necromancyClones[nbClones + 1] = { e: e11, offX: cast 0, offY: distHalo, scaleBonus: cast 0, notActualClone: true, followHead: true };
         this.updateSpriteClonesVector();
@@ -2870,7 +2870,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function oilExplosion(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var frames: Float = 0.6 * this.cd.baseFps;
+        var frames: Float = Const.value0("OilExplosionCD") * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("oilExp")) {
             flag = true;
@@ -2909,7 +2909,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         return;
     });
-        this.multiplyAffect(94, 0.66);
+        this.multiplyAffect(94, Const.value0("OilBurnFactor"));
         if (this.countAffect(88) == 1) {
             this.minTimeAffect(88, 0.7);
         }
@@ -3642,7 +3642,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function getCurFallHeight(): Float {
         var dy: Float = (this.cy + this.yr) * 24.0 - this.fallStartY;
         var value2: Float = (this.cd.has("inDeepWater") ? 0.5 : 1.0);
-        return (dy < 0.0 ? 0.0 : dy) / 24.0 / (cast 6) * value2;
+        return (dy < 0.0 ? 0.0 : dy) / 24.0 / (cast Const.value0("FloorHeight")) * value2;
     }
 
     public function overrideOnScreenPadding(newPadding: Int = 100): Void {
@@ -4295,7 +4295,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag6 = false;
             }
             if (flag6 && !this.ignoreSlopes && this.ignoreGround == null) {
-                accu *= 0.8;
+                accu *= Const.value0("SlopeSpeedRatio");
             }
             while (accu > 0.0) {
                 var mval=accu>=this.maxStep?this.maxStep:accu;
@@ -4539,7 +4539,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             flag9 = false;
         }
         if (flag9) {
-            this.dy += this.gravity * (this.affects[11].length > 0 ? 1.5 : 1.0) * (this.affects[46].length > 0 ? 1.5 : 1.0);
+            this.dy += this.gravity * (this.affects[11].length > 0 ? Const.value0("PetrifactionFallMultiplier") : 1.0) * (this.affects[46].length > 0 ? Const.value0("PetrifactionFallMultiplier") : 1.0);
         }
         var flag11: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if(flag11||this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab||this.dy<=0.){this.fallStartY=(this.cy+this.yr)*24.;}else{
@@ -4852,10 +4852,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         var should=dps>0.0&&!this.cd._hasSetF(276824064|(affInf.uniqId&2097151),tick*this.cd.baseFps,false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
                     case 91:
-                        if(!this.cd.hasSetF("shockFx", 0.06*this.cd.baseFps, false))this._level.fx.shockAffect(this);var dps=affInf.val;var tick=0.3;var range:Float=cast 5;var targets=0;var maxTargets=99999;var canSuperConduct=false;
+                        if(!this.cd.hasSetF("shockFx", 0.06*this.cd.baseFps, false))this._level.fx.shockAffect(this);var dps=affInf.val;var tick=0.3;var range:Float=cast Const.value0("ShockAffectRange");var targets=0;var maxTargets=99999;var canSuperConduct=false;
                         if(!this.cd._hasSetF(289406976|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(91)<1.0){
                             if(this._level.game.hero.inventory.hasItem("ASP_Superconductor")&&!this.cd.has("noSuperConductor")&&!this.cd.has("noSuperConductorOnFirstTick")){
-                                canSuperConduct=true;this.cd.setF("noSuperConductor", (cast 3)*this.cd.baseFps, false);
+                                canSuperConduct=true;this.cd.setF("noSuperConductor", (cast Const.value0("ShockAffectDuration"))*this.cd.baseFps, false);
                             }
                             for(e in this._team.members){
                                 var newRange: Float = range;
@@ -4866,7 +4866,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 if(newRange<dist || !Std.is(e,en.Mob))continue;
                                 if (canSuperConduct && e != this && !e.cd.has("noSuperConductor")) {
                                     var inf: Data.Item=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd.setF("noSuperConductorOnFirstTick", tick*e.cd.baseFps, false);
-                                    e.setAffectS(91, ((cast 3) : Float), dps * (1.0 + cast(dmgMult, Float)), null);
+                                    e.setAffectS(91, ((cast Const.value0("ShockAffectDuration")) : Float), dps * (1.0 + cast(dmgMult, Float)), null);
                                     targets++;
                                     if (targets >= maxTargets) {
                                         canSuperConduct = false;
@@ -4889,7 +4889,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var flag:Bool;
         if (this.affects[75].length > 0) {
             var cd27: tool.Cooldown = this.cd;
-            var frames: Float = (cast 1) * this.cd.baseFps;
+            var frames: Float = (cast Const.value1("PermanentPoisonDmg")) * this.cd.baseFps;
             var flag2: Bool;
             if (cd27.has("permanentPoisonTick")) {
                 flag2 = true;
@@ -4902,7 +4902,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             flag = false;
         }
         if (flag) {
-            var atk = tool.atk.AttackUtils.createFromDot(this, this.maxLife * 0.02, DamageType.DarkMatter);
+            var atk = tool.atk.AttackUtils.createFromDot(this, this.maxLife * Const.value0("PermanentPoisonDmg"), DamageType.DarkMatter);
             tool.atk.AttackUtils.hit(atk, this);
         }
         var flag3: Bool;
@@ -5101,7 +5101,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    if ((cast 9) * this.powerDistMul * (this.parent.lastPf == this.lastPf ? 2 : 1) < dist) {
+                    if ((cast Const.value0("PowerDist")) * this.powerDistMul * (this.parent.lastPf == this.lastPf ? 2 : 1) < dist) {
                         this.setAffectS(37, 0.1);
                     } else {
                         this.removeAllAffects(37);

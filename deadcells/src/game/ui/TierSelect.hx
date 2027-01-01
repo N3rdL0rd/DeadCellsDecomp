@@ -2275,7 +2275,7 @@ class TierInfo {
 
     public function updateTexts(): Void {
         var baseLife: Int = this.getBaseLife();
-        var scaleFactor: Float = 1.15;
+        var scaleFactor: Float = Const.value0("HeroScaleFactor");
         var value: Float = 100.0 * (scaleFactor - 1.0);
         var roundedScaleFactor: Int = Std.int(value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0));
         var totalScale: Array<Float> = ([] : Array<Float>);
@@ -3182,8 +3182,8 @@ class TierSelect extends Process {
                 this.select(this.curTierId + 1);
                 var cdOwner1: libs.Cooldown = this.cd;
                 var cdFps1: libs.Cooldown = this.cd;
-                cdOwner1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdOwner1.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps1.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var flag2: Bool;
             if (this.curTierId > 0) {
@@ -3222,8 +3222,8 @@ class TierSelect extends Process {
                 this.select(this.curTierId - 1);
                 var cdOwner2: libs.Cooldown = this.cd;
                 var cdFps2: libs.Cooldown = this.cd;
-                cdOwner2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setS("fast", 0.3, true, null);
+                cdOwner2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cdFps2.baseFps, true, null);
+                this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;

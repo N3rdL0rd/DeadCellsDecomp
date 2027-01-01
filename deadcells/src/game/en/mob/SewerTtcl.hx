@@ -395,7 +395,7 @@ class SewerTtcl extends en.Mob {
             }
         }
         if (x == 24 && this.fxSweep != null) {
-            this.setGenSpeed(this.fxSweep.get_anim(), isActive ? 0.05 : 0.5);
+            this.setGenSpeed(this.fxSweep.get_anim(), isActive ? Const.value0("TimeDistorsionMul") : 0.5);
         }
     }
 

@@ -136,7 +136,7 @@ class LightningWhip extends tool.Weapon {
         tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
             var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps2, e, this);
-            e.setAffectS(91, cast 3, dotDmg, null);
+            e.setAffectS(91, cast Const.value0("ShockAffectDuration"), dotDmg, null);
             var i: Int = 0;
             var count: Null<Int> = this.itemInf.props.count;
             while (i < cast(count, Int)) {

@@ -44,7 +44,7 @@ class FlyingCrow extends en.Mob {
     public override function init(): Void {
         super.init();
         var innerColor: Int = Const.color("TrapFlyingCrowInnerGlowColor");
-        var outerColor: Int = 16580863;
+        var outerColor: Int = Const.color("TrapFlyingCrowOuterGlowColor");
         super.setGlowColor(innerColor, outerColor, null, null);
         var fadeOutTime: Null<Float> = null;
         this._level.lAudio.playEventOn(hxd.Res.sfx.env.trap_crow_loop, this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
@@ -128,7 +128,7 @@ class FlyingCrow extends en.Mob {
                         dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
                     }
                 }
-                cd = cast 1;
+                cd = cast Const.value1("TrapFlyingCrow");
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
                 a.addTag(19);
                 tool.atk.AttackUtils.hit(a, e);

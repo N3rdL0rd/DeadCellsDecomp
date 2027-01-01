@@ -110,10 +110,10 @@ class Skill extends Process {
             }
         }
         if (this.owner.affects[10].length > 0) {
-            castSpeed /= cast 2;
+            castSpeed /= cast Const.value0("SlowCast");
         }
         if (this.owner.affects[24].length > 0) {
-            castSpeed *= 0.05;
+            castSpeed *= Const.value0("TimeDistorsionMul");
         }
         return castSpeed;
     }

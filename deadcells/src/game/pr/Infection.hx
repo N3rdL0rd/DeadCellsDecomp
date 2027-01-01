@@ -94,7 +94,7 @@ class Infection extends Process {
     }
 
     public function initMobPool(): Void {
-        this.mobDeck = new RandDeck(null, Std.int(cast 15));
+        this.mobDeck = new RandDeck(null, Std.int(cast Const.value0("InfectionMaxMobPerLevel")));
         var mobs: Array<Data.Mob> = ([] : Array<Data.Mob>);
         for (item in Data.mob.all.castArray()) {
             if (item.active && !item.genTags.has(Data.Mob_genTags.NoInfectionSpawn)) {
@@ -103,7 +103,7 @@ class Infection extends Process {
         }
         var all: Array<Data.Mob> = mobs;
         var shuffled: Array<Data.Mob> = cast ArrayStd.shuffle((cast all : Array<Dynamic>), null);
-        for (i in 0...Std.int(cast 15)) {
+        for (i in 0...Std.int(cast Const.value0("InfectionMaxMobPerLevel"))) {
             this.mobDeck.push(all[i].id.toString());
         }
     }
@@ -190,7 +190,7 @@ class Infection extends Process {
         this.gracePeriodSources.push(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
-            var overrideTime2: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
+            var overrideTime2: Float = (overrideTime > 0.0 ? overrideTime : cast Const.value0("InfectionGracePeriodEliteAggro"));
             mobCd.setF("infectionGracePeriod", overrideTime2 * mob.cd.baseFps, false);
         }
     }

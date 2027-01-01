@@ -99,8 +99,8 @@ class EndScoreMode extends Process {
                         this.subTitleText2.set_text(Lang.t._("Prochaine récompense dans ::num:: victoires quotidiennes",{ num: daysLeft }));
                     }
                 }
-                this.stepBonus = this.addStep(Lang.t._("Bonus de victoire contre le Boss :"), Lang.t.untranslated(Std.int(cast 250)));
-                pr.Game.ME.scoring.exploScore.addValue(Std.int(cast 250));
+                this.stepBonus = this.addStep(Lang.t._("Bonus de victoire contre le Boss :"), Lang.t.untranslated(Std.int(cast Const.value0("ScoreBossDefeated"))));
+                pr.Game.ME.scoring.exploScore.addValue(Std.int(cast Const.value0("ScoreBossDefeated")));
             }
         }
         this.stepChrono = this.addStep(Lang.t._("Temps Restant :"), Lang.ftime(pr.Game.ME.scoring.getTimeLeftS(), true, null));

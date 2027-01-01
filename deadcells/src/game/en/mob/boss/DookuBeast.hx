@@ -179,8 +179,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             super.removeFlawlessLoots();
         }
         this.lvlDisp = (cast this._level.game.hero._level.lDisp : DookuArena);
-        this.dookuHeadOffset = Std.int(cast 0);
-        this.dookuHandOffset = Std.int(cast 72);
+        this.dookuHeadOffset = Std.int(cast Const.value0("DookuOffset"));
+        this.dookuHandOffset = Std.int(cast Const.value1("DookuOffset"));
         this.floatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
         for (pf in this._level.getEntities(en.inter.DookuBreakableFloor)) {
             this.floatingPlatforms.push(pf);

@@ -2695,7 +2695,7 @@ class OldMobSkill extends OldSkill {
         this.executeOnArea(a);
         if (!this.ignoreGlobalCD) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("globalSkillCD", (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            ownerCd.setF("globalSkillCD", (cast Const.value0("GlobalMobAttackCD")) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 

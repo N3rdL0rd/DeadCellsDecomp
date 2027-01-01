@@ -591,11 +591,11 @@ class GridSelector extends Process {
             this.hasMoved = true;
             if (isPressed) {
                 var cd2: Cooldown = this.cd;
-                cd2.setF("slow", 0.3 * this.cd.baseFps, true, null);
+                cd2.setF("slow", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var cd3: Cooldown = this.cd;
             var rtTimer = this.cd;
-            cd3.setF("moveLock", (this.cd.has("slow") ? 0.2 : 0.06) * rtTimer.baseFps, true, null);
+            cd3.setF("moveLock", (this.cd.has("slow") ? Const.value0("MenuAutoFire") : Const.value1("MenuAutoFire")) * rtTimer.baseFps, true, null);
         }
     }
 

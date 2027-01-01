@@ -418,7 +418,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     flag = fastSpot != null && (spotK13 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK13 != 0;
                 }
                 if (flag) {
-                    var tick: Float = 0.15;
+                    var tick: Float = Const.value0("FireOnOiledWaterTick");
                     if (!e.cd.hasSetS("fireInWater", tick, false)) {
                         var atk: tool.atk.AttackData = (e._team == this.level.teamMob ? tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null) : tool.atk.AttackUtils.createFromMob(null, this.aValue * tick * 2.0, null));
                         atk.addTag(7);

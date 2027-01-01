@@ -316,7 +316,7 @@ class RotatingAxes extends en.LevelTrap {
             var eX: Float = (e2.cx + e2.xr) * 24.0;
             var eCenterY: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
-            if (this.bRadius + e2.radius >= dist && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
+            if (this.bRadius + e2.radius >= dist && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 this.hitHero(e2, 0);
             }
             var value6: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
@@ -324,7 +324,7 @@ class RotatingAxes extends en.LevelTrap {
             var eX2: Float = (e2.cx + e2.xr) * 24.0;
             var eCenterY2: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var dist2: Float = Math.sqrt((eX2 - value6) * (eX2 - value6) + (eCenterY2 - value7) * (eCenterY2 - value7));
-            if (this.bRadius + e2.radius >= dist2 && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
+            if (this.bRadius + e2.radius >= dist2 && !e2.cd.hasSetS("ballHit", (cast Const.value1("TrapRotatingBall")), false)) {
                 this.hitHero(e2, 1);
             }
         }

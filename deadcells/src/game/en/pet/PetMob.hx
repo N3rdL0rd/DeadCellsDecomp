@@ -367,7 +367,7 @@ class PetMob extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var d: Float = cast 15;
+        var d: Float = cast Const.value0("DetectRange");
         var flag: Bool;
         if (e.cy >= this.cy - 2 && this.cy + 1 >= e.cy) {
             var dist: Float;

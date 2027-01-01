@@ -14123,7 +14123,7 @@ class Fx extends Process {
             var eX: Float = (e.cx + e.xr) * 24.0;
             var rand: Float = (n * 0.7 >= i ? Math.random() * 5.0 * (Std.random(2) * 2 - 1) : (5.0 + Math.random() * 10.0) * (Std.random(2) * 2 - 1));
             p = this.allocBg(fxLineWhite2, eX + rand, (e.cy + e.yr) * 24.0);
-            p.colorize(8770815);
+            p.colorize(Const.color("ScoreColor"));
             p.a = 0.3 + Math.random() * 0.39999999999999997;
             p.rotation = 1.57;
             p.scaleY = 1.5 + Math.random() * 1.5;
@@ -14140,7 +14140,7 @@ class Fx extends Process {
             var eX: Float = (e.cx + e.xr) * 24.0;
             var rand: Float = (n * 0.7 >= i ? Math.random() * 5.0 * (Std.random(2) * 2 - 1) : (5.0 + Math.random() * 10.0) * (Std.random(2) * 2 - 1));
             p = this.allocMid(fxDotWhite2, eX + rand, (e.cy + e.yr) * 24.0);
-            p.colorize(8770815);
+            p.colorize(Const.color("ScoreColor"));
             p.a = 0.3 + Math.random() * 0.39999999999999997;
             p.dy = -(-1.0 + Math.random() * 7.0);
             p.frictX = p.frictY = 0.93;
@@ -15594,7 +15594,7 @@ class Fx extends Process {
         }
         e.setSize(width, height);
         e.padding = 500;
-        e.tickS = front ? (1 : Float) : (1 : Float);
+        e.tickS = front ? (Const.value1("GardenerStageBrumeFront") : Float) : (Const.value1("GardenerStageBrumeBack") : Float);
         e.onUpdate = this.brumeMoving.bind(e, front);
     }
 

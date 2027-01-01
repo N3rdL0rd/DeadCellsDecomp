@@ -23,7 +23,7 @@ class AirJump extends tool.HeroMainSkill {
 
     public override function init(): Void {
         super.init();
-        this.holdDoubleJumpLock = 0.2;
+        this.holdDoubleJumpLock = Const.value0("HeroHoldDoubleJumpLock");
         this.blackboard = (cast this.hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard) : tool.mainSkills.blackboards.JumpBlackBoard);
         this.hero.heroSignals.startClimbingSignal.add(this.onStartClimbing, null, null, null);
     }

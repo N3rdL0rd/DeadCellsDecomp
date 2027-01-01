@@ -916,7 +916,7 @@ class CustomGame extends Process {
                             return v;
                         });
                         var label: String = Lang.t.get("Nombre de malédiction d'un coffre maudit", null);
-                        this.createNumberWidget(label,null,this.cgData.cursedChestNumCurse!=1 ? this.cgData.cursedChestNumCurse : Std.int(cast 10),3,this.cgData.cursedChestNumCurse != -1,function(v: Int): Int {
+                        this.createNumberWidget(label,null,this.cgData.cursedChestNumCurse!=1 ? this.cgData.cursedChestNumCurse : Std.int(cast Const.value1("CursedChest")),3,this.cgData.cursedChestNumCurse != -1,function(v: Int): Int {
                             this.cgData.cursedChestNumCurse = v;
                             return v;
                         }).disableAchievement();
@@ -2059,9 +2059,9 @@ class CustomGame extends Process {
             v = v + step;
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3.setF("moveLockH", (this.cd.has("fastH") ? 0.06 : 0.2) * cd2.baseFps, true, null);
+            cd3.setF("moveLockH", (this.cd.has("fastH") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4.setF("fastH", 0.3 * this.cd.baseFps, true, null);
+            cd4.setF("fastH", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             updatePos();
         }
         var isPressedDir2: Bool;
@@ -2076,9 +2076,9 @@ class CustomGame extends Process {
             v = v - step;
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5.setF("moveLockH", (this.cd.has("fastH") ? 0.06 : 0.2) * cd6.baseFps, true, null);
+            cd5.setF("moveLockH", (this.cd.has("fastH") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7.setF("fastH", 0.3 * this.cd.baseFps, true, null);
+            cd7.setF("fastH", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
@@ -3130,9 +3130,9 @@ class CustomGame extends Process {
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown = this.cd;
                 var rtTimer911 = this.cd;
-                cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer911.baseFps, true, null);
+                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer911.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
-                cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curWidgetId > 0) {
@@ -3147,9 +3147,9 @@ class CustomGame extends Process {
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown = this.cd;
                 var rtTimer1935 = this.cd;
-                cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1935.baseFps, true, null);
+                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer1935.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
-                cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller10.isDownDir(12);

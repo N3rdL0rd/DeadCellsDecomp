@@ -1271,7 +1271,7 @@ class Bomber extends en.Mob {
         this.isFlying = false;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
-        this.frict = 0.3;
+        this.frict = Const.value0("EntityFriction");
         this.fallStartY = (this.cy + this.yr) * 24.0;
         this.spr.get_anim().stopWithStateAnims();
         if (safely) {
