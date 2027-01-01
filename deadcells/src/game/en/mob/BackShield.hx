@@ -259,11 +259,7 @@ class BackShield extends en.Mob {
             }
             this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-                var value: Null<Float> = 0.1;
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(2142719, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(2142719, 0.1);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
                 a.source.setAffectS(8, 0.5);
             }

@@ -80,15 +80,7 @@ class FireBall extends tool.Weapon {
             if (this.item.hasAffix("FireVacuum")) {
                 b.useAreaFire = true;
             }
-            var value3: Null<Float> = 0.1;
-            var value4: Null<Float> = 0.1;
-            if (value4 == null) {
-                value4 = 0.1;
-            }
-            if (value3 == null) {
-                value3 = 0.35;
-            }
-            this.owner._level.fx.customMask(15974156, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+            this.owner._level.fx.flashMask(15974156, 0.1, 0.1);
         }
         FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), 15297046, 48.0, 0.8, null, null);
         return false;
@@ -100,15 +92,7 @@ class FireBall extends tool.Weapon {
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, x, y, null, null, null);
             var fx2: Fx = this.owner._level.fx;
             fx2.fireNova(x, y, ((overrideRadius != null ? cast(overrideRadius, Int) * 24 : 24.0)));
-            var value: Null<Float> = 0.2;
-            var value2: Null<Float> = 0.2;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.owner._level.fx.customMask(16754176, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.owner._level.fx.flashMask(16754176, 0.2, 0.2);
         }
         if (!(overrideRadius == null && !(cast(cycleInf.props.range, Float) > 0.0))) {
             var cx: Int = Std.int(x / 24.0);

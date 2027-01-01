@@ -63,7 +63,7 @@ class DamageBuff extends Power {
                 }
             }
             (cast this.owner : en.Hero).setHeadMode(tool.HeadMode.Electric(this.color, this.color), duration, null);
-            this.owner._level.fx.customMask(this.color, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            this.owner._level.fx.flashMask(this.color);
             var owner3: Entity = this.owner;
             var owner2: Entity = this.owner;
             FlashLight.create(this.owner._level, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.color, 192.0, cast 2, cast 2, null);
@@ -74,15 +74,7 @@ class DamageBuff extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this.owner._level.fx.customMask(this.color, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this.owner._level.fx.flashMask(this.color, 0.2, 0.5);
         this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
         var lAudio = this.owner._level.lAudio;
         lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
@@ -100,7 +92,6 @@ class DamageBuff extends Power {
             if (cd2.has("fx")) {
                 flag = true;
             } else {
-                var value2: Float;
                 cd2.setF("fx", frames, false);
                 flag = false;
             }

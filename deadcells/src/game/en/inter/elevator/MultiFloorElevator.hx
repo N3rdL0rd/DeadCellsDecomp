@@ -617,15 +617,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this.activeButtonGlow.set_visible(true);
         this._level.game.hero._level.viewport.shakeS(0.4, 0.4, 0.25);
-        var value37: Null<Float> = 0.1;
-        var value38: Null<Float> = 0.25;
-        if (value38 == null) {
-            value38 = 0.1;
-        }
-        if (value37 == null) {
-            value37 = 0.35;
-        }
-        this._level.fx.customMask(15979416, cast(value37, Float), 0.04, cast(value38, Float), cast(value38, Float) * 1.5, null);
+        this._level.fx.flashMask(15979416, 0.1, 0.25);
         this.ty = (this.elevatorDoors[this.currentFloor].cy + 1) * 24;
         this.moveDir = (this.ty > (this.cy + this.yr) * 24.0 ? 1 : -1);
         if ((this.cy + this.yr) * 24.0 != this.ty) {

@@ -14,15 +14,7 @@ class HardLightSword extends tool.Weapon {
             var owner3: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
             this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 1769435);
-            var value: Null<Float> = 0.3;
-            var value2: Null<Float> = 1.5;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.owner._level.fx.customMask(1769435, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.owner._level.fx.flashMask(1769435, 0.3, 1.5);
         }
     }
 

@@ -21,15 +21,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 var newItem: tool.InventItem = tool.InventItem.fromItem("TPSword", this.item.getRawItemLevel());
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
-                var value: Null<Float> = 0.3;
-                var value2: Null<Float> = cast 2;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this.owner._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                this.owner._level.fx.flashMask(15843890, 0.3, 2);
                 var owner3: en.Hero = this.owner;
                 var owner2: en.Hero = this.owner;
                 this.owner._level.fx.dust((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 15843890);

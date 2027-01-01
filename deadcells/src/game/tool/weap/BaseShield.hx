@@ -108,7 +108,6 @@ class BaseShield extends tool.Weapon {
         var assistModeMultiplier: Int = 1;
         var playedNonHeldParryAnim: Bool = false;
         s.dynOnChargeStart = () -> {
-        var value: Float;
 
         assistModeMultiplier = (Main.ME.options.assistMode.easyParry ? 2 : 1);
         playedNonHeldParryAnim = false;
@@ -1252,15 +1251,7 @@ class BaseShield extends tool.Weapon {
 
     public function triggerParryFeedbacks(): Void {
         this.owner.popText(Lang.t._("Parade !"), 65535);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this.owner._level.fx.customMask(9353156, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;

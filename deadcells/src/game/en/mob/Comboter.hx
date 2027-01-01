@@ -572,7 +572,7 @@ class Comboter extends en.Mob {
                 n57 = false;
             }
             if (n57) {
-                this._level.fx.customMask(13540416, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(13540416);
             }
             return;
             return;

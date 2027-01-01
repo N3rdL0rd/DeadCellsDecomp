@@ -209,14 +209,6 @@ class Shield extends en.Mob {
             this.spr.get_anim().play("atk", null, null);
         };
         atk.dynOnChargeComplete = () -> {
-        var yr2: Float;
-        var levelMap2: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var value: Float;
-        var levelMap3: LevelMap;
-        var n: Int;
-        var n2: Int;
         var flag: Bool;
         if ((this._level != null) && (this.getLevelMap() != null)) {
             flag = this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
@@ -268,11 +260,7 @@ class Shield extends en.Mob {
                     super.lockAiS(0.5);
                 }
             } else {
-                var value: Null<Float> = 0.1;
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(2142719, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(2142719, 0.1);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
                 a.source.setAffectS(8, 0.25);
             }

@@ -73,15 +73,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         reverse.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.75;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16777215, 0.75, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_clock_start, null, null, null);
@@ -123,7 +115,6 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "anim");
         this.cm.__add(function() {
-        var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd.setF("bossRunning", this.cd.baseFps, true, null);
     }, 0, null);
@@ -157,7 +148,6 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(() -> {
-        var cdInst3: CdInst;
         var cd2: Cooldown = this.cd;
         cd2.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
         return;
@@ -171,7 +161,6 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.hero.hasGravity = false;
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);

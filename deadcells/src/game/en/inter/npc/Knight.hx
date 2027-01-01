@@ -275,15 +275,7 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(() -> this.bump(-this.dir * 0.1, 0.0, null), 0, null);
             gc3.cm.__add(() -> this.shake(), 0, null);
             gc3.cm.__add(function() {
-                var value2: Null<Float> = 0.2;
-                var h2: Null<Float> = 0.2;
-                if (h2 == null) {
-                    h2 = 0.1;
-                }
-                if (value2 == null) {
-                    value2 = 0.35;
-                }
-                this._level.fx.customMask(7628340, cast(value2, Float), 0.04, cast(h2, Float), cast(h2, Float) * 1.5, null);
+                this._level.fx.flashMask(7628340, 0.2, 0.2);
             }, 0, null);
             gc3.cm.__add(() -> this.dropLoot(), 0, null);
             gc3.cm.__add(function() {}, 800, null);

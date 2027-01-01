@@ -651,11 +651,7 @@ class AnathemaProjectile extends Entity {
         var r: Null<Float> = this.infos.props.distance;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(r, Float), cast(this.infos.props.color, Int), cast(this.infos.props.color2, Int));
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.infos.props.color, Int), 24.0 * cast(r, Float) * 2.0, cast 2, null, null);
-        var value: Null<Float> = 0.1;
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(cast(this.infos.props.color, Int), cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+        this._level.fx.flashMask(cast(this.infos.props.color, Int), 0.1);
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));

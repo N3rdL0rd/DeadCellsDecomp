@@ -414,7 +414,6 @@ class AmazonManager extends Entity {
             this.hitAreaFire.setAbsolutePos(fireZoneX,this.fireTargetY+24.0*(0.5*(this.fireHitDownOffset+this.fireHitUpOffset)));
             var hitAreaFire3: tool.Area = this.hitAreaFire;
             var hero6: en.Hero = this.hero;
-            var value: Float;
             var touch: Bool;
             if(hero6.life<=0 || hero6.destroyed){touch=false;}else{
                 if (hero6.useRectHitbox) {
@@ -1434,7 +1433,7 @@ class AmazonManager extends Entity {
                 this.shouldDropSanicBlueprint = false;
                 var c: Int = 17663;
                 this._level.game.hero.setHeadMode(tool.HeadMode.Electric(c, c), 3.0, null);
-                this._level.fx.customMask(c, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(c);
                 var gameHero9: en.Hero = this._level.game.hero;
                 var gameHero4: en.Hero = this._level.game.hero;
                 FlashLight.create(this._level, (gameHero9.cx + gameHero9.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, c, 192.0, cast 2, cast 2, null);

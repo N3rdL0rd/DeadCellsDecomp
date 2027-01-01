@@ -484,15 +484,7 @@ class Lava extends en.LevelTrap {
             var gameHero2: en.Hero = this._level.game.hero;
             var gameHero: en.Hero = this._level.game.hero;
             this._level.fx.dust((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, 48.0, 60, 16777215);
-            var value: Null<Float> = 0.3;
-            var value2: Null<Float> = cast 1;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(16777215, 0.3, 1);
         }
     }
 

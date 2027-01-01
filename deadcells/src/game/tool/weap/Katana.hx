@@ -213,15 +213,7 @@ class Katana extends tool.Weapon {
     public override function areaCounterBullet(cBullet: en.Bullet, speedMul: Float = 1.0): Void {
         cBullet.atk.addTag(2);
         super.areaCounterBullet(cBullet, speedMul);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this.owner._level.fx.customMask(9353156, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
@@ -454,7 +446,8 @@ class Katana extends tool.Weapon {
         }
     }
 
-    public function addDashKillWithoutHit(): Void { this.dashKillWithoutHitCount++; if (this.dashKillWithoutHitCount >= cast(Data.truelle.byId.get("KatanaKillWithoutHit").value0, Float) && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) { this.owner._level.game.user.itemMeta.unlockItem("KatanaZero"); this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false); this.owner._level.viewport.shakeS(0.4, 0.4, 0.4); var owner4: en.Hero = this.owner; var owner2: en.Hero = this.owner; this.owner._level.fx.dust((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215); var value: Null<Float> = 0.3; var value2: Null<Float> = cast 1; if (value2 == null) { value2 = 0.1; } if (value == null) { value = 0.35; } this.owner._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null); var owner5: en.Hero = this.owner; var owner3: en.Hero = this.owner; var fx2: Fx = this.owner._level.fx; fx2.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI)); } }
+    public function addDashKillWithoutHit(): Void { this.dashKillWithoutHitCount++; if (this.dashKillWithoutHitCount >= cast(Data.truelle.byId.get("KatanaKillWithoutHit").value0, Float) && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) { this.owner._level.game.user.itemMeta.unlockItem("KatanaZero"); this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false); this.owner._level.viewport.shakeS(0.4, 0.4, 0.4); var owner4: en.Hero = this.owner; var owner2: en.Hero = this.owner; this.owner._level.fx.dust((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215);
+    this.owner._level.fx.flashMask(16777215, 0.3, 1); var owner5: en.Hero = this.owner; var owner3: en.Hero = this.owner; var fx2: Fx = this.owner._level.fx; fx2.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI)); } }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         this.dashKillWithoutHitCount = 0;

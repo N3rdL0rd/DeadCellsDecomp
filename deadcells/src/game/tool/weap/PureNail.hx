@@ -654,15 +654,7 @@ class PureNail extends tool.Weapon {
             var owner3: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
             this.owner._level.fx.dust((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215);
-            var value2: Null<Float> = 0.3;
-            var value3: Null<Float> = cast 1;
-            if (value3 == null) {
-                value3 = 0.1;
-            }
-            if (value2 == null) {
-                value2 = 0.35;
-            }
-            this.owner._level.fx.customMask(16777215, cast(value2, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
+            this.owner._level.fx.flashMask(16777215, 0.3, 1);
         }
     }
 
@@ -1124,9 +1116,6 @@ class PureNail extends tool.Weapon {
                 for (i in n7...n8 + 1) {
                     var levelMap8: LevelMap = owner.getLevelMap();
                     var levelMap9: LevelMap;
-                    var list: Array<Int>;
-                    var n27: Int;
-                    var n28: Int;
                     var flag15: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (throughOneWays2) {
@@ -1156,12 +1145,10 @@ class PureNail extends tool.Weapon {
                     if (!flag15) {
                         var levelMap10: LevelMap = owner.getLevelMap();
                         var n29: Int = cast(n, Int);
-                        var wid4: Int;
                         var cellIdx: Int = n25 + i * levelMap10.wid;
                         if (cellIdx >= levelMap10.fastSpots.length) {
                             flag16 = false;
                         } else {
-                            var fastSpots2: Array<SpotFlags>;
                             var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                             flag16 = fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0;
                         }
@@ -1183,9 +1170,6 @@ class PureNail extends tool.Weapon {
                 for (i2 in n7...n8 + 1) {
                     var levelMap11: LevelMap = owner.getLevelMap();
                     var levelMap12: LevelMap;
-                    var list2: Array<Int>;
-                    var n32: Int;
-                    var n33: Int;
                     var collision2: Int;
                     var flag17: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
@@ -1216,12 +1200,10 @@ class PureNail extends tool.Weapon {
                     if (!flag17) {
                         var levelMap13: LevelMap = owner.getLevelMap();
                         var n34: Int = cast(n, Int);
-                        var wid7: Int;
                         var cellIdx: Int = i2 + n25 * levelMap13.wid;
                         if (cellIdx >= levelMap13.fastSpots.length) {
                             flag18 = false;
                         } else {
-                            var fastSpots3: Array<SpotFlags>;
                             var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                             flag18 = fastSpot4 != null && (n34 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n34 != 0;
                         }

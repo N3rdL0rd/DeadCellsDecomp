@@ -266,11 +266,7 @@ class Enforcer extends en.Mob {
             }
             if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
                 this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_enforcer_shield_break, this, null, null, null);
-                var value: Null<Float> = 0.1;
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(2142719, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(2142719, 0.1);
                 this._level.fx.wood((this.cx + this.xr) * 24.0 + 20.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 25, this.dir);
                 if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                     a.source.bump(-a.source.dir * 0.1, -0.3, null);

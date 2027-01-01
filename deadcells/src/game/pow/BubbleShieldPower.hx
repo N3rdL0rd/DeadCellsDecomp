@@ -1398,15 +1398,7 @@ class BubbleShieldPower extends Power {
                 aSource4.setAffectS(8, cast(itemData2.props.duration2, Float));
             }
         }
-        var value2: Null<Float> = 0.2;
-        var value3: Null<Float> = 0.1;
-        if (value3 == null) {
-            value3 = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        this.owner._level.fx.customMask(9353156, cast(value2, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
+        this.owner._level.fx.flashMask(9353156, 0.2, 0.1);
         this.owner._level.fx.frontShieldHit(this.owner, 6921449);
         var owner4: Entity = this.owner;
         var owner5: Entity = this.owner;

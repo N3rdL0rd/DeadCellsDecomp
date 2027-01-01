@@ -537,15 +537,7 @@ class Mushroom extends en.Interactive {
         if (flag) {
             var shakeForce: Float = (touchedWall ? 1.0 : 0.5);
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
-            var value11: Null<Float> = 0.3;
-            var value12: Null<Float> = 0.05;
-            if (value12 == null) {
-                value12 = 0.1;
-            }
-            if (value11 == null) {
-                value11 = 0.35;
-            }
-            this._level.fx.customMask(7625956, cast(value11, Float), 0.04, cast(value12, Float), cast(value12, Float) * 1.5, null);
+            this._level.fx.flashMask(7625956, 0.3, 0.05);
             Boot.ME.slowMo(0.05, 0.0, true, null);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, 600.0, 2.5, 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097);

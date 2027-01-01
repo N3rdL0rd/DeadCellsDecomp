@@ -47,15 +47,7 @@ class ShovelPaint extends Entity {
             this._level.game.log.blueprint("ShovelKnight", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
             this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 7317724);
-            var value: Null<Float> = 0.3;
-            var value2: Null<Float> = cast 1;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(7317724, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(7317724, 0.3, 1);
         }
         var lAudio: LevelAudio = this._level.lAudio;
         var random: Int = Std.random(4);

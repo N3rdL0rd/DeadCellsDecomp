@@ -70,17 +70,8 @@ class Screamer extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
@@ -89,14 +80,6 @@ class Screamer extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -269,7 +252,7 @@ class Screamer extends en.Mob {
             this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_shout, this, null, null, null);
-            this._level.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            this._level.fx.flashMask(16777215);
             var n7: Int = 0;
             for (n in this._level.getEntities(en.Mob)) {
                 if (n.life > 0 && !n.destroyed && n.get_pf() == this.get_pf()) {

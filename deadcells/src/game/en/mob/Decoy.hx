@@ -59,15 +59,7 @@ class Decoy extends en.Mob {
         var item2: tool.InventItem = this.item;
         cd3.setF("alive", cast(item2.getItemData().props.duration, Float) * cd4.baseFps, false);
         this.isAlwaysUpdated = true;
-        var value2: Null<Float> = 0.2;
-        var value: Null<Float> = 0.3;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        this._level.fx.customMask(10204360, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        this._level.fx.flashMask(10204360, 0.2, 0.3);
         this._level.fx.smokeBomb((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 72.0, 10204360, null, null);
         var item3: tool.InventItem = this.item;
         owner.setAffectS(48, cast(item3.getItemData().props.duration, Float));

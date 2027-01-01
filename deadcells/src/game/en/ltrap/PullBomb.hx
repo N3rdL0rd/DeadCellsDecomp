@@ -40,15 +40,7 @@ class PullBomb extends en.LevelTrap {
         var values: Array<Float>;
         var a: tool.atk.AttackData;
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16763904, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16763904, 0.2, 0.5);
         this._level.fx.pullTrapDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16757504);
         for (e in this._level.getEntities(Entity)) {
             if (this.tryToApplyForce(e, -0.85)) {

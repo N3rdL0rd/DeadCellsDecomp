@@ -42,15 +42,7 @@ class SecretExitOpening extends GameCinematic {
         pr.Game.ME.curLevel.fx.secretLeverActivated((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c);
     }, 0, null);
         this.cm.__add(() -> {
-        var value: Null<Float> = 0.25;
-        var value2: Null<Float> = 0.2;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(c, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.2);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -81,15 +73,7 @@ class SecretExitOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(() -> {
-        var value: Null<Float> = 0.25;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(c, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.5);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

@@ -273,15 +273,7 @@ class DiveAttack extends tool.HeroMainSkill {
             color = 16754176;
         }
         if (high) {
-            var value: Null<Float> = 0.15;
-            var value2: Null<Float> = 0.1;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.hero._level.fx.customMask(cast(color, Int), cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.hero._level.fx.flashMask(cast(color, Int), 0.15, 0.1);
         }
         if (!this.hero._level.map.hasMarker("ReflectWater", this.hero.cx, this.hero.cy)) {
             var hero7: en.Hero = this.hero;

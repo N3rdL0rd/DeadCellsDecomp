@@ -22,11 +22,7 @@ class CellBonus extends Power {
         h.setAffectS(39, cast(itemData.props.duration, Float));
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);
         h.setHeadMode(tool.HeadMode.Electric(this.col, this.col), 0.5, null);
-        var value: Null<Float> = 0.2;
-        if (value == null) {
-            value = 0.35;
-        }
-        this.owner._level.fx.customMask(this.col, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+        this.owner._level.fx.flashMask(this.col, 0.2);
         FlashLight.create(this.owner._level, (h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, this.col, 192.0, cast 2, cast 2, null);
         this.owner._level.fx.heroHeadPopFinal(h, this.col, null, null);
         this.owner._level.viewport.shakeS(0.2, 0.8, 1.0);

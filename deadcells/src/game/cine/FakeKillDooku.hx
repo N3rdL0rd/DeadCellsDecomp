@@ -101,8 +101,6 @@ class SpawnTheBeast extends Entity {
             this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
         });
         gc.cm.__add(function() {
-        var length: Int;
-        var n: Int;
         var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
         if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.has("dead")) {
             bossSprite.anim.state.setAnimationByName(0, "introduction", false);
@@ -125,15 +123,7 @@ class SpawnTheBeast extends Entity {
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_stomp, cast 1, null, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var value: Null<Float> = 0.35;
-        var roomAt: Null<Float> = 0.4;
-        if (roomAt == null) {
-            roomAt = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(10092544, cast(value, Float), 0.04, cast(roomAt, Float), cast(roomAt, Float) * 1.5, null);
+        this._level.fx.flashMask(10092544, 0.35, 0.4);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this._level.viewport.shakeS(2.0, 2.0, 2.0);
@@ -279,7 +269,6 @@ class SpawnTheBeast extends Entity {
         this.boss.setNemesisTarget(hero);
     }, 0, null);
         gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = this.boss.cd;
         bossCd.setF("waitTime", 2.0 * this.boss.cd.baseFps, false);
     }, 0, null);
@@ -347,7 +336,6 @@ class FakeKillDooku extends GameCinematic {
                 e.destroy();
             }
             var skipCine: Bool = false;
-            var tw2: Tweenie;
             if (instant) {
                 HUD.ME.hide(null);
 
@@ -366,7 +354,6 @@ class FakeKillDooku extends GameCinematic {
                     if (cd2.has("fallingRocks")) {
                         flag2 = true;
                     } else {
-                        var value2: Float;
                         cd2.setF("fallingRocks", value, true, null);
                         flag2 = false;
                     }
@@ -412,7 +399,6 @@ class FakeKillDooku extends GameCinematic {
             if (cd2.has("fallingRocks")) {
                 flag2 = true;
             } else {
-                var value2: Float;
                 cd2.setF("fallingRocks", value, true, null);
                 flag2 = false;
             }

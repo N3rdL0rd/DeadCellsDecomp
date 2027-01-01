@@ -156,15 +156,7 @@ class Lightning extends tool.Weapon {
             FlashLight.create(this.owner._level, tx, ty, cast(c, Int), 144.0, 0.8, null, null);
             this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), tx, ty);
         }
-        var value4: Null<Float> = 0.1 + ratio * 0.08;
-        var value5: Null<Float> = 0.1;
-        if (value5 == null) {
-            value5 = 0.1;
-        }
-        if (value4 == null) {
-            value4 = 0.35;
-        }
-        this.owner._level.fx.customMask(cast(c,Int), cast(value4,Float), 0.04, cast(value5,Float), cast(value5,Float) * 1.5, null);
+        this.owner._level.fx.flashMask(cast(c,Int), 0.1 + ratio * 0.08, 0.1);
         if (this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) {
             var propsPower: Dynamic = inf.props.power2;
             var trR0_var2: libs.Rand = null;

@@ -329,11 +329,7 @@ class ThrowableMushroom extends en.Mob {
                     super.lockAiS(0.5);
                 }
             } else {
-                var value: Null<Float> = 0.1;
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(2142719, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+                this._level.fx.flashMask(2142719, 0.1);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
                 a.source.setAffectS(8, 0.25);
             }

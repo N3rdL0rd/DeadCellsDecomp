@@ -188,10 +188,6 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1900, null);
         this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "suspiciousBroken", 0, false);
     }, 0, null);
@@ -231,10 +227,6 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0, false);
     }, 0, null);
@@ -254,7 +246,6 @@ class GiantDeath4 extends GameCinematic {
         this.tw.createMs(this.bossJawsFx.alpha, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd.setF("chargeExplosion", 1.5 * this.cd.baseFps, true, null);
     }, 0, null);
@@ -273,15 +264,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.kill();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value4: Null<Float> = 1.0;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value4 == null) {
-            value4 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value4, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16777215, 1.0, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);

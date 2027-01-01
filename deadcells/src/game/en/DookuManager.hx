@@ -147,27 +147,11 @@ class DookuManager extends Entity {
                 this.fe.isActive = true;
             }
             this._level.fx.dispShockWave(this.roomMiddle.cx * 24, (this.roomMiddle.cy - 10) * 24, 720.0, null, null);
-            var value: Null<Float>;
-            var value2: Null<Float>;
-            var value3: Null<Float>;
-            var value4: Null<Float>;
             var lvlDispDookuCandle: HSprite;
-            var value5: Null<Float>;
-            var value6: Null<Float>;
-            var value7: Null<Float>;
-            var value8: Null<Float>;
             switch (intensity) {
                 case 0:
                     this.hero._level.viewport.shakeS(0.4, 0.6, 0.5);
-                    value3 = 0.1;
-                    value4 = 0.2;
-                    if (value4 == null) {
-                        value4 = 0.1;
-                    }
-                    if (value3 == null) {
-                        value3 = 0.35;
-                    }
-                    this._level.fx.customMask(16777215, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+                    this._level.fx.flashMask(16777215, 0.1, 0.2);
                     this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 1.0);
                     lvlDispDookuCandle = lvlDisp.dookuCandle;
                     if (lvlDispDookuCandle != null && lvlDispDookuCandle.parent != null) {
@@ -176,43 +160,19 @@ class DookuManager extends Entity {
                 case 1:
                     this.fe.setPosCase(this._level.game.hero.cx, this.roomMiddle.cy - 7, null, null);
                     this.hero._level.viewport.shakeS(0.6, 0.8, 0.5);
-                    value5 = 0.15;
-                    value6 = 0.3;
-                    if (value6 == null) {
-                        value6 = 0.1;
-                    }
-                    if (value5 == null) {
-                        value5 = 0.35;
-                    }
-                    this._level.fx.customMask(16777215, cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
+                    this._level.fx.flashMask(16777215, 0.15, 0.3);
                     this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 1.0);
                     lvlDisp.incDestroyPhase();
                 case 2:
                     this.fe.setPosCase(this._level.game.hero.cx, this.roomMiddle.cy - 8, null, null);
                     this.hero._level.viewport.shakeS(1.0, 1.4, 1.0);
-                    value7 = 0.2;
-                    value8 = 0.3;
-                    if (value8 == null) {
-                        value8 = 0.1;
-                    }
-                    if (value7 == null) {
-                        value7 = 0.35;
-                    }
-                    this._level.fx.customMask(16777215, cast(value7, Float), 0.04, cast(value8, Float), cast(value8, Float) * 1.5, null);
+                    this._level.fx.flashMask(16777215, 0.2, 0.3);
                     this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 1.5);
                     lvlDisp.incDestroyPhase();
                 default:
                     this.fe.setPosCase(this._level.game.hero.cx, this.roomMiddle.cy - 9, null, null);
                     this.hero._level.viewport.shakeS(1.3, 1.9, 1.5);
-                    value = 0.25;
-                    value2 = 0.35;
-                    if (value2 == null) {
-                        value2 = 0.1;
-                    }
-                    if (value == null) {
-                        value = 0.35;
-                    }
-                    this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                    this._level.fx.flashMask(16777215, 0.25, 0.35);
                     this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 2.0);
                     lvlDisp.incDestroyPhase();
             }

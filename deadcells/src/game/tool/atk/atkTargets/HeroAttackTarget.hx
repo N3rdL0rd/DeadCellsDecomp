@@ -510,15 +510,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                         var parent3: en.Hero = this.parent;
                         this.parent._level.fx.smokeBomb((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, 48.0, cast(inf.props.color, Int), 1, ratio / 2.0);
                         this.parent._level.viewport.shakeS(ratio / 2.0, ratio / 2.0, 0.3);
-                        var value2: Null<Float> = 0.17;
-                        var value3: Null<Float> = ratio / 10.0;
-                        if (value3 == null) {
-                            value3 = 0.1;
-                        }
-                        if (value2 == null) {
-                            value2 = 0.35;
-                        }
-                        this.parent._level.fx.customMask(cast(inf.props.color, Int), cast(value2, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
+                        this.parent._level.fx.flashMask(cast(inf.props.color, Int), 0.17, ratio / 10.0);
                     }
                 }
             }
@@ -569,7 +561,6 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 var inf: Data.Affix = Data.affix.byId.get("PoisonSkinArea");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
         var survivalTier3: Int;
-        var n2: Int;
         if (this.parent.sightCheckCase(x2, y, false, null) && Std.random(100) < 66) {
             var level2: pr.Level = this.parent._level;
             var rand: Float = 0.7 + Math.random() * 0.5;

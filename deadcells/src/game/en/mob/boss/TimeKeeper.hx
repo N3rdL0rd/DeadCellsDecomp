@@ -2543,15 +2543,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void {
         }, 800, null);
         gc.cm.__add(function() {
-        var value: Null<Float> = 0.6;
-        var value10: Null<Float> = 0.4;
-        if (value10 == null) {
-            value10 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value10, Float), cast(value10, Float) * 1.5, null);
+        this._level.fx.flashMask(16777215, 0.6, 0.4);
     }, 0, null);
         gc.cm.__add(function(): Void { this.set_sprAlpha(0.0); }, 0, null);
         gc.cm.__add(function(): Void {

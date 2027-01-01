@@ -2292,15 +2292,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag2 = false;
             }
             if (!flag2 && !a.hasTag(28)) {
-                var value3: Null<Float> = 0.08;
-                var value4: Null<Float> = 0.12;
-                if (value4 == null) {
-                    value4 = 0.1;
-                }
-                if (value3 == null) {
-                    value3 = 0.35;
-                }
-                this._level.fx.customMask(16768768, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+                this._level.fx.flashMask(16768768, 0.08, 0.12);
             }
             this._level.fx.critical(a, this);
         }

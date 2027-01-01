@@ -46,15 +46,7 @@ class RootBomb extends en.gr.GrenadeSkill {
     public override dynamic function onTrigger(): Void {
         var enumParam: String;
         var item: Data.Item;
-        var props2: Data.Item_props;
-        var item2: Data.Item;
-        var props3: Data.Item_props;
-        var item13: Data.Item;
-        var props4: Data.Item_props;
-        var item14: Data.Item;
-        var props5: Data.Item_props;
         var propsPower2: Float;
-        var str: String;
         var value: Float;
         var propsPower5: Float;
         var dist: Float;
@@ -452,15 +444,7 @@ class RootBomb extends en.gr.GrenadeSkill {
             item11._itemData = dataItem8.byId.get(enumParam);
         }
         fx3.rootNova(xPx, centerY, cast(item11._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, c);
-        var value12: Null<Float> = 0.2;
-        var value13: Null<Float> = 0.1;
-        if (value13 == null) {
-            value13 = 0.1;
-        }
-        if (value12 == null) {
-            value12 = 0.35;
-        }
-        this._level.fx.customMask(c, cast(value12, Float), 0.04, cast(value13, Float), cast(value13, Float) * 1.5, null);
+        this._level.fx.flashMask(c, 0.2, 0.1);
         var level2: pr.Level = this._level;
         var xPx2: Float = (this.cx + this.xr) * 24.0;
         var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

@@ -45,11 +45,7 @@ class OilBomb extends en.gr.GrenadeSkill {
     public override dynamic function onTrigger(): Void {
         var enumParam: String;
         var item: Data.Item;
-        var props2: Data.Item_props;
-        var item2: Data.Item;
-        var props3: Data.Item_props;
         var propsPower2: Float;
-        var str: String;
         var value: Float;
         var propsPower5: Float;
         var dist: Float;
@@ -473,15 +469,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             item9._itemData = dataItem9.byId.get(enumParam);
         }
         fx2.oilNova(xPx, centerY, 24.0 * (cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float)));
-        var value11: Null<Float> = 0.2;
-        var value12: Null<Float> = 0.1;
-        if (value12 == null) {
-            value12 = 0.1;
-        }
-        if (value11 == null) {
-            value11 = 0.35;
-        }
-        this._level.fx.customMask(5661097, cast(value11, Float), 0.04, cast(value12, Float), cast(value12, Float) * 1.5, null);
+        this._level.fx.flashMask(5661097, 0.2, 0.1);
         var level3: pr.Level = this._level;
         var xPx2: Float = (this.cx + this.xr) * 24.0;
         var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

@@ -5331,15 +5331,7 @@ class Mob extends Entity {
             var gameHero5: en.Hero = this._level.game.hero;
             var gameHero6: en.Hero = this._level.game.hero;
             this._level.fx.dust((gameHero5.cx + gameHero5.xr) * 24.0, (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5, 48.0, 60, 10027008);
-            var value6: Null<Float> = 0.3;
-            var value7: Null<Float> = 1.5;
-            if (value7 == null) {
-                value7 = 0.1;
-            }
-            if (value6 == null) {
-                value6 = 0.35;
-            }
-            this._level.fx.customMask(10027008, cast(value6, Float), 0.04, cast(value7, Float), cast(value7, Float) * 1.5, null);
+            this._level.fx.flashMask(10027008, 0.3, 1.5);
             var level2: pr.Level = this._level;
             var xPx: Float = (this.cx + this.xr)*24.0;
             var value9: Float = Math.random() * 10.0;
@@ -6923,15 +6915,7 @@ class Mob extends Entity {
         super.removeAllAffects(33);
         this._level.fx.eliteWakeUp((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null);
         this._level.viewport.shakeS(0.8, 0.8, 1.0);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.8;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(7379394, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(7379394, 0.2, 0.8);
         this.setNemesisTarget(by);
         if (by != null) {
             this.lookAt(by);

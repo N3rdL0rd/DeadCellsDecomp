@@ -82,11 +82,7 @@ class Orb extends en.Bullet {
         var r: Int = 3;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.startColor, 24 * r * 2, cast 2, null, null);
-        var value: Null<Float> = 0.1;
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(this.startColor, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
+        this._level.fx.flashMask(this.startColor, 0.1);
         super.destroy();
         var parent: Entity = this.parent;
         var e: tool.Team.TeamIterator;

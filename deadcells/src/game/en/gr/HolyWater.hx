@@ -31,15 +31,7 @@ class HolyRain extends Entity {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         super.disableAllPhysics();
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = cast 3;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(472931, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(472931, 0.5, 3);
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -310,7 +302,6 @@ class HolyWater extends en.gr.GrenadeSkill {
         var itemData: Data.Item;
         var props: Data.Item_props;
         var propsPower2: Float;
-        var str: String;
         var value: Float;
         var propsPower5: Float;
         var dist: Float;

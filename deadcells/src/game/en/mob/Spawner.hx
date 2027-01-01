@@ -94,15 +94,7 @@ class Spawner extends en.Mob {
     public override function onDie(): Void {
         super.onDie();
         this._level.viewport.shakeS(1.0, 1.0, 2.0);
-        var value: Null<Float> = 0.3;
-        var value2: Null<Float> = 0.2;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(4817699, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(4817699, 0.3, 0.2);
         var fx2: Fx = this._level.fx;
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

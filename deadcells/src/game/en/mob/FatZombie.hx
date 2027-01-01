@@ -427,15 +427,7 @@ class FatZombie extends en.Mob {
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
             Boot.ME.slowMo(1.0, 0.4, true, null);
             this._level.fx.dust((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 48.0, 60, 16767770);
-            var value: Null<Float> = 0.2;
-            var value2: Null<Float> = cast 1;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(16767770, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(16767770, 0.2, 1);
         }
     }
 

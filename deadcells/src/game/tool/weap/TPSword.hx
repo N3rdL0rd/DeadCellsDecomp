@@ -35,15 +35,7 @@ class TPSword extends tool.Weapon {
                 var newItem: tool.InventItem = tool.InventItem.fromItem("AlucardShield", this.item.getRawItemLevel());
                 itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
-                var value: Null<Float> = 0.3;
-                var value2: Null<Float> = cast 2;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this.owner._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                this.owner._level.fx.flashMask(15843890, 0.3, 2);
                 this.owner._level.fx.dust((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 48.0, 60, 15843890);
                 en.inter.ItemDrop.spawn(game.curLevel, owner.cx, owner.cy, newItem, false);
                 game.data.gameFlags.set("AlucardFullSet", 1);

@@ -456,7 +456,7 @@ class ItemAltar extends en.Interactive {
                 linkGlow.parent.removeChild(linkGlow);
             }
             this.linkGlow = null;
-            this._level.fx.customMask(6808827, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            this._level.fx.flashMask(6808827);
         }
         super.removeAllLights(false);
         var centerFactorX: Null<Float> = 0.5;

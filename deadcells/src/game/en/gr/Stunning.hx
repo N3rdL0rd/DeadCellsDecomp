@@ -40,15 +40,7 @@ class Stunning extends en.gr.GrenadeSkill {
         th.filterBySight(null, (null : Null<Int>));
         var item3: tool.InventItem = this.item;
         th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
-        var value4: Null<Float> = 0.1;
-        var value5: Null<Float> = 0.1;
-        if (value5 == null) {
-            value5 = 0.1;
-        }
-        if (value4 == null) {
-            value4 = 0.35;
-        }
-        this._level.fx.customMask(16773303, cast(value4, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
+        this._level.fx.flashMask(16773303, 0.1, 0.1);
         var level2: pr.Level = this._level;
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

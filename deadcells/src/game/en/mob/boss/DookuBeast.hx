@@ -862,15 +862,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.endGameLoots = this.loots.copy();
             new KillDookuBeastCinem();
         } else {
-            var value: Null<Float> = 0.5;
-            var value2: Null<Float> = 0.2;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(16777215, 0.5, 0.2);
             this._level.fx.heavyMobDeath(this, 9987943);
             Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
             en.BodyPart.fromEntity(this, [535815], 2.0, cast 2, null, null, null, null, null);
@@ -967,15 +959,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     gameController.parent.gc.rumble(0.05, duration);
                 }}
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
-            var value: Null<Float> = 0.15;
-            var value2: Null<Float> = 0.3;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(16711680, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(16711680, 0.15, 0.3);
             atk.playReleaseSfx(null, null);
             var audioTmp1 = this._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
@@ -1021,21 +1005,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onLastAnimEnd = function():Void {
                 this.head.visible = true;
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                var queue11: spine.AnimationState.EventQueue;
                 var baseFps2: Float;
-                var value4: Float;
-                var n: Int;
-                var n2: Int;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                     {
                         sprite3.anim.state.setAnimationByName(0, "atkLaserHit", false);
                     }
                 }
                 this.onLastAnimEnd = function() {
-                    var queue11: Float;
-                    var trackEntry: spine.AnimationState.TrackEntry;
-                    var n: Int;
-                    var n2: Int;
                     var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                     if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
                         {
@@ -1074,15 +1050,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     gameController.parent.gc.rumble(0.3, cast(this.onHeroLaserInf.props.duration, Float));
                 }
                 this._level.viewport.shakeS(2.0, 2.0, cast(this.onHeroLaserInf.props.duration, Float));
-                var value6: Null<Float> = 0.45;
-                var value8:Null<Float>=cast(this.onHeroLaserInf.props.duration,Float)/1.5;
-                if (value8 == null) {
-                    value8 = 0.1;
-                }
-                if (value6 == null) {
-                    value6 = 0.35;
-                }
-                this._level.fx.customMask(16711680, cast(value6, Float), 0.04, cast(value8, Float), cast(value8, Float) * 1.5, null);
+                this._level.fx.flashMask(16711680, 0.45, cast(this.onHeroLaserInf.props.duration, Float) / 1.5);
                 atk1.playReleaseSfx(null, null);
                 var audioSource=this._level.lAudio;var soundLoader=hxd.Res.get_loader();         var e: Event = audioSource.playEvent((cast soundLoader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav",hxd.res.Sound):hxd.res.Sound), 0.65, null, null);
                 e.holdWhile(this.isLasering, true, 0.2, null);
@@ -1166,15 +1134,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
-            var value10: Null<Float> = 0.15;
-            var value5: Null<Float> = 0.3;
-            if (value5 == null) {
-                value5 = 0.1;
-            }
-            if (value10 == null) {
-                value10 = 0.35;
-            }
-            this._level.fx.customMask(16711680, cast(value10, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
+            this._level.fx.flashMask(16711680, 0.15, 0.3);
             atk2.playReleaseSfx(null, null);
             var audioSource=this._level.lAudio;var soundLoader=hxd.Res.get_loader();         var e: Event = audioSource.playEvent((cast soundLoader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav",hxd.res.Sound):hxd.res.Sound), 0.5, null, null);
             e.holdWhile(this.isLasering, true, 0.2, null);
@@ -1192,8 +1152,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tPf: en.inter.DookuBreakableFloor = this.getPfOnXPos(this._level.game.hero.cx);
             if (tPf != null) {
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                var obtain: spine.AnimationState.TrackEntry;
-                var dyn6: Dynamic;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                     {
                         sprite3.anim.state.setAnimationByName(0, "goUp", false);
@@ -1211,8 +1169,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
                 this.onLastAnimEnd = () -> {
-                    var length6: spine.AnimationState.TrackEntry;
-                    var dyn6: Int;
                     var nextDir=1;    if (this.onDirChange != null && this.dir != nextDir) {
                         this.onDirChange(nextDir);
                     }
@@ -1290,14 +1246,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.stompFxWarningTop = null;
             }
             var sprite5: en.mob.boss.DookuBeastSpr = this.sprite;
-            var tracks8: Array<Dynamic>;
-            var length11: Int;
             var animation5: spine.Animation;
             var timelinesRotation5: Array<Float>;
             var trackEntry: spine.AnimationState.TrackEntry;
-            var n6: Int;
-            var n7: Int;
-            var value16: Int;
             if (sprite5.dooku.cd == null || !sprite5.dooku.cd.has("dead")) {
                 {
                     sprite5.anim.state.setAnimationByName(0, "atkLandingPlatformImpactFromtop", false);
@@ -1313,14 +1264,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gameController.parent.gc.rumble(0.3, 0.2);
             }
             this.onLastAnimEnd = function() {
-                var n5: Int;
                 var trackEntry: spine.AnimationState.TrackEntry;
                 this.stompFxWarningTop = null;
                 var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
-                var objects8: Array<Dynamic>;
-                var value4: Float;
-                var n9: Int;
-                var n10: Int;
                 if (sprite4.dooku.cd == null || !sprite4.dooku.cd.has("dead")) {
                     {
                         sprite4.anim.state.setAnimationByName(0, "atkLandingPlatformPostimpact", false);
@@ -1550,31 +1496,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.cameraTrackingDisabled = false;
                 this.onLastAnimEnd = function() {
-                    var animation5: spine.AnimationState.TrackEntry;
-                    var tracks8: spine.AnimationState.TrackEntry;
-                    var n10: Int;
-                    var timelinesRotation5: spine.Event;
                     var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                    var value13: Float;
-                    var trackEntry: spine.AnimationState.TrackEntry;
-                    var dyn4: Dynamic;
                     if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                         {
                             sprite3.anim.state.setAnimationByName(0, "atkLandingPlatformEnd", false);
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var animation5: spine.AnimationState.TrackEntry;
-                        var length11: spine.AnimationState.TrackEntry;
-                        var objects8: Float;
-                        var value13: Float;
-                        var trackEntry: spine.AnimationState.TrackEntry;
-                        var dyn4: Int;
-                        var queue22: Int;
-                        var n5: Int;
-                        var n9: Int;
-                        var n7: Int;
-                        var timelinesRotation5: spine.Event;
                         var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                         if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
                             {
@@ -1601,10 +1529,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.basePos = new tool.CPoint(this.cx, this.cy);
             var sprite6: en.mob.boss.DookuBeastSpr = this.sprite;
             var queue30: spine.AnimationState.EventQueue;
-            var objects13: Array<Dynamic>;
-            var dyn14: Dynamic;
             var n2: Int;
-            var n11: Int;
             if (sprite6.dooku.cd == null || !sprite6.dooku.cd.has("dead")) {
                 {
                     sprite6.anim.state.setAnimationByName(0, "atkLandingPlatformLoad", false);
@@ -1612,14 +1537,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.onLastAnimEnd = function() {
                 var queue30: spine.AnimationState.TrackEntry;
-                var n11: Int;
                 var event2: spine.Event;
                 var sprite5: en.mob.boss.DookuBeastSpr = this.sprite;
                 var trackEntry2: spine.AnimationState.TrackEntry;
-                var objects9: Array<Dynamic>;
                 var value13: Float;
                 var listeners5: Array<Dynamic>;
-                var n12: Int;
                 if (sprite5.dooku.cd == null || !sprite5.dooku.cd.has("dead")) {
                     {
                         sprite5.anim.state.setAnimationByName(0, "atkLandingPlatformImpact", false);
@@ -1857,64 +1779,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var trackEntry2: spine.AnimationState.TrackEntry;
                     var value13: Float;
                     var queue30: spine.AnimationState.TrackEntry;
-                    var listeners5: Int;
                     var event2: spine.Event;
-                    var n2: Int;
                     var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
-                    var trackEntry: spine.AnimationState.TrackEntry;
-                    var trackEntry3: spine.AnimationState.TrackEntry;
-                    var value17: Float;
-                    var n13: Int;
-                    var n14: Int;
-                    var trackEntry4: spine.AnimationState.TrackEntry;
-                    var n15: Int;
-                    var n16: Int;
-                    var n: Int;
-                    var n10: Int;
-                    var n17: Int;
-                    var n18: Int;
                     if (sprite4.dooku.cd == null || !sprite4.dooku.cd.has("dead")) {
                         {
                             sprite4.anim.state.setAnimationByName(0, "atkLandingPlatformPostimpact", false);
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var trackEntry2: spine.AnimationState.TrackEntry;
-                        var trackEntry: spine.AnimationState.TrackEntry;
-                        var trackEntry3: spine.AnimationState.TrackEntry;
-                        var value17: Float;
-                        var value13: Float;
-                        var queue30: spine.AnimationState.TrackEntry;
-                        var n13: Int;
-                        var n14: Int;
-                        var trackEntry4: spine.AnimationState.TrackEntry;
-                        var n15: Int;
-                        var n16: Int;
-                        var n: Int;
-                        var listeners5: Int;
-                        var n10: Int;
-                        var n17: Int;
-                        var n18: Int;
-                        var event2: spine.Event;
-                        var n2: Int;
                         var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                        var dyn4: Dynamic;
                         if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                             {
                                 sprite3.anim.state.setAnimationByName(0, "atkLandingPlatformEnd", false);
                             }
                         }
                         this.onLastAnimEnd = function() {
-                            var trackEntry2: spine.AnimationState.TrackEntry;
-                            var objects9: Float;
-                            var value13: Float;
-                            var queue30: spine.AnimationState.TrackEntry;
-                            var dyn4: Int;
-                            var queue35: spine.AnimationState.TrackEntry;
-                            var objects13: Int;
-                            var dyn14: Int;
-                            var n12: Int;
-                            var event2: spine.Event;
                             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
                                 {
@@ -2066,43 +1945,24 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };    s3.dynOnCharging = function(r): Void { this._level.viewport.shakeS(0.3, 0.3, 0.4); };    s3.dynOnExecute = function(fromMob: Float): Void {
             this.head.visible = false;
             var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
-            var queue18: spine.AnimationState.EventQueue;
-            var queue19: spine.AnimationState.EventQueue;
-            var data4: spine.AnimationStateData;
-            var value14: Float;
-            var n19: Int;
             if (sprite4.dooku.cd == null || !sprite4.dooku.cd.has("dead")) {
                 {
                     sprite4.anim.state.setAnimationByName(0, "callMobs", false);
                 }
             }
             this.onLastAnimEnd = function() {
-                var n19: Int;
                 s3.playReleaseSfx(null, null);
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                var n20: Int;
-                var n21: Int;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                     {
                         sprite3.anim.state.setAnimationByName(0, "callMobsEnd", false);
                     }
                 }
-                var value24: Null<Float> = 0.35;
-                var value25: Null<Float> = 0.4;
-                if (value25 == null) {
-                    value25 = 0.1;
-                }
-                if (value24 == null) {
-                    value24 = 0.35;
-                }
-                this._level.fx.customMask(6858958, cast(value24, Float), 0.04, cast(value25, Float), cast(value25, Float) * 1.5, null);
+                this._level.fx.flashMask(6858958, 0.35, 0.4);
                 var rlist: RandList<String> = new RandList(this.rseed.random, cast null);
                 rlist.add("BoneThrower", 1);
                 rlist.add("Merman", 1);
                 var bossLevel: Int = this.bossLevel;
-                var n22: Null<Int>;
-                var n23: Null<Int>;
-                var n24: Null<Int>;
                 if(bossLevel>2 || this.get_hardMode()){
                     rlist.add("HauntedArmor",this.get_hardMode()?2:1);
                     rlist.add("LancerPurple",this.get_hardMode()?2:1);
@@ -2129,12 +1989,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     fx2.attackAnnounceOutOfScreen(harpy, null, null, this5._level.viewport);
                 }
                 this.onLastAnimEnd = function() {
-                    var queue18: spine.AnimationState.TrackEntry;
-                    var queue19: spine.AnimationState.TrackEntry;
-                    var data4: Float;
-                    var queue14: Int;
-                    var n20: Int;
-                    var n21: Int;
                     this.head.visible = true;
                     var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                     if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
@@ -2167,10 +2021,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-            var trackEntry5: spine.AnimationState.TrackEntry;
-            var timelinesRotation3: Array<Float>;
-            var n25: Int;
-            var n26: Int;
             if (sprite3.dooku.cd == null || !sprite3.dooku.cd.has("dead")) {
                 {
                     sprite3.anim.state.setAnimationByName(0, "goUp", false);
@@ -2179,10 +2029,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             s2.playChargeSfx(null, null);
             this.delayer.addS("sfxWait", () -> s2.playReleaseSfx(null, null), 2.0);
             this.onLastAnimEnd = function() {
-                var trackEntry5: Float;
-                var timelinesRotation3: spine.AnimationState.TrackEntry;
-                var n25: Int;
-                var n26: Int;
                 this.sprite.anim.blendMode = h2d.BlendMode.Alpha;
                 this.setDepth(Const.DP_BACKGROUND);
                 this.onLastAnimEnd = null;
@@ -2423,10 +2269,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.fireCount = Std.int(cast(this.kindleInf.props.count, Int) * this.bossRushModifiers.firepillarCountMul);
             this.onLastAnimEnd = function() {
-                var trackEntry: spine.AnimationState.TrackEntry;
-                var queue15: Int;
-                var objects5: Int;
-                var n21: Int;
                 var arg0Sprite: en.mob.boss.DookuBeastSpr = this.sprite;
                 if (arg0Sprite.dooku.cd == null || !arg0Sprite.dooku.cd.has("dead")) {
                     {
@@ -2561,10 +2403,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.targetGrabPf = this.getPfOnXPos(this._level.game.hero.cx);
             if(this._level.game.hero.cd.has("fatalFalling") || this.targetGrabPf==null){atk9.interrupt();return;}
             var sprite5: en.mob.boss.DookuBeastSpr = this.sprite;
-            var tracks8: Array<Dynamic>;
             var trackEntry6: spine.AnimationState.TrackEntry;
             var get7: Array<Dynamic>;
-            var trackEntry7: spine.AnimationState.TrackEntry;
             if (sprite5.dooku.cd == null || !sprite5.dooku.cd.has("dead")) {
                 {
                     sprite5.anim.state.setAnimationByName(0, "atkGrabCatch", false);
@@ -2788,65 +2628,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     flag5 = false;
                 }
-                var animation4: spine.Animation;
-                var event3: spine.Event;
                 var sprite: en.mob.boss.DookuBeastSpr;
-                var animationState: spine.AnimationState;
-                var animation: spine.Animation;
-                var flag10: Bool;
-                var trackEntry8: spine.AnimationState.TrackEntry;
-                var list: Array<Dynamic>;
-                var n30: Int;
-                var eventQueue: spine.AnimationState.EventQueue;
-                var eventQueue2: spine.AnimationState.EventQueue;
-                var trackEntry9: spine.AnimationState.TrackEntry;
-                var eventQueue3: spine.AnimationState.EventQueue;
-                var list2: Array<Dynamic>;
-                var obj: Dynamic;
-                var list3: Array<Dynamic>;
-                var trackEntry10: spine.AnimationState.TrackEntry;
-                var eventQueue4: spine.AnimationState.EventQueue;
-                var list4: Array<Dynamic>;
-                var obj2: Dynamic;
-                var list5: Array<Dynamic>;
-                var trackEntry11: spine.AnimationState.TrackEntry;
-                var value42: Float;
-                var animationStateData: spine.AnimationStateData;
-                var animation3: spine.Animation;
-                var animationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
-                var value43: Float;
-                var list6: Array<Dynamic>;
-                var value44: Float;
-                var n31: Int;
-                var obj3: Dynamic;
-                var animationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-                var obj4: Dynamic;
-                var value45: Float;
-                var trackEntry12: spine.AnimationState.TrackEntry;
-                var list7: Array<Dynamic>;
-                var n32: Int;
-                var eventQueue5: spine.AnimationState.EventQueue;
-                var values: Array<Float>;
-                var eventQueue6: spine.AnimationState.EventQueue;
-                var eventQueue7: spine.AnimationState.EventQueue;
-                var list8: Array<Dynamic>;
-                var list9: Array<Dynamic>;
-                var n33: Int;
-                var obj5: Dynamic;
-                var n34: Int;
-                var obj6: Dynamic;
-                var trackEntry13: spine.AnimationState.TrackEntry;
-                var n35: Int;
-                var n36: Int;
-                var n37: Int;
-                var n38: Int;
-                var n39: Int;
-                var n40: Int;
-                var n41: Int;
-                var obj7: Dynamic;
-                var event4: spine.Event;
-                var n42: Int;
-                var list10: Array<Dynamic>;
                 if (flag5 && this._level.game.hero.canBeHitBy(this) && this._level.game.hero.affects[3].length <= 0) {
                     this._level.game.hero.collisionMode = CollisionMode.None;
                     var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
@@ -2876,9 +2658,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     this.onLastAnimEnd = function() {
                         var fromMob: tool.atk.AttackData;
-                        var trackEntry14: spine.AnimationState.TrackEntry;
-                        var trackEntry15: spine.AnimationState.TrackEntry;
-                        var value30: Int;
                         this._level.viewport.shakeS(0.2, 0.5, 1.3);
                         var gameHero: en.Hero = this._level.game.hero;
                         if(gameHero.spr==null || !(this._level.game.hero.life>0)){        tool.log.LogUtils.logWarning("Hero Spr null or hero dead in dooku beast grab last anim end", cast { fileName: "src/en/mob/boss/DookuBeast.hx", lineNumber: 1757, className: "en.mob.boss.DookuBeast", methodName: "initSkills" }); return;}
@@ -2918,47 +2697,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var cd2: tool.Cooldown = this.cd;
                         cd2.unset("attachPlayerToHand");
                         this.onLastAnimEnd = function() {
-                            var trackEntry: spine.AnimationState.TrackEntry;
-                            var tracks2: Array<Dynamic>;
-                            var length2: Int;
-                            var queue2: spine.AnimationState.EventQueue;
-                            var queue3: spine.AnimationState.EventQueue;
-                            var tracks8: spine.AnimationState.TrackEntry;
-                            var queue4: spine.AnimationState.EventQueue;
-                            var inf6: spine.AnimationState.TrackEntry;
-                            var queue5: spine.AnimationState.EventQueue;
-                            var value46: Float;
-                            var data2: spine.AnimationStateData;
-                            var animation2: spine.Animation;
-                            var tempAnimationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
-                            var defaultMix: Float;
-                            var get2: Array<Dynamic>;
-                            var value14: Float;
-                            var length3: Int;
-                            var trackEntry2: spine.AnimationState.TrackEntry;
-                            var tracks3: Array<Dynamic>;
-                            var length4: Int;
-                            var queue6: spine.AnimationState.EventQueue;
-                            var timelinesRotation2: Array<Float>;
-                            var objects3: Array<Dynamic>;
-                            var listeners2: Array<Dynamic>;
-                            var trackEntry4: Int;
-                            var dyn: Dynamic;
-                            var magmaBallSpeed2: Int;
-                            var dyn2: Dynamic;
-                            var level2: spine.AnimationState.TrackEntry;
-                            var n43: Int;
-                            var n44: Int;
-                            var flag11: Bool;
-                            var flag11: Int;
-                            var n25: Int;
-                            var n45: Int;
-                            var n18: Int;
-                            var n46: Int;
-                            var dyn3: Dynamic;
-                            var trackEntry7: spine.Event;
-                            var trackEntry15: Int;
-                            var objects2: Array<Dynamic>;
                             this.onLastAnimEnd = null;
                             this.head.visible = true;
                             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
@@ -2978,46 +2716,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var trackEntry: spine.AnimationState.TrackEntry;
-                        var tracks2: Array<Dynamic>;
-                        var length2: Int;
-                        var queue2: spine.AnimationState.EventQueue;
-                        var queue3: spine.AnimationState.EventQueue;
-                        var tracks8: spine.AnimationState.TrackEntry;
-                        var queue4: spine.AnimationState.EventQueue;
-                        var inf6: spine.AnimationState.TrackEntry;
-                        var queue5: spine.AnimationState.EventQueue;
-                        var value46: Float;
-                        var data2: spine.AnimationStateData;
-                        var animation2: spine.Animation;
-                        var tempAnimationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
-                        var defaultMix: Float;
-                        var get2: Array<Dynamic>;
-                        var value14: Float;
-                        var length3: Int;
-                        var trackEntry2: spine.AnimationState.TrackEntry;
-                        var tracks3: Array<Dynamic>;
-                        var length4: Int;
-                        var queue6: spine.AnimationState.EventQueue;
-                        var timelinesRotation2: Array<Float>;
-                        var objects3: Array<Dynamic>;
-                        var listeners2: Array<Dynamic>;
-                        var trackEntry4: Int;
-                        var dyn: Dynamic;
-                        var magmaBallSpeed2: Int;
-                        var dyn2: Dynamic;
-                        var level2: spine.AnimationState.TrackEntry;
-                        var n43: Int;
-                        var n44: Int;
-                        var flag11: Int;
-                        var n25: Int;
-                        var n45: Int;
-                        var n18: Int;
-                        var n46: Int;
-                        var dyn3: Dynamic;
-                        var trackEntry7: spine.Event;
-                        var trackEntry15: Int;
-                        var objects2: Array<Dynamic>;
                         this.onLastAnimEnd = null;
                         this.head.visible = true;
                         var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
@@ -3444,15 +3142,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.floatingPlatforms[0].killPf(cast 7, 0, true);
         this.floatingPlatforms[1].killPf(cast 0, 0, true);
         this.floatingPlatforms[2].killPf(cast 7, 0, true);
-        var value17: Null<Float> = 0.35;
-        var value18: Null<Float> = cast 2;
-        if (value18 == null) {
-            value18 = 0.1;
-        }
-        if (value17 == null) {
-            value17 = 0.35;
-        }
-        this._level.fx.customMask(10092544, cast(value17, Float), 0.04, cast(value18, Float), cast(value18, Float) * 1.5, null);
+        this._level.fx.flashMask(10092544, 0.35, 2);
         this._level.viewport.cancelShake();
         this._level.viewport.shakeS(2.0, 2.0, 2.0);
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
@@ -4434,15 +4124,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     fxPts.push(new h2d.col.IPoint(this._level.game.hero.cx, this._level.game.hero.cy - 1));
                     fxPts.push(new h2d.col.IPoint(this._level.game.hero.cx, this._level.game.hero.cy - 2));
                     this._level.fx.flaskHealFree(this, 2337619, fxPts);
-                    var value2: Null<Float> = 0.15;
-                    var value3: Null<Float> = 0.1;
-                    if (value3 == null) {
-                        value3 = 0.1;
-                    }
-                    if (value2 == null) {
-                        value2 = 0.35;
-                    }
-                    this._level.fx.customMask(2337619, cast(value2, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
+                    this._level.fx.flashMask(2337619, 0.15, 0.1);
                     this._level.fx.healing(this, 16777215);
                     this._level.fx.healFountainSplash(this.get_headX(), this.get_headY(), 16777215);
                 }

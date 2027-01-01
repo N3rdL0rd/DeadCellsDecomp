@@ -868,7 +868,6 @@ class Fx extends Process {
             if (eCd.has("bloodHitFx")) {
                 noBlood = true;
             } else {
-                var value: Float;
                 eCd.setF("bloodHitFx", 3.0, false);
                 noBlood = false;
             }
@@ -1051,7 +1050,6 @@ class Fx extends Process {
             if (eCd.has("bleedFx")) {
                 noBlood = true;
             } else {
-                var value: Float;
                 eCd.setF("bleedFx", 3.0, false);
                 noBlood = false;
             }
@@ -1722,7 +1720,6 @@ class Fx extends Process {
         p.set_lifeS(0.09 + Math.random() * 0.06);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + Math.random() * (Std.random(2) * 2 - 1) - Math.cos(ang) * 30.0, y + Math.random() * (Std.random(2) * 2 - 1) - Math.sin(ang) * 30.0);
-        var cRatio2: Float;
         p.colorize(c);
         var value17: Float = ang + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         var rand2: Float = 3.0 + Math.random() * 3.0;
@@ -1900,7 +1897,6 @@ class Fx extends Process {
         assetsFxTile = Assets.fxTile;
         p = this.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], x + Math.cos(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1), y + Math.sin(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1));
         p.a = 0.9 + Math.random() * 0.09999999999999998;
-        var cRatio5: Float;
         p.colorize(c);
         p.gy = -(0.02 + Math.random() * 0.12000000000000001);
         var value23: Float = Math.random() * 0.030000000000000027;
@@ -3879,16 +3875,9 @@ class Fx extends Process {
     var t: Array<Float> = cast hl.types.ArrayBase.allocF64(tb, 1);
     var _onTick: (Void -> Void) = function() {
         var rand: Float = 0.75 + Math.random() * 0.5;
-        var value2: Null<Float> = alpha * rand;
+        var value2: Float = alpha * rand;
         var rand2: Float = 0.8 + Math.random() * 0.3999999999999999;
-        var value4: Null<Float> = tickS * rand2;
-        if (value4 == null) {
-            value4 = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        this.customMask(c, cast(value2, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+        this.flashMask(c, value2, tickS * rand2);
         t[0] = Sys.time();
         return;
     };
@@ -4044,13 +4033,7 @@ class Fx extends Process {
     }
 
     /** A screen flash that fades out over one and a half times its duration. **/
-    extern public inline function flashMask(color: Int, ?alpha: Float, ?duration: Float): Void {
-        if (duration == null) {
-            duration = 0.1;
-        }
-        if (alpha == null) {
-            alpha = 0.35;
-        }
+    extern public inline function flashMask(color: Int, ?alpha: Float = 0.35, ?duration: Float = 0.1): Void {
         this.customMask(color, alpha, 0.04, duration, duration * 1.5);
     }
 
@@ -4482,13 +4465,10 @@ class Fx extends Process {
         var p: HParticle;
         var rockCol2: Int;
         var red: Float;
-        var red2: Float;
         var mixedRed: Float;
         var green: Float;
-        var green2: Float;
         var mixedGreen: Float;
         var blue: Float;
-        var blue2: Float;
         var mixedBlue: Float;
         var random: Float;
         var value10: Float;
@@ -6434,15 +6414,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxSmokeWhite: Array<tool.FxTileCache.FxTile>;
         var brightnessInt: Int;
-        var red: Float;
-        var red2: Float;
-        var mixedRed: Float;
-        var green: Float;
-        var green2: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value8: Float;
-        var mixedBlue: Float;
         var value10: Float;
         var dir2: Float;
         var value11: Float;
@@ -6556,15 +6527,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxSmokeWhite: Array<tool.FxTileCache.FxTile>;
         var brightnessInt: Int;
-        var red: Float;
-        var red2: Float;
-        var mixedRed: Float;
-        var green: Float;
-        var green2: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value8: Float;
-        var mixedBlue: Float;
         var value10: Float;
         var dir2: Float;
         var value11: Float;
@@ -6716,15 +6678,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxSmokeWhite: Array<tool.FxTileCache.FxTile>;
         var brightnessInt: Int;
-        var red: Float;
-        var red2: Float;
-        var mixedRed: Float;
-        var green: Float;
-        var green2: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value8: Float;
-        var mixedBlue: Float;
         var value10: Float;
         var randSign: Float;
         var value12: Float;
@@ -8717,15 +8670,7 @@ class Fx extends Process {
     }, t - 0.2);
         this.delayer.addS(null, () -> {
         FlashLight.create(this.level, x, y, col, 216.0, 2.5, null, null);
-        var value28: Null<Float> = 0.15;
-        var value29: Null<Float> = 0.3;
-        if (value29 == null) {
-            value29 = 0.1;
-        }
-        if (value28 == null) {
-            value28 = 0.35;
-        }
-        this.customMask(col, cast(value28, Float), 0.04, cast(value29, Float), cast(value29, Float) * 1.5, null);
+        this.flashMask(col, 0.15, 0.3);
         var p: HParticle = this.allocRadius(x, y, 36.0, col, false);
         p.a = 0.2;
         p.ds = 0.6;
@@ -13523,24 +13468,8 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache;
         var fxStar: Array<tool.FxTileCache.FxTile>;
         var p: HParticle;
-        var red: Float;
-        var value2: Float;
-        var value4: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value8: Float;
-        var value9: Float;
         var value10: Float;
-        var value11: Null<Float> = 0.2;
-        var value3: Null<Float> = cast 1;
-        if (value3 == null) {
-            value3 = 0.1;
-        }
-        if (value11 == null) {
-            value11 = 0.35;
-        }
-        this.customMask(c, cast(value11, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
+        this.flashMask(c, 0.2, 1);
         var n: Int = 10;
         for (i in 0...n) {
             assetsFxTile = Assets.fxTile;
@@ -13756,14 +13685,6 @@ class Fx extends Process {
         var a: Float;
         var assetsFxTile2: tool.FxTileCache;
         var fxLineWhite: Array<tool.FxTileCache.FxTile>;
-        var red: Float;
-        var value2: Float;
-        var value3: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value7: Float;
-        var value8: Float;
         var n: Int = 20;
         var i: Int = 0;
         while (i < n) {
@@ -14156,28 +14077,12 @@ class Fx extends Process {
         var options2: Options;
         var assetsFxTile4: tool.FxTileCache;
         var fxLightning: Array<tool.FxTileCache.FxTile>;
-        var red: Float;
-        var value2: Float;
-        var value3: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value7: Float;
-        var value8: Float;
         var value9: Float;
         var pFps: Int;
         var pFps2: Float;
         var delayF: Float;
         var assetsFxTile5: tool.FxTileCache;
         var fxDotWhite: Array<tool.FxTileCache.FxTile>;
-        var red2: Float;
-        var value13: Float;
-        var value14: Float;
-        var green2: Float;
-        var mixedGreen2: Float;
-        var blue2: Float;
-        var value18: Float;
-        var value19: Float;
         var dy: Float;
         var value20: Float;
         if (item.getItemData().tier1Id == null) {
@@ -14201,15 +14106,7 @@ class Fx extends Process {
                 c = tier.color;
             }
         }
-        var value21: Null<Float> = 0.35;
-        var value22: Null<Float> = 0.3;
-        if (value22 == null) {
-            value22 = 0.1;
-        }
-        if (value21 == null) {
-            value21 = 0.35;
-        }
-        this.customMask(c, cast(value21, Float), 0.04, cast(value22, Float), cast(value22, Float) * 1.5, null);
+        this.flashMask(c, 0.35, 0.3);
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocMid(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x, y);
         p.a = 0.8;
@@ -15110,7 +15007,6 @@ class Fx extends Process {
         p.set_lifeS(0.0);
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTopNormal(assetsFxTile3._fxBlurrySmoke[Std.random(assetsFxTile3._fxBlurrySmoke.length)], x, y);
-        var r0Ratio7: Float;
         p.colorize(0);
         p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.0, 1.5 + Math.random() * 0.5);
         var rand: Float = 0.7 + Math.random() * 0.40000000000000013;
@@ -15919,14 +15815,6 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache;
         var fxDirt: Array<tool.FxTileCache.FxTile>;
         var p: HParticle;
-        var red: Float;
-        var value2: Float;
-        var value3: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value7: Float;
-        var value8: Float;
         var random: Float;
         var value9: Float;
         this.radiusCase(x, y, 1.0, c, null);
@@ -16577,15 +16465,6 @@ class Fx extends Process {
         var blue: Float;
         var mixedBlue: Float;
         var n2: Int;
-        var red2: Float;
-        var red3: Float;
-        var value9: Float;
-        var green2: Float;
-        var green3: Float;
-        var value12: Float;
-        var blue2: Float;
-        var value14: Float;
-        var value15: Float;
         var value16: Float;
         var value17: Float;
         var p: HParticle = this.allocRadius(x, y, 120.0, c0, false);
@@ -16637,22 +16516,12 @@ class Fx extends Process {
         var blue: Float;
         var mixedBlue: Float;
         var n2: Int;
-        var red2: Float;
-        var red3: Float;
-        var value9: Float;
-        var green2: Float;
-        var green3: Float;
-        var value12: Float;
-        var blue2: Float;
-        var value14: Float;
-        var value15: Float;
         var value16: Float;
         var value17: Float;
         var value18: Float;
         var pFps: Int;
         var pFps2: Float;
         var delayF: Float;
-        var value20: Float;
         var n: Int = 3 + Std.random(3);
         for (i in 0...n) {
             assetsFxTile = Assets.fxTile;
@@ -16792,15 +16661,7 @@ class Fx extends Process {
     }
 
     public function rootTrapClosed(x: Float, y: Float, c: Int): Void {
-        var value: Null<Float> = 0.1;
-        var value2: Null<Float> = 0.1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this.customMask(10800355, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this.flashMask(10800355, 0.1, 0.1);
         var p: HParticle = this.allocRadius(x, y, 24.0, c, null);
         p.ds = 0.1;
         p.dsFrict = 0.8;
@@ -17260,7 +17121,6 @@ class Fx extends Process {
         var levelMap: LevelMap;
         var cx: Int;
         var cy: Int;
-        var cdInst: CdInst;
         var isNaN: Bool = Math.isNaN(p.data0);
         if (isNaN) {
             p.data0 = 3 + Std.random(4);
@@ -17308,7 +17168,6 @@ class Fx extends Process {
         var levelMap: LevelMap;
         var cx: Int;
         var cy: Int;
-        var cdInst: CdInst;
         var levelMap2: LevelMap;
         var cx2: Int;
         var cy2: Int;
@@ -19954,15 +19813,7 @@ class Fx extends Process {
     }
 
     public function heavyMobDeath(e: Entity, fleshColor: Int): Void {
-        var value: Null<Float> = 0.4;
-        var value2: Null<Float> = 0.3;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this.customMask(44287, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this.flashMask(44287, 0.4, 0.3);
         var dir: Int = (e.lastAtkData == null ? e.dir : e.lastAtkData.dirSourceToTarget());
         var i: Int;
         var p: HParticle;
@@ -20749,7 +20600,6 @@ class Fx extends Process {
     public function lightningWallPreview(x: Float, y: Float, ang: Float, len: Float, col: Int): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocMid(assetsFxTile._fxLongChargeLine[Std.random(assetsFxTile._fxLongChargeLine.length)], x, y);
-        var colRatio: Float;
         p.colorize(col);
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.0 * pT.width);
@@ -21225,7 +21075,6 @@ class Fx extends Process {
     }
 
     public function warningLancer(e: Entity, x: Float, y: Float, isHor: Bool, rat: Float, c: Int): Void {
-        var cdInst: CdInst;
         var eX: Float;
         var tx: Float;
         var eCellX: Float;
@@ -21565,23 +21414,11 @@ class Fx extends Process {
 
     public function fireThrow(x: Float, y: Float, dir: Int, range: Float, followEntity: Entity): Void {
         var notSmoke: Bool;
-        var value: Float;
-        var cdInst: CdInst;
-        var cdInst2: CdInst;
         var smoke: Bool;
         var notSmoke2: Bool;
-        var value2: Float;
-        var cdInst3: CdInst;
-        var cdInst4: CdInst;
         var notDisplace: Bool;
-        var value3: Float;
-        var cdInst5: CdInst;
-        var cdInst6: CdInst;
         var displace: Bool;
         var notDisplace2: Bool;
-        var value4: Float;
-        var cdInst7: CdInst;
-        var cdInst8: CdInst;
         if (range <= 0.0) {
             return;
         }
@@ -22511,15 +22348,6 @@ class Fx extends Process {
         var fxLineWhite: Array<tool.FxTileCache.FxTile>;
         var p: HParticle;
         var waterColorLight: Int;
-        var red: Float;
-        var red2: Float;
-        var mixedRed: Float;
-        var green: Float;
-        var green2: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var blue2: Float;
-        var mixedBlue: Float;
         var random: Float;
         var cAlloc: ((tool.FxTileCache.FxTile, Float, Float, ?Bool, ?{ var __alloc: Int; }, ?Bool) -> HParticle) = (cast(background, Bool) ? this.allocBgNormal : this.allocTopNormal);
         var wid: Float = xmax - xmin;
@@ -23142,20 +22970,10 @@ class Fx extends Process {
         var blue: Float;
         var mixedBlue: Float;
         var color: Int;
-        var red2: Float;
-        var red3: Float;
-        var value10: Float;
-        var green2: Float;
-        var green3: Float;
-        var value13: Float;
-        var blue2: Float;
-        var blue3: Float;
-        var value16: Float;
         var pScaleX: Float;
         var pScaleY: Float;
         var value17: Float;
         var rand: Float;
-        var value19: Float;
         for (i in 0...20) {
             assetsFxTile = Assets.fxTile;
             root = cast assetsFxTile._root;
@@ -23384,14 +23202,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxLineWhite2: Array<tool.FxTileCache.FxTile>;
         var n2: Int;
-        var red: Float;
-        var value2: Float;
-        var value3: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value7: Float;
-        var value8: Float;
         var pT: h2d.Tile;
         var width: Int;
         var height: Int;
@@ -28471,7 +28281,6 @@ class Fx extends Process {
         pT.dy = -Std.int(0.5 * pT.height);
         p.animXr = 1.0;
         p.animYr = 0.5;
-        var cRatio114: Float;
         p.colorize(c);
         p.scaleX = 0.75 * d / p.t.width;
         p.scaleY = 2.0;
@@ -28912,15 +28721,7 @@ class Fx extends Process {
         var x: Float = e.get_headX();
         var y: Float = e.get_headY();
         if (cast(flashBangBool, Bool)) {
-            var value: Null<Float> = 0.35;
-            var value2: Null<Float> = 0.2;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.customMask(c, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.flashMask(c, 0.35, 0.2);
         }
         var p: HParticle = this.allocRadius(x, y, 12.0, 16744448, false);
         p.ds = 0.35;
@@ -29232,7 +29033,6 @@ class Fx extends Process {
             if (cd3.fastCheck.exists(n2)) {
                 flag4 = true;
             } else {
-                var value9: Float;
                 cd3._setF(n2, frames, true, null);
                 flag4 = false;
             }
@@ -29271,7 +29071,6 @@ class Fx extends Process {
             if (cd4.fastCheck.exists(n3)) {
                 flag7 = true;
             } else {
-                var value16: Float;
                 cd4._setF(n3, frames, true, null);
                 flag7 = false;
             }
@@ -29763,15 +29562,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxFlesh: Array<tool.FxTileCache.FxTile>;
         var cageColor: Int;
-        var red: Float;
-        var red2: Float;
-        var mixedRed: Float;
-        var green: Float;
-        var green2: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var blue2: Float;
-        var mixedBlue: Float;
         var value10: Float;
         var eHeadY: Float;
         var rand: Float;
@@ -29782,15 +29572,6 @@ class Fx extends Process {
         var assetsFxTile5: tool.FxTileCache;
         var fxFlesh2: Array<tool.FxTileCache.FxTile>;
         var cageColor2: Int;
-        var red3: Float;
-        var red4: Float;
-        var value17: Float;
-        var green3: Float;
-        var green4: Float;
-        var value20: Float;
-        var blue3: Float;
-        var blue4: Float;
-        var value23: Float;
         var value24: Float;
         var eCellY: Float;
         var rand2: Float;
@@ -30164,8 +29945,6 @@ class Fx extends Process {
         var pFps: Int;
         var pFps2: Float;
         var delayF: Float;
-        var value4: Float;
-        var pKilled: Bool;
         var value5: Float;
         var rnd3: Float;
         var pDx: Float;
@@ -30411,7 +30190,6 @@ class Fx extends Process {
         a = Math.random() * 6.28;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile5._fxBlurrySmoke[Std.random(assetsFxTile5._fxBlurrySmoke.length)], x + Math.cos(a) * d3, y + Math.sin(a) * d3);
-        var cRatio122: Float;
         p.colorize(c);
         p.setFadeS(0.03 + Math.random() * 0.04000000000000001, 0.1 + Math.random() * 0.1, 0.5 + Math.random() * 0.09999999999999998);
         var rand4: Float = (3.0 + Math.random() * 2.0) * (1.0 - ratio);
@@ -32822,8 +32600,6 @@ class Fx extends Process {
 
     public function breakWall(cx: Int, cy: Int, cwid: Int, chei: Int, dir: Int): Void {
         var cy3: Int;
-        var fxTiles: Array<tool.FxTileCache.FxTile>;
-        var fxTiles2: Array<tool.FxTileCache.FxTile>;
         var random: Int;
         var centerX: Int = cx * 24;
         var centerY: Float = (cy - chei * 0.5) * 24.0;
@@ -33120,14 +32896,10 @@ class Fx extends Process {
         var pFps: Int;
         var pFps2: Float;
         var delayF: Float;
-        var value3: Float;
-        var pKilled: Bool;
         var value4: Float;
         var pFps3: Int;
         var pFps4: Float;
         var delayF2: Float;
-        var value6: Float;
-        var pKilled2: Bool;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -33439,14 +33211,6 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache;
         var fxLineWhite: Array<tool.FxTileCache.FxTile>;
         var n2: Int;
-        var red: Float;
-        var value2: Float;
-        var value3: Float;
-        var green: Float;
-        var mixedGreen: Float;
-        var blue: Float;
-        var value7: Float;
-        var value8: Float;
         var pT2: h2d.Tile;
         var width2: Int;
         var height2: Int;
@@ -33454,14 +33218,6 @@ class Fx extends Process {
         var assetsFxTile5: tool.FxTileCache;
         var fxDotWhite: Array<tool.FxTileCache.FxTile>;
         var n3: Int;
-        var red2: Float;
-        var value10: Float;
-        var value11: Float;
-        var green2: Float;
-        var mixedGreen2: Float;
-        var blue2: Float;
-        var value15: Float;
-        var value16: Float;
         var pT3: h2d.Tile;
         var width3: Int;
         var height3: Int;
@@ -35098,23 +34854,11 @@ class Fx extends Process {
 
     public function mermanFireBall(x: Float, y: Float, dir: Int, range: Float, followEntity: Entity): Void {
         var notSmoke: Bool;
-        var value: Float;
-        var cdInst: CdInst;
-        var cdInst2: CdInst;
         var smoke: Bool;
         var notSmoke2: Bool;
-        var value2: Float;
-        var cdInst3: CdInst;
-        var cdInst4: CdInst;
         var notDisplace: Bool;
-        var value3: Float;
-        var cdInst5: CdInst;
-        var cdInst6: CdInst;
         var displace: Bool;
         var notDisplace2: Bool;
-        var value4: Float;
-        var cdInst7: CdInst;
-        var cdInst8: CdInst;
         var p: HParticle;
         if (range <= 0.0) {
             return;
@@ -35371,7 +35115,6 @@ class Fx extends Process {
 
     public function deathSickleDestroy(x: Float, y: Float, color: Int): Void {
         var ang: Float;
-        var dist1: Float;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -35823,7 +35566,6 @@ class Fx extends Process {
                     if (cd2.has("purpleTpOrb")) {
                         flag = true;
                     } else {
-                        var value3: Float;
                         cd2.setF("purpleTpOrb", value2, true, null);
                         flag = false;
                     }

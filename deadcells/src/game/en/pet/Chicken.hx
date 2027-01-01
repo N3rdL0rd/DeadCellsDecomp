@@ -1182,15 +1182,7 @@ class Chicken extends en.Pet {
                 }
                 var r: Null<Float> = itemData.props.range;
                 this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(r, Float), 16777088, 16016139);
-                var value: Null<Float> = 0.2;
-                var value9: Null<Float> = 0.4;
-                if (value9 == null) {
-                    value9 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(2451930, cast(value, Float), 0.04, cast(value9, Float), cast(value9, Float) * 1.5, null);
+                this._level.fx.flashMask(2451930, 0.2, 0.4);
                 var parent2: Entity = this.parent;
                 var e: tool.Team.TeamIterator;
                 if (parent2._team == null) {

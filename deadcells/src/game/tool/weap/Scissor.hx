@@ -121,8 +121,6 @@ class Scissor extends tool.Weapon {
                             this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
                             var mobData: Data.Mob;
-                            var value: Null<Float>;
-                            var value2: Null<Float>;
                             if (eMob._infos == null) {
                                 var mobData = Data.mob.byId.get(eMob.type);
                                 eMob._infos = mobData;
@@ -145,30 +143,14 @@ class Scissor extends tool.Weapon {
                                 var life: Int = e2.life;
                                 if (life <= 0) {
                                     this.createSlice(e2);
-                                    value = 0.03;
-                                    value2 = 0.05;
-                                    if (value2 == null) {
-                                        value2 = 0.1;
-                                    }
-                                    if (value == null) {
-                                        value = 0.35;
-                                    }
-                                    this.owner._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                                    this.owner._level.fx.flashMask(16777215, 0.03, 0.05);
                                 }
                                 (cast (e2) : en.Mob).useBodyParts = true;
                             } else {
                                 (cast (e2) : en.Mob).useBodyParts = false;
                                 e2.kill();
                                 this.createSlice(e2);
-                                var value3: Null<Float> = 0.03;
-                                var value4: Null<Float> = 0.05;
-                                if (value4 == null) {
-                                    value4 = 0.1;
-                                }
-                                if (value3 == null) {
-                                    value3 = 0.35;
-                                }
-                                this.owner._level.fx.customMask(16777215, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+                                this.owner._level.fx.flashMask(16777215, 0.03, 0.05);
                             }
                         }, cast(this.itemInf.props.duration, Float));
                     }, cast(this.itemInf.props.duration, Float) * hitEnm);

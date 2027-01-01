@@ -93,7 +93,6 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var cdInst2: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2.setF("turbo", curLevelViewport.cd.baseFps, true, null);
@@ -162,8 +161,6 @@ class HomunculusAnal extends GameCinematic {
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
         this.tw.createMs(hom.bodyScale, 0.0, TType.TEaseIn, 1500.0).updateT(function(this_: Float) {
-        var cdInst3: CdInst;
-        var cdInst4: CdInst;
         var value4: Float = 0.03 * Math.sin(this.ftime * (0.5 - this_ * 0.3));
         this.body.sprScaleX = 1.0 + value4;
         var value5: Float = 0.06 * Math.cos(this.ftime * (0.5 - this_ * 0.3));
@@ -405,7 +402,6 @@ class HomunculusAnal extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "spawn");
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
@@ -473,7 +469,6 @@ class HomunculusAnal extends GameCinematic {
         this.hero.spr.get_anim().play("headPopEnd", null, null);
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
     }, 0, null);
@@ -537,7 +532,6 @@ class HomunculusAnal extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         this.onSkip = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         if (!this.hasSpawn) {
             this.spawnHero();
         }
@@ -621,15 +615,7 @@ class HomunculusAnal extends GameCinematic {
 
     public function headCharge(r: Float): Void {
         pr.Game.ME.curLevel.fx.heroHeadCharge(this.hero, r, this.furyColor);
-        var value: Null<Float> = 0.05;
-        var value2: Null<Float> = 0.03;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
         var hero7: en.Hero = this.hero;
         var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);

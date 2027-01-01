@@ -2180,15 +2180,7 @@ class Game extends Process implements hxbit.Serializable {
             this.data.gameFlags.set("konamiCode", 1);
             var ww: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "WiggleWhip", this.hero.cx, this.hero.cy - 1);
             ww.item.overridedMoneyValue = 1;
-            var value: Null<Float> = 0.5;
-            var value2: Null<Float> = 0.5;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.curLevel.fx.customMask(3972804, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.curLevel.fx.flashMask(3972804, 0.5, 0.5);
         }
     }
 

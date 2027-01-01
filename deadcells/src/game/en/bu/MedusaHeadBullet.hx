@@ -135,14 +135,6 @@ class MedusaHeadBullet extends en.Bullet {
         }
         return false;
     }, true, 0.1, function(chan: hxd.snd.Channel) {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -253,15 +245,7 @@ class MedusaHeadBullet extends en.Bullet {
         aoeArea.setRelativePos(this, 0.0, 0.0);
         this._level.fx.kickShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, areaRadius, 12231073);
         this._level.viewport.shakeS(1.2, 1.2, 0.2);
-        var value: Null<Float> = 0.1;
-        var value2: Null<Float> = 0.05;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(12231073, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(12231073, 0.1, 0.05);
         Boot.ME.slowMo(0.05, 0.0, true, null);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12231073, 600.0, 2.2, 1.0, null);
         this.atkAoe.onHit = function(b: Entity, e: Entity) {

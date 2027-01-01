@@ -53,7 +53,6 @@ class MeetCollectorEnd extends GameCinematic {
             c.addChildAt(blueGlow, 0);
         }
         this.hero.substractCells(this.hero.cells, true);
-        var levelMap: LevelMap;
         if (this.boss != null) {
             this.onSkip = function(): Void {
         pr.Game.ME.curLevel.fx.customMask(0, 1.0, 0.2, 0.1, 0.2, false);
@@ -105,9 +104,6 @@ class MeetCollectorEnd extends GameCinematic {
         if (hero2._level != null) {
             levelMap2 = hero2.getLevelMap();
             if (levelMap2 != null) {
-                var levelMap3: LevelMap;
-                var n3: Int;
-                var n4: Int;
                 flag = hero2.getLevelMap().hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= hero2.getLevelMap().getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = hero2.getLevelMap(); var sx: Int = hero2.cx; var sy: Int = hero2.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; });
             } else {
                 flag = false;
@@ -117,7 +113,6 @@ class MeetCollectorEnd extends GameCinematic {
         }
         if (!flag) {
             this.cm.__add(function(): Void {
-        var cdInst2: CdInst;
         this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -184,7 +179,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.25;
         if (customSlowSpeed == null) {
@@ -204,7 +198,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 400, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.15;
         if (customSlowSpeed == null) {
@@ -230,7 +223,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function(): Void {
-        var cdInst3: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
         var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
@@ -244,7 +236,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.5;
         if (customSlowSpeed == null) {
@@ -299,7 +290,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.heroWalkUntilEntity(this.hero, this.collector, cast 120, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst4: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
@@ -318,7 +308,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst2: CdInst;
         this.cd.setF("chargeCell", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -362,9 +351,6 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.3);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.LockHole;
         arg0CureMachine.state = lockHole;
@@ -399,9 +385,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.ShakeSteam;
         arg0CureMachine.state = lockHole;
@@ -447,7 +430,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.5;
         if (customSlowSpeed == null) {
@@ -514,7 +496,6 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 3000);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.2;
         if (customSlowSpeed == null) {
@@ -529,9 +510,6 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.EmptyBigTank;
         arg0CureMachine.state = lockHole;
@@ -572,9 +550,6 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.cancelSlowDown();
         }, 0, null);
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.Wait1;
         arg0CureMachine.state = lockHole;
@@ -642,9 +617,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.EmptyLittleTank;
         arg0CureMachine.state = lockHole;
@@ -684,7 +656,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
         this.cureMachine.cd.setF("emptyLittleTank", 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -705,9 +676,6 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "anim");
         this.cm.__add(function(): Void {
-        var value2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.WaitFinal;
         arg0CureMachine.state = lockHole;
@@ -801,7 +769,7 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 2000, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.flashMask(16777215), 2000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 2000, null);
@@ -809,7 +777,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "anim");
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+        pr.Game.ME.curLevel.fx.flashMask(16777215);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
@@ -829,7 +797,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 300, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.flashMask(16777215), 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 300, null);

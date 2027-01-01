@@ -174,15 +174,7 @@ class Magnet extends en.Interactive {
             }
         }
         this._level.fx.elecNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(range, Float));
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(5429502, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(5429502, 0.2, 0.1);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3158271, 24.0 * cast(range, Float), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

@@ -161,7 +161,7 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+        pr.Game.ME.curLevel.fx.flashMask(12976128);
     }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
@@ -440,8 +440,6 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var queenCd: tool.Cooldown = this.queen.cd;
         queenCd.setF("noThrowDmgOnce", 3.0 * this.queen.cd.baseFps, false);
     }, 0, null);
@@ -496,15 +494,7 @@ class FakeHeroDeath extends GameCinematic {
 
     public function headCharge(r: Float): Void {
         pr.Game.ME.curLevel.fx.heroHeadCharge(this.hero, r, this.furyColor);
-        var value: Null<Float> = 0.05;
-        var value2: Null<Float> = 0.03;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
         var hero7: en.Hero = this.hero;
         var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);

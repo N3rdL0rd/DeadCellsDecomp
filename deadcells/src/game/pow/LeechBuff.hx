@@ -151,7 +151,7 @@ class LeechBuff extends PassivePower {
                     anim.stack[anim.stack.length - 1].playDuration = secToFrames;
                 }
             }
-            this.owner._level.fx.customMask(this.color, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            this.owner._level.fx.flashMask(this.color);
             var owner6: Entity = this.owner;
             var owner3: Entity = this.owner;
             FlashLight.create(this.owner._level, (owner6.cx + owner6.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.color, 192.0, cast 2, cast 2, null);

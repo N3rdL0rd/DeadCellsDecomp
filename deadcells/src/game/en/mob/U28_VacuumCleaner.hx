@@ -93,9 +93,6 @@ class U28_VacuumCleaner extends en.Mob {
         var levelMap2: LevelMap;
         var arg0Cx: Int;
         var belowCy: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
         var levelMap4: LevelMap;
         var enumIndex: Int;
         var cy: Int;
@@ -137,9 +134,6 @@ class U28_VacuumCleaner extends en.Mob {
         var levelMap2: LevelMap;
         var arg0Cx: Int;
         var belowCy: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
         var levelMap4: LevelMap;
         var enumIndex: Int;
         var cy: Int;
@@ -361,7 +355,6 @@ class U28_VacuumCleaner extends en.Mob {
             return;
         };
         atk4.dynOnTouchEntity = (inf) -> {
-            var value7: Float;
             tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf4.power, Float) * (this.upgradeMultiplier * 0.7), null, inf);
             if (this.aTarget != null) {
                 var aTarget3: Entity = this.aTarget;
@@ -395,21 +388,12 @@ class U28_VacuumCleaner extends en.Mob {
         this.groundSpikeRange = inf3.radius * this.upgradeMultiplier;
         atk3.dynNeedFacing = () -> false;
         atk3.canUseOn = function(e: Entity): Bool {
-            var enumIndex: LevelMap;
-            var arg0Cx: Int;
-            var n2: Int;
-            var arg0Yr: Float;
-            var groundYr: Float;
-            var dir2: LevelMap;
-            var n3: Int;
-            var n4: Int;
             var downcast: Bool;
             if (!this.cd.has("evolving") && this.state == en.mob.VacuumState.OofSize && this.countForTeleport > 0) {
                 downcast = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 downcast = false;
             }
-            var flag: Bool;
             if (downcast && this.get_pf() != null && e.distToGroundCase() < 3.0 && e.get_pf() != null) {
                 var arg0Cx2: Float = this.cx;
                 var arg0Cy: Float = this.cy;
@@ -466,7 +450,6 @@ class U28_VacuumCleaner extends en.Mob {
             return;
         };
         atk3.dynOnCharging = (r) -> {
-            var value6: Float;
             var levelMap: LevelMap;
             var cy2: Int;
             var levelMap2: LevelMap;
@@ -501,17 +484,7 @@ class U28_VacuumCleaner extends en.Mob {
             return;
         };
         atk3.dynOnChargeComplete = () -> {
-            var value4: Bool;
             var a: tool.atk.AttackData;
-            var levelMap: LevelMap;
-            var levelMap3: LevelMap;
-            var o1Cx: Int;
-            var n9: Int;
-            var o1Yr: Float;
-            var levelMap4: LevelMap;
-            var levelMap5: LevelMap;
-            var n10: Int;
-            var n11: Int;
             var pf: Platform;
             this.updateNextIsTeleport();
             this._level.viewport.bumpAng(Math.PI / 2.0, 0.6);
@@ -902,15 +875,7 @@ class U28_VacuumCleaner extends en.Mob {
         this.initGfx();
         this._level.fx.eliteWakeUp((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null);
         this._level.viewport.shakeS(0.3 * this.upgradeMultiplier, 0.3 * this.upgradeMultiplier, 1.0);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.4 * this.upgradeMultiplier;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(7379394, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(7379394, 0.2, 0.4 * this.upgradeMultiplier);
         this.setAffectResistPerState();
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_evolve, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var enumIndex: Int = Type.enumIndex(this.state);

@@ -1132,15 +1132,7 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().impact((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 30, 11723977, 1.0);
                 this.get_fx().crush(e.cx * 24 + 12, e.cy * 24 + 24, 11723977, null);
                 this.level.lAudio.playEvent(hxd.Res.sfx.inter.crypt_light, 1.0, null, null);
-                var value: Null<Float> = 0.4;
-                var value2: Null<Float> = 0.6;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this.get_fx().customMask(16762496, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                this.get_fx().flashMask(16762496, 0.4, 0.6);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 16762496, 288.0, cast 2, 0.5, null);
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy - 1.5) * 24.0, "Candle");
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy + 1.5) * 24.0, "Candle");
@@ -1166,15 +1158,7 @@ class LoreManager implements hxbit.Serializable {
                     glow.y = y;
                 }
                 h._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_drop_potion, null, null, null);
-                var value3: Null<Float> = 0.4;
-                var value4: Null<Float> = 0.6;
-                if (value4 == null) {
-                    value4 = 0.1;
-                }
-                if (value3 == null) {
-                    value3 = 0.35;
-                }
-                this.get_fx().customMask(15715583, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+                this.get_fx().flashMask(15715583, 0.4, 0.6);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
 
                 this.gc.tw.createMs(glows[1].alpha, 0.0, 1000);
@@ -1280,15 +1264,7 @@ class LoreManager implements hxbit.Serializable {
                     altar.startPulse(1.0, 1.0, 0.0, hxd.Res.sfx.cine.rtc_collector_potion_loop, 15.0, 1.8);
 
                     this.gc.tw.createMs(this.level.scroller.glitchAmount, 0>1.0, TType.TLoop, 1500.0);
-                    var value5: Null<Float> = 0.4;
-                    var value6: Null<Float> = 0.6;
-                    if (value6 == null) {
-                        value6 = 0.1;
-                    }
-                    if (value5 == null) {
-                        value5 = 0.35;
-                    }
-                    this.get_fx().customMask(16744616, cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
+                    this.get_fx().flashMask(16744616, 0.4, 0.6);
                     altar.setGlitch(true);
                     altar.cd.setS("fadePulse", 10.0, false);
                 }
@@ -1323,15 +1299,7 @@ class LoreManager implements hxbit.Serializable {
                 h.dir = 1;
             case "saveGame":
                 Main.ME.writeSave();
-                var value7: Null<Float> = 0.4;
-                var value8: Null<Float> = 0.6;
-                if (value8 == null) {
-                    value8 = 0.1;
-                }
-                if (value7 == null) {
-                    value7 = 0.35;
-                }
-                this.get_fx().customMask(16007990, cast(value7, Float), 0.04, cast(value8, Float), cast(value8, Float) * 1.5, null);
+                this.get_fx().flashMask(16007990, 0.4, 0.6);
             case "skulDropEvent":
                 h.delayer.addS(null, () -> {
         tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "SkulBone", e.cx, e.cy);

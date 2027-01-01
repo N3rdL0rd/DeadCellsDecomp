@@ -363,7 +363,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: tool.Area = new tool.Area(cast(e.props.distance, Float) * 24.0, 36.0);
             a.setRelativePos(this, -a.widPx * 0.5, 0.0);
             this.delayedHit(atk, a, function(atk: Entity) {
-                var n2: Int;
                 this.pushScarf(this.dir);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, e.power, null, atk);
                 atk.bump((atk==null ? this.dir : ((this.cx+this.xr)*24.0 > (atk.cx+atk.xr)*24.0  ? -1:1))*cast(e.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
@@ -376,7 +375,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.queueAttack(downcast, false, null);
         };
         atk.dynOnTouchEntity = (e2) -> {
-            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, e.power, null, e2);
             e2.bump((e2==null ? this.dir : ((this.cx+this.xr)*24.0 > (e2.cx+e2.xr)*24.0  ? -1:1))*cast(e.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -406,7 +404,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk1.dynOnTouchEntity = (e) -> {
-            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -470,7 +467,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk4.dynOnAttackAnim = () -> {
             var dir: Float;
-            var marker: Int;
             var aTarget2: Entity = this.aTarget;
             var dir2 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
             if (this.get_pf() == null) {
@@ -537,7 +533,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk5.dynOnTouchEntity = (e) -> {
-            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf5.power, null, e);
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf5.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -562,7 +557,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: tool.Area = new tool.Area(cast(inf6.props.distance, Float) * 24.0, 36.0);
             a.setRelativePos(this, -a.widPx * 0.5, 0.0);
             this.delayedHit(atk6, a, function(e: Entity) {
-                var n2: Int;
                 this.pushScarf(this.dir);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf6.power, null, e);
                 e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
@@ -575,7 +569,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.queueAttack(downcast3, false, null);
         };
         atk6.dynOnTouchEntity = (e) -> {
-            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf6.power, null, e);
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -602,7 +595,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk7.dynOnTouchEntity = (e) -> {
-            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf7.power, null, e);
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf7.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -627,7 +619,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk8.dynOnCharging = function(r: Float) {
-            var cdInst2: tool.Cooldown.ToolCdInst;
             var value3: Bool;
             if (r <= 0.6) {
                 var arg0Cd: tool.Cooldown = this.cd;
@@ -652,15 +643,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (r <= 0.55 && !this.cd.has("stompFlash")) {
-                var value5: Null<Float> = 0.1;
-                var value6: Null<Float> = 0.2;
-                if (value6 == null) {
-                    value6 = 0.1;
-                }
-                if (value5 == null) {
-                    value5 = 0.35;
-                }
-                this._level.fx.customMask((r >= 0.4 ? 16762368 : 14688031), cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
+                this._level.fx.flashMask((r >= 0.4 ? 16762368 : 14688031), 0.1, 0.2);
                 this.cd.setS("stompFlash", (0.15 + Math.random() * 0.1), false);
             }
         };
@@ -710,7 +693,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk9.dynOnChargeComplete = function() {
-            var cdInst2: tool.Cooldown.ToolCdInst;
             this.shieldChargeCpt = (this.combatPhase >= 2 ? 2 : 1);
             this.cd.setF("charging", 3.0 * this.cd.baseFps, false);
             this.cd.setS("chargingRootResist", 0.9, false);
@@ -970,7 +952,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         s.dynOnCharging = function(r: Float) {
             var n2: LevelMap;
-            var cdInst2: tool.Cooldown.ToolCdInst;
             var arg0Cd: tool.Cooldown = this.cd;
             var value4: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
@@ -989,29 +970,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.dy = 0.3 * (this.playZone.walkY - 8.5 - this.cy) / 24.0;
             if (!this.cd.hasSetS("flashbang", (0.06 + Math.random() * 0.09), false)) {
                 var fx3: Fx = this._level.fx;
-                var rand: Null<Float> = 0.05 + Math.random() * 0.05;
-                var value5: Null<Float> = 0.1;
-                if (value5 == null) {
-                    value5 = 0.1;
-                }
-                if (rand == null) {
-                    rand = 0.35;
-                }
-                fx3.customMask(6858958, cast(rand, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
+                fx3.flashMask(6858958, 0.05 + Math.random() * 0.05, 0.1);
             }
             this._level.viewport.shakeS(0.3, 0.3, 0.4);
         };
         s.dynOnExecute = (e) -> {
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxRelease).toSound(), null);
-            var frames: Null<Float> = 0.35;
-            var value19: Null<Float> = 0.4;
-            if (value19 == null) {
-                value19 = 0.1;
-            }
-            if (frames == null) {
-                frames = 0.35;
-            }
-            this._level.fx.customMask(6858958, cast(frames, Float), 0.04, cast(value19, Float), cast(value19, Float) * 1.5, null);
+            this._level.fx.flashMask(6858958, 0.35, 0.4);
             en.loot.Ammo.dropFromEntity(this, null, null);
             this.setTopFloorState(true);
             this.createAllies();
@@ -1597,15 +1562,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx2.bloodHitFree(headX, headY, -this.dirTo(gameHero));
     }, 0, null);
         gc.cm.__add(function() {
-        var value: Null<Float> = 0.35;
-        var value4: Null<Float> = 0.6;
-        if (value4 == null) {
-            value4 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(11865614, cast(value, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+        this._level.fx.flashMask(11865614, 0.35, 0.6);
     }, 0, null);
         gc.cm.__add(function(): Void {
             gc.cm.__addParallel(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_stunmace_release3, 0.35, null, null); }, 1500, null);
@@ -1640,15 +1597,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null); }, 0, null);
         gc.cm.__add(function(): Void { Boot.ME.slowMo(1.3, 0.6, true, null); }, 0, null);
         gc.cm.__add(function() {
-        var value: Null<Float> = 0.4;
-        var value4: Null<Float> = 0.6;
-        if (value4 == null) {
-            value4 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(15053824, cast(value, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+        this._level.fx.flashMask(15053824, 0.4, 0.6);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathExplosion((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0); }, 0, null);
         gc.cm.__add(function(): Void { this._level.viewport.shakeS(1.0, 1.0, 2.0); }, 0, null);
@@ -2791,15 +2740,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().playCustomSequence("stomp", 18, 22, null).setSpeed(0.5);
         super.lockAiS(super.getOldSkillInfos("castElites").lockAiAfter);
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.7;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16372998, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16372998, 0.2, 0.7);
         Audio.ME.playUIEvent(hxd.Res.load(super.getOldSkillInfos("castElites").sfxHit).toSound(), null);
         if (this.combatPhase == 1) {
             var inf: Data.Mob_skill = super.getOldSkillInfos("ccHeavy1");

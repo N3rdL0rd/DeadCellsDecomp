@@ -1972,15 +1972,7 @@ class Hero extends Entity {
                                 gameLog.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
                                 this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
-                                var value: Null<Float> = 0.3;
-                                var value2: Null<Float> = cast 1;
-                                if (value2 == null) {
-                                    value2 = 0.1;
-                                }
-                                if (value == null) {
-                                    value = 0.35;
-                                }
-                                this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                                this._level.fx.flashMask(16777215, 0.3, 1);
                                 this.inventory.removeAll("STSMerchantKey");
                                 this.inventory.removeAll("STSEliteKey");
                                 this.inventory.removeAll("STSAltarKey");
@@ -2845,15 +2837,7 @@ class Hero extends Entity {
                                 this._level.game.log.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
                                 this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
-                                var value: Null<Float> = 0.3;
-                                var value2: Null<Float> = cast 1;
-                                if (value2 == null) {
-                                    value2 = 0.1;
-                                }
-                                if (value == null) {
-                                    value = 0.35;
-                                }
-                                this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                                this._level.fx.flashMask(16777215, 0.3, 1);
                                 this.inventory.removeAll("STSMerchantKey");
                                 this.inventory.removeAll("STSEliteKey");
                                 this.inventory.removeAll("STSAltarKey");
@@ -4777,15 +4761,7 @@ class Hero extends Entity {
                 this.setPerkCooldownS(null, "P_Disengage", 99999.0);
                 this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id.toString()), null);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
-                var value3: Null<Float> = 0.2;
-                var value4: Null<Float> = cast 1;
-                if (value4 == null) {
-                    value4 = 0.1;
-                }
-                if (value3 == null) {
-                    value3 = 0.35;
-                }
-                this._level.fx.customMask(3972804, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+                this._level.fx.flashMask(3972804, 0.2, 1);
                 Boot.ME.slowMo(1.0, 0.4, true, null);
                 this.hudUpdatePerkStock();
                 super.removeAllAffects(90);
@@ -4979,15 +4955,7 @@ class Hero extends Entity {
             }
         }
         if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.BleedExplosion && a.dmgType != DamageType.Poison && a.dmgType != DamageType.DarkMatter && a.dmgType != DamageType.ElectricityOverflow) {
-            var value3: Null<Float> = 0.15 + dmgRatio * 0.7;
-            var value4: Null<Float> = 0.1 + dmgRatio * 0.35;
-            if (value4 == null) {
-                value4 = 0.1;
-            }
-            if (value3 == null) {
-                value3 = 0.35;
-            }
-            this._level.fx.customMask(16711680, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+            this._level.fx.flashMask(16711680, 0.15 + dmgRatio * 0.7, 0.1 + dmgRatio * 0.35);
         }
         if (dmgRatio >= 0.3) {
             Boot.ME.slowMo(0.3, 0.35, true, null);
@@ -5704,16 +5672,7 @@ class Hero extends Entity {
                 gameLog.textWithTitle(str2, Lang.t._("Mort évitée !"), null, Assets.gameElements.getTile("affectCurse"));
                 this._level.fx.yolo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
-                var value4: Null<Float> = 0.3;
-                var value5: Null<Float> = (2 : Int);
-                if (value5 == null) {
-                    value5 = 0.1;
-                }
-                if (value4 == null) {
-                    value4 = 0.35;
-                }
-                var fx4: Fx = this._level.fx;
-                fx4.customMask(8925391, cast(value4, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
+                this._level.fx.flashMask(8925391, 0.3, 2);
                 Boot.ME.slowMo(1.0, 0.4, true, null);
                 var total: Int = this.cells;
                 var cells: Int = this.cells;
@@ -5944,15 +5903,7 @@ class Hero extends Entity {
                     ig.generateStats(offhand, user2, true, true, (null:Array<String>));
                     ig.finalizeLegendary(offhand);
                 }
-                var value: Null<Float> = 0.3;
-                var value2: Null<Float> = cast 2;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                this._level.fx.flashMask(15843890, 0.3, 2);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 15843890);
                 Audio.ME.playJingle(hxd.Res.sfx.inter.epic_mutation);
                 var gameLog: LogManager = this._level.game.log;
@@ -8268,7 +8219,7 @@ class Hero extends Entity {
         }
         if (i.hasAffix("PushOnStop")) {
             var inf = Data.affix.byId.get("PushOnStop");
-            this._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            this._level.fx.flashMask(5417449);
             this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null, null);
             this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0);
             if (this._team == null) {

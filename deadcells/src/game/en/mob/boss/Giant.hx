@@ -282,15 +282,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hand.resetAction();
             hand.idleTime = 99999.0;
         }
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.2;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16777215, 0.5, 0.2);
         var onLevelUpLockTimeMultiplier: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.onLevelUpLockTimeMultiplier : 1.0);
         var lockTime: Float = 2.0 * onLevelUpLockTimeMultiplier;
         super.lockAiS(lockTime);

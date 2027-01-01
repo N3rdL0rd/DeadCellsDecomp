@@ -90,15 +90,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
             } else {
                 var fx2: Fx = this._level.fx;
                 var color: Int = cast(Text.COLORS.get("GO"), Int);
-                var value: Null<Float> = 0.025;
-                var value2: Null<Float> = 0.05;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                fx2.customMask(color, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                fx2.flashMask(color, 0.025, 0.05);
                 this._level.lAudio.playEvent(this.repaymentSound, null, null, null);
             }
             return;
@@ -106,15 +98,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if ((this.totalRepaidAmount : UInt) > (0 : UInt)) {
             this._level.lAudio.playEvent(this.fullyRepayedSound, null, null, null);
             super.popText(Lang.t._("U28_MONEY_CHECKDOOR_FINALPAY"), cast(Text.COLORS.get("GO"), Int));
-            var value3: Null<Float> = 0.2;
-            var value4: Null<Float> = 0.3;
-            if (value4 == null) {
-                value4 = 0.1;
-            }
-            if (value3 == null) {
-                value3 = 0.35;
-            }
-            this._level.fx.customMask(15979416, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+            this._level.fx.flashMask(15979416, 0.2, 0.3);
         }
         this.locked = false;
         super.open(((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);

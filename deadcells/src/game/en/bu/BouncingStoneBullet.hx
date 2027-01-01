@@ -173,15 +173,7 @@ class BouncingStoneBullet extends en.Bullet {
                 if (e.spr != null) {
                     tool.OnionSkin.fromEntity(e, null, 13369344, 0.4, false);
                 }
-                var value: Null<Float> = 0.05;
-                var value2: Null<Float> = 0.05;
-                if (value2 == null) {
-                    value2 = 0.1;
-                }
-                if (value == null) {
-                    value = 0.35;
-                }
-                this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                this._level.fx.flashMask(16777215, 0.05, 0.05);
                 super.playHitSound();
                 if (!e.dontStopBullets && super.hasAmmoToRetrieve() && super.stickAmmoOnVictims()) {
                     var a: en.loot.Ammo = super.createAmmoDrop();

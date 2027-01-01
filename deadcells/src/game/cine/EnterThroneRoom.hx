@@ -77,15 +77,7 @@ class EnterThroneRoom extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, 0.6, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.25;
-        var value: Null<Float> = 1.5;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16762368, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.2, 0.5, 3.0);
@@ -114,27 +106,11 @@ class EnterThroneRoom extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_shieldTheKing, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.4;
-        var value: Null<Float> = 0.5;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16762368, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.4, 0.5);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var me: Null<Float> = 0.25;
-        var value: Null<Float> = 1.5;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16762368, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
         }, 400, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -182,18 +158,9 @@ class EnterThroneRoom extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 50, null);
         this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.15;
-        var value: Null<Float> = 0.3;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(7308232, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(7308232, 0.15, 0.3);
         }, 0, null);
         this.cm.__add(function() {
-        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
     }, 0, null);
@@ -209,15 +176,7 @@ class EnterThroneRoom extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.28;
-        var value2: Null<Float> = cast 1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(5561314, cast(me, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
         }, 0, null);
         this.cm.__add(function() {
         var arg0Boss: en.mob.boss.KingsHand = this.boss;
@@ -286,15 +245,7 @@ class EnterThroneRoom extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.15;
-        var value: Null<Float> = 1.5;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16762368, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);

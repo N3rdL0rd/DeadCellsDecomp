@@ -15,15 +15,7 @@ class DarkCamp extends LoreManager {
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         super.onCustomEvent(id, e);
         if (id == "fx") {
-            var value: Null<Float> = 0.35;
-            var value2: Null<Float> = 1.5;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.get_fx().customMask(7099060, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.get_fx().flashMask(7099060, 0.35, 1.5);
             this.get_viewport().shakeS(0.4, 0.6, 5.0);
             var levelLAudio: LevelAudio = this.level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.gpfeedback.lore_room_quake;

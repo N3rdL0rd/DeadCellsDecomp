@@ -941,15 +941,7 @@ class Owl extends en.Pet {
         var itemData10: Data.Item;
         super.onBuff(buffItem);
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16754176);
-        var value: Null<Float> = 0.15;
-        var value2: Null<Float> = 0.1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16754176, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16754176, 0.15, 0.1);
         var shoot: OldSkill = this.shoot;
         if (this._buffedInfCache != null) {
             buffedInfCache = this._buffedInfCache;

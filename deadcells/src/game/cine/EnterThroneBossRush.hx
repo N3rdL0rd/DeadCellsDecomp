@@ -132,15 +132,7 @@ class EnterThroneBossRush extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.15;
-        var value: Null<Float> = 1.5;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16762368, cast(me, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);

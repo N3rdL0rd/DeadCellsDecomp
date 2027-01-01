@@ -55,7 +55,7 @@ class Shockwave extends Power {
     public override function onEnd(): Void {
         super.onEnd();
         Boot.ME.slowMo(0.25, 0.8, null, null);
-        this.owner._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+        this.owner._level.fx.flashMask(5417449);
         var fx3: Fx = this.owner._level.fx;
         var owner7: Entity = this.owner;
         var ownerX: Float = (owner7.cx + owner7.xr) * 24.0;

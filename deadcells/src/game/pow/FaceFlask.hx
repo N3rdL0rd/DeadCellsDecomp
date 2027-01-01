@@ -109,15 +109,7 @@ class FaceFlask extends Power {
             var owner4: en.Hero = (cast this.owner : en.Hero);
             var owner3: en.Hero = (cast this.owner : en.Hero);
             this.owner._level.fx.dust((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 48.0, 60, 16711680);
-            var value: Null<Float> = 0.2;
-            var value2: Null<Float> = cast 1;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this.owner._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this.owner._level.fx.flashMask(16777215, 0.2, 1);
             this.owner._level.fx.globalShield((cast this.owner : en.Hero), 16711680, 5.0, false, null);
         } else {
             this.owner._level.viewport.shakeS(0.2, 0.7, 0.4);

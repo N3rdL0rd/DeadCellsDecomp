@@ -602,15 +602,7 @@ class Door extends en.Interactive {
             play.stack[play.stack.length - 1].speed = 0.75;
         }
         by.bump(this.dir * 0.4, 0.0, null);
-        var value: Null<Float> = 0.04;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16777215, 0.04, 0.5);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(this.dir, null);
@@ -624,15 +616,7 @@ class Door extends en.Interactive {
         this.dir = dir;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
-        var value: Null<Float> = 0.04;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16777215, 0.04, 0.5);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(dir, null);
@@ -642,15 +626,7 @@ class Door extends en.Interactive {
     }
 
     public function closeFast(cb: (Void -> Void)): Void {
-        var value: Null<Float> = 0.04;
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16777215, 0.04, 0.5);
         this.set_closed(true);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;

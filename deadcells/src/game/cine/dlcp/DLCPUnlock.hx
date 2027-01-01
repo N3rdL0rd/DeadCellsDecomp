@@ -58,15 +58,7 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value2: Null<Float> = 0.15;
-        var value4: Null<Float> = 0.5;
-        if (value4 == null) {
-            value4 = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value2, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16777215, 0.15, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.purpleSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 14706278, -1);

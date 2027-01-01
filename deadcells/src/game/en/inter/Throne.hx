@@ -100,15 +100,7 @@ class Throne extends en.Interactive {
         Boot.ME.slowMo(1.0, 0.4, true, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null);
         this._level.fx.throneShieldExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        var value: Null<Float> = 0.4;
-        var value2: Null<Float> = 1.5;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16427525, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(16427525, 0.4, 1.5);
         this._level.viewport.shakeS(0.5, 0.5, 4.0);
         super.setGlitch(false);
         super.removeAllAffects(28);
@@ -195,10 +187,6 @@ class Throne extends en.Interactive {
     public override function onActivateHomunculus(hom: en.Homunculus): Void {
         super.onActivateHomunculus(hom);
         new RevealedCinem(() -> {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
         hom.comeBack();
         this.isEndingState = true;
         var spr: HSprite = this.spr;
@@ -235,9 +223,6 @@ class Throne extends en.Interactive {
     public override function postUpdate(): Void {
         var x2: Float;
         var y: Float;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var infosProps: Data.Level_props;
         this.hitDistort = 0.0;
         super.postUpdate();
         if (!this.isEndingState) {

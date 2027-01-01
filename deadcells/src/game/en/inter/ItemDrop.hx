@@ -1346,8 +1346,6 @@ class ItemDrop extends en.Interactive {
         var item: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind: tool.InventItemKind;
-        var value: Null<Float>;
-        var value2: Null<Float>;
         super.onDropAsLoot();
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
@@ -1604,15 +1602,7 @@ class ItemDrop extends en.Interactive {
                             rtPaired9815Obj.playEventAt(hxd.Res.sfx.inter.drop_food, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         } else {
                             if (this.item.hasAffix("Legendary")) {
-                                value = 0.3;
-                                value2 = 0.7;
-                                if (value2 == null) {
-                                    value2 = 0.1;
-                                }
-                                if (value == null) {
-                                    value = 0.35;
-                                }
-                                this._level.fx.customMask(16754176, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                                this._level.fx.flashMask(16754176, 0.3, 0.7);
                                 var rtPaired10634Obj = this._level.lAudio;
                                 rtPaired10634Obj.playEventAt(hxd.Res.sfx.inter.drop_legend, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                             }

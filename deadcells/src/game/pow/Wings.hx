@@ -30,7 +30,7 @@ class Wings extends Power {
         super.setDurationS(d);
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         Boot.ME.slowMo(0.4, 0.3, null, null);
-        this.owner._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+        this.owner._level.fx.flashMask(5417449);
         FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 826611, 48.0, 0.8, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_release, null, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_loop, 0.75, null, null).holdWhile(() -> !this.destroyed, true, (null : Null<(hxd.snd.Channel) -> Void>));

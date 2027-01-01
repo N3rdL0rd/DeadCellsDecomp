@@ -89,7 +89,7 @@ class HeroDeathRespawn extends GameCinematic {
             this.tw.createMs(this.maskBack.alpha, 0>0.6, 500.0);
             Boot.ME.slowMo(0.8, 0.25, true, false);
             pr.Game.ME.curLevel.fx.dispShockWave(this.corpse.getFootX(), this.corpse.getCenterY(), 10.0, null, null);
-            pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            pr.Game.ME.curLevel.fx.flashMask(12976128);
             pr.Game.ME.curLevel.fx.bleeding(this.corpse.getFootX(), this.corpse.getCenterY(), this.corpse.dir);
             Audio.ME.playUIEvent(hxd.Res.load(this.hero.get_infos().sounds.death).toSound(), null);
             this.corpse.startLethalFall();

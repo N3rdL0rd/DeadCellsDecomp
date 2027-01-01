@@ -148,15 +148,7 @@ class EliteShrine extends en.Interactive {
         super.onCooldownEnd(k, idx);
         if (k == "spawn") {
             this._level.viewport.shakeS(0.3, 0.7, 0.6);
-            var value: Null<Float> = 0.35;
-            var value2: Null<Float> = 0.3;
-            if (value2 == null) {
-                value2 = 0.1;
-            }
-            if (value == null) {
-                value = 0.35;
-            }
-            this._level.fx.customMask(5071283, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+            this._level.fx.flashMask(5071283, 0.35, 0.3);
             var e: en.Mob = this._level.attachMob(this.lMob);
             if (e != null) {
                 var user: User = this.getUser();

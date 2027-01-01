@@ -188,15 +188,7 @@ class Portal extends en.Interactive {
 
     public function close(): Void {
         this._level.fx.portalClosed((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14849133);
-        var value: Null<Float> = 0.25;
-        var value2: Null<Float> = cast 1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(14849133, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(14849133, 0.25, 1);
         this._level.viewport.shakeS(0.7, 0.7, 1.5);
         var la: Audio = Audio.ME;
         la.playUIEvent(hxd.Res.sfx.inter.portal_depop, null);

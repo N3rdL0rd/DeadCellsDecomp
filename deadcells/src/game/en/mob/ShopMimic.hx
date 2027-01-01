@@ -621,7 +621,6 @@ class ShopMimic extends en.Mob {
         };
         this.midRange.dynOnExecute = function(r: Float) {
             var o: tool.Team.TeamIterator;
-            var objectMap4: Float;
             if (this.itemToEat != null) {
                 this.eatItem(this.midRangeInf.lockAiAfter / 2.0);
             }
@@ -1496,10 +1495,6 @@ class ShopMimic extends en.Mob {
                 this.dir = shootDir;
                 var shootProjectile: ((Int) -> Void) = (i) -> {
                     var currentGroup4: LibGroup;
-                    var pivot: SpritePivot;
-                    var libGroup: LibGroup;
-                    var libGroup2: LibGroup;
-                    var frameData: FrameData;
                     this.dir = shootDir;
                     var trueAng: Float = ang - cast(this.bAtkRangedInf.props.ang, Float) * 0.017453292519943295 * i * this.dir;
                     var b: en.Bullet = en.Bullet.shoot(this, a, trueAng, this.bAtkRangedInf.props.speed, "smallArrow");
@@ -1529,10 +1524,7 @@ class ShopMimic extends en.Mob {
                 var shootWave: (Void -> Void) = () -> {
                     var delayer: Delayer;
                     var fn: (Void -> Void);
-                    var value17: Float;
-                    var shopMimic: en.mob.ShopMimic;
                     var bAtkRangedInf: Data.Mob_skill;
-                    var bAtkRangedInfProps: Data.Mob_skill_props;
                     var triggerDelay: Null<Float>;
                     if (this.aTarget != null) {
                         this.lookAt(this.aTarget);
@@ -1594,8 +1586,6 @@ class ShopMimic extends en.Mob {
                 this.setAffectS(100, framesToSec, this.__uid, null);
             };
             this.bAtkShield.dynOnCharging = function(_arg: Float) {
-                var cdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 if (!this.cd.hasSetS("parryFx", 0.03, false)) {
                     this._level.fx.frontShield(this, cast(this.bAtkShieldInf.props.width, Float) * 24.0, 11184895);
                 }
@@ -2391,15 +2381,7 @@ class ShopMimic extends en.Mob {
 
     public override function onDie(): Void {
         super.onDie();
-        var value: Null<Float> = 0.8;
-        var value2: Null<Float> = 0.6;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(151588, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        this._level.fx.flashMask(151588, 0.8, 0.6);
         Boot.ME.slowMo(0.8, 0.3, true, true);
         var jingle: hxd.snd.Channel = Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.jingle_elite_win);
         Audio.ME.stopOverrideMusic(jingle.duration);
@@ -2415,7 +2397,6 @@ class ShopMimic extends en.Mob {
         var compare: ((Dynamic, Dynamic) -> Int);
         var minDifficulty2: Int;
         var drop2: en.loot.Blueprint;
-        var value: Float;
         var rseed: Rand = new Rand(this._level.map.seed);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

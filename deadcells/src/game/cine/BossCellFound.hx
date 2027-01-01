@@ -106,15 +106,7 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 100, null);
         this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.35;
-        var value2: Null<Float> = 0.8;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16024595, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.flashMask(16024595, 0.35, 0.8);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 15876629);
