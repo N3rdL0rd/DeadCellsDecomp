@@ -4,6 +4,11 @@ package tool.skill;
 import libs.Process;
 import level.LevelAudio.Event;
 
+typedef SkillTimers = {
+    var chargeF: Float;
+    var coolDownF: Float;
+}
+
 class OldSkill extends Process {
     public var id: String;
     public var owner: Entity;
@@ -99,11 +104,11 @@ class OldSkill extends Process {
         this.lockControlsAfterUseS = cast(lockAfter, Float);
     }
 
-    public function getTimersState(): { var chargeF: Float; var coolDownF: Float; } {
+    public function getTimersState(): SkillTimers {
         return { chargeF: this.chargeF, coolDownF: this.coolDownF };
     }
 
-    public function setTimersState(s: { var chargeF: Float; var coolDownF: Float; }): Void {
+    public function setTimersState(s: SkillTimers): Void {
         if (s != null) {
             this.chargeF = s.chargeF;
             this.coolDownF = s.coolDownF;

@@ -8,9 +8,10 @@ import level.Room;
 import level.RoomNode;
 import level.gen.MapBuilder;
 import libs.Rand;
+import level.LevelGen.GeneratedMap;
 
 class LighthouseMapBuilder extends MapBuilder {
-    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: GeneratedMap, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 

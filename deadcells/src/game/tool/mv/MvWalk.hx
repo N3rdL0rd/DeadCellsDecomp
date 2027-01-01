@@ -4,13 +4,22 @@ package tool.mv;
 import level.LevelMap;
 import level.Platform;
 
+typedef WalkJump = {
+    var fx: Float;
+    var hei: Float;
+    var ratio: Float;
+    var spd: Float;
+    var tx: Float;
+    var y: Float;
+}
+
 class MvWalk extends tool.AutoMove {
     public static var tmpPath: tool.Path;
 
     @:s public var path: tool.Path;
     @:s public var pathFinderWeights: Map<LinkType, Float>;
     @:s public var canFall(default, set): Bool;
-    @:s public var curJump: { var fx: Float; var hei: Float; var ratio: Float; var spd: Float; var tx: Float; var y: Float; };
+    @:s public var curJump: WalkJump;
 
     public dynamic function onEndJump(): Void {
     }

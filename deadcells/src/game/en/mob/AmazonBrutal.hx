@@ -12,6 +12,18 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
+import tool.GeomTypes.GridPoint;
+
+typedef WallSegment = {
+    var cx: Int;
+    var cy: Int;
+    var h: Int;
+}
+
+typedef BrutalBossRushModifiers = {
+    var dashChargeMultiplier: Float;
+    var dashSpeedMultiplier: Float;
+}
 
 class AmazonBrutal extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [38651, 31269, 32068, 38538];
@@ -20,17 +32,17 @@ class AmazonBrutal extends en.mob.AmazonBase {
     @:s public var forcedTp: Bool = false;
     @:s public var earlyDashPhase: Bool = false;
     public var skillsPattern: Array<String> = ["dashAtk", "dashAtk", "melee"];
-    public var targetWall: { var cx: Int; var cy: Int; var h: Int; };
-    @:s public var targetWallPos: { var x: Int; var y: Int; };
-    public var cineTargetWallPos: { var x: Int; var y: Int; };
-    public var lastWall: { var cx: Int; var cy: Int; var h: Int; } = null;
+    public var targetWall: WallSegment;
+    @:s public var targetWallPos: GridPoint;
+    public var cineTargetWallPos: GridPoint;
+    public var lastWall: WallSegment = null;
     @:s public var walking: Bool = false;
     @:s public var wallSide: String = "";
     @:s public var spotInBossRoom: tool.CPoint;
     public var infTeleport: Data.Mob_skill;
     public var hitCountOnDash: Int = 0;
     public var stoppedDashFromFrost: Bool = false;
-    @:s public var brutalBossRushModifiers: { var dashChargeMultiplier: Float; var dashSpeedMultiplier: Float; };
+    @:s public var brutalBossRushModifiers: BrutalBossRushModifiers;
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
@@ -588,7 +600,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.getWallPosition();
     }
 
-    public function getWallPosition(): { var x: Int; var y: Int; } {
+    public function getWallPosition(): GridPoint {
         var offsetX: Int = 0;
         var levelMap: LevelMap = this._level.map;
         var leftTargetWallCx: Int = this.targetWall.cx - 1;
@@ -737,7 +749,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
     }
 
-    public function startDashPhase(_targetWall: { var cx: Int; var cy: Int; var h: Int; }, forceTP: Bool = false): Void {
+    public function startDashPhase(_targetWall: WallSegment, forceTP: Bool = false): Void {
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var infTeleportCharge2: Float;
@@ -1201,7 +1213,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var pfCells: Array<Int> = ([] : Array<Int>);
         if (this.aTarget != null && this.aTarget.get_pf() != null) {
             var pf: Platform = this.aTarget.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
                 pfCells.push(x2);

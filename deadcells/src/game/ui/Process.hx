@@ -4,6 +4,11 @@ package ui;
 import libs.Process as Pkg_libs_Process;
 import ui.ControlLabel;
 
+typedef ConditionalControlLabel = {
+    var cLbl: ControlLabel;
+    var cond: (Void -> Bool);
+}
+
 class Process extends Pkg_libs_Process {
     public static var ALL: Array<Process> = [];
 
@@ -38,7 +43,7 @@ class Process extends Pkg_libs_Process {
         this.root.set_filter(this.blurFilter);
     }
 
-    public function createControlLabel(btns: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>): Void {
+    public function createControlLabel(btns: Array<FullControllerAction>): Void {
         if (this.fControlLabel != null) {
             this.fControlLabel.removeChildren();
         } else {
@@ -46,7 +51,7 @@ class Process extends Pkg_libs_Process {
         }
         this.fControlLabel.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var cLbl: ControlLabel;
-        var cLbls: Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }> = ([] : Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }>);
+        var cLbls: Array<ConditionalControlLabel> = ([] : Array<ConditionalControlLabel>);
         for (b in btns) {
             cLbl = new ControlLabel(b.acts, b.label, null, null, null, null);
             this.fControlLabel.addChild(cLbl);

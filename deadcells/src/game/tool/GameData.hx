@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool;
 
+import tool.SpeedrunData.TimedId;
+
 class GameData implements hxbit.Serializable {
     @:s public var gameSeed: Int;
     @:s public var mainLevel: String;
@@ -10,7 +12,7 @@ class GameData implements hxbit.Serializable {
     @:s public var tierDistribution: tool.TierDistribution;
     @:s public var stopGameTime: Bool;
     @:s public var gameTimeS: Float;
-    @:s public var gameTimePerLevel: Array<{ var id: String; var t: Float; }>;
+    @:s public var gameTimePerLevel: Array<TimedId>;
     @:s public var money: Int;
     @:s public var heroInfection: Float;
     @:s public var infectionTier: Int;
@@ -92,7 +94,7 @@ class GameData implements hxbit.Serializable {
         this.twitchTalismanAffix = Main.ME.options.twitchTalismanAffix;
         this.twitchBoss = Main.ME.options.twitchBoss;
         this.gameTimeS = 0.0;
-        this.gameTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
+        this.gameTimePerLevel = ([] : Array<TimedId>);
         this.gameFlags = new haxe.ds.StringMap<Int>();
         this.inventory = new tool.Inventory();
         this.inventory.add(tool.InventItem.fromItem((this._twitchMode && Std.int(cast Const.value0("TwitchTalismanOptions")) > 0 && this.twitchTalismanAffix ? "TwitchTalisman" : "PrisonerCloth"), null).addAffix("StartItem"));

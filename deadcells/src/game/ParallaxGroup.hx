@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 import libs.RandDeck;
 
+typedef ParallaxTileSpacing = {
+    var space: Int;
+    var ti: Int;
+}
+
 class ParallaxGroup extends h2d.TileGroup {
     public var scrollX: Float;
     public var scrollY: Float;
@@ -309,7 +314,7 @@ class ParallaxGroup extends h2d.TileGroup {
             ideck.push(i);
         }
         ideck.shuffle();
-        var parallaxesToAdd: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
+        var parallaxesToAdd: Array<ParallaxTileSpacing> = ([] : Array<ParallaxTileSpacing>);
         var randomAdditionalTileIndex: Int = -1;
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
@@ -341,7 +346,7 @@ class ParallaxGroup extends h2d.TileGroup {
             randomAdditionalTileIndex = rnd(parallaxesToAdd.length);
         }
         var addedParallaxesCount: Int = 0;
-        var parallaxToAdd: { var space: Int; var ti: Int; };
+        var parallaxToAdd: ParallaxTileSpacing;
         for (parallaxToAdd2 in parallaxesToAdd) {
             parallaxToAdd = parallaxToAdd2;
             addedParallaxesCount++;
@@ -382,7 +387,7 @@ class ParallaxGroup extends h2d.TileGroup {
             ideck.push(i);
         }
         ideck.shuffle();
-        var addedParallaxes: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
+        var addedParallaxes: Array<ParallaxTileSpacing> = ([] : Array<ParallaxTileSpacing>);
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
         var addParallax: ((Int, Int) -> Int) = function(ti: Int, space: Int): Int {

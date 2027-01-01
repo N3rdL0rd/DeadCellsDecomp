@@ -10,6 +10,11 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 
+typedef BehemothBossRushModifiers = {
+    var bossRushClone: en.mob.boss.Behemoth;
+    var enabled: Bool;
+}
+
 class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [13045, 44161, 32068, 38538];
 
@@ -17,7 +22,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var isJumping: Bool = false;
     @:s public var shouldScream: Bool = true;
     public var blazeArea: tool.Area;
-    @:s public var bossRushModifiers: { var bossRushClone: en.mob.boss.Behemoth; var enabled: Bool; };
+    @:s public var bossRushModifiers: BehemothBossRushModifiers;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Behemoth", dmgTier, lifeTier);

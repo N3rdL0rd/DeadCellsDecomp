@@ -8,6 +8,8 @@ import level.LevelTypes.SpotFlags;
 import ui.HUD;
 import libs.heaps.slib.AnimManager;
 import ui.hud.Skill;
+import shader.GlowKey.GlowKeyParams;
+import tool.InventItem.CountdownDisplay;
 
 class CollectorSpin extends Power {
     public static var icons: Array<tool.CPoint> = [new tool.CPoint(24, 4), new tool.CPoint(25, 4), new tool.CPoint(26, 4), new tool.CPoint(24, 5), new tool.CPoint(25, 5), new tool.CPoint(26, 5), new tool.CPoint(27, 5)];
@@ -60,7 +62,7 @@ class CollectorSpin extends Power {
         var tierDamage: Int = pow.CollectorSpin.getTierDamage();
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
         (cast this.owner : en.Hero).resetCooldownForItem(i);
-        i.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
+        i.getCountdown = function(): CountdownDisplay {
             var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
             var timeLeft2: Int;
             if (timeLeft >= 0.0) {
@@ -71,7 +73,7 @@ class CollectorSpin extends Power {
             }
             return { i: timeLeft2, max: null };
         };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = (cast this.owner : en.Hero).getGlowColorsData();
+        var colorsData: Array<GlowKeyParams> = (cast this.owner : en.Hero).getGlowColorsData();
         var weaponGlowKey: Null<Int> = tool.Weapon.WEAPON_GLOW_KEY;
         var itemData: Data.Item;
         if (this.item == null) {

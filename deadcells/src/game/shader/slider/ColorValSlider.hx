@@ -2,6 +2,7 @@
 package shader.slider;
 
 import shader.slider.ColorSlider;
+import tool.GeomTypes.HslColor;
 
 class ColorValSlider extends ColorSlider {
     static var SRC = {
@@ -13,7 +14,7 @@ class ColorValSlider extends ColorSlider {
         }
     };
 
-    public function new(color: { var h: Float; var l: Float; var s: Float; }, width: Float = 1.0, step: Float = 1.0) {
+    public function new(color: HslColor, width: Float = 1.0, step: Float = 1.0) {
         super(width, step);
         if (color != null) {
             this.currentColor.x = color.h;
@@ -21,7 +22,7 @@ class ColorValSlider extends ColorSlider {
         }
     }
 
-    public function updateColor(color: { var h: Float; var l: Float; var s: Float; }): Void {
+    public function updateColor(color: HslColor): Void {
         this.currentColor.x = color.h;
         this.currentColor.y = color.s;
     }

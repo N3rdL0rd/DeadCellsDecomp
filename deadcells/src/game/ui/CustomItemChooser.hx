@@ -15,6 +15,13 @@ import ui.UIBox;
 import ui.hud.Skill;
 import ui.icon.Icon;
 
+typedef ChooserItem = {
+    var cx: Int;
+    var cy: Int;
+    var f: h2d.Flow;
+    var ii: tool.InventItem;
+}
+
 class CustomItemChooser extends Process {
     public var blackBG: HSprite;
     public var controller: tool.Controller.ControllerAccess;
@@ -24,7 +31,7 @@ class CustomItemChooser extends Process {
     public var inter: h2d.Interactive;
     public var boxScroller: UIBox;
     public var sliderScroller: HSprite;
-    public var items: Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>;
+    public var items: Array<ChooserItem>;
     public var fbItems: FlowBox;
     public var itemDesc: NewItemDesc;
     public var flowHelp: h2d.Flow;
@@ -71,7 +78,7 @@ class CustomItemChooser extends Process {
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         var ii: tool.InventItem;
-        this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
+        this.items = ([] : Array<ChooserItem>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
         this.wrapperItem = new h2d.Object(null);
@@ -203,28 +210,28 @@ class CustomItemChooser extends Process {
             var lSkill3: Data.Item;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
-            var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value5: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value6: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value3: ControllerAction;
+            var value4: ControllerAction;
+            var value5: ControllerAction;
+            var value6: ControllerAction;
             var label: String;
-            var fn: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value7: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value8: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn: hl.NativeArray<FullControllerAction>;
+            var value7: ControllerAction;
+            var value8: ControllerAction;
             var label2: String;
-            var fn2: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value9: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value10: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value11: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value12: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn2: hl.NativeArray<FullControllerAction>;
+            var value9: ControllerAction;
+            var value10: ControllerAction;
+            var value11: ControllerAction;
+            var value12: ControllerAction;
             var label3: String;
-            var fn3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value13: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value14: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn3: hl.NativeArray<FullControllerAction>;
+            var info: ControllerAction;
+            var value13: ControllerAction;
+            var value14: ControllerAction;
             var label4: String;
-            var fn4: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn4: hl.NativeArray<FullControllerAction>;
+            var info2: ControllerAction;
             var iiKind2: tool.InventItemKind;
             var upgradeLevel: Int;
             var iiKind3: tool.InventItemKind;
@@ -247,16 +254,16 @@ class CustomItemChooser extends Process {
             var upgradeLevel5: Int;
             var kind11: tool.InventItemKind;
             var upgradeLevel6: Int;
-            var value15: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value16: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value17: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value18: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value15: ControllerAction;
+            var value16: ControllerAction;
+            var value17: ControllerAction;
+            var value18: ControllerAction;
             var label5: String;
-            var fn5: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value19: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value20: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn5: hl.NativeArray<FullControllerAction>;
+            var value19: ControllerAction;
+            var value20: ControllerAction;
             var label6: String;
-            var fn6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var fn6: hl.NativeArray<FullControllerAction>;
             var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
@@ -1039,28 +1046,28 @@ class CustomItemChooser extends Process {
             var lSkill3: Data.Item;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
-            var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value5: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value6: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value3: ControllerAction;
+            var value4: ControllerAction;
+            var value5: ControllerAction;
+            var value6: ControllerAction;
             var label: String;
-            var fn: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value7: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value8: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn: hl.NativeArray<FullControllerAction>;
+            var value7: ControllerAction;
+            var value8: ControllerAction;
             var label2: String;
-            var fn2: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value9: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value10: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value11: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value12: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn2: hl.NativeArray<FullControllerAction>;
+            var value9: ControllerAction;
+            var value10: ControllerAction;
+            var value11: ControllerAction;
+            var value12: ControllerAction;
             var label3: String;
-            var fn3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value13: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value14: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn3: hl.NativeArray<FullControllerAction>;
+            var info: ControllerAction;
+            var value13: ControllerAction;
+            var value14: ControllerAction;
             var label4: String;
-            var fn4: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn4: hl.NativeArray<FullControllerAction>;
+            var info2: ControllerAction;
             var iiKind2: tool.InventItemKind;
             var upgradeLevel: Int;
             var iiKind3: tool.InventItemKind;
@@ -1083,16 +1090,16 @@ class CustomItemChooser extends Process {
             var upgradeLevel5: Int;
             var kind11: tool.InventItemKind;
             var upgradeLevel6: Int;
-            var value15: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value16: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value17: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value18: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value15: ControllerAction;
+            var value16: ControllerAction;
+            var value17: ControllerAction;
+            var value18: ControllerAction;
             var label5: String;
-            var fn5: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value19: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value20: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn5: hl.NativeArray<FullControllerAction>;
+            var value19: ControllerAction;
+            var value20: ControllerAction;
             var label6: String;
-            var fn6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var fn6: hl.NativeArray<FullControllerAction>;
             var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
@@ -1876,28 +1883,28 @@ class CustomItemChooser extends Process {
             var itemData12: Data.Item;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
-            var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value5: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value6: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value3: ControllerAction;
+            var value4: ControllerAction;
+            var value5: ControllerAction;
+            var value6: ControllerAction;
             var label: String;
-            var fn: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value25: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value26: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn: hl.NativeArray<FullControllerAction>;
+            var value25: ControllerAction;
+            var value26: ControllerAction;
             var label2: String;
-            var fn7: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value27: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value28: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value29: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value30: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn7: hl.NativeArray<FullControllerAction>;
+            var value27: ControllerAction;
+            var value28: ControllerAction;
+            var value29: ControllerAction;
+            var value30: ControllerAction;
             var label3: String;
-            var fn8: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value31: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value32: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn8: hl.NativeArray<FullControllerAction>;
+            var info3: ControllerAction;
+            var value31: ControllerAction;
+            var value32: ControllerAction;
             var label4: String;
-            var fn9: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn9: hl.NativeArray<FullControllerAction>;
+            var info4: ControllerAction;
             var iiKind2: tool.InventItemKind;
             var upgradeLevel: Int;
             var iiKind3: tool.InventItemKind;
@@ -1920,16 +1927,16 @@ class CustomItemChooser extends Process {
             var upgradeLevel5: Int;
             var kind11: tool.InventItemKind;
             var upgradeLevel6: Int;
-            var value33: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value34: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value35: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value36: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value33: ControllerAction;
+            var value34: ControllerAction;
+            var value35: ControllerAction;
+            var value36: ControllerAction;
             var label5: String;
-            var fn10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value37: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value38: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn10: hl.NativeArray<FullControllerAction>;
+            var value37: ControllerAction;
+            var value38: ControllerAction;
             var label6: String;
-            var fn11: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var fn11: hl.NativeArray<FullControllerAction>;
             var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
@@ -2721,28 +2728,28 @@ class CustomItemChooser extends Process {
             var itemData12: Data.Item;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
-            var value3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value5: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value6: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value3: ControllerAction;
+            var value4: ControllerAction;
+            var value5: ControllerAction;
+            var value6: ControllerAction;
             var label: String;
-            var fn: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value25: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value26: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn: hl.NativeArray<FullControllerAction>;
+            var value25: ControllerAction;
+            var value26: ControllerAction;
             var label2: String;
-            var fn7: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value27: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value28: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value29: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value30: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn7: hl.NativeArray<FullControllerAction>;
+            var value27: ControllerAction;
+            var value28: ControllerAction;
+            var value29: ControllerAction;
+            var value30: ControllerAction;
             var label3: String;
-            var fn8: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value31: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value32: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn8: hl.NativeArray<FullControllerAction>;
+            var info3: ControllerAction;
+            var value31: ControllerAction;
+            var value32: ControllerAction;
             var label4: String;
-            var fn9: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var info4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn9: hl.NativeArray<FullControllerAction>;
+            var info4: ControllerAction;
             var iiKind2: tool.InventItemKind;
             var upgradeLevel: Int;
             var iiKind3: tool.InventItemKind;
@@ -2765,16 +2772,16 @@ class CustomItemChooser extends Process {
             var upgradeLevel5: Int;
             var kind11: tool.InventItemKind;
             var upgradeLevel6: Int;
-            var value33: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value34: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value35: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value36: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var value33: ControllerAction;
+            var value34: ControllerAction;
+            var value35: ControllerAction;
+            var value36: ControllerAction;
             var label5: String;
-            var fn10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-            var value37: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-            var value38: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+            var fn10: hl.NativeArray<FullControllerAction>;
+            var value37: ControllerAction;
+            var value38: ControllerAction;
             var label6: String;
-            var fn11: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+            var fn11: hl.NativeArray<FullControllerAction>;
             var flag: Bool;
             if (this.curSkillSelected != null) {
                 var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
@@ -3503,8 +3510,8 @@ class CustomItemChooser extends Process {
         this.wid = 5;
         var f: h2d.Flow;
         var ii: tool.InventItem;
-        this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
-        var item: { var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; };
+        this.items = ([] : Array<ChooserItem>);
+        var item: ChooserItem;
         var ctlRead: Array<Data.Item> = Data.item.all;
         var all: Array<Data.Item> = ctlRead.copy();
         var fn: ((Data.Item, Data.Item) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a.id.toString()) && !this.cg.user.itemMeta.hasUnlockedItem(b.id.toString()) ? -1 : 1);
@@ -3559,33 +3566,33 @@ class CustomItemChooser extends Process {
         var itemData3: Data.Item;
         var itemData4: Data.Item;
         var itemData5: Data.Item;
-        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info4: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var info5: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info6: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray2: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var info7: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info8: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info9: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info10: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var info11: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info12: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info13: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray4: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var info14: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+        var info: ControllerAction;
+        var info2: ControllerAction;
+        var info3: ControllerAction;
+        var info4: ControllerAction;
+        var nativeArray: hl.NativeArray<FullControllerAction>;
+        var info5: ControllerAction;
+        var info6: ControllerAction;
+        var nativeArray2: hl.NativeArray<FullControllerAction>;
+        var info7: ControllerAction;
+        var info8: ControllerAction;
+        var info9: ControllerAction;
+        var info10: ControllerAction;
+        var nativeArray3: hl.NativeArray<FullControllerAction>;
+        var info11: ControllerAction;
+        var info12: ControllerAction;
+        var info13: ControllerAction;
+        var nativeArray4: hl.NativeArray<FullControllerAction>;
+        var info14: ControllerAction;
         var itemData6: Data.Item;
-        var info15: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info16: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info17: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info18: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray5: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var info19: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var info20: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var nativeArray6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+        var info15: ControllerAction;
+        var info16: ControllerAction;
+        var info17: ControllerAction;
+        var info18: ControllerAction;
+        var nativeArray5: hl.NativeArray<FullControllerAction>;
+        var info19: ControllerAction;
+        var info20: ControllerAction;
+        var nativeArray6: hl.NativeArray<FullControllerAction>;
         if (this.curSkillSelected == null) {
             var userItemMeta: tool.ItemMetaManager = this.cg.user.itemMeta;
             var iiKind: tool.InventItemKind = this.getItemAt(this.curX, this.curY).ii.kind;
@@ -3909,7 +3916,7 @@ class CustomItemChooser extends Process {
                                 info3 = { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
                                 info4 = { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
                                 var label: String = Lang.t.get("Retour", null);
-                                nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                                nativeArray = new hl.NativeArray<FullControllerAction>(5);
                                 nativeArray[0] = cast info;
                                 nativeArray[1] = cast info2;
                                 nativeArray[2] = cast info3;
@@ -3920,7 +3927,7 @@ class CustomItemChooser extends Process {
                                 info5 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
                                 info6 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
                                 var label: String = Lang.t.get("Retour", null);
-                                nativeArray2 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                                nativeArray2 = new hl.NativeArray<FullControllerAction>(3);
                                 nativeArray2[0] = cast info5;
                                 nativeArray2[1] = cast info6;
                                 nativeArray2[2] = cast { acts: [16], label: label, cond: (null : (Void -> Bool)) };
@@ -3934,7 +3941,7 @@ class CustomItemChooser extends Process {
                             info9 = { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
                             info10 = { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
                             var label: String = Lang.t.get("Retour", null);
-                            nativeArray3 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                            nativeArray3 = new hl.NativeArray<FullControllerAction>(5);
                             nativeArray3[0] = cast info7;
                             nativeArray3[1] = cast info8;
                             nativeArray3[2] = cast info9;
@@ -3946,7 +3953,7 @@ class CustomItemChooser extends Process {
                             info12 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
                             info13 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
                             var label: String = Lang.t.get("Retour", null);
-                            nativeArray4 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                            nativeArray4 = new hl.NativeArray<FullControllerAction>(3);
                             nativeArray4[0] = cast info12;
                             nativeArray4[1] = cast info13;
                             info14 = { acts: [16], label: { hasUnlockedItem = label; label; }, cond: null };
@@ -4242,7 +4249,7 @@ class CustomItemChooser extends Process {
                     info17 = { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
                     info18 = { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
                     var label: String = Lang.t.get("Retour", null);
-                    nativeArray5 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                    nativeArray5 = new hl.NativeArray<FullControllerAction>(5);
                     nativeArray5[0] = cast info15;
                     nativeArray5[1] = cast info16;
                     nativeArray5[2] = cast info17;
@@ -4253,7 +4260,7 @@ class CustomItemChooser extends Process {
                     info19 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
                     info20 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
                     var label: String = Lang.t.get("Retour", null);
-                    nativeArray6 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                    nativeArray6 = new hl.NativeArray<FullControllerAction>(3);
                     nativeArray6[0] = cast info19;
                     nativeArray6[1] = cast info20;
                     nativeArray6[2] = cast { acts: [16], label: label, cond: (null : (Void -> Bool)) };
@@ -4271,7 +4278,7 @@ class CustomItemChooser extends Process {
         }
     }
 
-    public function getItemAt(cx: Int, cy: Int): { var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; } {
+    public function getItemAt(cx: Int, cy: Int): ChooserItem {
         for (i in this.items) {
             if (i.cx == cx && i.cy == cy) {
                 return i;
@@ -4464,7 +4471,7 @@ class CustomItemChooser extends Process {
             this.curSkillSelected = swap;
         }
         if (this.curSkillSelected == null) {
-            var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+            var nativeArray = new hl.NativeArray<FullControllerAction>(5);
             nativeArray[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
             nativeArray[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
             nativeArray[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -4472,7 +4479,7 @@ class CustomItemChooser extends Process {
             nativeArray[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         } else {
-            var nativeArray2 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+            var nativeArray2 = new hl.NativeArray<FullControllerAction>(3);
             nativeArray2[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
             nativeArray2[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
             nativeArray2[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -4489,7 +4496,7 @@ class CustomItemChooser extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackBG3.scaleY = customStageHeight;
         if (this.curSkillSelected == null) {
-            var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+            var nativeArray = new hl.NativeArray<FullControllerAction>(5);
             nativeArray[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
             nativeArray[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
             nativeArray[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -4497,7 +4504,7 @@ class CustomItemChooser extends Process {
             nativeArray[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         } else {
-            var nativeArray2 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+            var nativeArray2 = new hl.NativeArray<FullControllerAction>(3);
             nativeArray2[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
             nativeArray2[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
             nativeArray2[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -4620,26 +4627,26 @@ class CustomItemChooser extends Process {
 
     public override function update(): Void {
         var kindId2: String;
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray2: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray4: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray5: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray7: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray8: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray9: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray11: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray12: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray13: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray14: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray15: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray16: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray17: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray18: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray19: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-        var nativeArray20: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+        var nativeArray: hl.NativeArray<FullControllerAction>;
+        var nativeArray2: hl.NativeArray<FullControllerAction>;
+        var nativeArray3: hl.NativeArray<FullControllerAction>;
+        var nativeArray4: hl.NativeArray<FullControllerAction>;
+        var nativeArray5: hl.NativeArray<FullControllerAction>;
+        var nativeArray6: hl.NativeArray<FullControllerAction>;
+        var nativeArray7: hl.NativeArray<FullControllerAction>;
+        var nativeArray8: hl.NativeArray<FullControllerAction>;
+        var nativeArray9: hl.NativeArray<FullControllerAction>;
+        var nativeArray10: hl.NativeArray<FullControllerAction>;
+        var nativeArray11: hl.NativeArray<FullControllerAction>;
+        var nativeArray12: hl.NativeArray<FullControllerAction>;
+        var nativeArray13: hl.NativeArray<FullControllerAction>;
+        var nativeArray14: hl.NativeArray<FullControllerAction>;
+        var nativeArray15: hl.NativeArray<FullControllerAction>;
+        var nativeArray16: hl.NativeArray<FullControllerAction>;
+        var nativeArray17: hl.NativeArray<FullControllerAction>;
+        var nativeArray18: hl.NativeArray<FullControllerAction>;
+        var nativeArray19: hl.NativeArray<FullControllerAction>;
+        var nativeArray20: hl.NativeArray<FullControllerAction>;
         super.update();
         if (this.curSkillSelected == null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
@@ -4986,7 +4993,7 @@ class CustomItemChooser extends Process {
                                     this.curSkillSelected = curSkillSelected4;
                                 }
                                 if (this.curSkillSelected == null) {
-                                    nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                                    nativeArray = new hl.NativeArray<FullControllerAction>(5);
                                     nativeArray[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                                     nativeArray[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                                     nativeArray[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -4994,7 +5001,7 @@ class CustomItemChooser extends Process {
                                     nativeArray[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
                                 } else {
-                                    nativeArray2 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                                    nativeArray2 = new hl.NativeArray<FullControllerAction>(3);
                                     nativeArray2[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                                     nativeArray2[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                                     nativeArray2[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -5003,7 +5010,7 @@ class CustomItemChooser extends Process {
                                 this.curSkillSelected = curSkillSelected3;
                             }
                             if (this.curSkillSelected == null) {
-                                nativeArray3 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                                nativeArray3 = new hl.NativeArray<FullControllerAction>(5);
                                 nativeArray3[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                                 nativeArray3[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                                 nativeArray3[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -5011,7 +5018,7 @@ class CustomItemChooser extends Process {
                                 nativeArray3[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray3));
                             } else {
-                                nativeArray4 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                                nativeArray4 = new hl.NativeArray<FullControllerAction>(3);
                                 nativeArray4[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                                 nativeArray4[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                                 nativeArray4[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -5301,7 +5308,7 @@ class CustomItemChooser extends Process {
                         this.curSkillSelected = null;
                     }
                     if (this.curSkillSelected == null) {
-                        nativeArray5 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                        nativeArray5 = new hl.NativeArray<FullControllerAction>(5);
                         nativeArray5[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                         nativeArray5[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                         nativeArray5[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -5309,7 +5316,7 @@ class CustomItemChooser extends Process {
                         nativeArray5[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray5));
                     } else {
-                        nativeArray6 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                        nativeArray6 = new hl.NativeArray<FullControllerAction>(3);
                         nativeArray6[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                         nativeArray6[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                         nativeArray6[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -5339,7 +5346,7 @@ class CustomItemChooser extends Process {
                         this.cg.cgData.forcedLeftSkill = null;
                         this.cg.cgData.forcedRightSkill = null;
                         if (this.curSkillSelected == null) {
-                            nativeArray7 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                            nativeArray7 = new hl.NativeArray<FullControllerAction>(5);
                             nativeArray7[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                             nativeArray7[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                             nativeArray7[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -5347,7 +5354,7 @@ class CustomItemChooser extends Process {
                             nativeArray7[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray7));
                         } else {
-                            nativeArray8 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                            nativeArray8 = new hl.NativeArray<FullControllerAction>(3);
                             nativeArray8[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                             nativeArray8[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                             nativeArray8[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -5713,7 +5720,7 @@ class CustomItemChooser extends Process {
                                     this.curSkillSelected = curSkillSelected7;
                                 }
                                 if (this.curSkillSelected == null) {
-                                    nativeArray9 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                                    nativeArray9 = new hl.NativeArray<FullControllerAction>(5);
                                     nativeArray9[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                                     nativeArray9[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                                     nativeArray9[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -5721,7 +5728,7 @@ class CustomItemChooser extends Process {
                                     nativeArray9[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray9));
                                 } else {
-                                    nativeArray10 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                                    nativeArray10 = new hl.NativeArray<FullControllerAction>(3);
                                     nativeArray10[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                                     nativeArray10[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                                     nativeArray10[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -5730,7 +5737,7 @@ class CustomItemChooser extends Process {
                                 this.curSkillSelected = curSkillSelected6;
                             }
                             if (this.curSkillSelected == null) {
-                                nativeArray11 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                                nativeArray11 = new hl.NativeArray<FullControllerAction>(5);
                                 nativeArray11[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                                 nativeArray11[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                                 nativeArray11[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -5738,7 +5745,7 @@ class CustomItemChooser extends Process {
                                 nativeArray11[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray11));
                             } else {
-                                nativeArray12 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                                nativeArray12 = new hl.NativeArray<FullControllerAction>(3);
                                 nativeArray12[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                                 nativeArray12[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                                 nativeArray12[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -6028,7 +6035,7 @@ class CustomItemChooser extends Process {
                         this.curSkillSelected = null;
                     }
                     if (this.curSkillSelected == null) {
-                        nativeArray13 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                        nativeArray13 = new hl.NativeArray<FullControllerAction>(5);
                         nativeArray13[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                         nativeArray13[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                         nativeArray13[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -6036,7 +6043,7 @@ class CustomItemChooser extends Process {
                         nativeArray13[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray13));
                     } else {
-                        nativeArray14 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                        nativeArray14 = new hl.NativeArray<FullControllerAction>(3);
                         nativeArray14[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                         nativeArray14[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                         nativeArray14[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -6179,7 +6186,7 @@ class CustomItemChooser extends Process {
                             this.curSkillSelected = curSkillSelected9;
                         }
                         if (this.curSkillSelected == null) {
-                            nativeArray15 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                            nativeArray15 = new hl.NativeArray<FullControllerAction>(5);
                             nativeArray15[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                             nativeArray15[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                             nativeArray15[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -6187,7 +6194,7 @@ class CustomItemChooser extends Process {
                             nativeArray15[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray15));
                         } else {
-                            nativeArray16 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                            nativeArray16 = new hl.NativeArray<FullControllerAction>(3);
                             nativeArray16[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                             nativeArray16[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                             nativeArray16[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -6196,7 +6203,7 @@ class CustomItemChooser extends Process {
                         this.curSkillSelected = curSkillSelected8;
                     }
                     if (this.curSkillSelected == null) {
-                        nativeArray17 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                        nativeArray17 = new hl.NativeArray<FullControllerAction>(5);
                         nativeArray17[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                         nativeArray17[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                         nativeArray17[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -6204,7 +6211,7 @@ class CustomItemChooser extends Process {
                         nativeArray17[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray17));
                     } else {
-                        nativeArray18 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                        nativeArray18 = new hl.NativeArray<FullControllerAction>(3);
                         nativeArray18[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                         nativeArray18[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                         nativeArray18[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -6216,7 +6223,7 @@ class CustomItemChooser extends Process {
                     if (isPressed9) {
                         this.curSkillSelected = null;
                         if (this.curSkillSelected == null) {
-                            nativeArray19 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
+                            nativeArray19 = new hl.NativeArray<FullControllerAction>(5);
                             nativeArray19[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
                             nativeArray19[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
                             nativeArray19[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
@@ -6224,7 +6231,7 @@ class CustomItemChooser extends Process {
                             nativeArray19[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray19));
                         } else {
-                            nativeArray20 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                            nativeArray20 = new hl.NativeArray<FullControllerAction>(3);
                             nativeArray20[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
                             nativeArray20[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
                             nativeArray20[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };

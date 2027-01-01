@@ -28,6 +28,12 @@ import libs.tilemap.SplitMode;
 import shader.Foggy;
 import shader.GlowKey;
 
+typedef DirtExtRectangle = {
+    var cornerType: CornerType;
+    var rectangle: Rectangle;
+    var type: DirtExtRectangleType;
+}
+
 class Tumulus extends BiomeDisp {
     public var biome: String;
     public var glowShader: GlowKey;
@@ -59,7 +65,7 @@ class Tumulus extends BiomeDisp {
         this.fxTorch = "fxTorchGreen";
         this.fxCauldron = "fxTorchBlue";
         this.fxBrasero = "fxTorchYellow";
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [ cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow } ];
+        var colorsData: Array<GlowKeyParams> = [ cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow } ];
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
         this.godrayLayer = new h2d.Object(null);
@@ -625,7 +631,7 @@ class Tumulus extends BiomeDisp {
         super.addDecoLight(px, py - t.height, "TumulusCandle");
     }
 
-    public override function onAddFloorJunk(deckEntry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public override function onAddFloorJunk(deckEntry: JunkTile, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.onAddFloorJunk(deckEntry, px, py, xmin, xmax, ymin, ymax);
         var deckEntryName: String = deckEntry.name;
         var fx: HSpriteBE;
@@ -919,9 +925,9 @@ class Tumulus extends BiomeDisp {
         }
     }
 
-    public function findDirtExtRectangleCandidate(room: Room, startX: Int, endX: Int): Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> {
+    public function findDirtExtRectangleCandidate(room: Room, startX: Int, endX: Int): Array<DirtExtRectangle> {
         var type: CornerType;
-        var result: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
+        var result: Array<DirtExtRectangle> = ([] : Array<DirtExtRectangle>);
         var cx:Int; var cy:Int;
         for (ry in 1...(room.hei - 1)) {
             for (rx in startX + 1...(endX - 1)) {
@@ -1181,16 +1187,16 @@ class Tumulus extends BiomeDisp {
         return result;
     }
 
-    public function prepareDirtExtRectangle(rectCandidates: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>): Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> {
+    public function prepareDirtExtRectangle(rectCandidates: Array<DirtExtRectangle>): Array<DirtExtRectangle> {
         if (rectCandidates.length <= 0) {
             return rectCandidates;
         }
-        var topExtCornerRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
-        var bottomIntCornerRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
-        var horizontalDirtExtRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
+        var topExtCornerRect: Array<DirtExtRectangle> = ([] : Array<DirtExtRectangle>);
+        var bottomIntCornerRect: Array<DirtExtRectangle> = ([] : Array<DirtExtRectangle>);
+        var horizontalDirtExtRect: Array<DirtExtRectangle> = ([] : Array<DirtExtRectangle>);
         var lastRectCandidate = rectCandidates[rectCandidates.length - 1];
         lastRectCandidate.type = DirtExtRectangleType.TumulusBottom;
-        var newTopRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = { rectangle: new Rectangle(lastRectCandidate.rectangle.x, lastRectCandidate.rectangle.y - 2, 2, 2), cornerType: lastRectCandidate.cornerType, type: DirtExtRectangleType.ExtCorner };
+        var newTopRect: DirtExtRectangle = { rectangle: new Rectangle(lastRectCandidate.rectangle.x, lastRectCandidate.rectangle.y - 2, 2, 2), cornerType: lastRectCandidate.cornerType, type: DirtExtRectangleType.ExtCorner };
         if (lastRectCandidate.cornerType == CornerType.BotRight) {
             newTopRect.rectangle.x = lastRectCandidate.rectangle.x + lastRectCandidate.rectangle.wid - 2;
             if (lastRectCandidate.rectangle.wid > 6) {
@@ -1205,7 +1211,7 @@ class Tumulus extends BiomeDisp {
             dirtExtRect.type = DirtExtRectangleType.Vertical;
             if (dirtExtRectRectangle.wid > 2) {
                 var horizontalWid: Int = dirtExtRectRectangle.wid - 2;
-                var newHorizontalRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = { rectangle: new Rectangle(0, 0, rect.wid - 2, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.Horizontal };
+                var newHorizontalRect: DirtExtRectangle = { rectangle: new Rectangle(0, 0, rect.wid - 2, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.Horizontal };
                 if (dirtExtRect.cornerType == CornerType.BotRight) {
                     newHorizontalRect.rectangle.x = rect.x;
                     rect.x += horizontalWid;
@@ -1245,12 +1251,12 @@ class Tumulus extends BiomeDisp {
         return rectCandidates;
     }
 
-    public function renderDirtExtRectangle(rectCanditates: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>): Void {
+    public function renderDirtExtRectangle(rectCanditates: Array<DirtExtRectangle>): Void {
         var type: CornerType;
         var rect: Rectangle;
         var flipMode: TileFlipMode;
         var enumIndex: Int;
-        var candidate: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = null;
+        var candidate: DirtExtRectangle = null;
         for (candidate in rectCanditates) {
             type = candidate.cornerType;
             rect = candidate.rectangle;

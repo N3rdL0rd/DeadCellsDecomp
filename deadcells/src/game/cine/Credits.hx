@@ -15,6 +15,12 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef LegalMention = {
+    var characterName: String;
+    var companyName: String;
+    var gameName: String;
+}
+
 class Section extends h2d.Flow {
     public static var BIG_SPACER_SIZE: Int = 10;
     public static var SMALL_SPACER_SIZE: Int = 3;
@@ -467,7 +473,7 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createLegalMentionSection(fadeSections: Array<Pkg_cine_Credits_Section>, mentions: Array<{ var characterName: String; var companyName: String; var gameName: String; }>): Void {
+    public function createLegalMentionSection(fadeSections: Array<Pkg_cine_Credits_Section>, mentions: Array<LegalMention>): Void {
         var s: Pkg_cine_Credits_Section = new Pkg_cine_Credits_Section();
         var lastLine: String = "and trade and service marks are the property of";
         for (mention in mentions) {
@@ -484,7 +490,7 @@ class Credits extends GameCinematic {
     }
 
     public function createLegalMentions(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var nativeArray = new hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }>(13);
+        var nativeArray = new hl.NativeArray<LegalMention>(13);
         nativeArray[0] = cast { gameName: "Hyper Light Drifter", characterName: "Drifter", companyName: "Heart Machine Inc." };
         nativeArray[1] = cast { gameName: "Hollow Knight", characterName: "Knight", companyName: "Team Cherry Inc." };
         nativeArray[2] = cast { gameName: "Blasphemous", characterName: "Penitent One", companyName: "The Game Kitchen Inc." };

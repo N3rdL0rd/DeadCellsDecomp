@@ -28,6 +28,20 @@ import shader.Foggy;
 import shader.GlowKey;
 import shader.LScatContrib;
 import shader.Reflected;
+import tool.GeomTypes.CellBounds;
+
+typedef LayeredJunkTile = {
+    var alpha: h2d.Tile;
+    var background: h2d.Tile;
+    var foreground: h2d.Tile;
+}
+
+typedef PlacedLayeredJunkTile = {
+    var alpha: h2d.Tile;
+    var background: h2d.Tile;
+    var foreground: h2d.Tile;
+    var px: Int;
+}
 
 class Greenhouse extends DynamicBiomeDisp {
     public var fogs: Array<h2d.Bitmap>;
@@ -36,11 +50,11 @@ class Greenhouse extends DynamicBiomeDisp {
     public var horizonCY: Int;
     public var horizonY: Float;
     public var centerX: Float;
-    public var surfaceDeck: RandList<libs.RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>>;
-    public var undergroundDeck: RandList<libs.RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>>;
+    public var surfaceDeck: RandList<libs.RandDeck<LayeredJunkTile>>;
+    public var undergroundDeck: RandList<libs.RandDeck<LayeredJunkTile>>;
 
     public function new(p: pr.Level, m: LevelMap, biome1: String, biome2: String) {
-        var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: false, blendAmbient: false, blendGroundSmoke: true, blendShadows: false };
+        var blendConf: BlendConfiguration = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: false, blendAmbient: false, blendGroundSmoke: true, blendShadows: false };
         super(p, m, biome1, biome2, blendConf, Data.level.byId.get("Greenhouse").parallax);
         this.groupAlpha = new StaticGeometryGroup([this.level.slib], null);
         this.groupAlpha.setBlendMode(h2d.BlendMode.Alpha);
@@ -50,7 +64,7 @@ class Greenhouse extends DynamicBiomeDisp {
         this.fxTorch = "fxTorchGreen";
         this.fxCauldron = "fxTorchBlue";
         this.fxBrasero = "fxTorchYellow";
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 4438814, outer: 2509740 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 4438814, outer: 2509740 }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         this.groupFrontWalls.addShader(this.glowShader);
         this.computeHorizonY();
@@ -901,7 +915,7 @@ class Greenhouse extends DynamicBiomeDisp {
             (cast bitmap2.addShader(this.cloudShader) : Foggy);
         }
         if (inf.innerGlow != null && inf.outerGlow != null) {
-            var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
+            var colorData: GlowKeyParams = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
             for (shader in this.parallaxGlowShaders) {
                 if (shader.hasColorData(colorData)) {
@@ -1126,7 +1140,7 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             return groupName;
         };
-        var loadFromFolder: ((String) -> RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>) = (function(folderName: String): RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> {
+        var loadFromFolder: ((String) -> RandDeck<LayeredJunkTile>) = (function(folderName: String): RandDeck<LayeredJunkTile> {
             var ret = new RandDeck(this.rng.random);
             var groupLoaded: Array<String> = ([] : Array<String>);
             var k = groups.keys();
@@ -1152,7 +1166,7 @@ class Greenhouse extends DynamicBiomeDisp {
                         maxFrames = (framesLength6 < maxFrames ? maxFrames : framesLength6);
                     }
                     for (i in 0...maxFrames) {
-                        var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = { foreground: null, alpha: null, background: null };
+                        var d: LayeredJunkTile = { foreground: null, alpha: null, background: null };
                         if (groups.exists(k)) {
                             if ((groups.get(k) : LibGroup).frames.length > i) {
                                 if ((groups.get(k) : LibGroup).frames[i] != null) {
@@ -1194,13 +1208,13 @@ class Greenhouse extends DynamicBiomeDisp {
         var undergroundFrequentDeck = loadFromFolder("sousTerre/floorJunk/frequent/");
         var undergroundCommonDeck = loadFromFolder("sousTerre/floorJunk/veryCommon/");
         var undergroundRareDeck = loadFromFolder("sousTerre/floorJunk/rare/");
-        var surfaceDeckItems: Array<RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, surfaceFrequentDeck, surfaceCommonDeck];
+        var surfaceDeckItems: Array<RandDeck<LayeredJunkTile>> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, surfaceFrequentDeck, surfaceCommonDeck];
         var surfaceDeckRatio: Array<Int> = [5, 3, 2, 5, 3];
         this.surfaceDeck = new RandList(null, cast null);
         for (i in 0...surfaceDeckItems.length) {
             this.surfaceDeck.add(surfaceDeckItems[i], surfaceDeckRatio[i]);
         }
-        var undergroundDeckItems: Array<RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, undergroundFrequentDeck, undergroundCommonDeck, undergroundRareDeck];
+        var undergroundDeckItems: Array<RandDeck<LayeredJunkTile>> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, undergroundFrequentDeck, undergroundCommonDeck, undergroundRareDeck];
         var undergroundDeckRatio: Array<Int> = [5, 3, 2, 5, 3, 2];
         this.undergroundDeck = new RandList(null, cast null);
         for (i in 0...undergroundDeckItems.length) {
@@ -1221,15 +1235,15 @@ class Greenhouse extends DynamicBiomeDisp {
         super.addJunk(z);
     }
 
-    public function addJunkInFloorZone(z: DecoZone, density: Float, deck: RandList<libs.RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>>): Void {
+    public function addJunkInFloorZone(z: DecoZone, density: Float, deck: RandList<libs.RandDeck<LayeredJunkTile>>): Void {
         if (deck.drawList.length == 0) {
             return;
         }
         var remainingWid: Int = (z.xmax - z.xmin) * 24;
-        var tiles: Array<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; var px: Int; }> = ([] : Array<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; var px: Int; }>);
+        var tiles: Array<PlacedLayeredJunkTile> = ([] : Array<PlacedLayeredJunkTile>);
         var px: Int = z.xmin * 24;
         while (remainingWid > 0) {
-            var peekResult: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).peek();
+            var peekResult: LayeredJunkTile = (deck.draw(null) : RandDeck<LayeredJunkTile>).peek();
             var tile: h2d.Tile = if (peekResult.foreground != null) peekResult.foreground else if (peekResult.background != null) peekResult.background else peekResult.alpha;
             if (tile == null || remainingWid < tile.width) {
                 break;
@@ -1241,9 +1255,9 @@ class Greenhouse extends DynamicBiomeDisp {
             decoZone.ymax = z.ymax - 1;
             decoZone.init(this.lmap);
             if (DecoFlags.has(decoZone.flags, Collision)) {
-                var rejected: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
+                var rejected: LayeredJunkTile = (deck.draw(null) : RandDeck<LayeredJunkTile>).pop();
             } else {
-                var t: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
+                var t: LayeredJunkTile = (deck.draw(null) : RandDeck<LayeredJunkTile>).pop();
                 tiles.push({ px: px, foreground: t.foreground, alpha: t.alpha, background: t.background });
                 remainingWid -= tile.width;
                 px += tile.width;
@@ -1255,7 +1269,7 @@ class Greenhouse extends DynamicBiomeDisp {
             tiles.pop();
         }
         var py: Int = z.ymax * 24;
-        var ranges: Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
+        var ranges: Array<CellBounds> = ([] : Array<CellBounds>);
         var pushRange: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void) = function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
             ranges.push({ xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
         };

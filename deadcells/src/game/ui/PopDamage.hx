@@ -6,6 +6,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Process;
 import ui.Text;
+import Assets.CustomFont;
 
 class PopDamage extends Process {
     public static var popDamageCount: Int = 0;
@@ -17,7 +18,7 @@ class PopDamage extends Process {
     public var startIGX: Float;
     public var startIGY: Float;
 
-    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }) {
+    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont) {
         super(e._level);
         PopDamage.popDamageCount++;
         this.level = e._level;
@@ -70,7 +71,7 @@ class PopDamage extends Process {
         }
     }
 
-    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }): PopDamage {
+    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont): PopDamage {
         if (PopDamage.popDamageCount >= 64) {
             return null;
         }

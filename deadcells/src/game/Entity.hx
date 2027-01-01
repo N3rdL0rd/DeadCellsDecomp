@@ -41,6 +41,33 @@ import ui.Text;
 import ui.Tooltip;
 import ui.popd.PopDamageHotline;
 import ui.popd.PopDamageSts;
+import Assets.CustomFont;
+import tool.GeomTypes.GridPoint;
+
+typedef SpriteClone = {
+    var e: HSprite;
+    var followHead: Bool;
+    var notActualClone: Bool;
+    var offX: Float;
+    var offY: Float;
+    var scaleBonus: Float;
+}
+
+typedef IgnoredGroundColumn = {
+    var cx: Int;
+    var untilY: Int;
+}
+
+typedef ReceivedAffix = {
+    var k: String;
+    var t: Float;
+}
+
+typedef TailPosition = {
+    var tailTime: Float;
+    var tailX: Float;
+    var tailY: Float;
+}
 
 typedef Affect = { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
 
@@ -57,10 +84,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var lastAnswer: Answering;
     public var cachedLights: Array<tool.EntityLight>;
     public var colorMatrix: h3d.Matrix;
-    public var spriteClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-    public var iceClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-    public var necromancyClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-    public var rockClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
+    public var spriteClones: Array<SpriteClone>;
+    public var iceClones: Array<SpriteClone>;
+    public var necromancyClones: Array<SpriteClone>;
+    public var rockClones: Array<SpriteClone>;
     public var curLayer: Int;
     public var lifeBar: LifeBar;
     public var lifeBarAbove: Bool;
@@ -144,7 +171,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var attackTarget: tool.atk.AttackTarget;
     @:s public var ignoreCeilingUntil: Int = 99999;
     @:s public var ignoreOnTouchCeilYr: Bool = false;
-    @:s public var ignoreGround: { var cx: Int; var untilY: Int; };
+    @:s public var ignoreGround: IgnoredGroundColumn;
     @:s public var fallStartY: Float;
     @:s public var activationPriority: Float;
     @:s public var needsLongPress: Bool;
@@ -166,12 +193,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var lightTip: LightTip;
     @:s public var isObstructingTrap: Bool = false;
     public var lastAtkData: tool.atk.AttackData;
-    @:s public var receivedAffixes: Array<{ var k: String; var t: Float; }>;
+    @:s public var receivedAffixes: Array<ReceivedAffix>;
     @:s public var lastHitHero: en.Hero;
     @:s public var lastStablePt: tool.CPoint;
     public var permanentLT: LightTip;
     public var pText: Text;
-    public var lastTail: { var tailTime: Float; var tailX: Float; var tailY: Float; };
+    public var lastTail: TailPosition;
     @:s public var lastWaterY: Float;
     @:s public var _team: tool.Team;
     @:s public var _targetable: Bool;
@@ -301,7 +328,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.affectResists[i] = 0.0;
         }
         this.customStatuses = ([] : Array<String>);
-        this.receivedAffixes = ([] : Array<{ var k: String; var t: Float; }>);
+        this.receivedAffixes = ([] : Array<ReceivedAffix>);
         this.isAlwaysUpdated = false;
         this.lastUniqId = 0;
         this.onScreenPadding = 100;
@@ -797,14 +824,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (sprite == null) {
             sprite = this.spr;
         }
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: inner, outer: outer, power: power };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = tool.DrawableExtender.getOrCreateShader_shader_GlowKey(sprite, GlowKey);
         glowShader.setGlowDatas(colorsData);
     }
 
-    public function setGlowData(index: Int, glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }, sprite: HSprite): Void {
+    public function setGlowData(index: Int, glowData: GlowKeyParams, sprite: HSprite): Void {
         if (sprite == null) {
             sprite = this.spr;
         }
@@ -812,7 +839,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         glowShader.setGlowData(index, glowData);
     }
 
-    public function setGlowDatas(colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>, sprite: HSprite): Void {
+    public function setGlowDatas(colorsData: Array<GlowKeyParams>, sprite: HSprite): Void {
         if (sprite == null) {
             sprite = this.spr;
         }
@@ -1822,7 +1849,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (flag || this._level.game.hero.hasSkin(null, "SlayTheSpire")) {
                 PopDamageSts.create(this, a, this.dmgIdx, a.hasTag(2), { chars: "numbers", font: "sts" });
             } else {
-                PopDamage.create(this, a, this.dmgIdx, (null : { var chars:String; var font:String; }));
+                PopDamage.create(this, a, this.dmgIdx, (null : CustomFont));
             }
         }
         this.cd.setF("recentDmgPop", 0.3 * this.cd.baseFps, false);
@@ -2224,7 +2251,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function updateBonusLife(): Void {
         var sum: Float = 0.0;
-        for (e in (cast this.affects[125] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (e in (cast this.affects[125] : Array<Affect>)) {
             sum += e.val;
         }
         var sum2: Int;
@@ -2483,7 +2510,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function removeAllReceivedAffix(k: String): Void {
-        var list: Array<{ var k: String; var t: Float; }> = ([] : Array<{ var k: String; var t: Float; }>);
+        var list: Array<ReceivedAffix> = ([] : Array<ReceivedAffix>);
         for (receivedAffixe in this.receivedAffixes) {
             if (receivedAffixe.k == k) {
                 list.push(receivedAffixe);
@@ -2518,7 +2545,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function getHighestAffectValue(x: Int): Float {
         var v: Float = 0.0;
-        for (e in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (e in (cast this.affects[x] : Array<Affect>)) {
             v = e.val < v ? v : e.val;
         }
         return v;
@@ -2526,7 +2553,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function getHighestAffectDurationF(x: Int): Float {
         var v: Float = 0.0;
-        for (e in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (e in (cast this.affects[x] : Array<Affect>)) {
             v = e.t < v ? v : e.t;
         }
         return v;
@@ -2547,7 +2574,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return this.getHighestAffectDurationF(x) / 60.0;
     }
 
-    public function addTimeToAffect(info: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, time: Float): Void {
+    public function addTimeToAffect(info: Affect, time: Float): Void {
         if (info == null) {
             return;
         }
@@ -2555,8 +2582,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         info.t += frames;
     }
 
-    public function getAffect(x: Int, val: Null<Float>): { var a: Int; var t: Float; var uniqId: Int; var val: Float; } {
-        var list: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[x];
+    public function getAffect(x: Int, val: Null<Float>): Affect {
+        var list: Array<Affect> = cast this.affects[x];
         for (e in list) {
             if (val != null && e.val != val) {
                 continue;
@@ -2570,7 +2597,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return cast this.affects;
     }
 
-    public function removeAffects(x: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Void {
+    public function removeAffects(x: Affect): Void {
         var list: Array<Affect> = this.affects[x.a];
         if (list.remove(x)) {
             this.onAffectChange(x.a, false);
@@ -2603,13 +2630,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function multiplyAffect(x: Int, v: Float): Void {
-        for (a in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (a in (cast this.affects[x] : Array<Affect>)) {
             a.t *= v;
         }
     }
 
     public function minTimeAffect(x: Int, sec: Float): Void {
-        for (a in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (a in (cast this.affects[x] : Array<Affect>)) {
             var aT: Float = a.t;
             var value: Float = 60.0 * sec * (1.0 - this.getAffectResist(x));
             var aT2: Float = (value < aT ? aT : value);
@@ -2818,7 +2845,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.icons = ([] : Array<StatusIcon>);
         var dmgUps: Int = 0;
         for (i in 0...Entity.maxAffects) {
-            var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[i];
+            var aff: Array<Affect> = cast this.affects[i];
             var count: Int = aff.length;
             if (count > 0) {
                 var iconName: String;
@@ -2946,7 +2973,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.postUpdateIcons();
     }
 
-    public function statusNeedsToBlink(pa: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, s: String): Bool {
+    public function statusNeedsToBlink(pa: Affect, s: String): Bool {
         if (pa != null && pa.a == 103 && pa.t <= 180.0) {
             return true;
         }
@@ -2954,7 +2981,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updateSpriteClonesVector(): Void {
-        var allClones: Array<Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>> = [this.iceClones, this.necromancyClones, this.rockClones];
+        var allClones: Array<Array<SpriteClone>> = [this.iceClones, this.necromancyClones, this.rockClones];
         var length: Int = 0;
         for (cloneVector in allClones) {
             var cloneVectorCount: Int = (cloneVector != null ? cloneVector.length : 0);
@@ -2964,7 +2991,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.spriteClones = null;
             return;
         }
-        var spriteClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
+        var spriteClones: Array<SpriteClone> = ([] : Array<SpriteClone>);
         if (length > 0) {
             spriteClones[length - 1] = (null : Dynamic);
         }
@@ -2984,7 +3011,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             return;
         }
         var e: HSprite;
-        var iceClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
+        var iceClones: Array<SpriteClone> = ([] : Array<SpriteClone>);
         iceClones[3] = (null : Dynamic);
         this.iceClones = iceClones;
         for (i in 0...this.iceClones.length) {
@@ -3057,7 +3084,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var nbClones: Int = Std.int(cast Const.value0("NecroAura")) * 4;
         var n: Int = nbClones + 2;
         var e: HSprite;
-        var necromancyClones3: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
+        var necromancyClones3: Array<SpriteClone> = ([] : Array<SpriteClone>);
         if (n > 0) {
             necromancyClones3[n - 1] = null;
         }
@@ -3094,7 +3121,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var value7: Int = Std.int(value6);
                 distPixel = (value6 == value7 ? value7 : value7 - 1);
             }
-            var necromancyClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
+            var necromancyClones: Array<SpriteClone>;
             necromancyClones = cast this.necromancyClones;
             var signX: Int = switch (i % 4) {
                 case 0, 1: 1;
@@ -3113,7 +3140,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var e1: HSprite = Assets.fx.h_get("fxRaisedHalo", 0, 0.5, 0.0);
         this._level.scroller.addChildAt(e1, this.curLayer);
         this._level.scroller.under(e1);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: colorHalo }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: colorHalo }] : Array<GlowKeyParams>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast e1.addShader(glowShader) : GlowKey);
         e1.set_visible(this.affects[79].length > 0);
@@ -3138,7 +3165,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var e: HSprite;
         var offX: Int;
         var offY: Int;
-        var rockClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
+        var rockClones: Array<SpriteClone> = ([] : Array<SpriteClone>);
         rockClones[5] = (null : Dynamic);
         this.rockClones = rockClones;
         for (i in 0...this.rockClones.length) {
@@ -3646,7 +3673,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function beforeRender(): Void {
         if (this.spr != null && this.spriteClones != null) {
             var i: Int = 0;
-            var spriteClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = cast this.spriteClones;
+            var spriteClones: Array<SpriteClone> = cast this.spriteClones;
             while (i < spriteClones.length) {
                 var length: Int;
                 length = spriteClones.length;
@@ -3784,7 +3811,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function safeTpTo(targetCX: Int, targetCY: Int, targetXR: Float, targetYR: Float, ignoreColl: Bool): Bool {
         var line = Bresenham.getFatLine(this.cx, this.cy, targetCX, targetCY, true);
-        var lastCoordOk: { var x: Int; var y: Int; } = { x: this.cx, y: this.cy };
+        var lastCoordOk: GridPoint = { x: this.cx, y: this.cy };
         var success: Bool = true;
         for (caseCoord in line) {
             var levelMap: LevelMap = this.getLevelMap();

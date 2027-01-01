@@ -1,8 +1,15 @@
 // This file has been completely decompiled.
 package tool.vote;
 
+import tool.TwitchVote.VoteChoice;
+
+typedef DoOrDontWord = {
+    var c: Int;
+    var t: String;
+}
+
 class DoOrDont extends tool.TwitchVote {
-    @:s public var words: haxe.ds.StringMap<{ var c: Int; var t: String; }>;
+    @:s public var words: haxe.ds.StringMap<DoOrDontWord>;
     @:s public var reason: String;
 
     public function new(reason: String) {
@@ -36,7 +43,7 @@ class DoOrDont extends tool.TwitchVote {
         super.setExpireS(20.0);
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         var w = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.t, w.c);

@@ -14,6 +14,22 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 
+typedef GridEntry = {
+    var cx: Int;
+    var cy: Int;
+    var f: h2d.Flow;
+    var i: Int;
+    var isLocked: Bool;
+    var sectionIdx: Int;
+}
+
+typedef GridSection = {
+    var cy: Int;
+    var f: h2d.Flow;
+    var firstIndex: Int;
+    var idx: Int;
+}
+
 class GridSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var mainFlow: h2d.Flow;
@@ -24,8 +40,8 @@ class GridSelector extends Process {
     public var sliderScroller: HSprite;
     public var fbItems: FlowBox;
     public var wrapperItem: h2d.Object;
-    public var entries: Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }>;
-    public var sections: Array<{ var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; }>;
+    public var entries: Array<GridEntry>;
+    public var sections: Array<GridSection>;
     public var hei: Int;
     public var sectionIdx: Int;
     public var curX: Int;
@@ -152,8 +168,8 @@ class GridSelector extends Process {
     public function initEntries(size: Int): Void {
         var cx: Int = 0;
         var cy: Int = 0;
-        this.sections = ([] : Array<{ var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; }>);
-        this.entries = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }>);
+        this.sections = ([] : Array<GridSection>);
+        this.entries = ([] : Array<GridEntry>);
         for (i in 0...size) {
             this.addEntryAt(i, cx, cy);
             cx++;
@@ -168,7 +184,7 @@ class GridSelector extends Process {
         this.hei = cy + 1;
         var f: h2d.Flow = new h2d.Flow(this.wrapperItem);
         this.sectionIdx++;
-        var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; } = { f: f, cy: cy, firstIndex: this.entries.length, idx: this.sectionIdx };
+        var section: GridSection = { f: f, cy: cy, firstIndex: this.entries.length, idx: this.sectionIdx };
         this.sections.push(section);
         this.createNewSectionText(f, sectionName);
         var n: Int = Std.int(this.get_pixelScale() * 4.0);
@@ -199,12 +215,12 @@ class GridSelector extends Process {
         return text;
     }
 
-    public function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
+    public function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): GridEntry {
         this.hei = cy + 1;
         var f = new h2d.Flow(this.wrapperItem);
         var isLocked = this.isEntryLocked(i);
         var bmp: h2d.Object = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
-        var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
+        var entry: GridEntry = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
         this.entries.push(entry);
         f.onBeforeReflow = function() {
             var pixelScale: Float = this.get_pixelScale();
@@ -224,7 +240,7 @@ class GridSelector extends Process {
     public function initRightFlow(): Void {
     }
 
-    public function getEntryAt(cx: Int, cy: Int): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
+    public function getEntryAt(cx: Int, cy: Int): GridEntry {
         for (i in this.entries) {
             if (i.cx == cx && i.cy == cy) {
                 return i;
@@ -238,7 +254,7 @@ class GridSelector extends Process {
         var newY = this.curY;
         var computeMovement = function(oldVal: Int, delta: Int, max: Int, isYAxis: Bool = false): Int {
                 var newVal: Int = oldVal;
-                var getEntry: (Void -> { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }) = () -> {
+                var getEntry: (Void -> GridEntry) = () -> {
                 if (isYAxis) {
                     return this.getEntryAt(newX, newVal);
                 }
@@ -300,7 +316,7 @@ class GridSelector extends Process {
         }
     }
 
-    public function selectEntry(entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }, scroll: Bool = true): Void {
+    public function selectEntry(entry: GridEntry, scroll: Bool = true): Void {
         this.selectEntryAt(entry.cx, entry.cy, scroll);
     }
 

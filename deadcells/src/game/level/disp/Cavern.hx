@@ -39,7 +39,7 @@ class Cavern extends BiomeDisp {
         this.groundFoliageDeck = new RandDeck(this.rng.random);
         this.rockDeck = new RandDeck(this.rng.random);
         this.rockCeilingDeck = new RandDeck(this.rng.random);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 65526, outer: 1490149, animationTextureMask: hxd.Res.rgbCloud.toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 65526, outer: 1490149, animationTextureMask: hxd.Res.rgbCloud.toTexture() }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         this.groupMainProps.addShader(this.glowShader);
         this.groupGameplayProps.addShader(this.glowShader);

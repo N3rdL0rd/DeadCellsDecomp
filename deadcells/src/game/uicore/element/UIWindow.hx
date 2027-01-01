@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package uicore.element;
 
+import uicore.InteractiveComponent.ActionStatus;
+
 class UIWindow extends uicore.UIElement {
     public var paused: Bool;
     public var signals: uicore.signals.WindowSignals;
@@ -36,7 +38,7 @@ class UIWindow extends uicore.UIElement {
         return true;
     }
 
-    public override function handleAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
+    public override function handleAction(action: Int, actionStatus: ActionStatus): Void {
         if (this.paused) {
             return;
         }

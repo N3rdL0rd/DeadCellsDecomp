@@ -11,6 +11,12 @@ import libs.heaps.slib.SpritePivot;
 import tool.Weapon;
 import en.Active;
 
+typedef SnapOffInfo = {
+    var dir: Int;
+    var ox: Float;
+    var oy: Float;
+}
+
 class Ammo extends en.Loot {
     public static function dropFromEntity(e: Entity, n: Null<Int> = 9999, immediateGrab: Null<Bool> = false): Bool {
         var bSnappedEnt: Entity;
@@ -59,7 +65,7 @@ class Ammo extends en.Loot {
     @:s public var baseAng: Float;
     @:s public var bounces: Int;
     @:s public var snappedEnt: Entity;
-    @:s public var snapOff: { var dir: Int; var ox: Float; var oy: Float; };
+    @:s public var snapOff: SnapOffInfo;
     @:s public var allowManualRecovery: Bool = false;
     @:s public var stuckInWall: Bool = false;
 

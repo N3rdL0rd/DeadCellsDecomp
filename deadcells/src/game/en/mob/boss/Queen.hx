@@ -36,12 +36,58 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef DealtAttackMemory = {
+    var dodged: Int;
+    var gotAway: Int;
+    var hit: Int;
+    var miss: Int;
+    var parried: Int;
+    var rolledAcross: Int;
+}
+
+typedef ReceivedAttackMemory = {
+    var fall: Int;
+    var grenade: Int;
+    var melee: Int;
+    var other: Int;
+    var pet: Int;
+    var ranged: Int;
+    var turret: Int;
+    var zone: Int;
+}
+
+typedef CutLine = {
+    var angle: Float;
+    var centerX: Float;
+    var centerY: Float;
+    var isActive: Bool;
+}
+
+typedef SafeSpot = {
+    var centerX: Float;
+    var centerY: Float;
+}
+
+typedef QueenBossRushModifiers = {
+    var enabled: Bool;
+    var invincibilityOnSlicePhase: Bool;
+    var sliceDamageMul: Float;
+    var sliceOnEverySwordHit: Bool;
+    var slicePhaseCdMul: Float;
+}
+
+typedef SkillParticle = {
+    var p: HParticle;
+    var skill: OldSkill;
+    var speed: Float;
+}
+
 class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [53828, 44161, 32068, 38538];
 
     public var middlePoint: tool.CPoint;
-    @:s public var attackDealtMemory: { var dodged: Int; var gotAway: Int; var hit: Int; var miss: Int; var parried: Int; var rolledAcross: Int; };
-    @:s public var attackReceivedMemory: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; };
+    @:s public var attackDealtMemory: DealtAttackMemory;
+    @:s public var attackReceivedMemory: ReceivedAttackMemory;
     @:s public var initialAttackDone: Bool;
     @:s public var nbQuickStrike: Int;
     @:s public var nbCombo: Int;
@@ -49,7 +95,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var comboEnderDone: Bool;
     @:s public var shieldAnnoyanceLevel: Int;
     public var attackChain: Array<tool.skill.OldMobSkill> = ([] : Array<tool.skill.OldMobSkill>);
-    public var activeCutLines: Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }>;
+    public var activeCutLines: Array<CutLine>;
     public var shieldTaunts: Array<String>;
     public var comboStarterAttacks: Array<tool.skill.OldMobSkill>;
     public var comboStarterAttacksDeck: RandDeck<tool.skill.OldMobSkill>;
@@ -90,7 +136,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var voronoi: h2d.col.Voronoi;
     public var jumpSpeed: Float = 1.0;
     public var lastCutReady: Bool;
-    public var safeSpot: { var centerX: Float; var centerY: Float; };
+    public var safeSpot: SafeSpot;
     public var headPool: ParticlePool;
     public var headNormalSb: HSpriteBatch;
     public var headAddSb: HSpriteBatch;
@@ -102,9 +148,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var lastHeadPos: tool.FPoint;
     public var eyeOffsetX: Float = 0.0;
     public var eyeOffsetY: Float = 0.0;
-    @:s public var bossRushModifiers: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; };
+    @:s public var bossRushModifiers: QueenBossRushModifiers;
     public var ambiantChannel: hxd.snd.Channel;
-    public var registeredFx: Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }> = ([] : Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }>);
+    public var registeredFx: Array<SkillParticle> = ([] : Array<SkillParticle>);
     @:s public var isAntiShieldCombo: Bool = false;
     @:s public var isInPlaceForCutScreen: Bool = false;
     @:s public var focusedActive: en.Active;
@@ -299,7 +345,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var remainingAttack: Float = cast(inf.props.count, Int) * (this.bossLevel == 6 ? 6.0 : difficultyMultiplier);
         var angDeck: RandDeck<Int> = new RandDeck(null);
             var precision: Int = Std.int(cast(inf.props.tick, Float));
-            this.activeCutLines = ([] : Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }>);
+            this.activeCutLines = ([] : Array<CutLine>);
             for (i in 0...precision) {
                 angDeck.push(i);
             }
@@ -330,10 +376,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
             this.safeSpot = null;
             this.lastCutReady = false;
-            var getCutLine: (Void -> { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; });
+            var getCutLine: (Void -> CutLine);
             if (this.bossLevel == 6) {
                 getCutLine = () -> {
-        var ret: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = null;
+        var ret: CutLine = null;
         while (true) {
             var flag: Bool;
             if (ret != null) {
@@ -432,7 +478,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function doCutLineAttack(cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }, width: Float, power: Dynamic): Void {
+    public function doCutLineAttack(cutLine: CutLine, width: Float, power: Dynamic): Void {
         this.fxSplitScreen(cutLine);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
@@ -463,7 +509,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function singleCutLineAttack(centerX: Float, centerY: Float, angle: Float): Void {
-        var cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = { centerX: centerX, centerY: centerY, angle: angle, isActive: true };
+        var cutLine: CutLine = { centerX: centerX, centerY: centerY, angle: angle, isActive: true };
         var inf: Data.Mob_skill = super.getOldSkillInfos("splitScreenTest");
         this._level.fx.queenCutLine(cutLine);
         this.delayer.addS("cutScreen", () -> {
@@ -1766,7 +1812,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var n = 2;
                             for (i in 0...n){
                                 var lifeS = 0.15;
-                                var p = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
+                                var p = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : AllocPos));
                                 pT = p.t;
                                 pT.dx = -Std.int(0.5 * pT.width);
                                 pT.dy = -Std.int(0.5 * pT.height);
@@ -2029,7 +2075,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             while (i < n) {
                                 i++;
                                 var lifeS: Float = 0.15;
-                                var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
+                                var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : AllocPos));
                                 var pT: h2d.Tile = p.t;
                                 var width: Int = pT.width;
                                 pT.dx = -Std.int(0.5 * pT.width);
@@ -2520,7 +2566,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     while (i < n) {
                         i++;
                         lifeS = 0.15;
-                        p = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
+                        p = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : AllocPos));
                         pT = p.t;
                         width = pT.width;
                         pT.dx = -Std.int(0.5 * pT.width);
@@ -3164,7 +3210,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function playFx(fxId: String, speed: Float = 1.0, skill: OldSkill): HParticle {
         if (this.registeredFx == null) {
-            this.registeredFx = ([] : Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }>);
+            this.registeredFx = ([] : Array<SkillParticle>);
         }
         var fxQueen: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxQueen);
         var p: HParticle = null;
@@ -3175,7 +3221,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.playAnimAndKill(fxQueen, fxId, speed);
             p.set_lifeS(3.0);
             p.a = cast Const.value1("QueenFxBlendMode");
-            var ret: { var p: HParticle; var skill: OldSkill; var speed: Float; } = { p: p, skill: skill, speed: speed };
+            var ret: SkillParticle = { p: p, skill: skill, speed: speed };
             p.animSpd = speed * skill.getCastSpeed();
             this.registeredFx.push(ret);
             p.onKill = () -> this.registeredFx.remove(ret);
@@ -3184,7 +3230,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function interruptSkills(): Void {
-        var interruptedFx: Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }> = ([] : Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }>);
+        var interruptedFx: Array<SkillParticle> = ([] : Array<SkillParticle>);
         for (s in this.oldSkills) {
             if (s.chargeF > 0.0) {
                 for (fx in this.registeredFx) {
@@ -3228,12 +3274,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         this.cleanRegisteredFx();
-        var interruptedFx: Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }> = cast this.registeredFx.copy();
+        var interruptedFx: Array<SkillParticle> = cast this.registeredFx.copy();
         super.onAffectChange(x, isActive);
-        var fx: { var p: HParticle; var skill: OldSkill; var speed: Float; };
+        var fx: SkillParticle;
         if (x == 133) {
             this.cleanRegisteredFx();
-            var interruptedFx: Array<{ var p: HParticle; var skill: OldSkill; var speed: Float; }> = cast this.registeredFx.copy();
+            var interruptedFx: Array<SkillParticle> = cast this.registeredFx.copy();
             for (fx in interruptedFx) {
                 var fxSpeed: Float = fx.speed;
                 var castSpeed: Float = fx.skill.getCastSpeed();
@@ -4005,7 +4051,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (line in this.activeCutLines) {
                 line.isActive = false;
             }
-            var activeCutLines: Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }> = cast this.activeCutLines;
+            var activeCutLines: Array<CutLine> = cast this.activeCutLines;
             activeCutLines.splice(0, activeCutLines.length);
         }
         super.disableRepellingForS(99999.0, null);
@@ -5046,7 +5092,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var value: Float = cos(ang);
             var x: Float = handX + value * dist2;
             var value3: Float = sin(ang);
-            p = fx.allocTop(tile, x, handY + value3 * dist2, (null : { var __alloc: Int; }));
+            p = fx.allocTop(tile, x, handY + value3 * dist2, (null : AllocPos));
             p.rotation = ang;
             p.scaleX = 2.0;
             p.scaleY = 1.0;
@@ -5082,7 +5128,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tile2: tool.FxTileCache.FxTile = fx.getTile("fxFireBase0");
             var value8: Float = cos(ang);
             var value9: Float = sin(ang);
-            p = fx.allocTop(tile2, handX + value8 * dist2, handY + value9 * dist2, (null : { var __alloc: Int; }));
+            p = fx.allocTop(tile2, handX + value8 * dist2, handY + value9 * dist2, (null : AllocPos));
             p.rotation = ang;
             p.scaleX = p.scaleY = 0.0;
             p.ds = 0.3;
@@ -5169,7 +5215,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var value3: Float = cos(ang);
             var x: Float = handX + value3 * dist2;
             var value5: Float = sin(ang);
-            p = fx.allocTop(tile, x, handY + value5 * dist2, (null : { var __alloc: Int; }));
+            p = fx.allocTop(tile, x, handY + value5 * dist2, (null : AllocPos));
             p.rotation = ang;
             p.scaleX = 2.0;
             p.scaleY = 1.0;
@@ -5202,7 +5248,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tile2: tool.FxTileCache.FxTile = fx.getTile("fxFireBase0");
             var value9: Float = cos(ang);
             var value10: Float = sin(ang);
-            p = fx.allocTop(tile2, handX + value9 * dist2, handY + value10 * dist2, (null : { var __alloc: Int; }));
+            p = fx.allocTop(tile2, handX + value9 * dist2, handY + value10 * dist2, (null : AllocPos));
             p.rotation = ang;
             p.scaleX = p.scaleY = 0.0;
             p.ds = 0.3;
@@ -5265,7 +5311,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         GRID = 24;
         PI = 3.1416;
         var lifeS: Float = 0.5;
-        var p: HParticle = fx.allocTop(fx.getTile("fxLineWhite"), handX, handY, (null : { var __alloc: Int; }));
+        var p: HParticle = fx.allocTop(fx.getTile("fxLineWhite"), handX, handY, (null : AllocPos));
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.5 * pT.width);
         pT.dy = -Std.int(0.5 * pT.height);
@@ -5283,7 +5329,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         p.userData = this;
         p.onUpdate = followFunction;
         lifeS = 0.5;
-        p = fx.allocTop(fx.getTile("fxLineWhite"), handX, handY, (null : { var __alloc: Int; }));
+        p = fx.allocTop(fx.getTile("fxLineWhite"), handX, handY, (null : AllocPos));
         var pT2: h2d.Tile = p.t;
         pT2.dx = -Std.int(0.5 * pT2.width);
         pT2.dy = -Std.int(0.5 * pT2.height);
@@ -5301,7 +5347,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         p.userData = this;
         p.onUpdate = followFunction;
         lifeS = 0.5;
-        p = fx.allocTop(fx.getTile("fxHalo"), handX, handY, (null : { var __alloc: Int; }));
+        p = fx.allocTop(fx.getTile("fxHalo"), handX, handY, (null : AllocPos));
         var pT3: h2d.Tile = p.t;
         pT3.dx = -Std.int(0.5 * pT3.width);
         pT3.dy = -Std.int(0.5 * pT3.height);
@@ -5377,7 +5423,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (cutLine in this.activeCutLines) {
                 cutLine.isActive = false;
             }
-            var activeCutLines: Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }> = cast this.activeCutLines;
+            var activeCutLines: Array<CutLine> = cast this.activeCutLines;
             activeCutLines.splice(0, activeCutLines.length);
         }
         if (this.cd.has("fatalFalling")) {
@@ -5726,13 +5772,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var GRID: Int = 24;
         var color: Int = 2050862;
         var host=this;
-        var p: HParticle = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : { var __alloc: Int; }), null);
+        var p: HParticle = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : AllocPos), null);
         p.colorize(color);
         p.setFadeS(1.0, 0.1, 0.3);
         p.scaleX = p.scaleY = rnd(0.8, 1.0);
         p.rotation = rnd(0.0, 6.28);
         p.set_lifeS(rnd(0.4, 0.6));
-        p = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = host.headPool.alloc(host.headNormalSb, fxDirt, this.get_headDir() * ((rnd(-1.0, 1.0)) : Float), rnd(-1.0, 2.0), (null : AllocPos), null);
         p.colorize(color);
         p.setFadeS(1.0, 0.1, 0.3);
         p.scaleX = p.scaleY = rnd(0.8, 1.0);
@@ -5810,7 +5856,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var n4: Int = (isMoving ? 7 : 4);
                     while (i < n4) {
                         i++;
-                        p = queen.headPool.alloc(queen.headNormalSb, fxDotWhite, queen.get_headDir()*rnd(3.0,4.0), ((rnd(2.0, 4.0, true)) : Float), (null : { var __alloc: Int; }), null);
+                        p = queen.headPool.alloc(queen.headNormalSb, fxDotWhite, queen.get_headDir()*rnd(3.0,4.0), ((rnd(2.0, 4.0, true)) : Float), (null : AllocPos), null);
                         var queenHeadBlack: Int = queen.headBlack;
                         p.colorize(queenHeadBlack);
                         var rnd2: Float = rnd(0.4, 0.7);
@@ -5875,7 +5921,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var i = 0;
                     while (i < 3) {
                         i++;
-                        p = queen.headPool.alloc(queen.headAddSb, fxDotWhite, rnd(0.0,1.7,true)+queen.eyeDir*4.0, 1.0 + ((rnd(0.0, 1.7, true)) : Float), (null : { var __alloc: Int; }), null);
+                        p = queen.headPool.alloc(queen.headAddSb, fxDotWhite, rnd(0.0,1.7,true)+queen.eyeDir*4.0, 1.0 + ((rnd(0.0, 1.7, true)) : Float), (null : AllocPos), null);
                         p.colorize(eyeColor);
                         var rnd4: Float = rnd(0.3, 0.5);
                         p.setFadeS(rnd4 * queen.spr.alpha, 0.1, 0.5);
@@ -5933,7 +5979,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var PI2 = 6.283185307179586;
             PI = 3.141592653589793;
             GRID = 24;
-            p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+            p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
             var headBlack2: Int = host.headBlack;
             p.colorize(headBlack2);
             p.setFadeS(rnd(0.3, 0.5) * host.spr.alpha, 0.1, 0.5);
@@ -5949,7 +5995,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleMul = 0.98;
             p.set_lifeS(rnd(0.2, 0.4));
             p.onUpdate = this._headPartUpdate;
-            p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+            p = host.headPool.alloc(host.headNormalSb, fxDotWhite, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
             var headBlack3: Int = host.headBlack;
             p.colorize(headBlack3);
             p.setFadeS(rnd(0.3, 0.5) * host.spr.alpha, 0.1, 0.5);
@@ -6046,7 +6092,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
                     var ang = atan2(ty - fy, tx - fx);
                     if (d >= 1.0) {
-                        p = fxClass.allocMid(fxLineWhite, fx + host.eyeDir * 4.0, fy, (null : { var __alloc: Int; }));
+                        p = fxClass.allocMid(fxLineWhite, fx + host.eyeDir * 4.0, fy, (null : AllocPos));
                         var pT: h2d.Tile = p.t;
                         pT.dx = -Std.int(0.0 * pT.width);
                         pT.dy = -Std.int(0.5 * pT.height);
@@ -6116,7 +6162,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
                 var ang = atan2(ty - fy, tx - fx);
                 if (d >= 1.0) {
-                    p = fx2.allocBgNormal(fxLineWhite, lastHeadPosX, lastHeadPosY - 3.0, (null : { var __alloc: Int; }));
+                    p = fx2.allocBgNormal(fxLineWhite, lastHeadPosX, lastHeadPosY - 3.0, (null : AllocPos));
                     var pT2: h2d.Tile = p.t;
                     pT2.dx = -Std.int(0.0 * pT2.width);
                     pT2.dy = -Std.int(0.5 * pT2.height);
@@ -6133,7 +6179,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var n: Int = 1 + ceil(d * 0.1);
                 for (i in 0...n) {
                     var d: Float = d * i / n;
-                    p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang)*d + rnd(0.0,2.0,true), fy + sin(ang)*d - 3.0 + ((rnd(0.0, 2.0, true)) : Float), (null : { var __alloc: Int; }));
+                    p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang)*d + rnd(0.0,2.0,true), fy + sin(ang)*d - 3.0 + ((rnd(0.0, 2.0, true)) : Float), (null : AllocPos));
                     p.colorize(c);
                     var value77: Float = min(3.0, d * 0.7);
                     p.dx = ((Math.cos(ang)) : Float) * value77;
@@ -6196,7 +6242,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var queen = this;
-        var p: HParticle = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:{var __alloc:Int;}), null);
+        var p: HParticle = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:AllocPos), null);
         p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = 0.3;
@@ -6204,7 +6250,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         p.dsFrict = 0.8;
         p.scaleMul = 0.9;
         p.set_lifeS(1.0);
-        p = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:{var __alloc:Int;}), null);
+        p = queen.headPool.alloc(queen.headAddSb, fxSmallStar, queen.eye.x - queen.headAddSb.x, queen.eye.y - queen.headAddSb.y, (null:AllocPos), null);
         p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = -0.1;
@@ -6362,7 +6408,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             while (i < n2) {
                 i++;
                 lifeS = 0.15;
-                p = fx.allocTopNormal(fx.getTile("fxBlurrySmoke"), handX + rnd(0.0, 3.0, true), handY + rnd(0.0, 3.0, true), (null : { var __alloc: Int; }));
+                p = fx.allocTopNormal(fx.getTile("fxBlurrySmoke"), handX + rnd(0.0, 3.0, true), handY + rnd(0.0, 3.0, true), (null : AllocPos));
                 var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.5 * pT.width);
                 pT.dy = -Std.int(0.5 * pT.height);
@@ -6385,7 +6431,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             while (i < n) {
                 i++;
                 lifeS = 0.1;
-                p = fx.allocTop(fx.getTile("fxGlowWhite"), handX, handY, (null : { var __alloc: Int; }));
+                p = fx.allocTop(fx.getTile("fxGlowWhite"), handX, handY, (null : AllocPos));
                 var pT2: h2d.Tile = p.t;
                 pT2.dx = -Std.int(0.5 * pT2.width);
                 pT2.dy = -Std.int(0.5 * pT2.height);
@@ -6406,7 +6452,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             while (i < n) {
                 i++;
                 lifeS = 0.1;
-                p = fx.allocTop(fx.getTile("fxSmallStar"), handX, handY, (null : { var __alloc: Int; }));
+                p = fx.allocTop(fx.getTile("fxSmallStar"), handX, handY, (null : AllocPos));
                 var pT3: h2d.Tile = p.t;
                 pT3.dx = -Std.int(0.5 * pT3.width);
                 pT3.dy = -Std.int(0.5 * pT3.height);
@@ -6431,7 +6477,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     x = lerp(lastHandX, handX, step2 * i);
                     y = lerp(lastHandY, handY, step2 * i);
                     lifeS = 0.4 + 0.15 * i * step2;
-                    p = fx.allocTopNormal(fx.getTile("fxBlurrySmoke"), x, y, (null : { var __alloc: Int; }));
+                    p = fx.allocTopNormal(fx.getTile("fxBlurrySmoke"), x, y, (null : AllocPos));
                     var pT4: h2d.Tile = p.t;
                     pT4.dx = -Std.int(0.5 * pT4.width);
                     pT4.dy = -Std.int(0.5 * pT4.height);
@@ -6452,7 +6498,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     x = lerp(lastHandX, handX, step * i);
                     y = lerp(lastHandY, handY, step * i);
                     lifeS = 0.3 + 0.1 * i * step;
-                    p = fx.allocTop(fx.getTile("fxLineWhite"), x, y, (null : { var __alloc: Int; }));
+                    p = fx.allocTop(fx.getTile("fxLineWhite"), x, y, (null : AllocPos));
                     var pT5: h2d.Tile = p.t;
                     pT5.dx = -Std.int(0.0 * pT5.width);
                     pT5.dy = -Std.int(0.5 * pT5.height);
@@ -6526,7 +6572,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function fxSplitScreen(line: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }): Void {
+    public function fxSplitScreen(line: CutLine): Void {
         var fxQueen: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxQueen);
         if (fxQueen != null) {
             var wrap = MLib.fwrap;
@@ -6579,7 +6625,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var duration: Float = 0.5;
             var redValue: Float = cos(angle) * 0.5 + 0.5;
             var greenValue: Float = sin(angle) * 0.5 + 0.5;
-            var p: HParticle = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, (null : AllocPos));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -6593,7 +6639,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.g = greenValue;
             p.b = 0.5;
             p.set_lifeS(duration);
-            p = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, (null : { var __alloc: Int; }));
+            p = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, (null : AllocPos));
             var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.0 * pT2.width);
             pT2.dy = -Std.int(0.5 * pT2.height);

@@ -8,9 +8,15 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
+
+typedef LavaArea = {
+    var e: en.ltrap.Lava;
+    var rect: tool.CRect;
+}
 
 class Lava extends en.LevelTrap {
-    public static function moveNeighbourLavaDownTo(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>, ref: tool.CRect): Void {
+    public static function moveNeighbourLavaDownTo(map: LevelMap, lavas: Array<LavaArea>, ref: tool.CRect): Void {
         for (l in lavas) {
             var flag: Bool;
             if (l.rect != ref && l.rect.cy < ref.cy) {
@@ -31,7 +37,7 @@ class Lava extends en.LevelTrap {
         }
     }
 
-    public static function adjustLavaBounds(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>): Void {
+    public static function adjustLavaBounds(map: LevelMap, lavas: Array<LavaArea>): Void {
         lavas.sort((a, b) -> -Reflect.compare(a.rect.cy, b.rect.cy));
         for (a in lavas) {
             var touchesLava: Bool = false;
@@ -320,7 +326,7 @@ class Lava extends en.LevelTrap {
         }
     }
 
-    public function getRespawnPoint(e: Entity): { var x: Int; var y: Int; } {
+    public function getRespawnPoint(e: Entity): GridPoint {
         var ref: tool.CPoint = e.lastStablePt.clone();
         var dy: Float = ref.cy - this.cy;
         if ((dy < 0.0 ? -dy : dy) <= 2.0) {
@@ -394,7 +400,7 @@ class Lava extends en.LevelTrap {
         var a: tool.atk.AttackData;
         var pollo: pow.PolloPower;
         var r: Float;
-        var to: { var x: Int; var y: Int; };
+        var to: GridPoint;
         var from: tool.FPoint;
         var e1LastStablePt: tool.CPoint;
         super.cancelVelocities();

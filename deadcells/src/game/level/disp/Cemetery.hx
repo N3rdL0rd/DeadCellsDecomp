@@ -23,12 +23,13 @@ import shader.GlowKey;
 import shader.GradientHiLo;
 import shader.LScatContrib;
 import shader.NormalMap;
+import level.disp.BeholderPit.SpacedTile;
 
 class Cemetery extends BiomeDisp {
     public var biome: String;
     public var cloudGroups: Array<ParallaxGroup>;
     public var sbAlcovesTorches: HSpriteBatch;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var smallDoorTiles: Array<SpacedTile>;
     public var sprites: Array<HSprite>;
     public var glowShader: GlowKey;
     public var normalShader: NormalMap;
@@ -50,7 +51,7 @@ class Cemetery extends BiomeDisp {
             this.level.scroller.addChildAt(this.sbAlcovesTorches, Const.DP_ROOM_WALLS_FX);
         }
         this.smallDoorTiles = [{ tile: "smallDoor", space: 3 }];
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
         this.glowShader = new GlowKey(colorsData);
         this.normalShader = new NormalMap(this.level.norm);
         this.groupMainProps.addShader(this.glowShader);

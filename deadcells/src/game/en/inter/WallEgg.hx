@@ -11,12 +11,17 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
+typedef EggGib = {
+    var e: HSprite;
+    var sy: Float;
+}
+
 class WallEgg extends en.Interactive {
     public static var HATCH_DURATION: Float = 0.7;
     public static var __eclids: Array<Int> = [35915, 47977, 38538];
 
     public var links: Array<HSprite>;
-    public var gibs: Array<{ var e: HSprite; var sy: Float; }>;
+    public var gibs: Array<EggGib>;
     public var veins: Array<HSprite>;
     public var core2: HSprite;
     @:s public var mobData: Pkg_level_LevelTypes_Mob;
@@ -468,7 +473,7 @@ class WallEgg extends en.Interactive {
             @:bypassAccessor e11.scaleY = scaleY3;
             e11.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);}
-        this.gibs = ([] : Array<{ var e: HSprite; var sy: Float; }>);
+        this.gibs = ([] : Array<EggGib>);
         var n: Int = 3;
         {    var assetsGameElements6: SpriteLib = Assets.gameElements;
             var rpParent3: h2d.Object = null;

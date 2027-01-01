@@ -44,9 +44,9 @@ class CryptDemon extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemon", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var spd: Float = 0.2;
-        var colorsData = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var colorsData = new hl.NativeArray<GlowKeyParams>(1);
         colorsData[0] = { inner: 2381531 };
-        var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(colorsData);
+        var colorsData2: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(colorsData);
         var glowShader: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
             glowShader = new GlowKey(null);

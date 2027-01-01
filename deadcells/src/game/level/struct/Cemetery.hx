@@ -9,6 +9,11 @@ import level.ZDoorContentClue;
 import libs.Rand;
 import steam.Api;
 
+typedef ClueRoom = {
+    var c: ZDoorContentClue;
+    var n: RoomNode;
+}
+
 class Cemetery extends level.LevelStruct {
     public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
@@ -47,9 +52,9 @@ class Cemetery extends level.LevelStruct {
         var c: RoomNode = this.rng.arraySplice(cast allCrypts);
         n = super.createNode(null, "CemBigCryptKey", null, null);
         this.addCryptContent(c, 2, n, ZDoorContentClue.CKey);
-        var nativeArray = new hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }>(1);
+        var nativeArray = new hl.NativeArray<ClueRoom>(1);
         nativeArray[0] = cast { n: super.createNode("Treasure", null, null, null), c: ZDoorContentClue.CTreasure };
-        var contents: Array<{ var c: ZDoorContentClue; var n: RoomNode; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var contents: Array<ClueRoom> = cast hl.types.ArrayObj.alloc(nativeArray);
         while (contents.length > 0) {
             if (allCrypts.length <= 0) {
                 break;

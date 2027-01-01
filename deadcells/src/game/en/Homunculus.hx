@@ -1584,7 +1584,7 @@ class Homunculus extends Entity {
             @:bypassAccessor e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
         if (this.eye.visible && !this.cd.hasSetF("eyeFx", 0.02*this.cd.baseFps, false)) {
-            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : AllocPos), null);
             p.colorize(Const.color("HeroEyeHalo"));
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
@@ -1594,7 +1594,7 @@ class Homunculus extends Entity {
             @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
-            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : AllocPos), null);
             p.colorize(Const.color("HeroEyeHalo"));
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();

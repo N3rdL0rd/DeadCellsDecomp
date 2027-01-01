@@ -19,6 +19,7 @@ import libs.misc.Lib;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import tool.GeomTypes.GridPoint;
 
 class ShopMimic extends en.Mob {
     public static var __eclids: Array<Int> = [8914, 32068, 38538];
@@ -1995,7 +1996,7 @@ class ShopMimic extends en.Mob {
             setBonusAtkDecks(this.bonusAtkType);
         }
         this.meleeDeck = ([] : Array<OldSkill>);
-        var key: { function hasNext(): Bool; function next(): OldSkill; } = this.meleeDeckWeights.keys();
+        var key: Iterator<OldSkill> = this.meleeDeckWeights.keys();
         var key2: OldSkill;
         while (key.hasNext()) {
             key2 = key.next();
@@ -2217,17 +2218,17 @@ class ShopMimic extends en.Mob {
         }
     }
 
-    public function getJumpingSpot(): { var x: Int; var y: Int; } {
+    public function getJumpingSpot(): GridPoint {
         var flag: Bool;
         if (this.aTarget != null) {
             flag = this.aTarget.life > 0 && !this.aTarget.destroyed;
         } else {
             flag = false;
         }
-        var list: Array<{ var x: Int; var y: Int; }>;
+        var list: Array<GridPoint>;
         var points: Array<tool.CPoint>;
         if (flag && this.aTarget.get_pf() != null) {
-            list = ([] : Array<{ var x: Int; var y: Int; }>);
+            list = ([] : Array<GridPoint>);
             points = this.aTarget.get_pf().getPoints();
         } else {
             return null;
@@ -2239,7 +2240,7 @@ class ShopMimic extends en.Mob {
         if (this.cd.has("jumpingAway")) {
             for (i in 0...(dh.elementsCount)) {
                 if (!dh.all[i].out) {
-                    var absDx: Float = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i].item : { var x: Int; var y: Int; }).x);
+                    var absDx: Float = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i].item : GridPoint).x);
                     if (!(cast((this : ShopMimic).jumpAwayInf.props.distance, Float) >= absDx)) {
                         dh.all[i].out = true;
                     }
@@ -2247,7 +2248,7 @@ class ShopMimic extends en.Mob {
             }
             for (i2 in 0...(dh.elementsCount)) {
                 if (!dh.all[i2].out) {
-                    var item2: { var x: Int; var y: Int; } = dh.all[i2].item;
+                    var item2: GridPoint = dh.all[i2].item;
                     var ctlPadviewport2 = 100;
                     var viewport2: Viewport = (this : ShopMimic)._level.viewport;
                     var value2: Float = item2.x * 24 - viewport2.x;
@@ -2265,7 +2266,7 @@ class ShopMimic extends en.Mob {
             }
             for (i3 in 0...(dh.elementsCount)) {
                 if (!dh.all[i3].out) {
-                    var item3: { var x: Int; var y: Int; } = dh.all[i3].item;
+                    var item3: GridPoint = dh.all[i3].item;
                     var aTarget3: Entity = (this : ShopMimic).aTarget;
                     var aTargetCellX: Float = aTarget3.cx + aTarget3.xr;
                     var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
@@ -2277,7 +2278,7 @@ class ShopMimic extends en.Mob {
             }
             for (i4 in 0...(dh.elementsCount)) {
                 if (!dh.all[i4].out) {
-                    var ctlIgnored:{var x:Int;var y:Int;} = dh.all[i4].item;
+                    var ctlIgnored:GridPoint = dh.all[i4].item;
                     var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                     all3.score += Math.random() * 5.0;
                 }
@@ -2285,7 +2286,7 @@ class ShopMimic extends en.Mob {
         } else {
             for (i5 in 0...(dh.elementsCount)) {
                 if (!dh.all[i5].out) {
-                    var absDx: Float = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i5].item : { var x: Int; var y: Int; }).x);
+                    var absDx: Float = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i5].item : GridPoint).x);
                     if (!(cast((this : ShopMimic).teleJumpInf.props.range, Int) * (1.0 + Math.abs((this : ShopMimic).aTarget.dx) * 2.0) >= absDx)) {
                         dh.all[i5].out = true;
                     }
@@ -2293,7 +2294,7 @@ class ShopMimic extends en.Mob {
             }
             for (i6 in 0...(dh.elementsCount)) {
                 if (!dh.all[i6].out) {
-                    var item4: { var x: Int; var y: Int; } = dh.all[i6].item;
+                    var item4: GridPoint = dh.all[i6].item;
                     var ctlPadviewport3 = 100;
                     var viewport3: Viewport = (this : ShopMimic)._level.viewport;
                     var value9: Float = item4.x * 24 - viewport3.x;
@@ -2310,14 +2311,14 @@ class ShopMimic extends en.Mob {
             }
             for (i7 in 0...(dh.elementsCount)) {
                 if (!dh.all[i7].out) {
-                    var dx: Float = (cast dh.all[i7].item : { var x: Int; var y: Int; }).x - (this : ShopMimic).aTarget.cx;
+                    var dx: Float = (cast dh.all[i7].item : GridPoint).x - (this : ShopMimic).aTarget.cx;
                     var all5: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
                     all5.score += ((dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) == (this : ShopMimic).aTarget.dir ? 10.0 : 0.0);
                 }
             }
             for (i8 in 0...(dh.elementsCount)) {
                 if (!dh.all[i8].out) {
-                    var item5: { var x: Int; var y: Int; } = dh.all[i8].item;
+                    var item5: GridPoint = dh.all[i8].item;
                     var aTarget4: Entity = (this : ShopMimic).aTarget;
                     var aTargetCellX: Float = aTarget4.cx + aTarget4.xr;
                     var aTargetCenterY: Float = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
@@ -2329,7 +2330,7 @@ class ShopMimic extends en.Mob {
             }
             for (i9 in 0...(dh.elementsCount)) {
                 if (!dh.all[i9].out) {
-                    var ctlIgnored:{var x:Int;var y:Int;} = dh.all[i9].item;
+                    var ctlIgnored:GridPoint = dh.all[i9].item;
                     var all7: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i9];
                     all7.score += Math.random() * 5.0;
                 }

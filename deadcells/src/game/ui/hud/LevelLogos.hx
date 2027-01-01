@@ -3,6 +3,7 @@ package ui.hud;
 
 import ui.LevelCard;
 import ui.WorldMap;
+import tool.GeomTypes.GridPoint;
 
 class LevelLogos {
     public static var TEXTURE_COLUMN_COUNT: Int = 5;
@@ -22,7 +23,7 @@ class LevelLogos {
             return null;
         }
         if (levelId != null && this.textureCoordinateByLevelKind.exists(levelId)) {
-            var levelLogoCoordinate: { var x: Int; var y: Int; } = this.textureCoordinateByLevelKind.get(levelId);
+            var levelLogoCoordinate: GridPoint = this.textureCoordinateByLevelKind.get(levelId);
             var levelLogoTile: h2d.Tile = h2d.Tile.fromTexture(this.levelLogoTexture);
             levelLogoTile.setPosition(levelLogoCoordinate.x, levelLogoCoordinate.y);
             levelLogoTile.setSize(LevelCard.CARD_MAX_WIDTH, LevelCard.CARD_MAX_HEIGHT);

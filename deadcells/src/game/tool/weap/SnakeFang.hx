@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+import tool.TargetHelper.ScoredTarget;
 
 class SnakeFang extends tool.Weapon {
     public var tpArea: tool.Area;
@@ -520,7 +521,7 @@ class SnakeFang extends tool.Weapon {
 
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var rtIndex = 0;
-            th.currents.sort((var0: { var e: Entity; var out: Bool; var score: Float; }, var1: { var e: Entity; var out: Bool; var score: Float; }) -> -Reflect.compare(var0.score, var1.score));
+            th.currents.sort((var0: ScoredTarget, var1: ScoredTarget) -> -Reflect.compare(var0.score, var1.score));
             var entitys: Array<Entity> = ([] : Array<Entity>);
             for (current in th.currents) {
                 if (!current.out) {

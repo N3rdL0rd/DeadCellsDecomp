@@ -16,6 +16,12 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.LogManager;
+import shader.GlowKey.GlowKeyParams;
+
+typedef AmazonBossRushModifiers = {
+    var enabled: Bool;
+    var modifiersEnabled: Bool;
+}
 
 class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     public static var FLASK_GLOW_KEY: Int = 255;
@@ -56,7 +62,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     @:s public var fledChase: Bool;
     @:s public var playingPotionAnim: Bool = false;
     @:s public var playingDeathAnim: Bool = false;
-    @:s public var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; };
+    @:s public var bossRushModifiers: AmazonBossRushModifiers;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool) {
         super(lvl, x, y, k, dmgTier, lifeTier);
@@ -129,7 +135,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 key: (en.mob.AmazonBase.FLASK_GLOW_KEY : Null<Int>)
             };
             var glowInnerColor3: Int = cast(this.infos.glowInnerColor, Int);
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [glow, { inner: glowInnerColor3, outer: this.infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
+            var colorsData: Array<GlowKeyParams> = [glow, { inner: glowInnerColor3, outer: this.infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
             super.setGlowDatas(colorsData, null);
         }
     }
@@ -601,7 +607,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (true) {
                 if (!x.hasNext()) {
                     break;

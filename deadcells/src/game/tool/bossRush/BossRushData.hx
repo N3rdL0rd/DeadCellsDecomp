@@ -3,10 +3,15 @@ package tool.bossRush;
 
 import steam.Api;
 
+typedef UnlockFlag = {
+    var idx: Int;
+    var unlock: Bool;
+}
+
 class BossRushData implements hxbit.Serializable {
     public static var CUSTOM_BR_IDX: Int = 4;
 
-    @:s public var unlockedGameMode: Array<{ var idx: Int; var unlock: Bool; }>;
+    @:s public var unlockedGameMode: Array<UnlockFlag>;
     @:s public var newGameMode: Null<Int>;
     @:s public var unlockCustomMode: Bool;
     @:s @range(4) public var basement: Int;
@@ -17,17 +22,17 @@ class BossRushData implements hxbit.Serializable {
     @:s @range(4) public var top: Int;
     @:s @range(4) public var weapon: Int;
     @:s @range(4) public var material: Int;
-    @:s public var basementUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var capUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var pantUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var skirtUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var skullUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var topUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var weaponUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
-    @:s public var materialUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
+    @:s public var basementUnlock: Array<UnlockFlag>;
+    @:s public var capUnlock: Array<UnlockFlag>;
+    @:s public var pantUnlock: Array<UnlockFlag>;
+    @:s public var skirtUnlock: Array<UnlockFlag>;
+    @:s public var skullUnlock: Array<UnlockFlag>;
+    @:s public var topUnlock: Array<UnlockFlag>;
+    @:s public var weaponUnlock: Array<UnlockFlag>;
+    @:s public var materialUnlock: Array<UnlockFlag>;
 
     public function new() {
-        this.unlockedGameMode = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
+        this.unlockedGameMode = ([] : Array<UnlockFlag>);
         this.unlockedGameMode.push({ idx: 0, unlock: true });
         this.unlockedGameMode.push({ idx: 1, unlock: false });
         this.unlockedGameMode.push({ idx: 2, unlock: false });
@@ -42,14 +47,14 @@ class BossRushData implements hxbit.Serializable {
         this.top = 0;
         this.weapon = 0;
         this.material = 0;
-        this.basementUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.capUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.pantUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.skirtUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.skullUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.topUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.weaponUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.materialUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
+        this.basementUnlock = ([] : Array<UnlockFlag>);
+        this.capUnlock = ([] : Array<UnlockFlag>);
+        this.pantUnlock = ([] : Array<UnlockFlag>);
+        this.skirtUnlock = ([] : Array<UnlockFlag>);
+        this.skullUnlock = ([] : Array<UnlockFlag>);
+        this.topUnlock = ([] : Array<UnlockFlag>);
+        this.weaponUnlock = ([] : Array<UnlockFlag>);
+        this.materialUnlock = ([] : Array<UnlockFlag>);
         var dyn: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).basement : Dynamic).range[0], Float));
         for (i in 0...dyn) {
             this.basementUnlock.push({ idx: i, unlock: i == 0 });

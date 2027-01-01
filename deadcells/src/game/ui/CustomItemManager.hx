@@ -14,6 +14,14 @@ import ui.Text;
 import ui.UIBox;
 import ui.icon.Icon;
 
+typedef ManagerItem = {
+    var cx: Int;
+    var cy: Int;
+    var f: h2d.Flow;
+    var id: String;
+    var isLocked: Bool;
+}
+
 class CustomItemManager extends Process {
     public var blackBG: HSprite;
     public var controller: tool.Controller.ControllerAccess;
@@ -24,7 +32,7 @@ class CustomItemManager extends Process {
     public var sliderScroller: HSprite;
     public var fbItems: FlowBox;
     public var wrapperItem: h2d.Object;
-    public var items: Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>;
+    public var items: Array<ManagerItem>;
     public var flowHelp: h2d.Flow;
     public var wid: Int;
     public var hei: Int;
@@ -59,8 +67,8 @@ class CustomItemManager extends Process {
         this.root.addChildAt(this.fbItems, 1);
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
-        super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t._("Changer de groupe d'objet"), cond: () -> group != null }, { acts: [21], label: Lang.t._("Défaut"), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t._("Sélectionner/Désélectionner tout"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
-        this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>);
+        super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t._("Changer de groupe d'objet"), cond: () -> group != null }, { acts: [21], label: Lang.t._("Défaut"), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t._("Sélectionner/Désélectionner tout"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
+        this.items = ([] : Array<ManagerItem>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
         this.wrapperItem = new h2d.Object(null);
@@ -210,7 +218,7 @@ class CustomItemManager extends Process {
         }
     }
 
-    public function getItemAt(cx: Int, cy: Int): { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; } {
+    public function getItemAt(cx: Int, cy: Int): ManagerItem {
         for (i in this.items) {
             if (i.cx == cx && i.cy == cy) {
                 return i;

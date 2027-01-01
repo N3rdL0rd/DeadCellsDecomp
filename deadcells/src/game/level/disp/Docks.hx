@@ -21,13 +21,14 @@ import shader.Reflected;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.SpriteLib;
+import level.disp.Bridge.Boat;
 
 class Docks extends BiomeDisp {
     public var water: h2d.col.Bounds;
     public var horizonY: Float;
     public var mainY: Float;
     public var frontY: Float;
-    public var boats: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
+    public var boats: Array<Boat>;
     public var sbCaustics: HSpriteBatch;
     public var sbWaterFx: HSpriteBatch;
 
@@ -61,7 +62,7 @@ class Docks extends BiomeDisp {
         this.horizonY = this.water.yMin * 24.0;
         this.mainY = this.horizonY + 24.0;
         this.frontY = this.water.yMax * 24.0;
-        this.boats = ([] : Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>);
+        this.boats = ([] : Array<Boat>);
         var s: TopFx = new TopFx(null);
         this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN_FX);
         var assetsFx: SpriteLib = Assets.fx;

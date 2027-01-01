@@ -4,6 +4,12 @@ package tool;
 import libs.data.GetText;
 import steam.Api;
 
+typedef DlcInfo = {
+    var desc: String;
+    var img: String;
+    var kind: String;
+}
+
 class DLC {
     public static var installMask: Int = 0;
     public static var installMaskCacheDirty: Bool = false;
@@ -25,7 +31,7 @@ class DLC {
         }
     }
 
-    public static function getDLCInfo(id: tool.DLCId): { var desc: String; var img: String; var kind: String; } {
+    public static function getDLCInfo(id: tool.DLCId): DlcInfo {
         switch (id) {
             case RiseOfTheGiant:
                 return { desc: Lang.t._("Deux nouveaux niveaux, deux nouveaux boss et des tonnes de nouveau contenu à explorer et débloquer... Si vous êtes bon... très bon. Voici le plus grand défi auquel vous ferez face dans Dead Cells. Tuez. Mourez. Apprenez. Et mourez encore un peu."), img: "slot_ROTG", kind: Lang.t._("DLC Gratuit") };

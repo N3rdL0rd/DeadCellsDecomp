@@ -9,6 +9,7 @@ import libs.data.GetText.LocaleString;
 import ui.icon.Icon;
 import tool.Weapon;
 import en.Active;
+import tool.GeomTypes.RgbColor;
 
 class LockedDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [13827, 30924, 47977, 38538];
@@ -146,8 +147,8 @@ class LockedDoorButton extends en.Interactive {
                 var value6: Float = value5 + (((n8 & 255 : UInt)) - value5) * 0.5;
                 n9 = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
             case 4:
-                var info: { var b: Int; var g: Int; var r: Int; } = cast n4;
-                var info2: { var b: Int; var g: Int; var r: Int; } = cast n8;
+                var info: RgbColor = cast n4;
+                var info2: RgbColor = cast n8;
                 var clamp10: Float = clamp(0.5);
                 var clamp11: Float = clamp10;
                 var n10: Int = Std.int(info.r + (info2.r - info.r) * clamp10);

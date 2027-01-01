@@ -12,6 +12,12 @@ import libs.Rand;
 import libs.StdUtils.ArrayStd;
 import libs.misc.Lib;
 
+typedef BigRoomCluster = {
+    var exits: Array<RoomNode>;
+    var rooms: Array<RoomNode>;
+    var size: Int;
+}
+
 class DookuCastle extends level.LevelStruct {
     public var wantedSpecialRooms: haxe.ds.EnumValueMap<Dynamic,Array<Dynamic>>;
     public var chosenSpecialRooms: haxe.ds.EnumValueMap<Dynamic,Array<Dynamic>>;
@@ -157,7 +163,7 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public function computeChosenSpecialRooms(): Void {
-        var floor: { function hasNext(): Bool; function next(): SpecialRoomFloor; } = this.specialRoomsCount.keys();
+        var floor: Iterator<SpecialRoomFloor> = this.specialRoomsCount.keys();
         while (floor.hasNext()) {
             var floor: SpecialRoomFloor = floor.next();
             var roomCount: Int = (cast(this.specialRoomsCount.get(floor), Int) : Int) - (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor).length;
@@ -251,8 +257,8 @@ class DookuCastle extends level.LevelStruct {
         return rn;
     }
 
-    public function buildBigRoomAfter(ref: RoomNode, minSize: Int, maxSize: Int, numberOfExits: Int, endRoom: Bool = true, endExit: Bool = true): { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } {
-        var bigRoom: { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } = { rooms: ([] : Array<RoomNode>), exits: ([] : Array<RoomNode>), size: 0 };
+    public function buildBigRoomAfter(ref: RoomNode, minSize: Int, maxSize: Int, numberOfExits: Int, endRoom: Bool = true, endExit: Bool = true): BigRoomCluster {
+        var bigRoom: BigRoomCluster = { rooms: ([] : Array<RoomNode>), exits: ([] : Array<RoomNode>), size: 0 };
         var roomsToExitFrom: Array<RoomNode> = ([] : Array<RoomNode>);
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;

@@ -12,9 +12,14 @@ import ui.FlowBox;
 import ui.Text;
 import ui.icon.Icon;
 
+typedef MobEntry = {
+    var id: String;
+    var spr: HSprite;
+}
+
 class MobSelector extends GridSelector {
     public var groups: Array<Int>;
-    public var mobs: Array<{ var id: String; var spr: HSprite; }>;
+    public var mobs: Array<MobEntry>;
     public var chosenMob: String;
     public var validateCb: ((String) -> Void);
     public var rightFlowHei: Int;
@@ -48,7 +53,7 @@ class MobSelector extends GridSelector {
         var centerFactorY: Null<Float>;
         var root3: h2d.Object;
         var sprPivot: SpritePivot;
-        this.mobs = ([] : Array<{ var id: String; var spr: HSprite; }>);
+        this.mobs = ([] : Array<MobEntry>);
         var mobAtlas: SpriteLib = Assets.lib.get("atlas/monsters.atlas");
         var hSprite: HSprite = mobAtlas.h_get("Zombie", 0.5, 0.5, this.root);
         this.lockedSprite = hSprite;
@@ -110,14 +115,14 @@ class MobSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var mob: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+        var mob: MobEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
         var lockedSprite: HSprite;
         if (mob != null) {
             var hasSeenMob: Bool = pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id);
             if (!hasSeenMob) {
                 lockedSprite = this.lockedSprite;
             } else {
-                var mob2: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+                var mob2: MobEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
                 lockedSprite = mob2.spr;
             }
         } else {
@@ -131,7 +136,7 @@ class MobSelector extends GridSelector {
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
-            var mob3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+            var mob3: MobEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             text = langT.get((cast dataMob.byId.get(mob3.id) : Data.Mob).name, null);
         }
         nameText.set_text(text);
@@ -142,7 +147,7 @@ class MobSelector extends GridSelector {
         return Lang.t._("Select a mob");
     }
 
-    public function mobFromEntry(entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }): String {
+    public function mobFromEntry(entry: GridEntry): String {
         return this.mobs[entry.i].id;
     }
 

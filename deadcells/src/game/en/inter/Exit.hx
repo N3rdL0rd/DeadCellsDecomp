@@ -17,6 +17,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import steam.Api;
+import tool.SpeedrunData.TimedId;
 
 class Exit extends en.Interactive {
     public static var __eclids: Array<Int> = [52268, 47977, 38538];
@@ -342,7 +343,7 @@ class Exit extends en.Interactive {
         } else {
             if (this.destLevel != null) {
                 if (this._level.map.infos.group == Data.Level_group.Transition && this._level.map.infos.nextLevels != null) {
-                    var dataGameTimePerLevel: Array<{ var id: String; var t: Float; }> = cast this._level.game.data.gameTimePerLevel;
+                    var dataGameTimePerLevel: Array<TimedId> = cast this._level.game.data.gameTimePerLevel;
                     var lastMainLevel = dataGameTimePerLevel[dataGameTimePerLevel.length - 1];
                     if (lastMainLevel != null) {
                         var lastMainLevelInfo: Data.Level = Data.level.byId.get(lastMainLevel.id);

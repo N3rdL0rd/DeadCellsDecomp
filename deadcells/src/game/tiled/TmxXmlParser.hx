@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tiled;
 
+import tool.GeomTypes.FloatPoint;
+
 class TmxXmlParser {
     public static var supportedTiledVersion: Array<String> = ["1.4", "1.5", "1.8"];
     public static var tileLayerFormatHelp: String = ("Please make sure that your .tmx file's Tile Layer Format is set to \"Base64 (zlib compressed)\".\n" + "To check this, open \"Map -> Map Properties...\" in Tiled.");
@@ -167,7 +169,7 @@ class TmxXmlParser {
         };
         var pLength: Int = r.readUInt16();
         if (pLength != 0) {
-            object.points = ([] : Array<{ var x: Float; var y: Float; }>);
+            object.points = ([] : Array<FloatPoint>);
             var i: Int = 0;
             while (i < pLength) {
                 i++;
@@ -570,7 +572,7 @@ class TmxXmlParser {
     public static function parsePointList(pl: String, tmxObj: tiled.TmxObject): Void {
         var x: Float;
         var y: Float;
-        var outPoints: Array<{ var x: Float; var y: Float; }> = ([] : Array<{ var x: Float; var y: Float; }>);
+        var outPoints: Array<FloatPoint> = ([] : Array<FloatPoint>);
         var xMin: Float = 3.4028234663852886e+38;
         var xMax: Float = -3.4028234663852886e+38;
         var yMin: Float = 3.4028234663852886e+38;
@@ -601,7 +603,7 @@ class TmxXmlParser {
         tmxObj.y += yMin;
         var pointsLength: Int = tmxObj.points.length;
         for (i in 0...pointsLength) {
-            var p: { var x: Float; var y: Float; };
+            var p: FloatPoint;
             p = tmxObj.points[i];
             tmxObj.points[i] = { x: p.x - xMin, y: p.y - yMin };
         }

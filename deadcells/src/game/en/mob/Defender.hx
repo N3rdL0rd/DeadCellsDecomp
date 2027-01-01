@@ -213,7 +213,7 @@ class Defender extends en.Mob {
         if (this.isOnGround() && super.get_pf() != null && this.protege != null && !this.cd.hasSetS("repos", 0.2, false)) {
             var pf: Platform = super.get_pf();
             var list: Array<Int> = ([] : Array<Int>);
-            var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var intIterator: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (intIterator.hasNext()) {
                 var ctlX = intIterator.next();
                 list.push(ctlX);

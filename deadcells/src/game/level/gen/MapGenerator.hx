@@ -10,6 +10,34 @@ import level.RoomTemplate;
 import level.RoomTemplate.RoomTemplateLink;
 import libs.Rand;
 import libs.misc.Lib;
+import Assets.DynamicMap;
+import level.LevelGen.GeneratedMap;
+import level.LevelGen.GenerationResult;
+
+typedef TemplateContext = {
+    var childRoom: RoomNode;
+    var indexChild: Int;
+    var parentLink: RoomTemplateLink;
+    var parentRoom: RoomNode;
+}
+
+typedef TemplateCandidate = {
+    var cx: Int;
+    var cy: Int;
+    var lnk: RoomTemplateLink;
+    var score: Int;
+    var tpl: RoomTemplate;
+    var useCount: Int;
+}
+
+typedef PlacementCandidate = {
+    var cx: Int;
+    var cy: Int;
+    @:optional var lnk: RoomTemplateLink;
+    var score: Int;
+    @:optional var tpl: RoomTemplate;
+    @:optional var useCount: Null<Int>;
+}
 
 class MapGenerator {
     public static var MAX_TRIES: Int = 2048;
@@ -23,7 +51,7 @@ class MapGenerator {
     public var ldat: Data.Level;
     public var root: RoomNode;
     public var rnd: Rand;
-    public var res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; };
+    public var res: GenerationResult;
     public var ltick: (Void -> Void);
     public var xMin: Int;
     public var xMax: Int;
@@ -33,7 +61,7 @@ class MapGenerator {
     public var allTemplates: Array<RoomTemplate>;
     public var templates: haxe.Constraints.IMap<Dynamic, Dynamic>;
 
-    public function new(ldat: Data.Level, root: RoomNode, rnd: Rand, res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, loadingTick: (Void -> Void)) {
+    public function new(ldat: Data.Level, root: RoomNode, rnd: Rand, res: GenerationResult, loadingTick: (Void -> Void)) {
         this.tries = 0;
         this.rects = new haxe.ds.List<RoomRect>();
         this.placedRooms = null;
@@ -97,7 +125,7 @@ class MapGenerator {
         var h: Int = yMax - yMin;
         var size: Int = w * w + h * h;
         var repeat: Int = 0;
-        var k: { function hasNext(): Bool; function next(): String; } = this.tplUseCounts.keys();
+        var k: Iterator<String> = this.tplUseCounts.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             if ((Data.room.byId.get(k2) : Data.Room) != null && (Data.room.byId.get(k2) : Data.Room).type != null) {
@@ -130,7 +158,7 @@ class MapGenerator {
                 score -= size;
             }
         }
-        var ret: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; } = cast { valid: this.valid, placed: this.placedRooms, root: this.root, score: score, tplRepeat: repeat };
+        var ret: GeneratedMap = cast { valid: this.valid, placed: this.placedRooms, root: this.root, score: score, tplRepeat: repeat };
         if (!this.valid) {
             ret.lastError = this.lastError;
             ret.rects = this.rects;
@@ -276,7 +304,7 @@ class MapGenerator {
             c.template = null;
         }
         for (i in 0...parentRoom.children.length) {
-            var context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; } = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
+            var context: TemplateContext = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
             if (!this.tryPlaceChildren(context)) {
                 return false;
             }
@@ -284,7 +312,7 @@ class MapGenerator {
         return true;
     }
 
-    public function tryPlaceChildren(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Bool {
+    public function tryPlaceChildren(context: TemplateContext): Bool {
         var self = this;
         if (!this.checkLinkConstraint(context.childRoom, context.parentLink)) {
             return false;
@@ -319,11 +347,11 @@ class MapGenerator {
         return true;
     }
 
-    public function chooseTemplate(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } {
+    public function chooseTemplate(validTemplates: Array<TemplateCandidate>, context: TemplateContext): TemplateCandidate {
         this.setTemplatesScore(validTemplates, context);
-        var fn: ((Dynamic, Dynamic) -> Int) = (((a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score) == null ? null : (a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score);
+        var fn: ((Dynamic, Dynamic) -> Int) = (((a: TemplateCandidate, b: TemplateCandidate) -> b.score - a.score) == null ? null : (a: TemplateCandidate, b: TemplateCandidate) -> b.score - a.score);
         validTemplates.sort(fn);
-        var list: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>);
+        var list: Array<TemplateCandidate> = ([] : Array<TemplateCandidate>);
         var i: Int = 0;
         var arr = validTemplates;
         while (i < arr.length) {
@@ -345,7 +373,7 @@ class MapGenerator {
         return cast validTemplates[((Std.int(seed) & 1073741823) : Int) % (b < validTemplatesLength ? b : validTemplatesLength)];
     }
 
-    public function setTemplatesScore(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
+    public function setTemplatesScore(validTemplates: Array<TemplateCandidate>, context: TemplateContext): Void {
         Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
         for (vtpl in validTemplates) {
             var n: Null<Int> = 0;
@@ -411,12 +439,12 @@ class MapGenerator {
         }
     }
 
-    public function getValidTemplates(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }, placedRects: haxe.ds.List<RoomRect>): Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> {
+    public function getValidTemplates(context: TemplateContext, placedRects: haxe.ds.List<RoomRect>): Array<PlacementCandidate> {
         var room: RoomNode = context.childRoom;
         var on: RoomNode = context.parentRoom;
         var at: RoomTemplateLink = context.parentLink;
         var tmpRect: RoomRect = new RoomRect(null, -1, -1, -1, -1);
-        var ret: Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> = ([] : Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }>);
+        var ret: Array<PlacementCandidate> = ([] : Array<PlacementCandidate>);
         var validTemplates: Array<RoomTemplate> = cast this.getTemplates(room, null);
         var validTemplatesLength: Int = validTemplates.length;
         var n: Int = 0;
@@ -493,7 +521,7 @@ class MapGenerator {
                 throw "Template not found: " + node.forcedTemplate.id.toString();
             }
         } else {
-            var m: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = this.templates.get(node.group);
+            var m: DynamicMap = this.templates.get(node.group);
             if (m != null) {
                 var validTemplates2: Array<RoomTemplate> = m.get(node.rType);
                 validTemplates = validTemplates2;

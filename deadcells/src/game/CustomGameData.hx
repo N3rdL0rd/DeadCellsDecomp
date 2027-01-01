@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 import level.GameplayMod;
 
+typedef ForcedItem = {
+    var forgeLevel: Int;
+    var id: String;
+}
+
 class CustomGameData implements hxbit.Serializable {
     @:s public var customName: String = null;
     @:s public var numMaxPotions: Int = -1;
@@ -39,10 +44,10 @@ class CustomGameData implements hxbit.Serializable {
     @:s public var skinsLocked: Array<String>;
     @:s public var preset: Int = -1;
     @:s public var fixedSeed: Int = -1;
-    @:s @noAchiev public var forcedLeftWeapon: { var forgeLevel: Int; var id: String; };
-    @:s @noAchiev public var forcedRightWeapon: { var forgeLevel: Int; var id: String; };
-    @:s @noAchiev public var forcedLeftSkill: { var forgeLevel: Int; var id: String; };
-    @:s @noAchiev public var forcedRightSkill: { var forgeLevel: Int; var id: String; };
+    @:s @noAchiev public var forcedLeftWeapon: ForcedItem;
+    @:s @noAchiev public var forcedRightWeapon: ForcedItem;
+    @:s @noAchiev public var forcedLeftSkill: ForcedItem;
+    @:s @noAchiev public var forcedRightSkill: ForcedItem;
     @:s @noAchiev public var useCustomBindings: Bool = false;
     @:s public var hasLockedTooManyItems: Bool;
     @:s public var randomHead: Bool = false;
@@ -404,7 +409,7 @@ class CustomGameData implements hxbit.Serializable {
         }
     }
 
-    public function weaponIsValid(user: User, weapon: { var forgeLevel: Int; var id: String; }, otherWeapon: { var forgeLevel: Int; var id: String; }): Bool {
+    public function weaponIsValid(user: User, weapon: ForcedItem, otherWeapon: ForcedItem): Bool {
     var isDual: ((Data.Item) -> Bool) = function(i) {
         var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
         for (tag2 in i.tags.castArray()) {

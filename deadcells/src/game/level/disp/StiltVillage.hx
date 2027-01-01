@@ -19,6 +19,11 @@ import shader.Foggy;
 import shader.GlowKey;
 import shader.LScatContrib;
 import shader.Reflected;
+import level.disp.Bridge.Boat;
+
+typedef CloudHeight = {
+    var py: Float;
+}
 
 class StiltVillage extends BiomeDisp {
     public var waterBounds: h2d.col.Bounds;
@@ -26,7 +31,7 @@ class StiltVillage extends BiomeDisp {
     public var horizonY: Float;
     public var reflectY: Float;
     public var frontY: Float;
-    public var boats: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
+    public var boats: Array<Boat>;
     public var sbWaterFx: HSpriteBatch;
     public var cloudGroups: Array<ParallaxGroup>;
     public var glowShader: GlowKey;
@@ -86,7 +91,7 @@ class StiltVillage extends BiomeDisp {
         this.horizonY = this.floorBounds.yMin * 24.0;
         this.reflectY = this.waterBounds.yMin * 24.0;
         this.frontY = this.waterBounds.yMax * 24.0;
-        this.boats = ([] : Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>);
+        this.boats = ([] : Array<Boat>);
         var s: TopFx = new TopFx(null);
         this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN_FX);
         var assetsFx: SpriteLib = Assets.fx;
@@ -98,9 +103,9 @@ class StiltVillage extends BiomeDisp {
         this.fxTorch = "fxTorchTurquoise";
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 16751616, outer: (8868608 : Null<Int>) };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
     }
@@ -569,7 +574,7 @@ class StiltVillage extends BiomeDisp {
         (cast p3.addShader(new LScatContrib(0.25)) : LScatContrib);
         {
             var nlayers: Int = 3;
-            var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = (e2, e) -> {
+            var onSkyCloudAdd: ((CloudHeight, Int) -> Void) = (e2, e) -> {
             var n: Int;
             var this_Py: Float = e2.py;
             var rng: Rand = this.rng;

@@ -68,9 +68,9 @@ class CemeteryGraveCave extends en.Interactive {
         super.initSprite(this._level.slib, "cemeteryGraveCave", 0.5, cast 1, Const.DP_ROOM_BACK, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glow = new GlowKey(colorsData);
         (cast this.spr.addShader(this.glow) : GlowKey);
         var userStory: tool.StoryManager = this._level.game.user.story;
@@ -189,10 +189,10 @@ class CemeteryGraveCave extends en.Interactive {
             var gc: GameCinematic = new GameCinematic();
             var standX = this.getFootX() - 36.0;
             var keySpr: h2d.Bitmap = this.getKeySprite();
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:-32640}];
+            var colorsData: Array<GlowKeyParams> = [{inner:-32640}];
             var glowPower=4.0;
             var glowPowerTween:Tween=null;
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = null;
+            var glowData: GlowKeyParams = null;
             this.consumeKey();
             gc.cm.create({
                 this._level.viewport.track(this, null);

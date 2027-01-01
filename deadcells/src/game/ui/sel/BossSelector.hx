@@ -15,12 +15,19 @@ import steam.Api;
 import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Text;
+import tool.bossRush.BossRushMode.BossRushRouteStep;
+
+typedef PickedBoss = {
+    var idx: Int;
+    var kind: String;
+    var state: Int;
+}
 
 class BossSelector extends GridSelector {
     public var separators: Array<HSprite>;
     public var toggleSwitch: Int;
     public var bossEntry: haxe.ds.IntMap<Dynamic>;
-    public var pickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }>;
+    public var pickedBoss: Array<PickedBoss>;
     public var sectionsCallbacks: Array<((Int) -> Void)>;
     public var parentDoor: en.inter.door.BossRushDoor;
 
@@ -29,7 +36,7 @@ class BossSelector extends GridSelector {
         super();
         this.closeOnValidate = false;
         this.parentDoor = parentDoor;
-        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
+        var nativeArray = new hl.NativeArray<FullControllerAction>(4);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Sélectionner"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         nativeArray[2] = cast { acts: [15], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
@@ -56,7 +63,7 @@ class BossSelector extends GridSelector {
 
     public override function initGrid(): Void {
         this.bossEntry = new haxe.ds.IntMap<Dynamic>();
-        this.pickedBoss = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
+        this.pickedBoss = ([] : Array<PickedBoss>);
         this.separators = ([] : Array<HSprite>);
         this.initEntries(0);
         super.disableScrollTweenOnce();
@@ -100,7 +107,7 @@ class BossSelector extends GridSelector {
         }
     }
 
-    public override function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
+    public override function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): GridEntry {
         var bossesTierData: Data.BossRush = ((Data.bossRush.all))[this.getSectionIndex(i)];
         var bossIndex: Int = i - this.sections[this.getSectionIndex(i)].firstIndex;
         this.bossEntry.set(i, bossesTierData.bosses[bossIndex]);
@@ -116,7 +123,7 @@ class BossSelector extends GridSelector {
 
     public function _pickBoss(i: Int, state: Null<Int>): Void {
         var bossId: String = (this.bossEntry.get(i) : Data.BossRush_bosses).boss.id.toString();
-        var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
+        var filteredPickedBoss: Array<PickedBoss> = ([] : Array<PickedBoss>);
         for (pickedBos in this.pickedBoss) {
             if (pickedBos.kind == bossId) {
                 filteredPickedBoss.push(pickedBos);
@@ -314,7 +321,7 @@ class BossSelector extends GridSelector {
 
     public function getSelectedState(index: Int): Null<Int> {
         var self: BossSelector = this;
-        var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
+        var filteredPickedBoss: Array<PickedBoss> = ([] : Array<PickedBoss>);
         for (pickedBos in this.pickedBoss) {
             if (pickedBos.kind == (self.bossEntry.get(index) : Data.BossRush_bosses).boss.id.toString()) {
                 filteredPickedBoss.push(pickedBos);
@@ -512,7 +519,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function onValidate(): Void {
-        var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
+        var section: GridSection;
         super.onValidate();
         if (super.getEntryAt(this.curX, this.curY).isLocked) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
@@ -540,7 +547,7 @@ class BossSelector extends GridSelector {
     }
 
     public function confirm(): Void {
-        var choosedBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
+        var choosedBosses: Array<BossRushRouteStep> = ([] : Array<BossRushRouteStep>);
         for (entry in this.pickedBoss) {
             if (entry.state > 0) {
                 var sectionIndex: Int = this.getSectionIndex(entry.idx);

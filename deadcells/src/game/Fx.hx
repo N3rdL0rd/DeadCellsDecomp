@@ -27,6 +27,23 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GradientHiLo;
 import shader.RedirectToDisplace;
+import Entity.TailPosition;
+import en.mob.boss.Queen.CutLine;
+import tool.GeomTypes.FloatPoint;
+
+typedef MaskedSprite = {
+    var proc: Process;
+    var spr: HSprite;
+}
+
+typedef CutLineParticle = {
+    var mulLife(default, never): ((Int) -> Void);
+    var userData: CutLineState;
+}
+
+typedef CutLineState = {
+    var isActive: Bool;
+}
 
 @:build(injector.Fx.build())
 class Fx extends Process {
@@ -205,7 +222,7 @@ class Fx extends Process {
         }
     }
 
-    public function allocMultiBatch(batchGroup: SpriteBatchGroup, t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocMultiBatch(batchGroup: SpriteBatchGroup, t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var sb: HSpriteBatch = batchGroup.getObjectFromTile(t.tile);
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var particle: HParticle = this.pool.alloc(sb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
@@ -213,59 +230,59 @@ class Fx extends Process {
         return particle;
     }
 
-    public function allocBg(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocBg(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.bgAddSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocMid(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocMid(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.midAddSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.topAddSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocBgNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocBgNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.bgNormalSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocMobNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocMobNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         return this.allocMultiBatch(this.mobNormalSbGroup, t, x, y, bDontKillEarly, p, ignoreParticleLimit);
     }
 
-    public function allocMobTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocMobTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         return this.allocMultiBatch(this.topMobNormalSbGroup, t, x, y, bDontKillEarly, p, ignoreParticleLimit);
     }
 
-    public function allocMobAdd(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocMobAdd(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         return this.allocMultiBatch(this.mobAddSbGroup, t, x, y, bDontKillEarly, p, ignoreParticleLimit);
     }
 
-    public function allocTopNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocTopNormal(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.topNormalSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocDisplaceBg(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocDisplaceBg(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.bgDisplaceSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocDisplaceMain(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocDisplaceMain(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.mainDisplaceSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocDisplaceTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocDisplaceTop(t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(this.topDisplaceSb, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
 
-    public function allocExternal(externalBatch: HSpriteBatch, t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: { var __alloc: Int; } = null, ignoreParticleLimit: Bool = false): HParticle {
+    public function allocExternal(externalBatch: HSpriteBatch, t: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, p: AllocPos = null, ignoreParticleLimit: Bool = false): HParticle {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         return this.pool.alloc(externalBatch, t, x, y, bDontKillEarly, p, assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], ignoreParticleLimit, this.gravityFactor);
     }
@@ -3677,11 +3694,11 @@ class Fx extends Process {
         }
     }
 
-    public function tailBall(e: Entity, x: Float, y: Float, c: Int, blood: Bool, tAlpha: Float = 0.4, lastTailInfo: { var tailTime: Float; var tailX: Float; var tailY: Float; }): Void {
+    public function tailBall(e: Entity, x: Float, y: Float, c: Int, blood: Bool, tAlpha: Float = 0.4, lastTailInfo: TailPosition): Void {
         if (e.spr.x == 0.0 || e.spr.y == 0.0) {
             return;
         }
-        var lastTail: { var tailTime: Float; var tailX: Float; var tailY: Float; } = (lastTailInfo != null ? lastTailInfo : e.lastTail);
+        var lastTail: TailPosition = (lastTailInfo != null ? lastTailInfo : e.lastTail);
         var t: Float = Sys.time() - lastTail.tailTime;
         lastTail.tailTime = Sys.time();
         if (t < 0.1) {
@@ -3998,7 +4015,7 @@ class Fx extends Process {
         }
     }
 
-    public function createMask(color: Int, add: Null<Bool> = true): { var proc: Process; var spr: HSprite; } {
+    public function createMask(color: Int, add: Null<Bool> = true): MaskedSprite {
         var e: HSprite = Assets.fx.h_get("fxSquareWhite");
         var eColor: h3d.Vector = e.color;
         var color2: Int;
@@ -10486,7 +10503,7 @@ class Fx extends Process {
         var posY2: Float = posY;
         var offset: Int = 90;
         var createSlice: ((Float, Float, Float, Float) -> Void) = function(ang: Float, offX: Float, offY: Float, delay: Float): Void {
-            var p: HParticle = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], posX + offX, posY2 + offY, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], posX + offX, posY2 + offY, (null : AllocPos));
             p.colorize(0xFFFFFF);
             p.scaleX = 7.0;
             p.scaleY = 1.5;
@@ -11267,7 +11284,7 @@ class Fx extends Process {
             i = 0;
             while (i < 10) {
                 i++;
-                p = dookuSb2.pool.alloc(dookuSb2.bgDisplaceSb, dookuSb2.getDisplaceTile("dispFireBig"), pos + rnd(0.0, 3 * GRID, true), arenaMaxY - 18 * GRID + rnd(0.0, 25 * GRID, false), (null : { var __alloc: Int; }), null);
+                p = dookuSb2.pool.alloc(dookuSb2.bgDisplaceSb, dookuSb2.getDisplaceTile("dispFireBig"), pos + rnd(0.0, 3 * GRID, true), arenaMaxY - 18 * GRID + rnd(0.0, 25 * GRID, false), (null : AllocPos), null);
                 p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.03, true);
@@ -20310,7 +20327,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var emitTile69 = assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)];
         var emitterWidth69 = e.wid;
-        var p: HParticle = emitPool69.alloc(sb, emitTile69, e.x + Math.random() * emitterWidth69, e.y, (null : {var __alloc: Int;}), null);
+        var p: HParticle = emitPool69.alloc(sb, emitTile69, e.x + Math.random() * emitterWidth69, e.y, (null : AllocPos), null);
         var waterColor2: Int = cast(this.waterColor, Int);
         p.colorize(waterColor2);
         p.setFadeS(0.3 + Math.random() * 0.2, 0.2, 0.8);
@@ -20325,7 +20342,7 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var emitTile1537 = assetsFxTile2._fxFlatWave[Std.random(assetsFxTile2._fxFlatWave.length)];
         var emitterWidth1537 = e.wid;
-        p = emitPool1537.alloc(sb, emitTile1537, e.x + Math.random() * emitterWidth1537, e.y + Math.random() * 2.0, (null : {var __alloc: Int;}), null);
+        p = emitPool1537.alloc(sb, emitTile1537, e.x + Math.random() * emitterWidth1537, e.y + Math.random() * 2.0, (null : AllocPos), null);
         var waterColor3: Int = cast(this.waterColor, Int);
         p.colorize(waterColor3);
         p.setFadeS(0.15 + Math.random() * 0.1, 0.2, 1.8);
@@ -23357,7 +23374,7 @@ class Fx extends Process {
             var viewport8: Viewport = this.viewport;
             var rpHeight: Float = this.viewport.hei;
 
-            p = pool3.alloc(rainLayer2, fxLineWhite, x, viewport8.realY - viewport8.hei * 0.5 - Math.random() * rpHeight * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+            p = pool3.alloc(rainLayer2, fxLineWhite, x, viewport8.realY - viewport8.hei * 0.5 - Math.random() * rpHeight * (Std.random(2) * 2 - 1), (null : AllocPos), null);
             p.rotation = 1.2560000000000002;
             p.colorize(water);
             p.a = 1.0;
@@ -23440,7 +23457,7 @@ class Fx extends Process {
         var viewport4: Viewport = fx2.viewport;
         var value20: Float = viewport4.realY + viewport4.hei * 0.5 + cast(value18, Float);
         var value21: Float = value19 + Math.random() * (value20 - value19);
-        var p: HParticle = pool2.alloc(windLayer, fxWindGustArray2, x, value21 + fx2.viewport.dy * 65.0, (null : { var __alloc: Int; }), null);
+        var p: HParticle = pool2.alloc(windLayer, fxWindGustArray2, x, value21 + fx2.viewport.dy * 65.0, (null : AllocPos), null);
         p.scaleX = rnd(0.05, 0.4);
         p.scaleY = rnd(0.05, 0.3);
         if (rnd(0.0, 1.0) < 0.5) {
@@ -23707,7 +23724,7 @@ class Fx extends Process {
         var emitterWidth = e.wid;
         var emitterX98Offset = Math.random() * emitterWidth;
         var emitterHeight = e.hei;
-        var p: HParticle = emitPool.alloc(layer, emitTile, emitterX98 + emitterX98Offset, e.y + Math.random() * emitterHeight, (null : {var __alloc: Int;}), null);
+        var p: HParticle = emitPool.alloc(layer, emitTile, emitterX98 + emitterX98Offset, e.y + Math.random() * emitterHeight, (null : AllocPos), null);
         p.setFadeS(maxAlpha + Math.random() * 0.05, 4.8, 4.8);
         p.scaleX = 1.25 + Math.random() * 1.25;
         p.scaleY = 1.3333333333333333 + Math.random() * 0.6666666666666667;
@@ -24408,7 +24425,7 @@ class Fx extends Process {
             if (isSkyHidden2) {
                 continue;
             }
-            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : { var __alloc: Int; }), null);
+            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : AllocPos), null);
             p.rotation = 1.884;
             p.colorize(bgColor);
             p.a = rnd(0.3, 0.9);
@@ -24506,7 +24523,7 @@ class Fx extends Process {
                     flag3 = false;
                 }
                 if (flag3) {
-                    p = fx.pool.alloc(spriteBatchNormal, rainLayer2, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, (null : { var __alloc: Int; }), null);
+                    p = fx.pool.alloc(spriteBatchNormal, rainLayer2, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, (null : AllocPos), null);
                 } else {
                     p = fx.allocBg(rainLayer2, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID);
                 }
@@ -33106,7 +33123,7 @@ class Fx extends Process {
                         while (i < irnd2) {
                             i++;
                             var newPosX: Float = posX + rnd(-posX2 / 2.0, posX2 / 2.0, false);
-                            var p: HParticle = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], newPosX, posY, (null : { var __alloc: Int; }));
+                            var p: HParticle = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], newPosX, posY, (null : AllocPos));
                             var animYr: Float = rnd(1.0, 2.0) * -1.0;
                             var pT: h2d.Tile = p.t;
                             pT.dx = -Std.int(0.5 * pT.width);
@@ -33245,7 +33262,7 @@ class Fx extends Process {
         if (deltaT > 1.0) {
             return;
         }
-        var getInbetweenPos: ((Int, Int) -> { var x: Float; var y: Float; }) = (i: Int, max: Int) -> {
+        var getInbetweenPos: ((Int, Int) -> FloatPoint) = (i: Int, max: Int) -> {
             var lerpVal: Float = i / max;
             var newX: Float = lerp(oldX, x, lerpVal);
             var newY: Float = lerp(oldY, y, lerpVal);
@@ -33265,7 +33282,7 @@ class Fx extends Process {
         p.scaleYMul = 0.74;
         p.set_lifeS(0.12);
         var i: Int;
-        var midPos: { var x: Float; var y: Float; };
+        var midPos: FloatPoint;
         var x1: Float;
         var y1: Float;
         var angVar: Float;
@@ -33599,7 +33616,7 @@ class Fx extends Process {
     }
 
     @:inject
-    public function queenCutLine(cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }): Void {
+    public function queenCutLine(cutLine: CutLine): Void {
         var fxTile: tool.FxTileCache = Assets.fxTile;
         var x1: Float = cutLine.centerX + Math.cos(cutLine.angle) * 2000.0;
         var y1: Float = cutLine.centerY + Math.sin(cutLine.angle) * 2000.0;
@@ -33608,7 +33625,7 @@ class Fx extends Process {
         var color: Int = 43775;
         var thickness: Float = 3.0;
         var duration: Int = 99999;
-        var updateFunction = function(p: { var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }): Void {
+        var updateFunction = function(p: CutLineParticle): Void {
             if (p.userData != null && !p.userData.isActive) {
                 p.mulLife(0);
             }
@@ -33762,7 +33779,7 @@ class Fx extends Process {
         var posMaxY: Float = posMax.y;
         var value2: Float = (cast(posYMirror, Bool) ? (posMinY + Math.random() * (posMaxY - posMinY)) * (Std.random(2) * 2 - 1) : posMinY + Math.random() * (posMaxY - posMinY));
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = pool.alloc(batch, fxTile, offsetX + value * dirMul, offsetY + value2, (null : {var __alloc: Int;}), assetsFxTile._empty[Std.random(assetsFxTile._empty.length)]);
+        var p: HParticle = pool.alloc(batch, fxTile, offsetX + value * dirMul, offsetY + value2, (null : AllocPos), assetsFxTile._empty[Std.random(assetsFxTile._empty.length)]);
         if (destMin != null) {
             if (destMax != null) {
                 var destMinX: Float = destMin.x;

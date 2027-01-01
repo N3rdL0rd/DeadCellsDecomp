@@ -5,6 +5,26 @@ import libs.data.GetText;
 import ui.ControlIcon;
 import ui.Text;
 
+typedef FullControllerAction = {
+    var acts: Array<Int>;
+    var cond: (Void -> Bool);
+    var label: String;
+    var onAdd: ((ControlLabel) -> Void);
+}
+
+typedef ControllerAction = {
+    var acts: Array<Int>;
+    var cond: (Void -> Bool);
+    var label: String;
+}
+
+typedef ExtendedControllerAction = {
+    var acts: Array<Int>;
+    var cond: (Void -> Bool);
+    var label: String;
+    @:optional var onAdd: ((ControlLabel) -> Void);
+}
+
 class ControlLabel extends h2d.Flow {
     public var icons: Array<ControlIcon>;
     public var customIcons: Array<h2d.Bitmap>;

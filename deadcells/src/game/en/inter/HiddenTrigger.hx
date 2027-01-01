@@ -32,12 +32,14 @@ import ui.HUD;
 import libs.Delayer;
 import libs.data.GetText;
 import steam.Api;
+import tool.GeomTypes.HslColor;
+import tool.GeomTypes.TriggerRect;
 
 class HiddenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [60264, 47977, 38538];
 
     @:s public var used: Bool;
-    @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
+    @:s public var r: TriggerRect;
     @:s public var genericEventId: String;
     @:s public var levelId: String;
     @:s public var spotCastleEliteRoom: Marker;
@@ -155,7 +157,7 @@ class HiddenTrigger extends en.Interactive {
                     var roomAt: Room;
                     var roomAt2: Room;
                     var e: en.inter.Examinable;
-                    var achievement: { function hasNext(): Bool; function next(): EAchievement; };
+                    var achievement: Iterator<EAchievement>;
                     var survival: en.mob.AmazonSurvival;
                     var tactic: en.mob.AmazonTactic;
                     switch (genericEventId) {
@@ -231,7 +233,7 @@ class HiddenTrigger extends en.Interactive {
                                             if (rand == null) {
                                                 rand = 1.0;
                                             }
-                                            var triggerability: { var h: Float; var l: Float; var s: Float; } = cast { h: random, s: rand, l: value6 };
+                                            var triggerability: HslColor = cast { h: random, s: rand, l: value6 };
                                             var roomAt2=0;var roomAt=0;var value7=0;var l2=0.;var l3=0.;var l4=0.;
                                             if (triggerability.s == 0.0) {
                                                 var n6: Int = Math.round(triggerability.l * 255.0);

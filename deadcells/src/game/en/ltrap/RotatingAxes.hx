@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+import Entity.TailPosition;
 
 class RotatingAxes extends en.LevelTrap {
     public static var __eclids: Array<Int> = [18034, 41441, 38538];
@@ -19,7 +20,7 @@ class RotatingAxes extends en.LevelTrap {
     public var axe1: HSprite;
     public var chains0: Array<HSprite>;
     public var chains1: Array<HSprite>;
-    public var secondLastTail: { var tailTime: Float; var tailX: Float; var tailY: Float; };
+    public var secondLastTail: TailPosition;
 
     public function new(lvl: pr.Level, x: Int, y: Int, syncGroup: Int, radiusCase: Null<Int> = 4) {
         super(lvl, x, y);

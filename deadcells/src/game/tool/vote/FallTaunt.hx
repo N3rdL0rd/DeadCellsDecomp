@@ -3,6 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 import ui.LogManager;
+import tool.TwitchVote.VoteChoice;
 
 class FallTaunt extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<String>;
@@ -37,7 +38,7 @@ class FallTaunt extends tool.TwitchVote {
         super.setExpireS(10.0);
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         var w: String = this.words.get(v.cmdId);
         var log: LogManager = pr.Game.ME.log;

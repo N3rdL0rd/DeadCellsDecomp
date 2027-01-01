@@ -11,6 +11,11 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
+typedef FrameSpan = {
+    var e: Int;
+    var s: Int;
+}
+
 class Lancer extends en.Mob {
     public static var __eclids: Array<Int> = [11727, 32068, 38538];
 
@@ -373,8 +378,8 @@ class Lancer extends en.Mob {
                     tool.atk.AttackUtils.createFromMobAndHit(this, r.power, null, o);
                 }
             }
-            var list: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
-            var info: { var e: Int; var s: Int; } = null;
+            var list: Array<FrameSpan> = ([] : Array<FrameSpan>);
+            var info: FrameSpan = null;
             var areaHor5: tool.Area = this.areaHor;
             var value26: Float;
             if (areaHor5.relativeTo == null) {
@@ -412,7 +417,7 @@ class Lancer extends en.Mob {
                 var cy: Int = Std.int(value30 / 24.0);
                 if (levelMap.hasCollEq(cx, cy, 225, 1)) {
                     if (info == null) {
-                        var info2: { var e: Int; var s: Int; } = { s: e2, e: 0 };
+                        var info2: FrameSpan = { s: e2, e: 0 };
                         info = info2;
                         list.push(info2);
                     } else {
@@ -803,7 +808,7 @@ class Lancer extends en.Mob {
         var areaHor4: tool.Area;
         var relativeTo25: Entity;
         var relativeTo26: Entity;
-        var info2: { var e: Int; var s: Int; };
+        var info2: FrameSpan;
         var areaHor6: tool.Area;
         var relativeTo27: Entity;
         var relativeTo28: Entity;
@@ -1049,8 +1054,8 @@ class Lancer extends en.Mob {
                 tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, o);
             }
         }
-        var list2: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
-        var info: { var e: Int; var s: Int; } = null;
+        var list2: Array<FrameSpan> = ([] : Array<FrameSpan>);
+        var info: FrameSpan = null;
         var areaHor5: tool.Area = this.areaHor;
         var value40: Float;
         if (areaHor5.relativeTo == null) {

@@ -12,6 +12,10 @@ import h2d.SpriteBatch;
 import libs.misc.Lib;
 import libs.heaps.slib.SpriteLib;
 
+typedef AllocPos = {
+    var __alloc: Int;
+}
+
 @:native("libs.heaps._HParticle.HParticleNode")
 class HParticleNode {
 	public var p: HParticle;
@@ -95,7 +99,7 @@ class ParticlePool {
 		this.excessAllocs = 0;
 	}
 
-	public function alloc(sb: h2d.SpriteBatch, fxTile: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, pos: { var __alloc: Int; }, emptyTile: tool.FxTileCache.FxTile, ignoreParticleLimit: Bool = false, gravityFactor: Float = 1.0): HParticle {
+	public function alloc(sb: h2d.SpriteBatch, fxTile: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, pos: AllocPos, emptyTile: tool.FxTileCache.FxTile, ignoreParticleLimit: Bool = false, gravityFactor: Float = 1.0): HParticle {
 		var node: HParticleNode;
 		var t: h2d.Tile = fxTile.tile;
 		this.particleLimiterPass = Main.ME.options.particleLimiterPass;

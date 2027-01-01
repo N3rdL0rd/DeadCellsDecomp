@@ -18,6 +18,7 @@ import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 import ui.icon.Icon;
+import tool.Save.SaveSlot;
 
 class SaveChoice extends Process {
     public var ts: TitleScreen;
@@ -65,7 +66,7 @@ class SaveChoice extends Process {
             }
         }
         return false;
-    } }, { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+    } }, { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         this.saveMask = new h2d.Mask(0, 0, this.fb);
         this.fSave = new h2d.Flow(this.saveMask);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
@@ -559,11 +560,11 @@ class SaveChoice extends Process {
 }
 
 class SaveWindow extends h2d.Layers {
-    public var si: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; };
+    public var si: SaveSlot;
     public var wid: Int;
     public var hei: Int;
 
-    public function new(save: SaveChoice, wid: Int, hei: Int, si: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }) {
+    public function new(save: SaveChoice, wid: Int, hei: Int, si: SaveSlot) {
         super(null);
         this.si = si;
         this.wid = wid;

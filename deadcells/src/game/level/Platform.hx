@@ -30,7 +30,7 @@ class Platform {
             heights[wid - 1] = cast(null, Int);
         }
         this.heights = heights;
-        var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
+        var x: Iterator<Int> = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
             var x: Int = x.next();
             var h: Int = this.walkY - this.lMap.getCeilY(x, this.walkY, false, false) + 1;
@@ -46,7 +46,7 @@ class Platform {
 
     public function getPoints(): Array<tool.CPoint> {
         var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
+        var x: Iterator<Int> = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
             var x: Int = x.next();
             all.push(new tool.CPoint(x, this.walkY));
@@ -56,7 +56,7 @@ class Platform {
 
     public function getFreePoints(): Array<tool.CPoint> {
         var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
+        var x: Iterator<Int> = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
             var x2: Int = x.next();
             if (this.occupations != null && this.occupations.exists(x2 - this.left)) {

@@ -9,6 +9,7 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class ImpAltar extends en.Interactive {
     public static var __eclids: Array<Int> = [59559, 47977, 38538];
@@ -52,7 +53,7 @@ class ImpAltar extends en.Interactive {
         return false;
     }
 
-    public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
+    public function getSpawnPosition(m: en.mob.Imp): GridPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
             var noColl: Bool = !((this.getLevelMap()).hasColl(element1.x, (element1.y - 1)))

@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool.quadTree;
 
+import tool.GeomTypes.HslColor;
+
 class QuadTree {
     public var boundary: tool.quadTree.QtRectangle;
     public var capacity: Int;
@@ -42,7 +44,7 @@ class QuadTree {
         if (value2 == null) {
             value4 = 1.0;
         }
-        var info: { var h: Float; var l: Float; var s: Float; } = cast { h: value / 100.0, s: value4, l: value5 };
+        var info: HslColor = cast { h: value / 100.0, s: value4, l: value5 };
         var n: Int;
         var n2: Int;
         var n3: Int;

@@ -2985,7 +2985,7 @@ class CustomGame extends Process {
         sliderScroller3.x = x;
         sliderScroller3.y = this.boxScroller.y;
         this.select(this.curWidgetId);
-        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(9);
+        var nativeArray = new hl.NativeArray<FullControllerAction>(9);
         nativeArray[0] = cast { acts: [11, 13], label: ((this.waitingForSeed ? Lang.t.get("Choisir", null) : Lang.t.get("Modifier", null))), cond: function(): Bool {
         if (!this.waitingForSeed) {
             if (this.widgets[this.curWidgetId] != null) {

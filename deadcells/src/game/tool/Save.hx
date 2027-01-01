@@ -4,6 +4,25 @@ package tool;
 import libs.GitVersion;
 import steam.Api;
 
+typedef SaveHeader = {
+    var buildDate: String;
+    var flags: Int;
+    var hsize: Int;
+    var version: String;
+}
+
+typedef SaveSlot = {
+    @:optional var dlcMask: Null<Int>;
+    var exists: Bool;
+    @:optional var header: SaveHeader;
+    var index: Int;
+    @:optional var lastChange: Date;
+    var loadError: Bool;
+    var usable: Bool;
+    @:optional var user: User;
+    @:optional var versionNumber: Null<Float>;
+}
+
 class Save {
     public static var HSIGN: Int = 298757598;
     public static var MIN_BUILD_DATE_COMPAT: String = "2017-04-02";
@@ -109,7 +128,7 @@ class Save {
         return s;
     }
 
-    public static function canUseSave(bytes: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): Bool {
+    public static function canUseSave(bytes: haxe.io.Bytes, header: SaveHeader): Bool {
         if (bytes == null) {
             return true;
         }
@@ -131,7 +150,7 @@ class Save {
             return true;
         }
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
-        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = (bytes == null ? null : tool.Save.readHeader(bytes));
+        var h: SaveHeader = (bytes == null ? null : tool.Save.readHeader(bytes));
         return tool.Save.canUseSave(bytes, h);
     }
 
@@ -182,15 +201,15 @@ class Save {
         return tool.Save.HAS_SLOT_WITH_HOMUNCULUS;
     }
 
-    public static function listSlots(includeUser: Bool = false): Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> {
-    var slots: Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> = [];
+    public static function listSlots(includeUser: Bool = false): Array<SaveSlot> {
+    var slots: Array<SaveSlot> = [];
     var startIndex: Int = 0;
     for (i in startIndex...tool.Save.NUM_SLOTS) {
         var f: String = tool.Save.fileName(i < 0 ? null : i);
         var exists: Bool = tool.File.exists(f);
         var bytes: haxe.io.Bytes = exists ? tool.File.getBytes(f) : null;
-        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = bytes == null ? null : tool.Save.readHeader(bytes);
-        var newSlot: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; } = {
+        var h: SaveHeader = bytes == null ? null : tool.Save.readHeader(bytes);
+        var newSlot: SaveSlot = {
             index: i,
             exists: bytes != null,
             usable: tool.Save.canUseSave(bytes, h),
@@ -372,11 +391,11 @@ class Save {
             var chunk: haxe.io.Bytes = chunks.get(chunkID);
             (@:privateAccess payload.__add((@:privateAccess chunk.b), 0, chunk.length));
         }
-        var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = { version: GitVersion.HASH, buildDate: GitVersion.BUILD_DATE, flags: flags, hsize: 0 };
+        var header: SaveHeader = { version: GitVersion.HASH, buildDate: GitVersion.BUILD_DATE, flags: flags, hsize: 0 };
         return tool.Save.packData(payload.getBytes(), header);
     }
 
-    public static function packData(data: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): haxe.io.Bytes {
+    public static function packData(data: haxe.io.Bytes, header: SaveHeader): haxe.io.Bytes {
         var hsign: Int = 9;
         var dataz: haxe.io.Bytes = haxe.zip.Compress.run(data, hsign);
         var b: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
@@ -425,18 +444,18 @@ class Save {
         return bytes;
     }
 
-    public static function shouldLoadUser(header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): Bool {
+    public static function shouldLoadUser(header: SaveHeader): Bool {
         return header.buildDate >= tool.Save.MIN_BUILD_DATE_COMPAT && header.buildDate <= GitVersion.BUILD_DATE;
     }
 
-    public static function shouldLoadGame(header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): Bool {
+    public static function shouldLoadGame(header: SaveHeader): Bool {
         if (tool.Save.dbgNeverLoad()) {
             return false;
         }
         return header.version == GitVersion.HASH || tool.Save.dbgForceLoad();
     }
 
-    public static function shouldLoadGameData(header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): Bool {
+    public static function shouldLoadGameData(header: SaveHeader): Bool {
         if (header.buildDate >= tool.Save.GAMEDATA_MIN_BUILD_DATE_COMPAT && GitVersion.BUILD_DATE >= header.buildDate) {
             return header.flags & 32 == 0 || header.version == GitVersion.HASH;
         }
@@ -457,7 +476,7 @@ class Save {
         return false;
     }
 
-    public static function readHeader(bytes: haxe.io.Bytes): { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } {
+    public static function readHeader(bytes: haxe.io.Bytes): SaveHeader {
         var p: Int = 0;
         if (bytes.getInt32(p) != tool.Save.HSIGN) {
             return null;
@@ -486,7 +505,7 @@ class Save {
         return { flags: flags, version: version, buildDate: buildDate, hsize: p };
     }
 
-    public static function getPosition(bytes: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }, part: tool.SaveContent): Int {
+    public static function getPosition(bytes: haxe.io.Bytes, header: SaveHeader, part: tool.SaveContent): Int {
         var pos: Int = 0;
         var enumIndex: Int = Type.enumIndex(part);
         for (i in 0...enumIndex) {
@@ -581,7 +600,7 @@ class Save {
 
     public static var oldVersionTable: Array<Array<Int>> = [[-804378740], [-200674474, 606874602], [659563741, 943738301, 221859528, 1817343120, 816883607, 1299404749, -817511705, -174641022, 1579848188], [-540118463, 886188674, -1804773681, 1791922983, 1769186562, 2015355976, 1955298591, -1548467510, 714153292, 2048647256, -1644073503, -1245671096, -321005227, 1654941818, 1549505855, -1504497369, -1778402314, -753430590, -1223957637], [-2080015363, -977649783, 193719374, -1580744304, 85977932, 561051413, -103896663, -129592741, -1641170647], [-819855667, 1250694148, -1283285139, -466672156, 1720158337, -1811022510, -1056641778, 808095981, -1056904947, -1687963410, -1580375919, 1685618166, -623528121, -1207501144, -1091502505, 217236679], [-1862985338, -1549268631, -569893381, 1128941461, 380898530, -46884170, 1839409482, 797675510, -1314463340], [-1912340577, 1615297587, -1306369632, -41924547, -954845278, -578144324, -943125133, 2031123332, -1650711403, 1189584308], [-719679339, -1001899699, -795008774], [-348983682, -638257782, 2070753928, -1979621703, -696284817, 1219745886, -1621749485, 1033978982, 472161394, -971125705, 486269048, 1385146306], [-815447838, -447443362, -860947098, 402090422, 1262608280, -523362984, -1881540413, 476258955, 77154963, 244340360], [-1784451857, -1524894741, 2091635847, -1026245028, 1751933482, 688788595, -1549690154, 665806350, -456545310, -363588980, -571053214, -529248448, 1654010590, -648598109], [1290789430, 765721960, 257038332, -383162259, -1616836812, 376261806, -1241179100, 821723293, 1568589782, 7359863, -141264648, 442085853], [-1573430659, 1714043199, 1988034384, -912084539, 1403244911, 164085880, -125144253, 1779865361, 1771991548, -1910422948, -2079069712], [1701974958, -1295798458, 54362124, 658128203, -456433540, 369133780, 1233766131, -819904730, 36685331, -359052554, 802364857, -1311189618], [-27569502, 320607995, -1303142071, -1049381123, -579597478, -997147736, -1735647196, 985634349], [24361474, 333753785, -366447444]];
 
-    public static function guessVersionNumber(header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): Null<Float> {
+    public static function guessVersionNumber(header: SaveHeader): Null<Float> {
         var bc: haxe.crypto.BaseCode = new haxe.crypto.BaseCode(haxe.io.Bytes.ofString("0123456789abcdef", null));
         var bhash: haxe.io.Bytes = bc.decodeBytes(haxe.io.Bytes.ofString(header.version, null));
         var shortBHash: Int = 0 | bhash.get(0) << 24;

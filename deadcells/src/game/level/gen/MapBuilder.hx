@@ -11,16 +11,17 @@ import level.RoomLinkType;
 import level.RoomNode;
 import level.RoomTemplate.RndBlock;
 import libs.Rand;
+import level.LevelGen.GeneratedMap;
 
 class MapBuilder {
     public var user: User;
     public var infos: Data.Level;
     public var seed: Int;
-    public var genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
+    public var genMapData: GeneratedMap;
     public var rnd: Rand;
     public var roomNodes: Array<RoomNode>;
 
-    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: GeneratedMap, rnd: Rand) {
         this.user = user;
         this.infos = infos;
         this.seed = seed;

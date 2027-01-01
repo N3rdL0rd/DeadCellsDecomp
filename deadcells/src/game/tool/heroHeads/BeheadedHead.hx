@@ -161,7 +161,7 @@ class BeheadedHead extends tool.HeroHead {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var heroHead = this;
-        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -173,7 +173,7 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -185,7 +185,7 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -197,7 +197,7 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         var irnd2: Int = irnd(1, 2);
@@ -214,7 +214,7 @@ class BeheadedHead extends tool.HeroHead {
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
         p.onUpdate = heroHead._headPartUpdate;
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         var irnd3: Int = irnd(1, 2);
@@ -277,7 +277,7 @@ class BeheadedHead extends tool.HeroHead {
             var i: Int = 0;
             while (i < 3) {
                 i++;
-                p = fxDotWhite3.pool.alloc(fxDotWhite3.headAddSb, fxDotWhite, rnd(0.0, 1.7, true) + fxDotWhite3.eyeDir * 4.0, 1.0 + rnd(0.0, 1.7, true), (null : { var __alloc: Int; }), null);
+                p = fxDotWhite3.pool.alloc(fxDotWhite3.headAddSb, fxDotWhite, rnd(0.0, 1.7, true) + fxDotWhite3.eyeDir * 4.0, 1.0 + rnd(0.0, 1.7, true), (null : AllocPos), null);
                 p.colorize(eyeColor);
                 var rnd4: Float = rnd(0.3, 0.5);
                 var heroSpr: HSprite = fxDotWhite3.hero.spr;

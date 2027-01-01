@@ -34,20 +34,22 @@ import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
 import libs.heaps.HParticle.Emitter;
+import level.disp.Bridge.Boat;
+import level.disp.Swamp.FlyingInsect;
 
 class SwampHeart extends BiomeDisp {
     public var water: h2d.col.Bounds;
     public var horizonY: Float;
     public var mainY: Float;
     public var frontY: Float;
-    public var boats: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
+    public var boats: Array<Boat>;
     public var sbWaterFx: HSpriteBatch;
     public var sbPollenFx: HSpriteBatch;
     public var sbDisplaceFx: HSpriteBatch;
     public var mTickVfxTop: HSpriteBatch;
     public var mTickVfxNormal: HSpriteBatch;
     public var parallaxVFillName: String;
-    public var flyingInsects: Array<{ var cd: Float; var dx: Float; var dy: Float; var hbe: HSpriteBE; var type: InsectType; }>;
+    public var flyingInsects: Array<FlyingInsect>;
     public var swampSeq: Int;
 
     public function new(p: pr.Level, map: LevelMap) {
@@ -89,7 +91,7 @@ class SwampHeart extends BiomeDisp {
         this.horizonY = (this.water.yMin + wateryr) * 24.0;
         this.mainY = this.horizonY;
         this.frontY = this.water.yMax * 24.0;
-        this.boats = ([] : Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>);
+        this.boats = ([] : Array<Boat>);
         var s: TopFx = new TopFx(null);
         this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN_FX);
         var assetsFx: SpriteLib = Assets.fx;
@@ -129,9 +131,9 @@ class SwampHeart extends BiomeDisp {
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
         this.junkMode = JunkMode.None;
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(glowShader);
         this.flyingInsects = new Array();
@@ -602,7 +604,7 @@ class SwampHeart extends BiomeDisp {
             var levelViewport: Viewport = this.level.viewport;
             var py: Float = levelViewport.realY - levelViewport.hei * 0.5 - 24.0 + this.level.viewport.dy * 65.0;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var p: HParticle = this.level.fx.allocExternal(this.sbPollenFx, assetsFxTile._Swamp_Pollen[Std.random(assetsFxTile._Swamp_Pollen.length)], px, py, (null : { var __alloc: Int; }));
+            var p: HParticle = this.level.fx.allocExternal(this.sbPollenFx, assetsFxTile._Swamp_Pollen[Std.random(assetsFxTile._Swamp_Pollen.length)], px, py, (null : AllocPos));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -857,13 +859,13 @@ class SwampHeart extends BiomeDisp {
             var animManager2: AnimManager = hbe._animManager;
             hbe._animManager.genSpeed = 1.0;
             hbe.setCenterRatio(0.5, 0.5);
-            var insect: { var cd: Float; var dx: Float; var dy: Float; var hbe: HSpriteBE; var type: InsectType; } = { type: type, hbe: hbe, dx: 1.0, dy: 0.0, cd: 0.0 };
+            var insect: FlyingInsect = { type: type, hbe: hbe, dx: 1.0, dy: 0.0, cd: 0.0 };
             this.resetInsect(insect);
             this.flyingInsects.push(insect);
         }
     }
 
-    public function resetInsect(insect: { var cd: Float; var dx: Float; var dy: Float; var hbe: HSpriteBE; var type: InsectType; }): Void {
+    public function resetInsect(insect: FlyingInsect): Void {
         var dir: Int = 2 * Std.random(2) - 1;
         var speed: Float;
         switch (insect.type) {

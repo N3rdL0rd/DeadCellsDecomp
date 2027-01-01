@@ -18,6 +18,20 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie;
+import en.mob.AmazonBase.AmazonBossRushModifiers;
+import tool.GeomTypes.GridPoint;
+
+typedef TacticBossRushModifiers = {
+    var airShootArrowCount: Int;
+    var shootChargeMultiplier: Float;
+    var shootChargeTriggerDelay: Float;
+}
+
+typedef AimLine = {
+    var angle: Float;
+    var centerX: Float;
+    var centerY: Float;
+}
 
 class AmazonTactic extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [52880, 31269, 32068, 38538];
@@ -71,7 +85,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     public var bossRoomHitBeforeJump: Int = 0;
     public var bossRoomHitCount: Int = 0;
     public var bossRoomJumpAway: Bool = false;
-    @:s public var tacticBossRushModifiers: { var airShootArrowCount: Int; var shootChargeMultiplier: Float; var shootChargeTriggerDelay: Float; };
+    @:s public var tacticBossRushModifiers: TacticBossRushModifiers;
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
@@ -254,7 +268,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var cd3: tool.Cooldown;
-            var newPos: { var x: Int; var y: Int; };
+            var newPos: GridPoint;
             if(!this.cd.has("behindDoor")){
                 this.tpResistance(true);
                 this.hasGravity = true;
@@ -861,7 +875,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var shootStartY2: Int = this.get_shootStartY();
             var dy: Int = Std.int(Math.sin(ang) * dist);
             var farTarget: tool.FPoint = new tool.FPoint(x, shootStartY2 - dy);
-            var ptUnderLine: Array<{x:Int,y:Int}> = cast Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
+            var ptUnderLine: Array<GridPoint> = cast Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
             a.removeTag(19);
             var heroX: Float = hero.getFootX();
             var heroCenterY: Float = hero.getCenterY();
@@ -1017,7 +1031,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             };
             var arrowCount: Int = 3;
             var bossRushModifiers = this.bossRushModifiers;
-            var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; };
+            var bossRushModifiers3: AmazonBossRushModifiers;
             if (bossRushModifiers.enabled && !this.bossRushModifiers.modifiersEnabled){
                 arrowCount = 2;
             } else {
@@ -1467,7 +1481,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         super.destroy();
     }
 
-    public function getSpotPosition(): { var x: Int; var y: Int; } {
+    public function getSpotPosition(): GridPoint {
         if (super.inBossRoom()) {
             var targetSpotMarker: Marker = (this.bossRoomJumpAway ? this.acrossBossRoomAirShootStartSpot : this.acrossBossRoomAirShootTargetSpot);
             if (targetSpotMarker != null) {
@@ -1508,7 +1522,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var checkHeroDistToSpot: Float;
         var checkHeroDistUpToSpot: Array<Float> = (untyped [0.0]);
         var checkSpotHasHeroOnTrajectory: Bool = true;
-        var checkLine: { var angle: Float; var centerX: Float; var centerY: Float; } = null;
+        var checkLine: AimLine = null;
         var isInIdealRange: ((Float) -> Bool) = function(distance: Float): Bool {
             return distance >= minPreferredDistance && distance <= maxPreferredDistance;
         };

@@ -142,7 +142,7 @@ class AxeStatue extends en.Mob {
             this.hideSpr.setFrame(0);
             this.hideSpr.get_anim().stopWithoutStateAnims(null, null);
             (cast this.hideSpr.addShader(new Stone(3.0, 1.25)) : Stone);
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: cast(this.infos.props.color, Int) }];
+            var colorsData: Array<GlowKeyParams> = [{ inner: cast(this.infos.props.color, Int) }];
             this.glowShader = new GlowKey(colorsData);
             (cast this.hideSpr.addShader(this.glowShader) : GlowKey);
             this._level.scroller.addChildAt(this.hideSpr, Const.DP_ROOM_BACK_FX);
@@ -443,7 +443,7 @@ class AxeStatue extends en.Mob {
 
     public function changeStatueGlowColor(inner: Int, outer: Int): Void {
         if (this.glowShader != null) {
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: inner, outer: outer }];
+            var colorsData: Array<GlowKeyParams> = [{ inner: inner, outer: outer }];
             this.glowShader.setGlowDatas(colorsData);
         }
     }

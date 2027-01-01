@@ -9,6 +9,27 @@ import haxe.macro.Context;
 
 #if potools
 
+typedef GetTextConfig = {
+    var ?codePath: String;
+    var ?codeIgnore: EReg;
+    var potFile: String;
+    var ?deprecatedFile: String;
+    var ?cdbFiles: Array<String>;
+    var ?refPoFile: String;
+    var ?refDeprecatedPoFile: String;
+    var ?cdbSpecialId: Array<CdbSpecialId>;
+}
+
+typedef CdbSpecialId = {
+    var ereg: EReg;
+    var field: String;
+}
+
+typedef TranslationEntry = {
+    var id: String;
+    var str: String;
+}
+
 typedef POData = Array<POEntry>;
 
 typedef POEntry = {
@@ -219,7 +240,7 @@ class GetText {
 	#if potools
 
 	#if castle
-	public static function doParseGlobal( conf: {?codePath:String, ?codeIgnore:EReg, potFile:String, ?deprecatedFile: String, ?cdbFiles:Array<String>, ?refPoFile:String, ?refDeprecatedPoFile: String, ?cdbSpecialId: Array<{ereg: EReg, field: String}>} ){
+	public static function doParseGlobal( conf: GetTextConfig ){
 
 		var data : POData = [];
 		data.push( POTools.mkHeaders([
@@ -361,7 +382,7 @@ class GetText {
 	}
 
 	#if castle
-	static function exploreCDB( filesList:Array<String>, data:POData, strMap:Map<String,Bool>, ?cdbSpecialId: Array<{ereg: EReg, field: String}> ){
+	static function exploreCDB( filesList:Array<String>, data:POData, strMap:Map<String,Bool>, ?cdbSpecialId: Array<CdbSpecialId> ){
 		for( file in filesList ){
 			Sys.println("  -> "+file);
 			var cbdData = cdb.Parser.parse( sys.io.File.getContent(file), false );
@@ -550,7 +571,7 @@ class MoReader
 
 class MOWriter {
 
-	public static function generate( arr : Array<{id: String, str: String}> ){
+	public static function generate( arr : Array<TranslationEntry> ){
 		var arr = arr.filter(function(o) return o.id != null && o.str != null && o.str != "" && o.id != "");
 
 		var O = 28;

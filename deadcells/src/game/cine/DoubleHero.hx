@@ -405,7 +405,7 @@ class DoubleHero extends GameCinematic {
                 var random: Float = Std.random(customStageWidth);
                 var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 var rand: Float = 0.9 + Math.random() * 0.4999999999999999;
-                var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * rand, (null : { var __alloc: Int; }), null);
+                var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * rand, (null : AllocPos), null);
                 var c1_2: Int = (Std.random(2) == 0 ? c1 : c2);
                 p.colorize(c1_2);
                 p.setFadeS((0.6 + Math.random() * 0.4) * (0.2 + 0.8 * (1.0 - z)), 0.9, 1.0);

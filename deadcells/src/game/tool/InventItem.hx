@@ -6,6 +6,11 @@ import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import tool.Weapon;
 
+typedef CountdownDisplay = {
+    var i: Int;
+    @:optional var max: Null<Int>;
+}
+
 class InventItem implements hxbit.Serializable {
     public static var DEFAULT_TIER_IF_NULL: Int = 1;
 
@@ -143,7 +148,7 @@ class InventItem implements hxbit.Serializable {
     @:s public var overridedMoneyValue: Null<Int>;
     public var _itemData: Data.Item;
 
-    public dynamic function getCountdown(): { var i: Int; @:optional var max: Null<Int>; } {
+    public dynamic function getCountdown(): CountdownDisplay {
         return null;
     }
 

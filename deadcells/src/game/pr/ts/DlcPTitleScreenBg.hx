@@ -13,6 +13,25 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+import pr.ts.ClassicTitleScreenBg.TitleBird;
+
+typedef WindSprite = {
+    var e: HSprite;
+    var r: Float;
+    var rotPow: Float;
+    var sXPow: Float;
+    var sYPow: Float;
+}
+
+typedef BatchedTitleGrass = {
+    var alpha: Float;
+    var dr: Float;
+    var e: HSpriteBE;
+    var ox: Float;
+    var oy: Float;
+    var r: Float;
+    var s: Float;
+}
 
 class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var gameOverVersion: Bool;
@@ -33,9 +52,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var lowCloudsBack: HSprite;
     public var lowCloudsFront: HSprite;
     public var topClouds: HSprite;
-    public var windInfluenceObj: Array<{ var e: HSprite; var r: Float; var rotPow: Float; var sXPow: Float; var sYPow: Float; }>;
-    public var birds: Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>;
-    public var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
+    public var windInfluenceObj: Array<WindSprite>;
+    public var birds: Array<TitleBird>;
+    public var grass: Array<BatchedTitleGrass>;
 
     public function new(wrapper: h2d.Object, titleLib: SpriteLib, gameOverVersion: Bool = false) {
         this.gameOverVersion = false;
@@ -78,9 +97,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
 
     public override function initTitleScreen(): Void {
         var grassCount: Int = 30;
-        this.grass = ([] : Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>);
-        this.windInfluenceObj = ([] : Array<{ var e: HSprite; var r: Float; var rotPow: Float; var sXPow: Float; var sYPow: Float; }>);
-        this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
+        this.grass = ([] : Array<BatchedTitleGrass>);
+        this.windInfluenceObj = ([] : Array<WindSprite>);
+        this.birds = ([] : Array<TitleBird>);
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -947,7 +966,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var i = 0;
         for (e in this.grass) {
             var value12: Float = 6.28 * i;
-            var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
+            var grass: Array<BatchedTitleGrass>;
             grass = cast this.grass;
             var off: Float = value12 / this.grass.length;
             var eR: Float = e.r;
@@ -1431,7 +1450,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg3.rawTile.dy = iPoint2.y;
         var rawTileHeight3: Int = bg3.rawTile.height;
         var value2: Float = Math.random() * 33.0;
-        var p: HParticle = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 - value2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var p: HParticle = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 - value2, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.colorize(202020, 0.99);
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
@@ -1525,7 +1544,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg5.rawTile.dy = iPoint4.y;
         var rawTileHeight6: Int = bg5.rawTile.height;
         var value7: Float = Math.random() * 33.0;
-        p = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand2, rawTileHeight6 - value7, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand2, rawTileHeight6 - value7, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.colorize(202020, 0.99);
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
@@ -1581,7 +1600,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = iPoint.y;
         var x: Float = value + bg2.rawTile.width;
         var y: Float = -67.0 + Math.random() * 234.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), x, y, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), x, y, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.setFadeS((this.gameOverVersion ? 1.0 : 0.4 + Math.random() * 0.09999999999999998), 0.6, 0.6);
         p.scaleX = 15.0 + Math.random() * 25.0;
         p.scaleY = 4.0 + Math.random() * 2.0;
@@ -1684,7 +1703,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dy = iPoint2.y;
             var rawTileHeight3: Float = bg3.rawTile.height;
             var rand2: Float = 0.6 + Math.random() * 0.35;
-            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 * rand2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 * rand2, (null : AllocPos), (null : tool.FxTileCache.FxTile));
             var n: Int = (this.gameOverVersion ? 0 : 9849115);
             p.colorize(n);
             var rand3: Float = 0.05 + Math.random() * 0.09999999999999999;
@@ -1794,7 +1813,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dy = iPoint2.y;
             var value5: Float = (bg3.rawTile.height:Float) + padding;
             var y: Float = negPadding2 + Math.random() * (value5 - negPadding2);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), x, y, (null:AllocPos), null);
             p.colorize(bigDustColor);
             p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * bigDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
@@ -1891,7 +1910,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             bg5.rawTile.dy = iPoint4.y;
             var value17: Float = (bg5.rawTile.height:Float) + padding;
             var y: Float = negPadding2 + Math.random() * (value17 - negPadding2);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), x, y, (null:AllocPos), null);
             p.colorize(smallDustColor);
             p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * smallDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.2 + Math.random() * 0.2);

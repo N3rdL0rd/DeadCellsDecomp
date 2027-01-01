@@ -48,6 +48,13 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import libs.heaps.HParticle.Emitter;
+import level.BiomeDisp.SizedTile;
+import level.disp.Astrolab.CornerTile;
+
+typedef ScaledBatchElement = {
+    var baseScale: Float;
+    var hbe: HSpriteBE;
+}
 
 class Lighthouse extends DynamicBiomeDisp {
     public var waterBounds: h2d.col.Bounds;
@@ -78,10 +85,10 @@ class Lighthouse extends DynamicBiomeDisp {
     public var fireSBBack: HSpriteBatch;
     public var smogEmitter: Emitter;
     public var smogEmitterVerticalOffsetCase: Float;
-    public var flameFxArray: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
-    public var flameFxArray2: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
-    public var smogFx: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
-    public var flameFxBackArray: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
+    public var flameFxArray: Array<ScaledBatchElement>;
+    public var flameFxArray2: Array<ScaledBatchElement>;
+    public var smogFx: Array<ScaledBatchElement>;
+    public var flameFxBackArray: Array<ScaledBatchElement>;
     public var fireMaxEntities: Int;
     public var incFlamePool: Int;
     public var fireVerticalRange: Int;
@@ -140,16 +147,16 @@ class Lighthouse extends DynamicBiomeDisp {
         this.fireVerticalRange = 3;
         this.incFlamePool = -1;
         this.fireMaxEntities = 50;
-        this.flameFxBackArray = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.smogFx = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxArray2 = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxArray = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
+        this.flameFxBackArray = ([] : Array<ScaledBatchElement>);
+        this.smogFx = ([] : Array<ScaledBatchElement>);
+        this.flameFxArray2 = ([] : Array<ScaledBatchElement>);
+        this.flameFxArray = ([] : Array<ScaledBatchElement>);
         this.smogEmitterVerticalOffsetCase = -2.0;
         this.reflectedHero = false;
         this.fireUnitWidth = 15;
         this.ideck = new RandDeck(null);
         Assets.loadAtlas(DynamicLoadAtlas.FxServante);
-        var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: true };
+        var blendConf: BlendConfiguration = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: true };
         this.tileRoses = ([] : Array<HSpriteBE>);
         super(p, m, biome1, biome2, blendConf, Data.level.byId.get("Lighthouse").parallax);
         this.tw = new Tweenie(60.0);
@@ -228,7 +235,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         this.sbWaterFx = new HSpriteBatch(assetsFx2.pages[0], s);
         this.sbWaterFx.hasRotationScale = true;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 3400932, outer: 2599080 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 3400932, outer: 2599080 }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
         if (this.level.listCurrentQuadElements != null) {
@@ -568,10 +575,10 @@ class Lighthouse extends DynamicBiomeDisp {
                 this.sbBottom.parent.removeChild(this.sbBottom);
             }
         }
-        this.flameFxArray = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxArray2 = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.smogFx = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxBackArray = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
+        this.flameFxArray = ([] : Array<ScaledBatchElement>);
+        this.flameFxArray2 = ([] : Array<ScaledBatchElement>);
+        this.smogFx = ([] : Array<ScaledBatchElement>);
+        this.flameFxBackArray = ([] : Array<ScaledBatchElement>);
         Assets.disposeAtlas(DynamicLoadAtlas.LevelFire);
     }
 
@@ -787,7 +794,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var p: HParticle;
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            p = this.level.fx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), (null : { var __alloc: Int; }));
+            p = this.level.fx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), (null : AllocPos));
             p.colorize(65509);
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 1.0);
             p.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
@@ -804,7 +811,7 @@ class Lighthouse extends DynamicBiomeDisp {
             i++;
             var t = this.level.fx.getDisplaceTile("dispFire");
             var owner = this.level.fx;
-            p = owner.allocExternal(this.level.fx.topDisplaceSb, t, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), (null : { var __alloc: Int; }));
+            p = owner.allocExternal(this.level.fx.topDisplaceSb, t, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), (null : AllocPos));
             p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
             p.rotation = Math.random() * 6.28;
             p.dr = (0.02 + Math.random() * 0.009999999999999998) * (Std.random(2) * 2 - 1);
@@ -954,7 +961,7 @@ class Lighthouse extends DynamicBiomeDisp {
         for (c2 in corners) {
             c = c2;
             var flip: Bool = false;
-            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; } = null;
+            var t: SizedTile = null;
             var enumIndex: Int = Type.enumIndex(c.type);
             switch (enumIndex) {
                 case 0:
@@ -983,8 +990,8 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             super.addPixelTile(this.groupGameplayProps, t2, c.x * 24 + offsetX, c.y * 24, null, abortFlags, null, null, null, null);
         }
-        var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "wallTopCornerSmall", angleSize: 2 }, { tileName: "wallTopCornerMedium", angleSize: 3 }];
-        var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "wallCornerSmall", angleSize: 2 }, { tileName: "wallCornerMedium", angleSize: 3 }];
+        var topCornerTiles: Array<CornerTile> = [{ tileName: "wallTopCornerSmall", angleSize: 2 }, { tileName: "wallTopCornerMedium", angleSize: 3 }];
+        var botCornerTiles: Array<CornerTile> = [{ tileName: "wallCornerSmall", angleSize: 2 }, { tileName: "wallCornerMedium", angleSize: 3 }];
         var innerSel2: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(NoDeco, Collision, OneWay, UnderOneWay, WallUsed), Compare.Equal, 0, null);
         var outerSel2: Selector = new Selector(0, DecoFlags.mask(NoDeco, BgWall, Collision, UnderOneWay, WallUsed), Compare.Equal, 0, null);
         var corners = this.lmap.parser.getCorners(innerSel2, outerSel2, true);
@@ -1010,7 +1017,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     hdir = -1;
                     vdir = -1;
             }
-            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
+            var cornerTiles: Array<CornerTile> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib = this.level.slib;
                 var rpName = ct.tileName;

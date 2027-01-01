@@ -16,14 +16,34 @@ import libs.heaps.slib.SpritePivot;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.SpriteLib;
+import level.disp.AncientTemple.HoleRay;
+
+typedef ShelfSmoke = {
+    var roomWidth: Int;
+    var roomX: Int;
+    var shelf: ShelfScroller;
+    var speed: Float;
+    var sprites: Array<DynElem>;
+    var width: Int;
+}
+
+typedef ShelfScroller = {
+    var delta: Float;
+    var maxDelta: Int;
+    var roomWidth: Int;
+    var roomX: Int;
+    var sprite: HSprite;
+    var xmin: Int;
+    var ymin: Int;
+}
 
 class CastleAlchemy extends Castle {
-    public var smokes: Array<{ var roomWidth: Int; var roomX: Int; var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; }; var speed: Float; var sprites: Array<DynElem>; var width: Int; }>;
-    public var shelvesScroll: Array<{ var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; }>;
+    public var smokes: Array<ShelfSmoke>;
+    public var shelvesScroll: Array<ShelfScroller>;
 
     public function new(p: pr.Level, m: LevelMap, biome: String) {
-        this.shelvesScroll = ([] : Array<{ var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; }>);
-        this.smokes = ([] : Array<{ var roomWidth: Int; var roomX: Int; var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; }; var speed: Float; var sprites: Array<DynElem>; var width: Int; }>);
+        this.shelvesScroll = ([] : Array<ShelfScroller>);
+        this.smokes = ([] : Array<ShelfSmoke>);
         super(p, m, biome);
         this.fxTorch = "fxTorchRed";
     }
@@ -165,7 +185,7 @@ class CastleAlchemy extends Castle {
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
         be.colorize(addColor);
         var nrays = (xmax - xmin) * 4;
-        var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
+        var rays: Array<HoleRay> = ([] : Array<HoleRay>);
             for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
             var be: HSpriteBE = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
@@ -209,12 +229,12 @@ class CastleAlchemy extends Castle {
         this.godRays.push(cast { room: room, mask: bgAddMask, rays: rays });
     }
 
-    public function addShelvesScroller(posX: Int, posY: Int, maxDelta: Int, name: String, roomX: Int, roomWidth: Int): { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } {
+    public function addShelvesScroller(posX: Int, posY: Int, maxDelta: Int, name: String, roomX: Int, roomWidth: Int): ShelfScroller {
         var tile: h2d.Tile = this.level.slib.getTile(name);
         var sprite: libs.heaps.slib.HSprite = this.level.slib.h_get(name);
         sprite.x = posX;
         sprite.y = posY;
-        var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: libs.heaps.slib.HSprite; var xmin: Int; var ymin: Int; } = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: (0 : Float) };
+        var shelf: ShelfScroller = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: (0 : Float) };
         this.shelvesScroll.push(shelf);
         this.level.scroller.addChildAt(sprite, Const.DP_BACKGROUND);
         return shelf;
@@ -296,7 +316,7 @@ class CastleAlchemy extends Castle {
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
                 var grRoom2: Room = gr.room;
                 var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
-                for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
+                for (e in (cast gr.rays : Array<HoleRay>)) {
                     var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float = (vp.x - xmid) * (1.0 - e.z);

@@ -138,7 +138,7 @@ class KillKingCinem extends KeyframesCinematic {
             var rockPart: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
             var rockPart2: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
             var value2: Float = Math.random() * 150.0;
-            p = this.fxPool.alloc(this.fxSbNormal, rockPart2, x, y + value2, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSbNormal, rockPart2, x, y + value2, (null : AllocPos), null);
             var pX: Float = p.x;
             var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value3: Float = customStageWidth / this.fxSbAdd.scaleX;
@@ -247,7 +247,7 @@ class KillKingCinem extends KeyframesCinematic {
             var rockPart3: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._rockPart;
             var rockPart4: tool.FxTileCache.FxTile = assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)];
             var value18: Float = Math.random() * 100.0;
-            p = this.fxPool.alloc(this.fxSbNormal, rockPart4, x, y + value18, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSbNormal, rockPart4, x, y + value18, (null : AllocPos), null);
             z = 0.5 + Math.random() * 0.5;
             p.colorize(6174546);
             p.setFadeS(1.0, 0.7 + Math.random() * 0.8, 1.0 + Math.random());
@@ -355,7 +355,7 @@ class KillKingCinem extends KeyframesCinematic {
                 }
             }
             var rand: Float = 0.5 + Math.random() * 0.6000000000000001;
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : AllocPos), null);
             p.colorize(3159397);
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
             var rand2: Float = z * (0.15 + Math.random() * 0.35);
@@ -451,7 +451,7 @@ class KillKingCinem extends KeyframesCinematic {
         }
         var value7: Float = (n4 : Float) + padding;
         var y: Float = negPadding2 + Math.random() * (value7 - negPadding2);
-        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, dustLensFG, x, y, (null : { var __alloc: Int; }), null);
+        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, dustLensFG, x, y, (null : AllocPos), null);
         p.colorize(c);
         p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * a, 0.0, 1.0);
         var rand: Float = 0.4 + z * (0.5 + Math.random() * 0.5);
@@ -498,7 +498,7 @@ class KillKingCinem extends KeyframesCinematic {
         }
         var value16: Float = (n10 : Float) + padding2;
         var y2: Float = negPadding4 + Math.random() * (value16 - negPadding4);
-        var p2: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust, x2, y2, (null : { var __alloc: Int; }), null);
+        var p2: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust, x2, y2, (null : AllocPos), null);
         p2.colorize(c);
         p2.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z2)) * a, 0.0, 1.0);
         var rand2: Float = 0.4 + z2 * (0.2 + Math.random() * 0.2);
@@ -546,7 +546,7 @@ class KillKingCinem extends KeyframesCinematic {
         }
         var value25: Float = (n16 : Float) + padding3;
         var y3: Float = negPadding6 + Math.random() * (value25 - negPadding6);
-        var p3: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust2, x3, y3, (null : { var __alloc: Int; }), null);
+        var p3: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust2, x3, y3, (null : AllocPos), null);
         p3.colorize(c);
         p3.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z3)) * a, 0.0, 1.0);
         var rand3: Float = 0.4 + z3 * (0.2 + Math.random() * 0.2);

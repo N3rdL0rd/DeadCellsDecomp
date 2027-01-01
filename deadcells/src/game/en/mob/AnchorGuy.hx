@@ -8,6 +8,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
+import tool.GeomTypes.GridPoint;
 
 class AnchorGuy extends en.Mob {
     public static var __eclids: Array<Int> = [20797, 32068, 38538];
@@ -383,7 +384,7 @@ class AnchorGuy extends en.Mob {
         return false;
     }
 
-    public function getAnchorPosition(): { var x: Int; var y: Int; } {
+    public function getAnchorPosition(): GridPoint {
         return { x: this.anchorAmmo.cx, y: this.anchorAmmo.cy };
     }
 

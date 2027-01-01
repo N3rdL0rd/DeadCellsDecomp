@@ -6,13 +6,14 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.ColorLerpText;
 import ui.PopDamage;
+import Assets.CustomFont;
 
 class PopDamageSts extends PopDamage {
     public var dy: Float;
     public var dx: Float;
     public var dyFallOffSpeed: Float;
 
-    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }) {
+    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont) {
         this.dyFallOffSpeed = 0.18;
         this.dx = 0.0;
         this.dy = 0.0;
@@ -24,7 +25,7 @@ class PopDamageSts extends PopDamage {
         this.dx = dirSourceToTarget * (1.1 + Math.random() * 1.1);
     }
 
-    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }): PopDamageSts {
+    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont): PopDamageSts {
         if (PopDamage.popDamageCount >= 64) {
             return null;
         }

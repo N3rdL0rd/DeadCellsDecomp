@@ -2,6 +2,7 @@
 package tool.skill;
 
 import libs.heaps.HParticle;
+import tool.GeomTypes.FloatPoint;
 
 class SkillFx extends tool.skill.SkillEvent {
     public var id: String;
@@ -20,7 +21,7 @@ class SkillFx extends tool.skill.SkillEvent {
     public var particle: HParticle;
     public var dir: Int;
 
-    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         this.alpha = 1.0;
         this.speed = 1.0;
         this.scaleY = 1.0;
@@ -49,7 +50,7 @@ class SkillFx extends tool.skill.SkillEvent {
         this.alpha = alpha;
     }
 
-    public function setTransform(offset: { var x: Float; var y: Float; }, scale: { var x: Float; var y: Float; }): Void {
+    public function setTransform(offset: FloatPoint, scale: FloatPoint): Void {
         if (offset == null) {
             offset = { x: cast 0, y: cast 0 };
         }

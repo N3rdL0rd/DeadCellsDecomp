@@ -11,6 +11,17 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
+typedef WalkSpot = {
+    var cx: Int;
+    var cy: Int;
+    var walkY: Int;
+}
+
+typedef CellSpotPair = {
+    var a: WalkSpot;
+    var b: WalkSpot;
+}
+
 class Fugitive extends en.Mob {
     public static var __eclids: Array<Int> = [57687, 32068, 38538];
 
@@ -70,12 +81,12 @@ class Fugitive extends en.Mob {
         var pf: Platform = levelMap.platformGrid[cx2 + groundY * levelMap.wid];
         var left: Int = pf.left;
         var right: Int = pf.left + pf.wid - 1;
-        var list: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var walkY: Int; }>);
+        var list: Array<WalkSpot> = ([] : Array<WalkSpot>);
         for (i in left...right) {
             list.push({ cx: i, cy: (this.getLevelMap()).getCeilY(i, pf.walkY, null, null), walkY: pf.walkY });
         }
-        var points: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = list;
-        var pairs: Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }> = ([] : Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }>);
+        var points: Array<WalkSpot> = list;
+        var pairs: Array<CellSpotPair> = ([] : Array<CellSpotPair>);
         for (pt1 in points) {
             for (pt2 in points) {
                 if (pt1.cx != pt2.cx) {
@@ -88,7 +99,7 @@ class Fugitive extends en.Mob {
         for (i2 in 0...(dh.elementsCount)) {
             var flag: Bool;
             if (!dh.all[i2].out) {
-                var item2: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i2].item;
+                var item2: CellSpotPair = dh.all[i2].item;
                 flag = item2.a.walkY - item2.a.cy <= 3 || item2.b.walkY - item2.b.cy <= 3;
             } else {
                 flag = false;
@@ -100,7 +111,7 @@ class Fugitive extends en.Mob {
         for (i3 in 0...(dh.elementsCount)) {
             var flag2: Bool;
             if (!dh.all[i3].out) {
-                var item3: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i3].item;
+                var item3: CellSpotPair = dh.all[i3].item;
                 var levelMap2: LevelMap = self.getLevelMap();
                 var aCx: Int = item3.a.cx;
                 var aboveACy: Int = item3.a.cy - 1;
@@ -156,7 +167,7 @@ class Fugitive extends en.Mob {
         for (i4 in 0...(dh.elementsCount)) {
             var flag4: Bool;
             if (!dh.all[i4].out) {
-                var item4: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i4].item;
+                var item4: CellSpotPair = dh.all[i4].item;
                 var dx: Int = item4.a.cx - item4.b.cx;
                 if (self._infos == null) {
                     var row = Data.mob.byId.get(self.type);
@@ -173,7 +184,7 @@ class Fugitive extends en.Mob {
         for (i5 in 0...(dh.elementsCount)) {
             var flag5: Bool;
             if (!dh.all[i5].out) {
-                var item5: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i5].item;
+                var item5: CellSpotPair = dh.all[i5].item;
                 var levelMap4: LevelMap = self.getLevelMap();
                 var leftACx: Int = item5.a.cx - 1;
                 var aboveACy: Int = item5.a.cy - 1;
@@ -308,7 +319,7 @@ class Fugitive extends en.Mob {
         }
         for (i6 in 0...(dh.elementsCount)) {
             if (!dh.all[i6].out) {
-                var item6: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i6].item;
+                var item6: CellSpotPair = dh.all[i6].item;
                 var dx: Int = item6.a.cx - item6.b.cx;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i6];
@@ -317,13 +328,13 @@ class Fugitive extends en.Mob {
         }
         for (i7 in 0...(dh.elementsCount)) {
             if (!dh.all[i7].out) {
-                var item7: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.all[i7].item;
+                var item7: CellSpotPair = dh.all[i7].item;
                 var dy: Int = item7.a.cy - item7.b.cy;
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
                 all2.score += -(dy < 0 ? -dy : dy);
             }
         }
-        var positions: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.getBest();
+        var positions: CellSpotPair = dh.getBest();
         var signDx: Int;
         if (positions != null && positions.a.cx != positions.b.cx) {
             this.setPosCase(positions.a.cx, positions.a.cy, null, null);

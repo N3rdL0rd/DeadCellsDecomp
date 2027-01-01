@@ -19,19 +19,22 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
 import libs.tilemap.CornerType;
 import shader.GlowKey;
+import level.disp.AncientTemple.GodRayMask;
+import level.disp.AncientTemple.HoleRay;
+import level.disp.BeholderPit.SpacedTile;
 
 class Prison extends BiomeDisp {
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
+    public var godRays: Array<GodRayMask>;
     public var bigHoleBgTex: h3d.mat.Texture;
     public var bigHoleFgTex: h3d.mat.Texture;
     public var smallHoleBgTex: Array<h3d.mat.Texture>;
     public var smallHoleFgTex: Array<h3d.mat.Texture>;
     public var biome: String;
-    public var bigDoorTiles: Array<{ var space: Int; var tile: String; }>;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var bigDoorTiles: Array<SpacedTile>;
+    public var smallDoorTiles: Array<SpacedTile>;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
+        this.godRays = ([] : Array<GodRayMask>);
         super(p, map, null);
         this.biome = biome;
         switch (biome) {
@@ -74,7 +77,7 @@ class Prison extends BiomeDisp {
             default:
                 throw "unhandled biome";
         }
-        var colorsData:Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 13466880, outer: 5515264 }];
+        var colorsData:Array<GlowKeyParams> = [{ inner: 13466880, outer: 5515264 }];
         this.groupBackWallProps.addShader(new GlowKey(colorsData));
         if (biome == "PrisonCorrupt") {
             colorsData = [{ inner: 13466880, outer: 5515264, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
@@ -383,7 +386,7 @@ class Prison extends BiomeDisp {
         if (r == null) {
             return;
         }
-        var d: { var space: Int; var tile: String; } = (r.rType == "Boss" ? { tile: "alcovePillar", space: 8 } : this.rng.arrayPick(cast this.bigDoorTiles));
+        var d: SpacedTile = (r.rType == "Boss" ? { tile: "alcovePillar", space: 8 } : this.rng.arrayPick(cast this.bigDoorTiles));
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;
@@ -599,7 +602,7 @@ class Prison extends BiomeDisp {
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
         be.colorize(addColor);
         var nrays: Int = (xmax - xmin) * 4;
-        var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
+        var rays: Array<HoleRay> = ([] : Array<HoleRay>);
         for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
             var be: HSpriteBE = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
@@ -643,7 +646,7 @@ class Prison extends BiomeDisp {
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
                 var grRoom2: Room = gr.room;
                 var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
-                for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
+                for (e in (cast gr.rays : Array<HoleRay>)) {
                     var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float = (vp.x - xmid) * (1.0 - e.z);

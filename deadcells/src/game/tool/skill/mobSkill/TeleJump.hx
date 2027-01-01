@@ -6,10 +6,11 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class TeleJump extends tool.skill.OldMobSkill {
     public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
-    public var point: { var x: Int; var y: Int; };
+    public var point: GridPoint;
     public var maxDistance: Int;
 
     public function new(id: String, from: en.Mob) {
@@ -153,7 +154,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         this.defaultOnChargeStart();
     }
 
-    public dynamic function chooseDestination(): { var x: Int; var y: Int; } {
+    public dynamic function chooseDestination(): GridPoint {
         var me: tool.skill.mobSkill.TeleJump = this;
         var maxDistance: Float = this.maxDistance;
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.owner.cx, this.owner.cy, Std.int(maxDistance)) : Array<h2d.col.IPoint>));

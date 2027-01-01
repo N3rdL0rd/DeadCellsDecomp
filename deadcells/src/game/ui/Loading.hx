@@ -8,9 +8,15 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import ui.Text;
+import Main.LoadingDisplayData;
+
+typedef LoadingLine = {
+    var desc: String;
+    var level: String;
+}
 
 class Loading extends h2d.Layers {
-    public static var LLD: { var desc: String; var level: String; };
+    public static var LLD: LoadingLine;
 
     public var w: Int;
     public var h: Int;
@@ -58,7 +64,7 @@ class Loading extends h2d.Layers {
         this.bgMask.drawRect(0.0, 0.0, 1.0, 1.0);
     }
 
-    public function setDispData(data: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
+    public function setDispData(data: LoadingDisplayData): Void {
         var level: Data.Level = null;
         if (data != null) {
             level = Data.level.byId.get(data.level);

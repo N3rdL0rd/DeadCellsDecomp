@@ -5,10 +5,16 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Room;
 
+typedef ScrollingWater = {
+    var bmp: h2d.Bitmap;
+    var off: Float;
+    var spd: Float;
+}
+
 class PrisonFountain extends en.Deco {
     public static var __eclids: Array<Int> = [43515, 56110, 38538];
 
-    public var waters: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
+    public var waters: Array<ScrollingWater>;
     @:s public var waterSurfaceY: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, dir: Int, xr: Float, yr: Null<Float> = 0.5) {
@@ -46,7 +52,7 @@ class PrisonFountain extends en.Deco {
     public override function initGfx(): Void {
         super.initGfx();
         var bmp: h2d.Bitmap;
-        var waters: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }> = ([] : Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>);
+        var waters: Array<ScrollingWater> = ([] : Array<ScrollingWater>);
         waters[2] = cast null;
         this.waters = waters;
         for (i in 0...this.waters.length) {

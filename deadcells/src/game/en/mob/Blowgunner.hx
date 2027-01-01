@@ -12,6 +12,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class Blowgunner extends en.Mob {
     public static var __eclids: Array<Int> = [18300, 32068, 38538];
@@ -101,7 +102,7 @@ class Blowgunner extends en.Mob {
         this.spr.get_anim().registerTransition("idle", "jump", "stunIdle", null, null, null);
     }
 
-    public function getJumpingSpot(): { var x: Int; var y: Int; } {
+    public function getJumpingSpot(): GridPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(cast(this.teleJumpInf.props.distance, Float))) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
             var levelMap: LevelMap = this.getLevelMap();

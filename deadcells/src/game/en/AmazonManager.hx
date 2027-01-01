@@ -13,6 +13,11 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import steam.Api;
 
+typedef ActiveAmazon = {
+    var amazon: en.mob.AmazonBase;
+    var name: String;
+}
+
 class AmazonManager extends Entity {
     @:generated public static var __eclids: Array<Int> = [26020, 38538];
 
@@ -24,7 +29,7 @@ class AmazonManager extends Entity {
     @:s public var fireInitDone: Bool = false;
     public var lastKnownHeroRoom: Room;
     public var lastRoom: Room;
-    public var activeAmazon: Array<{ var amazon: en.mob.AmazonBase; var name: String; }> = ([] : Array<{ var amazon: en.mob.AmazonBase; var name: String; }>);
+    public var activeAmazon: Array<ActiveAmazon> = ([] : Array<ActiveAmazon>);
     public var hero: en.Hero;
     public var hitAreaFire: tool.Area;
     public var fireHitUpOffset: Float = -3.0;
@@ -199,7 +204,7 @@ class AmazonManager extends Entity {
 
     public function checkActiveAmazon(): Void {
         this.inFightAmazon = 0;
-        this.activeAmazon = ([] : Array<{ var amazon: en.mob.AmazonBase; var name: String; }>);
+        this.activeAmazon = ([] : Array<ActiveAmazon>);
         var flag: Bool;
         if (this.amazonSurvival != null && this.amazonSurvival.didIntroduce) {
             var amazonSurvival: en.mob.AmazonSurvival = this.amazonSurvival;

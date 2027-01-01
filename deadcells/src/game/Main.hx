@@ -12,6 +12,36 @@ import libs.misc.Tweenie.Tween;
 import steam.Api;
 import ui.Loading;
 
+typedef DailyRunParams = {
+    var date: String;
+    var index: Int;
+    var runId: String;
+    var seed: Int;
+    var user: DailyScore;
+    var validVersion: Bool;
+}
+
+typedef DailyScore = {
+    var pos: Int;
+    var run: Int;
+    var score: Int;
+    var state: Int;
+    var time: Int;
+}
+
+typedef LoadingDisplayData = {
+    @:optional var bossRuneActivated: Null<Int>;
+    @:optional var gameTimeS: Null<Float>;
+    @:optional var level: String;
+}
+
+typedef StreamAccount = {
+    var nick: String;
+    var service: String;
+    var serviceName: String;
+    var url: String;
+}
+
 class Main extends Process {
     public static var ME: Main;
     public static var GAME_VERSION: Int = 35;
@@ -26,7 +56,7 @@ class Main extends Process {
     public var loading: Loading;
     public var prepareAssets: Bool;
     public var vpMask: h2d.Graphics;
-    public var dailyParam: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; };
+    public var dailyParam: DailyRunParams;
     public var streamStatus: tool.Result;
     public var mainSignals: tool.signals.MainSignals;
     public var waitToSave: Bool;
@@ -219,7 +249,7 @@ class Main extends Process {
             default:
                 trainingMode = false;
         }
-        var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = null;
+        var dispData: LoadingDisplayData = null;
         if (Data.level != null) {
             switch (mode) {
                 case LoadSave:
@@ -235,7 +265,7 @@ class Main extends Process {
                 case Debug(_, _, _):
                     if (this.options.debug != null && this.options.debug.level != null) {
                         var lvl: Data.Level = Data.level.resolve(this.options.debug.level, true);
-                        var dispData2: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id.toString(), bossRuneActivated: (null:Null<Int>) });
+                        var dispData2: LoadingDisplayData = (lvl == null ? null : cast { level: lvl.id.toString(), bossRuneActivated: (null:Null<Int>) });
                         dispData = dispData2;
                     } else {
                         dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
@@ -411,7 +441,7 @@ class Main extends Process {
         return pt;
     }
 
-    public function transition(col: Null<Int>, next: (Void -> Process), pause: Bool = true, fadeOutS: Null<Float>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
+    public function transition(col: Null<Int>, next: (Void -> Process), pause: Bool = true, fadeOutS: Null<Float>, dispData: LoadingDisplayData): Void {
         if (this.curProcess != null) {
             if (pause) {
                 this.curProcess.pause();
@@ -464,7 +494,7 @@ class Main extends Process {
         }
     }
 
-    public function showLoading(col: Null<Int>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
+    public function showLoading(col: Null<Int>, dispData: LoadingDisplayData): Void {
         this.isLoading = true;
         Atlas.LOADING_TICK_FUN = Boot.tryRender;
         if (this.loading != null) {
@@ -483,7 +513,7 @@ class Main extends Process {
         }
     }
 
-    public function fadeIn(col: Null<Int>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }, multFade: Float = 1.0, onEnd: (Void -> Void)): Void {
+    public function fadeIn(col: Null<Int>, dispData: LoadingDisplayData, multFade: Float = 1.0, onEnd: (Void -> Void)): Void {
         this.mask.set_visible(true);
         this.showLoading(col, dispData);
         var delay: Float = cast Const.value1("Transition");
@@ -570,7 +600,7 @@ class Main extends Process {
 
     public function isStreamConfigured(): Bool {
         if (this.options.useTwitch && this.streamStatus != null) {
-            var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
+            var d: StreamAccount;
             switch (this.streamStatus) {
                 case Error(_):
                     return false;

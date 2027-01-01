@@ -194,7 +194,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             var makeFxTile: tool.FxTileCache.FxTile = curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDotLarge", (null : Int -> Int), null), null);
                             var rpX = centerX - rnd(0.0, wid, true) / 2.0;
                     var rpY = centerY - rnd(0.0, hei, true) / 2.0;
-                    p = rpOwner.fxPool.alloc(rpOwner.fxSbAdd, makeFxTile, rpX, rpY, (null : { var __alloc: Int; }), null);
+                    p = rpOwner.fxPool.alloc(rpOwner.fxSbAdd, makeFxTile, rpX, rpY, (null : AllocPos), null);
                             p.colorize(4443621);
                             p.scaleMul = rnd(0.98, 0.99);
                             p.setFadeS(rnd(0.98, 1.02), 0.0, 1.0);

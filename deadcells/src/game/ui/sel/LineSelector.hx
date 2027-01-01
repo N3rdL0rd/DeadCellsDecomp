@@ -14,6 +14,11 @@ import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef LineItem = {
+    var name: String;
+    var object: h2d.Object;
+}
+
 class LineSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var offsetX: Int;
@@ -37,7 +42,7 @@ class LineSelector extends Process {
         this.curId = 0;
         this.canCancel = true;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: () -> this.canCancel }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: () -> this.canCancel }] : Array<ExtendedControllerAction>));
         this.box = UIBox.drawBoxValidation(0.0, 0.0, false);
         this.root.addChild(this.box);
         this.mask = new h2d.Mask(this.get_widBox(), this.get_heiBox(), this.root);
@@ -131,7 +136,7 @@ class LineSelector extends Process {
         return 0;
     }
 
-    public function getItem(i: Int): { var name: String; var object: h2d.Object; } {
+    public function getItem(i: Int): LineItem {
         return null;
     }
 
@@ -139,7 +144,7 @@ class LineSelector extends Process {
         return false;
     }
 
-    public function updateItemScale(item: { var name: String; var object: h2d.Object; }, index: Int): Void {
+    public function updateItemScale(item: LineItem, index: Int): Void {
     }
 
     public function showContent(): Void {

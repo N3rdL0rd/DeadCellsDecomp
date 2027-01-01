@@ -8,6 +8,7 @@ import libs.heaps.HParticle.Emitter;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+import Entity.ReceivedAffix;
 
 class HomunculusFlush extends en.Deco {
     public static var __eclids: Array<Int> = [10492, 56110, 38538];
@@ -227,7 +228,7 @@ class HomunculusFlush extends en.Deco {
                 if (bloodCol == null) {
                     bloodCol = 7278867;
                 }
-                var e: en.BodyPart = new en.BodyPart(level2, cellX * 24.0 + value2, cellY * 24.0 + rand, ([] : Array<{ var k: String; var t: Float; }>), 5715735, bloodCol, false, true, null, null);
+                var e: en.BodyPart = new en.BodyPart(level2, cellX * 24.0 + value2, cellY * 24.0 + rand, ([] : Array<ReceivedAffix>), 5715735, bloodCol, false, true, null, null);
                 e.init();
                 var e2Cd: tool.Cooldown = e.cd;
                 var e2Cd2: tool.Cooldown = e.cd;

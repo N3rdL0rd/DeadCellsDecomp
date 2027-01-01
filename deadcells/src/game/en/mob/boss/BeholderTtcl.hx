@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
+import Entity.SpriteClone;
 
 class BeholderTtcl extends en.Mob {
     public static var __eclids: Array<Int> = [31357, 32068, 38538];
@@ -128,7 +129,7 @@ class BeholderTtcl extends en.Mob {
             case "levelUp":
                 if (this.iceClones != null) {
                     var n2: Int = 0;
-                    var iceClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
+                    var iceClones: Array<SpriteClone>;
                     iceClones = cast this.iceClones;
                     while (true) {
                         if (n2 >= iceClones.length) {

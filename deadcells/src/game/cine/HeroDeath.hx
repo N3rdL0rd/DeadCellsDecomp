@@ -123,7 +123,7 @@ class HeroDeath extends HeroDeathBase {
         while (i < rand) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : AllocPos), null);
             var value: Float = Math.random() * 0.5;
             var red: Float = ((c >>> 16) : UInt);
             var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * value;
@@ -161,7 +161,7 @@ class HeroDeath extends HeroDeathBase {
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+        var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
         p.colorize(c);
         p.scaleX = p.scaleY = 0.1 + Math.random() * 0.15;
         p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
@@ -176,7 +176,7 @@ class HeroDeath extends HeroDeathBase {
         p.dr = 0.03 + Math.random() * 0.03;
         p.set_lifeS(0.3 + Math.random() * 0.2);
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        p = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+        p = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
         p.colorize(c);
         p.scaleX = p.scaleY = 0.1 + Math.random() * 0.15;
         p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);

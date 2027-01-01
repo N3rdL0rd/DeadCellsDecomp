@@ -12,6 +12,7 @@ import libs.misc.Color;
 import ui.Process as Pkg_ui_Process;
 import ui.Text;
 import ui.UIBox;
+import ui.Saying.SayingTag;
 
 class SmashCinem extends KeyframesCinematic {
     public var startMask: h2d.Graphics;
@@ -179,7 +180,7 @@ class SmashCinem extends KeyframesCinematic {
                     n2 = 0;
                 }
             }
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, fxLightningA, n * 0.55, n2 * 0.3, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, fxLightningA, n * 0.55, n2 * 0.3, (null : AllocPos), null);
             p.playAnimAndKill(Assets.fx, "fxLightningA", cast 1);
             p.scaleX = p.scaleY = 1.7;
             this.delayer.addS(null, function() {
@@ -291,7 +292,7 @@ class SmashCinem extends KeyframesCinematic {
                 }
             }
             var y: Float = -67.0 + Math.random() * 234.0;
-            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxWhiteRay, value2 + n, y, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxWhiteRay, value2 + n, y, (null : AllocPos), null);
             p.setFadeS(0.2 + Math.random() * 0.04999999999999999, 0.6, 0.6);
             p.scaleX = (15.0 + Math.random() * 25.0) / 2.0;
             p.scaleY = (4.0 + Math.random() * 2.0) / 2.0;
@@ -311,7 +312,7 @@ class CollectorSaying extends Pkg_ui_Process {
     public var bgColor: Int;
     public var tf: Text;
     public var cleanedText: String;
-    public var tags: Array<{ var from: Int; @:optional var id: String; @:optional var to: Null<Int>; }>;
+    public var tags: Array<SayingTag>;
     public var padding: Int;
     public var uMaxWid: Int;
     public var tHei: Float;
@@ -349,7 +350,7 @@ class CollectorSaying extends Pkg_ui_Process {
         var tf2: Text = this.tf;
         this.tHei = Std.int(tf2.get_textHeight() * tf2.scaleY);
         this.tf.set_text("");
-        this.tags = ([] : Array<{ var from: Int; @:optional var id: String; @:optional var to: Null<Int>; }>);
+        this.tags = ([] : Array<SayingTag>);
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
         var text: String = this.text;

@@ -10,6 +10,39 @@ import level.ZDoorContentClue;
 import level.ZDoorType;
 import libs.Rand;
 
+typedef NodeZDoorLink = {
+    var contentClue: ZDoorContentClue;
+    var dest: RoomNode;
+    var doorId: String;
+    var id: Int;
+}
+
+typedef RoomGenData = {
+    @:optional var altarItemGroup: Null<Int>;
+    @:optional var brLegendaryMultiTreasure: Null<Bool>;
+    @:optional var broken: Null<Bool>;
+    @:optional var cells: Null<Int>;
+    @:optional var doorCost: Null<Int>;
+    @:optional var doorCurse: Null<Int>;
+    @:optional var flaskRefill: Null<Bool>;
+    @:optional var forcePauseTimer: Null<Bool>;
+    @:optional var forcedMerchantType: MerchantType;
+    @:optional var isCliffPath: Null<Bool>;
+    @:optional var itemInWall: String;
+    @:optional var itemLevelBonus: Null<Int>;
+    @:optional var killsMultiTreasure: Null<Bool>;
+    @:optional var locked: Null<Bool>;
+    @:optional var maxPerks: Null<Int>;
+    @:optional var mins: Null<Float>;
+    @:optional var noHealingShop: Null<Bool>;
+    @:optional var shouldBeFlipped: Null<Bool>;
+    @:optional var specificBiome: String;
+    @:optional var subTeleportTo: Null<Int>;
+    @:optional var timedMultiTreasure: Null<Bool>;
+    @:optional var zDoorLock: Null<Bool>;
+    @:optional var zDoorType: ZDoorType;
+}
+
 class RoomNode {
     public var struct: level.LevelStruct;
     public var uid: String;
@@ -26,11 +59,11 @@ class RoomNode {
     public var parent: RoomNode;
     public var parentLinkConstraint: LinkConstraint;
     public var isZRoot: Bool;
-    public var zLinks: Array<{ var contentClue: ZDoorContentClue; var dest: RoomNode; var doorId: String; var id: Int; }>;
+    public var zLinks: Array<NodeZDoorLink>;
     public var subTeleportTo: RoomNode;
     public var childPriority: Int;
     public var fillerWeight: Float;
-    public var genData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+    public var genData: RoomGenData;
     public var npcs: Array<NpcId>;
     public var id: Int;
     public var spawnDistance: Int;
@@ -45,7 +78,7 @@ class RoomNode {
         this.children = ([] : Array<RoomNode>);
         this.childrenLinks = ([] : Array<RoomTemplateLink>);
         this.zChildren = ([] : Array<RoomNode>);
-        this.zLinks = ([] : Array<{ var contentClue: ZDoorContentClue; var dest: RoomNode; var doorId: String; var id: Int; }>);
+        this.zLinks = ([] : Array<NodeZDoorLink>);
         this.errors = 0;
         this.childPriority = 0;
         this.flags = 0;
@@ -63,7 +96,7 @@ class RoomNode {
     public static function copyRec(root: RoomNode): RoomNode {
         var map: haxe.ds.ObjectMap<Dynamic,RoomNode> = new haxe.ds.ObjectMap<Dynamic,RoomNode>();
         var rootCopy: RoomNode = root.copy(null, null, map);
-        var k: { function hasNext(): Bool; function next(): RoomNode; } = map.keys();
+        var k: Iterator<RoomNode> = map.keys();
         while (k.hasNext()) {
             var k2: RoomNode = k.next();
             if (k2.subTeleportTo != null) {
@@ -521,7 +554,7 @@ class RoomNode {
         return n;
     }
 
-    public function addGenData(v: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; }): RoomNode {
+    public function addGenData(v: RoomGenData): RoomNode {
         if (this.genData == null) {
             this.genData = v;
         } else {

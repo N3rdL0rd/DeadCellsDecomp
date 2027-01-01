@@ -180,7 +180,7 @@ class DeathMage extends en.Mob {
         book.x = (this.spr != null ? this.spr.x : this.getFootX());
         book.y = (this.spr != null ? this.spr.y : this.getFootY());
         var glowInnerColor: Int = cast(this.infos.glowInnerColor, Int);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor, outer: this.infos.glowOuterColor }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: glowInnerColor, outer: this.infos.glowOuterColor }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.book.addShader(glowShader) : GlowKey);
     }

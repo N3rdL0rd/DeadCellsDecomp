@@ -126,7 +126,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
             e.rotation = (this.rot == 0 || this.rot == 2 ? Math.PI / 2.0 : 0.0);
             var glow: GlowKey;
-            var colorsData = ([{ inner: 6619114 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+            var colorsData = ([{ inner: 6619114 }] : Array<GlowKeyParams>);
             glow = new GlowKey(colorsData);
             (cast e.addShader(glow) : GlowKey);
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND_BG);
@@ -138,10 +138,10 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var colorsData: Array<GlowKeyParams>;
         if (this.cd.has("cyclePreview")) {
             if (!this.cd.hasSetS("previewWallFx", 0.03, false)) {
-                var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
                 nativeArray[0] = cast { inner: this.previewBaseColor };
                 colorsData = cast hl.types.ArrayObj.alloc(nativeArray);
                 for (glow in this.glowShaders) {
@@ -161,7 +161,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 var mixedGreen: Float = green + (((16004662 >>> 8 & 255 : UInt) : Float) - green) * 0.05;
                 var value5: Float = ((previousGlowData.inner & 255) : UInt);
                 var value6: Float = value5 + (((16004662 & 255 : UInt) : Float) - value5) * 0.05;
-                var nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray2 = new hl.NativeArray<GlowKeyParams>(1);
                 nativeArray2[0] = cast { inner: Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) };
                 colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
                 glow.setGlowDatas(colorsData);
@@ -210,9 +210,9 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 super.initSfx();
             }
             this.cd.setS("cycle", cast(Data.truelle.byId.get("U28_LightningTrapRetractable").value0, Float), false);
-            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
             nativeArray[0] = cast { inner: this.retractableBaseColor };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+            var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
             for (glow in this.glowShaders) {
                 glow.setGlowDatas(colorsData);
             }

@@ -18,9 +18,74 @@ import libs.StdUtils.ArrayStd;
 import libs.heaps.slib.SpriteLib;
 import libs.misc.Lib;
 import steam.Api;
+import level.LevelTypes.ShopItem;
+import level.RoomNode.RoomGenData;
+
+typedef LootLogLine = {
+    var c: Int;
+    var icon: h2d.Tile;
+    var str: String;
+}
+
+typedef OptionalCellSource = {
+    var n: Null<Int>;
+    var source: String;
+}
+
+typedef PendingRoomLoot = {
+    var i: tool.InventItem;
+    var r: Room;
+    var tags: haxe.ds.StringMap<Dynamic>;
+}
+
+typedef LootPoint = {
+    var pf: Platform;
+    var pt: tool.CPoint;
+}
+
+typedef RoomShop = {
+    var m: MerchantData;
+    var r: Room;
+}
+
+typedef MobInRoom = {
+    var m: Mob;
+    var r: Room;
+}
+
+typedef CellSource = {
+    var n: Int;
+    var source: String;
+}
+
+typedef MobBlueprint = {
+    var itemKind: String;
+    var mobKind: String;
+}
+
+typedef GemPack = {
+    var gems: Array<tool.InventItem>;
+    var realVal: Int;
+}
+
+typedef LootItem = {
+    var i: tool.InventItem;
+}
+
+typedef PlatformColumn = {
+    var pf: Platform;
+    var x: Int;
+}
+
+typedef LootItemTraits = {
+    var getItemKind(default, never): (Void -> String);
+    var hasTierScaling(default, never): (Void -> Bool);
+    var isGroup(default, never): ((Int) -> Bool);
+    var isTierCategory(default, never): ((String) -> Bool);
+}
 
 class LootGen {
-    public static var LAST_LOG: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = [];
+    public static var LAST_LOG: Array<LootLogLine> = [];
     public static var trueFoodKinds: Array<FoodKind> = [FoodKind.Carnivorous, FoodKind.Vegetarian, FoodKind.Monstrous, FoodKind.Frugivore, FoodKind.Castlevanious, FoodKind.Baguette, FoodKind.HalfLife, FoodKind.Cheese];
 
     public var user: User;
@@ -43,15 +108,15 @@ class LootGen {
     public var weaponGroups: Array<Int>;
     public var talismanPool: tool.ItemPool;
     public var allGems: RandList<tool.InventItem>;
-    public var allCells: Array<{ var n: Null<Int>; var source: String; }>;
-    public var regLoots: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
+    public var allCells: Array<OptionalCellSource>;
+    public var regLoots: Array<PendingRoomLoot>;
     public var occupiedCells: haxe.ds.ObjectMap<Dynamic,haxe.ds.IntMap<Dynamic>>;
     public var occupiedRooms: haxe.ds.ObjectMap<Dynamic,Int>;
-    public var hiddenBlockSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
+    public var hiddenBlockSpots: Array<LootPoint>;
     public var lootLevel: Int;
     public var mobTier: Int;
-    public var shops: Array<{ var m: MerchantData; var r: Room; }>;
-    public var mobs: Array<{ var m: Mob; var r: Room; }>;
+    public var shops: Array<RoomShop>;
+    public var mobs: Array<MobInRoom>;
     public var armory: Bool;
     public var lFlags: Int;
     public var isBank: Bool;
@@ -62,7 +127,7 @@ class LootGen {
         this.isBankTransition = false;
         this.isBank = false;
         this.armory = false;
-        this.hiddenBlockSpots = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+        this.hiddenBlockSpots = ([] : Array<LootPoint>);
         this.occupiedRooms = new haxe.ds.ObjectMap<Dynamic,Int>();
         this.occupiedCells = new haxe.ds.ObjectMap<Dynamic,haxe.ds.IntMap<Dynamic>>();
         this.tierDistrib = tierDistrib;
@@ -74,7 +139,7 @@ class LootGen {
         this.lInfos = (maps[0].infos);
         this.mobTier = maps[0].mobDmgTier;
         this.lootLevel = maps[0].lootLevel;
-        level.LootGen.LAST_LOG = ([] : Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>);
+        level.LootGen.LAST_LOG = ([] : Array<LootLogLine>);
         this.rooms = ([] : Array<Room>);
         this.platforms = ([] : Array<Platform>);
         for (map in maps) {
@@ -95,9 +160,9 @@ class LootGen {
         this.isBankTransition = this.lInfos.id == Data.LevelKind.T_Bank;
         this.armory = (this.lInfos.id == Data.LevelKind.PrisonStart && user.itemMeta.hasUnlockedItem("ArmoryUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !((pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null) : CustomGameData).itemIsLocked("ArmoryUnlock"))) || this.lInfos.id == Data.LevelKind.TrainingDojo;
         this.itemGen = new ItemGen(this.baseSeed, this.lInfos.group == Data.Level_group.Scoring);
-        this.shops = ([] : Array<{ var m: MerchantData; var r: Room; }>);
-        this.allCells = cast ([] : Array<{ var n: Int; var source: String; }>);
-        this.regLoots = ([] : Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>);
+        this.shops = ([] : Array<RoomShop>);
+        this.allCells = cast ([] : Array<CellSource>);
+        this.regLoots = ([] : Array<PendingRoomLoot>);
         this.rseed = new Rand(this.baseSeed);
         if (!forceNoGenerate) {
             this.generate();
@@ -385,7 +450,7 @@ class LootGen {
             if (this.canPlaceHiddenWallBlock(pf, 1)) {
                 this.hiddenBlockSpots.push({ pf: pf, pt: new tool.CPoint(pf.left + pf.wid - 1 + 1, pf.walkY) });
             }
-            var cx: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var cx: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (cx.hasNext()) {
                 var cx2: Int = cx.next();
                 var flag7: Bool;
@@ -643,7 +708,7 @@ class LootGen {
         return ups;
     }
 
-    public function generateEliteLoot(elites: Array<{ var m: Mob; var r: Room; }>): Void {
+    public function generateEliteLoot(elites: Array<MobInRoom>): Void {
         this.rseed = new Rand(this.baseSeed + 1);
         if (elites.length == 0) {
             return;
@@ -695,13 +760,13 @@ class LootGen {
             flag3 = false;
         }
         if (flag3) {
-            var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick(cast elites);
+            var mob: MobInRoom = this.rseed.arrayPick(cast elites);
             item = this.createLegendaryItem(null);
             mob.m.loots.push(LootType.InvItem(item));
         }
     }
 
-    public function generateBossLoot(boss: { var m: Mob; var r: Room; }): Void {
+    public function generateBossLoot(boss: MobInRoom): Void {
         if (this.lInfos.group == Data.Level_group.Scoring) {
             if (this.user != null) {
                 for (reward in this.user.getDailyRewards()) {
@@ -811,15 +876,15 @@ class LootGen {
     }
 
     public function generateLootOnMobs(): Void {
-        this.mobs = ([] : Array<{ var m: Mob; var r: Room; }>);
-        var elites: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-        var normies: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        this.mobs = ([] : Array<MobInRoom>);
+        var elites: Array<MobInRoom> = ([] : Array<MobInRoom>);
+        var normies: Array<MobInRoom> = ([] : Array<MobInRoom>);
         var mobByKind: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        var bosses: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        var bosses: Array<MobInRoom> = ([] : Array<MobInRoom>);
         for (room in this.rooms) {
             for (mob in (cast room.mobs : Array<Mob>)) {
                 var mobEntry = { m: mob, r: room };
-                var mobs: Array<{ var m: Mob; var r: Room; }>;
+                var mobs: Array<MobInRoom>;
                 mobs = cast this.mobs;
                 mobs.push(mobEntry);
                 if (mob.kind == "BlackBoilerRoom") {
@@ -836,11 +901,11 @@ class LootGen {
                 }
                 if (!room.isInZBranch() && (Data.mob.byId.get(mob.kind).metaItems.length > 0 || Data.mob.byId.get(mob.kind).blueprints.length > 0 || mob.kind == "Earthquaker")) {
                     if (!mobByKind.exists(mob.kind)) {
-                        var list: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+                        var list: Array<MobInRoom> = ([] : Array<MobInRoom>);
                         mobByKind.set(mob.kind, list);
                     }
                     var mob1001Kind2: String = mob.kind;
-                    (mobByKind.get(mob1001Kind2) : Array<{var m:Mob;var r:Room;}>).push(mobEntry);
+                    (mobByKind.get(mob1001Kind2) : Array<MobInRoom>).push(mobEntry);
                 }
             }
         }
@@ -860,7 +925,7 @@ class LootGen {
         if (flag) {
             this.rseed = new Rand(this.baseSeed);
             for(i in 0...this.user.br_getCellMultiplier()){
-                var mobPool: Array<{ var m: Mob; var r: Room; }> = cast normies.copy();
+                var mobPool: Array<MobInRoom> = cast normies.copy();
                 var total: Float = 0.0;
                 for(mob in mobPool) {
                     var mobById: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
@@ -890,7 +955,7 @@ class LootGen {
                 total2 *= Const.value0("CellMobRatio");
                 total = Std.int((total2 > 0.0 ? total2 + 0.5 : (total2 < 0.0 ? total2 - 0.5 : 0.0)));
                 while(total>0.0 && mobPool.length>0) {
-                    var mob:{var m:Mob;var r:Room;} = this.rseed.arraySplice((cast mobPool:Array<Dynamic>));
+                    var mob:MobInRoom = this.rseed.arraySplice((cast mobPool:Array<Dynamic>));
                     this._registerCells(null, "mobs");
                     var mob1M2: Mob = mob.m;
                     mob1M2.loots.push(LootType.GenericCell);
@@ -910,7 +975,7 @@ class LootGen {
         }
         var data: Data.Mob;
         if (this.user != null && this.lInfos.group != Data.Level_group.Scoring && (pr.Game.ME == null || !pr.Game.ME.isBossRush())) {
-            var kind: { function hasNext(): Bool; function next(): String; } = mobByKind.keys();
+            var kind: Iterator<String> = mobByKind.keys();
             while (kind.hasNext()) {
                 var kind: String = kind.next();
                 var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
@@ -922,7 +987,7 @@ class LootGen {
                     if (!userItemMeta.hasPermanentItem(metaItem.itemId.toString()) && this.user.br_getDifficulty() >= metaItem.minDifficulty) {
                         var metaItemItem: String = metaItem.itemId.toString();
                         var item = tool.InventItem.fromItem(metaItemItem, null);
-                        var mob = (cast this.rseed.arrayPick(cast ((cast mobByKind:haxe.Constraints.IMap<String,Array<{var m:Mob;var r:Room;}>>).get(kind))) : {var m:Mob;var r:Room;}).m;
+                        var mob = (cast this.rseed.arrayPick(cast ((cast mobByKind:haxe.Constraints.IMap<String,Array<MobInRoom>>).get(kind))) : MobInRoom).m;
                         mob.loots.push(LootType.InvItem(item));
                     }
                 }
@@ -966,7 +1031,7 @@ class LootGen {
             }
         }
         if (mobByKind.exists("Earthquaker")) {
-            for (mob in (cast mobByKind.get("Earthquaker") : Array<{ var m: Mob; var r: Room; }>)) {
+            for (mob in (cast mobByKind.get("Earthquaker") : Array<MobInRoom>)) {
                 var mob1M5: Mob = mob.m;
                 var mLoots: Array<LootType> = cast mob1M5.loots;
                 mLoots.push(LootType.HealDrop(cast((Data.mob.byId.get(mob.m.kind):Data.Mob).props.prct,Float)));
@@ -995,13 +1060,13 @@ class LootGen {
             }
             for (i in 0...count) {
                 var rseed4: Rand = this.rseed;
-                var list2: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-                for (item2 in (cast normies:Array<{var m:Mob;var r:Room;}>)) {
+                var list2: Array<MobInRoom> = ([] : Array<MobInRoom>);
+                for (item2 in (cast normies:Array<MobInRoom>)) {
                     if (!item2.m.inShrine && item2.m.loots.length == 0 && !item2.r.isInZBranch()) {
                         list2.push(item2);
                     }
                 }
-                var mob:{var m:Mob;var r:Room;} = rseed4.arrayPick(cast list2);
+                var mob:MobInRoom = rseed4.arrayPick(cast list2);
                 if (mob != null) {
                     var item = this.pickHealing(100, 30, i > 0);
                     this.finalizeItem(item, null, mob.r, ["mob"]);
@@ -1026,14 +1091,14 @@ class LootGen {
             extra.add(2, 3);
             for(i in 0...(extra.draw(null):Null<Int>)) {
                 var rseed5: Rand = this.rseed;
-                var list3: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-                for (item3 in (cast normies:Array<{var m:Mob;var r:Room;}>)) {
+                var list3: Array<MobInRoom> = ([] : Array<MobInRoom>);
+                for (item3 in (cast normies:Array<MobInRoom>)) {
                     if (!item3.m.inShrine && item3.m.loots.length == 0) {
                         list3.push(item3);
                     }
                 }
                 var arrayPick: Dynamic = rseed5.arrayPick(cast list3);
-                var mob:{var m:Mob;var r:Room;} = arrayPick;
+                var mob:MobInRoom = arrayPick;
                 if (mob == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
                     var separator:String = null; if(separator == null){
@@ -1073,13 +1138,13 @@ class LootGen {
         }
         if (flag6 && this.lInfos.group != Data.Level_group.Scoring) {
             var rseed7: Rand = this.rseed;
-            var list4: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-            for (item4 in (cast normies:Array<{var m:Mob;var r:Room;}>)) {
+            var list4: Array<MobInRoom> = ([] : Array<MobInRoom>);
+            for (item4 in (cast normies:Array<MobInRoom>)) {
                 if (!item4.m.inShrine && item4.m.loots.length == 0 && item4.r.spawnDistance <= 4) {
                     list4.push(item4);
                 }
             }
-            var mob:{var m:Mob;var r:Room;} = rseed7.arrayPick(cast list4);
+            var mob:MobInRoom = rseed7.arrayPick(cast list4);
             if (mob != null) {
                 var item = tool.InventItem.fromItem("CellBonus", null);
                 this.finalizeItem(item, null, mob.r, ["mob"]);
@@ -1124,7 +1189,7 @@ class LootGen {
         }
     }
 
-    public function addBlueprintOnBoss(bosses: Array<{ var m: Mob; var r: Room; }>): Void {
+    public function addBlueprintOnBoss(bosses: Array<MobInRoom>): Void {
         for (boss in bosses) {
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
             var id2: String = Data.mob.byId.get(boss.m.kind).id.toString();
@@ -1181,11 +1246,11 @@ class LootGen {
     }
 
     public function addBlueprintOnMobs(mobByKind: haxe.Constraints.IMap<Dynamic, Dynamic>, canDrop: ((String) -> Bool)): Void {
-        var bpRandList: RandList<{ var itemKind: String; var mobKind: String; }> = new RandList(this.rseed.random, cast null);
+        var bpRandList: RandList<MobBlueprint> = new RandList(this.rseed.random, cast null);
         var chanceOfNothing: Float = 1.0;
         var hasAlways: Bool = false;
-        var kind: { function hasNext(): Bool; function next(): String; } = mobByKind.keys();
-        var mobEntry: { var m: Mob; var r: Room; };
+        var kind: Iterator<String> = mobByKind.keys();
+        var mobEntry: MobInRoom;
         while (kind.hasNext()) {
             var kind: String = kind.next();
             var data: Data.Mob = Data.mob.byId.get(kind);
@@ -1226,7 +1291,7 @@ class LootGen {
                 }
                 if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.itemId.toString()) && this.user.br_getDifficulty() >= blueprint.minDifficulty && canDrop(blueprint.itemId.toString())) {
                     if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.itemId.toString()) && this.user.br_getDifficulty() >= blueprint.minDifficulty && blueprint.rarity.id == Data.BlueprintDropKind.OverrideLimit) {
-                        for (mobEntry in (cast mobByKind.get(kind) : Array<{ var m: Mob; var r: Room; }>)) {
+                        for (mobEntry in (cast mobByKind.get(kind) : Array<MobInRoom>)) {
                             this.pushBlueprintInLists(mobEntry, blueprint.itemId.toString());
                         }
                     }
@@ -1238,7 +1303,7 @@ class LootGen {
                         bpRandList.add({ mobKind: kind, itemKind: blueprint.itemId.toString() }, 1);
                     } else {
                         if (!hasAlways) {
-                            var chance: Float = 1.0 - Math.pow(1.0 - blueprint.rarity.chance, (mobByKind.get(kind) : Array<{ var m: Mob; var r: Room; }>).length);
+                            var chance: Float = 1.0 - Math.pow(1.0 - blueprint.rarity.chance, (mobByKind.get(kind) : Array<MobInRoom>).length);
                             chanceOfNothing -= chance;
                             bpRandList.add({ mobKind: kind, itemKind: blueprint.itemId.toString() }, Math.round(chance * 100.0));
                         }
@@ -1249,16 +1314,16 @@ class LootGen {
         if (!hasAlways && chanceOfNothing > 0.0) {
             bpRandList.add(null, Math.ceil(chanceOfNothing * 100.0));
         }
-        var pickedBp: { var itemKind: String; var mobKind: String; } = bpRandList.draw(null);
+        var pickedBp: MobBlueprint = bpRandList.draw(null);
         if (pickedBp != null) {
-            mobEntry = this.rseed.arraySplice((cast mobByKind.get(pickedBp.mobKind) : Array<{ var m: Mob; var r: Room; }>));
+            mobEntry = this.rseed.arraySplice((cast mobByKind.get(pickedBp.mobKind) : Array<MobInRoom>));
             if (mobEntry != null) {
                 this.pushBlueprintInLists(mobEntry, pickedBp.itemKind);
             }
         }
     }
 
-    public function pushBlueprintInLists(mobEntry: { var m: Mob; var r: Room; }, blueprintKind: String): Void {
+    public function pushBlueprintInLists(mobEntry: MobInRoom, blueprintKind: String): Void {
         if (Cdb.itemHasTag(Data.item.byId.get(blueprintKind), "FlawlessBlueprint")) {
             mobEntry.m.flawlessLoots.push(LootType.Blueprint(blueprintKind));
         } else {
@@ -1268,22 +1333,22 @@ class LootGen {
 
     public function addLevelDesignedLootOnMobs(): Void {
         var self = this;
-        var dh: tool.DecisionHelper<{ var m: Mob; var r: Room; }>;
-        var mob: { var m: Mob; var r: Room; };
+        var dh: tool.DecisionHelper<MobInRoom>;
+        var mob: MobInRoom;
         var item: tool.InventItem;
-        var dh1: tool.DecisionHelper<{ var m: Mob; var r: Room; }>;
-        var selectedMob: { var m: Mob; var r: Room; };
+        var dh1: tool.DecisionHelper<MobInRoom>;
+        var selectedMob: MobInRoom;
         if (this.lInfos.id == Data.LevelKind.PrisonDepths || this.lInfos.id == Data.LevelKind.PrisonCorrupt) {
             this.rseed = new Rand(this.baseSeed + 7);
             dh = new tool.DecisionHelper(this.mobs);
-            dh.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
-            dh.score(function(element1: { var m: Mob; var r: Room; }) {
+            dh.remove(function(e: MobInRoom) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh.score(function(element1: MobInRoom) {
                 var rseed2: Rand = this.rseed;
                 var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
                 rseed2.seed = seed;
                 return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
             });
-            dh.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
+            dh.score(function(element2: MobInRoom) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("PrisonDepthsKey1", null);
@@ -1293,14 +1358,14 @@ class LootGen {
         if (this.lInfos.id == Data.LevelKind.SewerDepths) {
             this.rseed = new Rand(this.baseSeed + 7);
             dh1 = new tool.DecisionHelper(this.mobs);
-            dh1.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
-            dh1.score(function(element1: { var m: Mob; var r: Room; }) {
+            dh1.remove(function(e: MobInRoom) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh1.score(function(element1: MobInRoom) {
                 var rseed3: Rand = this.rseed;
                 var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
                 rseed3.seed = seed2;
                 return ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
             });
-            dh1.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
+            dh1.score(function(element2: MobInRoom) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh1.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
@@ -1308,14 +1373,14 @@ class LootGen {
                 dh1.remove(function(element3) return element3 == mob);
             }
             var dh2 = new tool.DecisionHelper(this.mobs);
-            dh2.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
-            dh2.score(function(element1: { var m: Mob; var r: Room; }) {
+            dh2.remove(function(e: MobInRoom) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh2.score(function(element1: MobInRoom) {
                 var rseed4: Rand = this.rseed;
                 var seed3: Float = (rseed4.seed * 16807.0) % 2147483647.0;
                 rseed4.seed = seed3;
                 return ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
             });
-            dh2.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
+            dh2.score(function(element2: MobInRoom) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh2.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
@@ -1323,14 +1388,14 @@ class LootGen {
                 dh2.remove(function(element3) return element3 == mob);
             }
             dh = new tool.DecisionHelper(this.mobs);
-            dh.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
-            dh.score(function(element3: { var m: Mob; var r: Room; }) {
+            dh.remove(function(e: MobInRoom) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh.score(function(element3: MobInRoom) {
                 var rseed5: Rand = this.rseed;
                 var seed4: Float = (rseed5.seed * 16807.0) % 2147483647.0;
                 rseed5.seed = seed4;
                 return ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0;
             });
-            dh.score(function(element4: { var m: Mob; var r: Room; }) return element4.r.spawnDistance >= 2 ? 10.0 : 0.0);
+            dh.score(function(element4: MobInRoom) return element4.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
@@ -1341,14 +1406,14 @@ class LootGen {
         if (this.lInfos.id == Data.LevelKind.Shipwreck && !this.user.itemMeta.hasUnlockedItem("Trident")) {
             this.rseed = new Rand(this.baseSeed + 7);
             dh1 = new tool.DecisionHelper(this.mobs);
-            dh1.remove(function(e: { var m: Mob; var r: Room; }) return e.m.kind == "BatKamikaze" || e.m.kind == "Rat" || e.m.kind == "BoilerRoom" || e.m.kind == "BlackBoilerRoom");
-            dh1.score(function(element4: { var m: Mob; var r: Room; }) {
+            dh1.remove(function(e: MobInRoom) return e.m.kind == "BatKamikaze" || e.m.kind == "Rat" || e.m.kind == "BoilerRoom" || e.m.kind == "BlackBoilerRoom");
+            dh1.score(function(element4: MobInRoom) {
                 var rseed6: Rand = this.rseed;
                 var seed5: Float = (rseed6.seed * 16807.0) % 2147483647.0;
                 rseed6.seed = seed5;
                 return ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0;
             });
-            dh1.score(function(element5: { var m: Mob; var r: Room; }) return element5.r.spawnDistance >= 2 ? 10.0 : 0.0);
+            dh1.score(function(element5: MobInRoom) return element5.r.spawnDistance >= 2 ? 10.0 : 0.0);
             var i: Int = 0;
             var propsCount: Null<Int> = Data.item.byId.get("TridentMap").props.count;
             var propsBonus: Float = cast(Data.item.byId.get("TridentMap").props.bonus, Float);
@@ -1368,131 +1433,131 @@ class LootGen {
     public function generate(): Void {
         var owner=this;
         var item: tool.InventItem;
-        var gems: { var gems: Array<tool.InventItem>; var realVal: Int; };
-        var genData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+        var gems: GemPack;
+        var genData: RoomGenData;
         var truelleData: Data.Truelle;
         var lInfos: Data.Level;
         var props: Data.Level_props;
-        var genData2: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+        var genData2: RoomGenData;
         var truelleData2: Data.Truelle;
         var lInfos10: Data.Level;
         var props2: Data.Level_props;
         var lInfos11: Data.Level;
         var props3: Data.Level_props;
-        var info3: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var info4: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var info5: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var genData3: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+        var info3: RoomGenData;
+        var info4: RoomGenData;
+        var info5: RoomGenData;
+        var genData3: RoomGenData;
         var iLeft: tool.InventItem;
-        var list: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var list2: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info6: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list3: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var list4: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var list5: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info7: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var pack: { var gems: Array<tool.InventItem>; var realVal: Int; };
+        var list: Array<LootLogLine>;
+        var list2: Array<LootLogLine>;
+        var info6: LootLogLine;
+        var list3: Array<LootLogLine>;
+        var list4: Array<LootLogLine>;
+        var list5: Array<LootLogLine>;
+        var info7: LootLogLine;
+        var pack: GemPack;
         var room: Room;
         var data: Data.LoreRoom;
         var getInfectedFood: ((Bool) -> tool.InventItem);
-        var list6: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info8: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list7: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info9: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var roomGenData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData2: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData3: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData4: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData5: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData6: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData7: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+        var list6: Array<LootLogLine>;
+        var info8: LootLogLine;
+        var list7: Array<LootLogLine>;
+        var info9: LootLogLine;
+        var roomGenData: RoomGenData;
+        var roomGenData2: RoomGenData;
+        var roomGenData3: RoomGenData;
+        var roomGenData4: RoomGenData;
+        var roomGenData5: RoomGenData;
+        var roomGenData6: RoomGenData;
+        var roomGenData7: RoomGenData;
         var fn: (Void -> Void);
-        var r1GenData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+        var r1GenData: RoomGenData;
         var i: tool.InventItem;
-        var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
+        var lastLog: Array<LootLogLine>;
         var item7: h2d.Tile;
-        var isSpotValid: (({ var pf: Platform; var pt: tool.CPoint; }) -> Bool);
-        var filteredSpots2: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
-        var filteredSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
-        var shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
-        var roomGenData8: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData9: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var roomGenData10: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var list9: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info10: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var lastLog2: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var lastLog3: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var list10: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info11: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list11: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info12: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list12: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info13: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var lastLog4: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var lastLog5: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var m: { var m: Mob; var r: Room; };
-        var lastLog6: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
+        var isSpotValid: ((LootPoint) -> Bool);
+        var filteredSpots2: Array<LootPoint>;
+        var filteredSpots: Array<LootPoint>;
+        var shopItems: Array<ShopItem>;
+        var roomGenData8: RoomGenData;
+        var roomGenData9: RoomGenData;
+        var roomGenData10: RoomGenData;
+        var list9: Array<LootLogLine>;
+        var info10: LootLogLine;
+        var lastLog2: Array<LootLogLine>;
+        var lastLog3: Array<LootLogLine>;
+        var list10: Array<LootLogLine>;
+        var info11: LootLogLine;
+        var list11: Array<LootLogLine>;
+        var info12: LootLogLine;
+        var list12: Array<LootLogLine>;
+        var info13: LootLogLine;
+        var lastLog4: Array<LootLogLine>;
+        var lastLog5: Array<LootLogLine>;
+        var m: MobInRoom;
+        var lastLog6: Array<LootLogLine>;
         var fn2: (Void -> Bool);
         var fn3: (Void -> Bool);
         var a: Data.Affix;
         var all: Array<Data.Item>;
         var item9: Data.Item;
         var allItems: Array<tool.InventItem>;
-        var list13: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info14: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list14: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info15: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list13: Array<LootLogLine>;
+        var info14: LootLogLine;
+        var list14: Array<LootLogLine>;
+        var info15: LootLogLine;
         var item2: tool.InventItem;
-        var list15: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info16: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list16: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info17: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list17: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info18: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list18: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info19: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list19: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info20: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list20: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info21: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list21: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info22: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list22: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info23: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list23: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info24: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list15: Array<LootLogLine>;
+        var info16: LootLogLine;
+        var list16: Array<LootLogLine>;
+        var info17: LootLogLine;
+        var list17: Array<LootLogLine>;
+        var info18: LootLogLine;
+        var list18: Array<LootLogLine>;
+        var info19: LootLogLine;
+        var list19: Array<LootLogLine>;
+        var info20: LootLogLine;
+        var list20: Array<LootLogLine>;
+        var info21: LootLogLine;
+        var list21: Array<LootLogLine>;
+        var info22: LootLogLine;
+        var list22: Array<LootLogLine>;
+        var info23: LootLogLine;
+        var list23: Array<LootLogLine>;
+        var info24: LootLogLine;
         var item11: Data.Item;
-        var list24: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info25: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list25: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info26: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list24: Array<LootLogLine>;
+        var info25: LootLogLine;
+        var list25: Array<LootLogLine>;
+        var info26: LootLogLine;
         var item13: Data.Item;
-        var list26: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info27: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list27: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info28: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list26: Array<LootLogLine>;
+        var info27: LootLogLine;
+        var list27: Array<LootLogLine>;
+        var info28: LootLogLine;
         var e: Data.Item;
-        var list28: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info29: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list29: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info30: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list28: Array<LootLogLine>;
+        var info29: LootLogLine;
+        var list29: Array<LootLogLine>;
+        var info30: LootLogLine;
         var item18: Data.Item;
-        var list30: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info31: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var list31: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var info32: { var c: Int; var icon: h2d.Tile; var str: String; };
+        var list30: Array<LootLogLine>;
+        var info31: LootLogLine;
+        var list31: Array<LootLogLine>;
+        var info32: LootLogLine;
         var r: Float;
-        var list32: hl.NativeArray<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var list33: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var list34: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var info33: { var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; };
-        var upLoots: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var list35: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var lastLog7: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var list36: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
-        var l: { var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; };
-        var list37: Array<{ var m: MerchantData; var r: Room; }>;
-        var s: { var m: MerchantData; var r: Room; };
+        var list32: hl.NativeArray<PendingRoomLoot>;
+        var list33: Array<PendingRoomLoot>;
+        var list34: Array<PendingRoomLoot>;
+        var info33: PendingRoomLoot;
+        var upLoots: Array<PendingRoomLoot>;
+        var list35: Array<PendingRoomLoot>;
+        var lastLog7: Array<LootLogLine>;
+        var list36: Array<PendingRoomLoot>;
+        var l: PendingRoomLoot;
+        var list37: Array<RoomShop>;
+        var s: RoomShop;
         this.rseed = new Rand(this.baseSeed);
         this.lFlags = this.lInfos.flagsProps.lootFlags.toInt();
         var upgrades: Int = 0;
@@ -1868,7 +1933,7 @@ class LootGen {
         var type: MerchantType;
         if(this.lFlags & (1 << ((0:Int)))==0){
             if(this.lFlags & (1 << ((1:Int)))==0){
-                isSpotValid = function(spot: { var pf: Platform; var pt: tool.CPoint; }): Bool {
+                isSpotValid = function(spot: LootPoint): Bool {
                     if (spot.pf != null && spot.pf.lMap != null) {
                         var room: Room = spot.pf.lMap.getRoomAt(spot.pt.cx, spot.pt.cy);
                         if (room != null) {
@@ -1878,7 +1943,7 @@ class LootGen {
                     }
                     return false;
                 };
-                filteredSpots2 = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+                filteredSpots2 = ([] : Array<LootPoint>);
                 for (hiddenBlockSpot in this.hiddenBlockSpots) {
                     if (isSpotValid(hiddenBlockSpot)) {
                         filteredSpots2.push(hiddenBlockSpot);
@@ -1919,7 +1984,7 @@ class LootGen {
                     continue;
                 }
                 type = null;
-                shopItems = ([] : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>);
+                shopItems = ([] : Array<ShopItem>);
                 var rerolls=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopRerolls"))&&this.user.itemMeta.hasUnlockedItem("ShopRerolls")?Std.int((Const.value0("MaxShopRerolls"):Float)):0;var hasCats=this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("ShopCategories"))&&this.user.itemMeta.hasUnlockedItem("ShopCategories")&&(pr.Game.ME==null||!pr.Game.ME.isBossRush());
                 var isActiveType: Bool = false;
                 if (room.genData != null && room.genData.forcedMerchantType != null) {
@@ -1995,7 +2060,7 @@ class LootGen {
                         this._addToShop(shopItems, merchantKey, null, null);
                     }
                     var shuffle: Array<Dynamic> = ArrayStd.shuffle((cast shopItems : Array<Dynamic>), null);
-                    var shuffled:Array<{var i:tool.InventItem;}>=cast shuffle;
+                    var shuffled:Array<LootItem>=cast shuffle;
                     stsKeyMake = true;
                     item=merchantKey;}
                 this.finalizeShop(type, shopItems, room, shopMimicPickedShop != null && shopMimicPickedShop == room);
@@ -2260,8 +2325,8 @@ class LootGen {
             }
             return false;
         };
-        var scrollMobs: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-        var scrollMobs2: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        var scrollMobs: Array<MobInRoom> = ([] : Array<MobInRoom>);
+        var scrollMobs2: Array<MobInRoom> = ([] : Array<MobInRoom>);
         for (mob in this.mobs) {
             var mobById: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
             if ((cast mobById.get(mob.m.kind) : Data.Mob).canBeElite && !mob.m.inShrine && !mob.m.inEgg && !mob.m.inStone && !mob.m.boss && canHostScroll(mob.r)) {
@@ -2273,7 +2338,7 @@ class LootGen {
         for (i in ups) {
             var tries: Int = 100;
             while (true) {
-                if(this.lFlags & (1 << ((5:Int)))!=0&&scrollMobs.length>0){var m:{var m:Mob;var r:Room;}=this.rseed.arraySplice(scrollMobs);m.m.loots.push(LootType.InvItem(i));
+                if(this.lFlags & (1 << ((5:Int)))!=0&&scrollMobs.length>0){var m:MobInRoom=this.rseed.arraySplice(scrollMobs);m.m.loots.push(LootType.InvItem(i));
                     var obj8:Dynamic="Added scroll "+Std.string(i)+" on mob "+Std.string(m);
                     var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog6=level.LootGen.LAST_LOG;
                     if(noItem!=null){
@@ -2372,7 +2437,7 @@ class LootGen {
                         if (i.getKindId() == "QuarterUp") {
                             return false;
                         }
-                        var m: { var m: Mob; var r: Room; } = this.rseed.arraySplice(cast scrollMobs);
+                        var m: MobInRoom = this.rseed.arraySplice(cast scrollMobs);
                         m.m.loots.push(LootType.InvItem(i));
                         existingScrollRooms.push(m.r);
                         var obj9: Dynamic = 'Added scroll ${Std.string(i)} on mob ${Std.string(m.m)} in ${Std.string(m.r)}';
@@ -2710,7 +2775,7 @@ class LootGen {
                     if (r <= 0.0) {
                         continue;
                     }
-                    var upLoots:Array<{var i:tool.InventItem;var r:Room;var tags:haxe.ds.StringMap<Dynamic>;}> = [];for(regLoot in this.regLoots){if (regLoot.i.getUpgradeLevel() <= up && regLoot.i.canReceiveAffix("QualityUp") && !regLoot.i.hasAffix("Legendary") && !regLoot.i.hasAffix("Cursed") && !regLoot.i.hasTag("RustyItem") && !regLoot.i.hasTag("DualWeaponOffhand") && (maxUpLevelOnStartItems >= up || !regLoot.i.hasAffix("StartItem"))) {upLoots.push(regLoot);}}Lib.shuffleArray(upLoots,this.rseed.random);var n=Std.int(r*upLoots.length);
+                    var upLoots:Array<PendingRoomLoot> = [];for(regLoot in this.regLoots){if (regLoot.i.getUpgradeLevel() <= up && regLoot.i.canReceiveAffix("QualityUp") && !regLoot.i.hasAffix("Legendary") && !regLoot.i.hasAffix("Cursed") && !regLoot.i.hasTag("RustyItem") && !regLoot.i.hasTag("DualWeaponOffhand") && (maxUpLevelOnStartItems >= up || !regLoot.i.hasAffix("StartItem"))) {upLoots.push(regLoot);}}Lib.shuffleArray(upLoots,this.rseed.random);var n=Std.int(r*upLoots.length);
                     {var value55="Applying upgrade "+up+" ("+Lang.getRawItemUpgradeSuffix(up,false)+") to "+n+"/"+upLoots.length+" items (";
                         value56 = r * 100.0;
                         var digits:Null<Int>=1;if(digits==null)digits=2;var digits2=cast(digits,Int);
@@ -2766,7 +2831,7 @@ class LootGen {
                             item7 = tile2;
                         }
                         lastLog7.push({ icon: item7, str: Std.string(obj19), c: cast(n25, Int) });}
-                    while(n>0&&upLoots.length>0){var l:{var i:tool.InventItem;var r:Room;var tags:haxe.ds.StringMap<Dynamic>;}=this.rseed.arraySplice(upLoots);this.upgradeAndRerollItem(l.i,up);for(s in this.shops)for(mi in s.m.items)if(mi.i==l.i){var old=mi.p;mi.p=mi.i.getDefaultPriceWithAffixes();}
+                    while(n>0&&upLoots.length>0){var l:PendingRoomLoot=this.rseed.arraySplice(upLoots);this.upgradeAndRerollItem(l.i,up);for(s in this.shops)for(mi in s.m.items)if(mi.i==l.i){var old=mi.p;mi.p=mi.i.getDefaultPriceWithAffixes();}
                         n--;
                     }
                 }
@@ -3068,7 +3133,7 @@ class LootGen {
             this.upgradeAndRerollItem(i.get_pairedItem(), upLevel, false);
         }
         for (s in this.shops) {
-            for (mi in (cast s.m.items : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>)) {
+            for (mi in (cast s.m.items : Array<ShopItem>)) {
                 if (mi.i == i) {
                     var old: Int = mi.p;
                     mi.p = mi.i.getDefaultPriceWithAffixes();
@@ -3327,7 +3392,7 @@ class LootGen {
     }
 
     public function addItemInHiddenBlockInRoom(i: tool.InventItem, r: Room): Bool {
-        var rBlockSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+        var rBlockSpots: Array<LootPoint> = ([] : Array<LootPoint>);
         for (hiddenBlockSpot in this.hiddenBlockSpots) {
             var pfLMap: LevelMap = hiddenBlockSpot.pf.lMap;
             var ptCx: Int = hiddenBlockSpot.pt.cx;
@@ -3340,13 +3405,13 @@ class LootGen {
         return this.addItemInHiddenBlock(i, rBlockSpots) != null;
     }
 
-    public function addItemInHiddenBlock(i: tool.InventItem, filteredSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }>): Room {
+    public function addItemInHiddenBlock(i: tool.InventItem, filteredSpots: Array<LootPoint>): Room {
         var hasForcedSubset: Bool = filteredSpots != null;
         if (filteredSpots == null) {
             filteredSpots = cast this.hiddenBlockSpots;
         }
         while (filteredSpots.length > 0) {
-            var s: { var pf: Platform; var pt: tool.CPoint; } = this.rseed.arraySplice(cast filteredSpots);
+            var s: LootPoint = this.rseed.arraySplice(cast filteredSpots);
             var lMap: LevelMap = s.pf.lMap;
             var sPf2: Platform = s.pf;
             var ptCx2: Int = s.pt.cx;
@@ -3404,7 +3469,7 @@ class LootGen {
                 occupCells.set(x + y * lMap.wid, true);
                 s.pf.addOccupation(s.pt.cx + dir, null);
                 r.loots.push(RoomLoot.HiddenBlock(s.pt.cx, y, dir, i));
-                var tmp: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+                var tmp: Array<LootPoint> = ([] : Array<LootPoint>);
                 for (spot in this.hiddenBlockSpots) {
                     var tooFar: Bool;
                     if (spot != s) {
@@ -3436,7 +3501,7 @@ class LootGen {
                 if (tmp.length >= 10) {
                     this.hiddenBlockSpots = tmp;
                 } else {
-                    var tmp: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+                    var tmp: Array<LootPoint> = ([] : Array<LootPoint>);
                     for (spot2 in this.hiddenBlockSpots) {
                         var tooFar: Bool;
                         if (spot2 != s) {
@@ -3537,7 +3602,7 @@ class LootGen {
         if (n == null) {
             n = 16777215;
         }
-        var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.LootGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
         var item: h2d.Tile;
         if (alt != null) {
             var altKind: tool.InventItemKind = alt.kind;
@@ -3684,7 +3749,7 @@ class LootGen {
         if (tierColor2 == null) {
             tierColor2 = 16777215;
         }
-        var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.LootGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
         var item: h2d.Tile;
         if (i != null) {
             switch (i.kind) {
@@ -3750,7 +3815,7 @@ class LootGen {
 
     public function pickLootPointIn(r: Room): tool.CPoint {
         var pfs: Array<Platform> = r.map.getRoomPlatforms(r.id, false);
-        var pts: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+        var pts: Array<LootPoint> = ([] : Array<LootPoint>);
         for (pf in pfs) {
             var flag: Bool;
             if (pf.wid >= 2) {
@@ -3883,7 +3948,7 @@ class LootGen {
         var dhElementsCount: Int = dh.elementsCount;
         for (i in 0...dhElementsCount) {
             if (!dh.all[i].out) {
-                var item: { var pf: Platform; var pt: tool.CPoint; };
+                var item: LootPoint;
                 item = dh.all[i].item;
                 var rMap9: LevelMap = r.map;
                 var ptCx: Int = item.pt.cx;
@@ -3900,31 +3965,31 @@ class LootGen {
         for (i2 in 0...dhElementsCount2) {
             if (!dh.all[i2].out) {
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i2];
-                all2.score += -(cast dh.all[i2].item : { var pf: Platform; var pt: tool.CPoint; }).pf.occupiedCount * 10;
+                all2.score += -(cast dh.all[i2].item : LootPoint).pf.occupiedCount * 10;
             }
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (i3 in 0...dhElementsCount3) {
             if (!dh.all[i3].out) {
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
-                all3.score += ((cast dh.all[i3].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 3 ? 1.0 : 0.0);
+                all3.score += ((cast dh.all[i3].item : LootPoint).pf.wid <= 3 ? 1.0 : 0.0);
             }
         }
         var dhElementsCount4: Int = dh.elementsCount;
         for (i4 in 0...dhElementsCount4) {
             if (!dh.all[i4].out) {
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
-                all4.score += ((cast dh.all[i4].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 4 ? 1.0 : 0.0);
+                all4.score += ((cast dh.all[i4].item : LootPoint).pf.wid <= 4 ? 1.0 : 0.0);
             }
         }
         var dhElementsCount5: Int = dh.elementsCount;
         for (i5 in 0...dhElementsCount5) {
             if (!dh.all[i5].out) {
                 var all5: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
-                all5.score += ((cast dh.all[i5].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 6 ? 1.0 : 0.0);
+                all5.score += ((cast dh.all[i5].item : LootPoint).pf.wid <= 6 ? 1.0 : 0.0);
             }
         }
-        var pt: { var pf: Platform; var pt: tool.CPoint; } = dh.getBest();
+        var pt: LootPoint = dh.getBest();
         if (pt == null) {
             return null;
         }
@@ -4324,9 +4389,9 @@ class LootGen {
         return rlist.draw(null)();
     }
 
-    public function createGemPack(maxValue: Int, maxSlots: Int): { var gems: Array<tool.InventItem>; var realVal: Int; } {
+    public function createGemPack(maxValue: Int, maxSlots: Int): GemPack {
         var v: Int;
-        var pack: { var gems: Array<tool.InventItem>; var realVal: Int; } = { realVal: 0, gems: ([] : Array<tool.InventItem>) };
+        var pack: GemPack = { realVal: 0, gems: ([] : Array<tool.InventItem>) };
         var remain: Int = maxValue;
         var remainSlots: Int = maxSlots;
         while (remain > 0) {
@@ -4359,7 +4424,7 @@ class LootGen {
         var iKind8: tool.InventItemKind;
         var prettifyPrice3: Int;
         var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-        for (item in (cast this.allGems.drawList : Array<{ var proba: Int; var value: tool.InventItem; }>)) {
+        for (item in (cast this.allGems.drawList : Array<WeightedValue<tool.InventItem>>)) {
             inventItems.push(item.value);
         }
         var gems: Array<tool.InventItem> = inventItems;
@@ -4420,7 +4485,7 @@ class LootGen {
 	if (n2 == null) {
 		n2 = 16777215;
 	}
-	var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.LootGen.LAST_LOG;
+	var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
 	var icon: h2d.Tile;
 	if (item != null) {
 		icon = switch (item.kind) {
@@ -4527,7 +4592,7 @@ class LootGen {
         this.allGems.add(tool.InventItem.fromItem("MinorGem", this.lootLevel), 1);
     }
 
-    public function addGemToMob(mob: { var m: Mob; var r: Room; }, kind: String): tool.InventItem {
+    public function addGemToMob(mob: MobInRoom, kind: String): tool.InventItem {
         var item: tool.InventItem = tool.InventItem.fromItem(kind, null);
         this.finalizeItem(item, null, mob.r, ["mob"]);
         mob.m.loots.push(LootType.InvItem(item));
@@ -4594,7 +4659,7 @@ class LootGen {
         while (i < cast(n, Int)) {
             i++;
             var rseed: Rand = this.rseed;
-            var list: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+            var list: Array<MobInRoom> = ([] : Array<MobInRoom>);
             for (mob in this.mobs) {
                 if (!mob.m.inShrine && mob.m.loots.length == 0) {
                     list.push(mob);
@@ -4644,7 +4709,7 @@ class LootGen {
         rseed3.seed = seed;
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 <= 0.01) {
             var rseed2: Rand = this.rseed;
-            var list: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+            var list: Array<MobInRoom> = ([] : Array<MobInRoom>);
             for (mob in this.mobs) {
                 if (!mob.m.elite && !mob.m.boss && !mob.m.inShrine && mob.m.loots.length == 0) {
                     list.push(mob);
@@ -4673,13 +4738,13 @@ class LootGen {
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 >= Const.value0("LegendaryGemDrop")) {
             return;
         }
-        var legendMobs: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        var legendMobs: Array<MobInRoom> = ([] : Array<MobInRoom>);
         for (mob2 in this.mobs) {
             if (mob2.m.loots.length == 0 && !mob2.m.boss && !mob2.m.inEgg && !mob2.m.inStone) {
                 legendMobs.push(mob2);
             }
         }
-        var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick(cast legendMobs);
+        var mob: MobInRoom = this.rseed.arrayPick(cast legendMobs);
         if (mob != null) {
             var i: tool.InventItem = tool.InventItem.fromItem("LegendGem", null);
             i.addAffix("Legendary", true);
@@ -4857,7 +4922,7 @@ class LootGen {
         }
         var gems: Array<String> = ["BigGem", "MediumGem", "SmallGem", "GreedGem"];
         var totalGold: Int = this.getMinimumGoldAmount();
-        var list: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        var list: Array<MobInRoom> = ([] : Array<MobInRoom>);
         for (mob in this.mobs) {
             if (mob.m.boss) {
                 list.push(mob);
@@ -4903,7 +4968,7 @@ class LootGen {
         minimumGold = minimumGold - value;
     };
         this.rseed = new Rand(this.baseSeed + 6);
-        var mob: { var m: Mob; var r: Room; };
+        var mob: MobInRoom;
         for (mob2 in this.mobs) {
             mob = mob2;
             if (mob.m.elite && !Data.mob.byId.get(mob.m.kind).genTags.has(Data.Mob_genTags.NoGold)) {
@@ -5051,7 +5116,7 @@ class LootGen {
                 var bonus: Int = Math.round(cast Const.value0("LegendaryAltarLevelBonus"));
                 var item = this.createLegendaryItem(bonus);
                 var pfs: Array<Platform> = room.map.getRoomPlatforms(room.id, true);
-                var pts: Array<{ var pf: Platform; var x: Int; }> = ([] : Array<{ var pf: Platform; var x: Int; }>);
+                var pts: Array<PlatformColumn> = ([] : Array<PlatformColumn>);
                 for (pf in pfs) {
                     if (pf.wid < 3) {
                         continue;
@@ -5088,22 +5153,22 @@ class LootGen {
                     }
                 }
                 if (pts.length > 0) {
-                    var dh: tool.DecisionHelper<{ var pf: Platform; var x: Int; }> = new tool.DecisionHelper<{ var pf: Platform; var x: Int; }>((cast pts : Array<{ var pf: Platform; var x: Int; }>));
+                    var dh: tool.DecisionHelper<PlatformColumn> = new tool.DecisionHelper<PlatformColumn>((cast pts : Array<PlatformColumn>));
                     for (i5 in 0...dh.elementsCount) {
                         if (!dh.all[i5].out) {
-                            var item4: { var pf: Platform; var x: Int; } = dh.all[i5].item;
-                            var all4: tool.DecisionHelper.DecisionElement<{ var pf: Platform; var x: Int; }> = dh.all[i5];
+                            var item4: PlatformColumn = dh.all[i5].item;
+                            var all4: tool.DecisionHelper.DecisionElement<PlatformColumn> = dh.all[i5];
                             all4.score += (item4.pf.wid >= 6 && item4.pf.wid <= 15 ? 5.0 : 0.0);
                         }
                     }
                     for (i6 in 0...dh.elementsCount) {
                         if (!dh.all[i6].out) {
-                            var item5: { var pf: Platform; var x: Int; } = dh.all[i6].item;
+                            var item5: PlatformColumn = dh.all[i6].item;
                             var pf2: Platform = item5.pf;
                             var x2: Int = item5.x;
                             var diff: Int = x2 - pf2.left;
                             var n7: Int = pf2.left + pf2.wid - 1 - x2;
-                            var all5: tool.DecisionHelper.DecisionElement<{ var pf: Platform; var x: Int; }> = dh.all[i6];
+                            var all5: tool.DecisionHelper.DecisionElement<PlatformColumn> = dh.all[i6];
                             var score3: Float = all5.score;
                             var n8: Int = (diff < n7 ? diff : n7);
                             all5.score = score3 + (n8 >= 3 ? 1.0 : 0.0);
@@ -5111,7 +5176,7 @@ class LootGen {
                     }
                     for (i7 in 0...dh.elementsCount) {
                         if (!dh.all[i7].out) {
-                            var all6: tool.DecisionHelper.DecisionElement<{ var pf: Platform; var x: Int; }> = dh.all[i7];
+                            var all6: tool.DecisionHelper.DecisionElement<PlatformColumn> = dh.all[i7];
                             var rpPoint = dh.all[i7].item;
                             var rseed4: Rand = rpSelf.rseed;
                             var seed3: Float = (rseed4.seed * 16807.0) % 2147483647.0;
@@ -5119,7 +5184,7 @@ class LootGen {
                             all6.score += ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;
                         }
                     }
-                    var pt: { var pf: Platform; var x: Int; } = dh.getBest();
+                    var pt: PlatformColumn = dh.getBest();
                     room.loots.push(RoomLoot.LegendaryAltar(item, pt.x, pt.pf.walkY));
                     altarPlaced = true;
                     if (pr.Game.ME != null) {
@@ -5148,14 +5213,14 @@ class LootGen {
         var seed4: Float = (rseed5.seed * 16807.0) % 2147483647.0;
         rseed5.seed = seed4;
         if (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < chance) {
-            var legendMobs: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+            var legendMobs: Array<MobInRoom> = ([] : Array<MobInRoom>);
             for (mob2 in this.mobs) {
                 if (mob2.m.loots.length == 0 && !mob2.m.boss && !mob2.m.inEgg && !mob2.m.inStone) {
                     legendMobs.push(mob2);
                 }
             }
             if (legendMobs.length > 0) {
-                var mob: { var m: Mob; var r: Room; } = this.rseed.arraySplice(cast legendMobs);
+                var mob: MobInRoom = this.rseed.arraySplice(cast legendMobs);
                 var levelBonus: Null<Int> = (mob.m.elite ? 2 : 0);
                 var item = this.createLegendaryItem(levelBonus);
                 mob.m.loots.push(LootType.InvItem(item));
@@ -5174,13 +5239,13 @@ class LootGen {
         }
     }
 
-    public function _addToShop(shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, item: tool.InventItem, cat: String, oldCat: Null<Int>): Void {
+    public function _addToShop(shopItems: Array<ShopItem>, item: tool.InventItem, cat: String, oldCat: Null<Int>): Void {
         if (item != null) {
             shopItems.push({ i: item, p: 0, cat: cat, oldCat: oldCat });
         }
     }
 
-    public function makeGearShop(pool: tool.ItemPool, hasCats: Bool, rerolls: Int, shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, itemGroups: Array<Int>): Void {
+    public function makeGearShop(pool: tool.ItemPool, hasCats: Bool, rerolls: Int, shopItems: Array<ShopItem>, itemGroups: Array<Int>): Void {
         if(!((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null) && ((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).chargedObjectDisabled)){
             var itemCounts=(rerolls+1)*Std.int(cast Const.value0("MaxShopItems"));
             if(hasCats){ if(!((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null) && ((pr.Game.ME!=null && pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).oldShopCategories)){
@@ -5686,9 +5751,9 @@ class LootGen {
         }
     }
 
-    public function getRandomItemFromGroups(pool: tool.ItemPool, groups: Array<Int>, maxItemsCount: Int, drawnItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, tier: String): tool.InventItem {
+    public function getRandomItemFromGroups(pool: tool.ItemPool, groups: Array<Int>, maxItemsCount: Int, drawnItems: Array<ShopItem>, tier: String): tool.InventItem {
         var rlist: RandList<Int> = new RandList(this.rseed.random, cast (null : Array<Int>));
-        var getCond: ((Int) -> (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool)) = (function(selectedGroup: Int): (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) { return function(item) {
+        var getCond: ((Int) -> ((LootItemTraits) -> Bool)) = (function(selectedGroup: Int): ((LootItemTraits) -> Bool) { return function(item) {
             if (item.isGroup(selectedGroup) && (tier == null || item.isTierCategory(tier) || !item.hasTierScaling())) {
                 if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
                     var valid = if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
@@ -5723,7 +5788,7 @@ class LootGen {
         return i;
     }
 
-    public function makeKitchenShop(shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>): Void {
+    public function makeKitchenShop(shopItems: Array<ShopItem>): Void {
         var i: Int;
         var n: Int;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
@@ -5745,7 +5810,7 @@ class LootGen {
         }
     }
 
-    public function finalizeShop(type: MerchantType, mItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, room: Room, isMimic: Bool = false): Void {
+    public function finalizeShop(type: MerchantType, mItems: Array<ShopItem>, room: Room, isMimic: Bool = false): Void {
         if (mItems.length > 0) {
             var n: Int = Std.int(cast Const.value0("ShopItemBonus"));
             var itemLevelBonus: Null<Int> = (room.genData.itemLevelBonus != null ? room.genData.itemLevelBonus : 0);

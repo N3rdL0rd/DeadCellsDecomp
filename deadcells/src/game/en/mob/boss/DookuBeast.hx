@@ -27,6 +27,49 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.Foggy;
 import steam.Api;
+import Fx.MaskedSprite;
+
+typedef LaserTimeline = {
+    var pf: Int;
+    var pos: Int;
+}
+
+typedef DookuBeastBossRushModifiers = {
+    var batVolleyCountMul: Float;
+    var batVolleyDelayMul: Float;
+    var batVolleyHeightMul: Float;
+    var batVolleyWaveDelay: Float;
+    var bigLaserPlatformDestroyDelay: Float;
+    var bigLaserPlatformMoveMul: Float;
+    var enabled: Bool;
+    var fireballDelayMul: Float;
+    var firepillarCountMul: Float;
+    var grabHeal: Bool;
+    var highBatVolleys: Array<BatVolleyTarget>;
+    var laserDurationMul: Float;
+    var laserSpeedMul: Float;
+    var lowBatVolleys: Array<BatVolleyTarget>;
+    var phaseAttackFireballMul: Float;
+    var spawnMobMul: Float;
+    var vertBatVolleys: Array<BatVolleyTarget>;
+    var wallRocksCountMul: Float;
+}
+
+typedef BatVolleyTarget = {
+    var cx: Int;
+    var cy: Int;
+    var dirX: Int;
+    var dirY: Int;
+}
+
+typedef SpineTrackListener = {
+    function start(entry: spine.AnimationState.TrackEntry): Void;
+    function interrupt(entry: spine.AnimationState.TrackEntry): Void;
+    function event(entry: spine.AnimationState.TrackEntry, event: spine.Event): Void;
+    function end(entry: spine.AnimationState.TrackEntry): Void;
+    function dispose(entry: spine.AnimationState.TrackEntry): Void;
+    function complete(entry: spine.AnimationState.TrackEntry): Void;
+}
 
 class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [34100, 44161, 32068, 38538];
@@ -38,13 +81,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var maxBattleZoneY: Int;
     public var laserInf: Data.Mob_skill;
     public var onHeroLaserInf: Data.Mob_skill;
-    public var laserTl: RandDeck<Array<{ var pf: Int; var pos: Int; }>>;
+    public var laserTl: RandDeck<Array<LaserTimeline>>;
     @:s public var headlaserTargetX: Float;
     @:s public var headlaserTargetY: Float;
     @:s public var overrideHeadlaserTargetX: Float;
     @:s public var overrideHeadlaserTargetY: Float;
     @:s public var laserS: Float = 0.0;
-    @:s public var actualTl: Array<{ var pf: Int; var pos: Int; }>;
+    @:s public var actualTl: Array<LaserTimeline>;
     @:s public var targetIndex: Int;
     @:s public var queueCount: Int;
     @:s public var targetHLPf: en.inter.DookuBreakableFloor;
@@ -68,7 +111,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var phaseAttackInf: Data.Mob_skill;
     public var phaseAttackEndInf: Data.Mob_skill;
     public var phasefloatingPlatforms: Array<en.inter.DookuBreakableFloor>;
-    public var flashBangMask: { var proc: Process; var spr: HSprite; };
+    public var flashBangMask: MaskedSprite;
     public var alertGradients: Array<HSprite>;
     public var alertSmokes: Array<HSprite>;
     @:s public var batPickedDir: Int;
@@ -95,7 +138,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var lvlDisp: DookuArena;
     public var sbDookuFx: HSpriteBatch;
     public var sbDookuFxAdd: HSpriteBatch;
-    @:s public var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; };
+    @:s public var bossRushModifiers: DookuBeastBossRushModifiers;
     public var firePillarCount: Int = 0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -121,7 +164,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.disableDeathSplatter = true;
         this.disableSplatter = true;
         this.hasRepelling = false;
-        this.bossRushModifiers = { enabled: false, lowBatVolleys: ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>), highBatVolleys: ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>), vertBatVolleys: ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>), laserDurationMul: cast 1, laserSpeedMul: cast 1, bigLaserPlatformDestroyDelay: 0.5, bigLaserPlatformMoveMul: cast 1, wallRocksCountMul: cast 1, batVolleyWaveDelay: cast 1, batVolleyCountMul: cast 1, batVolleyHeightMul: cast 1, batVolleyDelayMul: cast 1, grabHeal: false, spawnMobMul: cast 1, phaseAttackFireballMul: cast 1, fireballDelayMul: cast 1, firepillarCountMul: cast 1 };
+        this.bossRushModifiers = { enabled: false, lowBatVolleys: ([] : Array<BatVolleyTarget>), highBatVolleys: ([] : Array<BatVolleyTarget>), vertBatVolleys: ([] : Array<BatVolleyTarget>), laserDurationMul: cast 1, laserSpeedMul: cast 1, bigLaserPlatformDestroyDelay: 0.5, bigLaserPlatformMoveMul: cast 1, wallRocksCountMul: cast 1, batVolleyWaveDelay: cast 1, batVolleyCountMul: cast 1, batVolleyHeightMul: cast 1, batVolleyDelayMul: cast 1, grabHeal: false, spawnMobMul: cast 1, phaseAttackFireballMul: cast 1, fireballDelayMul: cast 1, firepillarCountMul: cast 1 };
         this.initLoots();
     }
 
@@ -1855,7 +1898,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var seed5: Float = (rseed5.seed * 16807.0) % 2147483647.0;
                 rseed5.seed = seed5;
                 delayer2.addS(null, fn, spawnInterval * i * (0.8 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999) * this.get_diffReduc());
-                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; };
+                var bossRushModifiers: DookuBeastBossRushModifiers;
                 bossRushModifiers = this.bossRushModifiers;
                 if (bossRushModifiers.enabled && i == rockCount - 1) {
                     var delayer3: Delayer = this.delayer;
@@ -2319,12 +2362,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cy = Std.int(this.aerialSpawnPos[0].cy + cast(volleyInf.props.distance, Float));
                     this.spawnBatVolley(cx, cy, this.batPickedDir, 0, count, delayQ, this.batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> atk8.playReleaseSfx(null, null));
                 } else {
-                    var batVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
-                    var shuffled:Array<{ var cx:Int; var cy:Int; var dirX:Int; var dirY:Int; }>=cast ArrayStd.shuffle((cast this.bossRushModifiers.vertBatVolleys:Array<Dynamic>),null);
-                    batVolleys.push((ArrayStd.getRandom((cast this.bossRushModifiers.lowBatVolleys:Array<Dynamic>),null):{ var cx:Int; var cy:Int; var dirX:Int; var dirY:Int; }));
+                    var batVolleys: Array<BatVolleyTarget> = ([] : Array<BatVolleyTarget>);
+                    var shuffled:Array<BatVolleyTarget>=cast ArrayStd.shuffle((cast this.bossRushModifiers.vertBatVolleys:Array<Dynamic>),null);
+                    batVolleys.push((ArrayStd.getRandom((cast this.bossRushModifiers.lowBatVolleys:Array<Dynamic>),null):BatVolleyTarget));
                     batVolleys.push(this.bossRushModifiers.vertBatVolleys[0]);
                     batVolleys.push(this.bossRushModifiers.vertBatVolleys[1]);
-                    batVolleys.push((ArrayStd.getRandom((cast this.bossRushModifiers.highBatVolleys:Array<Dynamic>),null):{ var cx:Int; var cy:Int; var dirX:Int; var dirY:Int; }));
+                    batVolleys.push((ArrayStd.getRandom((cast this.bossRushModifiers.highBatVolleys:Array<Dynamic>),null):BatVolleyTarget));
                     for(i in 0...batVolleys.length){var batVolley=batVolleys[i];var volleyDelay=this.bossRushModifiers.batVolleyWaveDelay;var cx=batVolley.cx;var cy=batVolley.cy;var dirX=batVolley.dirX;var dirY=batVolley.dirY;var cb=this.spawnBatVolley.bind(cx,cy,dirX,dirY,count,delayQ,this.batVolleySpawnOrder,height,cast(speed,Float),power,cast(sineAmp,Float),cast(sineFreq,Float),()->atk8.playReleaseSfx(null,null));this.delayer.addS(null,cb,volleyDelay*i);
                     }
                 }
@@ -2400,13 +2443,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onLastAnimEnd = function() {
                 var trackEntry6: Float;
                 var get7: Float;
-                var info: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info2: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info3: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info4: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info5: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info6: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var info7: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info: SpineTrackListener;
+                var info2: SpineTrackListener;
+                var info3: SpineTrackListener;
+                var info4: SpineTrackListener;
+                var info5: SpineTrackListener;
+                var info6: SpineTrackListener;
+                var info7: SpineTrackListener;
                 var r: Float = cast(this.grabInf.props.width, Float) * 24.0;
                 var h: Float = cast(this.grabInf.props.height, Float) * 24.0;
                 var a: tool.Area = new tool.Area(r, h);
@@ -2723,15 +2766,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
-        var lowBatVolley0: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[0].cx, cy: this.aerialSpawnPos[0].cy + 3, dirX: 1, dirY: 0 };
-        var lowBatVolley1: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[1].cx, cy: this.aerialSpawnPos[1].cy + 2, dirX: -1, dirY: 0 };
+        var lowBatVolley0: BatVolleyTarget = { cx: this.aerialSpawnPos[0].cx, cy: this.aerialSpawnPos[0].cy + 3, dirX: 1, dirY: 0 };
+        var lowBatVolley1: BatVolleyTarget = { cx: this.aerialSpawnPos[1].cx, cy: this.aerialSpawnPos[1].cy + 2, dirX: -1, dirY: 0 };
         this.bossRushModifiers.lowBatVolleys = [lowBatVolley0, lowBatVolley1];
-        var highBatVolley0: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[0].cx, cy: this.aerialSpawnPos[0].cy, dirX: 1, dirY: 0 };
-        var highBatVolley1: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[1].cx, cy: this.aerialSpawnPos[1].cy - 1, dirX: -1, dirY: 0 };
+        var highBatVolley0: BatVolleyTarget = { cx: this.aerialSpawnPos[0].cx, cy: this.aerialSpawnPos[0].cy, dirX: 1, dirY: 0 };
+        var highBatVolley1: BatVolleyTarget = { cx: this.aerialSpawnPos[1].cx, cy: this.aerialSpawnPos[1].cy - 1, dirX: -1, dirY: 0 };
         this.bossRushModifiers.highBatVolleys = [highBatVolley0, highBatVolley1];
-        var vertBatVolley0: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: Std.int(this.floatingPlatforms[0].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[0].get_floorY() - 25), dirX: 0, dirY: 1 };
-        var vertBatVolley1: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[1].get_floorY() - 25), dirX: 0, dirY: 1 };
-        var vertBatVolley2: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: Std.int(this.floatingPlatforms[2].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[2].get_floorY() - 25), dirX: 0, dirY: 1 };
+        var vertBatVolley0: BatVolleyTarget = { cx: Std.int(this.floatingPlatforms[0].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[0].get_floorY() - 25), dirX: 0, dirY: 1 };
+        var vertBatVolley1: BatVolleyTarget = { cx: Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[1].get_floorY() - 25), dirX: 0, dirY: 1 };
+        var vertBatVolley2: BatVolleyTarget = { cx: Std.int(this.floatingPlatforms[2].get_pfCenterX() / 24.0) - 1, cy: Std.int(this.floatingPlatforms[2].get_floorY() - 25), dirX: 0, dirY: 1 };
         this.bossRushModifiers.vertBatVolleys = [vertBatVolley0, vertBatVolley1, vertBatVolley2];
         this.bossRushModifiers.batVolleyWaveDelay = 2.0;
         this.bossRushModifiers.batVolleyCountMul = 0.25;

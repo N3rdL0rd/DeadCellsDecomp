@@ -37,6 +37,56 @@ import light.TopFx;
 import shader.GlowKey;
 import shader.NormalMap;
 import shader.RedirectToDisplace;
+import tool.GeomTypes.CellCoord;
+import tool.GeomTypes.GridPoint;
+
+typedef BrokenCuve = {
+    var curIntensity: Float;
+    var fxAsset: h2d.Tile;
+    var id: Int;
+    var light: PointLight;
+    var px: Float;
+    var py: Float;
+}
+
+typedef ParallaxLightning = {
+    var curAlpha: Float;
+    var isBackgroundLayer: Bool;
+    var parallaxes: Array<FadingParallax>;
+}
+
+typedef FadingParallax = {
+    var maxAlpha: Float;
+    var parallax: Parallax;
+    var parallaxGroup: ParallaxGroup;
+}
+
+typedef LightningFx = {
+    var inf: Data.Level_parallax;
+    var spriteBatch: HSpriteBatch;
+}
+
+typedef PixelPos = {
+    var px: Float;
+    var py: Float;
+}
+
+typedef PlacementZone = {
+    var cxMax: Int;
+    var cxMin: Int;
+    var roof: Bool;
+}
+
+typedef CuveSpot = {
+    var cx: Int;
+    var nbCuves: Int;
+}
+
+typedef OptionalFadingParallax = {
+    @:optional var maxAlpha: Null<Float>;
+    @:optional var parallax: Parallax;
+    @:optional var parallaxGroup: ParallaxGroup;
+}
 
 class Cliff extends DynamicBiomeDisp {
     public var biome: String;
@@ -51,17 +101,17 @@ class Cliff extends DynamicBiomeDisp {
     public var sbAddWalls: HSpriteBatch;
     public var rainLayer: h2d.Object;
     public var rainLayerSb: HSpriteBatch;
-    public var placedBrokenCuves: Array<{ var curIntensity: Float; var fxAsset: h2d.Tile; var id: Int; var light: PointLight; var px: Float; var py: Float; }>;
+    public var placedBrokenCuves: Array<BrokenCuve>;
     public var thunderSoundsDeck: Array<hxd.res.Sound>;
     public var cliffXperY: Array<Float>;
     public var insideAmbiantChannel: hxd.snd.Channel;
     public var outsideAmbiantChannel: hxd.snd.Channel;
-    public var placedScroller: Array<{ var cx: Int; var cy: Int; }>;
+    public var placedScroller: Array<CellCoord>;
     public var minScrollerDistCase: Float;
-    public var lightningParallaxes: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>;
-    public var lightningFxInf: Array<{ var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; }>;
-    public var frontLightningParallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>;
-    public var frontLightningFxInf: { var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; };
+    public var lightningParallaxes: Array<ParallaxLightning>;
+    public var lightningFxInf: Array<LightningFx>;
+    public var frontLightningParallaxes: Array<FadingParallax>;
+    public var frontLightningFxInf: LightningFx;
     public var lightningFlashPower: Float;
     public var countLightningFlash: Int;
     public var countParallaxFlash: Array<Int>;
@@ -75,12 +125,12 @@ class Cliff extends DynamicBiomeDisp {
         this.countParallaxFlash = [];
         this.countLightningFlash = 0;
         this.lightningFlashPower = 0.0;
-        this.frontLightningParallaxes = ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>);
+        this.frontLightningParallaxes = ([] : Array<FadingParallax>);
         this.minScrollerDistCase = (cast 15 : Float) * (cast 15 : Float);
-        this.placedScroller = ([] : Array<{ var cx: Int; var cy: Int; }>);
+        this.placedScroller = ([] : Array<CellCoord>);
         this.biome = biome;
         this.biome_outside = biome_outside;
-        var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: false, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: false };
+        var blendConf: BlendConfiguration = { blendLights: false, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: false };
         super(p, map, biome, biome_outside, blendConf, Data.level.byId.get("Cliff").parallax);
         this.groupAdd = new StaticGeometryGroup([this.level.slib], null);
         this.groupAdd.setBlendMode(h2d.BlendMode.Add);
@@ -91,7 +141,7 @@ class Cliff extends DynamicBiomeDisp {
         super.addGroupToScroller(this.groupAlpha, Const.DP_ROOM_BACK);
         super.moveGroupInScroller(this.groupAlpha, ScrollerMovementDirection.Under);
         super.moveGroupInScroller(this.groupBackProps, ScrollerMovementDirection.Under);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsInnerGlow }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsInnerGlow }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainAlpha = new StaticGeometryGroup([this.level.slib], null);
@@ -136,7 +186,7 @@ class Cliff extends DynamicBiomeDisp {
         this.level.scroller.under(this.rainLayer);
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var scale: Null<Float> = this.lmap.infos.props.glowTextureScale;
-        colorsData = ([{ inner: cast(this.lmap.infos.props.propsOuterGlow, Int), outer: this.lmap.infos.props.propsOuterGlow, animationTextureMask: glowAnimationMask, animationSpeed: this.lmap.infos.props.glowTextureSpeed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        colorsData = ([{ inner: cast(this.lmap.infos.props.propsOuterGlow, Int), outer: this.lmap.infos.props.propsOuterGlow, animationTextureMask: glowAnimationMask, animationSpeed: this.lmap.infos.props.glowTextureSpeed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) }] : Array<GlowKeyParams>);
         this.ladderGlowShader = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(this.ladderGlowShader);
         this.customFxRunSmoke = (x, y, dir, c) -> this.level.fx.waterSmallHit(x, y, false);
@@ -159,10 +209,10 @@ class Cliff extends DynamicBiomeDisp {
             this.level.fx.waterSmallHit(x + Math.random() * spread * (Std.random(2) * 2 - 1), y, false);
         }
     };
-        var lightningFxInf: Array<{ var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; }> = ([] : Array<{ var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; }>);
+        var lightningFxInf: Array<LightningFx> = ([] : Array<LightningFx>);
         lightningFxInf[2] = (null : Dynamic);
         this.lightningFxInf = lightningFxInf;
-        var lightningParallaxes: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }> = ([] : Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>);
+        var lightningParallaxes: Array<ParallaxLightning> = ([] : Array<ParallaxLightning>);
         lightningParallaxes[3] = (null : Dynamic);
         this.lightningParallaxes = lightningParallaxes;
         this.thunderSoundsDeck = [hxd.Res.sfx.env.cliff_thunder1, hxd.Res.sfx.env.cliff_thunder2, hxd.Res.sfx.env.cliff_thunder3, hxd.Res.sfx.env.cliff_thunder4];
@@ -251,7 +301,7 @@ class Cliff extends DynamicBiomeDisp {
         var lightningParallaxesLength: Int = this.lightningParallaxes.length;
         for (i in 0...lightningParallaxesLength) {
             if (this.lightningParallaxes[i] == null) {
-                this.lightningParallaxes[i] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: cast 0, isBackgroundLayer: i == 3 };
+                this.lightningParallaxes[i] = { parallaxes: ([] : Array<FadingParallax>), curAlpha: cast 0, isBackgroundLayer: i == 3 };
             }
             if (!this.lightningParallaxes[i].isBackgroundLayer) {
                 continue;
@@ -343,14 +393,14 @@ class Cliff extends DynamicBiomeDisp {
         var bigCuveWidth: Int = 4;
         var bigCuveHeight: Int = 9;
         var globalBigCuveId: Int = 0;
-        var placedCuves: Array<{ var px: Float; var py: Float; }> = ([] : Array<{ var px: Float; var py: Float; }>);var scene=self;
+        var placedCuves: Array<PixelPos> = ([] : Array<PixelPos>);var scene=self;
         for(r in rects){
             if(r.wid<bigCuveWidth || r.hei<bigCuveHeight)continue;{
-                var placementZones: Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }> = ([] : Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>);
+                var placementZones: Array<PlacementZone> = ([] : Array<PlacementZone>);
                 var rX2: Int = r.x;
                 var lx: Int = rX2 + 1;
                 var rx=r.x+r.wid-1;
-                var curZone: { var cxMax: Int; var cxMin: Int; var roof: Bool; } = null;
+                var curZone: PlacementZone = null;
                 for (cx in lx...rx) {
                     var lmap14: LevelMap = this.lmap;
                     var rY2: Int = r.y;
@@ -421,7 +471,7 @@ class Cliff extends DynamicBiomeDisp {
                 for (i2 in 0...picker.elementsCount) {
                     if (!picker.all[i2].out) {
                         var all: tool.DecisionHelper.DecisionElement<Dynamic> = picker.all[i2];
-                        var item3:{var cxMin:Int;var cxMax:Int;var roof:Bool;}=all.item;var cxMin2:Float=item3.cxMax-item3.cxMin;
+                        var item3:PlacementZone=all.item;var cxMin2:Float=item3.cxMax-item3.cxMin;
                         var all2: tool.DecisionHelper.DecisionElement<Dynamic> = picker.all[i2];
                         all2.score += -(cxMin2 < 0.0 ? -cxMin2 : cxMin2);
                     }
@@ -430,7 +480,7 @@ class Cliff extends DynamicBiomeDisp {
                     if (!picker.all[i3].out) {
                         var all3: tool.DecisionHelper.DecisionElement<Dynamic> = picker.all[i3];
                         var all4: tool.DecisionHelper.DecisionElement<Dynamic> = picker.all[i3];
-                        var item4:{var cxMin:Int;var cxMax:Int;var roof:Bool;}=all4.item;
+                        var item4:PlacementZone=all4.item;
                         item4;
                         var rng3: Rand = self.rng;
                         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
@@ -438,7 +488,7 @@ class Cliff extends DynamicBiomeDisp {
                         all3.score += ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
                     }
                 }
-                var zone: { var cxMax: Int; var cxMin: Int; var roof: Bool; } = picker.getBest();
+                var zone: PlacementZone = picker.getBest();
                 var zoneCxMax: Int = zone.cxMax;
                 var nextZoneCxMax: Int = zoneCxMax + 1;
                 var zoneCxMin: Int = zone.cxMin;
@@ -579,9 +629,9 @@ class Cliff extends DynamicBiomeDisp {
             }
         }
         var globalCuveId: Int = 0;
-        var placedLightedCuves: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+        var placedLightedCuves: Array<GridPoint> = ([] : Array<GridPoint>);
         var globalBrokenCuveId: Int = 0;
-        this.placedBrokenCuves = ([] : Array<{ var curIntensity: Float; var fxAsset: h2d.Tile; var id: Int; var light: PointLight; var px: Float; var py: Float; }>);
+        this.placedBrokenCuves = ([] : Array<BrokenCuve>);
         var nearBorderRatioMax: Float = Const.value0("CliffCuveGenThreshold");
         var minNbCuves: Int = Std.int(cast Const.value0("CliffCuveNumber"));
         var maxNbCuves: Int = Std.int(cast Const.value1("CliffCuveNumber"));
@@ -601,7 +651,7 @@ class Cliff extends DynamicBiomeDisp {
             if (maxPossibleCuves < minNbCuves) {
                 continue;
             }
-            var possiblePlaces: Array<{ var cx: Int; var nbCuves: Int; }> = ([] : Array<{ var cx: Int; var nbCuves: Int; }>);
+            var possiblePlaces: Array<CuveSpot> = ([] : Array<CuveSpot>);
             var pfWalkY: Int = pf.walkY;
             var cy: Int = (pfWalkY : Int) - 4;
             for(cx in pf.left+1...pf.left+pf.wid-1-1){
@@ -635,7 +685,7 @@ class Cliff extends DynamicBiomeDisp {
                     }
                 }
             }
-            var chosenPlace: { var cx: Int; var nbCuves: Int; } = this.rng.arrayPick(cast possiblePlaces);
+            var chosenPlace: CuveSpot = this.rng.arrayPick(cast possiblePlaces);
             if (chosenPlace == null) {
                 continue;
             }
@@ -852,9 +902,9 @@ class Cliff extends DynamicBiomeDisp {
         super.applyLayerConf(spriteFabric, "MainProps");
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast spriteFabric.addShader(shaderNorm) : NormalMap);
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 12278476, outer: (6036618 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glow: GlowKey = new GlowKey(colorsData);
         (cast spriteFabric.addShader(glow) : GlowKey);
         spriteFabric.x = px;
@@ -1588,9 +1638,9 @@ class Cliff extends DynamicBiomeDisp {
         if (inf.name != Data.Level_parallaxKind.CL_Cloud1_Lighted && inf.name != Data.Level_parallaxKind.CL_Cloud1_Lighted_ && inf.name != Data.Level_parallaxKind.CL_LighthouseSea1_LightedB && inf.name != Data.Level_parallaxKind.CL_LighthouseSea1_LightedB_ && inf.name != Data.Level_parallaxKind.CL_Cloud2_Lighted && inf.name != Data.Level_parallaxKind.CL_Cloud2_Lighted_ && inf.name != Data.Level_parallaxKind.CL_Cloud3_Lighted && inf.name != Data.Level_parallaxKind.CL_Cloud3_Lighted_) {
             if (inf.name == Data.Level_parallaxKind.CL_Cloud0_Lighted || inf.name == Data.Level_parallaxKind.CL_Cloud0_Lighted_ || inf.name == Data.Level_parallaxKind.CL_BoatsSea0_Lighted || inf.name == Data.Level_parallaxKind.CL_BoatsSea0_Lighted_ || inf.name == Data.Level_parallaxKind.CL_BoatsSea1_Lighted || inf.name == Data.Level_parallaxKind.CL_BoatsSea1_Lighted_ || inf.name == Data.Level_parallaxKind.CL_LighthouseSea1_LightedF || inf.name == Data.Level_parallaxKind.CL_LighthouseSea1_LightedF_ || inf.name == Data.Level_parallaxKind.CL_LightningGradient || inf.name == Data.Level_parallaxKind.CL_LightningGradient_) {
                 if (this.lightningParallaxes[3] == null) {
-                    this.lightningParallaxes[3] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: false };
+                    this.lightningParallaxes[3] = { parallaxes: ([] : Array<FadingParallax>), curAlpha: 0.0, isBackgroundLayer: false };
                 }
-                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; } = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
+                var data: OptionalFadingParallax = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
                 if (inf.name != Data.Level_parallaxKind.CL_LightningGradient && inf.name != Data.Level_parallaxKind.CL_LightningGradient_) {
                     this.lightningParallaxes[3].parallaxes.push(data);
                 }
@@ -1610,7 +1660,7 @@ class Cliff extends DynamicBiomeDisp {
                     throw "Shouldn't be happening";
             }
             if (this.lightningParallaxes[index] == null) {
-                this.lightningParallaxes[index] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: true };
+                this.lightningParallaxes[index] = { parallaxes: ([] : Array<FadingParallax>), curAlpha: 0.0, isBackgroundLayer: true };
             }
             this.lightningParallaxes[index].parallaxes.push({ parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha });
         }

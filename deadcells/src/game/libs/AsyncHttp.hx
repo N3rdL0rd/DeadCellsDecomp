@@ -4,6 +4,24 @@ package libs;
 import format.gz.Reader;
 import libs.HttpError;
 
+typedef HttpHeader = {
+    var header: String;
+    var value: String;
+}
+
+typedef HttpParam = {
+    var param: String;
+    var value: String;
+}
+
+typedef AsyncHttpFile = {
+    var filename: String;
+    var io: haxe.io.Input;
+    var mimeType: String;
+    var param: String;
+    var size: Int;
+}
+
 class AsyncHttp {
     public static var DEFAULT_IDLE_TIMEOUT: Float = 0.0;
     public static var DEFAULT_TIMEOUT: Float = 0.0;
@@ -21,15 +39,15 @@ class AsyncHttp {
 
     public var url: String;
     public var postData: haxe.io.Bytes;
-    public var headers: Array<{ var header: String; var value: String; }>;
-    public var params: Array<{ var param: String; var value: String; }>;
+    public var headers: Array<HttpHeader>;
+    public var params: Array<HttpParam>;
     public var post: Bool;
     public var responseData: haxe.io.Bytes;
     public var responseHeaders: haxe.ds.StringMap<String>;
     public var status: Null<Int>;
     public var chunk_size: Null<Int>;
     public var chunk_buf: haxe.io.Bytes;
-    public var file: { var filename: String; var io: haxe.io.Input; var mimeType: String; var param: String; var size: Int; };
+    public var file: AsyncHttpFile;
     public var boundary: String;
     public var method: String;
     public var requestData: haxe.io.Bytes;
@@ -64,8 +82,8 @@ class AsyncHttp {
         this.cancelled = false;
         this.closed = false;
         this.url = url;
-        this.headers = ([] : Array<{ var header: String; var value: String; }>);
-        this.params = ([] : Array<{ var param: String; var value: String; }>);
+        this.headers = ([] : Array<HttpHeader>);
+        this.params = ([] : Array<HttpParam>);
         this.timeout = AsyncHttp.DEFAULT_TIMEOUT;
         this.idleTimeout = AsyncHttp.DEFAULT_IDLE_TIMEOUT;
     }
@@ -75,7 +93,7 @@ class AsyncHttp {
             throw "started";
         }
         var params = this.params;
-        var fn: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
+        var fn: ((HttpParam) -> Bool) = (p) -> p.param != param;
         var fn2: ((Dynamic) -> Bool) = fn;
         this.params = Lambda.filter(params, fn2);
         this.params.push({ param: param, value: value });
@@ -133,12 +151,12 @@ class AsyncHttp {
         this.multipart = this.file != null;
         this.boundary = null;
         var uri: String = null;
-        var p: { var param: String; var value: String; };
+        var p: HttpParam;
         if (this.multipart) {
             this.post = true;
             this.boundary=Std.string(Std.random(1000))+Std.string(Std.random(1000))+Std.string(Std.random(1000))+Std.string(Std.random(1000));while(this.boundary.length<38) this.boundary="-"+this.boundary;
             var b: StringBuf = new StringBuf();
-            for(p in (cast this.params:Array<{var param:String;var value:String;}>)){
+            for(p in (cast this.params:Array<HttpParam>)){
                 b.add("--");
                 b.add(this.boundary);
                 b.add("\r\n");
@@ -162,7 +180,7 @@ class AsyncHttp {
             b.add("Content-Type: " + this.file.mimeType + "\r\n" + "\r\n");
             uri = b.toString();
         } else {
-            for(p in (cast this.params:Array<{var param:String;var value:String;}>)){
+            for(p in (cast this.params:Array<HttpParam>)){
                 if (uri == null) {
                     uri = "";
                 } else {
@@ -194,7 +212,7 @@ class AsyncHttp {
             else{clength=uri.length;b.addString("Content-Length: "+clength+"\r\n");}}
         b.addString("Connection: close\r\n");
         if(!Lambda.exists(this.headers,h->h.header.toLowerCase()=="accept-encoding"))this.headers.push({header:"Accept-Encoding",value:"gzip, deflate"});
-        for(h in (cast this.headers:Array<{var header:String;var value:String;}>)){
+        for(h in (cast this.headers:Array<HttpHeader>)){
             b.addString(h.header);b.addString(": ");b.addString(h.value);b.addString("\r\n");}
         b.addString("\r\n");
         if(this.postData!=null)b.add(this.postData);else if(this.post && uri!=null)b.addString(uri);

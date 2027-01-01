@@ -20,12 +20,19 @@ import libs.misc.Color;
 import libs.misc.Lib;
 import shader.GradientHiLo;
 import shader.NormalMap;
+import level.disp.DookuArena.RotatingParallax;
+import level.disp.Lighthouse.ScaledBatchElement;
+
+typedef ParallaxFxBatch = {
+    var p: Parallax;
+    var sb: HSpriteBatch;
+}
 
 class QueenArena extends BiomeDisp {
     public var biome: String;
-    public var flameFxBefore: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
-    public var flameFxBehind: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
-    public var flameFxUnder: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
+    public var flameFxBefore: Array<ScaledBatchElement>;
+    public var flameFxBehind: Array<ScaledBatchElement>;
+    public var flameFxUnder: Array<ScaledBatchElement>;
     public var parallaxFireFront: Parallax;
     public var sbFireFront: HSpriteBatch;
     public var frontInf: Data.Level_parallax;
@@ -34,14 +41,14 @@ class QueenArena extends BiomeDisp {
     public var parallaxComets: Parallax;
     public var sbComets: HSpriteBatch;
     public var cometsInf: Data.Level_parallax;
-    public var parallaxToRotate: Array<{ var p: Parallax; var speed: Float; }>;
+    public var parallaxToRotate: Array<RotatingParallax>;
     public var paddingBefore: Float;
     public var paddingAfter: Float;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
         this.paddingAfter = 0.1;
         this.paddingBefore = 0.05;
-        this.parallaxToRotate = ([] : Array<{ var p: Parallax; var speed: Float; }>);
+        this.parallaxToRotate = ([] : Array<RotatingParallax>);
         this.fireLightColor = 16777164;
         this.fireDarkColor = 60047;
         super(p, map, Data.level.byId.get("QueenArena").parallax);
@@ -51,13 +58,13 @@ class QueenArena extends BiomeDisp {
     }
 
     public override function render(): Void {
-        this.flameFxBefore = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxBehind = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
-        this.flameFxUnder = ([] : Array<{ var baseScale: Float; var hbe: HSpriteBE; }>);
+        this.flameFxBefore = ([] : Array<ScaledBatchElement>);
+        this.flameFxBehind = ([] : Array<ScaledBatchElement>);
+        this.flameFxUnder = ([] : Array<ScaledBatchElement>);
         super.render();
     }
 
-    public function initParallaxFXSpritebatch(inf: Data.Level_parallax, fxtile: h2d.Tile): { var p: Parallax; var sb: HSpriteBatch; } {
+    public function initParallaxFXSpritebatch(inf: Data.Level_parallax, fxtile: h2d.Tile): ParallaxFxBatch {
         var none: h2d.BlendMode;
         var bounds: h2d.col.Bounds = super.getParallaxBounds(inf);
         var p: Parallax = super.createBoundedParallax(Const.DP_BACKGROUND, bounds, inf.scrollX, inf.scrollY);
@@ -382,7 +389,7 @@ class QueenArena extends BiomeDisp {
                 var n = 3;
                 var flag2: Bool;
                 for (i in 0...n) {
-                    var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x + rnd(0.0, 15.0, true), y - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
+                    var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x + rnd(0.0, 15.0, true), y - rnd(30.0, 35.0), (null : AllocPos));
                     var frontInfColor: Int = cast(frontInf.color, Int);
                     {
                         p.colorize(frontInfColor);
@@ -406,7 +413,7 @@ class QueenArena extends BiomeDisp {
                     t = fx.getDisplaceTile("dispFire");
                     var fxBgDisplaceSb: HSpriteBatch = fx.bgDisplaceSb;
 
-                    var p = fx.allocExternal(fxBgDisplaceSb, t, rx + rnd(0.0, 4.0, true), ry - rnd(50.0, 75.0), (null : { var __alloc: Int; }));
+                    var p = fx.allocExternal(fxBgDisplaceSb, t, rx + rnd(0.0, 4.0, true), ry - rnd(50.0, 75.0), (null : AllocPos));
                     p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                     p.rotation = rnd(0.0, 6.28);
                     var rnd2 = rnd(0.02, 0.03, true);
@@ -474,7 +481,7 @@ class QueenArena extends BiomeDisp {
                     var x = rnd(0.0, width * 0.5, true);
                     var y = rnd(0.0, height);
                     var id: String = inf.tileName;
-                    var p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, (null : { var __alloc: Int; }));
+                    var p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, (null : AllocPos));
 
                     p.scaleX = p.scaleY = rnd(0.5, 1.0);
                     p.a = rnd(0.4, 0.7);

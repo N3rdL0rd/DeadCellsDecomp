@@ -7,9 +7,10 @@ import libs.misc.Bresenham;
 import Power;
 import tool.Weapon;
 import en.Active;
+import Entity.Affect;
 
 class IceArmor extends Power {
-    @:s public var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
+    @:s public var aff: Affect;
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);

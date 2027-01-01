@@ -497,9 +497,9 @@ class GardenerStage extends Cliff {
         if (inf.name != Data.Level_parallaxKind.GS_Cloud1_Lighted && inf.name != Data.Level_parallaxKind.GS_LighthouseSea1_LightedB && inf.name != Data.Level_parallaxKind.GS_Cloud2_Lighted && inf.name != Data.Level_parallaxKind.GS_Cloud3_Lighted) {
             if (inf.name == Data.Level_parallaxKind.GS_Cloud0_Lighted || inf.name == Data.Level_parallaxKind.GS_BoatsSea0_Lighted || inf.name == Data.Level_parallaxKind.GS_BoatsSea1_Lighted || inf.name == Data.Level_parallaxKind.GS_LighthouseSea1_LightedF || inf.name == Data.Level_parallaxKind.GS_LightningGradient) {
                 if (this.lightningParallaxes[3] == null) {
-                    this.lightningParallaxes[3] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: false };
+                    this.lightningParallaxes[3] = { parallaxes: ([] : Array<FadingParallax>), curAlpha: 0.0, isBackgroundLayer: false };
                 }
-                var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; } = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
+                var data: OptionalFadingParallax = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
                 if (inf.name != Data.Level_parallaxKind.GS_LightningGradient) {
                     this.lightningParallaxes[3].parallaxes.push(data);
                 }
@@ -519,7 +519,7 @@ class GardenerStage extends Cliff {
                     throw "Shouldn't be happening";
             }
             if (this.lightningParallaxes[index] == null) {
-                this.lightningParallaxes[index] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: true };
+                this.lightningParallaxes[index] = { parallaxes: ([] : Array<FadingParallax>), curAlpha: 0.0, isBackgroundLayer: true };
             }
             this.lightningParallaxes[index].parallaxes.push({ parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha });
         }

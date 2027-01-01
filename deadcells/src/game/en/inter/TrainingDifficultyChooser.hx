@@ -5,6 +5,16 @@ import ui.LightTip;
 import libs.data.GetText;
 import ui.sel.BiomeDifficultySelector;
 
+typedef BiomePreset = {
+    var bitmap: h2d.Bitmap;
+    var gearLevel: Int;
+    var id: String;
+    var level: Data.Level;
+    var mobTier: Int;
+    var name: String;
+    var scrollUps: Int;
+}
+
 class TrainingDifficultyChooser extends en.Interactive {
     public static var __eclids: Array<Int> = [24121, 47977, 38538];
 
@@ -47,7 +57,7 @@ class TrainingDifficultyChooser extends en.Interactive {
         new BiomeDifficultySelector([0], this.setTrainingParameters, this.get_training().globalBiome);
     }
 
-    public function setTrainingParameters(biomePreset: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }): Void {
+    public function setTrainingParameters(biomePreset: BiomePreset): Void {
         this.get_training().globalBiome = biomePreset.id;
         this.get_training().recommendedScrolls = biomePreset.scrollUps;
         this.get_training().weaponLevel = biomePreset.gearLevel - 1;

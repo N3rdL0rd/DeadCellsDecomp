@@ -14,6 +14,52 @@ import shader.NormalMap;
 import ui.Text;
 import ui.hud.LevelLogos;
 
+typedef FontConfig = {
+    var buttonFont: hxd.res.BitmapFont;
+    var charset: hxd.Charset;
+    var font12: hxd.res.BitmapFont;
+    var font18: hxd.res.BitmapFont;
+    var font27: hxd.res.BitmapFont;
+    var font8: hxd.res.BitmapFont;
+    var legacyFontCompatible: Bool;
+    var medievalFont100: hxd.res.BitmapFont;
+    var medievalFont18: hxd.res.BitmapFont;
+    var medievalFont27: hxd.res.BitmapFont;
+    var medievalFont48: hxd.res.BitmapFont;
+    var useLegacyFont: Bool;
+}
+
+typedef CustomFont = {
+    var chars: String;
+    var font: String;
+}
+
+typedef FrameRange = {
+    var end: Int;
+    var start: Int;
+}
+
+typedef DynamicMap = {
+    function toString(): String;
+    function set(key: Dynamic, value: Dynamic): Void;
+    function remove(key: Dynamic): Bool;
+    function keys(): Iterator<Dynamic>;
+    function iterator(): Iterator<Dynamic>;
+    function get(key: Dynamic): Dynamic;
+    function exists(key: Dynamic): Bool;
+}
+
+typedef CachedSpriteLib = {
+    var lib: SpriteLib;
+    var used: Bool;
+}
+
+typedef CachedLevelAtlas = {
+    var norm: h3d.mat.Texture;
+    var slib: SpriteLib;
+    var used: Bool;
+}
+
 class Assets {
     public static var font12: h2d.Font;
     public static var font18: h2d.Font;
@@ -417,7 +463,7 @@ class Assets {
         Assets.shaderQueue = c.runtimeShaders.copy();
     }
 
-    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+    public static var fontConf: FontConfig;
     public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
     public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset = new hxd.Charset.TraditionalChineseCharset();
     public static var japaneseCharset: hxd.Charset.JapaneseCharset = new hxd.Charset.JapaneseCharset();
@@ -465,7 +511,7 @@ class Assets {
         Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
     }
 
-    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
+    public static function setFontConfFonts(fConf: FontConfig, chars: String, font: String): Void {
         var latin: hxd.res.BitmapFont;
         switch (font) {
             case "adys":
@@ -582,11 +628,11 @@ class Assets {
         }
     }
 
-    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+    public static function defaultFontConf(): FontConfig {
         return { legacyFontCompatible: false, useLegacyFont: false, font8: null, font12: null, font18: null, font27: null, medievalFont18: null, medievalFont27: null, medievalFont48: null, medievalFont100: null, buttonFont: null, charset: null };
     }
 
-    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+    public static function getFont(chars: String, font: String): FontConfig {
         var available_fonts: Array<String> = Lang.getCompatibleFonts(chars);
         var has: Bool = Lambda.has(available_fonts, font);
         if (!has) {
@@ -644,7 +690,7 @@ class Assets {
         return t;
     }
 
-    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object, customFont: { var chars: String; var font: String; }): Text {
+    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object, customFont: CustomFont): Text {
         var t: Text = new Text(parent, big, true, (null : Null<Float>), null, customFont);
         t.setLangCharset(Lang.getCurrentCharset());
         if (str != null) {
@@ -1533,7 +1579,7 @@ class Assets {
                 (cast spr.addShader(new NormalMap(nrmTex)) : NormalMap);
             }
             if (glow && infos.glowInnerColor != null) {
-                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor }];
+                var colorsData: Array<GlowKeyParams> = [cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor }];
                 var glowShader: GlowKey = (cast spr.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
@@ -1553,7 +1599,7 @@ class Assets {
         var i = 0;
         while (i < all.length) {
             var e = all[i++];
-            var modesList: haxe.Constraints.IMap<Dynamic, Array<{ var end: Int; var start: Int; }>> = new haxe.ds.IntMap<Array<{ var end: Int; var start: Int; }>>();
+            var modesList: haxe.Constraints.IMap<Dynamic, Array<FrameRange>> = new haxe.ds.IntMap<Array<FrameRange>>();
             var modes = e.modes;
             var j = 0;
             while (j < modes.length) {
@@ -1574,11 +1620,11 @@ class Assets {
         if (Assets.backFramesCache == null) {
             Assets.initBackFramesCache();
         }
-        var windowsInfoByModeId: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = Assets.backFramesCache.get(spr.groupName);
+        var windowsInfoByModeId: DynamicMap = Assets.backFramesCache.get(spr.groupName);
         if (windowsInfoByModeId == null) {
             return false;
         }
-        var modeInfo: Array<{ var end: Int; var start: Int; }> = windowsInfoByModeId.get(mode);
+        var modeInfo: Array<FrameRange> = windowsInfoByModeId.get(mode);
         if (modeInfo == null) {
             return false;
         }
@@ -1661,7 +1707,7 @@ class AssetsLibManager {
             if (exceptions != null && exceptions.indexOf(key2, null) != -1) {
                 continue;
             }
-            (cast this.cache.get(key2) : { var lib: SpriteLib; var used: Bool; }).used = false;
+            (cast this.cache.get(key2) : CachedSpriteLib).used = false;
         }
         var usedLevelAssets = new hl.types.ArrayObj();
         key = this.levelCache.keys();
@@ -1670,7 +1716,7 @@ class AssetsLibManager {
             if (exceptions != null && exceptions.indexOf(key2, null) != -1) {
                 continue;
             }
-            (cast this.levelCache.get(key2) : { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }).used = false;
+            (cast this.levelCache.get(key2) : CachedLevelAtlas).used = false;
         }
         this.flushCache();
     }
@@ -1706,7 +1752,7 @@ class AssetsLibManager {
     }
 
     public function get(path: String): SpriteLib {
-        var o: { var lib: SpriteLib; var used: Bool; };
+        var o: CachedSpriteLib;
         if (this.cache.exists(path)) {
             o = this.cache.get(path);
             if (!o.lib.isDestroyed()) {
@@ -1732,7 +1778,7 @@ class AssetsLibManager {
         return o.lib;
     }
 
-    public function getLevel(name: String, onLevelAssetsReload: (Void -> Void)): { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } {
+    public function getLevel(name: String, onLevelAssetsReload: (Void -> Void)): CachedLevelAtlas {
         var toLowerCase: String = name.charAt(0).toLowerCase();
         var substr: String = name.substr(1, null);
         name = toLowerCase + substr;

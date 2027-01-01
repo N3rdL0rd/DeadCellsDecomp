@@ -22,6 +22,12 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef PerkEntry = {
+    var canBeSelected: (Void -> Bool);
+    var fb: FlowBox;
+    var ii: tool.InventItem;
+}
+
 class PerkSelect extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var source: Entity;
@@ -41,12 +47,12 @@ class PerkSelect extends Process {
     public var selection: h2d.ScaleGrid;
     public var fCount: h2d.Flow;
     public var count: Count;
-    public var perks: Array<{ var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; }>;
+    public var perks: Array<PerkEntry>;
     public var curPerkId: Int;
-    public var brutFirstPerk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
-    public var tactFirstPerk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
-    public var survFirstPerk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
-    public var neutFirstPerk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
+    public var brutFirstPerk: PerkEntry;
+    public var tactFirstPerk: PerkEntry;
+    public var survFirstPerk: PerkEntry;
+    public var neutFirstPerk: PerkEntry;
     public var cpBaseX: Float;
     public var onClose: (Void -> Void);
 
@@ -84,7 +90,7 @@ class PerkSelect extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
-        var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
+        var controls: Array<FullControllerAction> = [
         cast { acts: [22, 23], label: Lang.t._("Changer de catégorie"), cond: (null : (Void -> Bool)) },
         cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) },
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
@@ -207,7 +213,7 @@ class PerkSelect extends Process {
             }
             return Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null));
         });
-        this.perks = ([] : Array<{ var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; }>);
+        this.perks = ([] : Array<PerkEntry>);
         var texts: Array<Text> = ([] : Array<Text>);
         var lines: Array<HSprite> = ([] : Array<HSprite>);
         this.addPerk(null);
@@ -323,7 +329,7 @@ class PerkSelect extends Process {
         };
     }
 
-    public function addPerk(ii: tool.InventItem): { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } {
+    public function addPerk(ii: tool.InventItem): PerkEntry {
         var kindId: String;
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
@@ -654,7 +660,7 @@ class PerkSelect extends Process {
         fbPerk.set_enableInteractive(true);
         fbPerk.interactive.set_cursor(hxd.Cursor.Button);
         fbPerk.interactive.propagateEvents = true;
-        var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } = { fb: fbPerk, ii: ii, canBeSelected: null };
+        var perk: PerkEntry = { fb: fbPerk, ii: ii, canBeSelected: null };
         this.perks.push(perk);
         fbPerk.interactive.onMove = (e) -> {
         var indexOf: Int = this.perks.indexOf(perk, null);

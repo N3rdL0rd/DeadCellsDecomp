@@ -4,6 +4,17 @@ package tool;
 import steam.Api;
 import steam.Cloud;
 
+typedef ZipEntry = {
+    var compressed: Bool;
+    @:optional var crc32: Null<Int>;
+    @:optional var data: haxe.io.Bytes;
+    var dataSize: Int;
+    @:optional var extraFields: haxe.ds.List<Dynamic>;
+    @:optional var fileName: String;
+    var fileSize: Int;
+    @:optional var fileTime: Date;
+}
+
 class File {
     public static var PATH: String = "save";
     public static var NUMBER_OF_BACKUP_ZIPS_TO_KEEP: Int = 10;
@@ -12,7 +23,7 @@ class File {
     public static function makeBackupZip(useCloud: Bool, reason: String): Void {
         var obj: Dynamic;
         var now: Date = Date.now();
-        var zipEntry: ((String, haxe.io.Bytes) -> { var compressed: Bool; @:optional var crc32: Null<Int>; @:optional var data: haxe.io.Bytes; var dataSize: Int; @:optional var extraFields: haxe.ds.List<Dynamic>; @:optional var fileName: String; var fileSize: Int; @:optional var fileTime: Date; }) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: (haxe.crypto.Crc32.make(b) : Null<Int>) };
+        var zipEntry: ((String, haxe.io.Bytes) -> ZipEntry) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: (haxe.crypto.Crc32.make(b) : Null<Int>) };
         var entries: haxe.ds.List<Dynamic> = new haxe.ds.List<Dynamic>();
         for (f in tool.File.listFiles()) {
             if (f != Options.FILE && f != Options.LEGACY_FILE) {

@@ -16,6 +16,12 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie;
+import tool.GeomTypes.FloatPoint;
+import tool.GeomTypes.GridPoint;
+
+typedef SurvivalBossRushModifiers = {
+    var ccChargeMultiplier: Float;
+}
 
 class AmazonSurvival extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [17814, 31269, 32068, 38538];
@@ -37,7 +43,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     public var ccNextIsCc2: Bool = false;
     public var ccMissedCounter: Int = 0;
     public var ccTouched: Bool = false;
-    @:s public var survivalBossRushModifiers: { var ccChargeMultiplier: Float; };
+    @:s public var survivalBossRushModifiers: SurvivalBossRushModifiers;
     public var sbFx: HSpriteBatch;
     public var chainLeft: en.mob.AmazonSurvival.AmazonSurvivalChain;
     public var chainRight: en.mob.AmazonSurvival.AmazonSurvivalChain;
@@ -448,7 +454,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 currentFrame = anim.spr.totalFrames() - 1;
             }
             if (currentFrame >= Std.int(cast(inf2.props.delay, Float)) && !this.ccTouched) {
-                var targets: Array<{ var x: Float; var y: Float; }> = ([] : Array<{ var x: Float; var y: Float; }>);
+                var targets: Array<FloatPoint> = ([] : Array<FloatPoint>);
                 targets.push({ x: this.get_ballLeftX(), y: this.get_ballLeftY() });
                 if (atk) {
                     targets.push({ x: this.get_ballRightX(), y: this.get_ballRightY() });
@@ -739,7 +745,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     };
     }
 
-    public function chooseDestination(): { var x: Int; var y: Int; } {
+    public function chooseDestination(): GridPoint {
         var me = this;
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 20) : Array<h2d.col.IPoint>));
         for (i in 0...(dh.elementsCount)) {

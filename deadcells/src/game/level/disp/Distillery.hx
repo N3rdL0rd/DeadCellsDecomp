@@ -27,20 +27,41 @@ import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
 import libs.heaps.HParticle.Emitter;
+import level.disp.AncientTemple.GodRayMask;
+import level.disp.AncientTemple.HoleRay;
+
+typedef PshhtMachine = {
+    var r: Float;
+    var x: Float;
+    var y: Float;
+}
+
+typedef ArchInfo = {
+    var frame: Int;
+    var h: Float;
+    var w: Float;
+}
+
+typedef DistilleryZone = {
+    var h: Int;
+    var w: Int;
+    var x: Int;
+    var y: Int;
+}
 
 class Distillery extends BiomeDisp {
     public var glowShader: GlowKey;
     public var bgGlowShader: GlowKey;
-    public var pshhtMachines: Array<{ var r: Float; var x: Float; var y: Float; }>;
+    public var pshhtMachines: Array<PshhtMachine>;
     public var sbDisplaceFx: HSpriteBatch;
     public var sbEmberFx: HSpriteBatch;
     public var sbLampFx: HSpriteBatch;
     public var groupArchesAdd: StaticGeometryGroup;
     public var groupMiddleAdd: StaticGeometryGroup;
     public var groupFrontAdd: StaticGeometryGroup;
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
-    public var archInfo: Array<{ var frame: Int; var h: Float; var w: Float; }>;
-    public var zones: Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>;
+    public var godRays: Array<GodRayMask>;
+    public var archInfo: Array<ArchInfo>;
+    public var zones: Array<DistilleryZone>;
     public var archSetFlags: Int;
     public var archAbortFlags: Int;
     public var incrFront: Float;
@@ -51,28 +72,28 @@ class Distillery extends BiomeDisp {
         this.incrFront = 0.0;
         this.archAbortFlags = 262160;
         this.archSetFlags = 786448;
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
+        this.godRays = ([] : Array<GodRayMask>);
         super(p, m, null);
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask };
-        var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData2: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glowShader = new GlowKey(colorsData2);
-        var nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray2 = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray2[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray2);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray2);
         this.bgGlowShader = new GlowKey(colorsData);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
-        var nativeArray3 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray3 = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray3[0] = cast { inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         colorsData = cast hl.types.ArrayObj.alloc(nativeArray3);
         var ladderGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(ladderGlowShader);
         this.fxTorch = "fxTorchBlue";
         this.junkDecoFlags = DecoFlags.mask(WallUsed);
-        this.pshhtMachines = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
+        this.pshhtMachines = ([] : Array<PshhtMachine>);
         var ctx: h2d.Object = new h2d.Object(null);
         this.level.scroller.addChildAt(ctx, Const.DP_ROOM_WALLS_BG);
         var assetsFxDisplace: SpriteLib = Assets.fxDisplace;
@@ -296,7 +317,7 @@ class Distillery extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        this.archInfo = ([] : Array<{ var frame: Int; var h: Float; var w: Float; }>);
+        this.archInfo = ([] : Array<ArchInfo>);
         var levelSlib: SpriteLib = this.level.slib;
         var rpIndex = 0;
         if (rpIndex < 0 || !levelSlib.groups.exists("arche") || (levelSlib.groups.get("arche") : LibGroup).frames.length <= rpIndex) {
@@ -317,13 +338,13 @@ class Distillery extends BiomeDisp {
                 minHeight = info.h;
             }
         }
-        var archInfo: Array<{ var frame: Int; var h: Float; var w: Float; }> = cast this.archInfo;
+        var archInfo: Array<ArchInfo> = cast this.archInfo;
         archInfo.sort(function(a,b) {var dh = Std.int(b.h - a.h); if (dh == 0) return Std.int(b.w - a.w); return dh;});
-        this.zones = ([] : Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>);
+        this.zones = ([] : Array<DistilleryZone>);
         for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), DecoFlags.mask(OnGround), DecoFlags.mask(Door, Water, Ceiling))) {
             this.parsePlatform(dp.cx, dp.cy, dp.wid, Std.int(minWidth), Std.int(minHeight));
         }
-        var zones: Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }> = cast this.zones;
+        var zones: Array<DistilleryZone> = cast this.zones;
         zones.sort(function(a,b) {var h = b.h - a.h; if (h == 0) return b.w - a.w; return h;});
         for (zone in this.zones) {
             this.drawArches(zone.x, zone.y, zone.w, zone.h);
@@ -465,7 +486,7 @@ class Distillery extends BiomeDisp {
                 }
             }
         }
-        this.zones = ([] : Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>);
+        this.zones = ([] : Array<DistilleryZone>);
         for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, Door, Water))) {
             this.parsePlatform(dp.cx, dp.cy, dp.wid, Std.int(minWidth / 24), Std.int(minHeight / 24));
         }
@@ -553,7 +574,7 @@ class Distillery extends BiomeDisp {
         }
     }
 
-    public function selectArch(w: Int, h: Int): { var frame: Int; var h: Float; var w: Float; } {
+    public function selectArch(w: Int, h: Int): ArchInfo {
         for (arch in this.archInfo) {
             if (w >= arch.w && h >= arch.h) {
                 return arch;
@@ -858,14 +879,14 @@ class Distillery extends BiomeDisp {
         super.addDecoLight(x, y, "DistilleryLamp");
     }
 
-    public override function onAddFloorJunk(junk: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, x: Float, y: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public override function onAddFloorJunk(junk: JunkTile, x: Float, y: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.onAddFloorJunk(junk, x, y, xmin, xmax, ymin, ymax);
         if (junk.id == 6 || junk.id == 10) {
             this.addFXLight("fxFloorjunk", junk.id, x, y, 0.0, 1.0);
         }
     }
 
-    public override function onAddWallJunk(junk: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, x: Float, y: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public override function onAddWallJunk(junk: JunkTile, x: Float, y: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.onAddWallJunk(junk, x, y, xmin, xmax, ymin, ymax);
         if (junk.once) {
             return;
@@ -893,7 +914,7 @@ class Distillery extends BiomeDisp {
     public override function updateBiomeFx(): Void {
         var self = this;
         super.updateBiomeFx();
-        var onScreen: Array<{ var r: Float; var x: Float; var y: Float; }> = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
+        var onScreen: Array<PshhtMachine> = ([] : Array<PshhtMachine>);
         var machines = this.pshhtMachines;
         for (machine in machines) {
             var levelViewport: Viewport = self.level.viewport;
@@ -932,7 +953,7 @@ class Distillery extends BiomeDisp {
             flag = false;
         }
         if (flag) {
-            var point: { var r: Float; var x: Float; var y: Float; } = this.rng.arrayPick(cast onScreen);
+            var point: PshhtMachine = this.rng.arrayPick(cast onScreen);
             var name: String = "fxDistillerySmoke";
             var rng5: Rand = this.rng;
             var seed2: Float = (rng5.seed * 16807.0) % 2147483647.0;
@@ -1047,7 +1068,7 @@ class Distillery extends BiomeDisp {
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
                 var grRoom2: Room = gr.room;
                 var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
-                for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
+                for (e in (cast gr.rays : Array<HoleRay>)) {
                     var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float = (vp.x - xmid) * (1.0 - e.z);
@@ -1086,7 +1107,7 @@ class Distillery extends BiomeDisp {
         be.scaleY = pheight / be.t.height * 1.5;
         be.colorize(addColor);
         var nrays: Int = width * 4;
-        var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
+        var rays: Array<HoleRay> = ([] : Array<HoleRay>);
         var i: Int = 0;
         while (i < nrays) {
             i++;

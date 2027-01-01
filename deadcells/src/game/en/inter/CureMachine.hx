@@ -7,10 +7,18 @@ import libs.heaps.slib.SpritePivot;
 import ui.Text;
 import ui.UpgradeCell;
 
+typedef FloatingCell = {
+    var baseY: Float;
+    var c: UpgradeCell;
+    var rangeX: Float;
+    var scale: Float;
+    var speedX: Float;
+}
+
 class CureMachine extends en.Interactive {
     public static var __eclids: Array<Int> = [53044, 47977, 38538];
 
-    public var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }> = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
+    public var cells: Array<FloatingCell> = ([] : Array<FloatingCell>);
     public var cellsContainer: h2d.Mask;
     public var back: HSprite;
     public var potion: HSprite;
@@ -33,7 +41,7 @@ class CureMachine extends en.Interactive {
         this.hei = 456.0;
         this.radius = 120.0;
         this.onScreenPadding = 200;
-        this.cells = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
+        this.cells = ([] : Array<FloatingCell>);
         this.state = en.inter.CMState.Normal;
         var focusEntity: en.FocusEntity = new en.FocusEntity(this._level, this.cx + 2, this.cy - 3, false);
         focusEntity.init();
@@ -57,8 +65,8 @@ class CureMachine extends en.Interactive {
 
     public override function initGfx(): Void {
         var c: UpgradeCell;
-        var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>;
-        var info: { var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; };
+        var cells: Array<FloatingCell>;
+        var info: FloatingCell;
         super.initGfx();
         var hSprite: HSprite = this._level.slib.h_get("cureMachineBack", 0, 0.5, 1);
         this.back = hSprite;
@@ -129,7 +137,7 @@ class CureMachine extends en.Interactive {
 
     public function onSkip(): Void {
         this.cellsContainer.removeChildren();
-        this.cells = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
+        this.cells = ([] : Array<FloatingCell>);
         this.potion.set_visible(false);
         this.state = en.inter.CMState.WaitFinal;
         this.smallTankFill.set_visible(false);

@@ -7,6 +7,124 @@ import libs.heaps.GamePad;
 import steam.Api;
 import steam.User as Pkg_steam_User;
 
+typedef LevelReport = {
+    var current: Bool;
+    var isSecret: Bool;
+    var kind: String;
+    var lastHeroCX: Int;
+    var lastHeroCY: Int;
+    var seed: Int;
+}
+
+typedef GameReport = {
+    var hero: HeroReport;
+    var game: GameStateReport;
+}
+
+typedef HeroReport = {
+    var actives: Array<DynElem>;
+    var cells: Int;
+    var destroyed: Bool;
+    var healings: Int;
+    var inventory: Array<DynElem>;
+    var life: Int;
+    var maxLife: Int;
+    var tierBrutality: Int;
+    var tierFinesse: Int;
+    var tierSurvival: Int;
+    var weapons: Array<DynElem>;
+}
+
+typedef GameStateReport = {
+    var curLevel: Array<DynElem>;
+    var custom: CustomGameData;
+    var gameTimeS: Float;
+    var isTwitch: Bool;
+    var money: Int;
+    var seed: Int;
+}
+
+typedef ItemReport = {
+    var affixes: Array<DynElem>;
+    var ammo: Int;
+    var itemLevel: Int;
+    var kind: String;
+    var posID: Int;
+}
+
+typedef StoryReport = {
+    var counters: Dynamic;
+    var npcs: Dynamic;
+}
+
+typedef CommonReport = {
+    var build: BuildReport;
+    var steam: SteamReport;
+    var system: SystemReport;
+    var user: UserReport;
+    var options: Dynamic;
+    var uniqId: String;
+}
+
+typedef BuildReport = {
+    var branch: String;
+    var date: String;
+    var dt: String;
+    var flags: Array<String>;
+    var git: String;
+    var hasFullPackMod: String;
+    var libs: Dynamic;
+}
+
+typedef SteamReport = {
+    var lang: String;
+}
+
+typedef SystemReport = {
+    var date: LocalTimestamp;
+    var locale: String;
+    var name: String;
+    var programStart: LocalTimestamp;
+}
+
+typedef LocalTimestamp = {
+    var locale: String;
+    var timestamp: Float;
+}
+
+typedef UserReport = {
+    var bossRuneActivated: Int;
+    var deathMoney: Int;
+    var flags: hxbit.EnumFlagsProxy<UserFlag>;
+    var heroHeadSkin: String;
+    var heroSkin: String;
+    var itemProgress: Array<DynElem>;
+    var maxHealings: Int;
+    var permanentItems: Array<DynElem>;
+    var story: StoryReport;
+    var userId: Int;
+}
+
+typedef ItemProgressReport = {
+    var investedCells: Int;
+    var isUnlocked: Bool;
+    var item: String;
+}
+
+typedef ErrorMessage = {
+    var error: String;
+}
+
+typedef ErrorReport = {
+    var error: String;
+    var log: String;
+    var stack: Array<Dynamic>;
+}
+
+typedef SavePayload = {
+    var saveBytes64: String;
+}
+
 class ErrorHandler {
     public static var start: Date = Date.now();
     public static var totalSent: Int = 0;
@@ -21,9 +139,9 @@ class ErrorHandler {
         return Std.is(e, SeedErrorException) || exceptionMessage.indexOf("Null access", null) != -1 || exceptionMessage.indexOf("Access violation", null) != -1;
     }
 
-    public static function tryGetLevelData(g: pr.Game): Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }> {
-        var info: { var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; } = null;
-        var result: Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }> = ([] : Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }>);
+    public static function tryGetLevelData(g: pr.Game): Array<LevelReport> {
+        var info: LevelReport = null;
+        var result: Array<LevelReport> = ([] : Array<LevelReport>);
         for (lvl in g.subLevels) {
             try {
                 info = { current: lvl == g.curLevel, seed: lvl.map.seed, kind: lvl.map.id, isSecret: lvl.isSecret, lastHeroCX: lvl.lastHeroCX, lastHeroCY: lvl.lastHeroCY };
@@ -64,7 +182,7 @@ class ErrorHandler {
         }
     }
 
-    public static function prepareGameObj<T:{ var hero: { var actives: Array<DynElem>; var cells: Int; var destroyed: Bool; var healings: Int; var inventory: Array<DynElem>; var life: Int; var maxLife: Int; var tierBrutality: Int; var tierFinesse: Int; var tierSurvival: Int; var weapons: Array<DynElem>; }; var game: { var curLevel: Array<DynElem>; var custom: CustomGameData; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }; }>(obj: T): Void {
+    public static function prepareGameObj<T:GameReport>(obj: T): Void {
         var h: en.Hero = cast null;
         var weaponItems: Array<String>;
         var inventoryNbWeapons: Int;
@@ -79,11 +197,11 @@ class ErrorHandler {
         var hMaxLife: Int;
         var healBBHealings: Int;
         var hCells: Int;
-        var list: Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }> = null;
+        var list: Array<ItemReport> = null;
         var n: Int;
         var inventoryItems: Array<tool.InventItem>;
         var inventoryItem: tool.InventItem = cast null;
-        var info: { var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; } = null;
+        var info: ItemReport = null;
         var string: String;
         var ammo2: Int;
         var list2: Array<String>;
@@ -126,7 +244,7 @@ class ErrorHandler {
                 healBBHealings = healBB.healings;
                 hCells = h.cells;
                 if (h.inventory != null && h.inventory.items != null) {
-                    list = ([] : Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }>);
+                    list = ([] : Array<ItemReport>);
                     n = 0;
                     inventoryItems = cast h.inventory.items;
                     while (true) {
@@ -177,8 +295,8 @@ class ErrorHandler {
         }
     }
 
-    public static function prepareStoryObject(story: tool.StoryManager): { var counters: Dynamic; var npcs: Dynamic; } {
-        var obj: { var counters: Dynamic; var npcs: Dynamic; } = { counters: {}, npcs: {} };
+    public static function prepareStoryObject(story: tool.StoryManager): StoryReport {
+        var obj: StoryReport = { counters: {}, npcs: {} };
         if (story.counters != null) {
             var k = story.counters.keys();
             while (k.hasNext()) {
@@ -196,7 +314,7 @@ class ErrorHandler {
         return obj;
     }
 
-    public static function prepareCommonObj<T:{ var build: { var branch: String; var date: String; var dt: String; var flags: Array<String>; var git: String; var hasFullPackMod: String; var libs: Dynamic; }; var steam: { var lang: String; }; var system: { var date: { var locale: String; var timestamp: Float; }; var locale: String; var name: String; var programStart: { var locale: String; var timestamp: Float; }; }; var user: { var bossRuneActivated: Int; var deathMoney: Int; var flags: hxbit.EnumFlagsProxy<UserFlag>; var heroHeadSkin: String; var heroSkin: String; var itemProgress: Array<DynElem>; var maxHealings: Int; var permanentItems: Array<DynElem>; var story: { var counters: Dynamic; var npcs: Dynamic; }; var userId: Int; }; var options: Dynamic; var uniqId: String; }>(obj: T): Void {
+    public static function prepareCommonObj<T:CommonReport>(obj: T): Void {
         try {
             var hasFullPackMod: String = "unkown";
             var runtimeCDBHash: String = Cdb.getCdbHashAtRuntime();
@@ -238,7 +356,7 @@ class ErrorHandler {
             if (Main.ME != null && Main.ME.user != null) {
                 var u: User = Main.ME.user;
                 var u1UserId: Int = u.userId;
-                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: (Data.item.byId.get(p.itemId) == null ? null : (cast Data.item.byId : haxe.Constraints.IMap<String, Data.ItemDef>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
+                var progress: Array<ItemProgressReport> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: (Data.item.byId.get(p.itemId) == null ? null : (cast Data.item.byId : haxe.Constraints.IMap<String, Data.ItemDef>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
                 obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u.itemMeta.permanentItems, bossRuneActivated: u.bossRuneActivated, flags: u.flags, deathMoney: u.deathMoney, maxHealings: u.itemMeta.getHealingsCount(), story: (u.story == null ? null : tool.ErrorHandler.prepareStoryObject(u.story)), heroSkin: u.heroSkin, heroHeadSkin: u.heroHeadSkin };
             }
         } catch (var4:Dynamic) {
@@ -256,7 +374,7 @@ class ErrorHandler {
         }
     }
 
-    public static function prepareErrorReportObj(e: Dynamic, includeSave: Bool = false, isException: Bool = true): { var error: String; } {
+    public static function prepareErrorReportObj(e: Dynamic, includeSave: Bool = false, isException: Bool = true): ErrorMessage {
         var stack: Array<Dynamic> = null;
         try {
             if (isException) {
@@ -272,7 +390,7 @@ class ErrorHandler {
             log = bufferedLogOutput.getLogs();
         }
         var str: String = try Std.string(e) catch (e2:Dynamic) "?????";
-        var obj: { var error: String; var log: String; var stack: Array<Dynamic>; } = { error: str, stack: stack, log: log };
+        var obj: ErrorReport = { error: str, stack: stack, log: log };
         if (includeSave) {
             tool.ErrorHandler.addSave((obj : Dynamic));
         }
@@ -282,7 +400,7 @@ class ErrorHandler {
         return report;
     }
 
-    public static function addSave<T:{ var saveBytes64: String; }>(obj: T): Void {
+    public static function addSave<T:SavePayload>(obj: T): Void {
         try {
             if (tool.File.exists(tool.Save.fileName(null))) {
                 var bytes = tool.File.getBytes(tool.Save.fileName(null));
@@ -341,7 +459,7 @@ class ErrorHandler {
 
     public static function init(): Void {
         var report: ((Dynamic) -> Void) = function(e: Dynamic): Void {
-            var obj: { var error: String; } = null;
+            var obj: ErrorMessage = null;
             var err2: String = null;
             var err: String = null;
             var wDisplayMode: sdl.Window.DisplayMode;

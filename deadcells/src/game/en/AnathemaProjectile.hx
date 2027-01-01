@@ -8,6 +8,11 @@ import libs.data.SoundType;
 import libs.heaps.slib.HSprite;
 import tool.Weapon;
 
+typedef TargetedAttack = {
+    var a: tool.atk.AttackData;
+    var target: Entity;
+}
+
 class AnathemaProjectile extends Entity {
     @:generated public static var __eclids: Array<Int> = [25512, 38538];
 
@@ -662,7 +667,7 @@ class AnathemaProjectile extends Entity {
             }
         }
         var targets: Array<Entity> = entitys;
-        var attacks: Array<{ var a: tool.atk.AttackData; var target: Entity; }> = ([] : Array<{ var a: tool.atk.AttackData; var target: Entity; }>);
+        var attacks: Array<TargetedAttack> = ([] : Array<TargetedAttack>);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this.weapon, null);
         a.overrideBaseDamage(this.infos.props.dps);
         for (target in targets) {

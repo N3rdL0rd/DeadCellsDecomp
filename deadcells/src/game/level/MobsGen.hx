@@ -12,6 +12,14 @@ import level.MobsGen.MobGenInfos as Pkg_level_MobsGen_MobGenInfos;
 import level.MobsGen.MobPlatform as Pkg_level_MobsGen_MobPlatform;
 import libs.Rand;
 import libs.misc.Lib;
+import level.LootGen.LootLogLine;
+import tool.SpeedrunData.TimedId;
+
+typedef MobPlacement = {
+    var inf: Data.Mob;
+    var m: Mob;
+    var pf: Pkg_level_MobsGen_MobPlatform;
+}
 
 class MobPlatform extends Platform {
     public var room: Room;
@@ -136,7 +144,7 @@ class MobGenInfos {
 }
 
 class MobsGen {
-    public static var LAST_LOG: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = [];
+    public static var LAST_LOG: Array<LootLogLine> = [];
     public static var LAST_MIN: Int = 0;
     public static var LAST_TOTAL: Int = 0;
     public static var LAST_ELITES: Int = 0;
@@ -474,13 +482,13 @@ class MobsGen {
         if (m.requiredDepth != null) {
             if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth(Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel).worldDepth + 1, m.requiredDepth))) {
                 var value =                         if (pr.Game.ME.data.gameTimePerLevel != null) {
-                    var gameTimePerLevel:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
+                    var gameTimePerLevel:Array<TimedId> = cast pr.Game.ME.data.gameTimePerLevel;
                     gameTimePerLevel[gameTimePerLevel.length - 1] != null;
                 } else {
                     false;
                 };
                 if (value) {
-                    var gameTimePerLevel2:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
+                    var gameTimePerLevel2:Array<TimedId> = cast pr.Game.ME.data.gameTimePerLevel;
                     flag = !this.hasRequiredDepth(Data.level.byId.get(gameTimePerLevel2[gameTimePerLevel2.length - 1].id).worldDepth + 1, m.requiredDepth);
                 } else {
                     flag = false;
@@ -497,7 +505,7 @@ class MobsGen {
         var flag2: Bool;
         if (m.requiredLevel != null) {
             if (pr.Game.ME != null) {
-                var value2 = ([] : Array<{ var id: String; var t: Float; }>);
+                var value2 = ([] : Array<TimedId>);
                 for (item in pr.Game.ME.data.gameTimePerLevel) {
                     if (item.id == m.requiredLevelId.toString()) {
                         value2.push(item);
@@ -607,7 +615,7 @@ class MobsGen {
         if (n4 == null) {
             n4 = 16777215;
         }
-        var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.MobsGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast level.MobsGen.LAST_LOG;
         lastLog.push({ str: Std.string(str3 + ((placed < n ? " (WARNING: " + (n - placed) + " missing)" : ""))), icon: mob, c: cast(n4, Int) });
         return true;
     }
@@ -748,7 +756,7 @@ class MobsGen {
         return levelMaxDist;
     }
 
-    public function fillPlacementData(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, levelMaxDist: Int): Int {
+    public function fillPlacementData(placedMobs: Array<MobPlacement>, levelMaxDist: Int): Int {
 	var realPlacedCount: Int = 0;
 	level.MobsGen.LAST_LOG.push({ str: Std.string(this.platforms.length + " platforms"), icon: null, c: 16777215 });
 	for (pf in this.platforms) {
@@ -821,7 +829,7 @@ class MobsGen {
 	return realPlacedCount;
 }
 
-    public function addBosses(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, realPlacedCount: Int): Int {
+    public function addBosses(placedMobs: Array<MobPlacement>, realPlacedCount: Int): Int {
         if (!this.inStone) {
             for (map in this.maps) {
                 for (r in (cast map.rooms : Array<Room>)) {
@@ -848,7 +856,7 @@ class MobsGen {
         return realPlacedCount;
     }
 
-    public function eliteTransform(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, isChallenge: Bool): Void {
+    public function eliteTransform(placedMobs: Array<MobPlacement>, isChallenge: Bool): Void {
         var rseed2: Rand = this.rseed;
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
@@ -868,11 +876,11 @@ class MobsGen {
         level.MobsGen.LAST_ELITES = 0;
         while (n > 0) {
             var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast placedMobs : Array<Dynamic>));
-            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+            var m: MobPlacement;
             for (i in 0...dh.elementsCount) {
                 var flag: Bool;
                 if (!dh.all[i].out) {
-                    var item3: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; } = dh.all[i].item;
+                    var item3: MobPlacement = dh.all[i].item;
                     flag = !(item3.inf.canBeElite && !item3.m.elite);
                 } else {
                     flag = false;
@@ -882,11 +890,11 @@ class MobsGen {
                 }
             }
             dh.remove(function(element1) {
-                var item4: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; } = element1;
+                var item4: MobPlacement = element1;
                 return item4.pf.room.spawnDistance < (item4.pf.lMap.id != "PrisonDepths" && item4.pf.lMap.id != "PrisonCorrupt" ? 3 : 6);
             });
             dh.score(function(element2) {
-                var item5: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; } = element2;
+                var item5: MobPlacement = element2;
                 var rseed3: Rand = this.rseed;
                 var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
                 rseed3.seed = seed2;
@@ -971,7 +979,7 @@ class MobsGen {
         }
     }
 
-    public function addElites(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>): Void {
+    public function addElites(placedMobs: Array<MobPlacement>): Void {
         var genBit: Null<Int> = 11;
         var lootBit: Null<Int> = null;
         var gameplayBit: Null<Int> = null;
@@ -992,14 +1000,14 @@ class MobsGen {
         }
         if (ok) {
             var mobsPerRooms = new haxe.ds.IntMap();
-            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+            var m: MobPlacement;
+            var m: MobPlacement;
             for (m2 in placedMobs) {
                 m = m2;
                 var r: Room = m.pf.lMap.getRoomAt(m.m.cx, m.m.cy);
                 if (r != null) {
                     if (mobsPerRooms.get(r.id) == null) {
-                        mobsPerRooms.set(r.id, ([] : Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>));
+                        mobsPerRooms.set(r.id, ([] : Array<MobPlacement>));
                     }
                     mobsPerRooms.get(r.id).push(m);
                 }
@@ -1007,7 +1015,7 @@ class MobsGen {
             for (roomMobs in mobsPerRooms) {
                 var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast roomMobs : Array<Dynamic>));
                 dh.keepOnly(function(element) {
-                    var item: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; } = element;
+                    var item: MobPlacement = element;
                     return item.inf.canBeElite && !item.m.elite;
                 });
                 m = dh.getBest();
@@ -1143,7 +1151,7 @@ class MobsGen {
         var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast this.getAvailableMobs(extraMobs);
         this.placeMobsOnPlatforms(avMobs);
         var levelMaxDist: Int = this.getLevelMaxDist();
-        var placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }> = ([] : Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>);
+        var placedMobs: Array<MobPlacement> = ([] : Array<MobPlacement>);
         var realPlacedCount: Int = this.fillPlacementData(placedMobs, levelMaxDist);
         realPlacedCount = this.addBosses(placedMobs, realPlacedCount);
         var totalMobCount2: Float = this.totalMobCount;

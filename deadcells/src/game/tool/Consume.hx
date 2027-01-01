@@ -155,7 +155,7 @@ class Consume {
         }
         for (i in 0...pts.length) {
             var pt: h2d.col.Point = pts[i];
-            var p: HParticle = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0)), Std.int(pt.x), Std.int(pt.y), (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0)), Std.int(pt.x), Std.int(pt.y), (null : AllocPos), null);
             p.playAnimAndStop(Assets.fx, "consumePart", animationSpeed);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);

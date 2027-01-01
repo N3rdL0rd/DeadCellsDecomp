@@ -14,6 +14,7 @@ import libs.misc.Lib;
 import light.LightedLayers;
 import tool.Weapon;
 import en.Active;
+import tool.GeomTypes.FloatPoint;
 
 class QueenRapier extends tool.Weapon {
     public var sbGroupQueenRapierFx: SpriteBatchGroup;
@@ -354,7 +355,7 @@ class QueenRapier extends tool.Weapon {
         p.set_lifeS(cast(duration, Float));
         var currentCycle: Int = super.get_cycle();
         this.owner.delayer.addS(null, () -> {
-        var pt: { var x: Float; var y: Float; };
+        var pt: FloatPoint;
         var owner2: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner2._team == null) {

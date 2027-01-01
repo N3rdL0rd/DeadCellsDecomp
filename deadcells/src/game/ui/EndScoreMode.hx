@@ -16,16 +16,29 @@ import ui.Text;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+import Main.DailyScore;
+
+typedef ScoreLine = {
+    var flow: h2d.Flow;
+    var v: Text;
+}
+
+typedef RankResult = {
+    var newRank: DailyScore;
+    var oldRank: DailyScore;
+    var saved: Bool;
+    var valid: Bool;
+}
 
 class EndScoreMode extends Process {
     public var fb: FlowBox;
     public var titleText: Text;
     public var subTitleText: Text;
     public var subTitleText2: Text;
-    public var steps: Array<{ var flow: h2d.Flow; var v: Text; }>;
-    public var stepBonus: { var flow: h2d.Flow; var v: Text; };
-    public var stepChrono: { var flow: h2d.Flow; var v: Text; };
-    public var stepTotal: { var flow: h2d.Flow; var v: Text; };
+    public var steps: Array<ScoreLine>;
+    public var stepBonus: ScoreLine;
+    public var stepChrono: ScoreLine;
+    public var stepTotal: ScoreLine;
     public var spaceLine: Array<HSprite>;
     public var sendText: Text;
     public var wid: Int;
@@ -52,7 +65,7 @@ class EndScoreMode extends Process {
             pr.Game.ME.hud.hideRightAndPerks(null);
             pr.Game.ME.hud.hideScore(null);
         }
-        this.steps = ([] : Array<{ var flow: h2d.Flow; var v: Text; }>);
+        this.steps = ([] : Array<ScoreLine>);
         this.spaceLine = ([] : Array<HSprite>);
         this.totalScore = 0;
         this.setControlLabel(true);
@@ -196,7 +209,7 @@ class EndScoreMode extends Process {
         tween.end(() -> this.cm.signal("growScore"));
     }
 
-    public function addStep(desc: String, v: String, textBig: Bool = false): { var flow: h2d.Flow; var v: Text; } {
+    public function addStep(desc: String, v: String, textBig: Bool = false): ScoreLine {
         var flowStep: h2d.Flow = new h2d.Flow(this.fb);
         var color: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
         var t1: Text = Assets.makeText(desc, color, textBig, flowStep);
@@ -209,7 +222,7 @@ class EndScoreMode extends Process {
         t2.onResize();
         return;
     };
-        var ss: { var flow: h2d.Flow; var v: Text; } = { flow: flowStep, v: t2 };
+        var ss: ScoreLine = { flow: flowStep, v: t2 };
         this.steps.push(ss);
         return ss;
     }
@@ -225,7 +238,7 @@ class EndScoreMode extends Process {
         this.spaceLine.push(line);
     }
 
-    public function showRank(sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; }): Void {
+    public function showRank(sr: RankResult): Void {
         if (sr.saved && sr.valid && sr.newRank != null) {
             var t1: String = null;
             var t2: String = null;

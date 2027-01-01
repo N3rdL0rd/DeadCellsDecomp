@@ -28,6 +28,12 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+import tool.GeomTypes.HslColor;
+
+typedef KeyboardWidget = {
+    var f: h2d.Flow;
+    var icon: ControlIcon;
+}
 
 class OptionWidget extends h2d.Flow {
     public var options: Pkg_libs_Cooldown_OptionsBase;
@@ -134,21 +140,21 @@ class OptionsBase extends Process {
     public function get_padKeys(): Array<Int> {
         var keys: Array<Int> = OptionsBase.PAD_KEYS.copy();
         if (Main.ME.options.lstickFunction == 2) {
-            var iterator2: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.LSTICK_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
+            var iterator2: Iterator<Int> = (cast OptionsBase.LSTICK_PAD_KEYS : Iterable<Int>).iterator();
             while (iterator2.hasNext()) {
                 var k: Int = iterator2.next();
                 keys.push(k);
             }
         }
         if (Main.ME.options.rstickFunction == 2) {
-            var iterator3: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.RSTICK_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
+            var iterator3: Iterator<Int> = (cast OptionsBase.RSTICK_PAD_KEYS : Iterable<Int>).iterator();
             while (iterator3.hasNext()) {
                 var k: Int = iterator3.next();
                 keys.push(k);
             }
         }
         if (Main.ME.options.dpadFunction == 2) {
-            var iterator4: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.DPAD_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
+            var iterator4: Iterator<Int> = (cast OptionsBase.DPAD_PAD_KEYS : Iterable<Int>).iterator();
             while (iterator4.hasNext()) {
                 var k: Int = iterator4.next();
                 keys.push(k);
@@ -1081,7 +1087,7 @@ class OptionsBase extends Process {
         var fName: h2d.Flow = new h2d.Flow(ow);
         fName.set_minWidth(fName.set_maxWidth(Std.int(wMax * 0.25)));
         var text: Text = Assets.makeText(str, null, true, fName);
-        var subs: Array<{ var f: h2d.Flow; var icon: ControlIcon; }> = ([] : Array<{ var f: h2d.Flow; var icon: ControlIcon; }>);
+        var subs: Array<KeyboardWidget> = ([] : Array<KeyboardWidget>);
         var createSub = function(num:Null<Int>):Void {
             var sf: h2d.Flow = new h2d.Flow(ow);
             sf.set_minWidth(sf.set_maxWidth(Std.int(wMax * 0.25)));
@@ -1089,7 +1095,7 @@ class OptionsBase extends Process {
             sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
             icon.setKey(tool.MainKey.MK_Keyboard(num));
-            var sub: { var f: h2d.Flow; var icon: ControlIcon; } = { f: sf, icon: icon };
+            var sub: KeyboardWidget = { f: sf, icon: icon };
             subs.push(sub);
             sf.set_enableInteractive(true);
             sf.interactive.set_cursor(hxd.Cursor.Button);
@@ -1500,7 +1506,7 @@ class OptionsBase extends Process {
         var value4: Float = (value2 >= value && value3 >= value ? value : (value3 >= value2 ? value2 : value3));
         var value5: Float = (value >= value2 && value >= value3 ? value : (value2 >= value3 ? value2 : value3));
         var diff: Float = value5 - value4;
-        var colorHSV: { var h: Float; var l: Float; var s: Float; } = { h: 0.0, s: 0.0, l: 0.0 };
+        var colorHSV: HslColor = { h: 0.0, s: 0.0, l: 0.0 };
         colorHSV.l = value5;
         if (diff != 0.0) {
             colorHSV.s = diff / value5;

@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tiled;
 
+import tool.GeomTypes.FloatPoint;
+
 class TmxObject extends tiled.TmxBaseObject {
     public var type: String;
     public var gid: Int;
@@ -12,7 +14,7 @@ class TmxObject extends tiled.TmxBaseObject {
     public var flipX: Bool;
     public var flipY: Bool;
     public var shape: tiled.TmxShape;
-    public var points: Array<{ var x: Float; var y: Float; }>;
+    public var points: Array<FloatPoint>;
 
     public function new() {
         super();

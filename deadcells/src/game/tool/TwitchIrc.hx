@@ -1,6 +1,19 @@
 // This file has been completely decompiled.
 package tool;
 
+typedef TwitchLoginData = {
+    var displayName: String;
+    var nick: String;
+    var service: String;
+    var serviceName: String;
+    var token: String;
+}
+
+typedef IrcChannel = {
+    var joined: Bool;
+    var queue: Array<String>;
+}
+
 class TwitchIrc {
     public static var CMD_PREFIX: String = "!";
     public static var REG_CMD: EReg = new EReg("^([A-Za-z]+|[0-9]{3})$", "");
@@ -77,7 +90,7 @@ class TwitchIrc {
             case Error(e):
                 this._error(e);
             case Data(payload):
-                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = payload;
+                var d: TwitchLoginData = payload;
                 if (d.token == null || d.nick == null) {
                     this._error("Missing data");
                     return;
@@ -88,8 +101,8 @@ class TwitchIrc {
                 this.mainChannel = "#" + this.playerUser;
                 this.join(this.mainChannel);
                 if (this.channels.exists("__main")) {
-                    var obj: { var joined: Bool; var queue: Array<String>; } = this.channels.get("__main");
-                    var newObj: { var joined: Bool; var queue: Array<String>; } = this.channels.get(this.mainChannel);
+                    var obj: IrcChannel = this.channels.get("__main");
+                    var newObj: IrcChannel = this.channels.get(this.mainChannel);
                     var i = 0;
                     var objQueue = obj.queue;
                     while (true) {
@@ -135,7 +148,7 @@ class TwitchIrc {
         var k = this.channels.keys();
         while (k.hasNext()) {
             var k: String = k.next();
-            (cast this.channels.get(k) : { var joined: Bool; var queue: Array<String>; }).joined = false;
+            (cast this.channels.get(k) : IrcChannel).joined = false;
         }
     }
 
@@ -314,7 +327,7 @@ class TwitchIrc {
             case "JOIN":
                 var chan: String = params[0];
                 if (this.channels.exists(chan)) {
-                    var p: { var joined: Bool; var queue: Array<String>; } = this.channels.get(chan);
+                    var p: IrcChannel = this.channels.get(chan);
                     p.joined = true;
                     while (true) {
                         if (p.queue.length <= 0) {
@@ -355,7 +368,7 @@ class TwitchIrc {
         if (this.destroyed || !this.channels.exists(channel)) {
             return false;
         }
-        var p: { var joined: Bool; var queue: Array<String>; } = this.channels.get(channel);
+        var p: IrcChannel = this.channels.get(channel);
         if (p.joined) {
             this.send("PRIVMSG", [channel, msg]);
         } else {

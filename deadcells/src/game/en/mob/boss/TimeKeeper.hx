@@ -21,6 +21,13 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef TimeKeeperBossRushModifiers = {
+    var cdMod: Float;
+    var enabled: Bool;
+    var heal: Float;
+    var lockMod: Float;
+}
+
 class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [50113, 44161, 32068, 38538];
 
@@ -41,7 +48,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var fxHook: HSprite;
     public var battleVoices: RandDeck<hxd.res.Sound>;
     @:s public var isBeaten: Bool;
-    @:s public var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; };
+    @:s public var bossRushModifiers: TimeKeeperBossRushModifiers;
     public var frontArea: tool.Area;
     public var frontAttk: OldSkill;
     public var nFrontAttk: Int;

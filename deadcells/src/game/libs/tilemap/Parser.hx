@@ -11,6 +11,12 @@ import libs.tilemap.Segment;
 import libs.tilemap.SplitMode;
 import libs.tilemap.Vertex;
 
+typedef CollisionStart = {
+    var id: Int;
+    var x: Int;
+    var y: Int;
+}
+
 class Parser {
     public static var START_MATRIX: Array<Bool>;
     public static var STEP_MATRIX: Array<Array<Int>>;
@@ -73,7 +79,7 @@ class Parser {
         }
         var y: Int;
         var result: Array<Polygon> = ([] : Array<Polygon>);
-        var startCoords: Array<{ var id: Int; var x: Int; var y: Int; }> = ([] : Array<{ var id: Int; var x: Int; var y: Int; }>);
+        var startCoords: Array<CollisionStart> = ([] : Array<CollisionStart>);
         for (y in 0...this.hei + 1) {
             for (x in 0...this.wid + 1) {
                 var low: Int = (test(s, ({ var n: Int = x - 1; var n2: Int = y - 1; var outside: Int = s.outsideVal; (n < 0 || n >= this.wid) ? outside : ((n2 < 0 || n2 >= this.hei) ? outside : this.grid[n2 * this.wid + n]); })) ? 1 : 0)

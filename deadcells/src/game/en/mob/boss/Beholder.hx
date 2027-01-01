@@ -23,6 +23,14 @@ import libs.misc.Tweenie.Tween;
 import shader.DirLighted;
 import shader.NormalMap;
 
+typedef BeholderBossRushModifiers = {
+    var cdMod: Float;
+    var enabled: Bool;
+    var moreTentacles: Int;
+    var shockAtkMult: Float;
+    var ttclCooldown: Float;
+}
+
 class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [63454, 44161, 32068, 38538];
 
@@ -88,7 +96,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var isAttacking: Bool;
     @:s public var nextIsMegaShoot: Bool = false;
     public var arDbg: Array<h2d.Graphics>;
-    @:s public var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var moreTentacles: Int; var shockAtkMult: Float; var ttclCooldown: Float; };
+    @:s public var bossRushModifiers: BeholderBossRushModifiers;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Beholder", dmgTier, lifeTier);

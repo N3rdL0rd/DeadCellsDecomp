@@ -155,7 +155,7 @@ class RevealedCinem extends KeyframesCinematic {
                 }
             }
             var rand: Float = 0.5 + Math.random() * 0.6000000000000001;
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : AllocPos), null);
             p.colorize(3159397);
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
             var rand2: Float = z * (0.15 + Math.random() * 0.35);

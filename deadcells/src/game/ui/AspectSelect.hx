@@ -21,6 +21,11 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef AspectEntry = {
+    var fb: FlowBox;
+    var ii: tool.InventItem;
+}
+
 class AspectSelect extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var source: Entity;
@@ -37,7 +42,7 @@ class AspectSelect extends Process {
     public var aspectInter: h2d.Interactive;
     public var aspectFlow: h2d.Flow;
     public var selection: h2d.ScaleGrid;
-    public var aspects: Array<{ var fb: FlowBox; var ii: tool.InventItem; }>;
+    public var aspects: Array<AspectEntry>;
     public var curAspectId: Int;
     public var selectedAspectId: Int;
     public var cpBaseX: Float;
@@ -64,7 +69,7 @@ class AspectSelect extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
-        var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
+        var controls: Array<FullControllerAction> = [
         cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) },
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
@@ -159,7 +164,7 @@ class AspectSelect extends Process {
         }
         var aspectItems: Array<Data.Item> = items;
         aspectItems.sort((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
-        this.aspects = ([] : Array<{ var fb: FlowBox; var ii: tool.InventItem; }>);
+        this.aspects = ([] : Array<AspectEntry>);
         var lastGroup: Dynamic = null;
         for (p in aspectItems) {
             this.addaspect(tool.InventItem.fromItem(p.id.toString(), null));
@@ -523,7 +528,7 @@ class AspectSelect extends Process {
         fbAspect.set_enableInteractive(true);
         fbAspect.interactive.set_cursor(hxd.Cursor.Button);
         fbAspect.interactive.propagateEvents = true;
-        var aspect: { var fb: FlowBox; var ii: tool.InventItem; } = { fb: fbAspect, ii: ii };
+        var aspect: AspectEntry = { fb: fbAspect, ii: ii };
         this.aspects.push(aspect);
         fbAspect.interactive.onMove = (e) -> {
         var indexOf: Int = this.aspects.indexOf(aspect, null);

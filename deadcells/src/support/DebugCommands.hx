@@ -4,10 +4,15 @@ import light.LightedLayers;
 /**
     `-D deadcells_debug_console`: console commands for the debugging features the
     game has code for but no way to switch on.
+typedef DebugFlag = {
+    var name: String;
+    var help: String;
+}
+
 **/
 class DebugCommands {
     /** Flags the game tests for. `flag <name>` also accepts any other name. **/
-    static var FLAGS:Array<{name:String, help:String}> = [
+    static var FLAGS:Array<DebugFlag> = [
         {name: "area", help: "draw hitboxes and attack areas"},
         {name: "elights", help: "draw light sources"},
         {name: "markers", help: "draw debug markers: fall respawn and teleport candidates, and more"},

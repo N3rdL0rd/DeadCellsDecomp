@@ -22,6 +22,18 @@ import libs.misc.Bresenham;
 import libs.misc.Lib;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import tool.GeomTypes.GridPoint;
+
+typedef DookuBossRushModifiers = {
+    var batSpeedMul: Float;
+    var enabled: Bool;
+    var fireBallAdditionalDelay: Float;
+    var lockMul: Float;
+    var magmaBallCd: Float;
+    var magmaBallDelay: Float;
+    var magmaBallSpeed: Float;
+    var projectileTags: Array<Int>;
+}
 
 class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [35699, 44161, 32068, 38538];
@@ -70,7 +82,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var sbDookuFxAdd: HSpriteBatch;
     public var atkFx: HParticle = null;
     public var grabFxAlpha: Tween;
-    @:s public var bossRushModifiers: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; };
+    @:s public var bossRushModifiers: DookuBossRushModifiers;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         if (lvl.game.isBossRush()) {
@@ -1636,7 +1648,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function pickBestTeleportPoint(teleportDistance: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.MidDistance, avoidDirToBorder: Bool = true, addRandom: Bool = true): { var x: Int; var y: Int; } {
+    public function pickBestTeleportPoint(teleportDistance: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.MidDistance, avoidDirToBorder: Bool = true, addRandom: Bool = true): GridPoint {
         var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<h2d.col.IPoint>));
         h.remove(function(element1) {

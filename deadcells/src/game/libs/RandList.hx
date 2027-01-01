@@ -2,10 +2,15 @@
 // Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs;
 
+typedef WeightedValue<T> = {
+    var proba: Int;
+    var value: T;
+}
+
 class RandList<T> {
 	public var totalProba(default, null)	: Int;
 
-	var drawList : Array<{proba:Int, value:T}>;
+	var drawList : Array<WeightedValue<T>>;
 	var defaultRandom : Int->Int;
 	public var length(get,never) : Int; inline function get_length() return drawList.length;
 

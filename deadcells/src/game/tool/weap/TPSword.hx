@@ -13,6 +13,12 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import shader.Outline;
+import tool.TargetHelper.ScoredTarget;
+
+typedef OnionGlowParams = {
+    var inner: Int;
+    @:optional var power: Null<Float>;
+}
 
 class TPSword extends tool.Weapon {
     public var tpArea: tool.Area;
@@ -808,7 +814,7 @@ class TPSword extends tool.Weapon {
 
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var rtIndex = 0;
-            th.currents.sort((var0: { var e: Entity; var out: Bool; var score: Float; }, var1: { var e: Entity; var out: Bool; var score: Float; }) -> -Reflect.compare(var0.score, var1.score));
+            th.currents.sort((var0: ScoredTarget, var1: ScoredTarget) -> -Reflect.compare(var0.score, var1.score));
             var entitys: Array<Entity> = ([] : Array<Entity>);
             for (current in th.currents) {
                 if (!current.out) {
@@ -936,7 +942,7 @@ class TPSword extends tool.Weapon {
             outlineShader.setPriority(5);
             s.addAdditionnalShader(outlineShader);
             s.onUpdate = function(): Void { outlineShader.color.w = s.alpha; };
-            var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [cast ({ inner: cast(super.get_curSkillInf().props.color2, Int), power: super.get_curSkillInf().props.pct } : { var inner: Int; @:optional var power: Null<Float>; })];
+            var glowColorsData: Array<GlowKeyParams> = [cast ({ inner: cast(super.get_curSkillInf().props.color2, Int), power: super.get_curSkillInf().props.pct } : OnionGlowParams)];
             var glowShader: GlowKey = new GlowKey(glowColorsData);
             glowShader.setPriority(4);
             s.addAdditionnalShader(glowShader);

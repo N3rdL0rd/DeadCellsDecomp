@@ -36,6 +36,11 @@ import ui.hud.map.MapMask;
 import ui.hud.map.Text as Pkg_ui_hud_map_Text;
 import ui.hud.map.painter.MapPainter;
 
+typedef TeleportSonar = {
+    var glow: HSprite;
+    var sonar: HSprite;
+}
+
 class MiniMap extends Process {
     public static var INNER_PADDING: Int = 2;
     public static var ICON_SCALE: Float = 0.25;
@@ -88,13 +93,13 @@ class MiniMap extends Process {
     public var heroTracker: MMTracker;
     public var heroSonar: HSprite;
     public var heroGlow: HSprite;
-    public var tpSonars: Array<{ var glow: HSprite; var sonar: HSprite; }>;
+    public var tpSonars: Array<TeleportSonar>;
     public var isFullscreen: Bool;
     public var controller: tool.Controller.ControllerAccess;
     public var painter: MapPainter;
     public var _showWorldMap: Bool;
     public var worldMapStruct: WorldMap;
-    public var worldMapSize: { var height: Int; var width: Int; };
+    public var worldMapSize: MapSize;
 
     public function new(p: Pkg_libs_Process, lvl: pr.Level, fowPNG: haxe.io.Bytes) {
         this._showWorldMap = false;
@@ -153,7 +158,7 @@ class MiniMap extends Process {
         this.heroSonar = hSprite2;
         this.heroSonar.blendMode = h2d.BlendMode.Add;
         this.map.addChildAt(this.heroSonar, 3);
-        this.tpSonars = ([] : Array<{ var glow: HSprite; var sonar: HSprite; }>);
+        this.tpSonars = ([] : Array<TeleportSonar>);
         this.initPainter();
         this.initUI();
         this.onResize();
@@ -1043,7 +1048,7 @@ class MiniMap extends Process {
                 tpSonar.glow.parent.removeChild(tpSonar.glow);
             }
         }
-        this.tpSonars = ([] : Array<{ var glow: HSprite; var sonar: HSprite; }>);
+        this.tpSonars = ([] : Array<TeleportSonar>);
         if (cb != null) {
             cb(null);
         }
@@ -1859,7 +1864,7 @@ class MiniMap extends Process {
         var maxX: Float = fX + fW;
         var maxY: Float = fY + fH;
         var z: Float = Math.random() * 0.5;
-        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : { var __alloc: Int; }), null);
+        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : AllocPos), null);
         var n: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
         p.colorize(n);
         p.setFadeS((0.05 + Math.random() * 0.03) * (0.9 + 0.1 * z), 0.9, 3.0);
@@ -1870,7 +1875,7 @@ class MiniMap extends Process {
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
         p.set_lifeS(2.0 + Math.random() * 2.0);
         z = Math.random() * 0.5;
-        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : { var __alloc: Int; }), null);
+        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : AllocPos), null);
         var n2: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
         p.colorize(n2);
         p.setFadeS((0.05 + Math.random() * 0.03) * (0.9 + 0.1 * z), 0.9, 3.0);

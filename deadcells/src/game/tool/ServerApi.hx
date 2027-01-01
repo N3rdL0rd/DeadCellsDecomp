@@ -4,6 +4,48 @@ package tool;
 import libs.AsyncHttp;
 import libs.GitVersion;
 import steam.Api;
+import Main.DailyRunParams;
+
+typedef HexEncodable = {
+    var toHex(default, never): (Void -> String);
+}
+
+typedef RunStatsReport = {
+    var bossRune: Int;
+    var endKind: String;
+    var forge: Array<Float>;
+    var hasMods: Bool;
+    var history: Array<LevelRunStats>;
+    var isCustom: Bool;
+    var meta: Array<String>;
+    var runNum: Int;
+}
+
+typedef LevelRunStats = {
+    var brut: Int;
+    var cellsEarned: Int;
+    var level: String;
+    var surv: Int;
+    var tact: Int;
+    var time: Int;
+}
+
+typedef StatsMaps = {
+    var biomes: haxe.Constraints.IMap<Dynamic, Dynamic>;
+    var monsters: haxe.Constraints.IMap<Dynamic, Dynamic>;
+}
+
+typedef StatsReport = {
+    var meta: haxe.Constraints.IMap<Dynamic, Dynamic>;
+    var stats: StatsMaps;
+    var userId: Int;
+    var version: GameVersion;
+}
+
+typedef GameVersion = {
+    var date: String;
+    var git: String;
+}
 
 class ServerApi {
     public static var HOST: String = "https://dead-cells.com";
@@ -26,7 +68,7 @@ class ServerApi {
             onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
             return;
         }
-        var ticket: { var toHex(default, never): (Void -> String); } = null;
+        var ticket: HexEncodable = null;
         ticket = Api.getAuthTicket(function(b: Bool): Void {
             if (b) {
                 var toHex2: String = ticket.toHex();
@@ -131,7 +173,7 @@ class ServerApi {
         tool.ServerApi.request("/lastNews", null, false, onData);
     }
 
-    public static function saveScore(daily: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; }, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
+    public static function saveScore(daily: DailyRunParams, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
 #if (deadcells_no_scores || deadcells_debug_console || deadcells_debug_options)
         haxe.Timer.delay(() -> onData(tool.Result.Error("Score submission is disabled")), 1);
         return;
@@ -176,7 +218,7 @@ class ServerApi {
         tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
-    public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<String>; var runNum: Int; }): Void {
+    public static function sendStats(u: User, runStats: RunStatsReport): Void {
 #if (deadcells_no_telemetry || deadcells_debug_console || deadcells_debug_options)
         return;
 #end
@@ -188,7 +230,7 @@ class ServerApi {
         for (b in u.userStats.biomes) {
             stringMap2.set(b.id, { reached: b.reached });
         }
-        var stats: { var biomes: haxe.Constraints.IMap<Dynamic, Dynamic>; var monsters: haxe.Constraints.IMap<Dynamic, Dynamic>; } = { monsters: stringMap, biomes: stringMap2 };
+        var stats: StatsMaps = { monsters: stringMap, biomes: stringMap2 };
         for (f in Reflect.fields(u.userStats)) {
             if (f != "" && f.charCodeAt(0) != 95 && !Reflect.hasField(stats, f)) {
                 Reflect.setField(stats, f, Reflect.field(u.userStats, f));
@@ -199,7 +241,7 @@ class ServerApi {
         for (e in u.itemMeta.itemProgress) {
             stringMap3.set(e.itemId, { unlocked: e.unlocked, lvl: 0 });
         }
-        var obj: { var meta: haxe.Constraints.IMap<Dynamic, Dynamic>; var stats: { var biomes: haxe.Constraints.IMap<Dynamic, Dynamic>; var monsters: haxe.Constraints.IMap<Dynamic, Dynamic>; }; var userId: Int; var version: { var date: String; var git: String; }; } = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
+        var obj: StatsReport = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
         var json: String = haxe.format.JsonPrinter.print(obj, null, null);
         var params: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         params.set("data", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(json, null)));

@@ -64,9 +64,9 @@ class CandlePendulum extends en.deco.Pendulum {
         this._level.lDisp.applyLayerConf(dc, "MainBackProps");
         if (hasCandles) {
             var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
             nativeArray[0] = cast { inner: 16770048, outer: (cast 16751616 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (cast 0.5 : Null<Float>), animationIntensity: (cast 0.5 : Null<Float>), animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+            var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast dc.addShader(glow) : GlowKey);
             super.createConfLight("Torch");

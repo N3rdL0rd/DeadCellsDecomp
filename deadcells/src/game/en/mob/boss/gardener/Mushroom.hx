@@ -9,6 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import tool.TargetHelper.ScoredTarget;
 
 class Mushroom extends en.Interactive {
     public static var __eclids: Array<Int> = [6950, 47977, 38538];
@@ -325,7 +326,7 @@ class Mushroom extends en.Interactive {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         var targets: Array<Entity> = ([] : Array<Entity>);
-        for (current in (cast th.currents : Array<{ var e: Entity; var out: Bool; var score: Float; }>)) {
+        for (current in (cast th.currents : Array<ScoredTarget>)) {
             if (!current.out) {
                 targets.push(current.e);
             }

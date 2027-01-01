@@ -6,6 +6,12 @@ import libs.heaps.slib.SpriteLib;
 import light.PointLight;
 import shader.GlowKey;
 
+typedef StallLight = {
+    var c: Int;
+    var x: Int;
+    var y: Int;
+}
+
 class ShopStall extends en.Deco {
     public static var __eclids: Array<Int> = [3732, 56110, 38538];
 
@@ -26,7 +32,7 @@ class ShopStall extends en.Deco {
 
     public override function initGfx(): Void {
         var tname: String;
-        var lightDat: Array<{ var c: Int; var x: Int; var y: Int; }>;
+        var lightDat: Array<StallLight>;
         var el: tool.EntityLight;
         var n: Int;
         var elL: PointLight;
@@ -55,16 +61,16 @@ class ShopStall extends en.Deco {
         var enumIndex: Int = Type.enumIndex(this.type);
         switch (enumIndex) {
             case 1:
-                lightDat = ([{ x: 24, y: 174, c: 12555857 }, { x: 115, y: 162, c: 13619151 }, { x: 180, y: 147, c: 11908498 }, { x: 328, y: 142, c: 16777215 }, { x: 484, y: 175, c: 16762988 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
+                lightDat = ([{ x: 24, y: 174, c: 12555857 }, { x: 115, y: 162, c: 13619151 }, { x: 180, y: 147, c: 11908498 }, { x: 328, y: 142, c: 16777215 }, { x: 484, y: 175, c: 16762988 }] : Array<StallLight>);
             case 2:
-                lightDat = ([{ x: 78, y: 170, c: 16734371 }, { x: 232, y: 122, c: 16728097 }, { x: 320, y: 90, c: 6874829 }, { x: 332, y: 214, c: 16756560 }, { x: 434, y: 190, c: 6874829 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
+                lightDat = ([{ x: 78, y: 170, c: 16734371 }, { x: 232, y: 122, c: 16728097 }, { x: 320, y: 90, c: 6874829 }, { x: 332, y: 214, c: 16756560 }, { x: 434, y: 190, c: 6874829 }] : Array<StallLight>);
             case 3, 4:
-                lightDat = ([{ x: 192, y: 79, c: 2876666 }, { x: 8, y: 178, c: 2876666 }, { x: 405, y: 92, c: 2876666 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
+                lightDat = ([{ x: 192, y: 79, c: 2876666 }, { x: 8, y: 178, c: 2876666 }, { x: 405, y: 92, c: 2876666 }] : Array<StallLight>);
             default:
-                lightDat = ([] : Array<{ var c: Int; var x: Int; var y: Int; }>);
+                lightDat = ([] : Array<StallLight>);
         }
         if (this.type == MerchantType.Weapons || this.type == MerchantType.Talismans) {
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16725504, animationTextureMask: hxd.Res.rgbCloud.toTexture(), animationScale: new h3d.Vector(cast 10, cast 10) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+            var colorsData: Array<GlowKeyParams> = ([{ inner: 16725504, animationTextureMask: hxd.Res.rgbCloud.toTexture(), animationScale: new h3d.Vector(cast 10, cast 10) }] : Array<GlowKeyParams>);
             var s: GlowKey = new GlowKey(colorsData);
             (cast this.spr.addShader(s) : GlowKey);
         }

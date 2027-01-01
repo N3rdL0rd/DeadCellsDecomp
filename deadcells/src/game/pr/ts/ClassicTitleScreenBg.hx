@@ -12,12 +12,36 @@ import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef TitleLeaf = {
+    var e: HSprite;
+    var x: Float;
+    var y: Float;
+}
+
+typedef TitleBird = {
+    var e: HSprite;
+    var ox: Float;
+    var oy: Float;
+    var x: Float;
+    var y: Float;
+}
+
+typedef TitleGrass = {
+    var alpha: Float;
+    var dr: Float;
+    var e: HSprite;
+    var ox: Float;
+    var oy: Float;
+    var r: Float;
+    var s: Float;
+}
+
 class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public var boat: HSprite;
     public var reflection: HSprite;
-    public var leaves: Array<{ var e: HSprite; var x: Float; var y: Float; }>;
-    public var birds: Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>;
-    public var grass: Array<{ var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
+    public var leaves: Array<TitleLeaf>;
+    public var birds: Array<TitleBird>;
+    public var grass: Array<TitleGrass>;
     public var crowWrapper: h2d.Object;
 
     public function new(wrapper: h2d.Object, titleLib: SpriteLib) {
@@ -36,12 +60,12 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
 
     public override function initTitleScreen(): Void {
         super.initTitleScreen();
-        this.leaves = ([] : Array<{ var e: HSprite; var x: Float; var y: Float; }>);
+        this.leaves = ([] : Array<TitleLeaf>);
         var e: HSprite = this.titleLib.h_get("titleLeaves", 0, 0.3, 0.5, this.wrapper);
         this.leaves.push({ e: e, x: (545 : Float), y: (251 : Float) });
         var e1: HSprite = this.titleLib.h_get("titleLeaves", 0, 0.3, 0.5, this.wrapper);
         this.leaves.push({ e: e1, x: (545 : Float), y: (251 : Float) });
-        this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
+        this.birds = ([] : Array<TitleBird>);
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
         var e: HSprite = Assets.gameElements.h_getAndPlay(id, this.wrapper);
         e.setCenterRatio(0.5, 0.5);
@@ -100,7 +124,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var hSprite2: HSprite = this.titleLib.h_get("titleBoat", this.wrapper);
         this.reflection = hSprite2;
         this.reflection.setCenterRatio(0.5, 1.0);
-        this.grass = ([] : Array<{ var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; }>);
+        this.grass = ([] : Array<TitleGrass>);
         var n: Int = 140;
         for (i in 0...n) {
             var titleLib: SpriteLib = this.titleLib;
@@ -457,7 +481,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             i++;
             z = Math.random();
             var rand: Float = 470.0 + Math.random() * 140.0;
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + (1.0 - z) * 66.0, (null : AllocPos), (null : tool.FxTileCache.FxTile));
             var pT: h2d.Tile = p.t;
             var width2: Int = pT.width;
             pT.dx = -Std.int(0.8 * pT.width);
@@ -486,7 +510,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             i++;
             var xr: Float = (Std.random(2) == 0 ? Math.random() * 0.6 : 0.8 + Math.random() * 0.19999999999999996);
             z = Math.random();
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), xr * 800.0, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), xr * 800.0, 431.0 + (1.0 - z) * 66.0, (null : AllocPos), (null : tool.FxTileCache.FxTile));
             var pT2: h2d.Tile = p.t;
             var width3: Int = pT2.width;
             pT2.dx = -Std.int(0.8 * pT2.width);
@@ -514,7 +538,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
         var rand: Float = 260.0 + Math.random() * 476.0;
         var random2: Float = Math.random();
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + random2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + random2, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         var pT3: h2d.Tile = p.t;
         pT3.dx = -Std.int(0.8 * pT3.width);
         pT3.dy = -Std.int(0.5 * pT3.height);
@@ -534,7 +558,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.delayF = rand2;
         var rand3: Float = 260.0 + Math.random() * 476.0;
         var random3: Float = Math.random();
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand3, 431.0 + random3, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand3, 431.0 + random3, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         var pT4: h2d.Tile = p.t;
         pT4.dx = -Std.int(0.8 * pT4.width);
         pT4.dy = -Std.int(0.5 * pT4.height);
@@ -562,7 +586,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         cd2.setF("leaves", ({ var cdFps: Cooldown = this.cd; var sec: Float = 0.3 + Math.random() * 0.3; sec * cdFps.baseFps; }), true, null);
         var rand: Float = 613.0 + Math.random() * 40.0;
         var rand2: Float = 249.0 + Math.random() * 7.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand, rand2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand, rand2, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         var animXr: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var animYr: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var pT: h2d.Tile = p.t;
@@ -583,7 +607,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.delayF = rand3;
         var rand4: Float = 613.0 + Math.random() * 10.0;
         var rand5: Float = 222.0 + Math.random() * 3.0;
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand4, rand5, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand4, rand5, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.rotation = Math.random() * 6.28;
         var animXr2: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var animYr2: Float = 3.0 * (-1.0 + Math.random() * 2.0);
@@ -665,7 +689,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = iPoint.y;
         var x: Float = value + bg2.rawTile.width;
         var y: Float = -67.0 + Math.random() * 234.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), x, y, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), x, y, (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.setFadeS(0.2 + Math.random() * 0.04999999999999999, 0.6, 0.6);
         p.scaleX = 15.0 + Math.random() * 25.0;
         p.scaleY = 4.0 + Math.random() * 2.0;
@@ -768,7 +792,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dy = iPoint2.y;
             var rawTileHeight3: Float = bg3.rawTile.height;
             var rand2: Float = 0.6 + Math.random() * 0.35;
-            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 * rand2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 * rand2, (null : AllocPos), (null : tool.FxTileCache.FxTile));
             p.colorize(9849115);
             var rand3: Float = 0.05 + Math.random() * 0.09999999999999999;
             p.scaleX = p.scaleY = rand3 * iz;
@@ -878,7 +902,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dy = iPoint2.y;
             var value5: Float = (bg3.rawTile.height:Float) + padding;
             var y: Float = negPadding2 + Math.random() * (value5 - negPadding2);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), x, y, (null:AllocPos), null);
             p.colorize(bigDustColor);
             p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * bigDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
@@ -975,7 +999,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg5.rawTile.dy = iPoint4.y;
             var value17: Float = (bg5.rawTile.height:Float) + padding;
             var y: Float = negPadding2 + Math.random() * (value17 - negPadding2);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), x, y, (null:AllocPos), null);
             p.colorize(smallDustColor);
             p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * smallDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.2 + Math.random() * 0.2);

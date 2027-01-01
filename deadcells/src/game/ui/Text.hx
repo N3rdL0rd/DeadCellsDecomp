@@ -6,6 +6,8 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.ImageVerticalAlign;
+import Assets.CustomFont;
+import Assets.FontConfig;
 
 class Text extends h2d.HtmlText {
     public static var COLORS: haxe.ds.StringMap<Int>;
@@ -88,7 +90,7 @@ class Text extends h2d.HtmlText {
     public var isMedieval: Bool;
     public var customScale: Float;
     public var imageVerticalAlign: ImageVerticalAlign;
-    public var customFont: { var chars: String; var font: String; };
+    public var customFont: CustomFont;
 
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
@@ -99,7 +101,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
+    public function new(p: h2d.Object, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: CustomFont = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);
@@ -265,7 +267,7 @@ class Text extends h2d.HtmlText {
     }
 
     public function onResize(): Void {
-        var conf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+        var conf: FontConfig;
         if (this.customFont == null) {
             if (this.charset == null) {
                 conf = Assets.fontConf;

@@ -20,6 +20,11 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.Outline;
 
+typedef MamaTickBossRushModifiers = {
+    var enabled: Bool;
+    var furiesOnEveryPhase: Bool;
+}
+
 class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [14322, 44161, 32068, 38538];
 
@@ -48,7 +53,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var breathTween: Tween;
     public var isOnSide: Bool = false;
     public var furiesAtk: Array<tool.skill.OldMobSkill>;
-    @:s public var bossRushModifiers: { var enabled: Bool; var furiesOnEveryPhase: Bool; };
+    @:s public var bossRushModifiers: MamaTickBossRushModifiers;
     public var impaleInf: Data.Mob_skill;
     public var slashInf: Array<Data.Mob_skill>;
     public var spitInf: Data.Mob_skill;

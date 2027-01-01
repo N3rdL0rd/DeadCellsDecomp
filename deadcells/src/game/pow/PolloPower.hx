@@ -5,6 +5,7 @@ import level.LevelAudio.Event;
 import level.LevelMap;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
+import Entity.SpriteClone;
 
 class PolloPower extends Entity {
     @:generated public static var __eclids: Array<Int> = [40423, 38538];
@@ -116,7 +117,7 @@ class PolloPower extends Entity {
         if (this.pHero.affects[124].length > 0) {
             this.pHero.initIceClones();
             this.pHero.setAffectS(23, this.pHero.getHighestAffectDurationS(23));
-            var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
+            var c: SpriteClone;
             for (c2 in this.iceClones) {
                 c = c2;
                 c.e.set_visible(false);
@@ -155,7 +156,7 @@ class PolloPower extends Entity {
             super.initIceClones();
             this.pHero.removeAllAffects(23);
             super.setAffectS(23, this.pHero.getHighestAffectDurationS(23));
-            var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
+            var c: SpriteClone;
             for (c2 in this.iceClones) {
                 c = c2;
                 c.e.set_visible(true);

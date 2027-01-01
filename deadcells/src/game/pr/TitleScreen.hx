@@ -32,6 +32,14 @@ import ui.SaveChoice;
 import ui.LeaderboardPanel;
 import ui.CustomGame;
 
+typedef MenuItem = {
+    var cb(default, never): (Void -> Void);
+    var help: String;
+    var inter: h2d.Interactive;
+    var isEnable: Bool;
+    var t: Text;
+}
+
 class TitleScreen extends Pkg_ui_Process {
     public static var ME: TitleScreen;
 
@@ -44,7 +52,7 @@ class TitleScreen extends Pkg_ui_Process {
     public var mainFlow: h2d.Flow;
     public var menuItemsWrapper: h2d.Flow;
     public var help: Text;
-    public var menuItems: Array<{ var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; }>;
+    public var menuItems: Array<MenuItem>;
     public var selection: HSprite;
     public var curMenu: Int;
     public var done: Bool;
@@ -80,7 +88,7 @@ class TitleScreen extends Pkg_ui_Process {
         var titleLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
         this.resetTitleScreen();
         this.curMenu = 0;
-        this.menuItems = ([] : Array<{ var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; }>);
+        this.menuItems = ([] : Array<MenuItem>);
         this.mainFlow = new h2d.Flow(this.root);
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
@@ -261,7 +269,7 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function setControlLabel(): Void {
-        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+        var nativeArray = new hl.NativeArray<FullControllerAction>(3);
         nativeArray[0] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [20], label: Lang.t._("Rafraîchir"), cond: function(): Bool {
         if (this.leaderboard != null) {
@@ -362,7 +370,7 @@ class TitleScreen extends Pkg_ui_Process {
                 miT.parent.removeChild(miT);
             }
         }
-        this.menuItems = ([] : Array<{ var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; }>);
+        this.menuItems = ([] : Array<MenuItem>);
     }
 
     public function mainMenu(): Void {
@@ -617,12 +625,12 @@ class TitleScreen extends Pkg_ui_Process {
         }, null, null, null);
     }
 
-    public function addMenu(str: String, cb: (Void -> Void), help: String, isEnable: Null<Bool> = true, color: Int = 16777215): { var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; } {
+    public function addMenu(str: String, cb: (Void -> Void), help: String, isEnable: Null<Bool> = true, color: Int = 16777215): MenuItem {
         var t: Text = Assets.makeMedievalText(str, null, this.menuItemsWrapper, null);
         t.set_text(str);
         t.set_textColor((cast(isEnable, Bool) ? color : 9541522));
         var inter: h2d.Interactive = new h2d.Interactive(t.get_textWidth(), t.get_textHeight(), t, null);
-        var mi: { var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; } = cast { t: t, inter: inter, cb: cb, isEnable: isEnable, help: help };
+        var mi: MenuItem = cast { t: t, inter: inter, cb: cb, isEnable: isEnable, help: help };
         this.menuItems.push(mi);
         inter.onClick = function(e: hxd.Event) {
         var controller: tool.Controller.ControllerAccess = this.controller;

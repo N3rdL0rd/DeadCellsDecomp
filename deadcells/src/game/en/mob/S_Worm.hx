@@ -341,7 +341,7 @@ class S_Worm extends en.Mob {
                 if (flag5 && !super.moveBlocked()) {
                     var pfCells: Array<Int> = ([] : Array<Int>);
                     var pf2: Platform = this.aTarget.get_pf();
-                    var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
+                    var x: Iterator<Int> = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
                     while (x.hasNext()) {
                         var x: Int = x.next();
                         pfCells.push(x);

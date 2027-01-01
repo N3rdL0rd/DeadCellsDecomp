@@ -1,8 +1,10 @@
 // This file has been completely decompiled.
 package tool.skill;
 
+import tool.GeomTypes.FloatPoint;
+
 class MobSkillFx extends tool.skill.SkillFx {
-    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         super(id, skill, startFrame, customId, trigger, minMaxRatio);
     }
 

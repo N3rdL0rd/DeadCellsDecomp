@@ -40,7 +40,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.anim.x = rx;
         this.anim.y = ry;
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: this.baseColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.25, animationScale: new h3d.Vector(1.0 / glowAnimationMask.width, 1.0 / glowAnimationMask.height) }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: this.baseColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.25, animationScale: new h3d.Vector(1.0 / glowAnimationMask.width, 1.0 / glowAnimationMask.height) }];
         this.glowShader = new GlowKey(colorsData);
         (cast this.anim.addShader(this.glowShader) : GlowKey);
         this.headBone = this.getSpecificBone("headB");

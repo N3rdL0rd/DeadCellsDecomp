@@ -24,6 +24,12 @@ import light.Scatterer;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
+import level.disp.BossRushZone.DelayedGear;
+
+typedef Rune = {
+    var ang: Float;
+    var hs: HSprite;
+}
 
 class TopClockTower extends BiomeDisp {
     public var speedMult: Float;
@@ -33,12 +39,12 @@ class TopClockTower extends BiomeDisp {
     public var clockY: Int;
     public var minutePointer: HSprite;
     public var hourPointer: HSprite;
-    public var runes: Array<{ var ang: Float; var hs: HSprite; }>;
+    public var runes: Array<Rune>;
     public var angccFixed: Float;
     public var circleClockFixed: HSprite;
     public var angccRotating: Float;
     public var circleClockRotating: HSprite;
-    public var gears: Array<{ var delay: Float; var hbe: HSpriteBE; }>;
+    public var gears: Array<DelayedGear>;
     public var clockIsBroken: Bool;
     public var bossRoom: Room;
     public var lc: Marker;
@@ -47,7 +53,7 @@ class TopClockTower extends BiomeDisp {
     public function new(p: pr.Level, m: LevelMap, biome: String) {
         super(p, m, null);
         this.biome = biome;
-        this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);
+        this.gears = ([] : Array<DelayedGear>);
         this.speedMult = 1.0;
         this.oldSpeedMult = 1.0;
         this.clockIsBroken = false;
@@ -262,7 +268,7 @@ class TopClockTower extends BiomeDisp {
         super.renderBackWalls();
                 super.addPixelTile(this.groupBackWalls, this.level.slib.getTileRandom("hugeClock", 0.5, 0.5, null, null), (this.bossRoom.x + this.clockX) * 24, (this.bossRoom.y + this.clockY) * 24, null, null, null, null, null, null);
         var x: Int;
-        this.runes = ([] : Array<{ var ang: Float; var hs: HSprite; }>);
+        this.runes = ([] : Array<Rune>);
         for (i in 0...12) {
             var ang: Float = 0.5233333333333333 * i;
             var rune: HSprite = this.level.slib.h_get("clockRune", i, 0.5, 0.5);

@@ -90,7 +90,7 @@ class OrbLauncher extends en.Mob {
         if (this.get_pf() != null && this.aTarget != null) {
             var pf: Platform = this.get_pf();
             var list: Array<Int> = ([] : Array<Int>);
-            var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var intIterator: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (intIterator.hasNext()) {
                 var n: Int = intIterator.next();
                 list.push(n);

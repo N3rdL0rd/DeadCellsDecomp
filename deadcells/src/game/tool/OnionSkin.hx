@@ -3,6 +3,15 @@ package tool;
 
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
+import tool.GeomTypes.AlphaColor;
+
+typedef ColorAdjustment = {
+    @:optional var contrast: Null<Float>;
+    @:optional var gain: AlphaColor;
+    @:optional var hue: Null<Float>;
+    @:optional var lightness: Null<Float>;
+    @:optional var saturation: Null<Float>;
+}
 
 class OnionSkin extends h2d.Bitmap {
     public var level: pr.Level;
@@ -178,8 +187,8 @@ class OnionSkin extends h2d.Bitmap {
                         value7 -= 1.0;
                     }
                 }
-                var info: { var alpha: Float; var color: Int; } = { color: cast(c, Int), alpha: colorAdjustAlpha };
-                var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; } = cast { gain: info };
+                var info: AlphaColor = { color: cast(c, Int), alpha: colorAdjustAlpha };
+                var colorAdjust: ColorAdjustment = cast { gain: info };
                 if (o.get_colorMatrix() == null) {
                     var colorMatrixShader: h3d.shader.ColorMatrix = new h3d.shader.ColorMatrix(null);
                     colorMatrixShader.setPriority(10);

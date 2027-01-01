@@ -53,6 +53,10 @@ import ui.RewardPopup;
 import ui.StatusIcon;
 import ui.Text;
 import ui.icon.Icon;
+import Entity.Affect;
+import en.inter.DarknessRemover.DarknessHole;
+import shader.GlowKey.GlowKeyParams;
+import tool.GeomTypes.HslColor;
 
 class Hero extends Entity {
     public static var MAX_NEARBY_DIST: Int = 20;
@@ -113,7 +117,7 @@ class Hero extends Entity {
     @:s public var goldCombo: Int = 0;
     @:s public var darknessCounter: Float;
     public var darknessDeferred: DarknessRemover;
-    public var darknessHoles: Array<{ var dr: Float; var s: HSprite; var scale: Float; }>;
+    public var darknessHoles: Array<DarknessHole>;
     public var edgeClimbSounds: Array<hxd.res.Sound>;
     public var vineClimbSounds: Array<hxd.res.Sound>;
     public var chainClimbSounds: Array<hxd.res.Sound>;
@@ -902,7 +906,7 @@ class Hero extends Entity {
         }
     }
 
-    public override function statusNeedsToBlink(pa: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, s: String): Bool {
+    public override function statusNeedsToBlink(pa: Affect, s: String): Bool {
         var result: Bool;
         if (s == "affectSpeedUp") {
             result = this.speedBuffTimeLeftS() <= 3.0;
@@ -1246,7 +1250,7 @@ class Hero extends Entity {
         this.scarf = tool.ScarfSegment.ScarfManager.create(this, inf.itemId.toString());
     }
 
-    public function getGlowColorsData(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
+    public function getGlowColorsData(): Array<GlowKeyParams> {
         var user: User = this.getUser();
         var skinInfo: Data.Skin = (user.getHeroSkinInfos());
         return tool.CdbTypeConverter.getGlowData(cast skinInfo);
@@ -1294,7 +1298,7 @@ class Hero extends Entity {
                     e.s.parent.removeChild(e.s);
                 }
             }
-            this.darknessHoles = ([] : Array<{ var dr: Float; var s: HSprite; var scale: Float; }>);
+            this.darknessHoles = ([] : Array<DarknessHole>);
         }
         if (this.darknessDeferred != null) {
             var darknessDeferred: DarknessRemover = this.darknessDeferred;
@@ -10503,7 +10507,7 @@ class Hero extends Entity {
                 if (rand == null) {
                     rand = 1.0;
                 }
-                var info: { var h: Float; var l: Float; var s: Float; } = cast { h: random, s: rand, l: value17 };
+                var info: HslColor = cast { h: random, s: rand, l: value17 };
                 var red=0; var green=0; var blue=0;
                 var fr=0.0; var fg=0.0; var fb=0.0;
                 if(info.s==0.0) {
@@ -10545,7 +10549,7 @@ class Hero extends Entity {
                 if (value20 == null) {
                     value20 = 1.0;
                 }
-                var info2: { var h: Float; var l: Float; var s: Float; } = cast { h: (this._level.game.ftime * 0.01) % 1.0, s: value20, l: value21 };
+                var info2: HslColor = cast { h: (this._level.game.ftime * 0.01) % 1.0, s: value20, l: value21 };
                 var red=0; var green=0; var blue=0;
                 var fr=0.0; var fg=0.0; var fb=0.0;
                 if(info2.s==0.0) {

@@ -14,6 +14,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
 
+typedef ShrineCellIcon = {
+    var e: HSprite;
+    var off: Float;
+}
+
 class CellShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [27191, 47977, 38538];
 
@@ -26,7 +31,7 @@ class CellShrine extends en.Interactive {
     @:s public var cells: Int;
     @:s public var spouting: Bool;
     public var glows: Array<HSprite>;
-    public var cellIcons: Array<{ var e: HSprite; var off: Float; }>;
+    public var cellIcons: Array<ShrineCellIcon>;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -54,7 +59,7 @@ class CellShrine extends en.Interactive {
                 }
             }
         }
-        this.cellIcons = ([] : Array<{ var e: HSprite; var off: Float; }>);
+        this.cellIcons = ([] : Array<ShrineCellIcon>);
         for (i in 0...(this.cells > 9 ? 9 : this.cells)) {
             var e1: HSprite = Assets.gameElements.h_get("cell", 0, 0.5, 0.5);
             this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
@@ -269,7 +274,7 @@ class CellShrine extends en.Interactive {
         var e: en.loot.GenericCell;
         var heros: Array<en.Hero>;
         var h: en.Hero;
-        var e2: { var e: HSprite; var off: Float; };
+        var e2: ShrineCellIcon;
         var e1E: HSprite;
         super.fixedUpdate();
         if (!this.cd.has("spout") && this.spouting && this.cells > 0) {

@@ -12,6 +12,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class Pitcher extends en.Mob {
     public static var __eclids: Array<Int> = [33887, 32068, 38538];
@@ -199,7 +200,7 @@ class Pitcher extends en.Mob {
         }
         for (i2 in 0...(dh.elementsCount)) {
             if (!dh.all[i2].out && (function(pt: tool.CPoint): Bool {
-        var line: Array<{ var x: Int; var y: Int; }> = cast Bresenham.getFatLine((this : Pitcher).cx, (this : Pitcher).cy, pt.cx, pt.cy, null);
+        var line: Array<GridPoint> = cast Bresenham.getFatLine((this : Pitcher).cx, (this : Pitcher).cy, pt.cx, pt.cy, null);
         for (pt2 in line) {
             var levelMap2: LevelMap = (this : Pitcher).getLevelMap();
             if (levelMap2.hasColl(pt2.x, pt2.y)) {

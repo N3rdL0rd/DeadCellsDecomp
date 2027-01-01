@@ -4,18 +4,30 @@ package level;
 import level.ISpatializerManager;
 import libs.Process;
 
+typedef AmbientSpatializer = {
+    function update(position: h3d.Vector): Void;
+}
+
+typedef SpatialParams = {
+    var fadeDistance: Float;
+    var maxDistance: Float;
+    var refDistance: Float;
+    var rollOffFactor: Float;
+    var zPosition: Float;
+}
+
 class LevelAudio extends Process {
     public var ambientChannels: Array<hxd.snd.Channel>;
-    public var ambientSpatializer: Array<{ function update(a0: h3d.Vector): Void; }>;
+    public var ambientSpatializer: Array<AmbientSpatializer>;
     public var newEvents: Event;
     public var onHoldEvents: Event;
-    public var spParams: { var fadeDistance: Float; var maxDistance: Float; var refDistance: Float; var rollOffFactor: Float; var zPosition: Float; };
+    public var spParams: SpatialParams;
     public var eventSpaceBuffer: tool.RingBuffer;
 
     public function new(p: Process) {
         super(p);
         this.ambientChannels = ([] : Array<hxd.snd.Channel>);
-        this.ambientSpatializer = ([] : Array<{ function update(a0: h3d.Vector): Void; }>);
+        this.ambientSpatializer = ([] : Array<AmbientSpatializer>);
         this.spParams = { zPosition: cast -16, refDistance: cast 32, maxDistance: cast 36, rollOffFactor: cast 8, fadeDistance: cast 8 };
         this.eventSpaceBuffer = new tool.RingBuffer(128);
         var i: Int = 0;

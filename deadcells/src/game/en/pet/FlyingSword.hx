@@ -12,6 +12,8 @@ import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.SpriteLib;
+import Entity.Affect;
+import tool.InventItem.CountdownDisplay;
 
 class FlyingSword extends en.Pet {
     public static var __eclids: Array<Int> = [43084, 48197, 38538];
@@ -444,7 +446,7 @@ class FlyingSword extends en.Pet {
         var itemData: Data.Item;
         var itemData2: Data.Item;
         var itemData3: Data.Item;
-        var affectInfoToRemove: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
+        var affectInfoToRemove: Affect;
         var itemData4: Data.Item;
         var props4: Data.Item_props;
         var itemData5: Data.Item;
@@ -1609,7 +1611,7 @@ class FlyingSword extends en.Pet {
         if (!this.item.hasAffix("DurabilityUp")) {
             var heroItem: tool.InventItem = (cast this.parent : en.Hero).inventory.getByPermanentId(this.item.permanentId);
             if (heroItem != null && heroItem.getCountdown() == null) {
-                heroItem.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
+                heroItem.getCountdown = function(): CountdownDisplay {
         var time2: Int;
         var time: Float = (this.cd != null && this.cd.has("buffed") ? this.savedDepopCd : this.getRemainingTime());
         if (time >= 0.0) {

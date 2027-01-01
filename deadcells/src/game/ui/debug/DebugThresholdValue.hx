@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 package ui.debug;
 
+typedef ThresholdEntry = {
+    var key: Int;
+    var value: Int;
+}
+
 class DebugThresholdValueText {
     public static var UINT_MAX_VALUE: Int = 999999999;
     public static var DEFAULT_COLOR: Int = 8453888;
@@ -47,9 +52,9 @@ class DebugThresholdValueText {
 
     public function updateColor(): Void {
         var minValue: Int = ui.debug.DebugThresholdValue.DebugThresholdValueText.UINT_MAX_VALUE;
-        var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: Int; var value: Int; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
+        var mapKeyValueIterator: Iterator<ThresholdEntry> = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
         while (mapKeyValueIterator.hasNext()) {
-            var next2: { var key: Int; var value: Int; } = mapKeyValueIterator.next();
+            var next2: ThresholdEntry = mapKeyValueIterator.next();
             var thresholdValue: Int = next2.key;
             var colorKey: Int = next2.value;
             if (this.value < thresholdValue && (minValue : UInt) >= (thresholdValue : UInt)) {
@@ -62,9 +67,9 @@ class DebugThresholdValueText {
     public function addUpperBoundValue(): Void {
         var maxValue: Int = 0;
         var maxColor: Int = 0;
-        var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: Int; var value: Int; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
+        var mapKeyValueIterator: Iterator<ThresholdEntry> = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.colorByThreshold);
         while (mapKeyValueIterator.hasNext()) {
-            var next2: { var key: Int; var value: Int; } = mapKeyValueIterator.next();
+            var next2: ThresholdEntry = mapKeyValueIterator.next();
             var thresholdValue: Int = next2.key;
             var colorKey: Int = next2.value;
             if ((maxValue : UInt) < (thresholdValue : UInt)) {

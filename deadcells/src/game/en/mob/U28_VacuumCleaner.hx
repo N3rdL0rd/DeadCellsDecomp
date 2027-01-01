@@ -13,6 +13,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+import en.mob.Golem.DecorSprite;
 
 class U28_VacuumCleaner extends en.Mob {
     public static var __eclids: Array<Int> = [40139, 32068, 38538];
@@ -21,7 +22,7 @@ class U28_VacuumCleaner extends en.Mob {
     @:s public var moneyValue: Int = 0;
     @:s public var upgradeMultiplier: Float = 1.0;
     @:s public var groundSpikeRange: Float = 0.0;
-    public var spikes: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
+    public var spikes: Array<DecorSprite>;
     public var light: tool.EntityLight;
     @:s public var tcx: Int;
     @:s public var tcy: Int;
@@ -51,7 +52,7 @@ class U28_VacuumCleaner extends en.Mob {
     public override function init(): Void {
         super.init();
         this.bumpResistance = 0.0;
-        this.spikes = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
+        this.spikes = ([] : Array<DecorSprite>);
         this.light = super.createLight(cast(this.infos.glowInnerColor, Int), cast 0, cast 8, null);
     }
 

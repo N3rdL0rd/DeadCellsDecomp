@@ -10,6 +10,12 @@ import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef SayingTag = {
+    var from: Int;
+    @:optional var id: String;
+    @:optional var to: Null<Int>;
+}
+
 class Saying extends Process {
     public static var ALL: Array<Saying> = [];
 
@@ -22,7 +28,7 @@ class Saying extends Process {
     public var tf: Text;
     public var level: pr.Level;
     public var cleanedText: String;
-    public var tags: Array<{ var from: Int; @:optional var id: String; @:optional var to: Null<Int>; }>;
+    public var tags: Array<SayingTag>;
     public var padding: Int;
     public var uMaxWid: Int;
     public var tHei: Float;
@@ -78,7 +84,7 @@ class Saying extends Process {
         var tf2: Text = this.tf;
         this.tHei = Std.int(tf2.get_textHeight() * tf2.scaleY);
         this.tf.set_text("");
-        this.tags = ([] : Array<{ var from: Int; @:optional var id: String; @:optional var to: Null<Int>; }>);
+        this.tags = ([] : Array<SayingTag>);
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
         var text: String = this.text;

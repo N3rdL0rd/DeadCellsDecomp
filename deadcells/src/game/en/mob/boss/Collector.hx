@@ -27,6 +27,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.RewardPopup;
 import pow.Dash;
+import en.mob.Golem.DecorSprite;
 
 class Collector extends en.mob.Boss {
     @:generated public static var __eclids: Array<Int> = [24919, 44161, 32068, 38538];
@@ -53,7 +54,7 @@ class Collector extends en.mob.Boss {
     public var smallDashArea: tool.Area;
     @:s public var curSmallDash: Int;
     public var bigStompSkill: OldSkill;
-    public var orgues: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
+    public var orgues: Array<DecorSprite>;
     public var spinSkill: OldSkill;
     public var spinSpeed: Float = 0.0;
     public var spinArea: tool.Area;
@@ -174,7 +175,7 @@ class Collector extends en.mob.Boss {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.orgues = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
+        this.orgues = ([] : Array<DecorSprite>);
         var fxCollector: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxCollector);
         if (fxCollector != null) {
             if (fxCollector.pages.length > 1) {

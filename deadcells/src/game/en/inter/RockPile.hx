@@ -8,10 +8,20 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
+typedef RockBlock = {
+    var dx: Float;
+    var dy: Float;
+    var e: HSprite;
+    var fixed: Bool;
+    var onGround: Bool;
+    var x: Float;
+    var y: Float;
+}
+
 class RockPile extends en.Interactive {
     public static var __eclids: Array<Int> = [3848, 47977, 38538];
 
-    public var blocks: Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>;
+    public var blocks: Array<RockBlock>;
     public var rockColor: Int = 3237767;
     public var hole: tool.FPoint;
 
@@ -28,7 +38,7 @@ class RockPile extends en.Interactive {
         this.hole = new tool.FPoint(this.getFootX() - 16.0, this.getCenterY() - 9.0);
         super.initSprite(this._level.slib, "gravats", 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
         var e: HSprite;
-        this.blocks = ([] : Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>);
+        this.blocks = ([] : Array<RockBlock>);
         var n: Int = 10;
         for (i in 0...n) {
             var a: Float = i / (n - 1) * 6.28 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);

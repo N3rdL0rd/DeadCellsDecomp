@@ -6,6 +6,19 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import steam.Api;
 import ui.LevelCard;
+import UserStats.BiomeTransition;
+import tool.SpeedrunData.TimedId;
+
+typedef MapSelection = {
+    var column: Int;
+    var row: Int;
+    var special: Int;
+}
+
+typedef MapSize = {
+    var height: Int;
+    var width: Int;
+}
 
 class WorldMap {
     public static var _columnGap: Int = 525;
@@ -17,8 +30,8 @@ class WorldMap {
 
     public var curLevel: pr.Level;
     public var container: h2d.Layers;
-    public var curSelect: { var column: Int; var row: Int; var special: Int; };
-    public var baseSelect: { var column: Int; var row: Int; var special: Int; };
+    public var curSelect: MapSelection;
+    public var baseSelect: MapSelection;
     public var lineContainer: h2d.Object;
     public var specialFrameContainer: h2d.Object;
     public var currentPathContainer: h2d.Object;
@@ -28,7 +41,7 @@ class WorldMap {
     public var levelObjects: Array<Array<h2d.Object>>;
     public var specialLevelObjects: Array<h2d.Object>;
     public var scale: Float;
-    public var totalSize: { var height: Int; var width: Int; };
+    public var totalSize: MapSize;
 
     public function new(curLevel: pr.Level) {
                 var depth: Int;
@@ -92,14 +105,14 @@ class WorldMap {
         return !hasFlag;
     }
 
-    public function get_levelLinks(): Array<{ var from: String; var to: String; }> {
+    public function get_levelLinks(): Array<BiomeTransition> {
         return this.curLevel.game.user.userStats.biomesTransitions;
     }
 
     public function getCurrentPath(): Array<String> {
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+        var list: Array<TimedId> = ([] : Array<TimedId>);
         for (item in this.curLevel.game.data.gameTimePerLevel) {
             dataLevel = Data.level;
             byId = dataLevel.byId;
@@ -441,7 +454,7 @@ class WorldMap {
         this.drawLine(xp, yp, x3, y3, container, color, alpha);
     }
 
-    public function drawBankCard(size: { var height: Int; var width: Int; }): { var height: Int; var width: Int; } {
+    public function drawBankCard(size: MapSize): MapSize {
         var bankId: String = "Bank";
         var bankCard: h2d.Object = this.container.getObjectByName(bankId);
         if (tool.BankTool.hasGeneratedBank() && bankCard != null) {
@@ -518,7 +531,7 @@ class WorldMap {
         return this.levelObjects[this.curSelect.column][this.curSelect.row];
     }
 
-    public function linkExists(link: { var from: String; var to: String; }): Bool {
+    public function linkExists(link: BiomeTransition): Bool {
         var fromDat = Data.level.byId.get(link.from);
         for (transition in fromDat.nextLevels.castArray()) {
             for (next in transition.level.nextLevels.castArray()) {
@@ -605,7 +618,7 @@ class WorldMap {
         }
     }
 
-    public function drawLevelCards(): { var height: Int; var width: Int; } {
+    public function drawLevelCards(): MapSize {
         var colX: Int = this.get_baseX();
         var maxY: Int = 0;
         var specialLevelObjects: Array<h2d.Object> = cast this.specialLevelObjects;
@@ -742,17 +755,17 @@ class WorldMap {
                 colX += this.get_columnGap();
             }
         }
-        var size: { var height: Int; var width: Int; } = { width: colX + this.get_bannerWidth() + this.get_baseX() - this.get_columnGap(), height: maxY + this.get_rowGap() };
+        var size: MapSize = { width: colX + this.get_bannerWidth() + this.get_baseX() - this.get_columnGap(), height: maxY + this.get_rowGap() };
         size = this.drawSpecialCards(size);
         return size;
     }
 
-    public function drawSpecialCards(size: { var height: Int; var width: Int; }): { var height: Int; var width: Int; } {
+    public function drawSpecialCards(size: MapSize): MapSize {
         size = this.drawBankCard(size);
         return size;
     }
 
-    public function draw(container: h2d.Layers, innerWidth: Int, force: Bool = false): { var height: Int; var width: Int; } {
+    public function draw(container: h2d.Layers, innerWidth: Int, force: Bool = false): MapSize {
         var newscale: Float = innerWidth / 2176.0;
         if (force || this.scale != newscale || this.container != container) {
             container.removeChildren();

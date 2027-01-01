@@ -2,6 +2,7 @@
 package tool.skill;
 
 import level.LevelAudio.Event;
+import tool.GeomTypes.FloatPoint;
 
 class SkillSound extends tool.skill.SkillEvent {
     public var sound: hxd.res.Sound;
@@ -15,7 +16,7 @@ class SkillSound extends tool.skill.SkillEvent {
     public var loopWhileHeld: Bool;
     public var holdCond: (Void -> Bool);
 
-    public function new(path: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(path: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         this.spatialized = true;
         this.volume = 1.0;
         super(skill, delay, customId, trigger, minMaxRatio);
@@ -23,7 +24,7 @@ class SkillSound extends tool.skill.SkillEvent {
         this.sound = hxd.Res.load(path).toSound();
     }
 
-    public function setPlayParams(fadeInOutDur: { var x: Float; var y: Float; }, pitch: Null<Float>, volume: Float = 1.0, spatialized: Bool = true): Void {
+    public function setPlayParams(fadeInOutDur: FloatPoint, pitch: Null<Float>, volume: Float = 1.0, spatialized: Bool = true): Void {
         if (fadeInOutDur == null) {
             fadeInOutDur = { x: cast 0, y: cast 0 };
         }

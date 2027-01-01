@@ -597,7 +597,7 @@ class PrisonRoof extends BiomeDisp {
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
         if (this.isCorrupt()) {
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1174761, outer: 1546446 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 1174761, outer: 1546446 }];
             var glowShader = (cast p2.getShader(GlowKey) : GlowKey);
             if (glowShader == null) {
                 glowShader = new GlowKey(null);
@@ -702,7 +702,7 @@ class PrisonRoof extends BiomeDisp {
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
         if (this.isCorrupt()) {
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1174761, outer: 1546446 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 1174761, outer: 1546446 }];
             var glowShader = (cast p2.getShader(GlowKey) : GlowKey);
             if (glowShader == null) {
                 glowShader = new GlowKey(null);

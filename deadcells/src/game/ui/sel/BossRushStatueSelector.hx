@@ -41,7 +41,7 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public override function onValidate(): Void {
-        var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
+        var section: GridSection;
         if (super.getEntryAt(this.curX, this.curY).isLocked) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
@@ -70,8 +70,8 @@ class BossRushStatueSelector extends GridSelector {
     public override function initEntries(size: Int): Void {
         var cx: Int = 0;
         var cy: Int = 0;
-        this.sections = ([] : Array<{ var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; }>);
-        this.entries = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }>);
+        this.sections = ([] : Array<GridSection>);
+        this.entries = ([] : Array<GridEntry>);
         this.sectionsCallbacks = ([] : Array<((Int) -> Void)>);
         this.sectionsIconName = ([] : Array<String>);
         var bossRushData: tool.bossRush.BossRushData = Main.ME.user.userStats.bossRushData;

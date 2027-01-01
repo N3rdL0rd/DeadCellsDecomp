@@ -25,6 +25,7 @@ import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 import ui.Options;
 import ui.Confirmation;
+import ui.pause.DefaultPause.PauseOption;
 
 class RichterPause extends Pause {
     public var bg: BG;
@@ -33,7 +34,7 @@ class RichterPause extends Pause {
     public var tierBar: TierBar;
     public var heartCounter: HeartCounter;
     public var selection: HSprite;
-    public var options: Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>;
+    public var options: Array<PauseOption>;
     public var curOptionId: Int;
     public var iiWeapon: tool.InventItem;
     public var iiSkill: tool.InventItem;
@@ -94,12 +95,12 @@ class RichterPause extends Pause {
             this.tierBar.survivalTier.setValue(pr.Game.ME.hero.survivalTier, false);
             this.botMenu.addChild(this.tierBar);
         }
-        this.options = ([] : Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>);
+        this.options = ([] : Array<PauseOption>);
         this.curOptionId = 0;
         var makeText5: Text = Assets.makeText(Lang.t._("Retour"), null, true, this.botMenu);
         makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
-        var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
+        var op2: PauseOption = { t: makeText5, inter: interactive, cb: function() {
                 var fn: (Void -> Float);
                 var cd2: ((Float) -> Void);
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
@@ -151,7 +152,7 @@ class RichterPause extends Pause {
         var makeText2: Text = Assets.makeText(Lang.t._("Infos"), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
-        var op3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
+        var op3: PauseOption = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
                 new GameInfos(this);
             } };
@@ -193,7 +194,7 @@ class RichterPause extends Pause {
         var makeText3: Text = Assets.makeText(Lang.t._("Options"), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
-        var op4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
+        var op4: PauseOption = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
                 new Options(this, null, null);
             } };
@@ -236,7 +237,7 @@ class RichterPause extends Pause {
             var makeText4: Text = Assets.makeText(Lang.t.get("U29_ASSIST_MODE",null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
-            var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
+            var op2: PauseOption = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
                     new AssistMode(this);
                 } };
@@ -282,7 +283,7 @@ class RichterPause extends Pause {
         var makeText6: Text = Assets.makeText(Lang.t._("Recommencer"), null, true, this.botMenu);
         makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
-        var menuStart: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
+        var menuStart: PauseOption = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
                 var confirmText: String = Lang.t._("Abandonner la partie en cours ?");
                 if (!isScoring) {
@@ -340,7 +341,7 @@ class RichterPause extends Pause {
         var makeText7: Text = Assets.makeText(Lang.t._("Quitter"), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
-        var info4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function():Void { new Confirmation(this, Lang.t._("Voulez vous retourner à l'écran titre ?"), function():Void {
+        var info4: PauseOption = { t: makeText7, inter: interactive5, cb: function():Void { new Confirmation(this, Lang.t._("Voulez vous retourner à l'écran titre ?"), function():Void {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
                         var ef2 = 0; var ef = ef2 | 2;

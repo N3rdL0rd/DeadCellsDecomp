@@ -10,6 +10,7 @@ import libs.gx.MathEx;
 import libs.heaps.HParticle;
 import libs.misc.Color;
 import libs.misc.Lib;
+import tool.InventItem.CountdownDisplay;
 
 class Club extends tool.Weapon {
     public var trueChargeF: Float;
@@ -344,7 +345,7 @@ class ClubBroken extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         this.woodRechargeFXDone = true;
         super(o, i);
-        i.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
+        i.getCountdown = function(): CountdownDisplay {
         var value: Float;
         var frames: Float;
         var value2: Float;
@@ -532,7 +533,7 @@ class ClubBroken extends tool.Weapon {
         var i: Int = 0;
         while (i < n) {
             i++;
-            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 300.0, true), hero.getCenterY() + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 300.0, true), hero.getCenterY() + rnd(0.0, 150.0, true), (null : AllocPos));
             var rnd2: Float = rnd(0.0, 0.4);
             p.colorize(0, rnd2);
             p.scaleX = p.scaleY = rnd(0.5, 1.5);
@@ -593,7 +594,7 @@ class ClubBroken extends tool.Weapon {
         var p: HParticle;
         while (i < 55) {
             i++;
-            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], hero.getFootX() + rnd(0.0, 25.0, true), hero.getFootY() - hero.hei * rnd(0.2, 0.8), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], hero.getFootX() + rnd(0.0, 25.0, true), hero.getFootY() - hero.hei * rnd(0.2, 0.8), (null : AllocPos));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             p.colorize(6699527);
             p.dy = rnd(2.0, 4.0, true);
@@ -608,7 +609,7 @@ class ClubBroken extends tool.Weapon {
         i = 0;
         while (i < 20) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 30.0, true), hero.getFootY() - rnd(6.0, 8.0), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 30.0, true), hero.getFootY() - rnd(6.0, 8.0), (null : AllocPos));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             p.colorize(c);
             p.dx = rnd(0.0, 2.0) * (p.x < hero.getFootX() ? 1 : -1);
@@ -628,7 +629,7 @@ class ClubBroken extends tool.Weapon {
         i = 0;
         while (i < 30) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 15.0, true), hero.getFootY() - rnd(1.0, 3.0), (null : { var __alloc: Int; }));
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], hero.getFootX() + rnd(0.0, 15.0, true), hero.getFootY() - rnd(1.0, 3.0), (null : AllocPos));
             var rnd2: Float = rnd(0.4, 0.6);
             p.maxAlpha = rnd2;
             p.colorize(c);

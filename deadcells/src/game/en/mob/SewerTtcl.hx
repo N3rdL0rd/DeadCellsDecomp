@@ -13,6 +13,11 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
 
+typedef ColumnSpan = {
+    var cx: Int;
+    var wid: Int;
+}
+
 class SewerTtcl extends en.Mob {
     public static function canSpawnAt(level: pr.Level, cx: Int, cy: Int): tool.CPoint {
         var level_Map: LevelMap = level.map;
@@ -41,7 +46,7 @@ class SewerTtcl extends en.Mob {
             flag = false;
         }
         if (flag) {
-            var notPassThrough: Array<{ var cx: Int; var wid: Int; }> = ([] : Array<{ var cx: Int; var wid: Int; }>);
+            var notPassThrough: Array<ColumnSpan> = ([] : Array<ColumnSpan>);
             var count: Int = 0;
             for (i in 0...pf.wid) {
                 var level_Map3: LevelMap = level.map;

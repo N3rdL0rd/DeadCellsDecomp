@@ -20,6 +20,12 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 
+typedef GiantBossRushModifiers = {
+    var enabled: Bool;
+    var idleTimeMultiplier: Float;
+    var onLevelUpLockTimeMultiplier: Float;
+}
+
 class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var BREATHE_SPEED: Float = 0.04;
     @:generated public static var __eclids: Array<Int> = [3736, 44161, 32068, 38538];
@@ -45,7 +51,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var moveTargetReached: Bool;
     @:s public var moveTargetReachedSignal: String;
     @:s public var forcedNextAttack: en.mob.boss.giant.GHAction;
-    @:s public var bossRushModifiers: { var enabled: Bool; var idleTimeMultiplier: Float; var onLevelUpLockTimeMultiplier: Float; };
+    @:s public var bossRushModifiers: GiantBossRushModifiers;
     public var body: h2d.Layers;
     public var jaws: HSprite;
     public var torso: HSprite;
@@ -426,7 +432,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.body.addChildAt(this.rightShoulderFx, 16);
         this.body.addChildAt(this.sbFxNormal, 30);
         this.body.addChildAt(this.sbFxAdd, 33);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.leftShoulderGlow.addShader(glowShader) : GlowKey);
         (cast this.rightShoulderGlow.addShader(glowShader) : GlowKey);
@@ -959,7 +965,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: Float = this.portalAng + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var d: Float = radius * (0.7 + Math.random() * 0.30000000000000004);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
             p.scaleX = p.scaleY = (0.25 + Math.random() * 0.55) * (Std.random(2) * 2 - 1) * s;
             p.colorize(c);
             var a2: Float = 0.85 + Math.random() * 0.15000000000000002;
@@ -979,7 +985,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         while (i2 < n) {
             i2++;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + radius * 0.5 * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + radius * 0.5 * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : AllocPos), null);
             var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
             var red: Float = ((c >>> 16) : UInt);
             var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * rand;
@@ -1004,7 +1010,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         while (i < n) {
             i++;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + radius * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + radius * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : AllocPos), null);
             var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
             var red: Float = ((c >>> 16) : UInt);
             var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * rand;
@@ -1032,7 +1038,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         while (i < 15) {
             i++;
             var tiles: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxNormal, tiles._fxBlurrySmoke[Std.random(tiles._fxBlurrySmoke.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxNormal, tiles._fxBlurrySmoke[Std.random(tiles._fxBlurrySmoke.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
             p.colorAnimS(c, 394771, 0.2 + Math.random() * 0.7);
             p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.25 + Math.random() * 0.5);
             p.scaleX = 0.4 + Math.random() * 0.19999999999999996;
@@ -1052,7 +1058,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         while (i < 10) {
             i++;
             var tiles2: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxNormal, tiles2._fxDotWhite[Std.random(tiles2._fxDotWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxNormal, tiles2._fxDotWhite[Std.random(tiles2._fxDotWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
             p.colorAnimS(c, 394771, 0.2 + Math.random() * 0.7);
             p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.25 + Math.random() * 0.5);
             p.dx = Math.random() * 4.0 * (Std.random(2) * 2 - 1);
@@ -1216,7 +1222,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (i in 0...nparts) {
             var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxCircleWhite[Std.random(assetsFxTile._fxCircleWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxCircleWhite[Std.random(assetsFxTile._fxCircleWhite.length)], pt.x, pt.y, (null : AllocPos), null);
             p.colorize(16753408);
             var rand: Float = 5.0 + Math.random() * 7.0;
             p.dx = Math.cos(a) * rand;
@@ -1236,7 +1242,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (i in 0...nparts) {
             var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
+            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, (null : AllocPos), null);
             p.colorize(16753408);
             var rand: Float = 8.0 + Math.random() * 8.0;
             p.dx = Math.cos(a) * rand;
@@ -1251,7 +1257,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rand3: Float = 1.0 + Math.random() * 0.8;
             p.scaleX = rand3;
         }
-        p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0.5, 0.5), null), pt.x, pt.y, (null : { var __alloc: Int; }), null);
+        p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0.5, 0.5), null), pt.x, pt.y, (null : AllocPos), null);
         p.colorize(16753408);
         p.set_lifeS(0.2);
         p.setFadeS(glowAlpha, 0.0, 0.8);

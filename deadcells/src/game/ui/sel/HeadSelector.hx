@@ -19,11 +19,16 @@ import ui.FlowBox;
 import ui.Text;
 import ui.icon.Icon;
 
+typedef HeadEntry = {
+    var head: tool.HeroHead;
+    var id: String;
+}
+
 class HeadSelector extends GridSelector {
     public var heroSpr: HSprite;
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var headContainer: h2d.Object;
-    public var heads: Array<{ var head: tool.HeroHead; var id: String; }>;
+    public var heads: Array<HeadEntry>;
     public var userSkin: String;
     public var userHead: String;
     public var curHeadId: Int;
@@ -56,7 +61,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function initGrid(): Void {
-        this.heads = ([] : Array<{ var head: tool.HeroHead; var id: String; }>);
+        this.heads = ([] : Array<HeadEntry>);
         var i: Int = 0;
         this.headContainer = new h2d.Object(this.root);
         this.createHeroSpr();
@@ -73,7 +78,7 @@ class HeadSelector extends GridSelector {
             i++;
             this.heads.push({ id: headInf.itemId.toString(), head: heroHead });
         }
-        this.heads.sort((a: { var head: tool.HeroHead; var id: String; }, b: { var head: tool.HeroHead; var id: String; }) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1));
+        this.heads.sort((a: HeadEntry, b: HeadEntry) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1));
         super.initEntries(this.heads.length);
         for (i in 0...this.heads.length) {
             if (this.heads[i].id == this.userHead) {
@@ -190,7 +195,7 @@ class HeadSelector extends GridSelector {
         return icon;
     }
 
-    public function setHeadVisibility(head: { var head: tool.HeroHead; var id: String; }, visible: Bool): Void {
+    public function setHeadVisibility(head: HeadEntry, visible: Bool): Void {
         if (head == null) {
             return;
         }
@@ -200,20 +205,20 @@ class HeadSelector extends GridSelector {
     }
 
     public override function beforeUpdateSelection(): Void {
-        var head2: { var head: tool.HeroHead; var id: String; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
+        var head2: HeadEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
         this.setHeadVisibility(head2, false);
     }
 
     public override function updateRightFlow(): Void {
-        var info: { var head: tool.HeroHead; var id: String; };
-        var head2: { var head: tool.HeroHead; var id: String; };
-        var head3: { var head: tool.HeroHead; var id: String; };
-        var head4: { var head: tool.HeroHead; var id: String; };
+        var info: HeadEntry;
+        var head2: HeadEntry;
+        var head3: HeadEntry;
+        var head4: HeadEntry;
         var heroSkin: Data.Skin;
-        var head5: { var head: tool.HeroHead; var id: String; };
-        var info2: { var head: tool.HeroHead; var id: String; };
-        var info3: { var head: tool.HeroHead; var id: String; };
-        var head6: { var head: tool.HeroHead; var id: String; };
+        var head5: HeadEntry;
+        var info2: HeadEntry;
+        var info3: HeadEntry;
+        var head6: HeadEntry;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
             this.nameText.set_text(Lang.t._("VERROUILLÉ"));
             var unknown = "???";
@@ -3532,7 +3537,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function onValidate(): Void {
-        var curHead: { var head: tool.HeroHead; var id: String; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
+        var curHead: HeadEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem(curHead.id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
             this.userHead = curHead.id;
             super.onValidate();

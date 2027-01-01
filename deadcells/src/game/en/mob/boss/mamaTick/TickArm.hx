@@ -34,7 +34,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
         this.anim.state.listeners.push(this);
         this.anim.state.setAnimationByName(0, "idle", false);
         this.anim.set_visible(false);
-        var colorsData: std.Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 10178815, outer: 7938041 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: std.Array<GlowKeyParams> = ([{ inner: 10178815, outer: 7938041 }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         (cast this.anim.addShader(this.glowShader) : GlowKey);
         if (mama == null) {
@@ -44,9 +44,9 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
     }
 
     public function setGlowColors(inner: Int, outer: Int): Void {
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = { inner: inner, outer: cast outer };
-        var colorsData: std.Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: std.Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glowShader.setGlowDatas(colorsData);
     }
 

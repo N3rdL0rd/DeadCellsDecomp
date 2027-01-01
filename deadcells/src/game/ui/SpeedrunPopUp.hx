@@ -20,6 +20,7 @@ import ui.UIBox;
 import ui.hud.Count;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+import tool.SpeedrunData.TimedId;
 
 class SpeedrunScoreLine extends h2d.Flow {
     public function new(parent: h2d.Object, pop: Pkg_libs_Cooldown_SpeedrunPopUp, levelId: String, idx: Int, time: Float, lineHeight: Int) {
@@ -275,7 +276,7 @@ class SpeedrunPopUp extends Process {
         fl_scoreLinesContainer.set_isVertical(true);
         if (pr.Game.ME != null && pr.Game.ME.user.userStats.speedrunData != null) {
             var idx: Int = 0;
-            var mainLevels: Array<{ var id: String; var t: Float; }> = cast pr.Game.ME.data.gameTimePerLevel;
+            var mainLevels: Array<TimedId> = cast pr.Game.ME.data.gameTimePerLevel;
             var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var n: Int = Std.int((customStageWidth2) * (this.lineWidth * 1.02));
             var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());

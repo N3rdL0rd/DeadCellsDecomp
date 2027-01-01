@@ -8,17 +8,18 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import ui.FlowBox;
 import ui.Text;
+import en.inter.TrainingDifficultyChooser.BiomePreset;
 
 class BiomeSelector extends GridSelector {
     public var groups: Array<Int>;
-    public var levels: Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }>;
-    public var validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void);
+    public var levels: Array<BiomePreset>;
+    public var validateCb: ((BiomePreset) -> Void);
     public var rightFlowHei: Int;
     public var rightFlowWid: Int;
     public var nameText: Text;
     public var preSelectedBiome: String;
 
-    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
+    public function new(groups: Array<Int>, validateCb: ((BiomePreset) -> Void), preSelectedBiome: String) {
         this.rightFlowWid = 192;
         this.rightFlowHei = 192;
         this.groups = groups;
@@ -27,7 +28,7 @@ class BiomeSelector extends GridSelector {
         super();
     }
 
-    public function get_curBiome(): { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; } {
+    public function get_curBiome(): BiomePreset {
         return this.levels[super.getEntryAt(this.curX, this.curY).i];
     }
 
@@ -45,7 +46,7 @@ class BiomeSelector extends GridSelector {
 
     public override function initGrid(): Void {
         var tile: h2d.Tile;
-        this.levels = ([] : Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }>);
+        this.levels = ([] : Array<BiomePreset>);
         var dataLevels: Array<Data.Level> = Data.level.all.toArrayCopy();
         for (level in dataLevels) {
             if (this.levelIsFiltered(level)) {

@@ -20,6 +20,12 @@ import libs.heaps.GamePad;
 import libs.misc.Tweenie.TType;
 import ui.SummaryBossRuneEffect;
 
+typedef BossRuneCell = {
+    var baseScale: Float;
+    var speedY: Float;
+    var varY: Float;
+}
+
 class ToolTipBossRune extends Pkg_ui_Process {
     public var sbr: en.inter.SwitchBossRune;
     public var fb: FlowBox;
@@ -31,7 +37,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         super(sbr._level);
         this.sbr = sbr;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        var nativeArray = new hl.NativeArray<FullControllerAction>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
@@ -422,7 +428,7 @@ class SwitchBossRune extends en.Interactive {
     public var ttbr: en.inter.SwitchBossRune.ToolTipBossRune;
     public var cellsContainer: h2d.Object;
     public var cells: Array<BossCell>;
-    public var dataCells: Array<{ var baseScale: Float; var speedY: Float; var varY: Float; }>;
+    public var dataCells: Array<BossRuneCell>;
     public var tweensBack: Array<Tween>;
     public var offSetX: Int = 5;
     public var backX: Int = -100;
@@ -447,7 +453,7 @@ class SwitchBossRune extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         this.tweensBack = ([] : Array<Tween>);
-        this.dataCells = ([] : Array<{ var baseScale: Float; var speedY: Float; var varY: Float; }>);
+        this.dataCells = ([] : Array<BossRuneCell>);
         super.initSprite(this._level.slib, "alchemyAlcove", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.76, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");

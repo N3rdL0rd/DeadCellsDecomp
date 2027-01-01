@@ -9,6 +9,11 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
+typedef WhipHit = {
+    var crit: Bool;
+    var touch: Bool;
+}
+
 class WiggleWhip extends tool.Weapon {
     public var initWhipDone: Bool;
     public var wigglingChain: tool.Chain;
@@ -397,7 +402,7 @@ class WiggleWhip extends tool.Weapon {
         return false;
     }
 
-    public function tryToHit(e: Entity): { var crit: Bool; var touch: Bool; } {
+    public function tryToHit(e: Entity): WhipHit {
         if (!this.canTouch(e)) {
             return { touch: false, crit: false };
         }

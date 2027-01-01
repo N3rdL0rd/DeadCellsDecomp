@@ -4,13 +4,14 @@ package ui.sel;
 import libs.data.GetText;
 import ui.icon.Icon;
 import ui.sel.BiomeSelector;
+import en.inter.TrainingDifficultyChooser.BiomePreset;
 
 class BiomeMobsSelector extends BiomeSelector {
     public var mobsFlow: h2d.Flow;
     public var mobs: Array<String>;
     public var mobsIcons: Array<Icon>;
 
-    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
+    public function new(groups: Array<Int>, validateCb: ((BiomePreset) -> Void), preSelectedBiome: String) {
         super(groups, validateCb, preSelectedBiome);
     }
 

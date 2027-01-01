@@ -6,13 +6,14 @@ import level.RoomNode;
 import level.RoomTemplate.RoomTemplateLink;
 import level.gen.MapGenerator;
 import libs.Rand;
+import level.LevelGen.GenerationResult;
 
 class DookuCastleMapGenerator extends MapGenerator {
-    public function new(ldat: Data.Level, root: RoomNode, rnd: Rand, res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, loadingTick: (Void -> Void)) {
+    public function new(ldat: Data.Level, root: RoomNode, rnd: Rand, res: GenerationResult, loadingTick: (Void -> Void)) {
         super(ldat, root, rnd, res, loadingTick);
     }
 
-    public override function tryPlaceChildren(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Bool {
+    public override function tryPlaceChildren(context: TemplateContext): Bool {
         if (super.tryPlaceChildren(context)) {
             var curRoom: RoomNode = context.childRoom;
             if (curRoom.uid != "bigRoom1-TransEnd" && curRoom.uid != "bigRoom1-Extension") {

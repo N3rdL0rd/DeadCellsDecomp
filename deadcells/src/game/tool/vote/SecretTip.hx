@@ -2,6 +2,12 @@
 package tool.vote;
 
 import libs.data.GetText;
+import tool.TwitchVote.VoteChoice;
+
+typedef UserVoteTimer = {
+    var t: Float;
+    var u: String;
+}
 
 class SecretTip extends tool.TwitchVote {
     public static var USER_LOCK_S: Int = 10;
@@ -19,12 +25,12 @@ class SecretTip extends tool.TwitchVote {
         }
     }
 
-    @:s public var userVotesTimer: Array<{ var t: Float; var u: String; }>;
+    @:s public var userVotesTimer: Array<UserVoteTimer>;
     @:s public var recentCount: Int = 0;
 
     public function new() {
         super();
-        this.userVotesTimer = ([] : Array<{ var t: Float; var u: String; }>);
+        this.userVotesTimer = ([] : Array<UserVoteTimer>);
         super.set_oneVotePerUser(true);
         this.visible = false;
         super.addVoteOption("secret", null, null);
@@ -44,7 +50,7 @@ class SecretTip extends tool.TwitchVote {
         return false;
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         if (!this.cd.has("recent")) {
             this.recentCount = 0;

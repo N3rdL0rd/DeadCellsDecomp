@@ -2,6 +2,7 @@
 package tool.atk.atkTargets;
 
 import libs.misc.Bresenham;
+import Entity.Affect;
 
 class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     public function new(parent: en.Hero) {
@@ -263,7 +264,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         if (this.parent.affects[134].length > 0) {
             inf = Data.item.byId.get("P_DeathShield");
             var reduc: Float = 0.0;
-            for (stck in (cast this.parent.affects[134] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+            for (stck in (cast this.parent.affects[134] : Array<Affect>)) {
                 reduc += stck.val;
             }
             var value2: Float = 1.0 - reduc;

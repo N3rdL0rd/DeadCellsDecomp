@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool.skill;
 
+import tool.GeomTypes.FloatPoint;
+
 class SkillEvent {
     public var canTrigger: Bool;
     public var skill: tool.skill.Skill;
@@ -11,7 +13,7 @@ class SkillEvent {
     public var minRatio: Float;
     public var maxRatio: Float;
 
-    public function new(skill: tool.skill.Skill, delay: Float = 0.0, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float = 0.0, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         this.canTrigger = true;
         if (minMaxRatio == null) {
             minMaxRatio = { x: cast 0, y: 1.0 };

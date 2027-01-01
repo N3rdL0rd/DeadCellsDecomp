@@ -5,6 +5,7 @@ import libs.RandDeck;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
+import level.BiomeDisp.SizedTile;
 
 abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array<SizedTileDeck> {
     public static function fromGroup(slib: SpriteLib, k: String, px: Null<Float>, py: Null<Float>, rnd: ((Int) -> Int)): Array<SizedTileDeck> {
@@ -41,7 +42,7 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         return decks;
     }
 
-    public function getBestFit(wid: Int, hei: Int): { var hei: Int; var tile: h2d.Tile; var wid: Int; } {
+    public function getBestFit(wid: Int, hei: Int): SizedTile {
         var bestScore: Float = Math.POSITIVE_INFINITY;
         var bestDeck: SizedTileDeck = null;
         for (d in this) {

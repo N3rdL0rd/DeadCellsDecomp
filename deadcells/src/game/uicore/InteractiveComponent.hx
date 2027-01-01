@@ -3,6 +3,12 @@ package uicore;
 
 import libs.signals.Signal1;
 
+typedef ActionStatus = {
+    var handled: Bool;
+    var mouse: Bool;
+    var pressed: Bool;
+}
+
 class InteractiveComponent {
     public var parent: uicore.UIElement;
     public var interactive: h2d.Interactive;
@@ -71,7 +77,7 @@ class InteractiveComponent {
         }
     }
 
-    public function registerCallback(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void)): Void {
+    public function registerCallback(action: Int, cb: ((ActionStatus) -> Void)): Void {
         var signal: Signal1 = this.getActionSignal(action);
         var str: String;
         if (signal == null) {
@@ -124,7 +130,7 @@ class InteractiveComponent {
         tool.log.LogUtils.logError("No signal for action " + str, cast { fileName: "src/uicore/InteractiveComponent.hx", lineNumber: 92, className: "uicore.InteractiveComponent", methodName: "registerCallback" });
     }
 
-    public function handleAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
+    public function handleAction(action: Int, actionStatus: ActionStatus): Void {
         var signal: Signal1 = this.getActionSignal(action);
         if (signal == null) {
             return;
@@ -146,7 +152,7 @@ class InteractiveComponent {
         if (!this.selectFromMouse(event, true)) {
             return;
         }
-        var actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; } = { pressed: true, mouse: true, handled: false };
+        var actionStatus: ActionStatus = { pressed: true, mouse: true, handled: false };
         this.parent.handleAction(14, actionStatus);
     }
 
@@ -156,7 +162,7 @@ class InteractiveComponent {
 
     public function wheel(event: hxd.Event): Void {
         this.selectFromMouse(event, false);
-        var actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; } = { pressed: true, mouse: true, handled: false };
+        var actionStatus: ActionStatus = { pressed: true, mouse: true, handled: false };
         if (event.wheelDelta > 0.0) {
             this.parent.handleAction(27, actionStatus);
         } else {

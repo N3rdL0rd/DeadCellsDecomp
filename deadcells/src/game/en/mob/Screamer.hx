@@ -16,6 +16,12 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef VisitedArea = {
+    var cx: Int;
+    var cy: Int;
+    var radius: Float;
+}
+
 class Screamer extends en.Mob {
     public static var __eclids: Array<Int> = [60101, 32068, 38538];
 
@@ -26,7 +32,7 @@ class Screamer extends en.Mob {
     @:s public var chargescreamS: Float;
     @:s public var isAwake: Bool;
     public var pointer: Pointer;
-    @:s public var visitedPoint: Array<{ var cx: Int; var cy: Int; var radius: Float; }> = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
+    @:s public var visitedPoint: Array<VisitedArea> = ([] : Array<VisitedArea>);
     @:s public var us: en.inter.UpgradeShrine;
     @:s public var swords: Array<en.mob.Screamer.ScreamerSword>;
     public var dbgs: Array<h2d.Object> = ([] : Array<h2d.Object>);
@@ -349,7 +355,7 @@ class Screamer extends en.Mob {
                 }
                 if (inRange && this.aTarget.get_pf() == super.get_pf()) {
                     this.tpCounter = 3;
-                    this.visitedPoint = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
+                    this.visitedPoint = ([] : Array<VisitedArea>);
                 } else {
                     if (this.tpCounter > 0) {
                         if (super.getOldSkill("teleport").isReady()) {

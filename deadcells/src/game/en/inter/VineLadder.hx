@@ -207,9 +207,9 @@ class VineLadder extends en.Interactive {
 
     public function renderLadder(): Void {
         var nrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 13496691, outer: (7972425 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         var e: HSprite;
         if (this.goingUp) {

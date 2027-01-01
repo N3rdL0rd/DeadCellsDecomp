@@ -109,9 +109,9 @@ class GardenerSickleBullet extends en.Bullet {
     public override function setGlowColor(inner: Int, outer: Null<Int>, power: Null<Float>, sspr: HSprite): Void {
         super.setGlowColor(inner, outer, power, sspr);
         if (this.retinas != null) {
-            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
             nativeArray[0] = cast { inner: inner, outer: outer };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+            var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
             for (retina in this.retinas) {
                 var glowShader: GlowKey = (cast retina.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
@@ -238,9 +238,9 @@ class GardenerSickleBullet extends en.Bullet {
     public override function createFakeBulletSprite(): HSprite {
         var s: HSprite = super.createFakeBulletSprite();
         var glowShader: GlowKey = (cast s.getShader(GlowKey) : GlowKey);
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: -16772864 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (glowShader == null) {
             glowShader = new GlowKey(colorsData);
             (cast s.addShader(glowShader) : GlowKey);

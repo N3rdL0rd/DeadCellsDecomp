@@ -21,6 +21,14 @@ import ui.hud.Skill;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef UndergroundForgeChoice = {
+    var canBeUsed: (Void -> Bool);
+    var cb: (Void -> Void);
+    var f: FlowBox;
+    var isDisabled: Bool;
+    var onSelect: (Void -> Void);
+}
+
 class ForgeUnderground extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
@@ -38,7 +46,7 @@ class ForgeUnderground extends Process {
     public var interactive: h2d.Interactive;
     public var choicesFlow: h2d.Flow;
     public var emptyText: Text;
-    public var choices: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>;
+    public var choices: Array<UndergroundForgeChoice>;
     public var currentIdx: Int;
     public var cBaseX: Float;
     public var itemDesc: NewItemDesc;
@@ -67,7 +75,7 @@ class ForgeUnderground extends Process {
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         var controller: tool.Controller = Boot.ME.controller;
         this.controller = controller.createAccess("forge", true);
-        this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+        this.choices = ([] : Array<UndergroundForgeChoice>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
         cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
@@ -90,7 +98,7 @@ class ForgeUnderground extends Process {
         super.createControlLabel([cast { acts: [14], label: Lang.t._("Valider"), cond: function(): Bool {
         var flag: Bool;
         if (this.choices.length != 0) {
-            var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (choice in this.choices) {
                 if (!choice.isDisabled) {
                     fn.push(choice);
@@ -107,7 +115,7 @@ class ForgeUnderground extends Process {
         this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconGold"), this.fCount);
-        this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+        this.choices = ([] : Array<UndergroundForgeChoice>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
         this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
@@ -128,7 +136,7 @@ class ForgeUnderground extends Process {
         this.currentIdx = 0;
         var flag2: Bool;
         if (this.choices.length != 0) {
-            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn2: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (choice2 in this.choices) {
                 if (!choice2.isDisabled) {
                     fn2.push(choice2);
@@ -296,7 +304,7 @@ class ForgeUnderground extends Process {
         this.choicesFlow.onAfterReflow = function() {
         var flag: Bool;
         if (this.choices.length != 0) {
-            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn2: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (choice in this.choices) {
                 if (!choice.isDisabled) {
                     fn2.push(choice);
@@ -316,7 +324,7 @@ class ForgeUnderground extends Process {
     };
         var flag2: Bool;
         if (this.choices.length != 0) {
-            var fn3: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn3: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (this2 in this.choices) {
                 if (!this2.isDisabled) {
                     fn3.push(this2);
@@ -648,8 +656,8 @@ class ForgeUnderground extends Process {
         }
     }
 
-    public function registerChoice(f: FlowBox, canBeUsed: (Void -> Bool), cb: (Void -> Void), onSelect: (Void -> Void)): { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } {
-        var c: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = { f: f, canBeUsed: canBeUsed, cb: cb, onSelect: onSelect, isDisabled: false };
+    public function registerChoice(f: FlowBox, canBeUsed: (Void -> Bool), cb: (Void -> Void), onSelect: (Void -> Void)): UndergroundForgeChoice {
+        var c: UndergroundForgeChoice = { f: f, canBeUsed: canBeUsed, cb: cb, onSelect: onSelect, isDisabled: false };
         this.choices.push(c);
         return c;
     }
@@ -658,7 +666,7 @@ class ForgeUnderground extends Process {
         var cursor2: h2d.ScaleGrid = this.cursor;
         var flag: Bool;
         if (this.choices.length != 0) {
-            var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (choice in this.choices) {
                 if (!choice.isDisabled) {
                     fn.push(choice);
@@ -671,7 +679,7 @@ class ForgeUnderground extends Process {
         cursor2.set_visible(!flag);
         var flag2: Bool;
         if (this.choices.length != 0) {
-            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            var fn2: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
             for (choice2 in this.choices) {
                 if (!choice2.isDisabled) {
                     fn2.push(choice2);
@@ -1029,7 +1037,7 @@ class ForgeUnderground extends Process {
         if (!this.cd.has("lock") && this.controller != null) {
             var flag: Bool;
             if (this.choices.length != 0) {
-                var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+                var fn: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
                 for (choice in this.choices) {
                     if (!choice.isDisabled) {
                         fn.push(choice);

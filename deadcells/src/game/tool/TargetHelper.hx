@@ -3,13 +3,19 @@ package tool;
 
 import level.LevelMap;
 
+typedef ScoredTarget = {
+    var e: Entity;
+    var out: Bool;
+    var score: Float;
+}
+
 class TargetHelper {
     public var owner: Entity;
-    public var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }>;
+    public var currents: Array<ScoredTarget>;
 
     public function new(all: Array<Entity>) {
         var allLength: Int = all.length;
-        var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+        var currents: Array<ScoredTarget> = ([] : Array<ScoredTarget>);
         if (allLength > 0) {
             currents[allLength - 1] = cast null;
         }
@@ -31,9 +37,9 @@ class TargetHelper {
     }
 
     public function add(e: Entity): Void {
-        var old: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast this.currents;
+        var old: Array<ScoredTarget> = cast this.currents;
         var nextOldCount: Int = old.length + 1;
-        var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+        var currents: Array<ScoredTarget> = ([] : Array<ScoredTarget>);
         if (nextOldCount > 0) {
             currents[nextOldCount - 1] = cast null;
         }
@@ -53,9 +59,9 @@ class TargetHelper {
             }
         }
         if (idx != -1) {
-            var old: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast this.currents;
+            var old: Array<ScoredTarget> = cast this.currents;
             var prevOldCount: Int = old.length - 1;
-            var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+            var currents: Array<ScoredTarget> = ([] : Array<ScoredTarget>);
             if (prevOldCount > 0) {
                 currents[prevOldCount - 1] = cast null;
             }
@@ -691,7 +697,7 @@ class TargetHelper {
     }
 
     public function getBest(): Entity {
-        var best: { var e: Entity; var out: Bool; var score: Float; } = null;
+        var best: ScoredTarget = null;
         for (t in this.currents) {
             if (!t.out && (best == null || t.score > best.score)) {
                 best = t;

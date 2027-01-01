@@ -32,13 +32,26 @@ import libs.Cooldown.CdInst;
 import ui.Options;
 import ui.Confirmation;
 
+typedef PauseOption = {
+    var cb: (Void -> Void);
+    var inter: h2d.Interactive;
+    var t: Text;
+}
+
+typedef PausePerk = {
+    var bmp: h2d.Bitmap;
+    var f: h2d.Flow;
+    var l: HSprite;
+    var t: Text;
+}
+
 class DefaultPause extends Pause {
     public var bg: BG;
     public var title: Text;
     public var botMenu: h2d.Flow;
     public var tierBar: TierBar;
     public var selection: HSprite;
-    public var options: Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>;
+    public var options: Array<PauseOption>;
     public var curOptionId: Int;
     public var flowMiddleWea: h2d.Flow;
     public var arrowTopWea: HSprite;
@@ -61,7 +74,7 @@ class DefaultPause extends Pause {
     public var perkPage: Int;
     public var lastDy: Float;
     public var movedLastFrame: Bool;
-    public var perks: Array<{ var bmp: h2d.Bitmap; var f: h2d.Flow; var l: HSprite; var t: Text; }>;
+    public var perks: Array<PausePerk>;
     public var btnBack: Text;
     public var btnInfos: Text;
     public var btnOptions: Text;
@@ -91,7 +104,7 @@ class DefaultPause extends Pause {
         var fn: ((Float) -> Void);
         this.shouldClose = false;
         this.showHUDonClose = true;
-        this.perks = ([] : Array<{ var bmp: h2d.Bitmap; var f: h2d.Flow; var l: HSprite; var t: Text; }>);
+        this.perks = ([] : Array<PausePerk>);
         this.lastDy = 0.0;
         this.perkPage = 0;
         super();
@@ -120,12 +133,12 @@ class DefaultPause extends Pause {
         this.tierBar.tacticTier.setValue(pr.Game.ME.hero.tacticTier, false);
         this.tierBar.survivalTier.setValue(pr.Game.ME.hero.survivalTier, false);
         this.botMenu.addChild(this.tierBar);
-        this.options = ([] : Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>);
+        this.options = ([] : Array<PauseOption>);
         this.curOptionId = 0;
         var makeText5: Text = Assets.makeText(Lang.t._("Retour"), null, true, this.botMenu);
         makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
-        var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
+        var op2: PauseOption = { t: makeText5, inter: interactive, cb: function() {
                 var controller: (Void -> Float);
                 var fn2: ((Float) -> Void);
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
@@ -186,7 +199,7 @@ class DefaultPause extends Pause {
         var makeText2: Text = Assets.makeText(Lang.t._("Infos"), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
-        var op3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
+        var op3: PauseOption = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
                 new GameInfos(this);
             } };
@@ -236,7 +249,7 @@ class DefaultPause extends Pause {
         var makeText3: Text = Assets.makeText(Lang.t._("Options"), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
-        var op4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
+        var op4: PauseOption = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
                 new Options(this, null, null);
             } };
@@ -287,7 +300,7 @@ class DefaultPause extends Pause {
             var makeText4: Text = Assets.makeText(Lang.t.get("U29_ASSIST_MODE",null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
-            var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
+            var op2: PauseOption = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
                     new AssistMode(this);
                 } };
@@ -341,7 +354,7 @@ class DefaultPause extends Pause {
         var makeText6: Text = Assets.makeText(Lang.t._("Recommencer"), null, true, this.botMenu);
         makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
-        var menuStart: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
+        var menuStart: PauseOption = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
                 var confirmText: String = Lang.t._("Abandonner la partie en cours ?");
                 if (!isScoring) {
@@ -409,7 +422,7 @@ class DefaultPause extends Pause {
         var makeText7: Text = Assets.makeText(Lang.t._("Quitter"), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
-        var info4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
+        var info4: PauseOption = { t: makeText7, inter: interactive5, cb: function() {
                 new Confirmation(this, Lang.t._("Voulez vous retourner à l'écran titre ?"), function() {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
@@ -2379,7 +2392,7 @@ class DefaultPause extends Pause {
         var me: Main;
         var options: std.Options;
         this.flowPerks.removeChildren();
-        this.perks = ([] : Array<{ var bmp: h2d.Bitmap; var f: h2d.Flow; var l: HSprite; var t: Text; }>);
+        this.perks = ([] : Array<PausePerk>);
         var first: Bool = true;
         var perksList: Array<tool.InventItem> = pr.Game.ME.hero.inventory.getItemGroup(12);
         var aspectsList: Array<tool.InventItem> = pr.Game.ME.hero.inventory.getItemGroup(15);

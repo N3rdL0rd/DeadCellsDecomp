@@ -9,6 +9,7 @@ import libs.heaps.MemoryManagerExtender;
 import light.LightedLayers;
 import light.PointLight;
 import ui.debug.DebugThresholdValue.DebugThresholdValueText;
+import tool.log.DebugHudOutput.SeverityDisplay;
 
 class DebugHud extends Pkg_libs_Process {
     public static var ME: DebugHud;
@@ -272,11 +273,11 @@ class DebugHud extends Pkg_libs_Process {
         if (logOutput == null) {
             return;
         }
-        var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
+        var severity: Iterator<tool.log.Severity> = logOutput.severityData.keys();
         while (severity.hasNext()) {
             var severity: tool.log.Severity = severity.next();
             var text: h2d.Text = this.logsTexts.get(severity);
-            var count: Int = (cast logOutput.severityData.get(severity) : { var count: Int; var textColor: Int; }).count;
+            var count: Int = (cast logOutput.severityData.get(severity) : SeverityDisplay).count;
             var severityName = "" + Std.string(severity);
             var severityShort = severityName.substr(0, 3);
             text.set_text('$severityShort : $count');
@@ -306,11 +307,11 @@ class DebugHud extends Pkg_libs_Process {
         this.logsFlow.set_backgroundTile(h2d.Tile.fromColor(logOutput.bgColor, null, null, 0.9, null));
         this.logsFlow.set_visible(false);
         this.logsTexts = new haxe.ds.EnumValueMap<Dynamic,h2d.Text>();
-        var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
+        var severity: Iterator<tool.log.Severity> = logOutput.severityData.keys();
         while (severity.hasNext()) {
             var severity: tool.log.Severity = severity.next();
             var text: h2d.Text = new h2d.Text(Assets.font18, this.logsFlow);
-            var get2: { var count: Int; var textColor: Int; } = logOutput.severityData.get(severity);
+            var get2: SeverityDisplay = logOutput.severityData.get(severity);
             text.set_textColor(get2.textColor);
             this.logsTexts.set(severity, text);
         }

@@ -8,28 +8,66 @@ import light.PointLight;
 import shader.CamFog;
 import shader.CombineLight;
 
+typedef DynamicLight = {
+    var kind: String;
+    var light: PointLight;
+}
+
+typedef BlendConfiguration = {
+    var blendAmbient: Bool;
+    var blendAmbientFog: Bool;
+    var blendCamDust: Bool;
+    var blendCamFog: Bool;
+    var blendGroundSmoke: Bool;
+    var blendLights: Bool;
+    var blendShadows: Bool;
+}
+
+typedef DustConfig = {
+    var bigDustAlpha: Float;
+    var bigDustColor: Int;
+    var smallDustAlpha: Float;
+    var smallDustColor: Int;
+}
+
+typedef CamFogConfig = {
+    var botAlpha: Float;
+    var botColor: Int;
+    var topAlpha: Float;
+    var topColor: Int;
+}
+
+typedef LightConfig = {
+    var color: Int;
+    var decayPower: Float;
+    var decayStart: Float;
+    var depth: Float;
+    @:optional var intensity: Null<Float>;
+    @:optional var radius: Null<Float>;
+}
+
 class DynamicBiomeDisp extends BiomeDisp {
     public var mainBiome: Data.Biome;
     public var otherBiome: Data.Biome;
-    public var dynamicLights: Array<{ var kind: String; var light: PointLight; }>;
+    public var dynamicLights: Array<DynamicLight>;
     public var cachedLightConfs: haxe.Constraints.IMap<Dynamic, Dynamic>;
-    public var config: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; };
-    public var mainDustConf: { var bigDustAlpha: Float; var bigDustColor: Int; var smallDustAlpha: Float; var smallDustColor: Int; };
-    public var otherDustConf: { var bigDustAlpha: Float; var bigDustColor: Int; var smallDustAlpha: Float; var smallDustColor: Int; };
-    public var mainCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
-    public var otherCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
+    public var config: BlendConfiguration;
+    public var mainDustConf: DustConfig;
+    public var otherDustConf: DustConfig;
+    public var mainCamFogConf: CamFogConfig;
+    public var otherCamFogConf: CamFogConfig;
 
-    public function new(level: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; }, parallaxInfo: Array<Data.Level_parallax>) {
+    public function new(level: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: BlendConfiguration, parallaxInfo: Array<Data.Level_parallax>) {
         this.config = blendConfiguration;
         super(level, map, parallaxInfo);
         this.mainBiome = Data.biome.byId.get(mainBiomeKind);
         this.otherBiome = Data.biome.byId.get(otherBiomeKind);
         this.cachedLightConfs = new haxe.ds.StringMap<Dynamic>();
         this.lightConfs = new haxe.ds.ObjectMap<Dynamic,String>();
-        this.dynamicLights = ([] : Array<{ var kind: String; var light: PointLight; }>);
+        this.dynamicLights = ([] : Array<DynamicLight>);
     }
 
-    public static function readLightConf(lightKind: String, biomeKind: String): { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } {
+    public static function readLightConf(lightKind: String, biomeKind: String): LightConfig {
         var baseConf = Data.lightConf.byId.get(lightKind);
         var baseConfColor: Int = baseConf.color;
         var baseConfIntensity: Dynamic = baseConf.intensity;
@@ -44,7 +82,7 @@ class DynamicBiomeDisp extends BiomeDisp {
         var baseConfRadius5: Null<Float> = baseConfRadius2;
         var baseConfDepth: Dynamic = baseConf.depth;
         var baseConfDepth2: Float = Const.toFloat(baseConfDepth);
-        var lConf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = { color: baseConfColor, intensity: baseConfIntensity8, decayStart: baseConfDecayStart2, decayPower: baseConfDecayPower2, radius: baseConfRadius5, depth: baseConfDepth2 };
+        var lConf: LightConfig = { color: baseConfColor, intensity: baseConfIntensity8, decayStart: baseConfDecayStart2, decayPower: baseConfDecayPower2, radius: baseConfRadius5, depth: baseConfDepth2 };
         var biome = Data.biome.byId.get(biomeKind);
         var list: Array<Data.Biome_lightColors> = ([] : Array<Data.Biome_lightColors>);
         for (lightColor in biome.lightColors.castArray()) {
@@ -118,11 +156,11 @@ class DynamicBiomeDisp extends BiomeDisp {
         }
     }
 
-    public function readOrCacheLightConf(lightKind: String, biomeKind: String): { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } {
+    public function readOrCacheLightConf(lightKind: String, biomeKind: String): LightConfig {
         if ((cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>) == null) {
             this.cachedLightConfs.set(biomeKind, (new haxe.ds.StringMap<Dynamic>() : haxe.Constraints.IMap<Dynamic, Dynamic>));
         }
-        var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
+        var conf: LightConfig = (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
         if (conf == null) {
             (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).set(lightKind, DynamicBiomeDisp.readLightConf(lightKind, biomeKind));
         }
@@ -171,7 +209,7 @@ class DynamicBiomeDisp extends BiomeDisp {
 
     public function reloadLightConfs(): Void {
         if (this.lightConfs != null) {
-            var light: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
+            var light: Iterator<PointLight> = this.lightConfs.keys();
             while (light.hasNext()) {
                 var light2: PointLight = light.next();
                 var lightConf: String = this.lightConfs.get(light2);
@@ -259,8 +297,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         this.level.fx.biomeBase(bigDustColor, bigDustAlpha, smallDustColor, smallDustAlpha);
     }
 
-    public function loadCamFogConf(biome: Data.Biome): { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; } {
-        var conf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; } = { topColor: this.biomeFxColor, topAlpha: 0.0, botColor: this.biomeFxColor, botAlpha: 0.0 };
+    public function loadCamFogConf(biome: Data.Biome): CamFogConfig {
+        var conf: CamFogConfig = { topColor: this.biomeFxColor, topAlpha: 0.0, botColor: this.biomeFxColor, botAlpha: 0.0 };
         if (biome != null && biome.camEffects != null) {
             if (biome.camEffects.camFogTopColor != null) {
                 conf.topColor = cast(biome.camEffects.camFogTopColor, Int);

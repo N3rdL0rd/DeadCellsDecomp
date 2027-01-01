@@ -142,7 +142,7 @@ class ReplaceItemWithDual extends Process {
         var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
-        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
+        var info: ControllerAction = { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
         var arg0LiDesc: NewItemDesc = this.liDesc;
         var flag: Bool;
         if (!((arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height))) {
@@ -167,12 +167,12 @@ class ReplaceItemWithDual extends Process {
         }
         return true;
     } };
-        var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [11], label: Lang.t._("Garder en réserve"), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.liDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, backpackTile) };
-        var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [13], label: Lang.t._("Garder en réserve"), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.riDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(0, backpackTile) };
+        var info2: FullControllerAction = { acts: [11], label: Lang.t._("Garder en réserve"), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.liDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, backpackTile) };
+        var info3: FullControllerAction = { acts: [13], label: Lang.t._("Garder en réserve"), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.riDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(0, backpackTile) };
         var item5: tool.InventItem = this.item;
         var itemData3: Data.Item = (item5.getItemData());
 
-        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, info3, { acts: [(itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield ? 21 : 20)], label: Lang.t._("Inverser"), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t._("Valider"), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([(cast info : ExtendedControllerAction), info2, info3, { acts: [(itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield ? 21 : 20)], label: Lang.t._("Inverser"), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t._("Valider"), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         this.curDesc = null;
         this.onResize();
         var fb2: FlowBox = this.fb;

@@ -9,6 +9,11 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef CellRatio = {
+    var xr: Float;
+    var yr: Float;
+}
+
 class KeyframesCinematic extends GameCinematic {
     public var kfs: Array<h2d.KeyFrames>;
     public var cur: Int;
@@ -16,7 +21,7 @@ class KeyframesCinematic extends GameCinematic {
     public var shake: Float;
     public var zoom: Float;
     public var zoomWrapper: h2d.Object;
-    public var zoomPt: { var xr: Float; var yr: Float; };
+    public var zoomPt: CellRatio;
     public var bg: h2d.Graphics;
     public var mask: h2d.Graphics;
     public var fxSbAdd: h2d.SpriteBatch;

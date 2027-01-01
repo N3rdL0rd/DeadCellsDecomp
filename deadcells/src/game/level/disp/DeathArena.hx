@@ -15,14 +15,20 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
 
+typedef ParallaxSprites = {
+    var inf: Data.Level_parallax;
+    var parallax: Parallax;
+    var sprites: Array<HSprite>;
+}
+
 class DeathArena extends BiomeDisp {
-    public var glowFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var fogFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var ghostFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var phantomFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var spectreLoopFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var spectreFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var parallaxFx: Array<{ var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; }>;
+    public var glowFx: ParallaxSprites;
+    public var fogFx: ParallaxSprites;
+    public var ghostFx: ParallaxSprites;
+    public var phantomFx: ParallaxSprites;
+    public var spectreLoopFx: ParallaxSprites;
+    public var spectreFx: ParallaxSprites;
+    public var parallaxFx: Array<ParallaxSprites>;
     public var skyAnimation: en.mob.boss.death.DeathArenaSkySpr;
 
     public function new(p: pr.Level, map: LevelMap) {
@@ -31,7 +37,7 @@ class DeathArena extends BiomeDisp {
         this.fxTorch = "fxTorchTurquoise";
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
-        this.parallaxFx = ([] : Array<{ var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; }>);
+        this.parallaxFx = ([] : Array<ParallaxSprites>);
         this.glowFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };
         this.fogFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };
         this.ghostFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };

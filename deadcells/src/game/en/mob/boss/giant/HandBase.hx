@@ -140,7 +140,7 @@ class HandBase extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var hSprite: HSprite = lib.h_get((this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0.5, 0.5, __dcNs, __dcNp);
         this.overFx = hSprite;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var hSprite2: HSprite = lib2.h_get((this.right ? "rightHandGlow" : "leftHandGlow"), 0.5, 0.5, __dcNs, __dcNp);

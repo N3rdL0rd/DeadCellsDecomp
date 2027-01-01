@@ -2,11 +2,13 @@
 // Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.misc;
 
+import tool.GeomTypes.GridPoint;
+
 class Bresenham {
 
 	// Renvoie la liste des points entre x0,y0 et x1,y1
 
-	public static function getThinLine(x0:Int, y0:Int, x1:Int, y1:Int, ?respectOrder=false) : Array<{x:Int, y:Int}> {
+	public static function getThinLine(x0:Int, y0:Int, x1:Int, y1:Int, ?respectOrder=false) : Array<GridPoint> {
 		var pts = [];
 		var swapXY = MLib.iabs( y1 - y0 ) > MLib.iabs( x1 - x0 );
 		var swapped = false;

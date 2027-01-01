@@ -1,8 +1,15 @@
 // This file has been completely decompiled.
 package tool.vote;
 
+import tool.TwitchVote.VoteChoice;
+
+typedef DeathTauntWord = {
+    var c: Int;
+    var s: String;
+}
+
 class DeathTaunt extends tool.TwitchVote {
-    @:s public var words: haxe.ds.StringMap<{ var c: Int; var s: String; }>;
+    @:s public var words: haxe.ds.StringMap<DeathTauntWord>;
     @:s public var reason: String;
 
     public function new(reason: String) {
@@ -54,7 +61,7 @@ class DeathTaunt extends tool.TwitchVote {
         super.setExpireS(20.0);
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         var w = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.s, w.c);

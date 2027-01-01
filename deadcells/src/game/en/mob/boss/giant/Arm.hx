@@ -32,7 +32,7 @@ class Arm {
     public function new(giant: en.mob.boss.Giant, hand: en.mob.boss.giant.HandBase) {
         this.giant = giant;
         this.hand = hand;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 15554833, outer: 15026451 }];
         this.glowShader = new GlowKey(colorsData);
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var hSprite: HSprite = lib.h_get((hand.right ? "rightArm" : "leftArm"), 0.5, 0.1);

@@ -1,6 +1,46 @@
 // This file has been completely decompiled.
 package tool.mod;
 
+typedef CdbFileContent = {
+    var additionalData: String;
+    var content: String;
+}
+
+typedef CdbDatabaseJson = {
+    var compress: Bool;
+    var customTypes: Array<cdb.Data.CustomType>;
+    var format: String;
+    var sheets: Array<CdbSheetJson>;
+}
+
+typedef CdbSheetJson = {
+    var columns: Array<String>;
+    var lines: Array<Dynamic>;
+    var name: String;
+    var props: CdbSheetPropsJson;
+    var separators: Array<Int>;
+}
+
+typedef CdbSheetPropsJson = {
+    var displayColumn: String;
+    var displayIcon: String;
+    var hasGroup: Null<Bool>;
+    var hasIndex: Null<Bool>;
+    var hide: Null<Bool>;
+    var isProps: Null<Bool>;
+    var level: CdbLevelPropsJson;
+    var separatorTitles: Array<String>;
+}
+
+typedef CdbLevelPropsJson = {
+    var tileSets: Dynamic;
+}
+
+typedef SortedFile = {
+    var index: Int;
+    var sorter: haxe.Int64;
+}
+
 class CDBManager {
     public static var instance: tool.mod.CDBManager;
 
@@ -78,7 +118,7 @@ class CDBManager {
                         } else {
                             if (entry.name.indexOf("__.json", null) == -1) {
                                 var additionalData: String;
-                                additionalData = (cast _filesContent.get(subDirName + entry.name) : { var additionalData: String; var content: String; }).additionalData;
+                                additionalData = (cast _filesContent.get(subDirName + entry.name) : CdbFileContent).additionalData;
                                 if (_onOverwrite != null && !_onOverwrite(subDirName, entry, additionalData)) {
                                     return;
                                 }
@@ -98,7 +138,7 @@ class CDBManager {
     @:analyzer(no_optimize)
     public function expand(_cdbJson: String, _filesContent: haxe.ds.StringMap<Dynamic>, _fileTree: haxe.ds.StringMap<Array<Dynamic>>): Void {
         var lineids: Array<String> = ["id", "item", "name", "room", "animId"];
-        var json: { var compress: Bool; var customTypes: Array<cdb.Data.CustomType>; var format: String; var sheets: Array<{ var columns:Array<String>; var lines:Array<Dynamic>; var name:String; var props:{ var displayColumn:String; var displayIcon:String; var hasGroup:Null<Bool>; var hasIndex:Null<Bool>; var hide:Null<Bool>; var isProps:Null<Bool>; var level:{ var tileSets:Dynamic; }; var separatorTitles:Array<String>; }; var separators:Array<Int>; }>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
+        var json: CdbDatabaseJson = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
         var sheetIndex: Int = 0;
         for (sheet in json.sheets) {
             var columnNames: Array<String> = new Array();
@@ -214,7 +254,7 @@ class CDBManager {
                         fullFileName = dir + "/";
                     }
                     var fullFileName2 = fullFileName + file;
-                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<CdbFileContent>).get(fullFileName2);
                     var oldSeparatorInfo = fileContent.additionalData;
                     if (oldSeparatorInfo != "") {
                         var whereIs = oldSeparatorInfo.indexOf(";", null);
@@ -234,7 +274,7 @@ class CDBManager {
                         fullFileName = dir + "/";
                     }
                     var fullFileName2 = fullFileName + file;
-                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<CdbFileContent>).get(fullFileName2);
                     var content = fileContent.content;
                     var line = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                     var groupID = cast(Reflect.field(line, "__separator_group_ID"), Int);
@@ -319,7 +359,7 @@ class CDBManager {
                     fullFileName = dir + "/";
                 }
                 var fullFileName2 = fullFileName + file;
-                var get2: { var additionalData: String; var content: String; } = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
+                var get2: CdbFileContent = (cast _filesContent : haxe.ds.StringMap<CdbFileContent>).get(fullFileName2);
                 var content = get2.content;
                 var jsonObj: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                 if (file == "__STRUCTURE__.json") {
@@ -372,7 +412,7 @@ class CDBManager {
                     }
                 }
             }
-            sortedLines.sort(function(a: { var index: Int; var sorter: haxe.Int64; }, b: { var index: Int; var sorter: haxe.Int64; }): Int {
+            sortedLines.sort(function(a: SortedFile, b: SortedFile): Int {
                 if (a.sorter.high == b.sorter.high) {
                     return Reflect.compare(a.sorter.low, b.sorter.low);
                 }

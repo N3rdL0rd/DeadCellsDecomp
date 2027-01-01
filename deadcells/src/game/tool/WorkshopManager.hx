@@ -10,13 +10,42 @@ import steam.User as Pkg_steam_User;
 import steam.ugc.Item;
 import steam.ugc.ItemUpdate;
 import steam.ugc.Query;
+import Lang.ModLangFile;
+import tool.mod.CDBManager.CdbFileContent;
 import steam.ugc.Query.Result as Pkg_steam_ugc_Query_Result;
+
+typedef PromptEntry = {
+    var key: String;
+    var str: String;
+    var val: Dynamic;
+}
+
+typedef ModSettings = {
+    var buildInfos: ModBuildInfos;
+    var category: String;
+    var lang: ModLangFile;
+    var name: String;
+    var previewImage: ModPreviewImage;
+    var visibility: String;
+    var warnings: Array<String>;
+}
+
+typedef ModBuildInfos = {
+    var date: String;
+    var id: String;
+}
+
+typedef ModPreviewImage = {
+    var file: String;
+    var sha1: String;
+    var size: Int;
+}
 
 class WorkshopManager {
     public var user: Pkg_steam_User;
     public var appId: Int;
     public var options: Options;
-    public var promptList: Array<{ var key: String; var str: String; var val: Dynamic; }>;
+    public var promptList: Array<PromptEntry>;
     public var promptIndex: Int;
 
     public function new() {
@@ -121,7 +150,7 @@ class WorkshopManager {
             return false;
         });
         path = sys.FileSystem.absolutePath(path);
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = null;
+        var dat: ModSettings = null;
         while (true) {
             try {
                 Sys.println("Reading data...");
@@ -243,7 +272,7 @@ class WorkshopManager {
                             warn = rpItem;
                             var warn2: Bool = warn;
                             if (warn2) {
-                                var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(rpFolder + _subDirName.name) : { var additionalData: String; var content: String; }).content)).doParse());
+                                var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(rpFolder + _subDirName.name) : CdbFileContent).content)).doParse());
                                 var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
                                 try {
                                     cellCost = (newData : Dynamic).cellCost;
@@ -339,7 +368,7 @@ class WorkshopManager {
 
     public function listAdd(str: String, val: Dynamic, key: String): Void {
         if (this.promptList == null) {
-            this.promptList = ([] : Array<{ var key: String; var str: String; var val: Dynamic; }>);
+            this.promptList = ([] : Array<PromptEntry>);
             this.promptIndex = 0;
         }
         if (key == null) {
@@ -354,8 +383,8 @@ class WorkshopManager {
 
     public function listPrint(prompt: String, defKey: String): Dynamic {
         var kl: Int = 0;
-        var e: { var key: String; var str: String; var val: Dynamic; };
-        var e: { var key: String; var str: String; var val: Dynamic; } = null;
+        var e: PromptEntry;
+        var e: PromptEntry = null;
         for (e2 in this.promptList) {
             e = e2;
             if (e != null && kl < e.key.length) {
@@ -374,12 +403,12 @@ class WorkshopManager {
         var k: String = this.read(prompt, null, function(v: String): Bool {
         var fn: ((Dynamic) -> Bool);
         var arg0PromptList = this.promptList;
-        var fn2: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == v;
+        var fn2: ((PromptEntry) -> Bool) = (o) -> o != null && o.key == v;
         fn = fn2;
         return Lambda.exists(arg0PromptList, fn);
     });
         var promptList = this.promptList;
-        var fn3: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
+        var fn3: ((PromptEntry) -> Bool) = (o) -> o != null && o.key == k;
         var fn4: ((Dynamic) -> Bool) = fn3;
         e = Lambda.find(promptList, fn4);
         this.promptList = null;
@@ -398,10 +427,10 @@ class WorkshopManager {
 }
 
 class Mod {
-    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } {
+    public static function parsePath(path: String): ModSettings {
         var b: haxe.io.Bytes = cast null;
-        var dat2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = null;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = null;
+        var dat2: ModSettings = null;
+        var dat: ModSettings = null;
         var content: haxe.io.Bytes;
         if (!sys.FileSystem.exists(path)) {
             throw "Invalid path: " + path;
@@ -551,7 +580,7 @@ class LangMod {
         }
     }
 
-    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } {
+    public static function parsePath(path: String): ModSettings {
         var content: haxe.io.Bytes;
         var dat = tool.WorkshopManager.LangMod.checkLangModValidity(path);
         var src: haxe.io.Bytes = hxd.Res.load("lang/main." + dat.lang.src + ".mo").entry.getBytes();
@@ -622,9 +651,9 @@ class LangMod {
         return dat;
     }
 
-    public static function checkLangModValidity(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } {
+    public static function checkLangModValidity(path: String): ModSettings {
         var b: haxe.io.Bytes = cast null;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = null;
+        var dat: ModSettings = null;
         if (!sys.FileSystem.exists(path)) {
             throw "Invalid path: " + path;
         }

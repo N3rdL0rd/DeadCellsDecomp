@@ -9,8 +9,19 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GradientHiLo;
 
+typedef HammerAnimation = {
+    var animSpd: Float;
+    var atkAnim: String;
+    var atkFx: String;
+    var loadAnim: String;
+    var loadFx: String;
+    var preloadFrames: Int;
+    var preloadFx: String;
+    var preloadTing: Int;
+}
+
 class BehemothHammer extends tool.Weapon {
-    public var animations: Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>;
+    public var animations: Array<HammerAnimation>;
     public var animIndex: Int;
     public var hammerChargeF: Int;
     public var preloadFxF: Int;
@@ -19,7 +30,7 @@ class BehemothHammer extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.customSoundManagement = true;
-        this.animations = ([{ animSpd: cast 1, loadAnim: "loadAtkMinimothHammerB", atkAnim: "atkMinimothHammerB", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadB", loadFx: "fxMinimothHammerLoadB", atkFx: "fxAtkMinimothHammerA" }, { animSpd: cast 1, loadAnim: "loadAtkMinimothHammerA", atkAnim: "atkMinimothHammerA", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadA", loadFx: "fxMinimothHammerLoadA", atkFx: "fxAtkMinimothHammerA" }] : Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>);
+        this.animations = ([{ animSpd: cast 1, loadAnim: "loadAtkMinimothHammerB", atkAnim: "atkMinimothHammerB", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadB", loadFx: "fxMinimothHammerLoadB", atkFx: "fxAtkMinimothHammerA" }, { animSpd: cast 1, loadAnim: "loadAtkMinimothHammerA", atkAnim: "atkMinimothHammerA", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadA", loadFx: "fxMinimothHammerLoadA", atkFx: "fxAtkMinimothHammerA" }] : Array<HammerAnimation>);
         this.animIndex = 0;
         for (skill in this.skills) {
             var wasDeclaredReady: Bool = false;

@@ -69,7 +69,7 @@ class BleedAxeBullet extends en.Bullet {
             this.retinas[i] = e;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
             e.blendMode = h2d.BlendMode.Alpha;
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [ { inner: this.glowColIn, outer: this.glowColOut } ];
+            var colorsData: Array<GlowKeyParams> = [ { inner: this.glowColIn, outer: this.glowColOut } ];
             var s: GlowKey = new GlowKey(colorsData);
             (cast e.addShader(s) : GlowKey);
         }

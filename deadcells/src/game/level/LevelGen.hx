@@ -23,6 +23,32 @@ import level.gen.mapgenerator.CliffMapGenerator;
 import level.gen.mapgenerator.DookuCastleMapGenerator;
 import level.gen.mapgenerator.TumulusMapGenerator;
 import libs.Rand;
+import level.LootGen.LootLogLine;
+
+typedef GenerationResult = {
+    var maps: Array<GeneratedMap>;
+    var score: Int;
+    var stack: Array<RoomNode>;
+    var tplRepeat: Int;
+    var valid: Bool;
+}
+
+typedef GeneratedMap = {
+    var lastError: RoomNode;
+    var placed: Array<RoomNode>;
+    var rects: haxe.ds.List<Dynamic>;
+    var root: RoomNode;
+    var score: Int;
+    var tplRepeat: Int;
+    var valid: Bool;
+}
+
+typedef ZDoorLink = {
+    var contentClue: ZDoorContentClue;
+    var doorId: String;
+    var id: Int;
+    var map: LevelMap;
+}
 
 class LevelGen {
     public static var GENMAP_TRY: Int = 5;
@@ -50,7 +76,7 @@ class LevelGen {
             this.countTryWithDifferentSeed = 0;
         }
         var root: RoomNode = this.generateGraph(user, ldat, rnd);
-        var alts: Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }> = ([] : Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }>);
+        var alts: Array<GenerationResult> = ([] : Array<GenerationResult>);
         var roomErrors: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
         for (i in 0...LevelGen.GENMAP_TRY) {
             var m = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
@@ -168,8 +194,8 @@ class LevelGen {
         return root;
     }
 
-    public function generateMaps(ldat: Data.Level, root: RoomNode, rnd: Rand): { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } {
-        var res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = { valid: false, score: 0, stack: [root], maps: ([] : Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>), tplRepeat: 0 };
+    public function generateMaps(ldat: Data.Level, root: RoomNode, rnd: Rand): GenerationResult {
+        var res: GenerationResult = { valid: false, score: 0, stack: [root], maps: ([] : Array<GeneratedMap>), tplRepeat: 0 };
         while (res.stack.length > 0) {
             this.generateMap(ldat, res.stack.shift(), rnd, res);
         }
@@ -185,7 +211,7 @@ class LevelGen {
         return res;
     }
 
-    public function generateMap(ldat: Data.Level, root: RoomNode, rnd: Rand, res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }): Void {
+    public function generateMap(ldat: Data.Level, root: RoomNode, rnd: Rand, res: GenerationResult): Void {
         var ldatId: String = ldat.id.toString();
         var mapGenerator: MapGenerator = switch (ldatId) {
             case "Cliff": new CliffMapGenerator(ldat, root, rnd, res, this.ltick);
@@ -196,7 +222,7 @@ class LevelGen {
         mapGenerator.generate();
     }
 
-    public function buildData(user: User, infos: Data.Level, seed: Int, genDat: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, rnd: Rand): Array<LevelMap> {
+    public function buildData(user: User, infos: Data.Level, seed: Int, genDat: GenerationResult, rnd: Rand): Array<LevelMap> {
         var levelMaps: Array<LevelMap> = ([] : Array<LevelMap>);
         for (m in genDat.maps) {
             levelMaps.push(this.buildLevelMap(user, infos, seed, m, rnd));
@@ -218,7 +244,7 @@ class LevelGen {
                 var mapd: LevelMap = maps[i];
                 for (rn in mapn.placed) {
                     var rd: Room = mapd.rooms[rn.id];
-                    var zLinks: Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }> = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
+                    var zLinks: Array<ZDoorLink> = ([] : Array<ZDoorLink>);
                     for (zl in rn.zLinks) {
                         zLinks.push({ id: zl.id, map: findMap(zl.dest), doorId: zl.doorId, contentClue: zl.contentClue });
                     }
@@ -230,14 +256,14 @@ class LevelGen {
     }
 
     public function genMobs(u: User, maps: Array<LevelMap>, extraMobs: Array<MobGenInfos>, bonusTotalMobCount: Int = 0): Void {
-        level.MobsGen.LAST_LOG = ([] : Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>);
+        level.MobsGen.LAST_LOG = ([] : Array<LootLogLine>);
         (new level.MobsGen(u, new Rand(maps[0].seed), maps, false, this.ltick, bonusTotalMobCount)).generate(extraMobs);
         if (maps[0].hasMobStatue()) {
             (new level.MobsGen(u, new Rand(maps[0].seed + 1), maps, true, this.ltick)).generate(extraMobs);
         }
     }
 
-    public function buildLevelMap(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand): LevelMap {
+    public function buildLevelMap(user: User, infos: Data.Level, seed: Int, genMapData: GeneratedMap, rnd: Rand): LevelMap {
         var infosId: String = infos.id.toString();
         var mapBuilder: MapBuilder = switch (infosId) {
             case "Bank": new BankMapBuilder(user, infos, seed, genMapData, rnd);

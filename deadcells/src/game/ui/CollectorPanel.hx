@@ -30,6 +30,13 @@ import ui.Text;
 import ui.UIBox;
 import ui.hud.Skill;
 
+typedef EntryRect = {
+    var hei: Int;
+    var wid: Int;
+    var x: Float;
+    var y: Float;
+}
+
 class CollectorPanel extends Process {
     public static var ME: CollectorPanel;
 
@@ -119,10 +126,10 @@ class CollectorPanel extends Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
-        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+        var info: ControllerAction = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
         var label: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
         var label2: String = Lang.t.get("Retour", null);
-        super.createControlLabel(cast ([cast info, { acts: [21], label: label, cond: (null : (Void -> Bool)) }, { acts: [16], label: label2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([cast info, { acts: [21], label: label, cond: (null : (Void -> Bool)) }, { acts: [16], label: label2, cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         var mainFlow3: FlowBox = this.mainFlow;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.y -= customStageHeight;
@@ -605,12 +612,12 @@ class CollectorPanel extends Process {
         var p: HParticle;
         for (i in 0...n) {
             var fxTile: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y, (null : AllocPos), null);
             finalizeBorder(p);
             var value: Float = d * i / n;
             p.set_delayS(value);
             var fxTile2: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile2, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile2, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y + r.hei, (null : AllocPos), null);
             finalizeBorder(p);
             var value2: Float = d * i / n;
             p.set_delayS(value2);
@@ -618,7 +625,7 @@ class CollectorPanel extends Process {
         n = 5;
         for (i in 0...n) {
             var fxTile3: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile3, this.metaList.listFlow.x + r.x + r.wid, r.y + pad + (r.hei - pad * 2) * i / (n - 1), (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile3, this.metaList.listFlow.x + r.x + r.wid, r.y + pad + (r.hei - pad * 2) * i / (n - 1), (null : AllocPos), null);
             p.rotation = 1.57;
             finalizeBorder(p);
             p.set_delayS(d);
@@ -669,7 +676,7 @@ class CollectorPanel extends Process {
         this.itemDesc.onResize();
     }
 
-    public function getEntryRect(e: ListEntry): { var hei: Int; var wid: Int; var x: Float; var y: Float; } {
+    public function getEntryRect(e: ListEntry): EntryRect {
         return { x: this.metaList.borderWidth + e.x, y: this.metaList.listFlow.y + this.metaList.borderHeight + e.y, wid: e.get_wid(), hei: e.get_hei() };
     }
 
@@ -745,7 +752,7 @@ class CollectorPanel extends Process {
                 innerHei = sb2.innerHei;
                 var value2: Float = tY + innerHei / 20.0 * i;
                 var value3: Float = Math.random() * 3.0;
-                var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null:{var __alloc:Int;}), null);
+                var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null:AllocPos), null);
                 var color: Int = cast(Text.COLORS.get("CE"), Int);
                 var rtFactor = 1.0;
                 var red: Float;
@@ -819,7 +826,7 @@ class CollectorPanel extends Process {
                 var rY: Float = r.y;
                 var diff: Float = r.hei - pad;
                 var rand: Float = Math.random() * (diff - pad);
-                p = this.fxPool.alloc(this.fxSb, fxTile, x, rY + (pad + rand), (null : { var __alloc: Int; }), null);
+                p = this.fxPool.alloc(this.fxSb, fxTile, x, rY + (pad + rand), (null : AllocPos), null);
                 p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.5);
                 var pixelScale: Float = this.get_pixelScale();
@@ -848,12 +855,12 @@ class CollectorPanel extends Process {
         };
         for (i in 0...n) {
             var fxTile3: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y, (null : AllocPos), null);
             finalizeBorder(p);
             var value7: Float = d * i / n;
             p.set_delayS(value7);
             var fxTile2: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y + r.hei, (null : AllocPos), null);
             finalizeBorder(p);
             var value8: Float = d * i / n;
             p.set_delayS(value8);
@@ -861,7 +868,7 @@ class CollectorPanel extends Process {
         n = 5;
         for (i in 0...n) {
             var fxTile4: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile4, r.x, r.y + pad + (r.hei - pad * 2.0) * i / (n - 1), (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile4, r.x, r.y + pad + (r.hei - pad * 2.0) * i / (n - 1), (null : AllocPos), null);
             p.rotation = 1.57;
             finalizeBorder(p);
             p.set_delayS(d);
@@ -1256,7 +1263,7 @@ class CollectorPanel extends Process {
             if (isPressed3) {
                 this.filterEntries = !this.filterEntries;
                 this.metaList.filterEntries(this.filterEntries, null);
-                var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+                var info: ControllerAction = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
                 var label: String;
                 if (this.filterEntries) {
                     label = Lang.t.get("Afficher objets débloqués", null);
@@ -1264,7 +1271,7 @@ class CollectorPanel extends Process {
                     label = Lang.t.get("Masquer objets débloqués", null);
                 }
                 var label2: String = Lang.t.get("Retour", null);
-                var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                var nativeArray = new hl.NativeArray<FullControllerAction>(3);
                 nativeArray[0] = cast info;
                 nativeArray[1] = cast { acts: [21], label: label, cond: (null : (Void -> Bool)) };
                 nativeArray[2] = cast { acts: [16], label: label2, cond: (null : (Void -> Bool)) };
@@ -1501,7 +1508,7 @@ class MetaList extends h2d.Flow {
                     this.nVisibleEntries++;
                 }
             }
-            var e: { function hasNext(): Bool; function next(): ListHeader; } = headerRefs.keys();
+            var e: Iterator<ListHeader> = headerRefs.keys();
             while (e.hasNext()) {
                 var e2: ListHeader = e.next();
                 e2.set_visible(cast(headerRefs.get(e2), Int) > 0);

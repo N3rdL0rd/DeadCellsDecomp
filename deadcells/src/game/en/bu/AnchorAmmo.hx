@@ -3,6 +3,7 @@ package en.bu;
 
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
+import en.loot.Ammo.SnapOffInfo;
 
 class AnchorAmmo extends Entity {
     @:generated public static var __eclids: Array<Int> = [5181, 38538];
@@ -11,7 +12,7 @@ class AnchorAmmo extends Entity {
     @:s public var ang: Float = 0.0;
     @:s public var shakeRotSpd: Float = 0.07;
     @:s public var baseAng: Float;
-    @:s public var snapOff: { var dir: Int; var ox: Float; var oy: Float; };
+    @:s public var snapOff: SnapOffInfo;
     @:s public var stuckInWall: Bool = false;
     public var fromMob: en.mob.AnchorGuy;
     public var glowInnerColor: Int;

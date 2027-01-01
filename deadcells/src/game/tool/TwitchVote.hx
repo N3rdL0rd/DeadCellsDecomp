@@ -7,6 +7,28 @@ import ui.FlowBox;
 import ui.Text;
 import ui.UIBox;
 
+typedef VoteChoice = {
+    var aliasOf: String;
+    var cmdId: String;
+    var count: Int;
+    var label: String;
+    var value: Dynamic;
+}
+
+typedef TwitchVotePayload = {
+    var destroyed: Bool;
+    var id: Int;
+    var oncePerUser: Bool;
+    var suspended: Bool;
+    var title: String;
+    var votes: Array<DynElem>;
+}
+
+typedef VoteChoicePayload = {
+    var id: String;
+    var label: String;
+}
+
 class TwitchVote implements hxbit.Serializable {
     public static var uniqIDGlobal: Int = 0;
 
@@ -16,7 +38,7 @@ class TwitchVote implements hxbit.Serializable {
     public var tw: Tweenie;
     @:s public var cd: tool.Cooldown;
     @:s public var desc: String;
-    @:s public var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>;
+    @:s public var votes: Array<VoteChoice>;
     @:s public var userVotes: haxe.ds.StringMap<Bool>;
     @:s public var userDisplayNames: haxe.ds.StringMap<String>;
     @:s public var firstVoter: String;
@@ -50,7 +72,7 @@ class TwitchVote implements hxbit.Serializable {
         this.userVotes = new haxe.ds.StringMap<Bool>();
         this.wasSuspended = false;
         this.isClosing = false;
-        this.votes = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
+        this.votes = ([] : Array<VoteChoice>);
         this.setExpireS(99999.0);
         this.setForcedInitS(15.0);
         this.init();
@@ -100,7 +122,7 @@ class TwitchVote implements hxbit.Serializable {
                 }
             }
         } else {
-            var list: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
+            var list: Array<VoteChoice> = ([] : Array<VoteChoice>);
             for (vote in this.votes) {
                 if (vote.aliasOf == null) {
                     list.push(vote);
@@ -117,11 +139,11 @@ class TwitchVote implements hxbit.Serializable {
         }
     }
 
-    public function makeJsonObject(): { var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; } {
+    public function makeJsonObject(): TwitchVotePayload {
         var uniqID2: Int = this.uniqID;
         var str: String = this.desc + "";
-        var list: Array<{ var id: String; var label: String; }> = ([] : Array<{ var id: String; var label: String; }>);
-        var list2: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
+        var list: Array<VoteChoicePayload> = ([] : Array<VoteChoicePayload>);
+        var list2: Array<VoteChoice> = ([] : Array<VoteChoice>);
         for (vote in this.votes) {
             if (vote.aliasOf == null) {
                 list2.push(vote);
@@ -130,7 +152,7 @@ class TwitchVote implements hxbit.Serializable {
         for (v in list2) {
             list.push({ id: v.cmdId, label: v.label + "" });
         }
-        var voteObject: { var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; } = { id: uniqID2, title: str, votes: (cast list), destroyed: this.destroyed, suspended: this.isSuspended(), oncePerUser: this.oneVotePerUser };
+        var voteObject: TwitchVotePayload = { id: uniqID2, title: str, votes: (cast list), destroyed: this.destroyed, suspended: this.isSuspended(), oncePerUser: this.oneVotePerUser };
         return voteObject;
     }
 
@@ -245,7 +267,7 @@ class TwitchVote implements hxbit.Serializable {
         this.voteTexts = ([] : Array<Text>);
         var best: Int = 0;
         var visibleVotes: Int = 0;
-        var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; };
+        var v: VoteChoice;
         for (v in this.votes) {
             if (v.aliasOf == null) {
                 visibleVotes++;
@@ -418,7 +440,7 @@ class TwitchVote implements hxbit.Serializable {
     public function onTwitchMessage(m: tool.TwitchMessage): Void {
         if (this.acceptsVote(m)) {
             var i: Int = 0;
-            var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = cast this.votes;
+            var votes: Array<VoteChoice> = cast this.votes;
             while (i < votes.length) {
                 var v = votes[i];
                 i++;
@@ -447,7 +469,7 @@ class TwitchVote implements hxbit.Serializable {
         }
     }
 
-    public function getVoteObject(id: String): { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } {
+    public function getVoteObject(id: String): VoteChoice {
         for (v in this.votes) {
             if (v.cmdId == id) {
                 return v;
@@ -528,14 +550,14 @@ class TwitchVote implements hxbit.Serializable {
         }
     }
 
-    public function onFirstVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }): Void {
+    public function onFirstVote(m: tool.TwitchMessage, v: VoteChoice): Void {
         this.firstVoter = m.user;
         if (!this.cd.hasSetF("initDone", 99999.0 * this.cd.baseFps, false)) {
             this.onDelayedVoteInit();
         }
     }
 
-    public function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         if (!this.cd.hasSetF("first", 99999.0 * this.cd.baseFps, false)) {
             this.onFirstVote(m, v);
         }
@@ -645,8 +667,8 @@ class TwitchVote implements hxbit.Serializable {
         }
     }
 
-    public function getBests(): Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> {
-        var bests: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
+    public function getBests(): Array<VoteChoice> {
+        var bests: Array<VoteChoice> = ([] : Array<VoteChoice>);
         for (v in this.votes) {
             if (v.aliasOf != null) {
                 continue;
@@ -660,7 +682,7 @@ class TwitchVote implements hxbit.Serializable {
         return bests;
     }
 
-    public function getOneBest(rndFunc: ((Int) -> Int)): { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } {
+    public function getOneBest(rndFunc: ((Int) -> Int)): VoteChoice {
         var bests = this.getBests();
         if (bests.length == 0) {
             return null;

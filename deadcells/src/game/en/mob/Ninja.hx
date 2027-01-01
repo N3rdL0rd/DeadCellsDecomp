@@ -370,7 +370,7 @@ class Ninja extends en.Mob {
             if (inRange && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                 var pfCells: Array<Int> = ([] : Array<Int>);
                 var pf: Platform = this.aTarget.get_pf();
-                var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+                var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
                     var x2: Int = x.next();
                     pfCells.push(x2);

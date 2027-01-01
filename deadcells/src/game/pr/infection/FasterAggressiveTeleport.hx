@@ -1,8 +1,10 @@
 // This file has been completely decompiled.
 package pr.infection;
 
+import pr.Infection.InfectionModifier;
+
 class FasterAggressiveTeleport extends pr.infection.VariableInfectionRule {
-    public function new(infection: pr.Infection, ruleId: String, variable: { var isActive: Bool; var value: Float; }) {
+    public function new(infection: pr.Infection, ruleId: String, variable: InfectionModifier) {
         super(infection, ruleId, variable, "aggroTeleportCharge");
     }
 

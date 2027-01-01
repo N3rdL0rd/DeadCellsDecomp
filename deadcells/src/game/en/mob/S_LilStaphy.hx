@@ -14,6 +14,7 @@ import libs.heaps.slib.SpriteLib;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import tool.GeomTypes.GridPoint;
 
 class S_LilStaphy extends en.pet.PetMob {
     @:generated public static var __eclids: Array<Int> = [8645, 35936, 32068, 38538];
@@ -232,16 +233,16 @@ class S_LilStaphy extends en.pet.PetMob {
         }
     }
 
-    public override function getJumpingSpot(): { var x: Int; var y: Int; } {
+    public override function getJumpingSpot(): GridPoint {
         if (Std.is(this.tJumpTarget, en.Mob)) {
             return { x: this.tJumpTarget.cx, y: this.tJumpTarget.cy };
         }
         if (this.tJumpTarget.get_pf() != null) {
-            var list: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            var list: Array<GridPoint> = ([] : Array<GridPoint>);
             for (point in this.tJumpTarget.get_pf().getPoints()) {
                 list.push({ x: point.cx, y: point.cy });
             }
-            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(list);
+            var dh = new tool.DecisionHelper<GridPoint>(list);
             dh.keepOnly(function(p) return Math.abs(this.tJumpTarget.cx - p.x) <= cast(this.teleJumpInf.props.range, Int));
             dh.score(function(p) {
                 var viewport: Viewport = this._level.viewport;

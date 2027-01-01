@@ -8,6 +8,7 @@ import libs.data.GetText;
 import ui.Position;
 import ui.Text;
 import ui.Tooltip;
+import level.LevelTypes.ShopItem;
 
 class ShopReroll extends en.Interactive {
     public static var __eclids: Array<Int> = [32699, 47977, 38538];
@@ -154,7 +155,7 @@ class ShopReroll extends en.Interactive {
         var n: Int = Std.int(cast Const.value0("MaxShopItems"));
         var i: Int = 0;
         var rerollAffixCount: Int = Std.int(cast Const.value0("MaxShopRerolls")) + 1 - this.remainUses;
-        var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
+        var mi: ShopItem;
         while (n > 0) {
             var roomAt: Room;
             if (this._level == null) {
@@ -232,7 +233,7 @@ class ShopReroll extends en.Interactive {
         }
     }
 
-    public function isValidItem(mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }): Bool {
+    public function isValidItem(mi: ShopItem): Bool {
         if (this.cat == null && this.oldCat == null || this.cat != null && mi.cat == this.cat) {
             return true;
         }

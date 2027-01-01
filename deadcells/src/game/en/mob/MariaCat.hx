@@ -10,6 +10,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class MariaCat extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.MariaCat {
@@ -128,7 +129,7 @@ class MariaCat extends en.Mob {
         this.maxJumpDistance = cast(this.teleJump.infos.props.distance, Float);
     }
 
-    public function getFleePosition(): { var x: Int; var y: Int; } {
+    public function getFleePosition(): GridPoint {
         var self = this;
         var maxJumpDistance: Float = this.maxJumpDistance;
         var fleeCandidatePositions: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);

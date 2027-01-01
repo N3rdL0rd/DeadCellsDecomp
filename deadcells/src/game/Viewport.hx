@@ -12,6 +12,13 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef ViewportRect = {
+    var xMax: Int;
+    var xMin: Int;
+    var yMax: Int;
+    var yMin: Int;
+}
+
 class Viewport extends Process implements hxbit.Serializable {
     public static var NATIVE_WIDTH: Int = 683;
     public static var NATIVE_HEIGHT: Int = 400;
@@ -47,7 +54,7 @@ class Viewport extends Process implements hxbit.Serializable {
     public var customSlowSpeed: Float = -1.0;
     @:s public var minZoom: Float = 1.0;
     public var zoom(default, set): Float = 1.0;
-    public var newVpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
+    public var newVpRect: ViewportRect = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
     public var debugMarks: haxe.ds.StringMap<Dynamic>;
     @:s public var level: pr.Level;
     public var shakeX: Float = 0.0;
@@ -91,7 +98,7 @@ class Viewport extends Process implements hxbit.Serializable {
     public override function onDispose(): Void {
         super.onDispose();
         if (this.debugMarks != null) {
-            var e: { function hasNext(): Bool; function next(): HSprite; } = this.debugMarks.iterator();
+            var e: Iterator<HSprite> = this.debugMarks.iterator();
             while (e.hasNext()) {
                 var e2: HSprite = e.next();
                 if (e2 != null && e2.parent != null) {

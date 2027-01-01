@@ -7,12 +7,20 @@ import level.RoomNode;
 import level.RoomTemplate;
 import level.gen.MapBuilder;
 import libs.Rand;
+import level.LevelGen.GeneratedMap;
+
+typedef ExtensionBounds = {
+    var height: Int;
+    var startX: Int;
+    var startY: Int;
+    var width: Int;
+}
 
 class DookuCastleMapBuilder extends MapBuilder {
     public var extensionPossibleRooms: haxe.ds.IntMap<Array<Dynamic>>;
     public var roomSizes: Array<Int>;
 
-    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: GeneratedMap, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -35,7 +43,7 @@ class DookuCastleMapBuilder extends MapBuilder {
         return dat;
     }
 
-    public function getBigRoomExtensionBounds(): { var height: Int; var startX: Int; var startY: Int; var width: Int; } {
+    public function getBigRoomExtensionBounds(): ExtensionBounds {
         var startRoom: RoomNode = null;
         var endRoom: RoomNode = null;
         for (r in this.roomNodes) {

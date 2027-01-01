@@ -9,6 +9,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 
+typedef Revivable = {
+    function activateByNecromant(necromant: en.mob.Necromant): Entity;
+}
+
 class Necromant extends en.Mob {
     public static var __eclids: Array<Int> = [47958, 32068, 38538];
 
@@ -182,7 +186,7 @@ class Necromant extends en.Mob {
         this.reviveSkill.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
         var reviveTarget3: Entity = reviveTarget;
-        var reviveTarget4: { function activateByNecromant(a0: en.mob.Necromant): Entity; } = cast(reviveTarget3, en.interfaces.INecromancable);
+        var reviveTarget4: Revivable = cast(reviveTarget3, en.interfaces.INecromancable);
         var revivedEntity: Entity = reviveTarget4.activateByNecromant(this);
         this._level.lAudio.playEventAt(this.reviveSkill.sfxRelease, reviveTarget.getFootX(), reviveTarget.getCenterY(), null, null, null);
         if (revivedEntity != null) {

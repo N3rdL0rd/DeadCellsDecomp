@@ -732,7 +732,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.eye.visible && !this.cd.hasSetF("eyeFx", 0.02*this.cd.baseFps, false)) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : AllocPos), null);
             var body2: en.mob.BootlegHomunculus = this.body;
             var propsColor: Int = cast(body2.infos.props.color, Int);
             p.colorize(propsColor);
@@ -745,7 +745,7 @@ class WeakHomunculusHead extends Entity {
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            p = this.pool.alloc(this.fxSb, assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            p = this.pool.alloc(this.fxSb, assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : AllocPos), null);
             var body4: en.mob.BootlegHomunculus = this.body;
             var propsColor2: Int = cast(body4.infos.props.color, Int);
             p.colorize(propsColor2);

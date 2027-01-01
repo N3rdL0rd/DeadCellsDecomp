@@ -13,6 +13,15 @@ import level.RoomLinkType;
 import level.RoomLoot;
 import level.ZDoorContentClue;
 import level.ZDoorType;
+import level.LevelGen.ZDoorLink;
+import level.RoomNode.RoomGenData;
+
+typedef RoomZDoorLink = {
+    @:optional var contentClue: level.ZDoorContentClue;
+    var doorId: String;
+    var id: Int;
+    var map: level.LevelMap;
+}
 
 class Room implements hxbit.Serializable {
     public static var sanctuaryTypes: Array<String> = ["Shop", "TubeEntrance", "SpecialPauseGameTime"];
@@ -40,13 +49,13 @@ class Room implements hxbit.Serializable {
     @:s public var exitName: String;
     @:s public var exitColor: Null<Int>;
     @:s public var isZChild: Bool;
-    @:s public var zLinks: Array<{ @:optional var contentClue: level.ZDoorContentClue; var doorId: String; var id: Int; var map: level.LevelMap; }>;
+    @:s public var zLinks: Array<RoomZDoorLink>;
     @:s public var npcs: Array<NpcId>;
     @:s public var mobs: Array<Mob>;
     @:s public var loots: Array<RoomLoot>;
     @:s public var secretLevels: Array<tool.InventItem>;
     @:s public var merchant: MerchantData;
-    @:s public var genData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
+    @:s public var genData: RoomGenData;
     public var platforms: Array<Platform> = ([] : Array<Platform>);
 
     public function new(map: LevelMap, id: Int, templateId: String, type: String, group: Int) {
@@ -246,7 +255,7 @@ class Room implements hxbit.Serializable {
         var link = this.zLinks[0];
         var target: Room = null;
         for (r in link.map.rooms) {
-            for (l in (cast r.zLinks : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>)) {
+            for (l in (cast r.zLinks : Array<ZDoorLink>)) {
                 if (l.id == link.id) {
                     target = r;
                     break;

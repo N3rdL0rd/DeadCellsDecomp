@@ -1,13 +1,23 @@
 // This file has been completely decompiled.
 package tool;
 
+typedef TimedId = {
+    var id: String;
+    var t: Float;
+}
+
+typedef BestRunTime = {
+    var bc: Int;
+    var t: Float;
+}
+
 class SpeedrunData implements hxbit.Serializable {
-    @:s public var bestAnchoredTimePerLevel: Array<{ var id: String; var t: Float; }>;
-    @:s public var bestTimePerLevel: Array<{ var id: String; var t: Float; }>;
-    @:s public var runTimePerLevel: Array<{ var id: String; var t: Float; }>;
-    @:s public var anchoredRunLevelDelta: Array<{ var id: String; var t: Float; }>;
-    @:s public var runLevelDelta: Array<{ var id: String; var t: Float; }>;
-    @:s public var bestRunTime: Array<{ var bc: Int; var t: Float; }>;
+    @:s public var bestAnchoredTimePerLevel: Array<TimedId>;
+    @:s public var bestTimePerLevel: Array<TimedId>;
+    @:s public var runTimePerLevel: Array<TimedId>;
+    @:s public var anchoredRunLevelDelta: Array<TimedId>;
+    @:s public var runLevelDelta: Array<TimedId>;
+    @:s public var bestRunTime: Array<BestRunTime>;
     @:s public var previousLevelTime: Float;
 
     public function new() {
@@ -19,21 +29,21 @@ class SpeedrunData implements hxbit.Serializable {
             this.saveBestRunTime();
         }
         this.anchoredRunLevelDelta = null;
-        this.anchoredRunLevelDelta = ([] : Array<{ var id: String; var t: Float; }>);
+        this.anchoredRunLevelDelta = ([] : Array<TimedId>);
         this.runLevelDelta = null;
-        this.runLevelDelta = ([] : Array<{ var id: String; var t: Float; }>);
+        this.runLevelDelta = ([] : Array<TimedId>);
         this.runTimePerLevel = null;
-        this.runTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
+        this.runTimePerLevel = ([] : Array<TimedId>);
         this.previousLevelTime = 0.0;
     }
 
     public function reset(): Void {
-        this.bestAnchoredTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
-        this.bestTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
-        this.anchoredRunLevelDelta = ([] : Array<{ var id: String; var t: Float; }>);
-        this.runLevelDelta = ([] : Array<{ var id: String; var t: Float; }>);
-        this.bestRunTime = ([] : Array<{ var bc: Int; var t: Float; }>);
-        this.runTimePerLevel = ([] : Array<{ var id: String; var t: Float; }>);
+        this.bestAnchoredTimePerLevel = ([] : Array<TimedId>);
+        this.bestTimePerLevel = ([] : Array<TimedId>);
+        this.anchoredRunLevelDelta = ([] : Array<TimedId>);
+        this.runLevelDelta = ([] : Array<TimedId>);
+        this.bestRunTime = ([] : Array<BestRunTime>);
+        this.runTimePerLevel = ([] : Array<TimedId>);
         this.previousLevelTime = 0.0;
     }
 
@@ -176,7 +186,7 @@ class SpeedrunData implements hxbit.Serializable {
     public function getRunSumOfBest(): Float {
         var sum: Float = 0.0;
         if (pr.Game.ME != null && pr.Game.ME.data != null) {
-            var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+            var list: Array<TimedId> = ([] : Array<TimedId>);
             for (item in pr.Game.ME.data.gameTimePerLevel) {
                 var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
                 var byId: haxe.ds.StringMap<Dynamic>;

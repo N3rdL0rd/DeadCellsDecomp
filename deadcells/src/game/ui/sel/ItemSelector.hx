@@ -108,7 +108,7 @@ class ItemSelector extends GridSelector {
         return Lang.getGroupName(this.groups[0], true);
     }
 
-    public function itemFromEntry(entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }): String {
+    public function itemFromEntry(entry: GridEntry): String {
         return this.items[entry.i];
     }
 

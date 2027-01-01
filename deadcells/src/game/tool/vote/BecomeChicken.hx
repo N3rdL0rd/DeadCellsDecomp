@@ -2,6 +2,7 @@
 package tool.vote;
 
 import libs.data.GetText;
+import tool.TwitchVote.VoteChoice;
 
 class BecomeChicken extends tool.TwitchVote {
     public var prevNumVoter: Int = 0;
@@ -35,7 +36,7 @@ class BecomeChicken extends tool.TwitchVote {
         return false;
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         var numVoter: Int = 0;
         var k = this.userVotes.keys();

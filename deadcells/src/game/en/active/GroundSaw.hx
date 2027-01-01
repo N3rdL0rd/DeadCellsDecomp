@@ -6,6 +6,12 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 
+typedef GroundSawPiece = {
+    var dr: Float;
+    var s: Float;
+    var x: Float;
+}
+
 class GroundSaw extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.GroundSaw {
         var e: en.active.GroundSaw = new en.active.GroundSaw(h, cx, cy, i);
@@ -14,7 +20,7 @@ class GroundSaw extends en.Active {
 
     public static var __eclids: Array<Int> = [44837, 30318, 38538];
 
-    @:s public var saws: Array<{ var dr: Float; var s: Float; var x: Float; }> = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
+    @:s public var saws: Array<GroundSawPiece> = ([] : Array<GroundSawPiece>);
     public var sawSprites: Array<HSprite> = ([] : Array<HSprite>);
     @:s public var hasSound: Bool;
     @:s public var left: Int;
@@ -146,7 +152,7 @@ class GroundSaw extends en.Active {
         for (x in this.left...nextRight3) {
             super.addActiveCell(x - this.cx, 1);
         }
-        this.saws = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
+        this.saws = ([] : Array<GroundSawPiece>);
         var nextRight4: Int = this.right + 1;
         for (x in this.left...nextRight4) {
             this.saws.push({ x: (x + (0.1 + Math.random() * 0.15)) * 24.0, dr: 0.15 + Math.random() * 0.1, s: 0.7 + Math.random() * 0.30000000000000004 });

@@ -8,15 +8,35 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import Main.LoadingDisplayData;
+
+typedef ExitWalkData = {
+    var exit: en.inter.Exit;
+    var from: Int;
+    var to: Int;
+}
+
+typedef ExitClimbData = {
+    var cx: Int;
+    var cy: Int;
+    var exit: en.inter.Exit;
+}
+
+typedef ExitJumpData = {
+    @:optional var delay: Null<Int>;
+    @:optional var exit: en.inter.Exit;
+    var startCx: Int;
+    var startCy: Int;
+}
 
 class LevelTransition extends GameCinematic {
     public var mainId: String;
     public var map: LevelMap;
     public var linkId: Null<Int>;
     public var multFade: Float;
-    public var walk: { var exit: en.inter.Exit; var from: Int; var to: Int; };
-    public var climb: { var cx: Int; var cy: Int; var exit: en.inter.Exit; };
-    public var jump: { @:optional var delay: Null<Int>; @:optional var exit: en.inter.Exit; var startCx: Int; var startCy: Int; };
+    public var walk: ExitWalkData;
+    public var climb: ExitClimbData;
+    public var jump: ExitJumpData;
     public var heroPosAfterBossRuneReload: tool.CPoint;
     public var giveGentlemanAchievement: Bool;
     public var onLoad: (Void -> Void);
@@ -41,7 +61,7 @@ class LevelTransition extends GameCinematic {
         pr.Game.ME.controller.manualLock = true;
         if (pr.Game.ME.curLevel != null) {
             pr.Game.ME.curLevel.pause();
-            var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (noLoadingData ? null : { level: mainId, gameTimeS: pr.Game.ME.data.gameTimeS, bossRuneActivated: pr.Game.ME.user.br_numActivated() });
+            var dispData: LoadingDisplayData = (noLoadingData ? null : { level: mainId, gameTimeS: pr.Game.ME.data.gameTimeS, bossRuneActivated: pr.Game.ME.user.br_numActivated() });
             if (mainId != null && mainId != "PrisonStart" && pr.Game.ME.curLevel.map.id == "PrisonStart") {
                 this.giveGentlemanAchievement = true;
                 for (door in pr.Game.ME.curLevel.getEntities(en.inter.Door)) {

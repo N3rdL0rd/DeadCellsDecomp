@@ -4,6 +4,7 @@ package ui.sel;
 import libs.data.GetText;
 import ui.Text;
 import ui.sel.BiomeSelector;
+import en.inter.TrainingDifficultyChooser.BiomePreset;
 
 class BiomeDifficultySelector extends BiomeSelector {
     public var depthText: Text;
@@ -11,7 +12,7 @@ class BiomeDifficultySelector extends BiomeSelector {
     public var recommendedScrollsText: Text;
     public var gearLevelText: Text;
 
-    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
+    public function new(groups: Array<Int>, validateCb: ((BiomePreset) -> Void), preSelectedBiome: String) {
         super(groups, validateCb, preSelectedBiome);
     }
 

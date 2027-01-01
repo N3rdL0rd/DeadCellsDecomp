@@ -20,18 +20,24 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
+import level.disp.BeholderPit.SpacedTile;
+
+typedef DelayedGear = {
+    var delay: Float;
+    var hbe: HSpriteBE;
+}
 
 class BossRushZone extends BiomeDisp {
-    public var gears: Array<{ var delay: Float; var hbe: HSpriteBE; }>;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var gears: Array<DelayedGear>;
+    public var smallDoorTiles: Array<SpacedTile>;
 
     public function new(p: pr.Level, m: LevelMap) {
         super(p, m, null);
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var c: Int = 16777215;
-        this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);
-        var nativeArray = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        this.gears = ([] : Array<DelayedGear>);
+        var nativeArray = new hl.NativeArray<SpacedTile>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };
         this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
         this.fxTorch = "fxTorchTurquoise";

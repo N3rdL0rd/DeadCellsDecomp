@@ -1,12 +1,33 @@
 // This file has been completely decompiled.
 package tool.log;
 
+typedef LogConfig = {
+    var minSeverity: String;
+    var outputsData: Array<LogOutputConfig>;
+}
+
+typedef LogOutputConfig = {
+    var configData: Dynamic;
+    var kind: String;
+}
+
+typedef LogOutput = {
+    function receiveLog(logEntry: LogEntry): Void;
+}
+
+typedef LogEntry = {
+    var date: Date;
+    var pos: haxe.PosInfos;
+    var severity: tool.log.Severity;
+    var text: String;
+}
+
 class LogUtils {
     public static var registeredOutputs: haxe.ds.StringMap<Class<Dynamic>> = new haxe.ds.StringMap();
     public static var outputs: haxe.ds.StringMap<Dynamic>;
     public static var minSeverity: tool.log.Severity;
 
-    public static function init(outputData: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; }): Void {
+    public static function init(outputData: LogConfig): Void {
         if (outputData == null) {
             outputData = tool.log.LogUtils.getDefaultConfigData();
         }
@@ -20,18 +41,18 @@ class LogUtils {
         tool.log.LogUtils.initOutputs(outputData);
     }
 
-    public static function initOutputs(data: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; }): Void {
+    public static function initOutputs(data: LogConfig): Void {
         tool.log.LogUtils.outputs = new haxe.ds.StringMap<Dynamic>();
         if (data == null || data.outputsData == null) {
             return;
         }
-        var dataOutputsData: Array<{ var configData: Dynamic; var kind: String; }> = cast data.outputsData;
+        var dataOutputsData: Array<LogOutputConfig> = cast data.outputsData;
         for (outputData in dataOutputsData) {
             if (outputData == null || !tool.log.LogUtils.registeredOutputs.exists(outputData.kind)) {
                 continue;
             }
             var type: Class<Dynamic> = tool.log.LogUtils.registeredOutputs.get(outputData.kind);
-            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; } = Type.createInstance(type, [outputData.configData]);
+            var output: LogOutput = Type.createInstance(type, [outputData.configData]);
             tool.log.LogUtils.outputs.set(tool.log.LogUtils.getShortClassName(Type.getClassName(type)), output);
         }
     }
@@ -64,15 +85,15 @@ class LogUtils {
         if (text == null || tool.log.LogUtils.minSeverity == null || Type.enumIndex(severity) < Type.enumIndex(tool.log.LogUtils.minSeverity)) {
             return;
         }
-        var logEntry: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = { text: text, severity: severity, date: Date.now(), pos: pos };
-        var output: { function hasNext(): Bool; function next(): { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; }; } = tool.log.LogUtils.outputs.iterator();
+        var logEntry: LogEntry = { text: text, severity: severity, date: Date.now(), pos: pos };
+        var output: Iterator<LogOutput> = tool.log.LogUtils.outputs.iterator();
         while (output.hasNext()) {
-            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; } = output.next();
+            var output: LogOutput = output.next();
             output.receiveLog(logEntry);
         }
     }
 
-    public static function formatOutput(logEntry: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): String {
+    public static function formatOutput(logEntry: LogEntry): String {
         var buff: StringBuf = new StringBuf();
         buff.add('[${DateTools.format(logEntry.date, "%H:%M:%S")} ${Std.string(logEntry.severity)}] ');
         if (logEntry.pos != null) {
@@ -97,7 +118,7 @@ class LogUtils {
         return fullClassName.substring(fullClassName.lastIndexOf(".", null) + 1, fullClassName.length);
     }
 
-    public static function getDefaultConfigData(): { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; } {
+    public static function getDefaultConfigData(): LogConfig {
         return {
             minSeverity: "WARNING",
             outputsData: [

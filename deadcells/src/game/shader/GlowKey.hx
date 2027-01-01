@@ -1,6 +1,17 @@
 // This file has been completely decompiled.
 package shader;
 
+typedef GlowKeyParams = {
+    @:optional var animationIntensity: Null<Float>;
+    @:optional var animationScale: h3d.Vector;
+    @:optional var animationSpeed: Null<Float>;
+    @:optional var animationTextureMask: h3d.mat.Texture;
+    var inner: Int;
+    @:optional var key: Null<Int>;
+    @:optional var outer: Null<Int>;
+    @:optional var power: Null<Float>;
+}
+
 class GlowKey extends hxsl.Shader {
     public static var DEFAULT_KEY: Int = -65281;
     public static var MAX_COUNT: Int = 4;
@@ -41,14 +52,14 @@ class GlowKey extends hxsl.Shader {
         }
     };
 
-    public function new(glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>) {
+    public function new(glowDatas: Array<GlowKeyParams>) {
         super();
         this.glowColorFactor = 1.0;
         this.setGlowDatas(glowDatas);
         this.priority = 29;
     }
 
-    public function getGlowData(index: Int): { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } {
+    public function getGlowData(index: Int): GlowKeyParams {
         if (index >= this.colorsCount) {
             tool.log.LogUtils.logError('Out of bounds index $index for glow shader with colors count ${this.colorsCount}', cast { fileName: "src/shader/GlowKey.hx", lineNumber: 73, className: "shader.GlowKey", methodName: "getGlowData" });
             return cast { inner: 0 };
@@ -199,7 +210,7 @@ class GlowKey extends hxsl.Shader {
                 z4_2 = z4;
             }
         }
-        var result: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { key: n4, inner: n8, outer: -16777216 ^ (n11 | Std.int(z4_2 * 255.0 + 0.499)), power: this.power[index].x };
+        var result: GlowKeyParams = { key: n4, inner: n8, outer: -16777216 ^ (n11 | Std.int(z4_2 * 255.0 + 0.499)), power: this.power[index].x };
         if (this.animationParams[index].w > 0.0) {
             result.animationTextureMask = this.animationMap;
             result.animationSpeed = this.animationParams[index].z;
@@ -209,8 +220,8 @@ class GlowKey extends hxsl.Shader {
         return result;
     }
 
-    public function getGlowDatas(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
-        var glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+    public function getGlowDatas(): Array<GlowKeyParams> {
+        var glowDatas: Array<GlowKeyParams> = ([] : Array<GlowKeyParams>);
         for (i in 0...this.colorsCount) {
             var kv: h3d.Vector = this.colorKeys[i];
             var kw: Float = kv.w;
@@ -266,7 +277,7 @@ class GlowKey extends hxsl.Shader {
             var ozMax: Float = 1.0;
             var od: Float = (oz < ozMin ? ozMin : (oz > ozMax ? ozMax : oz)) * 255.0 + 0.499;
             var data = { key: key, inner: inner, outer: ((-16777216 ^ (oc | Std.int(od))) : Null<Int>), power: (this.power[i].x : Null<Float>) };
-            var data2: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = data;
+            var data2: GlowKeyParams = data;
             if (this.animationParams[i].w > 0.0) {
                 data2.animationTextureMask = this.animationMap;
                 data2.animationSpeed = this.animationParams[i].z;
@@ -278,29 +289,29 @@ class GlowKey extends hxsl.Shader {
         return glowDatas;
     }
 
-    public function setGlowData(index: Int, glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Void {
+    public function setGlowData(index: Int, glowData: GlowKeyParams): Void {
         this.applyGlowData(index, glowData);
     }
 
-    public function setGlowDatas(glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>): Void {
+    public function setGlowDatas(glowDatas: Array<GlowKeyParams>): Void {
         if (glowDatas == null) {
             this.colorsCount = 0;
             return;
         }
         if (glowDatas.length > GlowKey.MAX_COUNT) {
             tool.log.LogUtils.logError("Trying to set too many colors data. Keeping only the " + GlowKey.MAX_COUNT + " first.", cast { fileName: "src/shader/GlowKey.hx", lineNumber: 101, className: "shader.GlowKey", methodName: "setGlowDatas" });
-            var slice: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = glowDatas.slice(0, GlowKey.MAX_COUNT);
+            var slice: Array<GlowKeyParams> = glowDatas.slice(0, GlowKey.MAX_COUNT);
             glowDatas = slice;
         }
         this.colorsCount = glowDatas.length;
         this.animated = false;
         for (i in 0...this.colorsCount) {
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = glowDatas[i];
+            var glowData: GlowKeyParams = glowDatas[i];
             this.applyGlowData(i, glowData);
         }
     }
 
-    public function applyGlowData(i: Int, glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Void {
+    public function applyGlowData(i: Int, glowData: GlowKeyParams): Void {
         if (glowData.key == null) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }
@@ -349,7 +360,7 @@ class GlowKey extends hxsl.Shader {
         }
     }
 
-    public function hasColorData(glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Bool {
+    public function hasColorData(glowData: GlowKeyParams): Bool {
         if (glowData.key == null) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }

@@ -30,6 +30,7 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.hud.LifeBar;
+import tool.InventItem.CountdownDisplay;
 
 class HUD extends Process {
     public static var ME: HUD;
@@ -534,7 +535,7 @@ class HUD extends Process {
     }
 
     public function createPart(t: h2d.Tile, x: Null<Float>, y: Null<Float>, back: Null<Bool> = false): HParticle {
-        return this.ppool.alloc(cast(back, Bool) ? this.pbatchBack : this.pbatchFront, new tool.FxTileCache.FxTile(null, t), cast(x, Float), cast(y, Float), (null : { var __alloc: Int; }), null);
+        return this.ppool.alloc(cast(back, Bool) ? this.pbatchBack : this.pbatchFront, new tool.FxTileCache.FxTile(null, t), cast(x, Float), cast(y, Float), (null : AllocPos), null);
     }
 
     public function hide(instant: Null<Bool> = false): Void {
@@ -2018,7 +2019,7 @@ class HUD extends Process {
     }
 
     public override function update(): Void {
-        var count: { var i: Int; @:optional var max: Null<Int>; };
+        var count: CountdownDisplay;
         super.update();
         this.ppool.update(this.tmod, null);
         for (skill in this.skills) {

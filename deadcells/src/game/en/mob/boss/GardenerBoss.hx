@@ -19,6 +19,14 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef GardenerBossRushModifiers = {
+    var enabled: Bool;
+    var moreSeeds: Int;
+    var sicklesOnEveryAttack: Bool;
+    var spawnPitcher: Bool;
+    var spawnSpiker: Bool;
+}
+
 class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var actionDeck1: RandDeck<en.mob.boss.ActionDeck>;
     public static var actionDeck2: RandDeck<en.mob.boss.ActionDeck>;
@@ -59,7 +67,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var roomFloorY: Int;
     @:s public var phaseTimer: Float;
     @:s public var initialTimer: Float;
-    @:s public var bossRushModifiers: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; };
+    @:s public var bossRushModifiers: GardenerBossRushModifiers;
     public var isBeaten: Bool = false;
     public var isBuried: Bool = false;
     public var plantAMush: Bool = true;

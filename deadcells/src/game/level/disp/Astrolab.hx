@@ -28,6 +28,12 @@ import libs.tilemap.SplitMode;
 import light.Scatterer;
 import shader.GlowKey;
 import shader.NormalMap;
+import tool.GeomTypes.RgbColor;
+
+typedef CornerTile = {
+    var angleSize: Int;
+    var tileName: String;
+}
 
 class Astrolab extends BiomeDisp {
     public var torchPoints: Array<h2d.col.Point>;
@@ -51,10 +57,10 @@ class Astrolab extends BiomeDisp {
         this.groupBackStructures.setBlendMode(h2d.BlendMode.None);
         super.applyGroupLayerConf(this.groupBackStructures, "MainBackWalls");
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
+        var colorsData2: Array<GlowKeyParams> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         var backWallsGlowShader: GlowKey = new GlowKey(colorsData2);
         this.groupBackWalls.addShader(backWallsGlowShader);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 65412, outer: (1816985 : Null<Int>) }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 65412, outer: (1816985 : Null<Int>) }];
         var backStructuresGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupBackStructures.addShader(backStructuresGlowShader);
         super.addGroupToScroller(this.groupBackStructures, Const.DP_ROOM_WALLS_BG);
@@ -264,7 +270,7 @@ class Astrolab extends BiomeDisp {
             var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
             for (c in corners) {
                 var flip: Bool = false;
-                var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; } = null;
+                var t: SizedTile = null;
                 var enumIndex: Int;
                 enumIndex = Type.enumIndex(c.type);
                 switch (enumIndex) {
@@ -337,8 +343,8 @@ class Astrolab extends BiomeDisp {
     public override function renderStructures(): Void {
         super.renderStructures();
         if (this.lmap.id == "Astrolab" || this.lmap.id == "Observatory") {
-            var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
-            var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
+            var topCornerTiles: Array<CornerTile> = ([{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }] : Array<CornerTile>);
+            var botCornerTiles: Array<CornerTile> = ([{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }] : Array<CornerTile>);
             var innerSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay), Compare.Equal, 0, null);
             var outerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, 0, null);
             var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
@@ -361,7 +367,7 @@ class Astrolab extends BiomeDisp {
                         hdir = -1;
                         vdir = -1;
                 }
-                var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
+                var cornerTiles: Array<CornerTile> = (vdir > 0 ? topCornerTiles : botCornerTiles);
                 for (ct in cornerTiles) {
                     var levelSlib: SpriteLib = this.level.slib;
                     var tileName: String = ct.tileName;
@@ -604,8 +610,8 @@ class Astrolab extends BiomeDisp {
                             var n6: Int = n4 | n5;
                             n6 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
                         case 4:
-                            var info: { var b: Int; var g: Int; var r: Int; } = cast 6405550;
-                            var info2: { var b: Int; var g: Int; var r: Int; } = cast 14155417;
+                            var info: RgbColor = cast 6405550;
+                            var info2: RgbColor = cast 14155417;
                             var value8: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                             var value9: Float = value8;
                             var n7: Int = Std.int(info.r + (info2.r - info.r) * value8);
@@ -737,8 +743,8 @@ class Astrolab extends BiomeDisp {
                     var value6: Float = value5 + ((16774656 & 255) - value5) * random;
                     c = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
                 case 4:
-                    var info: { var b: Int; var g: Int; var r: Int; } = cast 64767;
-                    var info2: { var b: Int; var g: Int; var r: Int; } = cast 16774656;
+                    var info: RgbColor = cast 64767;
+                    var info2: RgbColor = cast 16774656;
                     var random3: Float = (random < 0.0 ? 0.0 : (random > 1.0 ? 1.0 : random));
                     var random4: Float = random3;
                     var n: Int = Std.int(info.r + (info2.r - info.r) * random3);

@@ -9,12 +9,38 @@ import steam.ugc.Item;
 import steam.ugc.Query;
 import steam.ugc.Query.Result;
 
+typedef CompatibleFonts = {
+    var chars: String;
+    var fonts: Array<String>;
+}
+
+typedef LangInfo = {
+    var chars: String;
+    var codes: Array<String>;
+    var id: String;
+    var isMod: Bool;
+    var mo: String;
+    var name: String;
+    var src: String;
+}
+
+typedef ModLangSettings = {
+    var lang: ModLangFile;
+    var name: Dynamic;
+}
+
+typedef ModLangFile = {
+    var chars: String;
+    var code: String;
+    var src: String;
+}
+
 class Lang {
     public static var LANG: String = "??";
     public static var FONT_USED: String = "classic";
-    public static var FONTS_COMPATIBILITY: Array<{ var chars: String; var fonts: Array<String>; }> = [{chars: "latin", fonts: ["classic", "legacy", "arial", "adys", "avril", "monoUbuntu"]}, {chars: "cyrillic", fonts: ["classic", "arial", "adys"]}, {chars: "schinese", fonts: ["classic"]}, {chars: "korean", fonts: ["classic"]}, {chars: "tchinese", fonts: ["classic"]}, {chars: "japanese", fonts: ["classic"]}, {chars: "langs", fonts: ["classic"]}, {chars: "numbers", fonts: ["hotline", "sts"]}];
+    public static var FONTS_COMPATIBILITY: Array<CompatibleFonts> = [{chars: "latin", fonts: ["classic", "legacy", "arial", "adys", "avril", "monoUbuntu"]}, {chars: "cyrillic", fonts: ["classic", "arial", "adys"]}, {chars: "schinese", fonts: ["classic"]}, {chars: "korean", fonts: ["classic"]}, {chars: "tchinese", fonts: ["classic"]}, {chars: "japanese", fonts: ["classic"]}, {chars: "langs", fonts: ["classic"]}, {chars: "numbers", fonts: ["hotline", "sts"]}];
     public static var CUSTOM_FONTS: Array<String> = ["avril", "hotline", "sts", "monoUbuntu"];
-    public static var LANGS: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = [{id: "en", name: "English", src: null, codes: ["en-us", "en-gb", "en"], chars: "latin", mo: null, isMod: false}, {id: "fr", name: "Français", src: null, codes: ["fr-fr", "fr-ca", "fr"], chars: "latin", mo: null, isMod: false}, {id: "de", name: "Deutsch", src: null, codes: ["de-de", "de"], chars: "latin", mo: null, isMod: false}, {id: "es-es", name: "Español", src: null, codes: ["es-es"], chars: "latin", mo: null, isMod: false}, {id: "es", name: "Español (América Latina)", src: null, codes: ["es-la", "es-419", "es"], chars: "latin", mo: null, isMod: false}, {id: "pl", name: "Polski", src: null, codes: ["pl-pl", "pl"], chars: "latin", mo: null, isMod: false}, {id: "it", name: "Italiano", src: null, codes: ["it-it", "it"], chars: "latin", mo: null, isMod: false}, {id: "ru", name: "Русский", src: null, codes: ["ru-ru", "ru"], chars: "cyrillic", mo: null, isMod: false}, {id: "pt", name: "Português", src: null, codes: ["pt-br", "pt-pt", "pt"], chars: "latin", mo: null, isMod: false}, {id: "tr", name: "Türkçe", src: null, codes: ["tr-tr", "tr"], chars: "latin", mo: null, isMod: false}, {id: "zh", name: "简体中文", src: null, codes: ["zh-cn", "zh-hans"], chars: "schinese", mo: null, isMod: false}, {id: "ko", name: "한국어", src: null, codes: ["ko-kr", "ko"], chars: "korean", mo: null, isMod: false}, {id: "zh-tw", name: "繁體中文", src: null, codes: ["zh-tw", "zh-hant", "zh"], chars: "tchinese", mo: null, isMod: false}, {id: "ja", name: "日本語", src: null, codes: ["ja", "jp"], chars: "japanese", mo: null, isMod: false}];
+    public static var LANGS: Array<LangInfo> = [{id: "en", name: "English", src: null, codes: ["en-us", "en-gb", "en"], chars: "latin", mo: null, isMod: false}, {id: "fr", name: "Français", src: null, codes: ["fr-fr", "fr-ca", "fr"], chars: "latin", mo: null, isMod: false}, {id: "de", name: "Deutsch", src: null, codes: ["de-de", "de"], chars: "latin", mo: null, isMod: false}, {id: "es-es", name: "Español", src: null, codes: ["es-es"], chars: "latin", mo: null, isMod: false}, {id: "es", name: "Español (América Latina)", src: null, codes: ["es-la", "es-419", "es"], chars: "latin", mo: null, isMod: false}, {id: "pl", name: "Polski", src: null, codes: ["pl-pl", "pl"], chars: "latin", mo: null, isMod: false}, {id: "it", name: "Italiano", src: null, codes: ["it-it", "it"], chars: "latin", mo: null, isMod: false}, {id: "ru", name: "Русский", src: null, codes: ["ru-ru", "ru"], chars: "cyrillic", mo: null, isMod: false}, {id: "pt", name: "Português", src: null, codes: ["pt-br", "pt-pt", "pt"], chars: "latin", mo: null, isMod: false}, {id: "tr", name: "Türkçe", src: null, codes: ["tr-tr", "tr"], chars: "latin", mo: null, isMod: false}, {id: "zh", name: "简体中文", src: null, codes: ["zh-cn", "zh-hans"], chars: "schinese", mo: null, isMod: false}, {id: "ko", name: "한국어", src: null, codes: ["ko-kr", "ko"], chars: "korean", mo: null, isMod: false}, {id: "zh-tw", name: "繁體中文", src: null, codes: ["zh-tw", "zh-hant", "zh"], chars: "tchinese", mo: null, isMod: false}, {id: "ja", name: "日本語", src: null, codes: ["ja", "jp"], chars: "japanese", mo: null, isMod: false}];
     public static var CHARS: Array<String> = ["latin", "cyrillic", "schinese", "korean", "tchinese", "japanese"];
     public static var t: GetText;
     public static var checkDone: Bool = false;
@@ -1213,11 +1239,11 @@ class Lang {
         return Lang.t.get(Data.difficulty.all[diff].name, null);
     }
 
-    public static function getCurrent(): { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } {
+    public static function getCurrent(): LangInfo {
         return Lang.get(Lang.LANG);
     }
 
-    public static function get(id: String): { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } {
+    public static function get(id: String): LangInfo {
         for (lg in Lang.LANGS) {
             if (lg.id == id) {
                 return lg;
@@ -1416,7 +1442,7 @@ class Lang {
             if (b.length > 3 && b.get(0) == 239 && b.get(1) == 187 && b.get(2) == 191) {
                 b = b.sub(3, (b.length - 3));
             }
-            var settings: { var lang: { var chars: String; var code: String; var src: String; }; var name: Dynamic; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
+            var settings: ModLangSettings = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
             var langId: String;
             if (id == "_debug") {
                 langId = id;
@@ -1626,8 +1652,8 @@ class Lang {
     }
 
     public static function sanitize(): Void {
-        var langs: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = cast Lang.LANGS;
-        var fn: ((Dynamic, Dynamic) -> Int) = function(a: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }, b: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }): Int {
+        var langs: Array<LangInfo> = cast Lang.LANGS;
+        var fn: ((Dynamic, Dynamic) -> Int) = function(a: LangInfo, b: LangInfo): Int {
             var toLowerCase: String = a.id.toLowerCase();
             if (b.id.toLowerCase() < toLowerCase) {
                 return 1;

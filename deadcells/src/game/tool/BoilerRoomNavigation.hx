@@ -4,6 +4,11 @@ package tool;
 import level.LevelMap;
 import libs.Process;
 
+typedef PathRequest = {
+    var requester: en.mob.BoilerRoom;
+    var target: tool.CPoint;
+}
+
 typedef PathNode = { var closed: Bool; var fCost: Int; var gCost: Int; var hCost: Int; var open: Bool; var parent: PathNode; var x: Int; var y: Int; };
 
 class BoilerRoomNavigation extends Process {
@@ -12,7 +17,7 @@ class BoilerRoomNavigation extends Process {
     public var level: pr.Level;
     public var nodeCache: haxe.ds.IntMap<Dynamic>;
     public var levelWidth: Int;
-    public var pathRequestQueue: Array<{ var requester: en.mob.BoilerRoom; var target: tool.CPoint; }>;
+    public var pathRequestQueue: Array<PathRequest>;
 
     public function new(_level: pr.Level) {
         super(_level);

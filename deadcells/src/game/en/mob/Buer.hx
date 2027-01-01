@@ -7,6 +7,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+import tool.GeomTypes.GridPoint;
 
 class Buer extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Buer {
@@ -150,7 +151,7 @@ class Buer extends en.Mob {
             }
         }
         var sRushInf: Data.Mob_skill = super.getOldSkillInfos("superRush");
-        var e: { function hasNext(): Bool; function next(): Entity; } = this.fireBuildUp.keys();
+        var e: Iterator<Entity> = this.fireBuildUp.keys();
         while (e.hasNext()) {
             var e: Entity = e.next();
             var n2: Int = -1;
@@ -417,7 +418,7 @@ class Buer extends en.Mob {
         }
     }
 
-    public function findJumpDestination(): { var x: Int; var y: Int; } {
+    public function findJumpDestination(): GridPoint {
         var inf: Data.Mob_skill = super.getOldSkillInfos("teleportJump");
         var startCx: Int = Std.int(this.cx + this.dir * cast(inf.props.x, Float));
         var endCx: Int = Std.int(this.cx + this.dir * cast(inf.props.distance, Float));

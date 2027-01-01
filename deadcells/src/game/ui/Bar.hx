@@ -8,6 +8,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
 
+typedef BarRange = {
+    var from: Float;
+    var to: Float;
+}
+
 class Bar extends h2d.Object {
     public var wrapperBar: h2d.Object;
     public var bg: h2d.ScaleGrid;
@@ -23,8 +28,8 @@ class Bar extends h2d.Object {
     public var innerHei: Int;
     public var outerWid: Int;
     public var outerHei: Int;
-    public var primaryPos: { var from: Float; var to: Float; };
-    public var secondaryPos: { var from: Float; var to: Float; };
+    public var primaryPos: BarRange;
+    public var secondaryPos: BarRange;
     public var text: Text;
     public var icon: HSprite;
 

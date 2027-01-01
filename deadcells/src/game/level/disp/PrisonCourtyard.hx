@@ -14,11 +14,12 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import light.Scatterer;
 import shader.Foggy;
+import level.disp.BeholderPit.SpacedTile;
 
 class PrisonCourtyard extends BiomeDisp {
     public var biome: String;
     public var cloudGroups: Array<ParallaxGroup>;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var smallDoorTiles: Array<SpacedTile>;
     public var horizonY: Int;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
@@ -28,7 +29,7 @@ class PrisonCourtyard extends BiomeDisp {
         this.fxTorch = "fxTorchYellow";
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
-        var nativeArray = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        var nativeArray = new hl.NativeArray<SpacedTile>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };
         this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
     }

@@ -8,6 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import ui.LifeBar;
+import en.mob.Boss.LevelUpStep;
 
 class Eye extends en.Mob {
     public static function create(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Eye {
@@ -22,7 +23,7 @@ class Eye extends en.Mob {
     @:s public var stableTime: Float;
     @:s public var poppingIn: Bool;
     @:s public var right: Bool;
-    public var levelUpSteps: Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>;
+    public var levelUpSteps: Array<LevelUpStep>;
     public var nerve: HSprite;
     public var dropAmmoOnNextUpdate: Bool;
     public var vx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
@@ -116,7 +117,7 @@ class Eye extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        this.levelUpSteps = ([] : Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>);
+        this.levelUpSteps = ([] : Array<LevelUpStep>);
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.75, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: null });
         this.disableDeathSplatter = true;

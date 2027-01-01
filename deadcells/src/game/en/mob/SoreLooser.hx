@@ -11,6 +11,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+import tool.GeomTypes.GridPoint;
 
 class SoreLooser extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SoreLooser {
@@ -147,10 +148,10 @@ class SoreLooser extends en.Mob {
         return moveSpeedMul * cast(speed, Float);
     }
 
-    public function getJumpingSpot(): { var x: Int; var y: Int; } {
+    public function getJumpingSpot(): GridPoint {
         var mob: en.mob.SoreLooser = this;
         if (this.aTarget.get_pf() != null) {
-            var list: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            var list: Array<GridPoint> = ([] : Array<GridPoint>);
             for (point in this.aTarget.get_pf().getPoints()) {
                 list.push({ x: point.cx, y: point.cy });
             }
@@ -158,7 +159,7 @@ class SoreLooser extends en.Mob {
             for (i in 0...(dh.elementsCount)) {
                 var flag: Bool;
                 if (!dh.all[i].out) {
-                    var item2: { var x: Int; var y: Int; } = dh.all[i].item;
+                    var item2: GridPoint = dh.all[i].item;
                     flag = !(Math.abs(mob.aTarget.cx - item2.x) <= 6.0 && Math.abs(mob.aTarget.cx - item2.x) > 1.0);
                 } else {
                     flag = false;
@@ -171,12 +172,12 @@ class SoreLooser extends en.Mob {
                 if (!dh.all[i2].out) {
                     var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                     all = dh.all[i2];
-                    all.score += (((mob.aTarget.cx > (cast dh.all[i2].item : { var x: Int; var y: Int; }).x ? -1 : 1) == mob.aTarget.dir ? 5.0 : 0.0));
+                    all.score += (((mob.aTarget.cx > (cast dh.all[i2].item : GridPoint).x ? -1 : 1) == mob.aTarget.dir ? 5.0 : 0.0));
                 }
             }
             for (i3 in 0...(dh.elementsCount)) {
                 if (!dh.all[i3].out) {
-                    var item3: { var x: Int; var y: Int; } = dh.all[i3].item;
+                    var item3: GridPoint = dh.all[i3].item;
                     var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
                     all2.score += Math.random();
                 }

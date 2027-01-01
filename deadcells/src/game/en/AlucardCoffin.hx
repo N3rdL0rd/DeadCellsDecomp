@@ -50,7 +50,7 @@ class AlucardCoffin extends Entity {
         glow_wireframe.x = this.spr.x;
         glow_wireframe.y = this.spr.y;
         this.glow_wireframe.alpha = 0.0;
-        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 16777215 }];
+        var glowColorsData: Array<GlowKeyParams> = [{ inner: 16777215 }];
         var glowSDR: GlowKey = new GlowKey(glowColorsData);
         (cast this.glow_wireframe.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
@@ -81,9 +81,9 @@ class AlucardCoffin extends Entity {
         glow.x = this.spr.x;
         glow.y = this.spr.y;
         this.glow.alpha = 0.0;
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: 16777215 };
-        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var glowColorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowSDR: GlowKey = new GlowKey(glowColorsData);
         (cast this.glow.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN);

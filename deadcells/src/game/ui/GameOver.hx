@@ -10,6 +10,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Process;
 import ui.Text;
+import Assets.CustomFont;
 
 class GameOver extends Process {
     public static var ME: GameOver;
@@ -20,7 +21,7 @@ class GameOver extends Process {
     public var cellText: Text;
     public var botLine: HSprite;
 
-    public function new(str: Dynamic, isReal: Bool, customFont: { var chars: String; var font: String; }) {
+    public function new(str: Dynamic, isReal: Bool, customFont: CustomFont) {
         super(pr.Game.ME);
         GameOver.ME = this;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MASK);

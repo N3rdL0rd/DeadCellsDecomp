@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool.utils;
 
+import tool.SpeedrunData.TimedId;
+
 class GameUtils {
     public static function haveVisitedPurpleBiome(): Bool {
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -9,7 +11,7 @@ class GameUtils {
             tool.log.LogUtils.logError("No game available to fetch run data from", cast { fileName: "src/tool/utils/GameUtils.hx", lineNumber: 6, className: "tool.utils.GameUtils", methodName: "haveVisitedPurpleBiome" });
             return false;
         }
-        var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+        var list: Array<TimedId> = ([] : Array<TimedId>);
         for (item in pr.Game.ME.data.gameTimePerLevel) {
             dataLevel = Data.level;
             byId = dataLevel.byId;
@@ -25,7 +27,7 @@ class GameUtils {
             tool.log.LogUtils.logError("No game available to fetch run data from", cast { fileName: "src/tool/utils/GameUtils.hx", lineNumber: 20, className: "tool.utils.GameUtils", methodName: "haveVisitedBiome" });
             return false;
         }
-        var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+        var list: Array<TimedId> = ([] : Array<TimedId>);
         for (item in pr.Game.ME.data.gameTimePerLevel) {
             if (item.id == id) {
                 list.push(item);

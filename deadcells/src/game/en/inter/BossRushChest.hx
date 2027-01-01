@@ -21,11 +21,17 @@ import shader.NormalMap;
 import tool.Weapon;
 import en.Active;
 
+typedef BossRushBlueprint = {
+    var flawless: Bool;
+    var kind: String;
+    var step: Int;
+}
+
 class BossRushChest extends en.Interactive {
     public static var __eclids: Array<Int> = [28006, 47977, 38538];
 
     @:s public var contents: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-    @:s public var blueprints: Array<{ var flawless: Bool; var kind: String; var step: Int; }> = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
+    @:s public var blueprints: Array<BossRushBlueprint> = ([] : Array<BossRushBlueprint>);
     @:s public var contentPopIdx: Int;
     @:s public var bpPopIdx: Int;
     @:s public var isOpen: Bool = false;

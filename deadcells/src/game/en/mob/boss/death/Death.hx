@@ -19,6 +19,13 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import en.Active;
 
+typedef DeathBossRushModifiers = {
+    var cdMul: Float;
+    var enabled: Bool;
+    var lockMul: Float;
+    var soulsToSteal: Int;
+}
+
 class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [7758, 44161, 32068, 38538];
 
@@ -41,7 +48,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var soulLevel: Int = 0;
     @:s public var soulOrbs: Array<en.mob.boss.death.Death.SoulOrb> = ([] : Array<en.mob.boss.death.Death.SoulOrb>);
     @:s public var isChokingHero: Bool = false;
-    @:s public var bossRushModifiers: { var cdMul: Float; var enabled: Bool; var lockMul: Float; var soulsToSteal: Int; };
+    @:s public var bossRushModifiers: DeathBossRushModifiers;
     public var speedMul: Float;
     public var shotSouls: Int = 0;
     public var scytheCombo: tool.skill.OldMobSkill;

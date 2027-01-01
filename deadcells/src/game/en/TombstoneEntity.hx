@@ -170,10 +170,10 @@ class TombstoneEntity extends Entity {
         var glowShader: GlowKey = (cast sspr.getShader(GlowKey) : GlowKey);
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var scale: Null<Float> = this.get_itemInf().props.size;
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var info: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { inner: inner, outer: outer, power: power, animationTextureMask: glowAnimationMask, animationSpeed: this.get_itemInf().props.speed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) };
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
+        var info: GlowKeyParams = { inner: inner, outer: outer, power: power, animationTextureMask: glowAnimationMask, animationSpeed: this.get_itemInf().props.speed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) };
         nativeArray[0] = info;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (glowShader == null) {
             glowShader = new GlowKey(colorsData);
             (cast sspr.addShader(glowShader) : GlowKey);

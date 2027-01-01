@@ -7,6 +7,7 @@ import ui.LightTip;
 import libs.Rand;
 import libs.data.GetText;
 import ui.sel.BiomeMobsSelector;
+import en.inter.TrainingDifficultyChooser.BiomePreset;
 
 class TrainingMobPresetBook extends en.Interactive {
     public static var __eclids: Array<Int> = [40867, 47977, 38538];
@@ -67,7 +68,7 @@ class TrainingMobPresetBook extends en.Interactive {
         new BiomeMobsSelector([0], this.onCloseUI, this.selectedBiome);
     }
 
-    public function onCloseUI(biomePreset: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }): Void {
+    public function onCloseUI(biomePreset: BiomePreset): Void {
         if (biomePreset != null && biomePreset.id != null) {
             this.selectedBiome = biomePreset.id;
             this.setPresetMobs();

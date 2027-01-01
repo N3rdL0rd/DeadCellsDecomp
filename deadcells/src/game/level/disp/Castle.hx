@@ -26,6 +26,7 @@ import shader.GlowKey;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.SpriteLib;
+import level.disp.AncientTemple.GodRayMask;
 
 class Castle extends BiomeDisp {
     public var biome: String;
@@ -34,7 +35,7 @@ class Castle extends BiomeDisp {
     public var sprGc: Array<h2d.Object>;
     public var lightFxs: Array<HSpriteBE>;
     public var torchLights: Array<PointLight>;
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
+    public var godRays: Array<GodRayMask>;
     public var sbAlcovesTorches: HSpriteBatch;
     public var alcoveGlows: Array<HSprite>;
     public var groundWallDecks: Array<SizedTileDeck>;
@@ -47,7 +48,7 @@ class Castle extends BiomeDisp {
     public function new(p: pr.Level, m: LevelMap, biome: String) {
         this.shovelPaintPlaced = false;
         this.landmarksActivated = true;
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
+        this.godRays = ([] : Array<GodRayMask>);
         super(p, m, null);
         this.biome = biome;
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
@@ -146,14 +147,14 @@ class Castle extends BiomeDisp {
         this.wallJunkDeck.shuffle();
         this.floorJunkDeck.shuffle();
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
-        colorsData = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        colorsData = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<GlowKeyParams>);
         this.bgGlowShader = new GlowKey(colorsData);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
-        colorsData = ([{ inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        colorsData = ([{ inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<GlowKeyParams>);
         var ladderGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(ladderGlowShader);
         this.sprGc = ([] : Array<h2d.Object>);

@@ -24,36 +24,69 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
 import shader.Foggy;
 import shader.ReflectIgnored;
+import tool.GeomTypes.CellBounds;
+import tool.GeomTypes.FloatPoint;
+import tool.GeomTypes.GridPoint;
+
+typedef SuspendedLightInfo = {
+    var frame: Int;
+    var lightConf: String;
+}
+
+typedef NamedTileWidth = {
+    var name: String;
+    var wid: Int;
+}
+
+typedef CustomParallaxElement = {
+    var posX: Int;
+    var posY: Int;
+    var speedX: Float;
+    var speedY: Float;
+    var sprite: HSprite;
+}
+
+typedef PlacedTile = {
+    var tile: h2d.Tile;
+    var x: Float;
+    var y: Float;
+}
+
+typedef CrenelCondition = {
+    var canPlace: Bool;
+    var isNextToWall: Bool;
+    var isOnSlope: Bool;
+}
 
 class DookuCastle extends BiomeDisp {
     public var maxParallaxY: Int;
     public var animatedPaintingsDeck: RandDeck<level.disp.AnimatedPaintingType>;
     public var sbLevelBackAdd: HSpriteBatch;
-    public var alcovePositions: Array<{ var x: Float; var y: Float; }>;
-    public var suspendedLightsInf: Array<{ var frame: Int; var lightConf: String; }>;
-    public var bigRoomsBounds: Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>;
-    public var roofTilesWidths: Array<{ var name: String; var wid: Int; }>;
-    public var towerTilesWidths: Array<{ var name: String; var wid: Int; }>;
-    public var customParallaxElements: Array<{ var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; }>;
+    public var alcovePositions: Array<FloatPoint>;
+    public var suspendedLightsInf: Array<SuspendedLightInfo>;
+    public var bigRoomsBounds: Array<CellBounds>;
+    public var roofTilesWidths: Array<NamedTileWidth>;
+    public var towerTilesWidths: Array<NamedTileWidth>;
+    public var customParallaxElements: Array<CustomParallaxElement>;
 
     public function new(p: pr.Level, map: LevelMap) {
-        this.customParallaxElements = ([] : Array<{ var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; }>);
-        var nativeArray = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
+        this.customParallaxElements = ([] : Array<CustomParallaxElement>);
+        var nativeArray = new hl.NativeArray<NamedTileWidth>(3);
         nativeArray[0] = cast { name: "WallRoofBig", wid: 3 };
         nativeArray[1] = cast { name: "WallRoofMedium", wid: 2 };
         nativeArray[2] = cast { name: "WallRoofSmall", wid: 1 };
         this.towerTilesWidths = cast hl.types.ArrayObj.alloc(nativeArray);
-        var nativeArray2 = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
+        var nativeArray2 = new hl.NativeArray<NamedTileWidth>(3);
         nativeArray2[0] = cast { name: "roofBig", wid: 3 };
         nativeArray2[1] = cast { name: "roofMedium", wid: 2 };
         nativeArray2[2] = cast { name: "roofSmall", wid: 1 };
         this.roofTilesWidths = cast hl.types.ArrayObj.alloc(nativeArray2);
-        this.bigRoomsBounds = ([] : Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
-        var nativeArray3 = new hl.NativeArray<{ var frame: Int; var lightConf: String; }>(2);
+        this.bigRoomsBounds = ([] : Array<CellBounds>);
+        var nativeArray3 = new hl.NativeArray<SuspendedLightInfo>(2);
         nativeArray3[0] = cast { frame: 0, lightConf: "DookuCastleTorch" };
         nativeArray3[1] = cast { frame: 4, lightConf: "DookuCastleTorch" };
         this.suspendedLightsInf = cast hl.types.ArrayObj.alloc(nativeArray3);
-        this.alcovePositions = ([] : Array<{ var x: Float; var y: Float; }>);
+        this.alcovePositions = ([] : Array<FloatPoint>);
         this.maxParallaxY = 0;
         super(p, map, Data.level.byId.get("DookuCastle").parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxBuer);
@@ -392,8 +425,8 @@ class DookuCastle extends BiomeDisp {
         var tile: h2d.Tile;
         var x: Float;
         var y: Float;
-        var alcovesToPlace: Array<{ var tile: h2d.Tile; var x: Float; var y: Float; }> = ([] : Array<{ var tile: h2d.Tile; var x: Float; var y: Float; }>);
-        var alcove: { var tile: h2d.Tile; var x: Float; var y: Float; };
+        var alcovesToPlace: Array<PlacedTile> = ([] : Array<PlacedTile>);
+        var alcove: PlacedTile;
         while (toFill > 0) {
             var tileName: String = (outside ? "socle" : "alcove");
             tile = this.level.slib.getTileRandom(tileName, 0.5, 1.0, this.rng.random, null);
@@ -569,7 +602,7 @@ class DookuCastle extends BiomeDisp {
         var margin: Int = 2;
         var toFill: Int = z.xmax - z.xmin;
         var curX: Int = z.xmin;
-        var windowsToPlace: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+        var windowsToPlace: Array<GridPoint> = ([] : Array<GridPoint>);
         while (toFill > 0) {
             toFill -= margin;
             curX += margin;
@@ -884,7 +917,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function renderCrenels(): Void {
-        var canPlaceCrenelAt = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
+        var canPlaceCrenelAt = function(cx: Int, cy: Int): CrenelCondition {
         var dfBot: Int;
         var dfLeft: Int;
         var dfBotLeft: Int;
@@ -909,7 +942,7 @@ class DookuCastle extends BiomeDisp {
         var x2b: Int = cx + 1;
         var y1c: Int = cy + 1;
         dfBotRight = (x2b >= 0 && x2b < arg0Lmap6.wid && y1c >= 0 && y1c < arg0Lmap6.hei ? arg0Lmap6.decoGrid[x2b + y1c * arg0Lmap6.wid] : 0);
-        var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = { canPlace: false, isOnSlope: false, isNextToWall: false };
+        var crenelCond: CrenelCondition = { canPlace: false, isOnSlope: false, isNextToWall: false };
         var isInInvisible: Bool = df & 256 != 0;
         var isOnFrontOfBgWall: Bool = df & 8 != 0;
         var isOnSolid: Bool = df & 512 != 0 && df & 2048 == 0;
@@ -1075,7 +1108,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function computeBigRoomCoords(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var makeNewBigRoomBounds = function(): { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } {
+        var makeNewBigRoomBounds = function(): CellBounds {
             this.bigRoomsBounds.push({ xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
             return this.bigRoomsBounds[this.bigRoomsBounds.length - 1];
         };
@@ -1263,7 +1296,7 @@ class DookuCastle extends BiomeDisp {
             if (remainingWid <= 0) {
                 continue;
             }
-            var middleTiles: Array<{ var name: String; var wid: Int; }> = ([] : Array<{ var name: String; var wid: Int; }>);
+            var middleTiles: Array<NamedTileWidth> = ([] : Array<NamedTileWidth>);
             while (remainingWid > 0) {
                 for (towerTile in this.towerTilesWidths) {
                     if (remainingWid < towerTile.wid) {
@@ -1274,7 +1307,7 @@ class DookuCastle extends BiomeDisp {
                     break;
                 }
             }
-            var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
+            var shuffled: Array<NamedTileWidth> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
                 super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 offsetCx += tile.wid;
@@ -1293,7 +1326,7 @@ class DookuCastle extends BiomeDisp {
         if (remainingWid <= 0) {
             return;
         }
-        var middleTiles: Array<{ var name: String; var wid: Int; }> = ([] : Array<{ var name: String; var wid: Int; }>);
+        var middleTiles: Array<NamedTileWidth> = ([] : Array<NamedTileWidth>);
         while (remainingWid > 0) {
             for (roofTile in this.roofTilesWidths) {
                 if (remainingWid < roofTile.wid) {
@@ -1304,14 +1337,14 @@ class DookuCastle extends BiomeDisp {
                 break;
             }
         }
-        var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
+        var shuffled: Array<NamedTileWidth> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
             super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             offsetCx += tile.wid;
         }
     }
 
-    public function addCustomParallaxElement(name: String, posX: Int, posY: Int, speedX: Float, speedY: Float): { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } {
+    public function addCustomParallaxElement(name: String, posX: Int, posY: Int, speedX: Float, speedY: Float): CustomParallaxElement {
         var levelSlib: SpriteLib = this.level.slib;
         var rtChooser:Int->Int = null;
         var rtParent:Null<h2d.Object> = null;
@@ -1323,7 +1356,7 @@ class DookuCastle extends BiomeDisp {
         var sprite: HSprite = levelSlib.h_get(name, (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length), rtParent);
         sprite.x = posX;
         sprite.y = posY;
-        var element: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = { sprite: sprite, posX: posX, posY: posY, speedX: speedX, speedY: speedY };
+        var element: CustomParallaxElement = { sprite: sprite, posX: posX, posY: posY, speedX: speedX, speedY: speedY };
         this.customParallaxElements.push(element);
         this.level.scroller.addChildAt(sprite, Const.DP_BACKGROUND);
         return element;

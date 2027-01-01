@@ -12,6 +12,12 @@ import level.RoomNode;
 import libs.MLib;
 import libs.Rand;
 
+typedef TemplateZDoorLink = {
+    var dest: RoomNode;
+    var doorId: String;
+    var id: Int;
+}
+
 class RoomTemplate {
     public static var ALL: Array<RoomTemplate>;
     public static var MAX_COL_CELL_ID: Int = 7;
@@ -671,7 +677,7 @@ class RoomTemplate {
         return false;
     }
 
-    public function hasZDoors(links: Array<{ var dest: RoomNode; var doorId: String; var id: Int; }>): Bool {
+    public function hasZDoors(links: Array<TemplateZDoorLink>): Bool {
         if (links.length == 0) {
             return true;
         }

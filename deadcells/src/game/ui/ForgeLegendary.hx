@@ -23,6 +23,14 @@ import ui.hud.Count;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 
+typedef ForgeChoice = {
+    var bar: Bar;
+    var cb: (Void -> Bool);
+    var f: FlowBox;
+    var previousPrct: Int;
+    var upLevel: Int;
+}
+
 class ForgeLegendary extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
@@ -35,7 +43,7 @@ class ForgeLegendary extends Process {
     public var fBars: h2d.Flow;
     public var fCount: h2d.Flow;
     public var count: Count;
-    public var choices: Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>;
+    public var choices: Array<ForgeChoice>;
     public var currentIdx: Int;
     public var isPush: Bool;
     public var cpBaseX: Float;
@@ -64,7 +72,7 @@ class ForgeLegendary extends Process {
         pr.Game.ME.hud.hide(null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("forge", true);
-        this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
+        this.choices = ([] : Array<ForgeChoice>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
         cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
@@ -85,12 +93,12 @@ class ForgeLegendary extends Process {
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
         this.cursor = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
-        super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconCell"), this.fCount);
-        this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
+        this.choices = ([] : Array<ForgeChoice>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
         this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
@@ -214,7 +222,7 @@ class ForgeLegendary extends Process {
                             var py = t.y;
                             var height:Float = Std.int(tf.get_textHeight() * tf.scaleY);
                             var randY = Math.random() * height;
-                            var p = this.fxPool.alloc(this.fxSb, tile, px + randX, py + randY, (null : { var __alloc: Int; }), null);
+                            var p = this.fxPool.alloc(this.fxSb, tile, px + randX, py + randY, (null : AllocPos), null);
                             var col = cast(Text.COLORS.get("CE"),Int);
                             p.colorize(col);
                             p.dx=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
@@ -317,8 +325,8 @@ class ForgeLegendary extends Process {
         }
     }
 
-    public function registerChoice(f: FlowBox, bar: Bar, cb: (Void -> Bool), upLevel: Int): { var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; } {
-        var c: { var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; } = { f: f, bar: bar, cb: cb, previousPrct: -1, upLevel: upLevel };
+    public function registerChoice(f: FlowBox, bar: Bar, cb: (Void -> Bool), upLevel: Int): ForgeChoice {
+        var c: ForgeChoice = { f: f, bar: bar, cb: cb, previousPrct: -1, upLevel: upLevel };
         this.choices.push(c);
         return c;
     }
@@ -410,7 +418,7 @@ class ForgeLegendary extends Process {
             var innerHei: Int = bar2.innerHei;
             var value2: Float = tY + innerHei / 20.0 * i;
             var value3: Float = Math.random() * 3.0;
-            var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null : { var __alloc: Int; }), null);
+            var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null : AllocPos), null);
             var color: Int = cast(Text.COLORS.get("CE"), Int);
             p.colorize(color);
             p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);

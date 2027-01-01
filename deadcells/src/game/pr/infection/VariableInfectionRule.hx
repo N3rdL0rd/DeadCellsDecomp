@@ -1,11 +1,13 @@
 // This file has been completely decompiled.
 package pr.infection;
 
+import pr.Infection.InfectionModifier;
+
 class VariableInfectionRule extends pr.InfectionRule {
     public var propName: String;
-    public var variable: { var isActive: Bool; var value: Float; };
+    public var variable: InfectionModifier;
 
-    public function new(infection: pr.Infection, ruleId: String, variable: { var isActive: Bool; var value: Float; }, propName: String) {
+    public function new(infection: pr.Infection, ruleId: String, variable: InfectionModifier, propName: String) {
         this.propName = propName;
         this.variable = variable;
         super(infection, ruleId);

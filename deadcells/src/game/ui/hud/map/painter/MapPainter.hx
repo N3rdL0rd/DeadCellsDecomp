@@ -5,15 +5,22 @@ import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.LevelTypes.SpotFlags;
 import level.Room;
+import tool.GeomTypes.AlphaColor;
+
+typedef WaterMarker = {
+    var cy: Int;
+    var left: Int;
+    var right: Int;
+}
 
 class MapPainter {
     public var level: pr.Level;
     public var hasReflectFlag: Bool;
     public var hasHorizonFlag: Bool;
-    public var waterMarkers: Array<{ var cy: Int; var left: Int; var right: Int; }>;
+    public var waterMarkers: Array<WaterMarker>;
     public var horizonY: Int;
     public var currentColorGrid: Array<Array<Int>>;
-    public var currentAltColorGrid: Array<Array<{ var alpha: Float; var color: Int; }>>;
+    public var currentAltColorGrid: Array<Array<AlphaColor>>;
 
     public function new(level: pr.Level) {
         this.hasHorizonFlag = false;
@@ -39,7 +46,7 @@ class MapPainter {
     }
 
     public function initWaterMarkers(): Void {
-        var waterMarkers: Array<{ var cy: Int; var left: Int; var right: Int; }> = ([] : Array<{ var cy: Int; var left: Int; var right: Int; }>);
+        var waterMarkers: Array<WaterMarker> = ([] : Array<WaterMarker>);
         for (r in this.level.map.rooms) {
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "ReflectWater") {
@@ -48,7 +55,7 @@ class MapPainter {
             }
         }
         this.waterMarkers = waterMarkers;
-        (cast this.waterMarkers : Array<{ var cy: Int; var left: Int; var right: Int; }>).sort((m1, m2) -> m1.right - m2.right);
+        (cast this.waterMarkers : Array<WaterMarker>).sort((m1, m2) -> m1.right - m2.right);
         var i: Int = 1;
         while (i < this.waterMarkers.length) {
             var cur = this.waterMarkers[i];
@@ -127,14 +134,14 @@ class MapPainter {
             this.currentColorGrid[x] = list;
         }
         var mapWid3: Int = this.level.map.wid;
-        var currentAltColorGrid: Array<Array<{ var alpha: Float; var color: Int; }>> = ([] : Array<Array<{ var alpha: Float; var color: Int; }>>);
+        var currentAltColorGrid: Array<Array<AlphaColor>> = ([] : Array<Array<AlphaColor>>);
         if (mapWid3 > 0) {
             currentAltColorGrid[mapWid3 - 1] = cast null;
         }
         this.currentAltColorGrid = currentAltColorGrid;
         for (x in 0...this.level.map.wid) {
             var mapHei2: Int = this.level.map.hei;
-            var list2: Array<{ var alpha: Float; var color: Int; }> = ([] : Array<{ var alpha: Float; var color: Int; }>);
+            var list2: Array<AlphaColor> = ([] : Array<AlphaColor>);
             if (mapHei2 > 0) {
                 list2[mapHei2 - 1] = cast null;
             }
@@ -178,7 +185,7 @@ class MapPainter {
         return this.currentColorGrid;
     }
 
-    public function getAltColorGrid(refreshLocaly: Bool = false): Array<Array<{ var alpha: Float; var color: Int; }>> {
+    public function getAltColorGrid(refreshLocaly: Bool = false): Array<Array<AlphaColor>> {
         this.initWaterMarkers();
         this.computeHorizon();
         if (refreshLocaly) {
@@ -659,7 +666,7 @@ class MapPainter {
         return -1;
     }
 
-    public function getAltColorFor(x: Int, y: Int): { var alpha: Float; var color: Int; } {
+    public function getAltColorFor(x: Int, y: Int): AlphaColor {
         var levelMap: LevelMap = this.level.map;
         var flag: Bool;
         if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
@@ -706,7 +713,7 @@ class MapPainter {
                     if (this.waterMarkers.length > 1) {
                         var i: Int = 0;
                         while (true) {
-                            var waterMarkers: Array<{ var cy: Int; var left: Int; var right: Int; }>;
+                            var waterMarkers: Array<WaterMarker>;
                             waterMarkers = cast this.waterMarkers;
                             if (i >= this.waterMarkers.length) {
                                 break;

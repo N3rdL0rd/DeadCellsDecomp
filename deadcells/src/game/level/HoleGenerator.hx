@@ -4,6 +4,13 @@ package level;
 import libs.Rand;
 import libs.misc.Lib;
 
+typedef CollisionBox = {
+    var height: Float;
+    var width: Float;
+    var x: Float;
+    var y: Float;
+}
+
 class HoleGenerator {
     public var capacity: Int;
     public var size: Int;
@@ -16,7 +23,7 @@ class HoleGenerator {
 
     public function build(wid: Int, hei: Int, density: Float, nholes: Int, seed: Int, maskGrid: Array<Bool>): Array<Bool> {
         var c: h2d.col.Voronoi.Cell;
-        var cb: { var height: Float; var width: Float; var x: Float; var y: Float; };
+        var cb: CollisionBox;
         this.initGrid(wid, hei);
         var rnd: Rand = new Rand(seed);
         var voronoi: h2d.col.Voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);

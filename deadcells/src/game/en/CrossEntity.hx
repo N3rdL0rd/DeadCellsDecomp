@@ -7,6 +7,7 @@ import libs.heaps.slib.SpritePivot;
 import ui.HUD;
 import libs.heaps.slib.SpriteLib;
 import tool.Weapon;
+import tool.GeomTypes.RgbColor;
 
 class CrossFake extends HSprite {
     public var parentCross: en.CrossEntity;
@@ -198,8 +199,8 @@ class CrossEntity extends Entity {
                 var mixedBlue: Float = blue + ((propsColor4 & 255) - blue) * value;
                 color = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             case 4:
-                var propsColor5: { var b: Int; var g: Int; var r: Int; } = cast propsColor;
-                var propsColor6: { var b: Int; var g: Int; var r: Int; } = cast propsColor2;
+                var propsColor5: RgbColor = cast propsColor;
+                var propsColor6: RgbColor = cast propsColor2;
                 var value8: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                 var n: Int = Std.int(propsColor5.r + (propsColor6.r - propsColor5.r) * value8);
                 var n2: Int = Std.int(propsColor5.g + (propsColor6.g - propsColor5.g) * value8);

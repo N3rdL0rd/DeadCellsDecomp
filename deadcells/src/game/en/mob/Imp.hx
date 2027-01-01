@@ -6,6 +6,7 @@ import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
 
 class Imp extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Imp {
@@ -75,7 +76,7 @@ class Imp extends en.Mob {
         this.teleJump.onJumpEndCallback = () -> this.spr.get_anim().stopWithStateAnims();
     }
 
-    public function getFleePosition(): { var x: Int; var y: Int; } {
+    public function getFleePosition(): GridPoint {
         var self = this;
         var propsDistance: Float = cast(this.teleJump.infos.props.distance, Float);
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<h2d.col.IPoint>));

@@ -6,11 +6,12 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+import en.deco.GreenhouseDoubleFountain.Waterfall;
 
 class GreenhouseFountainBig extends en.Deco {
     public static var __eclids: Array<Int> = [37148, 56110, 38538];
 
-    public var waterfalls: Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>;
+    public var waterfalls: Array<Waterfall>;
     public var lines: Array<Array<Int>> = [[78, 209, 32], [58, 229, 120], [25, 262, 237]];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -18,7 +19,7 @@ class GreenhouseFountainBig extends en.Deco {
         super.setPosCase(x, y, 0.5, 0.0);
         this.hei = 336.0;
         this.radius = 144.0;
-        this.waterfalls = ([] : Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
+        this.waterfalls = ([] : Array<Waterfall>);
         this.onScreenPadding = 480;
         var la: level.LevelAudio = this._level.lAudio;
         la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, this.getFootX(), this.getCenterY(), 0.4);
@@ -43,7 +44,7 @@ class GreenhouseFountainBig extends en.Deco {
         var rand: Float = 3.0 + Math.random() * 2.0;
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tileWater, cont);
         var hSprite: libs.heaps.slib.HSprite = Assets.fx.h_get("flatWaterSpec", 0.5, 0.0);
-        var w: { var cont: h2d.Object; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: value, y: ymin, speed: rand, cont: cont, water: bitmap, spec: hSprite };
+        var w: Waterfall = { wid: wid, hei: ymax - ymin, x: value, y: ymin, speed: rand, cont: cont, water: bitmap, spec: hSprite };
         var value3: Float;
         if (this.spr != null) {
             value3 = this.spr.x;
@@ -324,7 +325,7 @@ class GreenhouseFountainBig extends en.Deco {
         spr3.rawTile.dx = iPoint2.x;
         spr3.rawTile.dy = iPoint2.y;
         var baseY: Float = value2 - pivotCenterFactorY * spr3.rawTile.height;
-        var w: { var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = null;
+        var w: Waterfall = null;
         for (w2 in this.waterfalls) {
             w = w2;
             var me: pr.Game;

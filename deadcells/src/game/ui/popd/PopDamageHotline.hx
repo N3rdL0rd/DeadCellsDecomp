@@ -4,12 +4,13 @@ package ui.popd;
 import shader.HotlineText;
 import ui.PopDamage;
 import ui.Text;
+import Assets.CustomFont;
 
 class PopDamageHotline extends PopDamage {
     public var textLayer: Array<Text>;
     public var jiggle: Float;
 
-    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }) {
+    public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont) {
         this.jiggle = 1.0;
         this.textLayer = ([] : Array<Text>);
         super(e, ad, dmgIdx, big, customFont);
@@ -30,7 +31,7 @@ class PopDamageHotline extends PopDamage {
         this.flow.set_needReflow(false);
     }
 
-    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }): PopDamageHotline {
+    public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: CustomFont): PopDamageHotline {
         if (PopDamage.popDamageCount >= 64) {
             return null;
         }

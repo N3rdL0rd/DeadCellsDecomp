@@ -93,7 +93,7 @@ class BubbleShieldPower extends Power {
         for (i in 0...n) {
             var a: Float = 6.28 * i / n + rnd(0.0, 0.2, true);
             var t: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)] : _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)]);
-            var p: HParticle = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : AllocPos));
             p.colorize(c);
             p.setFadeS(rnd(0.2, 0.4), 0.0, rnd(0.1, 0.15));
             p.scaleX = p.scaleY = rnd(0.7, 1.2);
@@ -193,7 +193,7 @@ class BubbleShieldPower extends Power {
         for (i in 0...n) {
             var a = 6.28 * i / n + rnd(0.0, 0.3, true);
             var r = r + rnd(0.0, 5.0, true);
-            p = fx.allocTop(_assetsTiles._fxDotWhite[Std.random(_assetsTiles._fxDotWhite.length)], x + cos(a) * r, y + sin(a) * r, (null : { var __alloc: Int; }));
+            p = fx.allocTop(_assetsTiles._fxDotWhite[Std.random(_assetsTiles._fxDotWhite.length)], x + cos(a) * r, y + sin(a) * r, (null : AllocPos));
             var irnd2: Int = irnd(0, 2);
             var c0_2: Int = (irnd2 == 0 ? c0 : c1);
             p.colorize(c0_2);
@@ -210,7 +210,7 @@ class BubbleShieldPower extends Power {
             for (i in 0...n2) {
                 var a = base + 6.28 * i / n2 + rnd(0.0, 0.1, true);
                 var r = r - 45.0 + rFactor * 45.0 + rnd(0.0, 5.0, true);
-                p = fx.allocTop(irnd(0, 4) == 0 ? _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)] : _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)], x + cos(a) * r, y + sin(a) * r, (null : { var __alloc: Int; }));
+                p = fx.allocTop(irnd(0, 4) == 0 ? _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)] : _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)], x + cos(a) * r, y + sin(a) * r, (null : AllocPos));
                 var irnd3: Int = irnd(0, 2);
                 var c01_2: Int = (irnd3 == 0 ? c02 : c12);
                 p.colorize(c01_2);
@@ -1167,7 +1167,7 @@ class BubbleShieldPower extends Power {
             var color: tool.FxTileCache = assetsFxTile;
             var _update: ((HParticle) -> Void) = this._killParticlesOnEndUpdate;
             rx *= 3.0;
-            var p: HParticle = fx.allocMid(color._fxShieldBubble[Std.random(color._fxShieldBubble.length)], x, x2, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocMid(color._fxShieldBubble[Std.random(color._fxShieldBubble.length)], x, x2, (null : AllocPos));
             var color2: Int = cast(ry, Int);
             p.colorize(color2);
             p.setFadeS(rnd(0.3, 0.4), 0.1, 0.1);
@@ -1185,7 +1185,7 @@ class BubbleShieldPower extends Power {
                 } else {
                     t = color._fxFace[Std.random(color._fxFace.length)];
                 }
-                p = fx.allocMid(t, x + cos(a) * rx * 0.9 * sin(1.57 + time), x2 + sin(a) * y * 0.9, (null : { var __alloc: Int; }));
+                p = fx.allocMid(t, x + cos(a) * rx * 0.9 * sin(1.57 + time), x2 + sin(a) * y * 0.9, (null : AllocPos));
                 var color3: Int = cast(ry, Int);
                 p.colorize(color3);
                 p.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (n - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));

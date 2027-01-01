@@ -7,6 +7,12 @@ import level.LevelTypes.Marker;
 import level.Room;
 import ui.HUD;
 
+typedef LevelUpStep = {
+    var cond: (Void -> Bool);
+    var curLB: Int;
+    var lifeStep: Float;
+}
+
 class Boss extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int): en.mob.Boss {
         var e: en.mob.Boss = new en.mob.Boss(lvl, x, y, k, dmgTier, lifeTier);
@@ -16,7 +22,7 @@ class Boss extends en.Mob {
     public static var __eclids: Array<Int> = [44161, 32068, 38538];
 
     @:s public var bossLevel: Int;
-    public var levelUpSteps: Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>;
+    public var levelUpSteps: Array<LevelUpStep>;
     @:s public var offsetCamX: Int;
     @:s public var offsetCamY: Int;
     @:s public var cameraTrackingDisabled: Bool;
@@ -83,7 +89,7 @@ class Boss extends en.Mob {
         this.bossRoom = this.getBossRoom();
         super.init();
         this.initBossBar();
-        this.levelUpSteps = ([] : Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>);
+        this.levelUpSteps = ([] : Array<LevelUpStep>);
         if (this.lifeBar != null) {
             super.disableBar();
         }
@@ -229,7 +235,7 @@ class Boss extends en.Mob {
     }
 
     public function removeAllLevelUpSteps(): Void {
-        this.levelUpSteps = ([] : Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>);
+        this.levelUpSteps = ([] : Array<LevelUpStep>);
     }
 
     public function preventBossFightEscape(): Void {

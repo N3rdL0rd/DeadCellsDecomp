@@ -322,7 +322,7 @@ class Spawner extends en.Mob {
             if (this.dh == null && super.get_pf() != null) {
                 var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                 var pf: Platform = super.get_pf();
-                var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+                var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
                     var x: Int = x.next();
                     var walkY2: Float = super.get_pf().walkY;

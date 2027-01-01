@@ -19,6 +19,28 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import libs.tilemap.CornerType;
 import shader.GlowKey;
+import tool.GeomTypes.GridPoint;
+
+typedef ParallaxDecoPlatform = {
+    var cx: Int;
+    var cy: Int;
+    var dp: DecoPlatform;
+    var hei: Int;
+    var wid: Int;
+}
+
+typedef Tunnel = {
+    var end: Int;
+    var start: Int;
+    var wid: Int;
+    var y: Int;
+}
+
+typedef ArchTiles = {
+    var bg: h2d.Tile;
+    var fg: h2d.Tile;
+    var greenGlow: Bool;
+}
 
 typedef SewerPipe = { var childs: Array<SewerPipe>; var cx: Int; var cy: Int; };
 
@@ -26,15 +48,15 @@ class Sewer extends BiomeDisp {
     public var PROBA_ALCO_PARAL: Int;
     public var old: Bool;
     public var arPipes: Array<SewerPipe>;
-    public var arDPforParalax: Array<{ var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; }>;
-    public var arTunnel: Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>;
+    public var arDPforParalax: Array<ParallaxDecoPlatform>;
+    public var arTunnel: Array<Tunnel>;
     public var cacheArTunnel: Array<Bool>;
 
     public function new(p: pr.Level, map: LevelMap, old: Bool = false) {
         this.PROBA_ALCO_PARAL = 60;
         super(p, map, null);
         this.old = old;
-        this.arTunnel = ([] : Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>);
+        this.arTunnel = ([] : Array<Tunnel>);
         this.cacheArTunnel = [];
         for (x in 0...this.lmap.wid) {
             for (y in 0...this.lmap.hei) {
@@ -51,16 +73,16 @@ class Sewer extends BiomeDisp {
             this.fxBrasero = "fxTorchYellow";
         }
         if (old) {
-            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
             nativeArray[0] = cast { inner: 13466880, outer: (5515264 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+            var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
             this.groupMainProps.addShader(new GlowKey(colorsData));
         }
     }
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
-        this.arDPforParalax = ([] : Array<{ var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; }>);
+        this.arDPforParalax = ([] : Array<ParallaxDecoPlatform>);
         for (listDecoPlatform in this.lmap.listDecoPlatforms(5, 512, 2279426)) {
             if (this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == r && this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == this.lmap.getRoomAt(listDecoPlatform.cx + listDecoPlatform.wid - 1, listDecoPlatform.cy) && this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy - 5)) {
                 var n: Int = listDecoPlatform.cx - r.x + (listDecoPlatform.wid >> 1) - 2;
@@ -259,27 +281,27 @@ class Sewer extends BiomeDisp {
 
     public override function addHoleBackground(r: Room, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.addHoleBackground(r, xmin, xmax, ymin, ymax);
-        var ar: Array<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>;
+        var ar: Array<ArchTiles>;
         if (this.old) {
             var toTile2: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_0.toTile();
-            var archeSmallFg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile2, fg: hxd.Res.scroller.sewersOld.archeSmallFg_0.toTile(), greenGlow: true };
+            var archeSmallFg: ArchTiles = { bg: toTile2, fg: hxd.Res.scroller.sewersOld.archeSmallFg_0.toTile(), greenGlow: true };
             var toTile3: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_1.toTile();
-            var archeSmallFg2: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile3, fg: hxd.Res.scroller.sewersOld.archeSmallFg_1.toTile(), greenGlow: false };
+            var archeSmallFg2: ArchTiles = { bg: toTile3, fg: hxd.Res.scroller.sewersOld.archeSmallFg_1.toTile(), greenGlow: false };
             var toTile4: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_2.toTile();
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            var nativeArray = new hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>(3);
+            var nativeArray = new hl.NativeArray<ArchTiles>(3);
             nativeArray[0] = archeSmallFg;
             nativeArray[1] = archeSmallFg2;
             nativeArray[2] = cast { bg: toTile4, fg: (cast loader.loadCache("scroller/sewersOld/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image).toTile(), greenGlow: false };
             ar = cast hl.types.ArrayObj.alloc(nativeArray);
         } else {
             var toTile5: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_0.toTile();
-            var archeSmallFg3: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile5, fg: hxd.Res.scroller.sewers.archeSmallFg_0.toTile(), greenGlow: true };
+            var archeSmallFg3: ArchTiles = { bg: toTile5, fg: hxd.Res.scroller.sewers.archeSmallFg_0.toTile(), greenGlow: true };
             var toTile6: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_1.toTile();
-            var archeSmallFg4: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile6, fg: hxd.Res.scroller.sewers.archeSmallFg_1.toTile(), greenGlow: false };
+            var archeSmallFg4: ArchTiles = { bg: toTile6, fg: hxd.Res.scroller.sewers.archeSmallFg_1.toTile(), greenGlow: false };
             var toTile7: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_2.toTile();
             var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            var nativeArray2 = new hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>(3);
+            var nativeArray2 = new hl.NativeArray<ArchTiles>(3);
             nativeArray2[0] = archeSmallFg3;
             nativeArray2[1] = archeSmallFg4;
             nativeArray2[2] = cast { bg: toTile7, fg: (cast loader2.loadCache("scroller/sewers/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image).toTile(), greenGlow: false };
@@ -333,7 +355,7 @@ class Sewer extends BiomeDisp {
     public override function renderFloorStamps(): Void {
         var decoGrid: Int;
         var wid: Int;
-        var t: { var end: Int; var start: Int; var wid: Int; var y: Int; };
+        var t: Tunnel;
         var decoGrid6: Int;
         var decoGrid7: Int;
         var decoGrid8: Int;
@@ -682,7 +704,7 @@ class Sewer extends BiomeDisp {
                 }
                 this.arPipes = ([] : Array<SewerPipe>);
                 var origin: SewerPipe = this.drawPipe(cx, cy, ([] : Array<SewerPipe>));
-                var off: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+                var off: Array<GridPoint> = ([] : Array<GridPoint>);
                 var belowCy: Int = cy + 1;
                 var lmap8: LevelMap = this.lmap;
                 var flag3: Bool = cx >= 0
@@ -1077,8 +1099,8 @@ class Sewer extends BiomeDisp {
                 this.arPipes = ([] : Array<SewerPipe>);
                 var origin: SewerPipe;
                 origin = this.drawPipe(cx, cy, ([] : Array<SewerPipe>));
-                var off: Array<{ var x: Int; var y: Int; }>;
-                off = ([] : Array<{ var x: Int; var y: Int; }>);
+                var off: Array<GridPoint>;
+                off = ([] : Array<GridPoint>);
                 var belowCy: Int = cy + 1;
                 var lmap15: LevelMap = this.lmap;
                 var flag16: Bool;
@@ -1262,7 +1284,7 @@ class Sewer extends BiomeDisp {
                     off.push({x:-1, y:0});
                 }
                 if (off.length > 0) {
-                    var offset: { var x: Int; var y: Int; };
+                    var offset: GridPoint;
                     offset = this.rng.arrayPick(cast off);
                     this.setPipes(origin, offset.x, offset.y);
                 }

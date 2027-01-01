@@ -13,6 +13,12 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef DecorSprite = {
+    var e: HSprite;
+    var s: Float;
+    var t: Float;
+}
+
 class Golem extends en.Mob {
     public static var __eclids: Array<Int> = [10527, 32068, 38538];
 
@@ -20,7 +26,7 @@ class Golem extends en.Mob {
     public var punchArea: tool.Area;
     @:s public var isAngry: Bool;
     public var fxPunch: HSprite;
-    public var orgues: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
+    public var orgues: Array<DecorSprite>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Golem", dmgTier, lifeTier);
@@ -45,7 +51,7 @@ class Golem extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.orgues = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
+        this.orgues = ([] : Array<DecorSprite>);
         var lib: SpriteLib = Assets.lib.get("atlas/golem.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {

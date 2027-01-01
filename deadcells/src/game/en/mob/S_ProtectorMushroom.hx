@@ -11,6 +11,7 @@ import libs.data.GetText;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
+import tool.GeomTypes.GridPoint;
 
 class S_ProtectorMushroom extends en.pet.PetMob {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_ProtectorMushroom {
@@ -93,20 +94,20 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
     }
 
-    public override function getJumpingSpot(): { var x: Int; var y: Int; } {
-        var pts: Array<{ var x: Int; var y: Int; }>;
+    public override function getJumpingSpot(): GridPoint {
+        var pts: Array<GridPoint>;
         var dist: Float;
         var distSq: Float;
-        var list: Array<{ var x: Int; var y: Int; }>;
-        var item2: { var x: Int; var y: Int; };
-        var item3: { var x: Int; var y: Int; };
+        var list: Array<GridPoint>;
+        var item2: GridPoint;
+        var item3: GridPoint;
         var levelMap: LevelMap;
         var result: Float;
-        var item4: { var x: Int; var y: Int; };
+        var item4: GridPoint;
         var room: Room;
         var levelMap2: LevelMap;
         if (this.cd.has("explode")) {
-            pts = ([] : Array<{ var x: Int; var y: Int; }>);
+            pts = ([] : Array<GridPoint>);
             for (e in this._level.getEntities(en.Mob)) {
                 var inRange: Bool;
                 if (e._team != this.parent._team && e.get_pf() != null) {
@@ -128,14 +129,14 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     inRange = false;
                 }
                 if (inRange) {
-                    list = ([] : Array<{ var x: Int; var y: Int; }>);
+                    list = ([] : Array<GridPoint>);
                     for (point in e.get_pf().getPoints()) {
                         list.push({ x: point.cx, y: point.cy });
                     }
                     pts = cast pts.concat(list);
                 }
             }
-            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>((cast pts : Array<{ var x: Int; var y: Int; }>));
+            var dh = new tool.DecisionHelper<GridPoint>((cast pts : Array<GridPoint>));
             dh.score(function(element1) {
                 item2 = element1;
                 var viewport: Viewport = this._level.viewport;

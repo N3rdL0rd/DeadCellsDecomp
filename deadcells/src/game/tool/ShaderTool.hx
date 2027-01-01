@@ -4,23 +4,34 @@ package tool;
 import shader.Base2d;
 import shader.ShaderCacheErrorManager;
 
+typedef ShaderErrorData = {
+    var missingCombinationLiteral: String;
+    var shaderLinker: String;
+    var timestamp: Float;
+}
+
+typedef ShaderInstanceData = {
+    var bits: Int;
+    var shader: hxsl.SharedShader;
+}
+
 class ShaderTool {
-    public static function getErrorDataFromRuntimeShader(r: hxsl.RuntimeShader): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
-        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
+    public static function getErrorDataFromRuntimeShader(r: hxsl.RuntimeShader): ShaderErrorData {
+        var shaderInstancesData: Array<ShaderInstanceData> = ([] : Array<ShaderInstanceData>);
         for (instance in r.spec.instances) {
             shaderInstancesData.push({ bits: instance.bits, shader: instance.shader });
         }
         return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
     }
 
-    public static function getErrorDataFromShaderList(shaderList: hxsl.ShaderList): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
+    public static function getErrorDataFromShaderList(shaderList: hxsl.ShaderList): ShaderErrorData {
         var shaders: Array<hxsl.Shader> = ([] : Array<hxsl.Shader>);
         while (shaderList != null) {
             var shaderListS: hxsl.Shader = shaderList.s;
             shaders.push(shaderList.s);
             shaderList = shaderList.next;
         }
-        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
+        var shaderInstancesData: Array<ShaderInstanceData> = ([] : Array<ShaderInstanceData>);
         for (shader2 in shaders) {
             shaderInstancesData.push({ bits: shader2.constBits, shader: shader2.shader });
         }
@@ -43,17 +54,17 @@ class ShaderTool {
         return new hxsl.ShaderList(shaderLinker, baseShaderList);
     }
 
-    public static function getShaderCacheErrorData(shaderInstances: Array<{ var bits: Int; var shader: hxsl.SharedShader; }>): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
+    public static function getShaderCacheErrorData(shaderInstances: Array<ShaderInstanceData>): ShaderErrorData {
         var missingCombinationStringBuf: StringBuf = new StringBuf();
         var shaderLinker: String = "" + ShaderCacheErrorManager.SHADER_LINKER_SYMBOL + "_undefined";
-        var shaderInstance: { var bits: Int; var shader: hxsl.SharedShader; } = null;
+        var shaderInstance: ShaderInstanceData = null;
         var bitsArray2: Array<Int> = ([] : Array<Int>);
         bitsArray2[29] = cast(null, Int);
         var bitsArray: Array<Int> = bitsArray2;
         var currentShaderConst: hxsl.SharedShader.ShaderConst;
         var shaderInstancesLength: Int = shaderInstances.length;
         for (i in 0...shaderInstancesLength) {
-            var shaderInstance2: { var bits: Int; var shader: hxsl.SharedShader; };
+            var shaderInstance2: ShaderInstanceData;
             shaderInstance2 = shaderInstances[i];
             shaderInstance = shaderInstance2;
             var shaderInstanceShader: hxsl.SharedShader;

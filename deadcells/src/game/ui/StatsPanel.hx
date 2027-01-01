@@ -54,7 +54,7 @@ class StatsPanel extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
-        var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
+        var controls: Array<FullControllerAction> = [
         cast { acts: [26, 27], label: Lang.t._("Défiler"), cond: (null : (Void -> Bool)) },
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);

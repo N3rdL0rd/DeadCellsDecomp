@@ -58,7 +58,7 @@ class Crypt extends BiomeDisp {
             var px: Int = dp.cx * 24;
             var py: Int = (dp.cy + 1) * 24;
             var phwid: Int;
-            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
+            var t: SizedTile;
             if (dp.wid >= 2) {
                 phwid = Std.int(dp.wid * 0.5 * 24.0);
                 if (this.skullWallDecksL.length > 0) {
@@ -93,7 +93,7 @@ class Crypt extends BiomeDisp {
             var px: Int = dp.cx * 24;
             var py: Int = dp.cy * 24;
             var phwid: Int;
-            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
+            var t: SizedTile;
             if (dp.wid >= 2) {
                 phwid = Std.int(dp.wid * 0.5 * 24.0);
                 if (this.skullCeilingDecksL.length > 0) {

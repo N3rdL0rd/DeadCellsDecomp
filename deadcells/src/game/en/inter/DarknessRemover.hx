@@ -14,12 +14,18 @@ import libs.misc.Color;
 import light.DarknessRemover as Pkg_light_DarknessRemover;
 import shader.GlowKey;
 
+typedef DarknessHole = {
+    var dr: Float;
+    var s: HSprite;
+    var scale: Float;
+}
+
 class DarknessRemover extends en.Interactive {
     public static var LOW_LIFE: Float = 0.2;
     public static var __eclids: Array<Int> = [47871, 47977, 38538];
 
     public var deferred: Pkg_light_DarknessRemover;
-    public var holes: Array<{ var dr: Float; var s: HSprite; var scale: Float; }>;
+    public var holes: Array<DarknessHole>;
     public var specular: HSprite;
     public var baseLightInt: Float;
     @:s public var permanent: Bool;
@@ -59,7 +65,7 @@ class DarknessRemover extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         this.deferred = new Pkg_light_DarknessRemover(null);
         this._level.scroller.addChildAt(this.deferred, Const.DP_FOREGROUND);
-        this.holes = ([] : Array<{ var dr: Float; var s: HSprite; var scale: Float; }>);
+        this.holes = ([] : Array<DarknessHole>);
         var s: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
         s.setCenterRatio(0.5, 0.5);
         var rotation: Float = Math.random() * 6.28;
@@ -132,9 +138,9 @@ class DarknessRemover extends en.Interactive {
         spr.set(null, (this.depleted ? "steleCurseSmallBroken" : (this.permanent ? "steleCurseBig" : "steleCurseSmall")));
         var glowColor: Int = (this.permanent ? 16745472 : 65490);
         var old: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
-        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
         nativeArray[0] = cast { inner: glowColor };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.spr.removeShader(old);
         (cast this.spr.addShader(new GlowKey(colorsData)) : GlowKey);
     }

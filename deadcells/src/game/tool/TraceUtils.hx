@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 package tool;
 
+typedef ExceptionInfos = {
+    var message: String;
+    var stack: String;
+}
+
 class TraceUtils {
     public static function traceWithException(ex: Dynamic, msg: String, ?pos: haxe.PosInfos): Void {
         var exceptionInfos = tool.TraceUtils.extractExceptionInfos(ex);
@@ -12,7 +17,7 @@ class TraceUtils {
         tool.log.LogUtils.logFatal('${exceptionInfos.message} \n ${exceptionInfos.stack}', pos);
     }
 
-    public static function extractExceptionInfos(ex: Dynamic): { var message: String; var stack: String; } {
+    public static function extractExceptionInfos(ex: Dynamic): ExceptionInfos {
         var ex2: String = null;
         var str: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
         try {

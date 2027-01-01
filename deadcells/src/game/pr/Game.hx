@@ -33,6 +33,17 @@ import steam.Api;
 import ui.LogManager;
 import ui.RewardPopup;
 import ui.ScoringInfo;
+import tool.ServerApi.LevelRunStats;
+import tool.ServerApi.RunStatsReport;
+import tool.SpeedrunData.TimedId;
+import tool.TwitchVote.TwitchVotePayload;
+
+typedef SavedPetState = {
+    var buffed: Float;
+    var item: tool.InventItem;
+    var oldCd: Float;
+    var skill: OldSkill;
+}
 
 class Game extends Process implements hxbit.Serializable {
     public static var ME: pr.Game;
@@ -46,7 +57,7 @@ class Game extends Process implements hxbit.Serializable {
     @:s public var hero: en.Hero;
     @:s public var curLevel: pr.Level;
     @:s public var subLevels: Array<pr.Level>;
-    @:s public var serverStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<String>; var runNum: Int; };
+    @:s public var serverStats: RunStatsReport;
     @:s public var nextTwitchGameplayMod: GameplayMod;
     @:s public var gameplayMods: Array<GameplayMod>;
     public var outlines: Array<HSprite>;
@@ -1356,7 +1367,7 @@ class Game extends Process implements hxbit.Serializable {
                         if (group == 0) {
                             var lastid: String = null;
                             if (id != "PrisonStart") {
-                                var mainPath = ([] : Array<{ var id: String; var t: Float; }>);
+                                var mainPath = ([] : Array<TimedId>);
                                 for (item5 in self.data.gameTimePerLevel) {
                                     var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
                                     if ((cast dataLevel.byId.get(item5.id) : Data.Level).group == Data.Level_group.MainLevels) {
@@ -1884,12 +1895,12 @@ class Game extends Process implements hxbit.Serializable {
         }
     }
 
-    public function saveHeroPetStates(): Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }> {
+    public function saveHeroPetStates(): Array<SavedPetState> {
         var item: tool.InventItem;
         var skill: OldSkill;
         var buffed: Float;
         var oldCd: Float;
-        var savedStates: Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }> = ([] : Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }>);
+        var savedStates: Array<SavedPetState> = ([] : Array<SavedPetState>);
         if (this.hero._level == null) {
             return savedStates;
         }
@@ -1943,7 +1954,7 @@ class Game extends Process implements hxbit.Serializable {
         return savedStates;
     }
 
-    public function resetPetSavedState(savedStates: Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }>): Void {
+    public function resetPetSavedState(savedStates: Array<SavedPetState>): Void {
         for (savedState in savedStates) {
             savedState.skill.resetCoolDown();
             savedState.skill.prepare(null);
@@ -2548,7 +2559,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.twitchServerSocket == null || !this.twitchServerSocket.connected) {
             return;
         }
-        var payload: Array<{ var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; }> = ([] : Array<{ var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; }>);
+        var payload: Array<TwitchVotePayload> = ([] : Array<TwitchVotePayload>);
         var twitchVotes: Array<tool.TwitchVote> = cast this.twitchVotes;
         for (e in twitchVotes) {
             payload.push(cast e.makeJsonObject());

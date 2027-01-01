@@ -20,6 +20,15 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
 import libs.misc.Tweenie;
 
+typedef KingsHandBossRushModifiers = {
+    var chargeChainAttack: Bool;
+    var enabled: Bool;
+    var hasShockers: Bool;
+    var stompChain: Int;
+    var stompChainNumber: Int;
+    var tougherElitePhase: Bool;
+}
+
 class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [50208, 44161, 32068, 38538];
 
@@ -32,7 +41,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var action: en.mob.boss.KHAction;
     @:s public var curActionTimeF: Float = 0.0;
     @:s public var shieldChargeCpt: Int = 0;
-    @:s public var bossRushModifiers: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
+    @:s public var bossRushModifiers: KingsHandBossRushModifiers;
     public var headPoint: tool.FPoint;
     public var playZone: Platform;
     public var scarf: tool.ScarfSegment.ScarfManager;
@@ -636,7 +645,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (value3) {
                 var arg0PlayZone: Platform = this.playZone;
-                var cx: { function hasNext(): Bool; function next(): Int; } = new IntIterator(arg0PlayZone.left, arg0PlayZone.left + arg0PlayZone.wid - 1 + 1);
+                var cx: Iterator<Int> = new IntIterator(arg0PlayZone.left, arg0PlayZone.left + arg0PlayZone.wid - 1 + 1);
                 while (cx.hasNext()) {
                     var cx: Int = cx.next();
                     this._level.fx.khRaiseStonesAt((cx + 0.5) * 24.0, (this.playZone.walkY + 1) * 24, 10197186, 5840463);
@@ -848,7 +857,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk11.dynOnExecute = (e) -> {
             var playZone: Platform;
-            var bossRushModifiers3: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
+            var bossRushModifiers3: KingsHandBossRushModifiers;
             atk11.playReleaseSfx(null, null);
             this._level.viewport.bumpAng(1.57, cast 2);
             var n11: Int = -this.dir;
@@ -866,7 +875,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rpUid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
             var spawnY=n12;    var width: Int = marker.width;
             var height: Int = marker.height;
-            var bossRushModifiers2: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; } = this.bossRushModifiers;
+            var bossRushModifiers2: KingsHandBossRushModifiers = this.bossRushModifiers;
             var n:Null<Int> = if(bossRushModifiers2.hasShockers){ (cast(inf12.props.count,Int):Int)-1; }else{ inf12.props.count; };
             var idx=0;var count=n;while(idx<cast(count,Int)){var i=idx++;
                 var value12:Float=this.playZone.left+5;        var tx: Float = value12 + (this.playZone.wid - 10 - 1) * i / (cast(n, Int) - 1) + Std.random(6) * (Std.random(2) * 2 - 1);
@@ -2810,7 +2819,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
                     }
-                    var bossRushModifiers: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
+                    var bossRushModifiers: KingsHandBossRushModifiers;
                     bossRushModifiers = this.bossRushModifiers;
                     bossRushModifiers.stompChainNumber--;
                 }

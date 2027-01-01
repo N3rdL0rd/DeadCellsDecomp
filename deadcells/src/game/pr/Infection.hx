@@ -5,18 +5,23 @@ import libs.Process;
 import libs.RandDeck;
 import libs.StdUtils.ArrayStd;
 
+typedef InfectionModifier = {
+    var isActive: Bool;
+    var value: Float;
+}
+
 class Infection extends Process {
     public var game: pr.Game;
     public var infectionTier: Int;
     public var rules: haxe.Constraints.IMap<String, pr.InfectionRule>;
     public var isLessThanTenPrctMobsLeft: Bool;
     public var gracePeriodSources: Array<en.Mob>;
-    public var chargeTeleportationValue: { var isActive: Bool; var value: Float; };
-    public var volteDivider: { var isActive: Bool; var value: Float; };
-    public var mobsSpeedMultiplier: { var isActive: Bool; var value: Float; };
-    public var heroDamageBonus: { var isActive: Bool; var value: Float; };
-    public var mobsDamageBonus: { var isActive: Bool; var value: Float; };
-    public var mobTpWithNeighbourRange: { var isActive: Bool; var value: Float; };
+    public var chargeTeleportationValue: InfectionModifier;
+    public var volteDivider: InfectionModifier;
+    public var mobsSpeedMultiplier: InfectionModifier;
+    public var heroDamageBonus: InfectionModifier;
+    public var mobsDamageBonus: InfectionModifier;
+    public var mobTpWithNeighbourRange: InfectionModifier;
     public var mobDeck: RandDeck<String>;
 
     public function new(game: pr.Game) {

@@ -18,7 +18,7 @@ import en.Active;
 class HeroActiveSkill implements hxbit.Serializable {
     @:s public var posId: Int;
     @:s public var entities: Array<en.Active>;
-    @:s public var timers: { var chargeF: Float; var coolDownF: Float; };
+    @:s public var timers: SkillTimers;
     public var key: Int;
     public var skill: OldSkill;
     public var uiSnd: hxd.res.Sound;

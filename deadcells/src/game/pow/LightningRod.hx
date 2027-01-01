@@ -13,6 +13,7 @@ import libs.misc.Lib;
 import Power;
 import tool.Weapon;
 import en.Active;
+import tool.InventItem.CountdownDisplay;
 
 class LightningRod extends Power {
     @:s public var rod: en.Rod;
@@ -44,7 +45,7 @@ class LightningRod extends Power {
             }
             return;
         }
-        item.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
+        item.getCountdown = function(): CountdownDisplay {
         var frames: Float = this.cd.getF("duration");
         return { i: Std.int(frames / this.cd.baseFps), max: null };
     };
@@ -131,7 +132,7 @@ class LightningRod extends Power {
         var color: Int = lineColor;
         var x: Float = rodX;
         var y: Float = rodCenterY;
-        var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, (null : { var __alloc: Int; }));
+        var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, (null : AllocPos));
         p.colorize(color);
         {
             var pT: h2d.Tile = p.t;
@@ -144,7 +145,7 @@ class LightningRod extends Power {
         p.scaleX = p.scaleY = 0.5;
         var n: Int = 5;
         for (i in 0...n) {
-            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), (null : { var __alloc: Int; }));
+            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), (null : AllocPos));
             var rnd2: Float = rnd(0.4, 0.6);
             p.maxAlpha = rnd2;
             p.alphaFlicker = 0.2;
@@ -165,7 +166,7 @@ class LightningRod extends Power {
         }
         n = 10;
         for (i in 0...n) {
-            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), (null : { var __alloc: Int; }));
+            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), (null : AllocPos));
             p.colorize(color);
             var rnd4: Float = rnd(2.0, 5.0);
             var dy: Float = y - p.y;

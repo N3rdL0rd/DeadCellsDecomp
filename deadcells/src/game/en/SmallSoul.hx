@@ -189,7 +189,7 @@ class SmallSoul extends Entity {
             var angTrail: Float = angTrail2;
             var p: HParticle;
             if (updateCore) {
-                p = fx2.allocExternal(customSbAdd, fxShieldBubble, 0.0, 0.0, (null : { var __alloc: Int; }));
+                p = fx2.allocExternal(customSbAdd, fxShieldBubble, 0.0, 0.0, (null : AllocPos));
                 {
                     p.colorize(mainColor);
                 }
@@ -203,7 +203,7 @@ class SmallSoul extends Entity {
                 var n: Int = (charged2 ? 5 : 2);
                 for (i in 0...n) {
                     var even: Bool = i % 2 == 0;
-                    p = fx.allocExternal(spriteBatch, assetCore, 0.0, 0.0, (null : { var __alloc: Int; }));
+                    p = fx.allocExternal(spriteBatch, assetCore, 0.0, 0.0, (null : AllocPos));
                     p.colorAnimS(colorCore, colorFlame, rnd(0.2, 0.3));
                     p.dx = 0.0;
                     p.dy = 0.0;
@@ -216,7 +216,7 @@ class SmallSoul extends Entity {
                     p.set_lifeS(0.8);
                 }
                 if (charged) {
-                    p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : { var __alloc: Int; }));
+                    p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : AllocPos));
                     {
                         p.colorize(0xFFFFFF);
                     }
@@ -228,7 +228,7 @@ class SmallSoul extends Entity {
                 }
             }
             if (eyeVisible) {
-                p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : { var __alloc: Int; }));
+                p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : AllocPos));
                 {
                     p.colorize(eyeColor);
                 }
@@ -244,7 +244,7 @@ class SmallSoul extends Entity {
                 i++;
                 var ang: Float = rnd(0.0, 6.28);
                 var dist: Int = 2;
-                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : entity.getFootX())) + cos(ang) * dist), ((entity.spr != null ? entity.spr.y : entity.getFootY())) + sin(ang) * dist, (null : { var __alloc: Int; }));
+                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : entity.getFootX())) + cos(ang) * dist), ((entity.spr != null ? entity.spr.y : entity.getFootY())) + sin(ang) * dist, (null : AllocPos));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;

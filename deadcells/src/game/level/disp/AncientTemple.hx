@@ -19,6 +19,21 @@ import libs.heaps.slib.SpritePivot;
 import light.PointLight;
 import shader.GlowKey;
 
+typedef GodRayMask = {
+    var mask: h2d.Mask;
+    var rays: Array<DynElem>;
+    var room: Room;
+}
+
+typedef HoleRay = {
+    var be: HSpriteBE;
+    var speed: Float;
+    var t: Float;
+    var x: Float;
+    var y: Float;
+    var z: Float;
+}
+
 class AncientTemple extends BiomeDisp {
     public var biome: String;
     public var glowShader: GlowKey;
@@ -29,10 +44,10 @@ class AncientTemple extends BiomeDisp {
     public var lightFxs: Array<HSpriteBE>;
     public var torchLights: Array<PointLight>;
     public var fxBgBatch: HSpriteBatch;
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
+    public var godRays: Array<GodRayMask>;
 
     public function new(p: pr.Level, m: LevelMap, biome: String) {
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
+        this.godRays = ([] : Array<GodRayMask>);
         super(p, m, null);
         this.biome = biome;
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
@@ -401,7 +416,7 @@ class AncientTemple extends BiomeDisp {
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
         be.colorize(addColor);
         var nrays: Int = (xmax - xmin) * 4;
-        var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
+        var rays: Array<HoleRay> = ([] : Array<HoleRay>);
         for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
             var be: HSpriteBE = assetsFx3.hbe_get(bgAddBatch, "fxGodray", 0.5, 0.0);
@@ -445,7 +460,7 @@ class AncientTemple extends BiomeDisp {
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
                 var grRoom2: Room = gr.room;
                 var ymid: Float = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
-                for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
+                for (e in (cast gr.rays : Array<HoleRay>)) {
                     var cosVal: Float = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float = (vp.x - xmid) * (1.0 - e.z);
@@ -473,7 +488,7 @@ class AncientTemple extends BiomeDisp {
             var viewport4: Viewport = levelFx.viewport;
             var value4: Float = viewport4.realY + viewport4.hei * 0.5 + 200.0;
             var py: Float = value3 + Math.random() * (value4 - value3) + levelFx.viewport.dy * 65.0;
-            var p: HParticle = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
+            var p: HParticle = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : AllocPos));
             var levelFx8: Fx = this.level.fx;
             var animYr: Float = (1.0 + Math.random()) * -1.0;
             var pT: h2d.Tile = p.t;
@@ -510,7 +525,7 @@ class AncientTemple extends BiomeDisp {
             var viewport9: Viewport = levelFx12.viewport;
             var value10: Float = viewport9.realY + viewport9.hei * 0.5 + 200.0;
             py = value9 + Math.random() * (value10 - value9) + levelFx12.viewport.dy * 65.0;
-            p = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
+            p = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : AllocPos));
             var levelFx13: Fx = this.level.fx;
             var animYr2: Float = (1.0 + Math.random()) * -1.0;
             var pT2: h2d.Tile = p.t;
@@ -614,7 +629,7 @@ class AncientTemple extends BiomeDisp {
             scrollerShadowColor2.set(0.9176470588235294, 0.2549019607843137, 0.06666666666666667);
         }
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.perlinNoise.toTexture();
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowColor, animationTextureMask: glowAnimationMask }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: glowColor, animationTextureMask: glowAnimationMask }];
         this.glowShader.setGlowDatas(colorsData);
         this.glowShader.setGlowDatas(colorsData);
         colorsData = [{ inner: glowColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];

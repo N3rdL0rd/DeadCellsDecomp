@@ -7,6 +7,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import ui.LightTip;
 import libs.data.GetText;
+import tool.GeomTypes.GridPoint;
 
 class PetMob extends en.Mob {
     public static function find(e: Entity, i: tool.InventItem): en.pet.PetMob {
@@ -107,14 +108,14 @@ class PetMob extends en.Mob {
     }, 0.5);
     }
 
-    public function getJumpingSpot(): { var x: Int; var y: Int; } {
+    public function getJumpingSpot(): GridPoint {
         var self = this;
         if (this.parent.get_pf() != null) {
-            var points: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            var points: Array<GridPoint> = ([] : Array<GridPoint>);
             for (pt in this.parent.get_pf().getPoints()) {
                 points.push({ x: pt.cx, y: pt.cy });
             }
-            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(points);
+            var dh = new tool.DecisionHelper<GridPoint>(points);
             for (i in 0...dh.elementsCount) {
                 if (!dh.all[i].out) {
                     var d: Float = Math.abs(self.parent.cx - dh.all[i].item.x);

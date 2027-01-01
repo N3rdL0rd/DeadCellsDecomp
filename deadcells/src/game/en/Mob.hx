@@ -35,6 +35,25 @@ import libs.misc.Lib;
 import shader.ColorSwapping;
 import ui.LifeBar;
 import ui.LogManager;
+import Entity.Affect;
+import tool.GeomTypes.GridPoint;
+
+typedef DelayedTurn = {
+    var dir: Int;
+    var tf: Int;
+}
+
+typedef QueuedOldSkill = {
+    @:optional var a: tool.skill.OldMobSkill;
+    @:optional var data: Null<Int>;
+    var reqTargetInArea: Bool;
+}
+
+typedef QueuedSkill = {
+    @:optional var a: tool.skill.MobSkill;
+    @:optional var data: Null<Int>;
+    var reqTargetInArea: Bool;
+}
 
 class Mob extends Entity {
     @:generated public static var __eclids: Array<Int> = [32068, 38538];
@@ -51,13 +70,13 @@ class Mob extends Entity {
         return this._infos;
     }
     @:s public var forcedBlueprint: String;
-    @:s public var delayedVolte: { var dir: Int; var tf: Int; };
+    @:s public var delayedVolte: DelayedTurn;
     @:s public var allowHitOverlapAnims: Bool;
     @:s public var attackeds: haxe.ds.IntMap<Bool>;
     public var oldSkills: Array<OldSkill>;
     public var skills: Array<tool.skill.Skill>;
-    public var queuedOldSkill: { @:optional var a: tool.skill.OldMobSkill; @:optional var data: Null<Int>; var reqTargetInArea: Bool; };
-    public var queuedSkill: { @:optional var a: tool.skill.MobSkill; @:optional var data: Null<Int>; var reqTargetInArea: Bool; };
+    public var queuedOldSkill: QueuedOldSkill;
+    public var queuedSkill: QueuedSkill;
     public var baseMoveSpeedMul: Float;
     public var baseMovePauseMul: Float;
     @:s public var move: tool.AutoMove;
@@ -1386,7 +1405,7 @@ class Mob extends Entity {
             t /= pow.Taunt.VOLTEDIVIDER;
         }
         var value: Float = t * 30.0;
-        var delayedVolte: { var dir: Int; var tf: Int; } = { dir: d, tf: Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))) };
+        var delayedVolte: DelayedTurn = { dir: d, tf: Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))) };
         this.delayedVolte = delayedVolte;
         this.onDelayedVolteStart();
         return false;
@@ -2352,7 +2371,7 @@ class Mob extends Entity {
                             var pf: Platform = this.get_pf();
                             var list8: Array<Int> = ([] : Array<Int>);
                             var intIterator: IntIterator = new IntIterator(pf.left, pf.left+pf.wid-1+1);
-                            var intIterator2: { function hasNext(): Bool; function next(): Int; } = intIterator;
+                            var intIterator2: Iterator<Int> = intIterator;
                             while (intIterator2.hasNext()) {
                                 var choice=intIterator2.next(); list8.push(choice);
                             }
@@ -3222,7 +3241,7 @@ class Mob extends Entity {
     public override function onDie(): Void {
         var item: tool.InventItem;
         var inf: Data.Affix;
-        var passedDoT: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
+        var passedDoT: Array<Affect>;
         var fn: ((Dynamic, Dynamic) -> Int);
         var t: Float;
         var inf2: Data.Affix;
@@ -3780,7 +3799,7 @@ class Mob extends Entity {
             if (this.affects[90].length > 0) {
                 var maxDotValue: Float = 0.0;
                 var passedDoT=this.affects[90];
-                passedDoT.sort(function(p1: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, p2: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Int {
+                passedDoT.sort(function(p1: Affect, p2: Affect): Int {
                     var value5: Float = p2.t * p2.val - p1.t * p1.val;
                     return Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 });
@@ -5137,7 +5156,7 @@ class Mob extends Entity {
 
     public function bleedStackExplosion(): Void {
         var totalDamage: Float = 0.0;
-        for (p in (cast this.affects[89] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
+        for (p in (cast this.affects[89] : Array<Affect>)) {
             totalDamage += p.val * (p.t / 60.0);
         }
         var atk: tool.atk.AttackData = (this._team == this._level.teamMob ? tool.atk.AttackUtils.createFromHero(null, totalDamage, null) : tool.atk.AttackUtils.createFromMob(null, totalDamage, null));
@@ -5316,7 +5335,7 @@ class Mob extends Entity {
                 var y: Float = fromY + sin(a) * d * ((1 + i) / n) + offY;
                 for (j in 0...5) {
                     var ang: Float = atan2(ly - y, lx - x);
-                    var p: HParticle = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
+                    var p: HParticle = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : AllocPos));
                     var c: Int = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
                     p.colorize(c);
                     p.setFadeS(rnd(0.6, 0.8) * (1.0 - i / n), 0.1 * j, 0.2 + 0.1 * j);
@@ -5959,7 +5978,7 @@ class Mob extends Entity {
             }
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
                 pfCells.push(x2);
@@ -6111,7 +6130,7 @@ class Mob extends Entity {
         if (inRange && this.eTeleport.isReady() && !this.cd.hasSetS("eliteTeleportCheck", 0.3, false) && !this.cd.has("eTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
                 pfCells.push(x2);
@@ -6201,7 +6220,7 @@ class Mob extends Entity {
         if (inRange && this.aggrTeleport.isReady() && !this.cd.hasSetS("aggrTeleportCheck", 0.45, false) && !this.cd.has("aggrTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
                 pfCells.push(x2);
@@ -6604,7 +6623,7 @@ class Mob extends Entity {
         if (!this.destroyed && !this.isUnconscious()) {
             if (this.delayedVolte != null) {
                 if (!this.aiLocked()) {
-                    var delayedVolte: { var dir: Int; var tf: Int; };
+                    var delayedVolte: DelayedTurn;
                     delayedVolte = this.delayedVolte;
                     delayedVolte.tf--;
                     if (this.delayedVolte.tf <= 0) {
@@ -6925,7 +6944,7 @@ class Mob extends Entity {
         return this.snap(pt);
     }
 
-    public function snap(pt: { var x: Int; var y: Int; }): tool.FPoint {
+    public function snap(pt: GridPoint): tool.FPoint {
         var levelMap: LevelMap = this.getLevelMap();
         var ptX: Int = pt.x;
         var abovePtY: Int = pt.y - 1;

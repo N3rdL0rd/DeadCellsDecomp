@@ -144,7 +144,7 @@ class HookChainSurvival extends Process {
             glowShader = new GlowKey(null);
             (cast this.grappling.addShader(glowShader) : GlowKey);
         }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16761666 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 16761666 }] : Array<GlowKeyParams>);
         glowShader.setGlowDatas(colorsData);
     }
 
@@ -372,7 +372,7 @@ class HookChainSurvival extends Process {
             }
             if (sp == null) {
                 sp = this.grappling.lib.h_get(this.grappling.groupName, this.grappling.frame, 1.0, 0.5);
-                var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
                 nativeArray[0] = cast { inner: 16761666 };
                 (cast sp.addShader(new GlowKey(cast hl.types.ArrayObj.alloc(nativeArray))) : GlowKey);
                 this.owner._level.scroller.addChildAt(sp, Const.DP_ROOM_MAIN);

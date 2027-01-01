@@ -7,6 +7,14 @@ import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
+typedef WeaponCandidates = {
+    var map: (WeaponCandidate -> tool.InventItem) -> Array<tool.InventItem>;
+}
+
+typedef WeaponCandidate = {
+    var id: Data.ItemKind;
+}
+
 class RandomWeaponSpawner extends Entity {
     public static var QUALITY_LEVEL_COUNT: Int = 3;
     public static var lootGen: level.LootGen;
@@ -79,7 +87,7 @@ class RandomWeaponSpawner extends Entity {
     public function spawnItem(inArmory: Bool): en.inter.ItemDrop {
         var rnd: Int = Std.random(999);
         this.rseed = new Rand(this.baseSeed + rnd);
-        var possibleWeapons: { var map: ({ id: Data.ItemKind } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
+        var possibleWeapons: WeaponCandidates = this.getPossibleWeapons();
         var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id.toString(), null))));
         decisionHelper.remove(function(element1) return !this.isUnique(element1));
         decisionHelper.score(function(element2) {

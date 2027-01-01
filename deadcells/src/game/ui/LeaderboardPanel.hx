@@ -15,6 +15,25 @@ import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 
+typedef Leaderboard = {
+    var date: String;
+    var index: Int;
+    var scores: Array<LeaderboardEntry>;
+    var seed: Int;
+}
+
+typedef LeaderboardEntry = {
+    var date: Float;
+    var isFriend: Bool;
+    var isMine: Bool;
+    var name: String;
+    var pos: Int;
+    var run: Int;
+    var score: Int;
+    var state: Int;
+    var time: Int;
+}
+
 class LeaderboardPanel extends Process {
     public var ts: TitleScreen;
     public var mainFlow: FlowBox;
@@ -35,7 +54,7 @@ class LeaderboardPanel extends Process {
     public var loading: Bool;
     public var loadingFadePos: Float;
     public var loadingFadeTgt: Float;
-    public var data: { var date: String; var index: Int; var scores: Array<{ var date: Float; var isFriend: Bool; var isMine: Bool; var name: String; var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }>; var seed: Int; };
+    public var data: Leaderboard;
     public var loadingLabel: Text;
     public var isLocked: Bool;
     public var afterDispose: (Void -> Void);
@@ -185,7 +204,7 @@ class LeaderboardPanel extends Process {
 
     public function endLoading(res: tool.Result): Void {
         if (!this.destroyed) {
-            var d: { var date: String; var index: Int; var scores: Array<{ var date: Float; var isFriend: Bool; var isMine: Bool; var name: String; var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }>; var seed: Int; };
+            var d: Leaderboard;
             switch (res) {
                 case Error(s):
                 case Data(payload):

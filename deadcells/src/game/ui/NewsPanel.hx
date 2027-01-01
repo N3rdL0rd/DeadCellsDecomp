@@ -6,8 +6,15 @@ import ui.Process;
 import ui.Text;
 import ui.UIBox;
 
+typedef NewsEntry = {
+    var image: String;
+    var text: String;
+    var title: String;
+    var url: String;
+}
+
 class NewsPanel extends Process {
-    public static var data: { var image: String; var text: String; var title: String; var url: String; };
+    public static var data: NewsEntry;
 
     public var hidden: Bool;
     public var inter: h2d.Interactive;

@@ -12,6 +12,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.Ghost;
 import shader.NormalMap;
+import tool.GeomTypes.GridPoint;
 
 class AdeleScytheGhost extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, sprData: SprData): en.pet.AdeleScytheGhost {
@@ -29,7 +30,7 @@ class AdeleScytheGhost extends en.Mob {
     public var explosionInf: Data.Mob_skill;
     public var teleport: tool.skill.OldMobSkill;
     public var teleportInf: Data.Mob_skill;
-    public var teleportSpot: { var x: Int; var y: Int; };
+    public var teleportSpot: GridPoint;
     public var item: tool.InventItem;
     public var minHpMul: Float = 120.0;
     public var maxHpMul: Float = 300.0;
@@ -1463,11 +1464,11 @@ class AdeleScytheGhost extends en.Mob {
         return mobs;
     }
 
-    public function getTeleportSpot(): { var x: Int; var y: Int; } {
+    public function getTeleportSpot(): GridPoint {
         if (this.parent.get_pf() == null) {
             return null;
         }
-        var list: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+        var list: Array<GridPoint> = ([] : Array<GridPoint>);
         for (point in this.parent.get_pf().getPoints()) {
             list.push({ x: point.cx, y: point.cy });
         }

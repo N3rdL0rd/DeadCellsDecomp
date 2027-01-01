@@ -1,6 +1,14 @@
 // This file has been completely decompiled.
 package tool.log;
 
+import tool.log.LogUtils.LogEntry;
+
+typedef FileOutputConfig = {
+    var bufferSize: Int;
+    var logDir: String;
+    var logPrefix: String;
+}
+
 class BufferedFileOutput implements tool.log.ILogOutput {
     public var BUFFER_SIZE: Int;
     public var logDir: String;
@@ -8,7 +16,7 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     public var logFile: String;
     public var buffer: tool.RingBuffer;
 
-    public function new(data: { var bufferSize: Int; var logDir: String; var logPrefix: String; }) {
+    public function new(data: FileOutputConfig) {
         this.logPrefix = "";
         this.logDir = "logs/";
         this.BUFFER_SIZE = 100;
@@ -44,13 +52,13 @@ class BufferedFileOutput implements tool.log.ILogOutput {
         }
     }
 
-    public function receiveLog(logEntry: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void {
+    public function receiveLog(logEntry: LogEntry): Void {
         this.buffer.push(cast logEntry);
     }
 
     public function saveLogs(): Void {
         var next: Dynamic = null;
-        var log2: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = null;
+        var log2: LogEntry = null;
         var logText: String;
         var f: sys.io.FileOutput = null;
         try {

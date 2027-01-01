@@ -99,6 +99,43 @@ import shader.NormalMap;
 import steam.Api;
 import ui.Process as Pkg_ui_Process;
 import ui.hud.MiniMap;
+import Viewport.ViewportRect;
+import en.ltrap.Lava.LavaArea;
+typedef PendingLoot = {
+    var cx: Int;
+    var cy: Int;
+    var k: LootType;
+    var t: Float;
+}
+
+typedef CircularCollisionData = {
+    var combinedRadius: Float;
+    var combinedSquareDistance: Float;
+    var distX: Float;
+    var distY: Float;
+    var hasCollision: Bool;
+}
+
+typedef RoomMarker = {
+    var m: Marker;
+    var r: Room;
+}
+
+typedef PlatformCell = {
+    var cx: Int;
+    var cy: Int;
+    var pf: Platform;
+}
+
+typedef MousePosition = {
+    var cx: Int;
+    var cy: Int;
+    var gx: Int;
+    var gy: Int;
+    var sx: Int;
+    var sy: Int;
+}
+
 #end
 
 @entitiesByClassUsed(40423, 26113, 63942, 35936, 43084, 62401, 40893, 6950, 14796, 6565, 40219, 17578, 40487, 53828, 50208, 65130, 34100, 35699, 24919, 31357, 13045, 28900, 40139, 17725, 55332, 36422, 43653, 8361, 13170, 8735, 8914, 15555, 42996, 60101, 53100, 29468, 43454, 59993, 39194, 23316, 33887, 11511, 47958, 35982, 16616, 13726, 64573, 46303, 31246, 62075, 35335, 57687, 12691, 47246, 7928, 44161, 25270, 34558, 14634, 33982, 36676, 18300, 12619, 34212, 41524, 20797, 52880, 17814, 38651, 31269, 56619, 38199, 4391, 22462, 16132, 19444, 29422, 5471, 4550, 58390, 60887, 60619, 48490, 59846, 50608, 63310, 38784, 21542, 8961, 24790, 40569, 47065, 19054, 54831, 40602, 37380, 51661, 60421, 32011, 29730, 20446, 24519, 44218, 64804, 13827, 19859, 12534, 63440, 64105, 30847, 28307, 9227, 54511, 3929, 35915, 35400, 34542, 5789, 33156, 18328, 51492, 7136, 56485, 1386, 11020, 46206, 29558, 32699, 26073, 65409, 55878, 48324, 3848, 23651, 63211, 4310, 35861, 45184, 43511, 31900, 56343, 151, 52764, 43886, 14369, 46930, 21201, 56468, 37908, 60264, 56837, 9440, 47407, 35390, 776, 51275, 6498, 53571, 63654, 30924, 24137, 47871, 9101, 53044, 27191, 53248, 22099, 32866, 28006, 55333, 35093, 1036, 10295, 51765, 27854, 21430, 42100, 44356, 63924, 31092, 54953, 36249, 33199, 8566, 23410, 12895, 23388, 37167, 14325, 3370, 940, 39940, 41031, 44837, 58953, 56728, 584, 16736, 39158, 52045, 6106, 48197, 25094, 11059, 32068, 37352, 35645, 41441, 47977, 17969, 60929, 45246, 27931, 8781, 40955, 15413, 23126, 19478, 51893, 36999, 31366, 62480, 1428, 26020, 30318, 38538)
@@ -134,7 +171,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     @:s public var lastHeroCY: Int;
     @:s public var powers: Array<Power>;
     public var powersLocked: Bool;
-    @:s public var newLoots: Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }>;
+    @:s public var newLoots: Array<PendingLoot>;
     public var entitiesGC: Array<Entity>;
     public var uiProcesses: Array<Pkg_ui_Process>;
     public var sbUi: HSpriteBatch;
@@ -171,9 +208,9 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public var levelSignals: tool.signals.LevelSignals;
     public var cirColEntitiesBuffer: Array<Entity>;
     public var currentCirColEntitiesCount: Int = 0;
-    public var currentCollisionData: { var combinedRadius: Float; var combinedSquareDistance: Float; var distX: Float; var distY: Float; var hasCollision: Bool; } = { hasCollision: false, combinedSquareDistance: 0.0, combinedRadius: 0.0, distX: 0.0, distY: 0.0 };
+    public var currentCollisionData: CircularCollisionData = { hasCollision: false, combinedSquareDistance: 0.0, combinedRadius: 0.0, distX: 0.0, distY: 0.0 };
     public var freezeIdCooldown: Int = 0;
-    public var newViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = null;
+    public var newViewportRect: ViewportRect = null;
     @:s public var isCursed: Bool = false;
 
     public dynamic function onMusicInitialized(): Void {
@@ -230,7 +267,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         this.lastHeroCX = this.lastHeroCY = 0;
         var cy: Int;
-        this.newLoots = ([] : Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }>);
+        this.newLoots = ([] : Array<PendingLoot>);
         this.boss = null;
         this.reparsePlatformPointsNeeded = ([] : Array<tool.CPoint>);
         var rseed: Rand = new Rand(this.map.seed);
@@ -319,7 +356,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 }
             }
         }
-        var trapSpots: Array<{ var m: Marker; var r: Room; }> = ([] : Array<{ var m: Marker; var r: Room; }>);
+        var trapSpots: Array<RoomMarker> = ([] : Array<RoomMarker>);
         this.spawnEntitiesInAllRooms(rseed, trapSpots, cineTrans);
         this.adjustLavaBounds();
         Lib.shuffleArray((cast trapSpots : Array<Dynamic>), rseed.random);
@@ -372,7 +409,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         return value;
     }
 
-    public function spawnEntitiesInAllRooms(rseed: Rand, trapSpots: Array<{ var m: Marker; var r: Room; }>, cineTrans: cine.LevelTransition): Void {
+    public function spawnEntitiesInAllRooms(rseed: Rand, trapSpots: Array<RoomMarker>, cineTrans: cine.LevelTransition): Void {
         for (r in this.map.rooms) {
             Boot.tryRender();
             var randomWeaponSpawnersCount: Int = 0;
@@ -2526,7 +2563,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (r in this.map.rooms) {
             for (item in (cast r.secretLevels : Array<tool.InventItem>)) {
                 var pfs: Array<Platform> = this.map.getRoomPlatforms(r.id, false);
-                var pts: Array<{ var cx: Int; var cy: Int; var pf: Platform; }> = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
+                var pts: Array<PlatformCell> = ([] : Array<PlatformCell>);
                 for (pf in pfs) {
                     var pfLeft: Int = pf.left;
                     var rX: Int = r.x;
@@ -2577,11 +2614,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         }
                     }
                 }
-                var pts2: Array<{ var cx: Int; var cy: Int; var pf: Platform; }> = pts;
+                var pts2: Array<PlatformCell> = pts;
                 var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(pts2);
                 for (i in 0...dh.elementsCount) {
                     if (!dh.all[i].out) {
-                        if ((cast dh.all[i].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 1) {
+                        if ((cast dh.all[i].item : PlatformCell).pf.wid <= 1) {
                             dh.all[i].out = true;
                         }
                     }
@@ -2589,7 +2626,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i2 in 0...dh.elementsCount) {
                     var flag5: Bool;
                     if (!dh.all[i2].out) {
-                        var item2: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i2].item;
+                        var item2: PlatformCell = dh.all[i2].item;
                         flag5 = item2.pf.hasRoomType("Trap_1") || item2.pf.hasRoomType("Trap_2") || item2.pf.hasRoomType("Trap_3");
                     } else {
                         flag5 = false;
@@ -2601,51 +2638,51 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i3 in 0...dh.elementsCount) {
                     if (!dh.all[i3].out) {
                         var all: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i3];
-                        all.score += ((cast dh.all[i3].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.occupiedCount == 0 ? 5.0 : 0.0);
+                        all.score += ((cast dh.all[i3].item : PlatformCell).pf.occupiedCount == 0 ? 5.0 : 0.0);
                     }
                 }
                 for (i4 in 0...dh.elementsCount) {
                     if (!dh.all[i4].out) {
                         var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
-                        all2.score += ((cast dh.all[i4].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 2 ? -10.0 : 0.0);
+                        all2.score += ((cast dh.all[i4].item : PlatformCell).pf.wid <= 2 ? -10.0 : 0.0);
                     }
                 }
                 for (i5 in 0...dh.elementsCount) {
                     if (!dh.all[i5].out) {
                         var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
-                        all3.score += ((cast dh.all[i5].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid == 3 ? 10.0 : 0.0);
+                        all3.score += ((cast dh.all[i5].item : PlatformCell).pf.wid == 3 ? 10.0 : 0.0);
                     }
                 }
                 for (i6 in 0...dh.elementsCount) {
                     if (!dh.all[i6].out) {
                         var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i6];
-                        all4.score += ((cast dh.all[i6].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 4 ? 2.0 : 0.0);
+                        all4.score += ((cast dh.all[i6].item : PlatformCell).pf.wid <= 4 ? 2.0 : 0.0);
                     }
                 }
                 for (i7 in 0...dh.elementsCount) {
                     if (!dh.all[i7].out) {
                         var all5: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
-                        all5.score += ((cast dh.all[i7].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 6 ? 1.0 : 0.0);
+                        all5.score += ((cast dh.all[i7].item : PlatformCell).pf.wid <= 6 ? 1.0 : 0.0);
                     }
                 }
                 for (i8 in 0...dh.elementsCount) {
                     if (!dh.all[i8].out) {
                         var all6: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
-                        var rpItem: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i8].item;
+                        var rpItem: PlatformCell = dh.all[i8].item;
                         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = seed;
                         all6.score += ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;
                     }
                 }
                 var best: Dynamic = dh.getBest();
-                var pt: { var cx: Int; var cy: Int; var pf: Platform; } = best;
+                var pt: PlatformCell = best;
                 if (pt == null) {
                     continue;
                 }
                 var lcx: Int = pt.cx;
                 var lcy: Int = pt.cy;
                 var lpf: Platform = pt.pf;
-                pts = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
+                pts = ([] : Array<PlatformCell>);
                 for (pf in pfs) {
                     var pfLeft2: Int = pf.left;
                     var rX2: Int = r.x;
@@ -2677,7 +2714,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i9 in 0...dh.elementsCount) {
                     var flag8: Bool;
                     if (!dh.all[i9].out) {
-                        var item3: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i9].item;
+                        var item3: PlatformCell = dh.all[i9].item;
                         var cx2: Float = item3.cx;
                         var cy2: Float = item3.cy;
                         flag8 = (cx2 - lcx) * (cx2 - lcx) + (cy2 - lcy) * (cy2 - lcy) <= 25.0;
@@ -2691,7 +2728,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i10 in 0...dh.elementsCount) {
                     var flag9: Bool;
                     if (!dh.all[i10].out) {
-                        var item4: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i10].item;
+                        var item4: PlatformCell = dh.all[i10].item;
                         var levelMap: LevelMap = rpOwner.map;
                             var spotK12: Int = 0;
                         var cellIdx: Int = item4.cx + item4.cy * levelMap.wid;
@@ -2724,7 +2761,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 }
                 for (i11 in 0...dh.elementsCount) {
                     if (!dh.all[i11].out) {
-                        var item5: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i11].item;
+                        var item5: PlatformCell = dh.all[i11].item;
                         var cx3: Float = item5.cx;
                         var cy3: Float = item5.cy;
                         var all7: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i11];
@@ -2734,7 +2771,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i12 in 0...dh.elementsCount) {
                     if (!dh.all[i12].out) {
                         var all8: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i12];
-                        var rpItem: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i12].item;
+                        var rpItem: PlatformCell = dh.all[i12].item;
                         var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = seed2;
                         all8.score += ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;
@@ -2742,7 +2779,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 }
                 for (i13 in 0...dh.elementsCount) {
                     if (!dh.all[i13].out) {
-                        var item6: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[i13].item;
+                        var item6: PlatformCell = dh.all[i13].item;
                         var pf2: Platform = item6.pf;
                         var cx4: Int = item6.cx;
                         var height: Null<Int> = (cx4 - pf2.left < 0 || cx4 - pf2.left >= pf2.heights.length ? null : pf2.heights[cx4 - pf2.left]);
@@ -3767,7 +3804,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 if (!hasCollision2) {
                     continue;
                 }
-                var currentCollisionData: { var combinedRadius: Float; var combinedSquareDistance: Float; var distX: Float; var distY: Float; var hasCollision: Bool; };
+                var currentCollisionData: CircularCollisionData;
                 currentCollisionData = this.currentCollisionData;
                 var distX2: Float = 0.0;
                 var distY2: Float = 0.0;
@@ -3813,7 +3850,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
     }
 
-    public function getMouse(): { var cx: Int; var cy: Int; var gx: Int; var gy: Int; var sx: Int; var sy: Int; } {
+    public function getMouse(): MousePosition {
         var gx: Int = hxd.Window.getInstance().get_mouseX();
         var gy: Int = hxd.Window.getInstance().get_mouseY();
         var sx: Int = Std.int((gx - this.scroller.x) / this.scroller.scaleX);
@@ -4392,7 +4429,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         return false;
     }
 
-    public function spawnEntitiesFromMarkers(r: Room, rseed: Rand, trapSpots: Array<{ var m: Marker; var r: Room; }>): Int {
+    public function spawnEntitiesFromMarkers(r: Room, rseed: Rand, trapSpots: Array<RoomMarker>): Int {
         var randomWeaponSpawnersCount: Int = 0;
         for (m in r.markers) {
             var cx: Int = m.cx + r.x;
@@ -5605,7 +5642,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function adjustLavaBounds(): Void {
-        var list: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = ([] : Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>);
+        var list: Array<LavaArea> = ([] : Array<LavaArea>);
         for (item in this.getEntities(en.ltrap.Lava)) {
             list.push({ e: item, rect: new tool.CRect(item.cx, item.cy, item.cwid, item.chei) });
         }

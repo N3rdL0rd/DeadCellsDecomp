@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 package light;
 
+typedef DepthIndex = {
+    var layerIndex: Int;
+    var objectIndex: Int;
+}
+
 class DepthMap {
     public var depthByObjects: haxe.ds.ObjectMap<Dynamic,Dynamic>;
     public var maxDepth: Int;
@@ -24,14 +29,14 @@ class DepthMap {
 
     public function getLayerDepth(object: h2d.Object): Float {
         if (this.depthByObjects.exists(object)) {
-            return this.computeLayerDepth((cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).layerIndex);
+            return this.computeLayerDepth((cast this.depthByObjects.get(object) : DepthIndex).layerIndex);
         }
         return 0.0;
     }
 
     public function getObjectDepth(object: h2d.Object): Float {
         if (this.depthByObjects.exists(object)) {
-            return this.computeObjectDepth((cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).objectIndex);
+            return this.computeObjectDepth((cast this.depthByObjects.get(object) : DepthIndex).objectIndex);
         }
         return 0.0;
     }
@@ -89,8 +94,8 @@ class DepthMap {
 
     public function addObject(object: h2d.Object, layerIndex: Int): Void {
         if (this.depthByObjects.exists(object)) {
-            (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).layerIndex = layerIndex;
-            (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).objectIndex = this.currentObjectIndex++;
+            (cast this.depthByObjects.get(object) : DepthIndex).layerIndex = layerIndex;
+            (cast this.depthByObjects.get(object) : DepthIndex).objectIndex = this.currentObjectIndex++;
         } else {
             this.depthByObjects.set(object, { layerIndex: layerIndex, objectIndex: this.currentObjectIndex++ });
         }

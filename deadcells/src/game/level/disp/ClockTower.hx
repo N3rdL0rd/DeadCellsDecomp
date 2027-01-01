@@ -30,6 +30,7 @@ import light.Scatterer;
 import shader.GlowKey;
 import shader.LScatContrib;
 import shader.NormalMap;
+import level.disp.Astrolab.CornerTile;
 
 class ClockTower extends BiomeDisp {
     public var biome: String;
@@ -54,7 +55,7 @@ class ClockTower extends BiomeDisp {
             this.sbAlcovesTorches.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.sbAlcovesTorches, Const.DP_ROOM_WALLS_FX);
         }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 4438814, outer: 2509740 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 4438814, outer: 2509740 }];
         this.glowShader = new GlowKey(colorsData);
         this.groupFrontWalls.addShader(this.glowShader);
         this.sprites = ([] : Array<HSprite>);
@@ -101,7 +102,7 @@ class ClockTower extends BiomeDisp {
         var t2: h2d.Tile;
         for (c in corners) {
             var flip: Bool = false;
-            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; } = null;
+            var t: SizedTile = null;
             switch (Type.enumIndex(c.type)) {
                 case 0:
                     t = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
@@ -124,8 +125,8 @@ class ClockTower extends BiomeDisp {
             var abortFlags: Int = DecoFlags.mask(Collision);
             super.addPixelTile(this.groupFrontWalls, t2, c.x * 24, c.y * 24, null, abortFlags, null, null, null, null);
         }
-        var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }];
-        var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }];
+        var topCornerTiles: Array<CornerTile> = [{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }];
+        var botCornerTiles: Array<CornerTile> = [{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }];
         var innerSel2: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.NotEqual, 0, null);
         var outerSel2: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, DecoFlags.mask(Collision), null);
         corners = this.lmap.parser.getCorners(innerSel2, outerSel2, true);
@@ -146,7 +147,7 @@ class ClockTower extends BiomeDisp {
                     hdir = -1;
                     vdir = -1;
             }
-            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
+            var cornerTiles: Array<CornerTile> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib = this.level.slib;
                 var rpName = ct.tileName;

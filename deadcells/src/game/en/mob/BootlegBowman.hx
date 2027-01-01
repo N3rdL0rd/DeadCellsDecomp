@@ -8,11 +8,22 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
+import tool.GeomTypes.GridPoint;
+
+typedef FleeDestination = {
+    @:optional var jumpDest: GridPoint;
+    var jumpOrigin: tool.CPoint;
+}
+
+typedef FleeJump = {
+    var jumpDest: GridPoint;
+    var jumpOrigin: tool.CPoint;
+}
 
 class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static var __eclids: Array<Int> = [14634, 16926, 32068, 38538];
 
-    @:s public var fleeDestination: { @:optional var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = null;
+    @:s public var fleeDestination: FleeDestination = null;
     public var bowAtk: tool.skill.OldMobSkill;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
@@ -188,7 +199,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         }
         return result;
     };
-        this.teleJump.chooseDestination = function(): { var x: Int; var y: Int; } {
+        this.teleJump.chooseDestination = function(): GridPoint {
         if (this.fleeDestination != null && this.fleeDestination.jumpDest != null) {
             return this.fleeDestination.jumpDest;
         }
@@ -258,7 +269,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         if (pf == null) {
             return;
         }
-        var jumpChoices: Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = ([] : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>);
+        var jumpChoices: Array<FleeJump> = ([] : Array<FleeJump>);
         for (jumpOrigin in pf.getPoints()) {
             var teleJumpInfos: Data.Mob_skill = this.teleJump.infos;
             var props: Data.Mob_skill_props;
@@ -598,7 +609,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             }
             jumpChoices.push({ jumpOrigin: jumpOrigin, jumpDest: chooser.getBest() });
         }
-        var chooser = new tool.DecisionHelper((cast jumpChoices : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>));
+        var chooser = new tool.DecisionHelper((cast jumpChoices : Array<FleeJump>));
         if (this.aTarget.get_pf() == pf) {
             for (i8 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i8].out) {
@@ -654,7 +665,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                 var all15 = chooser.all[i11];
                 var score: Float = all15.score;
                 var all3 = chooser.all[i11];
-                all15.score = score + ((cast all3.item : { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }).jumpDest == null ? -100.0 : 0.0);
+                all15.score = score + ((cast all3.item : FleeJump).jumpDest == null ? -100.0 : 0.0);
             }
         }
         for (i12 in 0...(chooser.elementsCount)) {

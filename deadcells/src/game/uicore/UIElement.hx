@@ -2,6 +2,7 @@
 package uicore;
 
 import libs.misc.Tweenie;
+import uicore.InteractiveComponent.ActionStatus;
 
 class UIElement {
     public var root: h2d.Object;
@@ -243,7 +244,7 @@ class UIElement {
     public function bindDefaultActions(): Void {
     }
 
-    public function registerActionCb(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void)): Void {
+    public function registerActionCb(action: Int, cb: ((ActionStatus) -> Void)): Void {
         if (this.interactiveComponent == null) {
             this.initInteractive();
         }
@@ -253,8 +254,8 @@ class UIElement {
         this.interactiveComponent.registerCallback(action, cb);
     }
 
-    public function registerUnhandledActionCb(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void), markHandledAfter: Bool): Void {
-        var wrapperCb = function(actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }) {
+    public function registerUnhandledActionCb(action: Int, cb: ((ActionStatus) -> Void), markHandledAfter: Bool): Void {
+        var wrapperCb = function(actionStatus: ActionStatus) {
             if (actionStatus.handled) {
                 return;
             }
@@ -266,7 +267,7 @@ class UIElement {
         this.registerActionCb(action, wrapperCb);
     }
 
-    public function handleAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
+    public function handleAction(action: Int, actionStatus: ActionStatus): Void {
         if (actionStatus.mouse) {
             this.handleMouseAction(action, actionStatus);
         } else {
@@ -274,7 +275,7 @@ class UIElement {
         }
     }
 
-    public function handleKeyAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
+    public function handleKeyAction(action: Int, actionStatus: ActionStatus): Void {
         if (!this.selected) {
             return;
         }
@@ -286,7 +287,7 @@ class UIElement {
         }
     }
 
-    public function handleMouseAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
+    public function handleMouseAction(action: Int, actionStatus: ActionStatus): Void {
         if (this.interactiveComponent != null) {
             this.interactiveComponent.handleAction(action, actionStatus);
         }

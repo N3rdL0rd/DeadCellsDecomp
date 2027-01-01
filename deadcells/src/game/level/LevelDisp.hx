@@ -35,6 +35,12 @@ import shader.GlowKey;
 import shader.GradientMap;
 import shader.NormalMap;
 import shader.ReflectIgnored;
+import tool.GeomTypes.GridPoint;
+
+typedef MeasuredTile = {
+    var t: h2d.Tile;
+    var w: Int;
+}
 
 class LevelDisp extends Process {
     public var lmap: LevelMap;
@@ -97,7 +103,7 @@ class LevelDisp extends Process {
         }
         this.initGroups();
         this.loadRenderConf(null);
-        var glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var glowDatas: Array<GlowKeyParams> = ([] : Array<GlowKeyParams>);
         var glowShader: GlowKey = null;
         var tileGroup = this.groupFrontWallProps.getTileGroups();
         while (tileGroup.hasNext()) {
@@ -115,7 +121,7 @@ class LevelDisp extends Process {
         }
         glowDatas.push({ inner: 1639980 });
         glowShader.setGlowDatas(glowDatas);
-        glowDatas = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        glowDatas = ([] : Array<GlowKeyParams>);
         var shader2: GlowKey = (cast this.sbLevelPropsFront.getShader(GlowKey) : GlowKey);
         glowShader = shader2;
         if (shader2 != null) {
@@ -341,7 +347,7 @@ class LevelDisp extends Process {
         }
     }
 
-    public function addLevelAssetsGlow(glowColorData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>): Void {
+    public function addLevelAssetsGlow(glowColorData: Array<GlowKeyParams>): Void {
         var glowShader: GlowKey = new GlowKey(glowColorData);
         this.groupBackWalls.addShader(glowShader);
         this.groupBackWallProps.addShader(glowShader);
@@ -660,7 +666,7 @@ class LevelDisp extends Process {
             (cast bitmap2.addShader(this.cloudShader) : Foggy);
         }
         if (inf.innerGlow != null && inf.outerGlow != null) {
-            var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
+            var colorData: GlowKeyParams = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
             for (shader in this.parallaxGlowShaders) {
                 if (shader.hasColorData(colorData)) {
@@ -751,7 +757,7 @@ class LevelDisp extends Process {
             (cast p.addShader(this.cloudShader) : Foggy);
         }
         if (inf.innerGlow != null && inf.outerGlow != null) {
-            var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
+            var colorData: GlowKeyParams = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
             for (shader in this.parallaxGlowShaders) {
                 if (shader.hasColorData(colorData)) {
@@ -1455,7 +1461,7 @@ class LevelDisp extends Process {
             var ccy: Int = Std.int(rotatedCy * 0.041666666666666664);
             var cdx: Int = Std.int(rotatedDx * 0.041666666666666664);
             var cdy: Int = Std.int(rotatedDy * 0.041666666666666664);
-            var overlappedCells: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            var overlappedCells: Array<GridPoint> = ([] : Array<GridPoint>);
             var firstLine = Bresenham.getFatLine(cbx, cby, cdx, cdy, true);
             var secondLine = Bresenham.getFatLine(cax, cay, ccx, ccy, true);
             for (i in 0...firstLine.length) {
@@ -1464,7 +1470,7 @@ class LevelDisp extends Process {
                 }
                 var firstPoint = firstLine[i];
                 var secondPoint = secondLine[i];
-                var iterator2: { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; } = (cast Bresenham.getFatLine(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y, null) : { function iterator(): { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; }; }).iterator();
+                var iterator2: Iterator<GridPoint> = (cast Bresenham.getFatLine(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y, null) : Iterable<GridPoint>).iterator();
                 while (iterator2.hasNext()) {
                     var cell = iterator2.next();
                     overlappedCells.push(cell);
@@ -1534,7 +1540,7 @@ class LevelDisp extends Process {
     public function hfill(group: StaticGeometryGroup, deck: RandDeck<h2d.Tile>, cx: Int, cy: Int, cwid: Int, density: Float = 1.0): Void {
         var targetWid: Int = cwid * 24;
         var curWid: Int = 0;
-        var tiles: Array<{ var t: h2d.Tile; var w: Int; }> = ([] : Array<{ var t: h2d.Tile; var w: Int; }>);
+        var tiles: Array<MeasuredTile> = ([] : Array<MeasuredTile>);
         while (true) {
             var t: h2d.Tile = deck.peek();
             if (targetWid < curWid + t.width) {
@@ -1761,7 +1767,7 @@ class LevelDisp extends Process {
     public function reloadRenderConf(): Void {
         this.loadRenderConf(null);
         if (this.layerConfs != null) {
-            var obj: { function hasNext(): Bool; function next(): h2d.Drawable; } = this.layerConfs.keys();
+            var obj: Iterator<h2d.Drawable> = this.layerConfs.keys();
             while (obj.hasNext()) {
                 var obj2: h2d.Drawable = obj.next();
                 var layerConf: String = this.layerConfs.get(obj2);
@@ -1769,7 +1775,7 @@ class LevelDisp extends Process {
             }
         }
         if (this.lightConfs != null) {
-            var l: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
+            var l: Iterator<PointLight> = this.lightConfs.keys();
             while (l.hasNext()) {
                 var l2: PointLight = l.next();
                 var lightConf: String = this.lightConfs.get(l2);
@@ -1777,7 +1783,7 @@ class LevelDisp extends Process {
             }
         }
         if (this.scatterConfs != null) {
-            var s: { function hasNext(): Bool; function next(): Scatterer; } = this.scatterConfs.keys();
+            var s: Iterator<Scatterer> = this.scatterConfs.keys();
             while (s.hasNext()) {
                 var s2: Scatterer = s.next();
                 var scatterConf: String = this.scatterConfs.get(s2);

@@ -9,6 +9,11 @@ import ui.LightTip;
 import libs.Rand;
 import libs.data.GetText;
 
+typedef SubTeleportTarget = {
+    var isTeleporter: Bool;
+    var pt: tool.CPoint;
+}
+
 class SubTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [46206, 47977, 38538];
 
@@ -39,7 +44,7 @@ class SubTeleporter extends en.Interactive {
         e.addActivate(Lang.t._("Utiliser"), null, null);
     }
 
-    public function getTarget(searchInLevel: Bool = false): { var isTeleporter: Bool; var pt: tool.CPoint; } {
+    public function getTarget(searchInLevel: Bool = false): SubTeleportTarget {
         var room: Room;
         var levelMap: LevelMap;
         var room2: Room;
@@ -112,7 +117,7 @@ class SubTeleporter extends en.Interactive {
         var rseed: Rand = new Rand(this._level.map.seed);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         for (pf in pfs) {
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 x2 = x.next();
                 var diff: Int = x2 - pf.left;
@@ -129,7 +134,7 @@ class SubTeleporter extends en.Interactive {
         }
         if (pts.length == 0) {
             var pf2: Platform = super.get_pf();
-            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
+            var x: Iterator<Int> = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
             while (x.hasNext()) {
                 x2 = x.next();
                 pts.push(new tool.CPoint(x2, super.get_pf().walkY));
@@ -223,7 +228,7 @@ class SubTeleporter extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var to: { var isTeleporter: Bool; var pt: tool.CPoint; };
+        var to: SubTeleportTarget;
         if (this.tpId == "MI_BankChallenge" && this._level.map.id == "Bank") {
             to = this.getTarget(true);
             new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> this._level.getEntities(en.MIChallengeRoom)[0].endChallenge(true));

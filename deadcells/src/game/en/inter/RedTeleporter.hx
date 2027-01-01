@@ -29,7 +29,7 @@ class RedTeleporter extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         super.setAffectS(31, 99999.0);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16771142, animationTextureMask: hxd.Res.rgbCloud.toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 16771142, animationTextureMask: hxd.Res.rgbCloud.toTexture() }] : Array<GlowKeyParams>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);
         var l: tool.EntityLight = super.createConfLight("RedTeleporter");

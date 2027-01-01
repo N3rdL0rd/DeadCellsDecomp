@@ -9,6 +9,7 @@ import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+import en.mob.Golem.DecorSprite;
 
 class Spiker extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spiker {
@@ -22,7 +23,7 @@ class Spiker extends en.Mob {
     @:s public var right: Int;
     @:s public var tcy: Int;
     public var skewTimer: Float;
-    public var spikes: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
+    public var spikes: Array<DecorSprite>;
     public var squash: Float;
     @:s public var spikePt: tool.CPoint;
 
@@ -42,7 +43,7 @@ class Spiker extends en.Mob {
         super.initGfx();
         this.skewTimer = 0.0;
         this.squash = 0.0;
-        this.spikes = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
+        this.spikes = ([] : Array<DecorSprite>);
         var lib: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
         super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);

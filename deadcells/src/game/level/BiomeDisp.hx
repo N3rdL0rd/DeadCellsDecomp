@@ -47,6 +47,92 @@ import Viewport;
 import libs.Cooldown.CdInst;
 import libs.heaps.HParticle.Emitter;
 
+typedef ScrollingBackground = {
+    @:optional var bmp: h2d.Bitmap;
+    var hei: Int;
+    @:optional var moveX: Null<Float>;
+    var speedX: Float;
+    var speedY: Float;
+    var wid: Int;
+    var xmax: Int;
+    var xmin: Int;
+    var ymax: Int;
+    var ymin: Int;
+}
+
+typedef Lantern = {
+    var a: HSpriteBE;
+    var b: HSpriteBE;
+    var t: Float;
+}
+
+typedef JunkTile = {
+    var id: Int;
+    var name: String;
+    var once: Bool;
+    var tile: h2d.Tile;
+}
+
+typedef RayArea = {
+    var h: Float;
+    var rays: Array<DynElem>;
+    var x: Float;
+    var y: Float;
+}
+
+typedef WallStamp = {
+    var id: String;
+    var size: Int;
+}
+
+typedef WaterPool = {
+    var b: h2d.Bitmap;
+    var dx: Float;
+}
+
+typedef SizedTile = {
+    var hei: Int;
+    var tile: h2d.Tile;
+    var wid: Int;
+}
+
+typedef BackgroundCell = {
+    var baseY: Float;
+    var dy: Float;
+    var hs: HSprite;
+    var mult: Float;
+    var rangeX: Float;
+    var scale: Float;
+    var speedX: Float;
+}
+
+typedef FloatingJunk = {
+    var baseY: Float;
+    var dir: Int;
+    var dx: Float;
+    var dy: Float;
+    var hs: HSprite;
+    var maxX: Float;
+    var minX: Float;
+    var speedY: Float;
+}
+
+typedef LightRay = {
+    var be: HSpriteBE;
+    var speed: Float;
+    var t: Float;
+}
+
+typedef PlacedJunkTile = {
+    var entry: JunkTile;
+    var px: Int;
+}
+
+typedef HorizontalRange = {
+    var xmax: Int;
+    var xmin: Int;
+}
+
 class MarkerRect {
     public var cy: Int;
     public var xmin: Int;
@@ -64,15 +150,15 @@ class BiomeDisp extends LevelDisp {
 
     public var holeGen: HoleGenerator;
     public var holeCpt: Int;
-    public var bgScrolls: Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>;
+    public var bgScrolls: Array<ScrollingBackground>;
     public var objPoints: haxe.ds.StringMap<Array<tool.CPoint>>;
     public var lightPoints: Array<tool.CPoint>;
-    public var lanterns: Array<{ var a: HSpriteBE; var b: HSpriteBE; var t: Float; }>;
+    public var lanterns: Array<Lantern>;
     public var lightFX: Array<HSpriteBE>;
-    public var outsideJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
-    public var floorJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
-    public var floorWallJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
-    public var wallJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
+    public var outsideJunkDeck: RandDeck<JunkTile>;
+    public var floorJunkDeck: RandDeck<JunkTile>;
+    public var floorWallJunkDeck: RandDeck<JunkTile>;
+    public var wallJunkDeck: RandDeck<JunkTile>;
     public var floorStampDecks: Array<SizedTileDeck>;
     public var floorStampDecksL: Array<SizedTileDeck>;
     public var floorStampDecksR: Array<SizedTileDeck>;
@@ -80,7 +166,7 @@ class BiomeDisp extends LevelDisp {
     public var waterPools: Array<Array<Dynamic>>;
     public var voronoi: h2d.col.Voronoi;
     public var tmpBounds: h2d.col.Bounds;
-    public var bossFlags: Array<{ var h: Float; var rays: Array<DynElem>; var x: Float; var y: Float; }>;
+    public var bossFlags: Array<RayArea>;
     public var fxTorch: String;
     public var fxBrasero: String;
     public var fxCauldron: String;
@@ -108,10 +194,10 @@ class BiomeDisp extends LevelDisp {
         this.bigFrontCornerMinHei = 6;
         this.floorStampOffset = 2;
         this.lightFX = ([] : Array<HSpriteBE>);
-        this.lanterns = ([] : Array<{ var a: HSpriteBE; var b: HSpriteBE; var t: Float; }>);
+        this.lanterns = ([] : Array<Lantern>);
         this.lightPoints = ([] : Array<tool.CPoint>);
         this.objPoints = new haxe.ds.StringMap<Array<tool.CPoint>>();
-        this.bgScrolls = ([] : Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
+        this.bgScrolls = ([] : Array<ScrollingBackground>);
         super(p, m, parallax_);
         this.junkMode = JunkMode.SameInsideOutside;
         this.torchConfLightId = "Torch";
@@ -121,7 +207,7 @@ class BiomeDisp extends LevelDisp {
         this.holeCpt = 0;
         this.voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
         this.tmpBounds = new h2d.col.Bounds();
-        this.bossFlags = ([] : Array<{ var h: Float; var rays: Array<DynElem>; var x: Float; var y: Float; }>);
+        this.bossFlags = ([] : Array<RayArea>);
         this.fxTorch = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
         this.fxCauldron = "fxTorchYellow";
@@ -141,7 +227,7 @@ class BiomeDisp extends LevelDisp {
         this.floorWallJunkDeck = new RandDeck(this.rng.random);
         this.wallJunkDeck = new RandDeck(this.rng.random);
         var groups = this.level.slib.groups;
-        var types: haxe.ds.StringMap<Array<RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>>> = [
+        var types: haxe.ds.StringMap<Array<RandDeck<JunkTile>>> = [
             "outsideJunk/" => [this.outsideJunkDeck],
             "floorJunk/" => [this.floorJunkDeck, this.floorWallJunkDeck],
             "floorWallJunk/" => [this.floorWallJunkDeck],
@@ -150,7 +236,7 @@ class BiomeDisp extends LevelDisp {
         ];
         for (group in groups.keys()) {
             var frames = groups.get(group).frames;
-            function addToJunkDeck(decks: Array<RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>>, type: String, once: Bool = false): Bool {
+            function addToJunkDeck(decks: Array<RandDeck<JunkTile>>, type: String, once: Bool = false): Bool {
                 if (group.indexOf(type) < 0) {
                     return false;
                 }
@@ -569,7 +655,7 @@ class BiomeDisp extends LevelDisp {
         var p: Float;
         var i: Int;
         var availableStampsSize: Int;
-        var s: { var id: String; var size: Int; };
+        var s: WallStamp;
         var sId: String;
         var availableStamps = new RandDeck(this.rng.random);
         var sequenceOwner = this;
@@ -1628,7 +1714,7 @@ class BiomeDisp extends LevelDisp {
 
     public override function renderWaterPools(): Void {
         var b: h2d.Bitmap;
-        for (p in (cast this.waterPools : Array<Array<{ var b: h2d.Bitmap; var dx: Float; }>>)) {
+        for (p in (cast this.waterPools : Array<Array<WaterPool>>)) {
             for (e in p) {
                 var e1001B: h2d.Bitmap = e.b;
                 if (e1001B != null && e1001B.parent != null) {
@@ -1636,7 +1722,7 @@ class BiomeDisp extends LevelDisp {
                 }
             }
         }
-        this.waterPools = cast ([] : Array<Array<{ var b: h2d.Bitmap; var dx: Float; }>>);
+        this.waterPools = cast ([] : Array<Array<WaterPool>>);
         var padding: Int = 5;
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var waterTile: h2d.Tile = hxd.Res.textures.waterSurface.toTile();
@@ -1645,7 +1731,7 @@ class BiomeDisp extends LevelDisp {
                 var dh: Float = m.yr * 24.0;
                 var x: Int = (room.x + m.cx) * 24;
                 var y: Float = (room.y + m.cy) * 24 + dh;
-                var bArray: Array<{ var b: h2d.Bitmap; var dx: Float; }> = ([] : Array<{ var b: h2d.Bitmap; var dx: Float; }>);
+                var bArray: Array<WaterPool> = ([] : Array<WaterPool>);
                 var n: Int = 4;
                 var bTile2: h2d.Tile;
                 for (i in 0...n) {
@@ -2119,7 +2205,7 @@ class BiomeDisp extends LevelDisp {
         var phei: Int = r.hei * 24 + this.floorStampOffset;
         var px: Int = r.x * 24;
         var py: Int = r.y * 24 - this.floorStampOffset;
-        var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
+        var t: SizedTile;
         if (first && last) {
             if (this.floorStampDecksLR.length > 0) {
                 var deck: SizedTileDeck = null;
@@ -3640,11 +3726,11 @@ class BiomeDisp extends LevelDisp {
                                 var py = Std.int((r.y + m.cy + m.height) * 24);
                                 var tile = Assets.common.getTile("foundryBack", 0, 0.5, 1.0, null);
                                 super.addPixelTile(this.groupBackProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
-                                var cells: Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }> = ([] : Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }>);
-                                var junks: Array<{ var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; }>;
+                                var cells: Array<BackgroundCell> = ([] : Array<BackgroundCell>);
+                                var junks: Array<FloatingJunk>;
                                 var minX: Int;
                                 var maxX: Int;
-                                junks = ([] : Array<{ var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; }>);
+                                junks = ([] : Array<FloatingJunk>);
                                 minX = Std.int((r.x + m.cx + 3) * 24);
                                 maxX = Std.int((r.x + m.cx + 5) * 24);
                                 var i: Int;
@@ -3924,7 +4010,7 @@ class BiomeDisp extends LevelDisp {
                                                 hammerBot.rawTile.dx = origin.x;
                                                 hammerBot.rawTile.dy = origin.y;
                                             }
-                                            var junk: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
+                                            var junk: FloatingJunk;
                                             if (!this.cd.has("hammerStop")) {
                                                 if (isAscending) {
                                                     var sfxAscendingDone2: Bool = sfxAscendingDone;
@@ -4268,7 +4354,7 @@ class BiomeDisp extends LevelDisp {
                                         }
                                     }), null, null);
                                 }
-                                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:16721408}];
+                                var colorsData: Array<GlowKeyParams> = [{inner:16721408}];
                                 var foundry: HSprite = Assets.common.h_get("foundry", 0.5, 1);
                                 foundry.blendMode = h2d.BlendMode.None;
                                 foundry.x = px;
@@ -4510,7 +4596,7 @@ class BiomeDisp extends LevelDisp {
                     this.addLantern(px, py + 48);
                     var l: PointLight = super.addLight(px, py + 120, 16777215, 6.0, 0.8, 0.2, false);
                     l.depth = 0.5;
-                    var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }> = [];
+                    var rays: Array<LightRay> = [];
                     var assetsFx: SpriteLib = Assets.fx;
                     var light: HSpriteBE = assetsFx.hbe_get(this.sbAddProps, "treasureGodRay", 0.5, 0.0);
                     light.a = 0.75;
@@ -4663,7 +4749,7 @@ class BiomeDisp extends LevelDisp {
         }
         for (f in this.bossFlags) {
             this.level.fx.bossFlagDust(f.x, f.y, f.h, 16762368);
-            for (r in (cast f.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }>)) {
+            for (r in (cast f.rays : Array<LightRay>)) {
                 var cosVal: Float = Math.cos(r.t + this.ftime / 60.0 * r.speed);
                 var alpha: Float = (cosVal + 1.0) * 0.5;
                 r.be.a = alpha * 0.1;
@@ -4720,7 +4806,7 @@ class BiomeDisp extends LevelDisp {
 
     public function _addFloorJunk(z: DecoZone, density: Float): Void {
         var inside: Bool = DecoFlags.has(z.flags, BgWall);
-        var deck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
+        var deck: RandDeck<JunkTile>;
         switch (this.junkMode) {
             case JunkMode.OnlyInside:
                 deck = inside ? this.floorJunkDeck : null;
@@ -4742,10 +4828,10 @@ class BiomeDisp extends LevelDisp {
         }
         var remainingWid: Int = (z.xmax - z.xmin) * 24;
         var tile: h2d.Tile;
-        var entries: Array<{ var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }> = ([] : Array<{ var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }>);
+        var entries: Array<PlacedJunkTile> = ([] : Array<PlacedJunkTile>);
         var px: Int = z.xmin * 24;
         while (remainingWid > 0) {
-            tile = (cast deck.peek() : { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }).tile;
+            tile = (cast deck.peek() : JunkTile).tile;
             if (remainingWid < tile.width) {
                 break;
             }
@@ -4762,7 +4848,7 @@ class BiomeDisp extends LevelDisp {
             entries.pop();
         }
         var py: Int = z.ymax * 24;
-        var ranges: Array<{ var xmax: Int; var xmin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; }>);
+        var ranges: Array<HorizontalRange> = ([] : Array<HorizontalRange>);
         for (e in entries) {
             tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, py, this.junkDecoFlags, DecoFlags.mask(GroundUsed), null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
                 ranges.push({ xmax: xmax, xmin: xmin });
@@ -4788,7 +4874,7 @@ class BiomeDisp extends LevelDisp {
         }
         var cwid: Int = z.xmax - z.xmin;
         var chei: Int = z.ymax - z.ymin;
-        var tiles: Array<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }> = ([] : Array<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>);
+        var tiles: Array<JunkTile> = ([] : Array<JunkTile>);
         var remainingArea: Float = cwid * chei * 24 * 24 * density;
                 while (remainingArea > 0.0) {
             if (deck.size <= 0) {
@@ -4842,9 +4928,9 @@ class BiomeDisp extends LevelDisp {
         }
     }
 
-    public function onAddFloorJunk(deckEntry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public function onAddFloorJunk(deckEntry: JunkTile, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
     }
 
-    public function onAddWallJunk(deckEntry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public function onAddWallJunk(deckEntry: JunkTile, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
     }
 }

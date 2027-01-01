@@ -6,8 +6,14 @@ import libs.heaps.slib.SpriteLib;
 import libs.misc.Color;
 import ui.Text;
 
+typedef ControlIconSync = {
+    var act: Null<Int>;
+    var onSync: () -> Void;
+    var setAction: Null<Int> -> Void;
+}
+
 class ControlIcon extends h2d.Object {
-    public static var ALL: Array<ControlIcon> = cast ([] : Array<{ var act: Null<Int>; var onSync: () -> Void; var setAction: Null<Int> -> Void; }>);
+    public static var ALL: Array<ControlIcon> = cast ([] : Array<ControlIconSync>);
 
     public var id: tool.MainKey;
     public var act: Null<Int>;
@@ -30,7 +36,7 @@ class ControlIcon extends h2d.Object {
     }
 
     public static function syncAll(): Void {
-        for (i in (cast ControlIcon.ALL : Array<{ var act: Null<Int>; var onSync: () -> Void; var setAction: Null<Int> -> Void; }>)) {
+        for (i in (cast ControlIcon.ALL : Array<ControlIconSync>)) {
             if (i.act != null) {
                 i.setAction(i.act);
                 i.onSync();

@@ -17,7 +17,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
         }
     }
 
-    public function getObjects(): { function hasNext(): Bool; function next(): HSpriteBatch; } {
+    public function getObjects(): Iterator<HSpriteBatch> {
         return (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
     }
 
@@ -31,7 +31,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     }
 
     public function remove(): Void {
-        var object: { function hasNext(): Bool; function next(): HSpriteBatch; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<HSpriteBatch> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object2: HSpriteBatch = object.next();
             if (object2 != null && object2 != null && object2.parent != null) {
@@ -41,7 +41,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     }
 
     public function setBlendMode(blendMode: h2d.BlendMode): Void {
-        var object: { function hasNext(): Bool; function next(): HSpriteBatch; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<HSpriteBatch> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: HSpriteBatch = object.next();
             object.blendMode = blendMode;
@@ -96,7 +96,7 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function addShader(shader: hxsl.Shader): Void {
-        var object: { function hasNext(): Bool; function next(): h2d.TileGroup; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<h2d.TileGroup> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: h2d.TileGroup = object.next();
             object.addShader(shader);
@@ -104,7 +104,7 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function setBlendMode(blendMode: h2d.BlendMode): Void {
-        var object: { function hasNext(): Bool; function next(): h2d.TileGroup; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<h2d.TileGroup> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: h2d.TileGroup = object.next();
             object.blendMode = blendMode;
@@ -112,7 +112,7 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function setAlpha(alphaValue: Float): Void {
-        var object: { function hasNext(): Bool; function next(): h2d.TileGroup; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<h2d.TileGroup> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: h2d.TileGroup = object.next();
             object.alpha = alphaValue;
@@ -120,7 +120,7 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function setVisibility(isVisible: Bool): Void {
-        var object: { function hasNext(): Bool; function next(): h2d.TileGroup; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
+        var object: Iterator<h2d.TileGroup> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: h2d.TileGroup = object.next();
             object.set_visible(isVisible);

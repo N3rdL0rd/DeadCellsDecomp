@@ -18,6 +18,12 @@ import shader.GlowKey;
 import shader.GradientHiLo;
 import shader.NormalMap;
 
+typedef HeadModeState = {
+    var duration: Float;
+    var id: Int;
+    var mode: tool.HeadMode;
+}
+
 class HeroHead implements hxbit.Serializable {
     public var level: pr.Level;
     public var hero: en.Hero;
@@ -47,7 +53,7 @@ class HeroHead implements hxbit.Serializable {
     public var alwaysShowEye: Bool = false;
     @:s public var eyeDir: Float;
     @:s public var cd: tool.Cooldown;
-    @:s public var headModes: Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }> = new Array();
+    @:s public var headModes: Array<HeadModeState> = new Array();
     @:s public var cineHeadMode: tool.HeadMode;
     public var fromUI: Bool = false;
 
@@ -59,7 +65,7 @@ class HeroHead implements hxbit.Serializable {
         if (this.cineHeadMode != null) {
             return this.cineHeadMode;
         }
-        var headMode: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
+        var headMode: HeadModeState;
         if (this.headModes.length > 0) {
             headMode = this.headModes[this.headModes.length - 1];
         } else {
@@ -993,7 +999,7 @@ class HeroHead implements hxbit.Serializable {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var heroHead = this;
-        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:AllocPos), null);
         p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = 0.3;
@@ -1001,7 +1007,7 @@ class HeroHead implements hxbit.Serializable {
         p.dsFrict = 0.8;
         p.scaleMul = 0.9;
         p.set_lifeS(1.0);
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:AllocPos), null);
         p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
         p.dr = -0.1;
@@ -1190,7 +1196,7 @@ class HeroHead implements hxbit.Serializable {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -1202,7 +1208,7 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -1214,7 +1220,7 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -1226,7 +1232,7 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         p.scaleX = p.scaleY = irnd(1, 2);
@@ -1242,7 +1248,7 @@ class HeroHead implements hxbit.Serializable {
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
         p.onUpdate = heroHead._headPartUpdate;
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         p.scaleX = p.scaleY = irnd(1, 2);
@@ -1339,7 +1345,7 @@ class HeroHead implements hxbit.Serializable {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var heroHead: tool.HeroHead = this;
-        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(1.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(1.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.4, 0.7), 0.1, 0.5);
         p.scaleX = rnd(0.25, 0.7, true);
@@ -1352,7 +1358,7 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
         p.scaleX = rnd(0.5, 1.0, true);
@@ -1368,7 +1374,7 @@ class HeroHead implements hxbit.Serializable {
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
         p.onUpdate = this._headPartUpdate;
-        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
         p.scaleX = rnd(0.5, 1.0, true);
@@ -1522,7 +1528,7 @@ class HeroHead implements hxbit.Serializable {
             d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
             ang = atan2(ty - fy, tx - fx);
             if (d >= 1.0) {
-                p = fxClass.allocMid(fxLineWhite, fx + (this : tool.HeroHead).eyeDir * 4.0, fy, (null : { var __alloc: Int; }));
+                p = fxClass.allocMid(fxLineWhite, fx + (this : tool.HeroHead).eyeDir * 4.0, fy, (null : AllocPos));
                 var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.0 * pT.width);
                 pT.dy = -Std.int(0.5 * pT.height);
@@ -1591,7 +1597,7 @@ class HeroHead implements hxbit.Serializable {
         d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         ang = atan2(ty - fy, tx - fx);
         if (d >= 1.0) {
-            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : { var __alloc: Int; }));
+            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : AllocPos));
             var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.0 * pT2.width);
             pT2.dy = -Std.int(0.5 * pT2.height);
@@ -1608,7 +1614,7 @@ class HeroHead implements hxbit.Serializable {
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
             var d: Float = d * i / n;
-            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : AllocPos));
             p.colorize(c);
             var spd: Float = min(3.0, d * 0.7);
             p.moveAng(ang, spd);
@@ -1717,7 +1723,7 @@ class HeroHead implements hxbit.Serializable {
         var d: Float = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var ang: Float = atan2(ty - fy, tx - fx);
         if (d >= 1.0) {
-            var p: HParticle = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : { var __alloc: Int; }));
+            var p: HParticle = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : AllocPos));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.0 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -1734,7 +1740,7 @@ class HeroHead implements hxbit.Serializable {
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
             var d: Float = d * i / n;
-            var p: HParticle = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            var p: HParticle = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : AllocPos));
             p.colorize(c);
             var spd: Float = min(3.0, d * 0.7);
             p.moveAng(ang, spd);

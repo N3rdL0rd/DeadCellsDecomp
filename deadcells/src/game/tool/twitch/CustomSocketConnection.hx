@@ -1,5 +1,17 @@
 // This file has been completely decompiled.
 package tool.twitch;
+
+import tool.TwitchIrc.TwitchLoginData;
+typedef SocketBindData = {
+    var authentication: String;
+    var nickname: String;
+}
+
+typedef SocketMessage = {
+    var data: String;
+    var type: String;
+}
+
 class CustomSocketConnection {
     public var socket: sys.net.Socket;
     public var address: String;
@@ -83,22 +95,22 @@ class CustomSocketConnection {
             case Error(e):
                 throw e;
             case Data(payload2):
-                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = payload2;
+                var d: TwitchLoginData = payload2;
                 if (d.token == null || d.nick == null) {
                     throw "Missing data";
                 }
-                var bindData: { var authentication: String; var nickname: String; } = { nickname: d.nick, authentication: d.token };
+                var bindData: SocketBindData = { nickname: d.nick, authentication: d.token };
                 this.sendMessage("bind", haxe.format.JsonPrinter.print(bindData, null, null));
         }
     });
     }
 
     public function analyse(rawData: String): Void {
-        var jsonObject: { var data: String; var type: String; } = null;
+        var jsonObject: SocketMessage = null;
         var payloadDecoded: String = null;
         try {
             var strData: String = haxe.crypto.Base64.decode(rawData).toString();
-            var doParse: { var data: String; var type: String; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
+            var doParse: SocketMessage = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
             jsonObject = doParse;
             var payload: String = doParse.data;
             payloadDecoded = haxe.crypto.Base64.decode(payload).toString();
@@ -123,7 +135,7 @@ class CustomSocketConnection {
             return;
         }
         try {
-            var payload: { var data: String; var type: String; } = { type: type, data: haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(data, null)).toString() };
+            var payload: SocketMessage = { type: type, data: haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(data, null)).toString() };
             var stringified: String = haxe.format.JsonPrinter.print(payload, null, null);
             var b64: String = haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(stringified, null)).toString();
             this.socket.output.writeString(b64 + "\r\n", null);

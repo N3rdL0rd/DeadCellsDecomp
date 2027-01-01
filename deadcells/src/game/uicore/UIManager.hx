@@ -4,6 +4,7 @@ package uicore;
 import libs.Process;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+import uicore.InteractiveComponent.ActionStatus;
 
 class UIManager extends Process {
     public static var ME: UIManager;
@@ -159,7 +160,7 @@ class UIManager extends Process {
     }
 
     public function handleAction(action: Int, pressed: Bool): Void {
-        var curActionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; } = { pressed: pressed, mouse: false, handled: false };
+        var curActionStatus: ActionStatus = { pressed: pressed, mouse: false, handled: false };
         for (window in this.windows) {
             window.handleAction(action, curActionStatus);
         }

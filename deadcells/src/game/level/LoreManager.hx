@@ -220,12 +220,12 @@ class LoreManager implements hxbit.Serializable {
     public function attachSprite(sInf: Data.LoreRoom_sprites): Bool {
         var none: h2d.BlendMode;
         var cfg: Data.Biome_layers;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var colorsData: Array<GlowKeyParams>;
         var glow: GlowKey;
         var s: HSprite;
         var fx: HSpriteBE;
         var glowShader: GlowKey;
-        var list: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var list: hl.NativeArray<GlowKeyParams>;
         var frame: Null<Int> = sInf.frame != null ? sInf.frame : 0;
         if ((Main.ME == null || Main.ME.options.noBlood != false) && cast(sInf.flags, Int) & 1 << (0 : Int) != 0) {
             return false;

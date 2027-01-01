@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool.skill;
 
+import tool.GeomTypes.FloatPoint;
+
 class SkillArea extends tool.skill.SkillEvent {
     public var area: tool.Area;
     public var noDamage: Bool;
@@ -9,7 +11,7 @@ class SkillArea extends tool.skill.SkillEvent {
     public var noAutoHit: Bool;
     public var hasHit: Bool;
 
-    public function new(skill: tool.skill.Skill, delay: Float, customId: String, noDamage: Bool = false, noAttack: Bool = false, noTrigger: Bool = false, noAutoHit: Bool, shape: Data.AreaShape, dir: Data.AreaDir, sizeCase: { var x: Float; var y: Float; }, offsetCase: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float, customId: String, noDamage: Bool = false, noAttack: Bool = false, noTrigger: Bool = false, noAutoHit: Bool, shape: Data.AreaShape, dir: Data.AreaDir, sizeCase: FloatPoint, offsetCase: FloatPoint) {
         super(skill, delay, customId, null, null);
         this.noDamage = noDamage;
         this.noAttack = noAttack;

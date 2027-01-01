@@ -1,6 +1,12 @@
 // This file has been completely decompiled.
 package shader;
 
+typedef ColorSwapEntry = {
+    var source: Int;
+    var target: Int;
+    @:optional var tolerance: Null<Float>;
+}
+
 class ColorSwapping extends hxsl.Shader {
     static var SRC = {
         @const @param var MAX_COLORS_COUNT : Int = 16;
@@ -55,13 +61,13 @@ class ColorSwapping extends hxsl.Shader {
         }
     };
 
-    public function new(colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>) {
+    public function new(colorsData: Array<ColorSwapEntry>) {
         super();
         this.setColorsData(colorsData);
         this.priority = 28;
     }
 
-    public function setColorsData(colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>): Void {
+    public function setColorsData(colorsData: Array<ColorSwapEntry>): Void {
     if (colorsData == null) {
         this.colorsCount = 0;
         return;

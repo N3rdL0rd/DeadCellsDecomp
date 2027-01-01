@@ -22,7 +22,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
         }
     }
 
-    public function getTileGroups(): { function hasNext(): Bool; function next(): h2d.TileGroup; } {
+    public function getTileGroups(): Iterator<h2d.TileGroup> {
         return this.objectsByTextureId.iterator();
     }
 
@@ -99,7 +99,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
 
     public function getTileCount(): Int {
         var count: Int = 0;
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.objectsByTextureId.iterator();
+        var tileGroup: Iterator<h2d.TileGroup> = this.objectsByTextureId.iterator();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             count += tileGroup.count();
@@ -108,7 +108,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     }
 
     public function invalidate(): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.objectsByTextureId.iterator();
+        var tileGroup: Iterator<h2d.TileGroup> = this.objectsByTextureId.iterator();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             tileGroup.invalidate();
@@ -116,7 +116,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     }
 
     public function clear(): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.objectsByTextureId.iterator();
+        var tileGroup: Iterator<h2d.TileGroup> = this.objectsByTextureId.iterator();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             tileGroup.clear();
@@ -124,7 +124,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     }
 
     public function dispose(): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.objectsByTextureId.iterator();
+        var tileGroup: Iterator<h2d.TileGroup> = this.objectsByTextureId.iterator();
         while (tileGroup.hasNext()) {
             var tileGroup2: h2d.TileGroup = tileGroup.next();
             if (tileGroup2 != null && tileGroup2.parent != null) {

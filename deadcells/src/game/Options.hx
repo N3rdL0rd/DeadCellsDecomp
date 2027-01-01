@@ -6,6 +6,32 @@ import libs.data.GetText;
 import steam.Api;
 import ui.ControlIcon;
 
+typedef DebugOptions = {
+    @:optional var autoLoad: Null<Bool>;
+    @:optional var forceLoad: Null<Bool>;
+    @:optional var forceShopType: String;
+    @:optional var gotoTitleScreen: Null<Bool>;
+    @:optional var hideCineBars: Null<Bool>;
+    @:optional var isInCustomMode: Null<Bool>;
+    @:optional var isInTwitchMode: Null<Bool>;
+    @:optional var isLevelCursed: Null<Bool>;
+    @:optional var level: String;
+    @:optional var levelHistory: Array<DynElem>;
+    @:optional var neverLoadGame: Null<Bool>;
+    @:optional var resetUser: Null<Bool>;
+    @:optional var seed: Null<Int>;
+    @:optional var speedDeco: Null<Bool>;
+}
+
+typedef KeyBinding = {
+    @:optional var first: Null<Int>;
+    @:optional var padKeyA: Null<Int>;
+    @:optional var padKeyB: Null<Int>;
+    @:optional var padKeyC: Null<Int>;
+    @:optional var second: Null<Int>;
+    @:optional var third: Null<Int>;
+}
+
 class Options {
     public static var defaultLeftStickDeadzone: Float = 0.3;
     public static var defaultRightStickDeadzone: Float = 0.3;
@@ -151,7 +177,7 @@ class Options {
     public var uniqId: String;
     public var speedrunMode: Bool;
     public var speedrunPanel: Bool;
-    public var debug: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<DynElem>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; };
+    public var debug: DebugOptions;
     public var assistMode: AssistModeData;
     public var savedAssistMode: AssistModeData;
     public var titleScreen: Int;
@@ -1838,7 +1864,7 @@ class Options {
     }
 
     public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {
-        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> {
+        var getConfKeys: ((Dynamic, Dynamic, KeyBinding) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: KeyBinding) -> {
             var str: String = switch (act) {
                 case 0: "JUMP";
                 case 1: "DODGE";
@@ -1945,10 +1971,10 @@ class Options {
                 __lam2.third = confKey[2];
             }
         };
-        var binding_normal: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
+        var binding_normal: KeyBinding = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
         getConfKeys(this.gamepad_normal, this.keyboard_normal, binding_normal);
         Boot.ME.controller.bind(act, binding_normal.padKeyA, binding_normal.padKeyB, binding_normal.padKeyC, binding_normal.first, binding_normal.second, binding_normal.third, true);
-        var binding_custom: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
+        var binding_custom: KeyBinding = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
         getConfKeys(this.gamepad_custom, this.keyboard_custom, binding_custom);
         Boot.ME.controller.bind(act, binding_custom.padKeyA, binding_custom.padKeyB, binding_custom.padKeyC, binding_custom.first, binding_custom.second, binding_custom.third, false);
     }

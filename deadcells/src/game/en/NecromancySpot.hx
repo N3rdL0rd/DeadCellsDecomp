@@ -121,7 +121,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var radius: Float = radius + rnd(0.0, 10.0, true);
                 var px: Float = x + Math.cos(a) * radius;
                 var py: Float = y + Math.sin(a) * radius;
-                var p: HParticle = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
+                var p: HParticle = fx.allocBg(fxDotWhite, px, py, (null : AllocPos));
                 p.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
                 p.alphaFlicker = 0.5;
                 p.gx = rnd(0.0, 0.05, true);
@@ -139,7 +139,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var radius: Float = radius + rnd(0.0, 5.0, true);
                 var px: Float = x + Math.cos(a) * radius;
                 var py: Float = y + Math.sin(a) * radius;
-                var p: HParticle = fx.allocBg(fxLightning, px, py, (null : { var __alloc: Int; }));
+                var p: HParticle = fx.allocBg(fxLightning, px, py, (null : AllocPos));
                 p.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
                 p.scaleX = p.scaleY = rnd(0.75, 1.25);
                 p.alphaFlicker = 0.5;
@@ -269,7 +269,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             y = fromY + sin(a) * d * ((1 + i) / n) + offY;
             for (j in 0...5) {
                 var ang: Float = atan2(ly - y, lx - x);
-                var p: HParticle = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
+                var p: HParticle = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : AllocPos));
                 var c: Int = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
                 p.colorize(c);
                 p.setFadeS(rnd(0.6, 0.8) * (1.0 - i / n), 0.1 * j, 0.2 + 0.1 * j);
@@ -372,7 +372,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var GRID: Int = 24;
                 var ratio: Float = 1.0 - getRatio;
                 var maxAlpha: Float = 0.2 + 0.8 * ratio;
-                var p: HParticle = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+                var p: HParticle = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : AllocPos));
                 p.colorize(color);
                 p.setFadeS(rnd(0.5, 0.9) * maxAlpha, 0.2, 0.2);
                 p.dx = 0.0;

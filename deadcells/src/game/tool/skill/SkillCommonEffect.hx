@@ -2,6 +2,7 @@
 package tool.skill;
 
 import level.Platform;
+import tool.GeomTypes.FloatPoint;
 
 class SkillCommonEffect extends tool.skill.SkillEvent {
     public var target: Data.SkillTarget;
@@ -11,7 +12,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
     public var cautiousBumpY: Float;
     public var stunS: Float;
 
-    public function new(skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         this.stunS = 0.0;
         this.cautiousBumpY = 0.0;
         this.cautiousBumpX = 0.0;
@@ -25,7 +26,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         this.target = target;
     }
 
-    public function initBump(bump: { var x: Float; var y: Float; }): Void {
+    public function initBump(bump: FloatPoint): Void {
         if (bump == null) {
             bump = { x: cast 0, y: cast 0 };
         }
@@ -33,7 +34,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         this.bumpY = bump.y;
     }
 
-    public function initCautiousBump(cautiousBump: { var x: Float; var y: Float; }): Void {
+    public function initCautiousBump(cautiousBump: FloatPoint): Void {
         if (cautiousBump == null) {
             cautiousBump = { x: cast 0, y: cast 0 };
         }

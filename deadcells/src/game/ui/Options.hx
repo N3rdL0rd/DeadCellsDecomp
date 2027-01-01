@@ -23,6 +23,7 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+import Main.StreamAccount;
 
 class Options extends OptionsBase {
     public static var firstInitDone: Bool = false;
@@ -1801,7 +1802,7 @@ class Options extends OptionsBase {
                     this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
                     Assets.makeText(Lang.t._("Erreur de chargement : ::e::",{ e: e }), null, true, this.mainFlow);
                 case Data(payload):
-                    var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = payload;
+                    var d: StreamAccount = payload;
                     var warningText: Text = Assets.makeText(Lang.t._("Certains changements ne seront pris en compte qu'à la prochaine partie."), null, true, this.mainFlow);
                     warningText.set_textColor(cast(Text.COLORS.get("MI"), Int));
                     var layoutKey: String = "op_paddingLeftMain";
@@ -1950,7 +1951,7 @@ class Options extends OptionsBase {
         switch (r) {
             case Error(e):
             case Data(payload):
-                var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = payload;
+                var d: StreamAccount = payload;
                 if (Main.ME.options.useTwitch && d.nick == null && this.autoRefreshStreamStatus) {
                     this.refreshStreamStatus();
                 }

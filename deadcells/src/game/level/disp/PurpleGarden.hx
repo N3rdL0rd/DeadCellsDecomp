@@ -20,6 +20,12 @@ import libs.heaps.slib.TileFlipMode;
 import shader.Foggy;
 import shader.ReflectIgnored;
 
+typedef NamedPlacedTile = {
+    var name: String;
+    var tile: h2d.Tile;
+    var x: Int;
+}
+
 class PurpleGarden extends BiomeDisp {
     public var sbGodRays: HSpriteBatch;
 
@@ -480,7 +486,7 @@ class PurpleGarden extends BiomeDisp {
         var toFillX: Int = widthToFill - marginX;
         var curX: Int = initX + marginX;
         var maxHei: Int = 0;
-        var objectsToPlace: Array<{ var name: String; var tile: h2d.Tile; var x: Int; }> = ([] : Array<{ var name: String; var tile: h2d.Tile; var x: Int; }>);
+        var objectsToPlace: Array<NamedPlacedTile> = ([] : Array<NamedPlacedTile>);
         while (marginX < toFillX) {
             var tileName: String = this.rng.arrayPick(cast tileNames);
             var tile: h2d.Tile = group.getTileRandom(tileName, pivotX, pivotY, this.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
@@ -714,7 +720,7 @@ class PurpleGarden extends BiomeDisp {
         }
     }
 
-    public override function onAddWallJunk(deckEntry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
+    public override function onAddWallJunk(deckEntry: JunkTile, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         if (deckEntry.name == "wallJunk/vitrail") {
             super.addDecoLight(px, py + 36.0, "PurpleGardenVitrail");
             super.addDecoLight(px + 24.0, py + 120.0, "PurpleGardenVitrail");

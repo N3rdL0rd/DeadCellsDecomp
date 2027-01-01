@@ -4,6 +4,7 @@ package tool.mod;
 import steam.UID.UID;
 import steam.ugc.Item;
 import steam.ugc.Query;
+import tool.WorkshopManager.ModSettings;
 import steam.ugc.Query.Result as Pkg_steam_ugc_Query_Result;
 
 class ModManager {
@@ -35,7 +36,7 @@ class ModManager {
 
     public function refreshModsList(): Void {
         var bytes: haxe.io.Bytes;
-        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; };
+        var data: ModSettings;
         while (this.modStates.pop() != null) {
         }
 #if (deadcells_no_steam || deadcells_no_mods)

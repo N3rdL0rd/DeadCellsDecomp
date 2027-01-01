@@ -11,15 +11,20 @@ import critter.Rat;
 import libs.Rand;
 import libs.misc.Bresenham;
 
+typedef ColoredLogLine = {
+    var c: Int;
+    var str: String;
+}
+
 class CritterGen {
-    public static var LAST_LOG: Array<{ var c: Int; var str: String; }>;
+    public static var LAST_LOG: Array<ColoredLogLine>;
 
     public var level: pr.Level;
     public var rseed: Rand;
 
     public function new(lvl: pr.Level) {
         this.level = lvl;
-        CritterGen.LAST_LOG = ([] : Array<{ var c: Int; var str: String; }>);
+        CritterGen.LAST_LOG = ([] : Array<ColoredLogLine>);
         this.generate();
     }
 

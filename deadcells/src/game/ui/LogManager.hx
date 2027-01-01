@@ -14,9 +14,14 @@ import ui.Process;
 import ui.Text;
 import ui.icon.Icon;
 
+typedef TimedFlow = {
+    var e: h2d.Flow;
+    var t: Float;
+}
+
 class LogManager extends Process {
-    public var content: Array<{ var e: h2d.Flow; var t: Float; }>;
-    public var taunts: Array<{ var e: h2d.Flow; var t: Float; }>;
+    public var content: Array<TimedFlow>;
+    public var taunts: Array<TimedFlow>;
     public var achievements: Array<(Void -> Void)>;
     public var tauntWrapper: h2d.Object;
     public var cm: Cinematic;
@@ -27,8 +32,8 @@ class LogManager extends Process {
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         this.tauntWrapper = new h2d.Object(null);
         Main.ME.root.addChildAt(this.tauntWrapper, Const.ROOT_DP_MAX);
-        this.content = ([] : Array<{ var e: h2d.Flow; var t: Float; }>);
-        this.taunts = ([] : Array<{ var e: h2d.Flow; var t: Float; }>);
+        this.content = ([] : Array<TimedFlow>);
+        this.taunts = ([] : Array<TimedFlow>);
         this.achievements = ([] : Array<(Void -> Void)>);
     }
 
@@ -218,7 +223,7 @@ class LogManager extends Process {
         var rtFlow = fb;
         var rtX: Float = -fb.get_outerWidth();
         fb.x = rtX;
-        var content: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = super.secToFrames(timeDisplay);
         content.unshift({ e: fb, t: secToFrames });
         var scaleX2: Float = 0.0;
@@ -409,7 +414,7 @@ class LogManager extends Process {
         var value5: Float = 1.5 + title.length * 0.09;
         var negWidth: Float = -fb.get_outerWidth();
         fb.x = negWidth;
-        var content: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = super.secToFrames(value5);
         content.unshift({ e: fb, t: secToFrames });
         var value6: Float = 0.0;
@@ -474,7 +479,7 @@ class LogManager extends Process {
     });
 
         this.tw.createS(f.rotation, f.rotation + Math.random() * 0.05 * (Std.random(2) * 2 - 1), TType.TEaseOut, 1.5 + Math.random() * 0.5);
-        var taunts: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.taunts;
+        var taunts: Array<TimedFlow> = cast this.taunts;
         var secToFrames: Float = super.secToFrames(3.0);
         taunts.push({ e: f, t: secToFrames });
     }
@@ -609,7 +614,7 @@ class LogManager extends Process {
         var value5: Float = 0.66 * (1.5 + str.length * 0.09);
         var negWidth: Float = -fb.get_outerWidth();
         fb.x = negWidth;
-        var content: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var lifeFrames: Float = super.secToFrames(value5);
         content.unshift({ e: fb, t: lifeFrames });
         var value6: Float = 0.0;
@@ -783,7 +788,7 @@ class LogManager extends Process {
         var value5: Float = 1.5 + str.length * 0.09;
         var negWidth: Float = -fb.get_outerWidth();
         fb.x = negWidth;
-        var content: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var lifeFrames: Float = super.secToFrames(value5);
         content.unshift({ e: fb, t: lifeFrames });
         var value6: Float = 0.0;
@@ -1018,7 +1023,7 @@ class LogManager extends Process {
         var value3: Float = 1.0 + desc.length * 0.09;
         var rtX: Float = -fb2.get_outerWidth();
         fb2.x = rtX;
-        var content: Array<{var e: h2d.Flow; var t: Float;}> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = this.secToFrames(value3);
         content.unshift({ e: fb2, t: secToFrames });
         var value4: Float = 0.0;
@@ -1249,7 +1254,7 @@ class LogManager extends Process {
         var rtFlow = fb;
         var rtX: Float = -fb.get_outerWidth();
         fb.x = rtX;
-        var content: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
+        var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = super.secToFrames(5.0);
         content.unshift({ e: fb, t: secToFrames });
         var value3: Float = 0.0;
@@ -1521,7 +1526,7 @@ class LogManager extends Process {
                 eE.parent.removeChild(eE);
             }
         }
-        this.content = ([] : Array<{ var e: h2d.Flow; var t: Float; }>);
+        this.content = ([] : Array<TimedFlow>);
     }
 
     public override function onDispose(): Void {
@@ -1540,7 +1545,7 @@ class LogManager extends Process {
         if (this.content.length == 0 && this.achievements.length > 0) {
             this.achievements.shift()();
         }
-        var e: { var e: h2d.Flow; var t: Float; } = null;
+        var e: TimedFlow = null;
         for (e2 in this.content) {
             e = e2;
             e.t -= this.tmod;

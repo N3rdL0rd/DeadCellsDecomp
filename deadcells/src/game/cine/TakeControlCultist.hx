@@ -7,6 +7,7 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+import tool.GeomTypes.CellCoord;
 
 class TakeControlCultist extends GameCinematic {
     public var hero: en.Hero;
@@ -32,9 +33,9 @@ class TakeControlCultist extends GameCinematic {
         var levelMap2: LevelMap;
         var rightPCx: Int;
         var pCy3: Int;
-        var info: { var cx: Int; var cy: Int; };
+        var info: CellCoord;
         deadCultist.visible = false;
-        var p: { var cx: Int; var cy: Int; } = { cx: deadCultist.cx, cy: deadCultist.cy };
+        var p: CellCoord = { cx: deadCultist.cx, cy: deadCultist.cy };
         var levelMap3: LevelMap = level.map;
         var pCx: Int = p.cx;
         var pCy: Int = p.cy;

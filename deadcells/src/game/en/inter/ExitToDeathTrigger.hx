@@ -5,12 +5,13 @@ import cine.ExitToAdele;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+import tool.GeomTypes.TriggerRect;
 
 class ExitToDeathTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [16136, 47977, 38538];
 
     @:s public var used: Bool;
-    @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
+    @:s public var r: TriggerRect;
     public var sprites: Array<HSprite>;
 
     public function new(lvl: pr.Level, ox: Float, oy: Int, w: Int, h: Int, dir: Int) {

@@ -18,10 +18,15 @@ import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import shader.NormalMap;
 
+typedef SpacedTile = {
+    var space: Int;
+    var tile: String;
+}
+
 class BeholderPit extends BiomeDisp {
     public var biome: String;
     public var sbAlcovesTorches: HSpriteBatch;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var smallDoorTiles: Array<SpacedTile>;
     public var sprites: Array<HSprite>;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
@@ -40,7 +45,7 @@ class BeholderPit extends BiomeDisp {
             this.sbAlcovesTorches.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.sbAlcovesTorches, Const.DP_ROOM_WALLS_FX);
         }
-        var nativeArray = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        var nativeArray = new hl.NativeArray<SpacedTile>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };
         this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
         this.sprites = ([] : Array<HSprite>);
@@ -54,7 +59,7 @@ class BeholderPit extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         var rpOwner = this;
         super.decorateRoom(r);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture(), animationSpeed: 0.049999999999999996 }];
+        var colorsData: Array<GlowKeyParams> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture(), animationSpeed: 0.049999999999999996 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var normalShader: NormalMap = new NormalMap(this.level.norm);
         for (m in r.getMarkersOfType("CustomDeco")) {

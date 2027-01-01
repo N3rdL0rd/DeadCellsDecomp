@@ -8,8 +8,13 @@ import level.RoomNode;
 import level.ZDoorType;
 import libs.Rand;
 
+typedef CliffBranch = {
+    var end: String;
+    var start: String;
+}
+
 class Cliff extends level.LevelStruct {
-    public var branches: Array<{ var end: String; var start: String; }>;
+    public var branches: Array<CliffBranch>;
     public var mainPath: Array<RoomNode>;
     public var loreHost: Array<RoomNode>;
     public var benchLoreHost: Array<RoomNode>;
@@ -26,7 +31,7 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        this.branches = ([] : Array<{ var end: String; var start: String; }>);
+        this.branches = ([] : Array<CliffBranch>);
         var current: RoomNode = super.createNode("Entrance", null, 96, "start");
         var i: Int = 0;
         while (i < 2) {

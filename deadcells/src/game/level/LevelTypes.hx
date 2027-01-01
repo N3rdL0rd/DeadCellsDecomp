@@ -6,6 +6,20 @@ import level.Room;
 import level.RoomLinkType;
 import level.RoomNode;
 
+typedef LevelShopItem = {
+    @:optional var cat: String;
+    var i: tool.InventItem;
+    @:optional var oldCat: Null<Int>;
+    var p: Int;
+}
+
+typedef ShopItem = {
+    @:optional var cat: String;
+    @:optional var i: tool.InventItem;
+    @:optional var oldCat: Null<Int>;
+    var p: Int;
+}
+
 class RoomRect {
     public var room: RoomNode;
     public var x: Int;
@@ -156,10 +170,10 @@ class Marker implements hxbit.Serializable {
 
 class MerchantData implements hxbit.Serializable {
     @:s public var type: MerchantType;
-    @:s public var items: Array<{ @:optional var cat: String; var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
+    @:s public var items: Array<LevelShopItem>;
     @:s public var isMimic: Bool;
 
-    public function new(type: MerchantType, items: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, isMimic: Null<Bool>) {
+    public function new(type: MerchantType, items: Array<ShopItem>, isMimic: Null<Bool>) {
         this.type = type;
         this.items = items;
         if (isMimic != null) {

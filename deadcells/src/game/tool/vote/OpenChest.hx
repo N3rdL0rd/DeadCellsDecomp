@@ -2,6 +2,7 @@
 package tool.vote;
 
 import libs.data.GetText;
+import tool.TwitchVote.VoteChoice;
 
 class OpenChest extends tool.TwitchVote {
     @:s public var chest: en.inter.TwitchChest;
@@ -51,7 +52,7 @@ class OpenChest extends tool.TwitchVote {
         super.sendChoices();
     }
 
-    public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
+    public override function onVote(m: tool.TwitchMessage, v: VoteChoice, alias: String): Void {
         super.onVote(m, v, alias);
         this.chest.voteHit(m);
     }

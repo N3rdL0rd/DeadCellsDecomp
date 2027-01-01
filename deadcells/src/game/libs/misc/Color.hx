@@ -4,6 +4,11 @@ package libs.misc;
 
 import Type;
 
+typedef PaletteColor = {
+    var ratio: Float;
+    var col: Int;
+}
+
 typedef Col = {
 	r	: Int, // 0-255
 	g	: Int, // 0-255
@@ -816,7 +821,7 @@ class Color {
 		return pal;
 	}
 
-	public static inline function makePaletteCustom(colors:Array<{ratio:Float, col:Int}>) : PalInt { // du sombre au clair
+	public static inline function makePaletteCustom(colors:Array<PaletteColor>) : PalInt { // du sombre au clair
 		if( colors.length<2 )
 			return throw "makePaletteCustom: not enough colors";
 

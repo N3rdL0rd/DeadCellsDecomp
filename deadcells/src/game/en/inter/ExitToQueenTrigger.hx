@@ -2,12 +2,13 @@
 package en.inter;
 
 import cine.ExitToQueen;
+import tool.GeomTypes.TriggerRect;
 
 class ExitToQueenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [8263, 47977, 38538];
 
     @:s public var used: Bool;
-    @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
+    @:s public var r: TriggerRect;
     @:s public var levelId: String;
 
     public function new(lvl: pr.Level, ox: Float, oy: Int, w: Int, h: Int, levelId: String) {

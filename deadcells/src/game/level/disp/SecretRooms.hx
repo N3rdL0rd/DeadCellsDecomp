@@ -20,17 +20,19 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
+import level.disp.BeholderPit.SpacedTile;
+import level.disp.BossRushZone.DelayedGear;
 
 class SecretRooms extends BiomeDisp {
-    public var gears: Array<{ var delay: Float; var hbe: HSpriteBE; }>;
-    public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
+    public var gears: Array<DelayedGear>;
+    public var smallDoorTiles: Array<SpacedTile>;
 
     public function new(p: pr.Level, m: LevelMap) {
         super(p, m, null);
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
-        this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);
-        var nativeArray = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        this.gears = ([] : Array<DelayedGear>);
+        var nativeArray = new hl.NativeArray<SpacedTile>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };
         this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
         this.fxTorch = "fxTorchTurquoise";
@@ -342,7 +344,7 @@ class SecretRooms extends BiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
-        var g: { var delay: Float; var hbe: HSpriteBE; };
+        var g: DelayedGear;
         var cd2: Cooldown;
         var fastCheck: haxe.ds.IntMap<Dynamic>;
         var gHbe: HSpriteBE;

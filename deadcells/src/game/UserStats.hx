@@ -1,6 +1,11 @@
 // This file has been completely decompiled.
 import achievements.EAchievement;
 
+typedef BiomeTransition = {
+    var from: String;
+    var to: String;
+}
+
 class MonsterStat implements hxbit.Serializable {
     @:s public var id: String;
     @:s public var killed: Int;
@@ -61,7 +66,7 @@ class UserStats implements hxbit.Serializable {
     @:s public var deathBySuicide: Int;
     @:s public var cellsLost: Int;
     @:s public var invalidCdb: Bool = false;
-    @:s public var biomesTransitions: Array<{ var from: String; var to: String; }>;
+    @:s public var biomesTransitions: Array<BiomeTransition>;
     @:s public var bossRushData: tool.bossRush.BossRushData;
     @:s public var speedrunData: tool.SpeedrunData;
     @:s public var incentivizedBiomesStats: Map<CdbKey, Float>;
@@ -89,7 +94,7 @@ class UserStats implements hxbit.Serializable {
         this.secretPortalOpened = 0;
         this.challengeSucceded = 0;
         this.biomes = ([] : Array<BiomeStat>);
-        this.biomesTransitions = ([] : Array<{ var from: String; var to: String; }>);
+        this.biomesTransitions = ([] : Array<BiomeTransition>);
         this.monsters = ([] : Array<MonsterStat>);
         this.deathByTrapCL = 0;
         this.deathByTrap = 0;

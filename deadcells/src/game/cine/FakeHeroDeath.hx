@@ -376,7 +376,7 @@ class FakeHeroDeath extends GameCinematic {
         var n: Int = 2;
         for (i in 0...n) {
             var lifeS: Float = 0.15;
-            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
+            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), tracked.getFootX() + rnd(0.0, 5.0, true) * sizeScale, tracked.getCenterY() + rnd(0.0, 5.0, true) * sizeScale, (null : AllocPos));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -480,7 +480,7 @@ class FakeHeroDeath extends GameCinematic {
             var pool: ParticlePool = this.pool;
             var me: pr.Game = pr.Game.ME;
             var curLevel: pr.Level = me.curLevel;
-            var p: HParticle = pool.alloc(this.fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var p: HParticle = pool.alloc(this.fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : AllocPos), (null : tool.FxTileCache.FxTile));
             var value: Float = Math.random() * 0.5;
             var red: Float = ((c >>> 16) : UInt);
             var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * value;
@@ -514,7 +514,7 @@ class FakeHeroDeath extends GameCinematic {
             p.set_delayS(rand2);
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
-        var p: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var p: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.colorize(c);
         var value14: Float = Math.random() * 0.15;
         p.scaleX = p.scaleY = 0.1 + value14;
@@ -529,7 +529,7 @@ class FakeHeroDeath extends GameCinematic {
         p.rotation = Math.random() * 6.28;
         p.dr = 0.03 + Math.random() * 0.03;
         p.set_lifeS(0.3 + Math.random() * 0.2);
-        p = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.colorize(c);
         var value15: Float = Math.random() * 0.15;
         p.scaleX = p.scaleY = 0.1 + value15;

@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool.skill;
 
+import tool.GeomTypes.FloatPoint;
+
 class SkillProjectile extends tool.skill.SkillEvent {
     public var type: Data.BulletType;
     public var sprite: String;
@@ -23,13 +25,13 @@ class SkillProjectile extends tool.skill.SkillEvent {
     public dynamic function customTail(): Void {
     }
 
-    public function new(type: Data.BulletType, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(type: Data.BulletType, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: FloatPoint) {
         super(skill, delay, customId, trigger, minMaxRatio);
         this.type = type;
         this.sprite = sprite;
     }
 
-    public function setMovementParams(range: Float, ang: Float, speed: Float, offset: { var x: Float; var y: Float; }): Void {
+    public function setMovementParams(range: Float, ang: Float, speed: Float, offset: FloatPoint): Void {
         if (offset == null) {
             offset = { x: cast 0, y: cast 0 };
         }

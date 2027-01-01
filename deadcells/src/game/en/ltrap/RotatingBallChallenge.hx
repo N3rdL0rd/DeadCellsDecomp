@@ -124,7 +124,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 this.ball = hSprite;
                 var hSprite2: HSprite = Assets.gameElements.h_get("spikeBallBank0_glow", 0, 0.5, 0.5, this.ball);
         }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 6619114 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<GlowKeyParams> = ([{ inner: 6619114 }] : Array<GlowKeyParams>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.ball.addShader(glowShader) : GlowKey);
         this._level.scroller.addChildAt(this.ball, this.curLayer);

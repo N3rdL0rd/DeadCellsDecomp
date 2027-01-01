@@ -12,6 +12,11 @@ import ui.Position;
 import ui.SynergyUIHandler;
 import ui.Window.Wrapper;
 
+typedef TooltipSize = {
+    var h: Float;
+    var w: Float;
+}
+
 class Tooltip extends Window {
     public var x: Float;
     public var y: Float;
@@ -163,7 +168,7 @@ class Tooltip extends Window {
         return ty;
     }
 
-    public function getSize(): { var h: Float; var w: Float; } {
+    public function getSize(): TooltipSize {
         var w: Int = (this.itemDesc != null ? this.itemDesc.wid + Std.int(this.uSpacing * this.get_pixelScale()) : this.flow.get_outerWidth());
         var h: Int = (this.itemDesc != null ? this.itemDesc.hei + Std.int(this.uSpacing * this.get_pixelScale()) : this.flow.get_outerHeight());
         return { w: w, h: h };

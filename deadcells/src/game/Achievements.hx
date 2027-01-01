@@ -3,6 +3,15 @@ import achievements.EAchievement;
 import achievements.IAchievementManager;
 import achievements.SteamAchievementManager;
 
+typedef AchievementsData = {
+    var availableAchievements: Array<AchievementData>;
+}
+
+typedef AchievementData = {
+    var id: String;
+    var name: String;
+}
+
 class Achievements {
     public static var achievementManager: IAchievementManager;
 
@@ -117,7 +126,7 @@ class Achievements {
 
     public static function initManager(): Void {
         var achievementsMapping: haxe.ds.EnumValueMap<Dynamic,Dynamic> = new haxe.ds.EnumValueMap<Dynamic,Dynamic>();
-        var achievementsData: { var availableAchievements: Array<{ var id: String; var name: String; }>; } = null;
+        var achievementsData: AchievementsData = null;
         Achievements.achievementManager = Achievements.createAchievementManager();
         if (Achievements.achievementManager == null) {
             return;

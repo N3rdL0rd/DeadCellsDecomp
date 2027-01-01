@@ -17,6 +17,12 @@ import ui.Process;
 import tool.Weapon;
 import en.Active;
 
+typedef ConsoleArgDesc = {
+    @:optional var name: String;
+    @:optional var opt: Null<Bool>;
+    @:optional var t: h2d.Console.ConsoleArg;
+}
+
 class Console extends h2d.Console {
     public static var ME: ui.Console;
     public static var HIDE_UI: String = "hideUI";
@@ -33,14 +39,14 @@ class Console extends h2d.Console {
         Main.ME.root.addChildAt(this, Const.ROOT_DP_DEBUG);
         ui.Console.ME = this;
         this.logBuffer = new tool.RingBuffer(100);
-        super.addCommand("cls", "Clear log", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(): Void { this.logTxt.set_text(""); });
-        super.addCommand("gpu", "Show GPU infos", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("cls", "Clear log", ([] : Array<ConsoleArgDesc>), function(): Void { this.logTxt.set_text(""); });
+        super.addCommand("gpu", "Show GPU infos", ([] : Array<ConsoleArgDesc>), function() {
         this.log("GL Version: " + Std.string(sdl.GL.getParameter(7938)), null);
         this.log("GLSL Version: " + Std.string(sdl.GL.getParameter(35724)), null);
         this.log("GL Renderer: " + Std.string(sdl.GL.getParameter(7937)), null);
         this.log("SDL Devices: " + sdl.Sdl.getDevices().join(" || "), null);
     });
-        super.addCommand("pad", "Show controller infos", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("pad", "Show controller infos", ([] : Array<ConsoleArgDesc>), function() {
         var name2: String;
         if (Boot.ME.controller.activeGamepads.length <= 0) {
             this.log("No game controller detected", null);
@@ -55,8 +61,8 @@ class Console extends h2d.Console {
         }
     });
         this.flags.set(ui.Console.HIDE_DEBUG, true);
-        super.addCommand("memorydump", "Create memory dump file", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> hl.Gc.dumpMemory(null));
-        super.addCommand("toggleUI", "Toggle all UI", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("memorydump", "Create memory dump file", ([] : Array<ConsoleArgDesc>), () -> hl.Gc.dumpMemory(null));
+        super.addCommand("toggleUI", "Toggle all UI", ([] : Array<ConsoleArgDesc>), function() {
         var color: Null<Int>;
         var hideUi: String = ui.Console.HIDE_UI;
         if (this.flags.exists(hideUi)) {
@@ -73,7 +79,7 @@ class Console extends h2d.Console {
         }
         this.log("UI " + str, color);
     });
-        super.addCommand("flags", "List flags", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("flags", "List flags", ([] : Array<ConsoleArgDesc>), function() {
         this.log("Current flags:", null);
         var k = this.flags.keys();
         while (k.hasNext()) {
@@ -81,7 +87,7 @@ class Console extends h2d.Console {
             this.log("  " + k, null);
         }
     });
-        super.addCommand("inv", "Print inventory", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("inv", "Print inventory", ([] : Array<ConsoleArgDesc>), function() {
         var tierColor: Int;
         var tier: Data.Tier;
         var options: Options;
@@ -115,7 +121,7 @@ class Console extends h2d.Console {
             this.log(logText, tierColor);
         }
     });
-        super.addCommand("gif", "to set the game for the Gifs", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("gif", "to set the game for the Gifs", ([] : Array<ConsoleArgDesc>), function() {
         var color: Null<Int>;
         var v: Bool = !this.flags.exists(ui.Console.HIDE_UI);
         this.flags.set(ui.Console.VP, v);
@@ -131,7 +137,7 @@ class Console extends h2d.Console {
         }
         this.log("UI " + str3, color);
     });
-        super.addCommand("market", "to set the game for market", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("market", "to set the game for market", ([] : Array<ConsoleArgDesc>), function() {
         var v: Bool = !this.flags.exists("NoStatusIcon");
         this.flags.set("hideCineBars", v);
         this.flags.set("noVignette", v);
@@ -150,10 +156,10 @@ class Console extends h2d.Console {
         }
         this.log("market mode" + (v ? " ON" : " OFF"), null);
     });
-        super.addCommand("version", "Print library versions", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> this.log("" + "Generated by Haxe 4.0.2" + " - HL " + "1.10.0" + " - castle " + "1.6.1" + " - heaps " + "1.5.0" + " - hxbit " + "1.5.0" + " - hlsdl " + "1.10.0" + " - hlopenal " + "1.5.0" + " - hlsteam " + "1.0.0", null));
-        super.addCommand("rtprofile", "toggle realtime frame profiler", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> tool.DebugScrollingGraph.toggle());
+        super.addCommand("version", "Print library versions", ([] : Array<ConsoleArgDesc>), () -> this.log("" + "Generated by Haxe 4.0.2" + " - HL " + "1.10.0" + " - castle " + "1.6.1" + " - heaps " + "1.5.0" + " - hxbit " + "1.5.0" + " - hlsdl " + "1.10.0" + " - hlopenal " + "1.5.0" + " - hlsteam " + "1.0.0", null));
+        super.addCommand("rtprofile", "toggle realtime frame profiler", ([] : Array<ConsoleArgDesc>), () -> tool.DebugScrollingGraph.toggle());
 #if !deadcells_no_steam
-        super.addCommand("steam", "Show Steam User infos", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("steam", "Show Steam User infos", ([] : Array<ConsoleArgDesc>), function() {
         var u: Pkg_steam_User = Api.getUser();
         this.log('Steam User: ${u.get_name()} (${(u.uid : UID).toString()})', null);
     });
@@ -222,15 +228,15 @@ class Console extends h2d.Console {
     }
 
     public function activateDebug(): Void {
-        super.addCommand("save", "Save", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function():Void { Main.ME.writeSave(); });
-        super.addCommand("load", "Load", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> Main.ME.launchGame(LaunchMode.LoadSave, null, null));
-        super.addCommand("goto", "Set Hero position", ([{ name: "cx", t: h2d.Console.ConsoleArg.AInt }, { name: "cy", t: h2d.Console.ConsoleArg.AInt }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(cx: Int, cy: Int): Void {
+        super.addCommand("save", "Save", ([] : Array<ConsoleArgDesc>), function():Void { Main.ME.writeSave(); });
+        super.addCommand("load", "Load", ([] : Array<ConsoleArgDesc>), () -> Main.ME.launchGame(LaunchMode.LoadSave, null, null));
+        super.addCommand("goto", "Set Hero position", ([{ name: "cx", t: h2d.Console.ConsoleArg.AInt }, { name: "cy", t: h2d.Console.ConsoleArg.AInt }] : Array<ConsoleArgDesc>), function(cx: Int, cy: Int): Void {
             if (pr.Game.ME != null && pr.Game.ME.hero.awake) {
                 pr.Game.ME.hero.cx = cx;
                 pr.Game.ME.hero.cy = cy;
             }
         });
-        super.addCommand("gold", "Add Hero money ", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: Null<Int>): Void {
+        super.addCommand("gold", "Add Hero money ", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(n: Null<Int>): Void {
             if (pr.Game.ME != null) {
                 if (n == null) {
                     pr.Game.ME.hero.addMoney(10000000, true);
@@ -239,7 +245,7 @@ class Console extends h2d.Console {
                 }
             }
         });
-        super.addCommand("debt", "Add Hero debt ", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: Null<Int>): Void {
+        super.addCommand("debt", "Add Hero debt ", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(n: Null<Int>): Void {
             if (pr.Game.ME != null) {
                 if (n == null) {
                     pr.Game.ME.hero.addDebt(10000000, true);
@@ -248,7 +254,7 @@ class Console extends h2d.Console {
                 }
             }
         });
-        super.addCommand("cells", "Add cells", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: Null<Int>) {
+        super.addCommand("cells", "Add cells", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(n: Null<Int>) {
             if (pr.Game.ME != null) {
                 var hero2: en.Hero = pr.Game.ME.hero;
                 hero2.addCells(n == null ? 500 : cast(n, Int), true);
@@ -257,7 +263,7 @@ class Console extends h2d.Console {
         });
         super.addAlias("c", "cells");
         super.addAlias("cell", "cells");
-        super.addCommand("game", "Starts a game with a specific seed", ([{ name: "seed", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(seed: Null<Int>): Void {
+        super.addCommand("game", "Starts a game with a specific seed", ([{ name: "seed", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(seed: Null<Int>): Void {
 #if deadcells_debug_console
             if (Main.ME.options.debug == null) {
                 Main.ME.options.debug = {};
@@ -267,7 +273,7 @@ class Console extends h2d.Console {
             Main.ME.options.save();
             Main.ME.launchGame(LaunchMode.Debug(Main.ME.options.debug.resetUser == true, false, false), null, null);
         });
-        super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<ConsoleArgDesc>), function() {
             var itemData: Data.Item;
             var itemData2: Data.Item;
             if (pr.Game.ME == null) {
@@ -292,7 +298,7 @@ class Console extends h2d.Console {
             h.onEquipedItemsChange(true);
         });
         super.addAlias("rb", "resetBuild");
-        super.addCommand("tiers", "Set hero tiers", ([{ name: "b", t: h2d.Console.ConsoleArg.AInt }, { name: "t", t: h2d.Console.ConsoleArg.AInt, opt: true }, { name: "s", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(b: Int, t: Null<Int>, s: Null<Int>): Void {
+        super.addCommand("tiers", "Set hero tiers", ([{ name: "b", t: h2d.Console.ConsoleArg.AInt }, { name: "t", t: h2d.Console.ConsoleArg.AInt, opt: true }, { name: "s", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(b: Int, t: Null<Int>, s: Null<Int>): Void {
             if (pr.Game.ME == null) {
                 return;
             }
@@ -332,7 +338,7 @@ class Console extends h2d.Console {
         });
         super.addAlias("t", "tiers");
         super.addAlias("tier", "tiers");
-        super.addCommand("chkTier", "Test tiers", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("chkTier", "Test tiers", ([] : Array<ConsoleArgDesc>), function() {
             var n: Int = Std.int(cast Const.value0("HeroLifeCacheMaxTier"));
             var tid: String = "Brutality";
             this.log("--- " + tid + " ---------------------", null);
@@ -407,7 +413,7 @@ class Console extends h2d.Console {
         });
         super.addAlias("ct", "chkTier");
         super.addAlias("ctier", "chkTier");
-        super.addCommand("perk", "Open perk menu", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(): Void {
+        super.addCommand("perk", "Open perk menu", ([] : Array<ConsoleArgDesc>), function(): Void {
             if (pr.Game.ME == null) {
                 return;
             }
@@ -415,7 +421,7 @@ class Console extends h2d.Console {
         });
         super.addAlias("perks", "perk");
         super.addAlias("p", "perk");
-        super.addCommand("ilevel", "Set equipment levels", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(v: Int): Void {
+        super.addCommand("ilevel", "Set equipment levels", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt }] : Array<ConsoleArgDesc>), function(v: Int): Void {
             var h: en.Hero = pr.Game.ME.hero;
             for (e in h.inventory.items) {
                 if (e.hasLevels()) {
@@ -426,19 +432,19 @@ class Console extends h2d.Console {
         });
         super.addAlias("il", "ilevel");
         super.addAlias("ilvl", "ilevel");
-        super.addCommand("life", "Set hero life", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(v: Null<Float>): Void {
+        super.addCommand("life", "Set hero life", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(v: Null<Float>): Void {
             if (v == null) {
                 pr.Game.ME.hero.initLife(pr.Game.ME.hero.maxLife, null);
             } else {
                 pr.Game.ME.hero.initLife(cast(v, Float), null);
             }
         });
-        super.addCommand("curse", "Add curse to hero", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(v: Null<Int>) { if (v == null) v = 5; pr.Game.ME.hero.curse(cast(v, Int), null); });
-        super.addCommand("tourist", "Hero cannot be target", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(): Void {
+        super.addCommand("curse", "Add curse to hero", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(v: Null<Int>) { if (v == null) v = 5; pr.Game.ME.hero.curse(cast(v, Int), null); });
+        super.addCommand("tourist", "Hero cannot be target", ([] : Array<ConsoleArgDesc>), function(): Void {
             var h: en.Hero = pr.Game.ME.hero;
             h.set_targetable(!h._targetable);
         });
-        super.addCommand("btts", "back to title screen", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(): Void {
+        super.addCommand("btts", "back to title screen", ([] : Array<ConsoleArgDesc>), function(): Void {
             for (p in Process.ALL) {
                 Sys.println('=> ${Std.string(p)} ${Std.string(Type.typeof(p))}');
                 if (Std.downcast(p, Confirmation) != null) {
@@ -448,12 +454,12 @@ class Console extends h2d.Console {
             }
             Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
         });
-        super.addCommand("resetTutorial", "Resets the tutorial", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(): Void {
+        super.addCommand("resetTutorial", "Resets the tutorial", ([] : Array<ConsoleArgDesc>), function(): Void {
             if (Main.ME.user != null) {
                 Main.ME.user.tutorial.reset();
             }
         });
-        super.addCommand("testCooldown", "Test x numbers of cooldowns at the same time", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt }, { name: "t", t: h2d.Console.ConsoleArg.AFloat }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: Int, t: Float): Void {
+        super.addCommand("testCooldown", "Test x numbers of cooldowns at the same time", ([{ name: "n", t: h2d.Console.ConsoleArg.AInt }, { name: "t", t: h2d.Console.ConsoleArg.AFloat }] : Array<ConsoleArgDesc>), function(n: Int, t: Float): Void {
             for (i in 0...n) {
                 var s: Float = t + i * 0.1;
                 var name: String = "testCooldown" + i;
@@ -465,14 +471,14 @@ class Console extends h2d.Console {
             }
         });
         super.addAlias("testCd", "testCooldown");
-        super.addCommand("anim", "Play an hero animation", ([{ name: "n", t: h2d.Console.ConsoleArg.AString }, { name: "s", t: h2d.Console.ConsoleArg.AFloat, opt: true }, { name: "dur", t: h2d.Console.ConsoleArg.AFloat, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(n: String, s: Null<Float>, dur: Null<Int>): Void {
+        super.addCommand("anim", "Play an hero animation", ([{ name: "n", t: h2d.Console.ConsoleArg.AString }, { name: "s", t: h2d.Console.ConsoleArg.AFloat, opt: true }, { name: "dur", t: h2d.Console.ConsoleArg.AFloat, opt: true }] : Array<ConsoleArgDesc>), function(n: String, s: Null<Float>, dur: Null<Int>): Void {
             if (pr.Game.ME == null) {
                 return;
             }
             var speed: Null<Float> = (s == null ? 1.0 : s);
             pr.Game.ME.hero.spr.get_anim().play(n, dur, null).setSpeed(cast(speed, Float));
         });
-        super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
+        super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<ConsoleArgDesc>), function() {
             if (this.flags.exists("allCursedLevels")) {
                 this.flags.remove("allCursedLevels");
             } else {

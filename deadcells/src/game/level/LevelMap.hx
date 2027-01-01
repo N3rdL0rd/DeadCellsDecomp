@@ -17,6 +17,14 @@ import libs.tilemap.Data.Selector;
 import libs.tilemap.Parser;
 import libs.tilemap.Polygon;
 import libs.tilemap.Segment;
+import Viewport.ViewportRect;
+
+typedef WallRun = {
+    var cx: Int;
+    var cy: Int;
+    var dir: Int;
+    var h: Int;
+}
 
 class LevelMap implements hxbit.Serializable {
     @:s public var fastSpots: haxe.ds.Vector<SpotFlags>;
@@ -26,8 +34,8 @@ class LevelMap implements hxbit.Serializable {
     @:s public var wid: Int;
     @:s public var hei: Int;
     @:s public var id: String;
-    @:s public var viewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-    @:s public var dynamicViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
+    @:s public var viewportRect: ViewportRect;
+    @:s public var dynamicViewportRect: ViewportRect;
     public var infos: Data.Level;
     @:s public var mobDmgTier: Int;
     @:s public var mobLifeTier: Int;
@@ -2369,10 +2377,10 @@ class LevelMap implements hxbit.Serializable {
         this.blurredCols = out;
     }
 
-    public function listWalls(minHeight: Int, visibleCheck: Bool = true): Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }> {
-        var r: Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }>);
-        var curL: { var cx: Int; var cy: Int; var dir: Int; var h: Int; } = null;
-        var curR: { var cx: Int; var cy: Int; var dir: Int; var h: Int; } = null;
+    public function listWalls(minHeight: Int, visibleCheck: Bool = true): Array<WallRun> {
+        var r: Array<WallRun> = ([] : Array<WallRun>);
+        var curL: WallRun = null;
+        var curR: WallRun = null;
         var wid: Int = this.wid;
         for (cx in 0...wid) {
             var hei: Int;

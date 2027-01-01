@@ -6,14 +6,25 @@ import libs.Rand;
 import steam.Api;
 import ui.hud.LifeBarColorMode;
 
+typedef BossRushStageBoss = {
+    var bossData: Data.BossRush_bosses;
+    var state: Int;
+}
+
+typedef BossRushRouteStep = {
+    var bossData: Data.BossRush_bosses;
+    var state: Int;
+    var tier: Int;
+}
+
 class BossRushMode {
     public static var LAST_STAGE: Int = 2;
 
     public var game: pr.Game;
     public var currentBossArray: Array<en.interfaces.BossRushEntity>;
-    public var currentStageBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>;
-    public var currentBossRushData: { var bossData: Data.BossRush_bosses; var state: Int; };
-    public var nextBossRushData: { var bossData: Data.BossRush_bosses; var state: Int; };
+    public var currentStageBosses: Array<BossRushStageBoss>;
+    public var currentBossRushData: BossRushStageBoss;
+    public var nextBossRushData: BossRushStageBoss;
     public var length: tool.bossRush.BossRushModeLength;
     public var rseed: Rand;
     public var endLoots: Array<LootType>;
@@ -22,7 +33,7 @@ class BossRushMode {
     public var mainTier: String;
     public var difficulty: tool.bossRush.BossRushModeDifficulty;
     public var disabledItems: Array<String>;
-    public var customRoute: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>;
+    public var customRoute: Array<BossRushRouteStep>;
     public var skippedStage: Int;
 
     public function new(_game: pr.Game) {
@@ -69,7 +80,7 @@ class BossRushMode {
         return true;
     }
 
-    public function init(length: tool.bossRush.BossRushModeLength, difficulty: tool.bossRush.BossRushModeDifficulty, customRoute: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>): Void {
+    public function init(length: tool.bossRush.BossRushModeLength, difficulty: tool.bossRush.BossRushModeDifficulty, customRoute: Array<BossRushRouteStep>): Void {
         this.length = length;
         this.difficulty = difficulty;
         this.customRoute = customRoute;
@@ -253,21 +264,21 @@ class BossRushMode {
         return stages[index];
     }
 
-    public function getAvailableBosses(): Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> {
+    public function getAvailableBosses(): Array<BossRushStageBoss> {
         var length: Int;
-        var currentTierBosses2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>;
-        var result: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>;
+        var currentTierBosses2: Array<BossRushRouteStep>;
+        var result: Array<BossRushStageBoss>;
         if (this.isOver()) {
-            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+            return ([] : Array<BossRushStageBoss>);
         }
-        var array: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+        var array: Array<BossRushStageBoss> = ([] : Array<BossRushStageBoss>);
         var data: Data.BossRush = this.getCdbStageData(null);
         var i: Int;
         if (this.get_isCustomRoute()) {
             if (this.customRoute.length > 0) {
-                var currentTierBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
+                var currentTierBosses: Array<BossRushRouteStep> = ([] : Array<BossRushRouteStep>);
                 for (i in this.skippedStage + this.currentStage...Data.bossRush.all.length) {
-                    currentTierBosses2 = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
+                    currentTierBosses2 = ([] : Array<BossRushRouteStep>);
                     for (item in this.customRoute) {
                         if (item.tier == i) {
                             currentTierBosses2.push(item);
@@ -280,7 +291,7 @@ class BossRushMode {
                     this.skippedStage++;
                 }
                 if (currentTierBosses.length <= 0) {
-                    array = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+                    array = ([] : Array<BossRushStageBoss>);
                 } else {
                     for (dat in currentTierBosses) {
                         array.push({ state: dat.state, bossData: dat.bossData });
@@ -288,7 +299,7 @@ class BossRushMode {
                     }
                 }
             } else {
-                array = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+                array = ([] : Array<BossRushStageBoss>);
             }
         } else {
             var ctlBosses = data.bosses;
@@ -300,9 +311,9 @@ class BossRushMode {
             }
         }
         if (array == null || array.length == 0) {
-            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+            return ([] : Array<BossRushStageBoss>);
         }
-        var list2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+        var list2: Array<BossRushStageBoss> = ([] : Array<BossRushStageBoss>);
         var array2 = array;
         var ctlIdx = 0;
         var ctlFilter = array;
@@ -386,9 +397,9 @@ class BossRushMode {
         array = list2;
         if (array.length == 0 || (this.length != tool.bossRush.BossRushModeLength.Short && array.length < data.longModeLength)) {
             tool.log.LogUtils.logError("No available bosses at stage " + this.currentStage, cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 306, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
-            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+            return ([] : Array<BossRushStageBoss>);
         }
-        result = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+        result = ([] : Array<BossRushStageBoss>);
         if (this.get_isCustomRoute()) {
             result = list2;
         } else {

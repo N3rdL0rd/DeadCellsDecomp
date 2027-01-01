@@ -161,7 +161,7 @@ class Crusher extends en.Active {
         var itemData3: Data.Item;
         var frames: Float;
         var itemData4: Data.Item;
-        var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; };
+        var c: Iterator<en.Active.DeltaCell>;
         var levelMap: LevelMap;
         super.fixedUpdate();
         if (this.cd.has("charging")) {
