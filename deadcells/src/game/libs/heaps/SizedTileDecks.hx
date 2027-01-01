@@ -29,7 +29,7 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
             deck.push(slib.getTile(k, f, px, py, null));
         }
         var sizedTileDecks: Array<SizedTileDeck> = ([] : Array<SizedTileDeck>);
-        var deck1: { function hasNext(): Bool; function next(): SizedTileDeck; } = map.iterator();
+        var deck1 = map.iterator();
         while (deck1.hasNext()) {
             deck = deck1.next();
             sizedTileDecks.push(deck);

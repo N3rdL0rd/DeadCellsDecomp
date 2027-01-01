@@ -124,7 +124,7 @@ class DebugHud extends Pkg_libs_Process {
             return;
         }
         var level: pr.Level = pr.Game.ME.curLevel;
-        var m: { var cx: Int; var cy: Int; var gx: Int; var gy: Int; var sx: Int; var sy: Int; } = level.getMouse();
+        var m = level.getMouse();
         var r: Room = level.map.getRoomAt(m.cx, m.cy);
         if (m != null && r != null) {
             var roomCoordinate: String = '${(m.cx - r.x)}, ${(m.cy - r.y)}';

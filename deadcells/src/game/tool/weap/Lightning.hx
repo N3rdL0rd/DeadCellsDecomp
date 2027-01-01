@@ -271,7 +271,7 @@ class Lightning extends tool.Weapon {
         var startCaseY: Int = Std.int(startY * 0.041666666666666664);
         var endCaseX: Int = Std.int(endX * 0.041666666666666664);
         var endCaseY: Int = Std.int(endY * 0.041666666666666664);
-        var casesOnWay: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(startCaseX, startCaseY, endCaseX, endCaseY, null);
+        var casesOnWay = Bresenham.getFatLine(startCaseX, startCaseY, endCaseX, endCaseY, null);
         for (checkCase in casesOnWay) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == checkCase.x && entity.cy == checkCase.y) {

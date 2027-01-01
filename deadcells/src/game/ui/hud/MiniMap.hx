@@ -838,7 +838,7 @@ class MiniMap extends Process {
             var altColorGrid = this.painter.getAltColorGrid(refreshMinimapLocaly);
             for (x in xMin...xMax) {
                 for (y in yMin...yMax) {
-                    var gridCase: { var alpha: Float; var color: Int; } = altColorGrid[x][y];
+                    var gridCase = altColorGrid[x][y];
                     if (gridCase != null) {
                         var gridCaseColor: Int = gridCase.color;
                         rpOwner.altCells.content.add(x * cellsScale, y * cellsScale, (gridCaseColor >> 16) / 255.0, (gridCaseColor >> 8 & 255) / 255.0, (gridCaseColor & 255) / 255.0, gridCase.alpha, rpOwner.altCells.tile);

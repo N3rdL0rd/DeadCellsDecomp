@@ -344,7 +344,7 @@ class WiggleWhip extends tool.Weapon {
             return;
         }
         for (e in this.owner._level.getEntities(en.Mob)) {
-            var result: { var crit: Bool; var touch: Bool; } = this.tryToHit(e);
+            var result = this.tryToHit(e);
             if (result.touch) {
                 var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var dps: Dynamic;

@@ -1307,7 +1307,7 @@ class LootGen {
                 mob.m.loots.push(LootType.InvItem(item));
                 dh1.remove(function(element3) return element3 == mob);
             }
-            var dh2: tool.DecisionHelper<{ var m: Mob; var r: Room; }> = new tool.DecisionHelper(this.mobs);
+            var dh2 = new tool.DecisionHelper(this.mobs);
             dh2.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
             dh2.score(function(element1: { var m: Mob; var r: Room; }) {
                 var rseed4: Rand = this.rseed;
@@ -4601,7 +4601,7 @@ class LootGen {
                 }
             }
             var arrayPick: Dynamic = rseed.arrayPick(cast list);
-            var e: { var m: Mob; var r: Room; } = arrayPick;
+            var e = arrayPick;
             if (e != null) {
                 var gems: RandList<String> = new RandList(this.rseed.random, cast null);
                 if (this.lInfos.group == Data.Level_group.Scoring) {
@@ -4650,7 +4650,7 @@ class LootGen {
                     list.push(mob);
                 }
             }
-            var e: { var m: Mob; var r: Room; } = rseed2.arrayPick(cast list);
+            var e = rseed2.arrayPick(cast list);
             if (e != null) {
                 this.addGemToMob(e, "CursedGem");
             } else {
@@ -4863,7 +4863,7 @@ class LootGen {
                 list.push(mob);
             }
         }
-        var boss: { var m: Mob; var r: Room; } = list[0];
+        var boss = list[0];
         for (gemKind in gems) {
             fromItem = tool.InventItem.fromItem(gemKind, this.lootLevel);
             kind2 = fromItem.kind;
@@ -5715,7 +5715,7 @@ class LootGen {
         if (rlist.drawList.length <= 0) {
             return null;
         }
-        var cond: (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) = getCond(cast((rlist.draw(null) : Null<Int>), Int));
+        var cond = getCond(cast((rlist.draw(null) : Null<Int>), Int));
         var i: tool.InventItem = null;
         while (i == null && pool.countCond(cond) > 0) {
             i = pool.drawCond(cond);
@@ -5756,7 +5756,7 @@ class LootGen {
             while (i >= 0) {
                 var idx: Int = i;
                 i--;
-                var item: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; } = mItems[idx];
+                var item = mItems[idx];
                 if (item != null && item.i != null) {
                     this.finalizeItem(item.i, iLevelBonus, room, ["shop"]);
                     item.p = item.i.getDefaultPriceWithAffixes();

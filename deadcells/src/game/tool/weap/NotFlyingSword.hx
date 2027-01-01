@@ -65,7 +65,7 @@ class NotFlyingSword extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && Std.is(e, en.Mob)) {
             if (isCritical) {
-                var affectInfoToRemove: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = e.getShortestAffect(126, null);
+                var affectInfoToRemove = e.getShortestAffect(126, null);
                 if (affectInfoToRemove != null) {
                     e.removeAffects(affectInfoToRemove);
                 }

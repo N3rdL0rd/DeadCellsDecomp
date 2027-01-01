@@ -21,7 +21,7 @@ class TwitchTools {
 
     public static function stringToNamedMessage(data: String): { var text: String; var user: String; } {
         var jsonObject: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(data)).doParse());
-        var castedObject: { var text: String; var user: String; } = jsonObject;
+        var castedObject = jsonObject;
         if (castedObject == null) {
             throw "Couldn't convert data to Named message";
         }

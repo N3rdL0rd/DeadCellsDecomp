@@ -138,7 +138,7 @@ class Boot extends hxd.App {
 
     public static function initLogSystem(): Void {
         tool.log.LogUtils.registerOutputType(tool.log.DebugHudOutput);
-        var outputData: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; } = tool.utils.ResourceUtils.parseJsonFile("logConfig");
+        var outputData = tool.utils.ResourceUtils.parseJsonFile("logConfig");
         tool.log.LogUtils.init(outputData);
     }
 

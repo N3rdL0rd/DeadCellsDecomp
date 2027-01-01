@@ -101,7 +101,7 @@ class QueenArena extends BiomeDisp {
 
     public override function renderParallax(inf: Data.Level_parallax, parallaxName: String): Void {
         if (inf.name == Data.Level_parallaxKind.QA_fire_front || inf.name == Data.Level_parallaxKind.QA_fire_back || inf.name == Data.Level_parallaxKind.QA_fire_under) {
-            var fxArray: Array<{ var baseScale: Float; var hbe: HSpriteBE; }> = switch ((inf.name.toString() : String)) {
+            var fxArray = switch ((inf.name.toString() : String)) {
                 case "QA_fire_back": this.flameFxBehind;
                 case "QA_fire_front": this.flameFxBefore;
                 case "QA_fire_under": this.flameFxUnder;
@@ -111,7 +111,7 @@ class QueenArena extends BiomeDisp {
             if (fxLevelFire.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
             }
-            var fxParallax: { var p: Parallax; var sb: HSpriteBatch; } = this.initParallaxFXSpritebatch(inf, fxLevelFire.pages[0]);
+            var fxParallax = this.initParallaxFXSpritebatch(inf, fxLevelFire.pages[0]);
             var spriteBatch: HSpriteBatch = fxParallax.sb;
             (cast spriteBatch.addShader(new GradientHiLo(this.fireDarkColor, this.fireLightColor, null)) : GradientHiLo);
             var parallax_: Parallax = fxParallax.p;
@@ -204,7 +204,7 @@ class QueenArena extends BiomeDisp {
             if (assetsFx.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
             }
-            var tmp: { var p: Parallax; var sb: HSpriteBatch; } = this.initParallaxFXSpritebatch(inf, assetsFx.pages[0]);
+            var tmp = this.initParallaxFXSpritebatch(inf, assetsFx.pages[0]);
             this.cometsInf = inf;
             this.parallaxComets = tmp.p;
             this.sbComets = tmp.sb;

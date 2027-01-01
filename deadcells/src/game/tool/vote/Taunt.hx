@@ -25,7 +25,7 @@ class Taunt extends tool.TwitchVote {
         this.words.set("gitgud", "Git gud!");
         this.words.set("rekt", "Rekt!!");
         this.words.set("boy", "Boi!");
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);

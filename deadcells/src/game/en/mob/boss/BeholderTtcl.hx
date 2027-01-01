@@ -134,7 +134,7 @@ class BeholderTtcl extends en.Mob {
                         if (n2 >= iceClones.length) {
                             break;
                         }
-                        var iceClone: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = iceClones[n2];
+                        var iceClone = iceClones[n2];
                         n2++;
                         var e2: HSprite = iceClone.e;
                         if (e2 != null && e2.parent != null) {

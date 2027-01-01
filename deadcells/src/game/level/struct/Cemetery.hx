@@ -47,7 +47,7 @@ class Cemetery extends level.LevelStruct {
         var c: RoomNode = this.rng.arraySplice(cast allCrypts);
         n = super.createNode(null, "CemBigCryptKey", null, null);
         this.addCryptContent(c, 2, n, ZDoorContentClue.CKey);
-        var nativeArray: hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }> = new hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }>(1);
+        var nativeArray = new hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }>(1);
         nativeArray[0] = cast { n: super.createNode("Treasure", null, null, null), c: ZDoorContentClue.CTreasure };
         var contents: Array<{ var c: ZDoorContentClue; var n: RoomNode; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         while (contents.length > 0) {
@@ -55,7 +55,7 @@ class Cemetery extends level.LevelStruct {
                 break;
             }
             var crypt: RoomNode = this.rng.arraySplice(cast allCrypts);
-            var c: { var c: ZDoorContentClue; var n: RoomNode; } = this.rng.arraySplice(cast contents);
+            var c = this.rng.arraySplice(cast contents);
             var rng5: Rand = this.rng;
             var seed3: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed3;

@@ -99,7 +99,7 @@ class LevelDisp extends Process {
         this.loadRenderConf(null);
         var glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var glowShader: GlowKey = null;
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.groupFrontWallProps.getTileGroups();
+        var tileGroup = this.groupFrontWallProps.getTileGroups();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             glowShader = (cast tileGroup.getShader(GlowKey) : GlowKey);
@@ -335,7 +335,7 @@ class LevelDisp extends Process {
         this.sbLevelPropsFront = new HSpriteBatch(levelSlib.pages[0], null);
         this.sbLevelPropsFront.hasRotationScale = true;
         this.sbLevelPropsFront.blendMode = h2d.BlendMode.None;
-        var levelGlowColorData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(this.lmap.biome);
+        var levelGlowColorData = tool.CdbTypeConverter.getGlowData(this.lmap.biome);
         if (levelGlowColorData.length > 0) {
             this.addLevelAssetsGlow(levelGlowColorData);
         }
@@ -1456,17 +1456,17 @@ class LevelDisp extends Process {
             var cdx: Int = Std.int(rotatedDx * 0.041666666666666664);
             var cdy: Int = Std.int(rotatedDy * 0.041666666666666664);
             var overlappedCells: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
-            var firstLine: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(cbx, cby, cdx, cdy, true);
-            var secondLine: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(cax, cay, ccx, ccy, true);
+            var firstLine = Bresenham.getFatLine(cbx, cby, cdx, cdy, true);
+            var secondLine = Bresenham.getFatLine(cax, cay, ccx, ccy, true);
             for (i in 0...firstLine.length) {
                 if (i >= secondLine.length) {
                     break;
                 }
-                var firstPoint: { var x: Int; var y: Int; } = firstLine[i];
-                var secondPoint: { var x: Int; var y: Int; } = secondLine[i];
+                var firstPoint = firstLine[i];
+                var secondPoint = secondLine[i];
                 var iterator2: { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; } = (cast Bresenham.getFatLine(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y, null) : { function iterator(): { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; }; }).iterator();
                 while (iterator2.hasNext()) {
-                    var cell: { var x: Int; var y: Int; } = iterator2.next();
+                    var cell = iterator2.next();
                     overlappedCells.push(cell);
                 }
             }
@@ -1545,7 +1545,7 @@ class LevelDisp extends Process {
             var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed;
             tiles.push({ t: (density >= ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 ? deck.pop() : null), w: t.width });
-            var lt: { var t: h2d.Tile; var w: Int; } = tiles[tiles.length - 1];
+            var lt = tiles[tiles.length - 1];
             if (lt.t != null && lt.t != t) {
                 throw "nope";
             }
@@ -1836,7 +1836,7 @@ class LevelDisp extends Process {
     }
 
     public function applyGroupLayerConf(group: StaticGeometryGroup, layerKind: String): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
+        var tileGroup = group.getTileGroups();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             this.applyLayerConf(tileGroup, layerKind);
@@ -1844,7 +1844,7 @@ class LevelDisp extends Process {
     }
 
     public function addGroupToScroller(group: StaticGeometryGroup, layerId: Int): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
+        var tileGroup = group.getTileGroups();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             this.level.scroller.addChildAt(tileGroup, layerId);
@@ -1852,7 +1852,7 @@ class LevelDisp extends Process {
     }
 
     public function moveGroupInScroller(group: StaticGeometryGroup, movement: ScrollerMovementDirection): Void {
-        var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
+        var tileGroup = group.getTileGroups();
         while (tileGroup.hasNext()) {
             var tileGroup: h2d.TileGroup = tileGroup.next();
             switch (movement) {

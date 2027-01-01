@@ -74,7 +74,7 @@ class AsyncHttp {
         if (this.started != null) {
             throw "started";
         }
-        var params: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.params;
+        var params = this.params;
         var fn: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
         var fn2: ((Dynamic) -> Bool) = fn;
         this.params = Lambda.filter(params, fn2);
@@ -302,7 +302,7 @@ class AsyncHttp {
                 add = this.file.size;
             }
             add = this.file.io.readBytes(this.buf, k, add);
-            var file: { var filename: String; var io: haxe.io.Input; var mimeType: String; var param: String; var size: Int; } = this.file;
+            var file = this.file;
             file.size -= add;
             this.bufsize = k + add;
         } else {
@@ -552,7 +552,7 @@ class AsyncHttp {
             var bufStr: String = buf.toString();
             var crlfIdx: Int = bufStr.indexOf("\r\n", null);
             if (crlfIdx > 0 && chunk_re.match(bufStr.substr(0, crlfIdx + 2))) {
-                var p: { var len: Int; var pos: Int; } = chunk_re.matchedPos();
+                var p = chunk_re.matchedPos();
                 if (len >= p.len) {
                     var cstr: String = chunk_re.matched(1);
                     this.chunk_size = Std.parseInt("0x" + cstr);
@@ -782,7 +782,7 @@ class AsyncHttpWorker {
         this.closeReq(req);
         if (req.status == 301 || req.status == 302) {
             var redirect: String = null;
-            var k: { function hasNext(): Bool; function next(): String; } = req.responseHeaders.keys();
+            var k = req.responseHeaders.keys();
             while (k.hasNext()) {
                 var k1: String = k.next();
                 if (k1.toLowerCase() == "location") {

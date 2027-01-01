@@ -48,7 +48,7 @@ class AncientTemple extends BiomeDisp {
         this.torchLights = ([] : Array<PointLight>);
         this.groundFoliageDeck = new RandDeck(this.rng.random);
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var k = groups.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             var frames: Array<FrameData> = (groups.get(k2) : LibGroup).frames;

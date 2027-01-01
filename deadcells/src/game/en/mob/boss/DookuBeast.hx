@@ -347,7 +347,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.flashBangMask.spr.alpha = 0.0;
         if (this.get_hardMode()) {
             this.sprite.baseColor = 3612538;
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.sprite.glowShader.getGlowData(0);
+            var glowData = this.sprite.glowShader.getGlowData(0);
             glowData.animationSpeed = 0.4;
             super.setGlowData(0, glowData, null);
             this.sprite.glowPower = 2.0;
@@ -1047,7 +1047,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.head.unlockHead();
                 this.head.waitSprFor(cast(this.onHeroLaserInf.props.duration, Float));
                 var waitFor=cast(this.onHeroLaserInf.props.duration, Float)+this.onHeroLaserInf.lockAiAfter*this.get_diffReduc();this.resetAndWait(waitFor);
-                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
+                var bossRushModifiers = this.bossRushModifiers;
                 if (bossRushModifiers.enabled) {
                     this.delayer.addS(null, function() {
                         var duration2: Int = Std.int(this.headlaserTargetX / 24.0);
@@ -2312,7 +2312,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var power: Dynamic = volleyInf.power;
                 var sineAmp: Null<Float> = volleyInf.props.height;
                 var sineFreq: Null<Float> = volleyInf.props.width;
-                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
+                var bossRushModifiers = this.bossRushModifiers;
                 if (!bossRushModifiers.enabled) {
                     var batPickedDir: Int = this.batPickedDir;
                     var cx: Int = (batPickedDir == 1 ? this.aerialSpawnPos[0].cx : this.aerialSpawnPos[1].cx);

@@ -28,7 +28,7 @@ class QueenRapier extends tool.Weapon {
         this.sbGroupQueenRapierFx.setBlendMode(h2d.BlendMode.Add);
         this.sbGroupQueenRapierFx.setHasRotationScale(true);
         this.currentFxScroller = this.owner._level.scroller;
-        var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.sbGroupQueenRapierFx.getObjects();
+        var spriteBatch = this.sbGroupQueenRapierFx.getObjects();
         while (spriteBatch.hasNext()) {
             var spriteBatch: HSpriteBatch = spriteBatch.next();
             this.owner._level.scroller.addChildAt(spriteBatch, Const.DP_FOREGROUND_FX);
@@ -117,7 +117,7 @@ class QueenRapier extends tool.Weapon {
     public override function onLevelChanged(lvl: pr.Level): Void {
         if (this.currentFxScroller != lvl.scroller) {
             this.currentFxScroller = lvl.scroller;
-            var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.sbGroupQueenRapierFx.getObjects();
+            var spriteBatch = this.sbGroupQueenRapierFx.getObjects();
             while (spriteBatch.hasNext()) {
                 var spriteBatch2: HSpriteBatch = spriteBatch.next();
                 this.currentFxScroller.addChildAt(spriteBatch2, Const.DP_FOREGROUND_FX);

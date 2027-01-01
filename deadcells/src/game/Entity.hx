@@ -797,7 +797,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (sprite == null) {
             sprite = this.spr;
         }
-        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: inner, outer: outer, power: power };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = tool.DrawableExtender.getOrCreateShader_shader_GlowKey(sprite, GlowKey);
@@ -3650,7 +3650,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             while (i < spriteClones.length) {
                 var length: Int;
                 length = spriteClones.length;
-                var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = spriteClones[i];
+                var c = spriteClones[i];
                 i++;
                 if (!c.notActualClone) {
                     c.e.pivot.copyFrom(this.spr.pivot);
@@ -3783,7 +3783,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function safeTpTo(targetCX: Int, targetCY: Int, targetXR: Float, targetYR: Float, ignoreColl: Bool): Bool {
-        var line: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(this.cx, this.cy, targetCX, targetCY, true);
+        var line = Bresenham.getFatLine(this.cx, this.cy, targetCX, targetCY, true);
         var lastCoordOk: { var x: Int; var y: Int; } = { x: this.cx, y: this.cy };
         var success: Bool = true;
         for (caseCoord in line) {
@@ -5121,7 +5121,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.dmgIdx = 0;
         }
         for(i in 0...Entity.maxAffects){
-            var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = this.affects[i];
+            var aff = this.affects[i];
             for (affInf in aff) {
                 var affInfA: Int = affInf.a;
                 switch (affInfA) {

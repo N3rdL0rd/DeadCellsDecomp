@@ -947,7 +947,7 @@ class SmokeBomb extends Power {
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if (!atk.hasTag(29) && this.item.hasAffix("Assassin") && Std.is(target, en.Mob)) {
             if (this.owner.affects[136].length > 0 && target.life <= 0) {
-                var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getShortestAffect(136, null);
+                var aff = this.owner.getShortestAffect(136, null);
                 this.owner.removeAffects(aff);
                 this.cd.setF("cast", 0.1 * this.cd.baseFps, false);
             }

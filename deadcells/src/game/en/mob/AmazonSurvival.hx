@@ -541,9 +541,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("waitBeforeDistAttack", 0.8 * this.cd.baseFps, false);
             if (!atk) {
-                var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+                var bossRushModifiers2 = this.bossRushModifiers;
                 if (bossRushModifiers2.enabled) {
-                    var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+                    var bossRushModifiers3 = this.bossRushModifiers;
                     if (!bossRushModifiers3.modifiersEnabled) {
                         return;
                     }

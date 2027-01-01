@@ -125,7 +125,7 @@ class WorkshopManager {
         while (true) {
             try {
                 Sys.println("Reading data...");
-                var parsePath: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = tool.WorkshopManager.Mod.parsePath(path);
+                var parsePath = tool.WorkshopManager.Mod.parsePath(path);
                 dat = parsePath;
                 if (dat.warnings == null || dat.warnings.length <= 0) {
                     break;
@@ -373,12 +373,12 @@ class WorkshopManager {
         }
         var k: String = this.read(prompt, null, function(v: String): Bool {
         var fn: ((Dynamic) -> Bool);
-        var arg0PromptList: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
+        var arg0PromptList = this.promptList;
         var fn2: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == v;
         fn = fn2;
         return Lambda.exists(arg0PromptList, fn);
     });
-        var promptList: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
+        var promptList = this.promptList;
         var fn3: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
         var fn4: ((Dynamic) -> Bool) = fn3;
         e = Lambda.find(promptList, fn4);
@@ -484,7 +484,7 @@ class LangMod {
     }
 
     public static function checkTags(texts: haxe.ds.StringMap<String>, warnings: Array<String>, isCJK: Bool): Void {
-        var src: { function hasNext(): Bool; function next(): String; } = texts.keys();
+        var src = texts.keys();
         while (src.hasNext()) {
             var src: String = src.next();
             var str: String = texts.get(src);
@@ -553,7 +553,7 @@ class LangMod {
 
     public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } {
         var content: haxe.io.Bytes;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = tool.WorkshopManager.LangMod.checkLangModValidity(path);
+        var dat = tool.WorkshopManager.LangMod.checkLangModValidity(path);
         var src: haxe.io.Bytes = hxd.Res.load("lang/main." + dat.lang.src + ".mo").entry.getBytes();
         var srcTexts: haxe.ds.StringMap<String> = cast (new MoReader(src)).parse();
         var datTexts: haxe.ds.StringMap<String> = try (new MoReader(sys.io.File.getBytes(path + "/main.mo"))).parse() catch (e:Dynamic) null;
@@ -563,13 +563,13 @@ class LangMod {
         dat.warnings = (cast GetText.checkSyntax(datTexts, srcTexts));
         tool.WorkshopManager.LangMod.checkTags(datTexts, dat.warnings, dat.lang.chars == "schinese" || dat.lang.chars == "tchinese" || dat.lang.chars == "korean" || dat.lang.chars == "japanese");
         var list: Array<String> = ([] : Array<String>);
-        var v: { function hasNext(): Bool; function next(): String; } = srcTexts.iterator();
+        var v = srcTexts.iterator();
         while (v.hasNext()) {
             var v: String = v.next();
             list.push(v);
         }
         var arr: Array<String> = list;
-        var k: { function hasNext(): Bool; function next(): String; } = datTexts.keys();
+        var k = datTexts.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             while (arr.remove(k)) {
@@ -581,7 +581,7 @@ class LangMod {
         try {
             var glyphs: haxe.ds.IntMap<h2d.Font.FontChar> = cast tool.WorkshopManager.LangMod.listBitmapFontGlyphs(Assets.getFont(dat.lang.chars, Main.ME.options.font).font12);
             var missingChars: Array<Null<Int>> = ([] : Array<Null<Int>>);
-            var str: { function hasNext(): Bool; function next(): String; } = datTexts.iterator();
+            var str = datTexts.iterator();
             while (str.hasNext()) {
                 var str: String = str.next();
                 for (i in 0...str.length) {

@@ -68,7 +68,7 @@ class CemeteryGraveCave extends en.Interactive {
         super.initSprite(this._level.slib, "cemeteryGraveCave", 0.5, cast 1, Const.DP_ROOM_BACK, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glow = new GlowKey(colorsData);
@@ -81,7 +81,7 @@ class CemeteryGraveCave extends en.Interactive {
             this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls");
             keySpr.x = this.getFootX() + 7.0;
             keySpr.y = this.getFootY() - 60.0;
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
+            var glowData = this.glow.getGlowData(0);
             glowData.power = 1.0;
             this.glow.setGlowDatas([glowData]);
         }
@@ -220,7 +220,7 @@ class CemeteryGraveCave extends en.Interactive {
                 this.glow.setGlowDatas(cast colorsData);
                 glowPowerTween = this.tw.createMs(glowPower, 4.0>1.0, TType.TEaseOut, 800.0);
                 glowPowerTween.onUpdate = function() {
-                    var currentGlow: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
+                    var currentGlow = this.glow.getGlowData(0);
                     glowData = currentGlow;
                     glowData.power = glowPower;
                     this.glow.setGlowDatas([glowData]);

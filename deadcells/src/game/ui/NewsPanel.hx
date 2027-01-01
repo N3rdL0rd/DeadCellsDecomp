@@ -38,7 +38,7 @@ class NewsPanel extends Process {
             case Error(_):
                 NewsPanel.data = null;
             case Data(payload):
-                var d: { var image: String; var text: String; var title: String; var url: String; } = payload;
+                var d = payload;
                 NewsPanel.data = d;
         }
         if (!this.destroyed) {

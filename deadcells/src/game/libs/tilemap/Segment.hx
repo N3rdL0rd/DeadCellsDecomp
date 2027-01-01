@@ -183,7 +183,7 @@ class Segment {
             }
         }
         var rects: Array<Rectangle> = new Array();
-        var vs: { function hasNext(): Bool; function next(): Neighbors; } = vertToSegs.iterator();
+        var vs = vertToSegs.iterator();
         while (vs.hasNext()) {
             var vs2: Neighbors = vs.next();
             if (vs2.vert.sample & 4 != 0 && vs2.right != null && vs2.down != null) {

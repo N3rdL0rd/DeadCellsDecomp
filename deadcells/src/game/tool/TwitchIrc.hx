@@ -132,7 +132,7 @@ class TwitchIrc {
         this.connected = this.logged = false;
         this.reconnect = Math.NaN;
         this.buf = null;
-        var k: { function hasNext(): Bool; function next(): String; } = this.channels.keys();
+        var k = this.channels.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             (cast this.channels.get(k) : { var joined: Bool; var queue: Array<String>; }).joined = false;
@@ -372,7 +372,7 @@ class TwitchIrc {
     public function countRecentActiveUsers(): Int {
         var n: Int = 0;
         var t: Float = Sys.time() - (cast Const.value0("TwitchActiveUsersTimeout"));
-        var k: { function hasNext(): Bool; function next(): String; } = this.recentMessages.keys();
+        var k = this.recentMessages.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             if (cast(this.recentMessages.get(k2), Float) >= t) {
@@ -390,7 +390,7 @@ class TwitchIrc {
         this.send("CAP", ["REQ", "twitch.tv/tags"]);
         this.send("CAP", ["REQ", "twitch.tv/commands"]);
         var chans: Array<String> = ([] : Array<String>);
-        var k: { function hasNext(): Bool; function next(): String; } = this.channels.keys();
+        var k = this.channels.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             chans.push(k);

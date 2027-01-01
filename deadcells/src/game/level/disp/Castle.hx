@@ -57,7 +57,7 @@ class Castle extends BiomeDisp {
         this.wallJunkDeck.clear();
         var wallJunkNameOnce: String = this.getWallJunkNames() + "Once/";
         var wallJunkNameCommon: String = this.getWallJunkNames() + "/";
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var k = groups.keys();
         var tile: h2d.Tile;
         while (k.hasNext()) {
             var k2: String = k.next();

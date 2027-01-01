@@ -65,7 +65,7 @@ class Crusher extends en.Active {
         var rand2: Float;
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_crusher_release, this.getFootX(), this.getFootY(), null, null, null);
         this._level.viewport.shakeS(0.2, 0.75, 0.5);
-        var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
+        var c = this.activeCells.iterator();
         while (c.hasNext()) {
             var c2: en.Active.DeltaCell = c.next();
             var hasColl: Bool;

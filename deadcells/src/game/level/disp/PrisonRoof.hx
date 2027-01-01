@@ -926,7 +926,7 @@ class PrisonRoof extends BiomeDisp {
     }
 
     public function decorateSides(): Void {
-        var walls: Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }> = this.lmap.listWalls(6);
+        var walls = this.lmap.listWalls(6);
         for (w in walls) {
             if (w.cy == 0 || !this.isTransparent(w.cx + 1, w.cy - 5, 7, 12, w.dir)) {
                 continue;

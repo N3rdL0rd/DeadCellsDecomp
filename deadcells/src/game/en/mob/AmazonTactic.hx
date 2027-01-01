@@ -1016,7 +1016,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 atk.cd.setF("arrowHit" + this.__uid, atk.cd.baseFps, false);
             };
             var arrowCount: Int = 3;
-            var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+            var bossRushModifiers = this.bossRushModifiers;
             var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; };
             if (bossRushModifiers.enabled && !this.bossRushModifiers.modifiersEnabled){
                 arrowCount = 2;

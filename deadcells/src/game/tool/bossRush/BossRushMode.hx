@@ -303,7 +303,7 @@ class BossRushMode {
             return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
         }
         var list2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
-        var array2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = array;
+        var array2 = array;
         var ctlIdx = 0;
         var ctlFilter = array;
         while (ctlIdx < ctlFilter.length) {

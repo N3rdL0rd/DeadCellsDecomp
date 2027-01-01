@@ -37,7 +37,7 @@ class BiomeMobsSelector extends BiomeSelector {
         super.updateRightFlow();
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
         var icon: Icon;
-        var curBiome: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; } = super.get_curBiome();
+        var curBiome = super.get_curBiome();
         var biomeId: String = curBiome.id;
         var row: Data.Level = cast dataLevel.byId.get(biomeId);
         var biomeMobs: Array<Data.Level_mobs> = row.mobs;

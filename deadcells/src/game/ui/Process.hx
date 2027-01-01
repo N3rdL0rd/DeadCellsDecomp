@@ -62,7 +62,7 @@ class Process extends Pkg_libs_Process {
             if (n >= length) {
                 break;
             }
-            var c: { var cLbl: ControlLabel; var cond: (Void -> Bool); } = cLbls[n];
+            var c = cLbls[n];
             n++;
             c.cLbl.set_visible(c.cond == null || c.cond());
             c.cLbl.reflow();

@@ -380,7 +380,7 @@ class ForgeUnderground extends Process {
         return true;
     };
         var pickBuy2: (Void -> Void) = pickBuy;
-        var choiceReroll: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(rerollFlow, fn, pickBuy2, () -> this.setItemDesc(i));
+        var choiceReroll = this.registerChoice(rerollFlow, fn, pickBuy2, () -> this.setItemDesc(i));
         rerollFlow.set_enableInteractive(true);
         rerollFlow.interactive.set_cursor(hxd.Cursor.Button);
         rerollFlow.interactive.propagateEvents = true;
@@ -483,7 +483,7 @@ class ForgeUnderground extends Process {
         return true;
     };
         var pickBuy4: (Void -> Void) = pickBuy3;
-        var choiceRefine: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(refineFlow, fn2, pickBuy4, () -> this.setItemDesc(i));
+        var choiceRefine = this.registerChoice(refineFlow, fn2, pickBuy4, () -> this.setItemDesc(i));
         refineFlow.set_enableInteractive(true);
         refineFlow.interactive.set_cursor(hxd.Cursor.Button);
         refineFlow.interactive.propagateEvents = true;

@@ -495,7 +495,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lookAt(this.nemesisTarget);
             var curFrontAttk2: Null<Int> = this.curFrontAttk;
             if (curFrontAttk2 == 0) {
-                var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; } = this.bossRushModifiers;
+                var bossRushModifiers = this.bossRushModifiers;
                 if (bossRushModifiers.enabled) {
                     this.spr.get_anim().play("atkLoadA", null, null).loop(null);
                     frontAttk = this.frontAttk;

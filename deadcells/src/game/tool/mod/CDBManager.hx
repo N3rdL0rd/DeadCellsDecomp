@@ -192,8 +192,8 @@ class CDBManager {
         var root: Dynamic = {};
         var sheets: Array<Dynamic> = [];
         Reflect.setField(root, "sheets", sheets);
-        var sortedSheets: Array<{ var index: Int; var object: Dynamic; }> = new Array();
-        var dir: { function hasNext(): Bool; function next(): String; } = _fileTree.keys();
+        var sortedSheets = new Array();
+        var dir = _fileTree.keys();
         while (dir.hasNext()) {
             var dir: String = dir.next();
             var sheet: Dynamic = {};
@@ -306,7 +306,7 @@ class CDBManager {
                 separatorList2.id = i;
                 i++;
             }
-            var sortedLines: Array<{ var index: Int; var sorter: haxe.Int64; }> = new Array();
+            var sortedLines = new Array();
             var lineObjs: Array<Dynamic> = new Array<Dynamic>();
             for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() != ".json") {

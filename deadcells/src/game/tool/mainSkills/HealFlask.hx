@@ -90,7 +90,7 @@ class HealFlask extends tool.mainSkills.Heal {
         FlashLight.create(this.hero._level, this.hero.getFootX(), this.hero.getCenterY(), cast(c, Int), 288.0, cast 2, 0.5, null);
         var hero4: en.Hero = this.hero;
         var n: Int = cast(c, Int);
-        var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
+        var hue = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
         hero4.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
         this.hero._level.fx.multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
         this.hero._level.fx.flaskHeal(this.hero, cast(c, Int));
@@ -106,7 +106,7 @@ class HealFlask extends tool.mainSkills.Heal {
     }
 
     public override function setFlaskGlow(): Void {
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.hero.getGlowColorsData();
+        var colorsData = this.hero.getGlowColorsData();
         colorsData.push({ key: tool.mainSkills.HealFlask.FLASK_GLOW_KEY, inner: cast(this.skillInfos.props.color, Int) });
         this.hero.setGlowDatas(colorsData, null);
     }

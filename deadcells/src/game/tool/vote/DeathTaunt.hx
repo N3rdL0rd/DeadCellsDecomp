@@ -24,7 +24,7 @@ class DeathTaunt extends tool.TwitchVote {
         this.words.set("gitgud", { s: "Git gud!", c: 14293055 });
         this.words.set("rekt", { s: "Rekt!!", c: 14293055 });
         this.words.set("boy", { s: "Boi!", c: 6456272 });
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);
@@ -56,7 +56,7 @@ class DeathTaunt extends tool.TwitchVote {
 
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
         super.onVote(m, v, alias);
-        var w: { var c: Int; var s: String; } = this.words.get(v.cmdId);
+        var w = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.s, w.c);
     }
 }

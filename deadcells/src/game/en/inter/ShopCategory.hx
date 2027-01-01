@@ -225,7 +225,7 @@ class ShopCategory extends en.Interactive {
                 var levelMap4: LevelMap = this.getLevelMap();
                 roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
             }
-            var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; } = roomAt2.merchant.items[i];
+            var mi = roomAt2.merchant.items[i];
             if (this.cat != null && mi.cat != this.cat) {
                 i++;
             } else {

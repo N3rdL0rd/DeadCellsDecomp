@@ -141,7 +141,7 @@ class Save {
         }
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
         if (bytes != null) {
-            var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = tool.Save.readHeader(bytes);
+            var h = tool.Save.readHeader(bytes);
             if (h != null) {
                 if (h.flags & 2 != 0 && tool.Save.shouldLoadGame(h)) {
                     return true;
@@ -159,7 +159,7 @@ class Save {
         }
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
         if (bytes != null) {
-            var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = tool.Save.readHeader(bytes);
+            var h = tool.Save.readHeader(bytes);
             if (h != null) {
                 return h.buildDate;
             }
@@ -171,7 +171,7 @@ class Save {
     public static function hasHomunculus(): Null<Bool> {
         if (tool.Save.HAS_SLOT_WITH_HOMUNCULUS == null) {
             tool.Save.HAS_SLOT_WITH_HOMUNCULUS = false;
-            var slots: Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> = tool.Save.listSlots(true);
+            var slots = tool.Save.listSlots(true);
             for (s in slots) {
                 if (s != null && s.user != null && s.user.itemMeta != null && s.user.itemMeta.hasPermanentItem("HomKey")) {
                     tool.Save.HAS_SLOT_WITH_HOMUNCULUS = true;
@@ -501,7 +501,7 @@ class Save {
     }
 
     public static function readSave(bytes: haxe.io.Bytes): User {
-        var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = tool.Save.readHeader(bytes);
+        var header = tool.Save.readHeader(bytes);
         if (header == null) {
             return null;
         }

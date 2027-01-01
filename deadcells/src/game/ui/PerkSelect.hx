@@ -239,7 +239,7 @@ class PerkSelect extends Process {
                 lines.push(l);
                 lastGroup = p.tier1Id.toString();
             }
-            var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } = this.addPerk(tool.InventItem.fromItem(p.id.toString(), null));
+            var perk = this.addPerk(tool.InventItem.fromItem(p.id.toString(), null));
             if (this.brutFirstPerk == null && p.tier1Id == Data.TierKind.Brutality) {
                 this.brutFirstPerk = perk;
             } else {

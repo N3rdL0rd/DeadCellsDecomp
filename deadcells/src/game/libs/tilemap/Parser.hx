@@ -86,7 +86,7 @@ class Parser {
             }
         }
         while (startCoords.length > 0) {
-            var first: { var id: Int; var x: Int; var y: Int; } = startCoords[0];
+            var first = startCoords[0];
             var gc: Array<Int> = ([] : Array<Int>);
             var prevDir: Int = 1;
             var x: Int = first.x;

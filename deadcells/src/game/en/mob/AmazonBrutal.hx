@@ -209,7 +209,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a.dynOnExecute = function(arg: Float): Void {
             var cd2: tool.Cooldown = this.cd;
-            var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+            var bossRushModifiers = this.bossRushModifiers;
             var stunTime: Float;
             if (bossRushModifiers.enabled && !this.bossRushModifiers.modifiersEnabled) {
                     stunTime = cast(inf.props.stunTime, Float) * 1.4;

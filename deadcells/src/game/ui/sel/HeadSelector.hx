@@ -117,7 +117,7 @@ class HeadSelector extends GridSelector {
         var normalShader: NormalMap = new NormalMap(normalMap);
         (cast this.heroSpr.addShader(normalShader) : NormalMap);
         var skinInfo: Data.Skin = Cdb.getSkinInfo(userSkinInfos.itemId.toString());
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast skinInfo);
+        var colorsData = tool.CdbTypeConverter.getGlowData(cast skinInfo);
         var glowShader: GlowKey = (cast this.heroSpr.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
             glowShader = new GlowKey(null);

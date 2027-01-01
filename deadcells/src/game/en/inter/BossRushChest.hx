@@ -471,7 +471,7 @@ class BossRushChest extends en.Interactive {
     }
 
     public function doDropBlueprint(): Void {
-        var bpItem: { var flawless: Bool; var kind: String; var step: Int; } = this.blueprints.shift();
+        var bpItem = this.blueprints.shift();
         var bpData = Data.item.byId.get(bpItem.kind);
         var bp: en.loot.Blueprint = null;
         if (bpData.group == Data.Item_group.BossRushStatueUnlock) {

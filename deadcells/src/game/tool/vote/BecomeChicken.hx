@@ -38,7 +38,7 @@ class BecomeChicken extends tool.TwitchVote {
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
         super.onVote(m, v, alias);
         var numVoter: Int = 0;
-        var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
+        var k = this.userVotes.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             numVoter++;
@@ -54,7 +54,7 @@ class BecomeChicken extends tool.TwitchVote {
     public override function onExpire(): Void {
         super.onExpire();
         var all: Array<String> = ([] : Array<String>);
-        var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
+        var k = this.userVotes.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             if (pr.Game.ME.data.twitchBossUser != k2) {

@@ -38,7 +38,7 @@ class CombinedTickScythe extends tool.Weapon {
     }
 
     public override function setWeaponGlow(): Void {
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
+        var colorsData = this.owner.getGlowColorsData();
         colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: (this.lastWeap.get_curSkillInf().glowColor == null ? 16777215 : cast(this.lastWeap.get_curSkillInf().glowColor, Int)) });
         this.owner.setGlowDatas(colorsData, null);
     }

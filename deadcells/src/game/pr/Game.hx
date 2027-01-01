@@ -436,7 +436,7 @@ class Game extends Process implements hxbit.Serializable {
     });
         this.twitchServerInterface.bind("bossAction", function(d: String) {
         try {
-            var message: { var text: String; var user: String; } = tool.twitch.TwitchTools.stringToNamedMessage(d);
+            var message = tool.twitch.TwitchTools.stringToNamedMessage(d);
             if (message.user == this.data.twitchBossUser) {
                 this.triggerBossAction(message.text);
             }
@@ -1089,7 +1089,7 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         var cache: haxe.ds.StringMap<Dynamic> = hxd.res.Loader.currentInstance.cache;
-        var r: { function hasNext(): Bool; function next(): Dynamic; } = cache.iterator();
+        var r = cache.iterator();
         while (r.hasNext()) {
             levelRow = r.next();
             var r: hxd.res.Resource = levelRow;
@@ -1978,7 +1978,7 @@ class Game extends Process implements hxbit.Serializable {
             item2.destroyed = true;
         }
         var oldHeroLevel: pr.Level = this.hero._level;
-        var petStatesSaved: Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }> = this.saveHeroPetStates();
+        var petStatesSaved = this.saveHeroPetStates();
         this.hero.clean();
         this.controller.manualLock = false;
         if (this.curLevel != null) {
@@ -2904,7 +2904,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function updateServerStatsHistory(): Void {
         if (this.serverStats != null && this.serverStats.history.length > 0) {
-            var prev: { var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; } = this.serverStats.history[this.serverStats.history.length - 1];
+            var prev = this.serverStats.history[this.serverStats.history.length - 1];
             prev.brut = this.hero.brutalityTier;
             prev.surv = this.hero.survivalTier;
             prev.tact = this.hero.tacticTier;
@@ -2914,7 +2914,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function incrStatsEarnedCells(v: Int): Void {
         if (this.serverStats != null && this.serverStats.history.length > 0) {
-            var history: { var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; } = this.serverStats.history[this.serverStats.history.length - 1];
+            var history = this.serverStats.history[this.serverStats.history.length - 1];
             history.cellsEarned += v;
         }
     }

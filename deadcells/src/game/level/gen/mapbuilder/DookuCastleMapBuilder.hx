@@ -57,7 +57,7 @@ class DookuCastleMapBuilder extends MapBuilder {
     }
 
     public function addBigRoomExtension(): Void {
-        var b: { var height: Int; var startX: Int; var startY: Int; var width: Int; } = this.getBigRoomExtensionBounds();
+        var b = this.getBigRoomExtensionBounds();
         var widToFill: Int = b.width;
         var curX: Int = 0;
         this.computeExtensionPossibleRooms();
@@ -120,7 +120,7 @@ class DookuCastleMapBuilder extends MapBuilder {
     }
 
     public function buildBigRoomExtensionTransitions(dat: LevelMap): LevelMap {
-        var b: { var height: Int; var startX: Int; var startY: Int; var width: Int; } = this.getBigRoomExtensionBounds();
+        var b = this.getBigRoomExtensionBounds();
         var cx: Int = b.startX - 1;
         var prevHeight: Int = b.height - 1;
         for (ty in 1...prevHeight) {

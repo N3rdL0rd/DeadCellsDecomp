@@ -197,7 +197,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         var teleJumpChargeStart: (Void -> Void) = this.teleJump.dynOnChargeStart;
         this.teleJump.dynOnChargeStart = () -> {
         if (this.fleeDestination != null) {
-            var fleeDestination: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = this.fleeDestination;
+            var fleeDestination = this.fleeDestination;
             if (fleeDestination.jumpDest != null) {
                 teleJumpChargeStart();
                 this.fleeDestination = null;
@@ -598,46 +598,46 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             }
             jumpChoices.push({ jumpOrigin: jumpOrigin, jumpDest: chooser.getBest() });
         }
-        var chooser: tool.DecisionHelper<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = new tool.DecisionHelper((cast jumpChoices : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>));
+        var chooser = new tool.DecisionHelper((cast jumpChoices : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>));
         if (this.aTarget.get_pf() == pf) {
             for (i8 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i8].out) {
-                    var all9: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i8];
-                    var item12: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all9.item;
+                    var all9 = chooser.all[i8];
+                    var item12 = all9.item;
                     var jumpOrigin2: tool.CPoint = item12.jumpOrigin;
                     var jumpOriginCx: Int = jumpOrigin2.cx;
                     var aTarget3: Entity = owner.aTarget;
                     var diff: Int = jumpOriginCx - aTarget3.cx;
                     var aTarget4: Entity = owner.aTarget;
-                    var all10: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i8];
+                    var all10 = chooser.all[i8];
                     all10.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget4 == null ? owner.dir : (owner.getFootX() > aTarget4.getFootX() ? -1 : 1)) ? -100.0 : 0.0);
                 }
             }
             for (i9 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i9].out) {
-                    var all11: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i9];
-                    var item14: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all11.item;
+                    var all11 = chooser.all[i9];
+                    var item14 = all11.item;
                     var jumpOrigin3: tool.CPoint = item14.jumpOrigin;
                     var jumpOriginCx2: Int = jumpOrigin3.cx;
                     var cx7: Int = owner.cx;
                     var diff: Int = jumpOriginCx2 - cx7;
                     var aTarget5: Entity = owner.aTarget;
-                    var all12: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i9];
+                    var all12 = chooser.all[i9];
                     all12.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget5 == null ? owner.dir : (owner.getFootX() > aTarget5.getFootX() ? -1 : 1)) ? -50.0 : 0.0);
                 }
             }
         }
         for (i10 in 0...(chooser.elementsCount)) {
             if (!chooser.all[i10].out) {
-                var all13: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i10];
-                var item16: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all13.item;
+                var all13 = chooser.all[i10];
+                var item16 = all13.item;
                 var flag20: Bool;
                 if (item16.jumpDest != null) {
                     var jumpOrigin4: tool.CPoint = item16.jumpOrigin;
                     var jumpOriginCx3: Int = jumpOrigin4.cx;
                     var aTarget6: Entity = owner.aTarget;
                     var diff: Int = jumpOriginCx3 - aTarget6.cx;
-                    var jumpDest2: { var x: Int; var y: Int; } = item16.jumpDest;
+                    var jumpDest2 = item16.jumpDest;
                     var jumpDestX: Int = jumpDest2.x;
                     var aTarget7: Entity = owner.aTarget;
                     var dx: Int = jumpDestX - aTarget7.cx;
@@ -645,24 +645,24 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                 } else {
                     flag20 = false;
                 }
-                var all14: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i10];
+                var all14 = chooser.all[i10];
                 all14.score += (flag20 ? 10.0 : 0.0);
             }
         }
         for (i11 in 0...(chooser.elementsCount)) {
             if (!chooser.all[i11].out) {
-                var all15: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i11];
+                var all15 = chooser.all[i11];
                 var score: Float = all15.score;
-                var all3: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i11];
+                var all3 = chooser.all[i11];
                 all15.score = score + ((cast all3.item : { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }).jumpDest == null ? -100.0 : 0.0);
             }
         }
         for (i12 in 0...(chooser.elementsCount)) {
             if (!chooser.all[i12].out) {
-                var all16: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i12];
-                var item18: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = all16.item;
+                var all16 = chooser.all[i12];
+                var item18 = all16.item;
                 item18;
-                var all17: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i12];
+                var all17 = chooser.all[i12];
                 all17.score += Math.random();
             }
         }

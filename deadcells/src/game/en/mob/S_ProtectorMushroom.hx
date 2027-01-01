@@ -135,7 +135,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     pts = cast pts.concat(list);
                 }
             }
-            var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper<{ var x: Int; var y: Int; }>((cast pts : Array<{ var x: Int; var y: Int; }>));
+            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>((cast pts : Array<{ var x: Int; var y: Int; }>));
             dh.score(function(element1) {
                 item2 = element1;
                 var viewport: Viewport = this._level.viewport;
@@ -179,7 +179,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 element4;
                 return Math.random();
             });
-            var pt: { var x: Int; var y: Int; } = dh.getBest();
+            var pt = dh.getBest();
             var parent: Entity = this.parent;
             if (parent._level == null) {
                 room = null;
@@ -456,7 +456,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.teleJump.interrupt();
             }
             this.sacrifice = false;
-            var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
+            var pt = this.getJumpingSpot();
             if (pt != null && (this.parent.get_pf() != this.get_pf() || this.cd.has("explode"))) {
                 this.teleJump.defaultOnExecute(ratio);
                 var col: Int = cast(this.infos.flesh1, Int);

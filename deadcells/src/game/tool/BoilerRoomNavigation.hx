@@ -45,7 +45,7 @@ class BoilerRoomNavigation extends Process {
     public function cancelPathRequest(requester: en.mob.BoilerRoom): Void {
         var i: Int = 0;
         while (i < this.pathRequestQueue.length) {
-            var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; } = this.pathRequestQueue[i];
+            var pathRequest = this.pathRequestQueue[i];
             if (pathRequest.requester.__uid == requester.__uid) {
                 this.pathRequestQueue.splice(i, 1);
                 return;
@@ -178,7 +178,7 @@ class BoilerRoomNavigation extends Process {
 
     public override function update(): Void {
         if (this.pathRequestQueue.length != 0) {
-            var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; } = this.pathRequestQueue[0];
+            var pathRequest = this.pathRequestQueue[0];
             var path: Array<tool.CPoint> = this.generatePath(pathRequest.target.cx, pathRequest.target.cy, pathRequest.requester.cx, pathRequest.requester.cy);
             pathRequest.requester.onPathGenerated(path);
             this.pathRequestQueue.shift();

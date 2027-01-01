@@ -52,7 +52,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         (cast this.deadHero.addShader(new DirLighted()) : DirLighted);
         (cast this.deadHero.addShader(new NormalMap(normalTexture)) : NormalMap);
-        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.hero.getGlowColorsData();
+        var glowColorsData = this.hero.getGlowColorsData();
         if (glowColorsData != null && glowColorsData.length > 0) {
             (cast this.deadHero.addShader(new GlowKey(glowColorsData)) : GlowKey);
         }

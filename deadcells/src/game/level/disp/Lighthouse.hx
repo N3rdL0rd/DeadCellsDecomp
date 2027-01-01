@@ -760,19 +760,19 @@ class Lighthouse extends DynamicBiomeDisp {
             this.flameFxBackArray.push({ hbe: fx2, baseScale: fx2.scaleY });
         } else {
             this.incFlamePool++;
-            var fireFx: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray[this.incFlamePool];
+            var fireFx = this.flameFxArray[this.incFlamePool];
             var fireFxHbe: HSpriteBE = fireFx.hbe;
             fireFxHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxHbe.y = cy * 24 - 12.0;
             fireFx.hbe.a = 0.0;
             this.tw.createMs(fireFx.hbe.a, 1.0, TType.TEaseIn, 250.0);
-            var fireFx2: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray2[this.incFlamePool];
+            var fireFx2 = this.flameFxArray2[this.incFlamePool];
             var fireFx2Hbe: HSpriteBE = fireFx2.hbe;
             fireFx2Hbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFx2Hbe.y = cy * 24 - 12.0;
             fireFx2.hbe.a = 0.0;
             this.tw.createMs(fireFx2.hbe.a, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
-            var fireFxBack: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxBackArray[this.incFlamePool];
+            var fireFxBack = this.flameFxBackArray[this.incFlamePool];
             var fireFxBackHbe: HSpriteBE = fireFxBack.hbe;
             fireFxBackHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxBackHbe.y = cy * 24 - 120;
@@ -1588,7 +1588,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
         }
         this.renderLadders();
-        var availableStamps: RandDeck<{ var size: Int; var id: String; }> = new RandDeck(this.rng.random);
+        var availableStamps = new RandDeck(this.rng.random);
         var levelSlib: SpriteLib = self.level.slib;
         if (levelSlib.exists("stampWallSmall")) {
             availableStamps.push({ size: 1, id: "stampWallSmall" });
@@ -1625,7 +1625,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     var availableStampsSize: Int = availableStamps.size;
                     while (i < availableStampsSize) {
                         i++;
-                        var s: { var id: String; var size: Int; } = availableStamps.pop();
+                        var s = availableStamps.pop();
                         if (this.addWallStamp(cx, cy, s.size, s.id)) {
                             break;
                         }

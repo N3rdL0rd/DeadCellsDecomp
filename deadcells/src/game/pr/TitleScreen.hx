@@ -261,7 +261,7 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function setControlLabel(): Void {
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         nativeArray[0] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [20], label: Lang.t._("Rafraîchir"), cond: function(): Bool {
         if (this.leaderboard != null) {
@@ -340,7 +340,7 @@ class TitleScreen extends Pkg_ui_Process {
         var buildTxt: Text = this.build;
         var text: String = Std.string('v${Main.GAME_VERSION} (${versionID})');
         buildTxt.set_text(text);
-        var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.getCurrent();
+        var lg = Lang.getCurrent();
         if (lg != null && lg.isMod) {
             var build: Text = this.build;
             build.set_text(build.text + (" - " : LocaleString).add(Lang.t._("Traduction réalisée par un joueur || You can include your name in this text, it will be displayed on the Title Screen")));
@@ -703,7 +703,7 @@ class TitleScreen extends Pkg_ui_Process {
         menuItemsWrapper.set_verticalSpacing(Std.int(cast(v02, Float) * this.get_pixelScale()));
         this.menuItemsWrapper.reflow();
         this.mainFlow.reflow();
-        var curBtn: { var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; } = this.menuItems[this.curMenu];
+        var curBtn = this.menuItems[this.curMenu];
         if (curBtn != null) {
             var pt: h2d.col.Point = this.selection.parent.globalToLocal(curBtn.t.localToGlobal(null));
             var selection: HSprite = this.selection;

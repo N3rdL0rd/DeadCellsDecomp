@@ -3974,7 +3974,7 @@ class Fx extends Process {
         if (!Main.ME.options.lightFlashes) {
             return;
         }
-        var mask: { var proc: Process; var spr: HSprite; } = this.createMask(color, add);
+        var mask = this.createMask(color, add);
         if (fadeInS > 0.0) {
             this.tw.createS(mask.spr.alpha, 0>alpha, TType.TEaseOut, fadeInS).end(function() {
                 this.tw.createS(mask.spr.alpha, durationS * 1000.0|0.0, TType.TEaseIn, fadeOutS).end(function() {
@@ -33231,7 +33231,7 @@ class Fx extends Process {
         var countStar2: Int = countStar;
         var x: Float = e.spr.x;
         var y: Float = e.spr.y;
-        var lastTail: { var tailTime: Float; var tailX: Float; var tailY: Float; } = e.lastTail;
+        var lastTail = e.lastTail;
         var oldX: Float = lastTail.tailX;
         var deltaX: Float = x - oldX;
         lastTail.tailX = x;
@@ -33608,7 +33608,7 @@ class Fx extends Process {
         var color: Int = 43775;
         var thickness: Float = 3.0;
         var duration: Int = 99999;
-        var updateFunction: (({ var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }) -> Void) = function(p: { var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }): Void {
+        var updateFunction = function(p: { var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }): Void {
             if (p.userData != null && !p.userData.isActive) {
                 p.mulLife(0);
             }
@@ -33703,31 +33703,31 @@ class Fx extends Process {
 
     public function generateParticleFromConf(particleConf: Data.ParticleConf, pool: ParticlePool, batch: HSpriteBatch, offsetX: Float = 0.0, offsetY: Float = 0.0, dirMul: Float = 1.0, alphaMul: Float = 1.0): HParticle {
         var sprName: String = particleConf.sprName;
-        var posMin: { var x: Float; var y: Float; } = particleConf.posProps.posMin;
-        var posMax: { var x: Float; var y: Float; } = particleConf.posProps.posMax;
+        var posMin = particleConf.posProps.posMin;
+        var posMax = particleConf.posProps.posMax;
         var posXMirror: Null<Bool> = particleConf.posProps.xMirror;
         var posYMirror: Null<Bool> = particleConf.posProps.yMirror;
-        var speedMin: { var x: Float; var y: Float; } = particleConf.physicsProps.speedMin;
-        var speedMax: { var x: Float; var y: Float; } = particleConf.physicsProps.speedMax;
+        var speedMin = particleConf.physicsProps.speedMin;
+        var speedMax = particleConf.physicsProps.speedMax;
         var speedXMirror: Null<Bool> = particleConf.physicsProps.speedXMirror;
         var speedYMirror: Null<Bool> = particleConf.physicsProps.speedYMirror;
-        var gravityMin: { var x: Float; var y: Float; } = particleConf.physicsProps.gravityMin;
-        var gravityMax: { var x: Float; var y: Float; } = particleConf.physicsProps.gravityMax;
+        var gravityMin = particleConf.physicsProps.gravityMin;
+        var gravityMax = particleConf.physicsProps.gravityMax;
         var gravityXMirror: Null<Bool> = particleConf.physicsProps.gravityXMirror;
         var gravityYMirror: Null<Bool> = particleConf.physicsProps.gravityYMirror;
         var frictMin: Float = particleConf.physicsProps.frictMin;
         var frictMax: Float = particleConf.physicsProps.frictMax;
         var frictMirror: Null<Bool> = particleConf.physicsProps.frictMirror;
-        var destMin: { var x: Float; var y: Float; } = particleConf.physicsProps.destMin;
-        var destMax: { var x: Float; var y: Float; } = particleConf.physicsProps.destMax;
+        var destMin = particleConf.physicsProps.destMin;
+        var destMax = particleConf.physicsProps.destMax;
         var destXMirror: Null<Bool> = particleConf.physicsProps.destXMirror;
         var destYMirror: Null<Bool> = particleConf.physicsProps.destYMirror;
-        var awayFromMin: { var x: Float; var y: Float; } = particleConf.physicsProps.awayFromMin;
-        var awayFromMax: { var x: Float; var y: Float; } = particleConf.physicsProps.awayFromMax;
+        var awayFromMin = particleConf.physicsProps.awayFromMin;
+        var awayFromMax = particleConf.physicsProps.awayFromMax;
         var awayFromXMirror: Null<Bool> = particleConf.physicsProps.awayFromXMirror;
         var awayFromYMirror: Null<Bool> = particleConf.physicsProps.awayFromYMirror;
-        var scaleMin: { var x: Float; var y: Float; } = particleConf.scaleProps.scaleMin;
-        var scaleMax: { var x: Float; var y: Float; } = particleConf.scaleProps.scaleMax;
+        var scaleMin = particleConf.scaleProps.scaleMin;
+        var scaleMax = particleConf.scaleProps.scaleMax;
         var uniformScale: Bool = particleConf.scaleProps.uniformScale;
         var scaleAddSpeedMin: Null<Float> = particleConf.scaleProps.scaleAddSpeedMin;
         var scaleAddSpeedMax: Null<Float> = particleConf.scaleProps.scaleAddSpeedMax;

@@ -425,7 +425,7 @@ class LevelStruct {
             var _newExitMap: haxe.Constraints.IMap<String, String> = cast pr.Game.ME.nextLevelOverridenExit.get(dest);
             var _newLvl: String = null;
             var _newId: String = "";
-            var ex: { function hasNext(): Bool; function next(): String; } = _newExitMap.keys();
+            var ex = _newExitMap.keys();
             while (ex.hasNext()) {
                 var ex2: String = ex.next();
                 _newLvl = ex2;

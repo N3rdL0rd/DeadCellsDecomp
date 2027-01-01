@@ -1190,7 +1190,7 @@ class LoreManager implements hxbit.Serializable {
                 var c: Null<Int> = (healSkill != null && healSkill.skillInfos.props.color != null ? healSkill.skillInfos.props.color : Const.color("DefaultFlaskSkillColor"));
                 FlashLight.create(h._level, h.getFootX(), h.getCenterY(), cast(c, Int), 288.0, cast 2, 0.5, null);
                 var n: Int = cast(c, Int);
-                var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
+                var hue = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
                 h.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
                 this.get_fx().multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
                 this.get_fx().flaskHeal(h, cast(c, Int));

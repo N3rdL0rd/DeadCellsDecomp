@@ -248,7 +248,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function addWeaponLock(str: String, id: Int = -1): Void {
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
+            var lock = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
                 var lock2: Array<String> = cast lock.next();
                 var n: Int = -1;
@@ -286,7 +286,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function removeWeaponLock(str: String, id: Int = -1): Void {
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
+            var lock = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
                 var lock2: Array<String> = lock.next();
                 lock2.remove(str);

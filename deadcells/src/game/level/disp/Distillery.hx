@@ -54,18 +54,18 @@ class Distillery extends BiomeDisp {
         this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
         super(p, m, null);
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask };
         var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glowShader = new GlowKey(colorsData2);
-        var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray2[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray2);
         this.bgGlowShader = new GlowKey(colorsData);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
-        var nativeArray3: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray3 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray3[0] = cast { inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         colorsData = cast hl.types.ArrayObj.alloc(nativeArray3);
         var ladderGlowShader: GlowKey = new GlowKey(colorsData);
@@ -445,7 +445,7 @@ class Distillery extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var minWidth: Int = 99999;
         var minHeight: Int = 99999;
-        var group: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var group = groups.keys();
         while (group.hasNext()) {
             var group: String = group.next();
             if (group.indexOf("floorWallJunk/", null) < 0) {
@@ -568,7 +568,7 @@ class Distillery extends BiomeDisp {
         if (pf == null || pf.hasRoomType("Shop")) {
             return;
         }
-        var info: { var frame: Int; var h: Float; var w: Float; } = this.selectArch(width, height);
+        var info = this.selectArch(width, height);
         var count: Int = Math.floor(width / info.w);
         var rng: Rand = this.rng;
         var n: Int = Math.floor((width - count * info.w) / 2.0);

@@ -1127,9 +1127,9 @@ class Greenhouse extends DynamicBiomeDisp {
             return groupName;
         };
         var loadFromFolder: ((String) -> RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>) = (function(folderName: String): RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> {
-            var ret: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = new RandDeck(this.rng.random);
+            var ret = new RandDeck(this.rng.random);
             var groupLoaded: Array<String> = ([] : Array<String>);
-            var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+            var k = groups.keys();
             while (k.hasNext()) {
                 var k: String = k.next();
                 var flag: Bool = k.indexOf(folderName, null) == 0 && ({
@@ -1186,14 +1186,14 @@ class Greenhouse extends DynamicBiomeDisp {
         var frequentRatio: Float = 0.5;
         var commonRatio: Float = 0.3;
         var rareRatio: Float = 0.2;
-        var globalFrequentDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("frequent/");
-        var globalCommonDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("veryCommon/");
-        var globalRareDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("rare/");
-        var surfaceFrequentDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("surface/floorJunk/frequent/");
-        var surfaceCommonDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("surface/floorJunk/veryCommon/");
-        var undergroundFrequentDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("sousTerre/floorJunk/frequent/");
-        var undergroundCommonDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("sousTerre/floorJunk/veryCommon/");
-        var undergroundRareDeck: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = loadFromFolder("sousTerre/floorJunk/rare/");
+        var globalFrequentDeck = loadFromFolder("frequent/");
+        var globalCommonDeck = loadFromFolder("veryCommon/");
+        var globalRareDeck = loadFromFolder("rare/");
+        var surfaceFrequentDeck = loadFromFolder("surface/floorJunk/frequent/");
+        var surfaceCommonDeck = loadFromFolder("surface/floorJunk/veryCommon/");
+        var undergroundFrequentDeck = loadFromFolder("sousTerre/floorJunk/frequent/");
+        var undergroundCommonDeck = loadFromFolder("sousTerre/floorJunk/veryCommon/");
+        var undergroundRareDeck = loadFromFolder("sousTerre/floorJunk/rare/");
         var surfaceDeckItems: Array<RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, surfaceFrequentDeck, surfaceCommonDeck];
         var surfaceDeckRatio: Array<Int> = [5, 3, 2, 5, 3];
         this.surfaceDeck = new RandList(null, cast null);

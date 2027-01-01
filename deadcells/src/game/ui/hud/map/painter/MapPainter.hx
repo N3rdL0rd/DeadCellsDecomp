@@ -51,8 +51,8 @@ class MapPainter {
         (cast this.waterMarkers : Array<{ var cy: Int; var left: Int; var right: Int; }>).sort((m1, m2) -> m1.right - m2.right);
         var i: Int = 1;
         while (i < this.waterMarkers.length) {
-            var cur: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
-            var prev: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i - 1];
+            var cur = this.waterMarkers[i];
+            var prev = this.waterMarkers[i - 1];
             if (cur.cy == prev.cy && cur.left == prev.right - 1) {
                 cur.left = prev.left;
                 this.waterMarkers.remove(prev);
@@ -63,17 +63,17 @@ class MapPainter {
         if (this.level.map.id == "Swamp") {
             for (i in 0...this.waterMarkers.length) {
                 if (i > 0) {
-                    var waterMarker: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
+                    var waterMarker = this.waterMarkers[i];
                     waterMarker.left += 27;
                 }
-                var waterMarker2: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[i];
+                var waterMarker2 = this.waterMarkers[i];
                 waterMarker2.right -= 32;
             }
         }
         if (this.waterMarkers.length > 0) {
-            var waterMarker3: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
+            var waterMarker3 = this.waterMarkers[0];
             waterMarker3.left = this.level.map.id == "Swamp" ? this.waterMarkers[0].left + 51 : 0;
-            var waterMarker4: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
+            var waterMarker4 = this.waterMarkers[this.waterMarkers.length - 1];
             waterMarker4.right = this.level.map.id == "Swamp" ? this.waterMarkers[this.waterMarkers.length - 1].right - 9 : this.level.map.wid + 1;
         }
     }
@@ -647,8 +647,8 @@ class MapPainter {
                 }
             }
             if (this.level.map.id == "Swamp" && this.waterMarkers.length > 0) {
-                var firstZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
-                var lastZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
+                var firstZone = this.waterMarkers[0];
+                var lastZone = this.waterMarkers[this.waterMarkers.length - 1];
                 var room = this.level.map.getRoomAt(x, y);
                 if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
                     return -1;
@@ -803,8 +803,8 @@ class MapPainter {
                         }
                     }
                     if (this.level.map.id == "Swamp") {
-                        var firstZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
-                        var lastZone: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
+                        var firstZone = this.waterMarkers[0];
+                        var lastZone = this.waterMarkers[this.waterMarkers.length - 1];
                         room = this.level.map.getRoomAt(x, y);
                         if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
                             return null;

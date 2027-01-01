@@ -53,7 +53,7 @@ class LevelGen {
         var alts: Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }> = ([] : Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }>);
         var roomErrors: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
         for (i in 0...LevelGen.GENMAP_TRY) {
-            var m: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
+            var m = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
             if (m.valid) {
                 alts.push(m);
             } else {
@@ -89,7 +89,7 @@ class LevelGen {
             throw new SeedErrorException('LevelGen: id=${ldat.id.toString()} seed=$seed over 2 seed retry, e=Seed error', root, roomErrors);
         }
         alts.sort((a, b) -> b.score - a.score);
-        var best: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = alts[0];
+        var best = alts[0];
         return this.buildData(user, ldat, seed, best, rnd);
     }
 
@@ -214,7 +214,7 @@ class LevelGen {
                 throw 'assert on seed $seed : map of Room#${rn.uid} not found';
             };
             for (i in 0...genDat.maps.length) {
-                var mapn: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; } = genDat.maps[i];
+                var mapn = genDat.maps[i];
                 var mapd: LevelMap = maps[i];
                 for (rn in mapn.placed) {
                     var rd: Room = mapd.rooms[rn.id];
@@ -272,7 +272,7 @@ class SeedErrorException {
 
     public function toString(): String {
         var ret: String = this.text + "\n\nRoom errors:\n";
-        var room: { function hasNext(): Bool; function next(): String; } = this.roomErrors.keys();
+        var room = this.roomErrors.keys();
         while (room.hasNext()) {
             var room: String = room.next();
             ret += room + " => " + this.roomErrors.get(room) + "\n";

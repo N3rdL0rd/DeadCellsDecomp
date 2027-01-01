@@ -94,7 +94,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
     public function dropGem(): Void {
         var cx: Int = this.curMerchant.cx;
         var cy: Int = this.curMerchant.cy;
-        var gemPack: { var gems: Array<tool.InventItem>; var realVal: Int; } = this.lootGen.createGemPack(cast(Data.dookuInteraction.byId.get(this.type).props.power, Int), cast(Data.dookuInteraction.byId.get(this.type).props.count, Int));
+        var gemPack = this.lootGen.createGemPack(cast(Data.dookuInteraction.byId.get(this.type).props.power, Int), cast(Data.dookuInteraction.byId.get(this.type).props.count, Int));
         for (gem in gemPack.gems) {
             this.lootGen.finalizeItem(gem, null, (null : level.Room), null);
             var e: en.inter.ItemDrop = new en.inter.ItemDrop(this.parent._level, cx, cy, gem, true, false);

@@ -81,7 +81,7 @@ class ChooseNextGameplay extends tool.TwitchVote {
 
     public override function onExpire(): Void {
         super.onExpire();
-        var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } = super.getOneBest(Std.random);
+        var v = super.getOneBest(Std.random);
         if (v.cmdId == "none") {
             pr.Game.ME.nextTwitchGameplayMod = null;
         } else {

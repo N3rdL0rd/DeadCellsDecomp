@@ -1471,7 +1471,7 @@ class AdeleScytheGhost extends en.Mob {
         for (point in this.parent.get_pf().getPoints()) {
             list.push({ x: point.cx, y: point.cy });
         }
-        var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper(list);
+        var dh = new tool.DecisionHelper(list);
         dh.score(function(element1) {
             var pad: Int = 100;
             var viewport: Viewport = this._level.viewport;
@@ -1490,7 +1490,7 @@ class AdeleScytheGhost extends en.Mob {
             element3;
             return Math.random() * 9.0;
         });
-        var spot: { var x: Int; var y: Int; } = dh.getBest();
+        var spot = dh.getBest();
         if (this.isFlying) {
             spot.y += this.flyingOffsetCy;
         }

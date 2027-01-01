@@ -132,7 +132,7 @@ class DarknessRemover extends en.Interactive {
         spr.set(null, (this.depleted ? "steleCurseSmallBroken" : (this.permanent ? "steleCurseBig" : "steleCurseSmall")));
         var glowColor: Int = (this.permanent ? 16745472 : 65490);
         var old: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
-        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: glowColor };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.spr.removeShader(old);
@@ -211,7 +211,7 @@ class DarknessRemover extends en.Interactive {
         var red: Int = particuleColor >> 16 & 255;
         var green: Int = particuleColor >> 8 & 255;
         var blue: Int = particuleColor & 255;
-        var white: { var b: Int; var g: Int; var r: Int; } = Color.WHITE;
+        var white = Color.WHITE;
         var ratio = 0.2;
         ratio = if (ratio < 0.0) 0.0 else if (1.0 < ratio) 1.0 else ratio;
         var r = Std.int(red + (white.r - red) * ratio);

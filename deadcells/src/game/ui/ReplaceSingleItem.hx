@@ -81,7 +81,7 @@ class ReplaceSingleItem extends Process {
         this.wrapper.addChild(this.selection);
         var hSprite2: HSprite = Assets.ui.h_get("arrowDown", 0.5, 0.5, this.wrapper);
         this.arrowLeft = hSprite2;
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         nativeArray[0] = cast { acts: [10, 12, 26, 27], label: Lang.t._("Défiler"), cond: function(): Bool {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         if (!((arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height))) {

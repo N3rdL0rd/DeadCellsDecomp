@@ -40,7 +40,7 @@ class BeholderPit extends BiomeDisp {
             this.sbAlcovesTorches.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.sbAlcovesTorches, Const.DP_ROOM_WALLS_FX);
         }
-        var nativeArray: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        var nativeArray = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };
         this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
         this.sprites = ([] : Array<HSprite>);
@@ -309,7 +309,7 @@ class BeholderPit extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var d: { var space: Int; var tile: String; } = this.rng.arrayPick(cast this.smallDoorTiles);
+        var d = this.rng.arrayPick(cast this.smallDoorTiles);
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;

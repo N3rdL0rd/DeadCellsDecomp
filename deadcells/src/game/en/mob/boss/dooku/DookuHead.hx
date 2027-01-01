@@ -58,7 +58,7 @@ class DookuHead extends Entity {
         if (this.dooku == null || this.dooku.cd == null) {
             return;
         }
-        var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.dooku.sprite.glowShader.getGlowData(0);
+        var colorData = this.dooku.sprite.glowShader.getGlowData(0);
         super.setGlowDatas([colorData], null);
         if (this.holdCond != null && !this.holdCond()) {
             this.holdCond = null;

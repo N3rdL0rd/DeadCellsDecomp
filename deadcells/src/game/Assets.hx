@@ -336,7 +336,7 @@ class Assets {
             return;
         }
         if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
-            var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
+            var loadedAtlas = Assets.dynamicAtlasByAtlasId.iterator();
             while (loadedAtlas.hasNext()) {
                 var loadedAtlas2: SpriteLib = loadedAtlas.next();
                 if (loadedAtlas2 != null) {
@@ -404,11 +404,11 @@ class Assets {
         }
         var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
         c.onNewShader = function(r: hxsl.RuntimeShader): Void {
-            var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
+            var errorData = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
             Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
         };
         c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
-        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
+        var errorData = tool.ShaderTool.getErrorDataFromShaderList(shaders);
         Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
         var shaderLinker: hxsl.Shader = c.getLinkShader(([hxsl.Output.Value("output.color", null)] : Array<hxsl.Output>));
         return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
@@ -592,7 +592,7 @@ class Assets {
         if (!has) {
             font = "classic";
         }
-        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
+        var fConf = Assets.defaultFontConf();
         switch (chars) {
             case "cyrillic", "greek":
                 fConf.legacyFontCompatible = true;
@@ -1639,14 +1639,14 @@ class AssetsLibManager {
     }
 
     public function resetUsed(): Void {
-        var o: { function hasNext(): Bool; function next(): { var lib: SpriteLib; var used: Bool; }; } = this.cache.iterator();
+        var o = this.cache.iterator();
         while (o.hasNext()) {
-            var o: { var lib: SpriteLib; var used: Bool; } = o.next();
+            var o = o.next();
             o.used = false;
         }
-        var o2: { function hasNext(): Bool; function next(): { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }; } = this.levelCache.iterator();
+        var o2 = this.levelCache.iterator();
         while (o2.hasNext()) {
-            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = o2.next();
+            var o = o2.next();
             o.used = false;
         }
         this.shouldLoad = true;
@@ -1676,11 +1676,11 @@ class AssetsLibManager {
     }
 
     public function flushCache(): Void {
-        var k: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        var k = this.cache.keys();
         var k2: String;
         while (k.hasNext()) {
             k2 = k.next();
-            var o: { var lib: SpriteLib; var used: Bool; } = this.cache.get(k2);
+            var o = this.cache.get(k2);
             if (!o.used) {
                 o.lib.destroy();
                 this.cache.remove(k2);
@@ -1692,7 +1692,7 @@ class AssetsLibManager {
         k = this.levelCache.keys();
         while (k.hasNext()) {
             k2 = k.next();
-            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(k2);
+            var o = this.levelCache.get(k2);
             if (!o.used) {
                 o.slib.destroy();
                 o.norm.dispose();
@@ -1716,7 +1716,7 @@ class AssetsLibManager {
             this.cache.remove(path);
         }
         var onAtlasReloaded: (Void -> Void) = () -> {
-        var r: { var lib: SpriteLib; var used: Bool; } = this.cache.get(path);
+        var r = this.cache.get(path);
         if (r == null) {
             return;
         }
@@ -1736,9 +1736,9 @@ class AssetsLibManager {
         var toLowerCase: String = name.charAt(0).toLowerCase();
         var substr: String = name.substr(1, null);
         name = toLowerCase + substr;
-        var r: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(name);
+        var r = this.levelCache.get(name);
         var onLevelReload: (Void -> Void) = () -> {
-        var r: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(name);
+        var r = this.levelCache.get(name);
         this.levelCache.remove(name);
         if (r != null) {
             this.acache.remove(r.slib);

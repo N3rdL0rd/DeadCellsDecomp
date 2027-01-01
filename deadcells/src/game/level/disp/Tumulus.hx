@@ -885,7 +885,7 @@ class Tumulus extends BiomeDisp {
     }
 
     public function decorateTumulusSide(room: Room, startX: Int, endX: Int): Void {
-        var rectToFillWithDirtExt: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = this.findDirtExtRectangleCandidate(room, startX, endX);
+        var rectToFillWithDirtExt = this.findDirtExtRectangleCandidate(room, startX, endX);
         rectToFillWithDirtExt = this.prepareDirtExtRectangle(rectToFillWithDirtExt);
         this.renderDirtExtRectangle(rectToFillWithDirtExt);
         this.displayTumulusBottom(room);
@@ -1188,7 +1188,7 @@ class Tumulus extends BiomeDisp {
         var topExtCornerRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
         var bottomIntCornerRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
         var horizontalDirtExtRect: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
-        var lastRectCandidate: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = rectCandidates[rectCandidates.length - 1];
+        var lastRectCandidate = rectCandidates[rectCandidates.length - 1];
         lastRectCandidate.type = DirtExtRectangleType.TumulusBottom;
         var newTopRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = { rectangle: new Rectangle(lastRectCandidate.rectangle.x, lastRectCandidate.rectangle.y - 2, 2, 2), cornerType: lastRectCandidate.cornerType, type: DirtExtRectangleType.ExtCorner };
         if (lastRectCandidate.cornerType == CornerType.BotRight) {
@@ -1199,7 +1199,7 @@ class Tumulus extends BiomeDisp {
         }
         topExtCornerRect.push(newTopRect);
         for (i in 0...rectCandidates.length - 1) {
-            var dirtExtRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = rectCandidates[i];
+            var dirtExtRect = rectCandidates[i];
             var dirtExtRectRectangle: Rectangle = dirtExtRect.rectangle;
             var rect: Rectangle = dirtExtRectRectangle;
             dirtExtRect.type = DirtExtRectangleType.Vertical;

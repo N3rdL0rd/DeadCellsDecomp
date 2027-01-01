@@ -50,7 +50,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     public function update(): Void {
         this.anim.advanceTime(this.dooku._level.tmod / 60.0);
         if (this.dooku.cd.has("lerpingGlowColor")) {
-            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glowShader.getGlowData(0);
+            var glowData = this.glowShader.getGlowData(0);
             var glowDataInner: Int = glowData.inner;
             var targetInnerColor: Int = this.targetInnerColor;
             var value: Float = this.colorLerpSpeed * (this.dooku._level.tmod / 60.0);

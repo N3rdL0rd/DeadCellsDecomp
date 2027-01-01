@@ -297,7 +297,7 @@ class Fountain extends en.Interactive {
     public function applyEffect(hero: en.Hero): Void {
         HUD.ME.minimap.stopTracking(this);
         hero.setInfection(0.0, true);
-        var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: 35, g: 171, b: 83 }, 0.2);
+        var hue = Color.hue({ r: 35, g: 171, b: 83 }, 0.2);
         hero.setHeadMode(tool.HeadMode.Fire(2337619, hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
         hero.heal(hero.maxLife);
         hero.onUseInteractive(this);

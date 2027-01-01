@@ -689,7 +689,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var dir: Int = this.dir;
             var shootAng:Float = dir == -1 ? Math.PI : 0.0;
             var speed: Null<Float> = inf1.props.speed;
-            var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
+            var bossRushModifiers2 = this.bossRushModifiers;
             var spawnSpeed:Null<Float> = bossRushModifiers2.enabled?this.bossRushModifiers.magmaBallDelay:inf1.props.delay;
             var delayQ:Null<Float> = spawnSpeed;
             var maxDelay: Float = 0.0;
@@ -719,7 +719,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             this.addBossRushProjectileAttackTags(a);
                             var b: en.bu.DookuMagmaBall = new en.bu.DookuMagmaBall(this, a, shootAng, cast(speed, Float), 14880512);
                             b.init();
-                            var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
+                            var bossRushModifiers2 = this.bossRushModifiers;
                             if (bossRushModifiers2.enabled) {
                                 b.spr.adjustColor(cast { hue: (-1.7:Null<Float>) });
                             }
@@ -741,7 +741,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }, delay);
             }
             var waitTime: Float = inf1.lockAiAfter;
-            var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
+            var bossRushModifiers3 = this.bossRushModifiers;
             if (bossRushModifiers3.enabled) {
                 var bossRushModifiersMagmaBallCd: Float = this.bossRushModifiers.magmaBallCd;
                 if (bossRushModifiersMagmaBallCd > 0.0) {
@@ -1609,7 +1609,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             default:
                         }
                     }
-                    var best: { var x: Int; var y: Int; } = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
+                    var best = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
                     if (best != null) {
                         if (this.bossLevel < 2) {
                             return this.teleportTo(best.x, best.y);

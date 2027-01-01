@@ -38,18 +38,18 @@ class DookuCastle extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.customParallaxElements = ([] : Array<{ var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; }>);
-        var nativeArray: hl.NativeArray<{ var name: String; var wid: Int; }> = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
+        var nativeArray = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
         nativeArray[0] = cast { name: "WallRoofBig", wid: 3 };
         nativeArray[1] = cast { name: "WallRoofMedium", wid: 2 };
         nativeArray[2] = cast { name: "WallRoofSmall", wid: 1 };
         this.towerTilesWidths = cast hl.types.ArrayObj.alloc(nativeArray);
-        var nativeArray2: hl.NativeArray<{ var name: String; var wid: Int; }> = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
+        var nativeArray2 = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
         nativeArray2[0] = cast { name: "roofBig", wid: 3 };
         nativeArray2[1] = cast { name: "roofMedium", wid: 2 };
         nativeArray2[2] = cast { name: "roofSmall", wid: 1 };
         this.roofTilesWidths = cast hl.types.ArrayObj.alloc(nativeArray2);
         this.bigRoomsBounds = ([] : Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
-        var nativeArray3: hl.NativeArray<{ var frame: Int; var lightConf: String; }> = new hl.NativeArray<{ var frame: Int; var lightConf: String; }>(2);
+        var nativeArray3 = new hl.NativeArray<{ var frame: Int; var lightConf: String; }>(2);
         nativeArray3[0] = cast { frame: 0, lightConf: "DookuCastleTorch" };
         nativeArray3[1] = cast { frame: 4, lightConf: "DookuCastleTorch" };
         this.suspendedLightsInf = cast hl.types.ArrayObj.alloc(nativeArray3);
@@ -884,7 +884,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function renderCrenels(): Void {
-        var canPlaceCrenelAt: ((Int, Int) -> { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; }) = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
+        var canPlaceCrenelAt = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
         var dfBot: Int;
         var dfLeft: Int;
         var dfBotLeft: Int;
@@ -924,7 +924,7 @@ class DookuCastle extends BiomeDisp {
     };
         for (cy in 0...this.lmap.hei) {
             for (cx in 0...this.lmap.wid) {
-                var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = canPlaceCrenelAt(cx, cy);
+                var crenelCond = canPlaceCrenelAt(cx, cy);
                 if (!crenelCond.canPlace && !crenelCond.isOnSlope) {
                     continue;
                 }
@@ -940,7 +940,7 @@ class DookuCastle extends BiomeDisp {
                 var widthLeft: Int = 7;
                 var nextWidthLeft: Int = widthLeft + 1;
                 for (i in 1...nextWidthLeft) {
-                    var cond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = canPlaceCrenelAt(cx + i, cy);
+                    var cond = canPlaceCrenelAt(cx + i, cy);
                     if (cond.isNextToWall) {
                         nextToWall = true;
                     }
@@ -1075,14 +1075,14 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function computeBigRoomCoords(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var makeNewBigRoomBounds: (Void -> { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }) = function(): { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } {
+        var makeNewBigRoomBounds = function(): { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } {
             this.bigRoomsBounds.push({ xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
             return this.bigRoomsBounds[this.bigRoomsBounds.length - 1];
         };
         if (this.bigRoomsBounds.length == 0) {
             makeNewBigRoomBounds();
         }
-        var curBigRoom: { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } = this.bigRoomsBounds[0];
+        var curBigRoom = this.bigRoomsBounds[0];
         var hasFoundCorrespondingBigRoom: Bool = false;
         for (bigRoomBounds in this.bigRoomsBounds) {
             if (ymin == bigRoomBounds.ymin) {
@@ -1130,7 +1130,7 @@ class DookuCastle extends BiomeDisp {
             var lerpVal: Float = 0.25;
             var speedX: Float = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
             var speedY: Float = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
-            var statueParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = this.addCustomParallaxElement("statue", curStatueX * 24, ymax * 24, speedX, speedY);
+            var statueParallax = this.addCustomParallaxElement("statue", curStatueX * 24, ymax * 24, speedX, speedY);
             statueParallax.sprite.setCenterRatio(0.5, 1.0);
             curStatueX += 12;
         }
@@ -1147,7 +1147,7 @@ class DookuCastle extends BiomeDisp {
                 var lerpVal: Float = i / columnLayerCount;
                 var speedX: Float = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
                 var speedY: Float = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
-                var columnParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = this.addCustomParallaxElement(columnName, Std.int(curColumnX * 24.0), ymin * 24, speedX, speedY);
+                var columnParallax = this.addCustomParallaxElement(columnName, Std.int(curColumnX * 24.0), ymin * 24, speedX, speedY);
                 var columnParallaxSprite: HSprite = columnParallax.sprite;
                 columnParallaxSprite.adjustColor({ saturation: BG_SATURATION + (0.0 - BG_SATURATION) * lerpVal, lightness: BG_LIGHTNESS + (0.0 - BG_LIGHTNESS) * lerpVal, contrast: BG_CONTRAST + (0.0 - BG_CONTRAST) * lerpVal, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA + (0.0 - BG_COLOR_ALPHA) * lerpVal } });
                 curColumnX += 9.0;
@@ -1338,7 +1338,7 @@ class DookuCastle extends BiomeDisp {
             var closestAlcoveIndex: Int = 0;
             var alcovePositionsLength: Int = this.alcovePositions.length;
             for (i in 0...alcovePositionsLength) {
-                var alcovePos: { var x: Float; var y: Float; } = this.alcovePositions[i];
+                var alcovePos = this.alcovePositions[i];
                 var eX: Float = e.getFootX();
                 var eCenterY: Float = e.getCenterY();
                 var dist: Float = Math.sqrt((eX - alcovePos.x) * (eX - alcovePos.x) + (eCenterY - alcovePos.y) * (eCenterY - alcovePos.y));

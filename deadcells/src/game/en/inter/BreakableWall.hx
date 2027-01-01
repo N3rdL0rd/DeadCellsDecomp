@@ -215,7 +215,7 @@ class BreakableWall extends en.Interactive {
             this.glowRatio = 0.0;
         }
         if (!this.cd.has("refusal") && !this.cd.hasSetS("canUpdate", 0.1, false)) {
-            var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.canGlow.getGlowData(0);
+            var colorData = this.canGlow.getGlowData(0);
             var colorDataKey: Null<Int> = colorData.key;
             var canGlowInner22: Int = this.canGlowInner2;
             var canGlowInner12: Int = this.canGlowInner1;
@@ -226,7 +226,7 @@ class BreakableWall extends en.Interactive {
             var mixedGreen: Float = green + ((((canGlowInner12 >>> 8 & 255 : UInt))) - green) * sinVal;
             var value6: Float = (canGlowInner22 & 255 : UInt);
             var value7: Float = value6 + (((canGlowInner12 & 255 : UInt)) - value6) * sinVal;
-            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var info: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = { key: colorDataKey, inner: Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), outer: colorData.outer };
             nativeArray[0] = cast info;
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);

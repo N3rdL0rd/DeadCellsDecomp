@@ -1262,7 +1262,7 @@ class Hero extends Entity {
         if (map != null) {
             (cast this.spr.addShader(new ColorMap(map)) : ColorMap);
         }
-        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.getGlowColorsData();
+        var glowColorsData = this.getGlowColorsData();
         super.setGlowDatas(glowColorsData, null);
         this.heroHead.heroHasHead = inf.head;
     }

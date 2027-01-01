@@ -83,7 +83,7 @@ class Earthquaker extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.has("spikeBlink")) {
-                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
                 var colorsData = hl.types.ArrayObj.alloc(nativeArray);
                 ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast colorsData));

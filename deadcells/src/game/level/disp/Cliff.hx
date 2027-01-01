@@ -852,7 +852,7 @@ class Cliff extends DynamicBiomeDisp {
         super.applyLayerConf(spriteFabric, "MainProps");
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast spriteFabric.addShader(shaderNorm) : NormalMap);
-        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: 12278476, outer: (6036618 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glow: GlowKey = new GlowKey(colorsData);
@@ -1693,7 +1693,7 @@ class Cliff extends DynamicBiomeDisp {
             rng7.seed = seed6;
             time = value9 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (value10 - value9);
         }
-        var fxInf: { var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; } = this.frontLightningFxInf;
+        var fxInf = this.frontLightningFxInf;
         var flag: Bool;
         if (fxInf != null) {
             var rng8: Rand = this.rng;
@@ -1813,7 +1813,7 @@ class Cliff extends DynamicBiomeDisp {
             rng6.seed = seed5;
             time = value9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * (value10 - value9);
         }
-        var fxInf: { var inf: Data.Level_parallax; var spriteBatch: HSpriteBatch; } = this.lightningFxInf[index];
+        var fxInf = this.lightningFxInf[index];
         var lowPitch: Bool = true;
         var flag: Bool;
         if (fxInf != null) {
@@ -2011,7 +2011,7 @@ class Cliff extends DynamicBiomeDisp {
                 var minAlpha2: Float = (minAlpha < value2 ? value2 : minAlpha);
                 minAlpha = minAlpha2;
             }
-            var cur: { var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; } = this.lightningParallaxes[i];
+            var cur = this.lightningParallaxes[i];
             for (parallax_ in cur.parallaxes) {
                 if (parallax_.parallaxGroup != null) {
                     if (cur.isBackgroundLayer) {

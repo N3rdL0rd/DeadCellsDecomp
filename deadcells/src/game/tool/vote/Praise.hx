@@ -25,7 +25,7 @@ class Praise extends tool.TwitchVote {
         this.words.set("gud", "Got gud!");
         this.words.set("notbad", "Not bad.");
         this.words.set("boy", "Boi!");
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);

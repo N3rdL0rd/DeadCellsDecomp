@@ -484,7 +484,7 @@ class Credits extends GameCinematic {
     }
 
     public function createLegalMentions(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var nativeArray: hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }> = new hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }>(13);
+        var nativeArray = new hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }>(13);
         nativeArray[0] = cast { gameName: "Hyper Light Drifter", characterName: "Drifter", companyName: "Heart Machine Inc." };
         nativeArray[1] = cast { gameName: "Hollow Knight", characterName: "Knight", companyName: "Team Cherry Inc." };
         nativeArray[2] = cast { gameName: "Blasphemous", characterName: "Penitent One", companyName: "The Game Kitchen Inc." };

@@ -337,7 +337,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 n = 0;
             }
         }
-        var splice: Array<{ var m: Marker; var r: Room; }> = trapSpots.splice(0, n);
+        var splice = trapSpots.splice(0, n);
         trapSpots = splice;
         for (s in trapSpots) {
             var cx: Int = s.r.x + s.m.cx;
@@ -1070,7 +1070,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.map.buildBlurredCols();
         Boot.tryRender();
         var biome: String = this.map.biome.id.toString();
-        var rsrc: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = Assets.lib.getLevel(Data.biome.byId.get(biome).atlasName, this.onLevelAssetsReloaded);
+        var rsrc = Assets.lib.getLevel(Data.biome.byId.get(biome).atlasName, this.onLevelAssetsReloaded);
         this.slib = rsrc.slib;
         this.norm = rsrc.norm;
         this.lAudio = new LevelAudio(this);
@@ -1187,7 +1187,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         (cast this.sbPendulum_ChainFront.addShader(new NormalMap(this.norm)) : NormalMap);
         this.sbPendulum_ChainFront.blendMode = h2d.BlendMode.None;
         this.lDisp.applyLayerConf(this.sbPendulum_ChainBack, "MainBackProps");
-        var levelGlowColorData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(this.map.biome);
+        var levelGlowColorData = tool.CdbTypeConverter.getGlowData(this.map.biome);
         if (levelGlowColorData.length > 0) {
             var glowShader: GlowKey = new GlowKey(levelGlowColorData);
             (cast this.sbPendulum_ChainBack.addShader(glowShader) : GlowKey);
@@ -2365,7 +2365,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             var isMimic: Bool = r.merchant.isMimic;
             var type: MerchantType = r.merchant.type;
             var me: Main = Main.ME;
-            var debugOptions: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<DynElem>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; } = me.options.debug;
+            var debugOptions = me.options.debug;
             if (debugOptions != null && debugOptions.forceShopType != null && Type.getEnumConstructs(MerchantType).indexOf(debugOptions.forceShopType, null) >= 0) {
                 type = Type.createEnum(MerchantType,debugOptions.forceShopType,null);
             }
@@ -3568,7 +3568,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var viewport7: Viewport = this.viewport;
                         var value20: Float = viewport7.realX - viewport7.wid * 0.5;
                         if ((limit.cx + limit.wid - 1) * 24 + 24 >= value20 && this.newViewportRect.xMin < limit.cx + limit.wid - 1) {
-                            var newViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.newViewportRect;
+                            var newViewportRect2 = this.newViewportRect;
                             newViewportRect2.xMin = limit.cx + limit.wid - 1;
                         }
                     } else {
@@ -3617,7 +3617,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var viewport9: Viewport = this.viewport;
                         var value25: Float = viewport9.realY - viewport9.hei * 0.5;
                         if ((limit.cy + limit.hei - 1) * 24 + 24 >= value25 && this.newViewportRect.yMin < limit.cy + limit.hei - 1) {
-                            var newViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.newViewportRect;
+                            var newViewportRect3 = this.newViewportRect;
                             newViewportRect3.yMin = limit.cy + limit.hei - 1;
                         }
                     } else {
@@ -5609,7 +5609,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (item in this.getEntities(en.ltrap.Lava)) {
             list.push({ e: item, rect: new tool.CRect(item.cx, item.cy, item.cwid, item.chei) });
         }
-        var lavaRects: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = list;
+        var lavaRects = list;
         en.ltrap.Lava.adjustLavaBounds(this.map, lavaRects);
         for (l in lavaRects) {
             l.e.finalizeBounds(l.rect.cx, l.rect.cy, l.rect.wid, l.rect.hei);

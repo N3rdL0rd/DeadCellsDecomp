@@ -232,7 +232,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         stringMap.set("LinkConstraint", LinkConstraint);
         stringMap.set("ZDoorContentClue", ZDoorContentClue);
         var enumsToExpose: haxe.ds.StringMap<Dynamic> = stringMap;
-        var enumName: { function hasNext(): Bool; function next(): String; } = enumsToExpose.keys();
+        var enumName = enumsToExpose.keys();
         while (enumName.hasNext()) {
             var enumName: String = enumName.next();
             var enumType: Dynamic = enumsToExpose.get(enumName);

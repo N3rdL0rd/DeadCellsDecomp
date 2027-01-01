@@ -241,7 +241,7 @@ class S_LilStaphy extends en.pet.PetMob {
             for (point in this.tJumpTarget.get_pf().getPoints()) {
                 list.push({ x: point.cx, y: point.cy });
             }
-            var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(list);
+            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(list);
             dh.keepOnly(function(p) return Math.abs(this.tJumpTarget.cx - p.x) <= cast(this.teleJumpInf.props.range, Int));
             dh.score(function(p) {
                 var viewport: Viewport = this._level.viewport;
@@ -330,7 +330,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var _tween: Tween = this.tw.createMs(this.animPositionY, this.bodyEndPositionY, TType.TElasticStart, 100.0);
             var tweenie: Tween = _tween;
             _tween.onEnd = function():Void {this.bodyAnimatedY = false;};
-            var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
+            var pt = this.getJumpingSpot();
             if (pt != null) {
                 this.teleJump.defaultOnExecute(ratio);
                 var col: Int = cast(this.infos.flesh1, Int);

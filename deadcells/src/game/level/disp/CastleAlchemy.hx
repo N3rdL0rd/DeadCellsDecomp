@@ -136,7 +136,7 @@ class CastleAlchemy extends Castle {
                 var array: Array<HSprite> = ([] : Array<HSprite>);
                 var count2: Int = count;
                 for (j in 0...count) {
-                    var smoke: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } = this.addShelvesScroller(Std.int(roomX + j * tile.width), Std.int(roomY - tile.height), 0, name, roomX, roomWidth);
+                    var smoke = this.addShelvesScroller(Std.int(roomX + j * tile.width), Std.int(roomY - tile.height), 0, name, roomX, roomWidth);
                     array.push(smoke.sprite);
                 }
                 this.smokes.push( { speed: smokeSpeeds[i], width: tile.width, sprites: cast array, roomX: roomX, roomWidth: roomWidth, shelf: shelf });

@@ -1112,7 +1112,7 @@ class Lang {
         var t: GetText = new GetText();
         var __get: ((String) -> Void) = null;
         __get = (function(l: String): Void {
-            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(l);
+            var inf = Lang.get(l);
             var data: haxe.io.Bytes;
             if (inf.mo == null) {
                 data = hxd.Res.load("lang/main." + l + ".mo").entry.getBytes();
@@ -1144,7 +1144,7 @@ class Lang {
             }
         }
         if (lg.substr(0, 2) == "zh") {
-            var k: { function hasNext(): Bool; function next(): String; } = t.texts.keys();
+            var k = t.texts.keys();
             while (k.hasNext()) {
                 var k2: String = k.next();
                 var str: String = t.texts.get(k2);
@@ -1165,7 +1165,7 @@ class Lang {
             return;
         }
         Lang.LANG = id;
-        var lang: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(Lang.LANG);
+        var lang = Lang.get(Lang.LANG);
         if (Lang.isFontCompatible(lang.chars, fontUsed)) {
             Lang.FONT_USED = fontUsed;
         } else {
@@ -1541,7 +1541,7 @@ class Lang {
 
     public static function autoConfig(item: Item): Void {
         var id: String = (cast (haxe.Int64.toStr((item.id : UID).getInt64())) : String);
-        var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = item.getInstallInfo();
+        var inf = item.getInstallInfo();
         if (inf == null) {
             return;
         }
@@ -1553,7 +1553,7 @@ class Lang {
     }
 
     public static function onItemInstalled(item: Item, retry: Int = 0): Void {
-        var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = item.getInstallInfo();
+        var inf = item.getInstallInfo();
         if (inf == null) {
             if (retry < 5) {
                 haxe.Timer.delay(() -> Lang.onItemInstalled(item, retry + 1), 4000);
@@ -1579,7 +1579,7 @@ class Lang {
         var mods: Array<Item> = #if deadcells_no_mods null #else Item.listSubscribed() #end;
         if (mods != null) {
             for (mod in mods) {
-                var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = mod.getInstallInfo();
+                var inf = mod.getInstallInfo();
                 if (inf == null) {
                     mod.download(true);
                 } else {
@@ -1598,7 +1598,7 @@ class Lang {
                 var p: String = args.shift();
                 Sys.println("[Workshop] Try to load mod content at: " + p);
                 try {
-                    var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = tool.WorkshopManager.Mod.parsePath(p);
+                    var dat = tool.WorkshopManager.Mod.parsePath(p);
                     if (dat != null && dat.warnings != null) {
                         var i: Int = 0;
                         var datWarnings: Array<String> = dat.warnings;

@@ -16,7 +16,7 @@ class DoOrDont extends tool.TwitchVote {
         var no: Int = 13834315;
         this.words.set("go", { t: "Do it!", c: ok });
         this.words.set("nope", { t: "Nope!", c: no });
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);
@@ -38,7 +38,7 @@ class DoOrDont extends tool.TwitchVote {
 
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
         super.onVote(m, v, alias);
-        var w: { var c: Int; var t: String; } = this.words.get(v.cmdId);
+        var w = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.t, w.c);
     }
 }

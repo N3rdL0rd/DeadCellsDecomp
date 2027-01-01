@@ -378,9 +378,9 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderWindows(): Void {
         var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        var windowSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("window/window");
+        var windowSpriteSizes = this.getSortedDeckOfTileSize("window/window");
         if (windowSpriteSizes.length != 0) {
-            var smallestTile: { var frames: Array<Int>; var height: Int; var width: Int; } = windowSpriteSizes[0];
+            var smallestTile = windowSpriteSizes[0];
             var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
             for (rect in rects) {
                 if (rect.hei >= smallestTile.height && rect.wid >= smallestTile.width) {
@@ -395,7 +395,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     continue;
                 }
                 if (Math.random() < Const.value0("ShipwreckWindowDensity")) {
-                    var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(r.wid, r.hei, windowSpriteSizes);
+                    var tileData = this.getBiggestSpriteSizeThatFit(r.wid, r.hei, windowSpriteSizes);
                     var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
                     if (Math.random() > 0.5) {
                         flipMode = TileFlipMode.FlipX;
@@ -410,10 +410,10 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderAlcoves(): Void {
         var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall, OnGround), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OnGround, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
-        var alcoveSpriteSize: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("alcove/alcove");
+        var alcoveSpriteSize = this.getSortedDeckOfTileSize("alcove/alcove");
         var length: Int;
         if (alcoveSpriteSize.length != 0) {
-            var smallestTile: { var frames: Array<Int>; var height: Int; var width: Int; } = alcoveSpriteSize[0];
+            var smallestTile = alcoveSpriteSize[0];
             alcoveSpriteSize.reverse();
             for (rect in rects) {
                 var cxSpot: Int = 0;
@@ -454,9 +454,9 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderPatchs(): Void {
         var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, BgWallHole), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        var patchSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("patch/patch");
+        var patchSpriteSizes = this.getSortedDeckOfTileSize("patch/patch");
         if (patchSpriteSizes.length != 0) {
-            var smallestTile: { var frames: Array<Int>; var height: Int; var width: Int; } = patchSpriteSizes[0];
+            var smallestTile = patchSpriteSizes[0];
             var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
             for (rect2 in rects) {
                 if (rect2.hei >= smallestTile.height && rect2.wid >= smallestTile.width) {
@@ -466,7 +466,7 @@ class Shipwreck extends DynamicBiomeDisp {
             rects = rectangles;
             patchSpriteSizes.reverse();
             for (rect in rects) {
-                var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(rect.wid, rect.hei, patchSpriteSizes);
+                var tileData = this.getBiggestSpriteSizeThatFit(rect.wid, rect.hei, patchSpriteSizes);
                 var tileDataFrames: Array<Int> = tileData.frames;
                 var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
                 var tileDataWidth: Int = tileData.width;
@@ -481,10 +481,10 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderBlorgs(): Void {
         var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, Collision, Invisible, OnGround, OnInvisible, Ladder, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        var blorgSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("blorg/blorg");
-        var blorgGlowSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("blorg/blorgGlow");
+        var blorgSpriteSizes = this.getSortedDeckOfTileSize("blorg/blorg");
+        var blorgGlowSpriteSizes = this.getSortedDeckOfTileSize("blorg/blorgGlow");
         if (blorgSpriteSizes.length != 0) {
-            var smallestTile: { var frames: Array<Int>; var height: Int; var width: Int; } = blorgSpriteSizes[0];
+            var smallestTile = blorgSpriteSizes[0];
             var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
             for (rect in rects) {
                 if (rect.hei >= smallestTile.height && rect.wid >= smallestTile.width) {
@@ -502,7 +502,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     var rWid: Int = r.wid;
                     var rHei: Int = r.hei;
                     var blorgGlowSpriteSizes2: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = (withGlow ? blorgGlowSpriteSizes : blorgSpriteSizes);
-                    var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(rWid, rHei, blorgGlowSpriteSizes2);
+                    var tileData = this.getBiggestSpriteSizeThatFit(rWid, rHei, blorgGlowSpriteSizes2);
                     cx = r.x + Std.random(r.wid - tileData.width + 1);
                     cy = r.y + Std.random(r.hei - tileData.height + 1);
                     var y: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
@@ -585,7 +585,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 rects.push(sequenceValue);
             }
         }
-        var frontJunkSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSizeByHeight(spriteName);
+        var frontJunkSpriteSizes = this.getSortedDeckOfTileSizeByHeight(spriteName);
         var maxWidth: Int = this.getMaxWidth(frontJunkSpriteSizes);
         var minWidth: Int = this.getMinWidth(frontJunkSpriteSizes);
         var samples: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = ([] : Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>);
@@ -694,7 +694,7 @@ class Shipwreck extends DynamicBiomeDisp {
             var sequenceValue: Rectangle = iterator3.next();
             rects.push(sequenceValue);
         }
-        var outlineBoatSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSizeByHeight(spriteName);
+        var outlineBoatSpriteSizes = this.getSortedDeckOfTileSizeByHeight(spriteName);
         var maxWidth: Int = this.getMaxWidth(outlineBoatSpriteSizes);
         var minWidth: Int = this.getMinWidth(outlineBoatSpriteSizes);
         if (outlineBoatSpriteSizes.length != 0) {
@@ -791,7 +791,7 @@ class Shipwreck extends DynamicBiomeDisp {
             }
         }
         var spriteName2: String = "outline/outlineBoatCornerFront";
-        var outlineBoatSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize(spriteName2);
+        var outlineBoatSpriteSizes = this.getSortedDeckOfTileSize(spriteName2);
         var maxWidth: Int = this.getMaxWidth(outlineBoatSpriteSizes);
         var maxHeight: Int = this.getMaxHeight(outlineBoatSpriteSizes);
         var maxSideLength: Float = Math.max(maxWidth, maxHeight);
@@ -869,7 +869,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     case BotLeft:
                         cy = cy - hei + 1;
                 }
-                var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(wid, hei, outlineBoatSpriteSizes);
+                var tileData = this.getBiggestSpriteSizeThatFit(wid, hei, outlineBoatSpriteSizes);
                 switch (type) {
                     case TopLeft:
                         flipMode = TileFlipMode.FlipY;
@@ -1016,7 +1016,7 @@ class Shipwreck extends DynamicBiomeDisp {
     public function getRandomSpriteThatFit(size: Int, tileDeck: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>): Int {
         var tileDeckLength: Int = tileDeck.length;
         for (i in 0...tileDeckLength) {
-            var tile: { var frames: Array<Int>; var height: Int; var width: Int; } = tileDeck[i];
+            var tile = tileDeck[i];
             if (size >= tile.height) {
                 return i;
             }
@@ -1056,7 +1056,7 @@ class Shipwreck extends DynamicBiomeDisp {
             if (sizeOfSpritesDeck.length == 0) {
                 break;
             }
-            var randomSprite: { var frames: Array<Int>; var height: Int; var width: Int; } = ArrayStd.getRandom((cast sizeOfSpritesDeck2 : Array<Dynamic>), null);
+            var randomSprite = ArrayStd.getRandom((cast sizeOfSpritesDeck2 : Array<Dynamic>), null);
             spritesArray.push(randomSprite);
             sizeToComplete -= randomSprite.height;
         }
@@ -1076,7 +1076,7 @@ class Shipwreck extends DynamicBiomeDisp {
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast blorg.addShader(shaderNorm) : NormalMap);
         if (withGlow) {
-            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             nativeArray[0] = cast { inner: Const.color("ShipwreckBlorgGlowColor"), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
@@ -1313,7 +1313,7 @@ class Shipwreck extends DynamicBiomeDisp {
             if (n9 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n9];
+            var e = bArray[n9];
             n9++;
             e.b.set_visible(true);
         }
@@ -1327,7 +1327,7 @@ class Shipwreck extends DynamicBiomeDisp {
             if (n9 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n9];
+            var e = bArray[n9];
             n9++;
             e.b.set_visible(false);
         }

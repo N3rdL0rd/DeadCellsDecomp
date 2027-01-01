@@ -586,7 +586,7 @@ class CollectorPanel extends Process {
 
     public function unlockedFx(e: ListEntry): Float {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.upgrade_new_blueprint, null);
-        var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(e);
+        var r = this.getEntryRect(e);
         var d: Float = 0.25;
         var c0: Int = 5663480;
         var c1: Int = 7490464;
@@ -802,7 +802,7 @@ class CollectorPanel extends Process {
             }
             listEntry = entry;
         }
-        var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(listEntry);
+        var r = this.getEntryRect(listEntry);
         var d: Float = 0.38;
         var c0: Int = 7395836;
         var c1: Int = 13391904;
@@ -1264,7 +1264,7 @@ class CollectorPanel extends Process {
                     label = Lang.t.get("Masquer objets débloqués", null);
                 }
                 var label2: String = Lang.t.get("Retour", null);
-                var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                 nativeArray[0] = cast info;
                 nativeArray[1] = cast { acts: [21], label: label, cond: (null : (Void -> Bool)) };
                 nativeArray[2] = cast { acts: [16], label: label2, cond: (null : (Void -> Bool)) };

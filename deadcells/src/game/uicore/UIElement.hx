@@ -254,7 +254,7 @@ class UIElement {
     }
 
     public function registerUnhandledActionCb(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void), markHandledAfter: Bool): Void {
-        var wrapperCb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void) = function(actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }) {
+        var wrapperCb = function(actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }) {
             if (actionStatus.handled) {
                 return;
             }

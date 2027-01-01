@@ -50,7 +50,7 @@ class Ossuary extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var rx: Float = 0.0;
         var ry: Float = 1.0;
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var k = groups.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k2) : LibGroup).frames;

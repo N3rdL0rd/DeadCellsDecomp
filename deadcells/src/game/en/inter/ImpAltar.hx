@@ -94,7 +94,7 @@ class ImpAltar extends en.Interactive {
             return;
         }
         var i: en.mob.Imp = (cast en.Mob.create("Imp", this._level, this.cx, this.cy, this._level.map.mobDmgTier) : en.mob.Imp);
-        var nextPos: { var x: Int; var y: Int; } = this.getSpawnPosition(i);
+        var nextPos = this.getSpawnPosition(i);
         if (nextPos != null) {
             i.setPosCase(nextPos.x, nextPos.y, null, null);
         }

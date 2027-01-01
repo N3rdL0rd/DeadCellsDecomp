@@ -89,7 +89,7 @@ class Scoring extends level.LevelStruct {
                 n.rType = "Teleport";
             }
         }
-        var e: { function hasNext(): Bool; function next(): RoomNode; } = this.nodes.iterator();
+        var e = this.nodes.iterator();
         while (e.hasNext()) {
             var e2: RoomNode = e.next();
             if (e2.uid != "endScoreBoss" && e2.rType != "Teleport" && e2.calcTypeDistance("Teleport", true) > 1 && e2.children.length == 0) {

@@ -114,7 +114,7 @@ class PetMob extends en.Mob {
             for (pt in this.parent.get_pf().getPoints()) {
                 points.push({ x: pt.cx, y: pt.cy });
             }
-            var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(points);
+            var dh = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(points);
             for (i in 0...dh.elementsCount) {
                 if (!dh.all[i].out) {
                     var d: Float = Math.abs(self.parent.cx - dh.all[i].item.x);
@@ -196,7 +196,7 @@ class PetMob extends en.Mob {
         if (this.teleJumpInf.radius < dist) {
             this.tpTo(this.parent);
         }
-        var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
+        var pt = this.getJumpingSpot();
         if (pt != null && this.parent.get_pf() != this.get_pf()) {
             this.teleJump.defaultOnExecute(ratio);
             var flesh: Int = cast(this.infos.flesh1, Int);

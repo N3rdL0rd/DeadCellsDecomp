@@ -33,7 +33,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var to: { var isTeleporter: Bool; var pt: tool.CPoint; } = super.getTarget(true);
+        var to = super.getTarget(true);
         if (to == null) {
             super.failed(by);
             return;

@@ -410,7 +410,7 @@ class RhythmicBlade extends tool.Weapon {
             }
         }
         if (flag) {
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
+            var colorsData = this.owner.getGlowColorsData();
             colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: cast(super.get_curSkillInf().props.color2, Int) });
             this.owner.setGlowDatas(colorsData, null);
         } else {

@@ -455,7 +455,7 @@ class HeroHead implements hxbit.Serializable {
             }
         }
         var heroHeadInfo4: Data.CustomHead = this.getHeroHeadInfo();
-        var glowData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast heroHeadInfo4);
+        var glowData = tool.CdbTypeConverter.getGlowData(cast heroHeadInfo4);
         var heroHeadInfo5: Data.CustomHead = this.getHeroHeadInfo();
         var rows = heroHeadInfo5.properties;
         var rowIdx: Int = 0;
@@ -615,7 +615,7 @@ class HeroHead implements hxbit.Serializable {
         while (i >= 0) {
             var idx: Int = i;
             i--;
-            var mode: { var duration: Float; var id: Int; var mode: tool.HeadMode; } = this.headModes[idx];
+            var mode = this.headModes[idx];
             if (mode.id == id) {
                 this.headModes.remove(mode);
             }
@@ -623,7 +623,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function resetHeadMode(): Void {
-        var lastMode: { var duration: Float; var id: Int; var mode: tool.HeadMode; } = this.headModes.pop();
+        var lastMode = this.headModes.pop();
         if (lastMode == null) {
             return;
         }

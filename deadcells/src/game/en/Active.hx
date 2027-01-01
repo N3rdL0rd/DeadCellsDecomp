@@ -440,7 +440,7 @@ class Active extends Entity {
             }
         }
         if (ui.Console.ME.flags.exists("active")) {
-            var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
+            var c = this.activeCells.iterator();
             while (c.hasNext()) {
                 var c2: en.Active.DeltaCell = c.next();
                 this._level.fx.markerCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, 65535, 0.03);

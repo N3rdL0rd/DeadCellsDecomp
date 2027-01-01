@@ -180,14 +180,14 @@ class ErrorHandler {
     public static function prepareStoryObject(story: tool.StoryManager): { var counters: Dynamic; var npcs: Dynamic; } {
         var obj: { var counters: Dynamic; var npcs: Dynamic; } = { counters: {}, npcs: {} };
         if (story.counters != null) {
-            var k: { function hasNext(): Bool; function next(): String; } = story.counters.keys();
+            var k = story.counters.keys();
             while (k.hasNext()) {
                 var k2: String = k.next();
                 Reflect.setField(obj.counters, k2, story.counters.get(k2));
             }
         }
         if (story.npcProgresses != null) {
-            var k2: { function hasNext(): Bool; function next(): NpcId; } = story.npcProgresses.keys();
+            var k2 = story.npcProgresses.keys();
             while (k2.hasNext()) {
                 var k: NpcId = k2.next();
                 Reflect.setField(obj.npcs, Std.string(k), story.npcProgresses.get(k));

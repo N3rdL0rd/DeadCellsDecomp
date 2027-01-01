@@ -140,7 +140,7 @@ class SkinSelector extends GridSelector {
                 normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
                 var normalShader: NormalMap = new NormalMap(normalMap);
                 (cast spr.addShader(normalShader) : NormalMap);
-                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast s);
+                var colorsData = tool.CdbTypeConverter.getGlowData(cast s);
                 var glowShader: GlowKey = (cast spr.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);

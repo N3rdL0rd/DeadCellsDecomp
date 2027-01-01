@@ -75,7 +75,7 @@ class Astrolab extends BiomeDisp {
         this.bgParticles.hasRotationScale = true;
         this.shelfDeck = new RandDeck(this.rng.random);
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var k = groups.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k2) : LibGroup).frames;
@@ -655,7 +655,7 @@ class Astrolab extends BiomeDisp {
         }
         var p: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
         var nlayers: Int = 12;
-        var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = function(e, i: Int) {
+        var onSkyCloudAdd = function(e, i: Int) {
         var n9: Int;
         var ePy: Float = e.py;
         var arg0Rng: Rand = this.rng;

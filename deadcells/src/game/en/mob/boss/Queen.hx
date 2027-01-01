@@ -378,7 +378,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var nemesisTarget3: Entity = this.nemesisTarget;
                         this.safeSpot = { centerX: value7, centerY: nemesisTarget3.getCenterY() - Math.random() * 120.0 };
                     }
-                    var cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = getCutLine();
+                    var cutLine = getCutLine();
                     var charged: Bool = false;
                     this._level.lAudio.playEventAt(atk.sfxCharge, cutLine.centerX, cutLine.centerY, null, null, null).holdWhile(() -> charged, false, atk.sfxCharge.getData().get_duration(), null);
                     this._level.fx.queenCutLine(cutLine);
@@ -676,9 +676,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.spr.get_anim().stopWithStateAnims();
                 this.bump(this.dir * cast(inf.props.speed, Float), 0.0, true);
                 this.checkDashHit();
-                var bossRushModifiers2: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+                var bossRushModifiers2 = this.bossRushModifiers;
                 if (bossRushModifiers2.enabled) {
-                    var bossRushModifiers3: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+                    var bossRushModifiers3 = this.bossRushModifiers;
                     if (bossRushModifiers3.sliceOnEverySwordHit) {
                         this.singleCutLineAttack(this.getFootX(), this.getCenterY() + 12.0, 0.0);
                     }
@@ -931,9 +931,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.playFx(fxId, speed, this.overshieldAttack);
                 }
                 this.enableRepelling();
-                var bossRushModifiers2: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+                var bossRushModifiers2 = this.bossRushModifiers;
                 if (bossRushModifiers2.enabled) {
-                    var bossRushModifiers3: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+                    var bossRushModifiers3 = this.bossRushModifiers;
                     if (bossRushModifiers3.sliceOnEverySwordHit) {
                         this.singleCutLineAttack(this.getFootX(), this.getCenterY(), Math.PI / 2.0);
                     }
@@ -3067,9 +3067,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.attackDealtMemory.gotAway++;
                 }
             }
-            var bossRushModifiers2: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+            var bossRushModifiers2 = this.bossRushModifiers;
             if (bossRushModifiers2.enabled) {
-                var bossRushModifiers3: { var enabled: Bool; var invincibilityOnSlicePhase: Bool; var sliceDamageMul: Float; var sliceOnEverySwordHit: Bool; var slicePhaseCdMul: Float; } = this.bossRushModifiers;
+                var bossRushModifiers3 = this.bossRushModifiers;
                 if (bossRushModifiers3.sliceOnEverySwordHit) {
                     this.meleeCutLineAttack(skillName);
                 }
@@ -3203,7 +3203,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function cleanRegisteredFx(): Void {
         var i: Int = 0;
         while (i < this.registeredFx.length) {
-            var fx: { var p: HParticle; var skill: OldSkill; var speed: Float; } = this.registeredFx[i];
+            var fx = this.registeredFx[i];
             var flag: Bool;
             if (fx.skill.chargeF > 0.0) {
                 var fxSkill: OldSkill = fx.skill;
@@ -4479,29 +4479,29 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (Std.is(a.source, en.Hero)) {
             if (a.hasTag(17) && (a.carrier != null || a.hasTag(14))) {
-                var attackReceivedMemory2: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                var attackReceivedMemory2 = this.attackReceivedMemory;
                 attackReceivedMemory2.ranged++;
             } else {
                 if (!a.hasTag(18) && (a.source == null || !Std.is(a.source, en.Hero) || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-                    var attackReceivedMemory4: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                    var attackReceivedMemory4 = this.attackReceivedMemory;
                     attackReceivedMemory4.other++;
                 } else {
-                    var attackReceivedMemory3: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                    var attackReceivedMemory3 = this.attackReceivedMemory;
                     attackReceivedMemory3.melee++;
                 }
             }
         } else {
             if (Std.is(a.source, en.Active)) {
-                var attackReceivedMemory5: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                var attackReceivedMemory5 = this.attackReceivedMemory;
                 attackReceivedMemory5.turret++;
             } else {
                 if (!Std.is(a.source, en.Pet) && !Std.is(a.source, en.pet.PetMob)) {
                     if (Std.is(a.source, en.Grenade)) {
-                        var attackReceivedMemory7: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                        var attackReceivedMemory7 = this.attackReceivedMemory;
                         attackReceivedMemory7.grenade++;
                     }
                 } else {
-                    var attackReceivedMemory6: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                    var attackReceivedMemory6 = this.attackReceivedMemory;
                     attackReceivedMemory6.pet++;
                 }
             }
@@ -4515,7 +4515,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         switch (k) {
             case "aoeApply":
-                var attackReceivedMemory: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+                var attackReceivedMemory = this.attackReceivedMemory;
                 attackReceivedMemory.zone++;
             case "cancelJump":
                 super.get_mvWalk().cancelJump();
@@ -4598,7 +4598,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.petSpawn(this, 13417215);
         var attackReceivedMemoryFall: Int = this.attackReceivedMemory.fall;
         if (attackReceivedMemoryFall < this.maxFallBeforeTp) {
-            var attackReceivedMemory: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+            var attackReceivedMemory = this.attackReceivedMemory;
             attackReceivedMemory.fall++;
         }
     }
@@ -6518,7 +6518,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayer.modifyDelayF("cutScreen", -this.delayer.getNextDelayF("cutScreen"));
         }
         if (super.getCurFallHeight() >= 1.0 && this.attackReceivedMemory.fall >= this.maxFallBeforeTp && !this.get_isInCutScreenPhase()) {
-            var attackReceivedMemory: { var fall: Int; var grenade: Int; var melee: Int; var other: Int; var pet: Int; var ranged: Int; var turret: Int; var zone: Int; } = this.attackReceivedMemory;
+            var attackReceivedMemory = this.attackReceivedMemory;
             attackReceivedMemory.fall -= Std.random(this.maxFallLeniency + 1);
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("sayFallLine", 1.0, false);

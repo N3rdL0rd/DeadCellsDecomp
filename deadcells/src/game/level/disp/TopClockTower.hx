@@ -575,7 +575,7 @@ class TopClockTower extends BiomeDisp {
             r.hs.alpha = 0.2 + (value6 < 0.0 ? -value6 : value6) / 3.14 * 0.8;
         }
         for (i in 0...this.gears.length) {
-            var g: { var delay: Float; var hbe: HSpriteBE; } = this.gears[i];
+            var g = this.gears[i];
             var cd3: Cooldown = this.cd;
             var n3: Int = i & 4194303;
             var n4: Int = 411041792 | n3;

@@ -31,7 +31,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         super(sbr._level);
         this.sbr = sbr;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
@@ -583,7 +583,7 @@ class SwitchBossRune extends en.Interactive {
                 var t = c.tw.createMs(c.root.x, -(i * (c.wid + this.offSetX)) - (c.wid >> 1) + (max * (c.wid : Int) + (max > 0 ? max - 1 : 0) * this.offSetX) * 0.5, TType.TBurnIn, (duration * 1000 : Float));
                 if (add && i == max - 1) {
                     t.onUpdate = function(): Void { this._level.fx.spoutCellBoss(this.cellsContainer.x + c.root.x, this.cellsContainer.y + c.root.y, c.wid >> 1, -1); };
-                    var data: { var baseScale: Float; var speedY: Float; var varY: Float; } = this.dataCells[i];
+                    var data = this.dataCells[i];
 
                     c.tw.createMs(data.speedY, 6>10.0, TType.TBurnIn, (duration * 1000 : Float));
 

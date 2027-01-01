@@ -243,7 +243,7 @@ class Room implements hxbit.Serializable {
         if (!this.isZChild || this.zLinks.length == 0) {
             return null;
         }
-        var link: { var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; } = this.zLinks[0];
+        var link = this.zLinks[0];
         var target: Room = null;
         for (r in link.map.rooms) {
             for (l in (cast r.zLinks : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>)) {

@@ -75,7 +75,7 @@ class Console extends h2d.Console {
     });
         super.addCommand("flags", "List flags", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         this.log("Current flags:", null);
-        var k: { function hasNext(): Bool; function next(): String; } = this.flags.keys();
+        var k = this.flags.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             this.log("  " + k, null);

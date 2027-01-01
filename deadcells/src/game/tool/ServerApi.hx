@@ -56,7 +56,7 @@ class ServerApi {
             h.setParameter("version", GitVersion.HASH + ":" + GitVersion.BUILD_DATE);
             h.setParameter("uniqId", Main.ME.options.uniqId);
             if (params != null) {
-                var k: { function hasNext(): Bool; function next(): String; } = params.keys();
+                var k = params.keys();
                 while (k.hasNext()) {
                     var k2: String = k.next();
                     if (k2 == "key_payload") {

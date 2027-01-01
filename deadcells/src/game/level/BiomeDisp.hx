@@ -571,7 +571,7 @@ class BiomeDisp extends LevelDisp {
         var availableStampsSize: Int;
         var s: { var id: String; var size: Int; };
         var sId: String;
-        var availableStamps: RandDeck<{ var size: Int; var id: String; }> = new RandDeck(this.rng.random);
+        var availableStamps = new RandDeck(this.rng.random);
         var sequenceOwner = this;
         var levelSlib: SpriteLib = sequenceOwner.level.slib;
         if (levelSlib.exists("stampWallSmall")) {
@@ -1770,7 +1770,7 @@ class BiomeDisp extends LevelDisp {
             if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            var e = bArray[n11];
             n11++;
             e.b.set_visible(true);
         }
@@ -1784,7 +1784,7 @@ class BiomeDisp extends LevelDisp {
             if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            var e = bArray[n11];
             n11++;
             e.b.set_visible(false);
         }
@@ -1799,7 +1799,7 @@ class BiomeDisp extends LevelDisp {
             if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            var e = bArray[n11];
             n11++;
             var bTile: h2d.Tile = e.b.tile;
             var value4: Float = e.dx + i * 30;
@@ -4362,7 +4362,7 @@ class BiomeDisp extends LevelDisp {
                                 super.createChildProcess((function(p: Process): Void {
                                     var i: Int = 0;
                                     while (i < cells.length) {
-                                        var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = cells[i];
+                                        var c = cells[i];
                                         i++;
                                         var cHs: HSprite = c.hs;
                                         var effectTime = p.ftime;
@@ -4749,7 +4749,7 @@ class BiomeDisp extends LevelDisp {
             if (remainingWid < tile.width) {
                 break;
             }
-            var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = deck.pop();
+            var entry = deck.pop();
             entries.push({ px: px, entry: entry });
             remainingWid -= entry.tile.width;
             px += entry.tile.width;
@@ -4782,7 +4782,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function _addWallJunk(z: DecoZone, density: Float, nrelax: Int = 6): Void {
-        var deck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }> = this.wallJunkDeck;
+        var deck = this.wallJunkDeck;
         if (deck.size == 0) {
             return;
         }
@@ -4794,7 +4794,7 @@ class BiomeDisp extends LevelDisp {
             if (deck.size <= 0) {
                 break;
             }
-            var e: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = deck.pop();
+            var e = deck.pop();
             var area: Int = e.tile.width * e.tile.height;
             tiles.push(e);
             remainingArea -= area;
@@ -4830,7 +4830,7 @@ class BiomeDisp extends LevelDisp {
             var reqFlags: Int = DecoFlags.mask(BgWall);
             for (i in 0...points.length) {
                 var p: h2d.col.Point = points[i];
-                var e: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = tiles[i];
+                var e = tiles[i];
                 var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, e.tile, p.x, p.y, setFlags, abortFlags, reqFlags, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
                     this.onAddWallJunk(e, p.x, p.y, xmin, xmax, ymin, ymax);
                     if (e.once) {

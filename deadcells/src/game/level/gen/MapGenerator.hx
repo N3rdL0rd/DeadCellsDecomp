@@ -289,11 +289,11 @@ class MapGenerator {
         if (!this.checkLinkConstraint(context.childRoom, context.parentLink)) {
             return false;
         }
-        var validTemplates: Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> = this.getValidTemplates(context, this.rects);
+        var validTemplates = this.getValidTemplates(context, this.rects);
         if (validTemplates.length == 0) {
             return false;
         }
-        var chosenTemplate: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } = this.chooseTemplate(validTemplates, context);
+        var chosenTemplate = this.chooseTemplate(validTemplates, context);
         context.childRoom.x = chosenTemplate.cx;
         context.childRoom.y = chosenTemplate.cy;
         context.childRoom.template = chosenTemplate.tpl;
@@ -325,9 +325,9 @@ class MapGenerator {
         validTemplates.sort(fn);
         var list: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>);
         var i: Int = 0;
-        var arr: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = validTemplates;
+        var arr = validTemplates;
         while (i < arr.length) {
-            var arr2: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } = arr[i];
+            var arr2 = arr[i];
             i++;
             if (arr2.useCount == 0) {
                 list.push(arr2);

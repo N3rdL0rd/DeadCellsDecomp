@@ -147,7 +147,7 @@ class Main extends Process {
                         onFail();
                     }
                 case Data(payload):
-                    var d: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = payload;
+                    var d = payload;
                     this.dailyParam = d;
                     if (onLoad != null) {
                         onLoad();
@@ -253,7 +253,7 @@ class Main extends Process {
             var bind: (Void -> pr.Game);
             var canLaunch: Bool = this.dailyParam.validVersion;
             var showWarning: Bool = false;
-            var dailyParam: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = this.dailyParam;
+            var dailyParam = this.dailyParam;
             if (dailyParam.runId == null) {
                 canLaunch = true;
                 showWarning = !Main.saveScoreUnavailableWarningShown;

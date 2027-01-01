@@ -176,7 +176,7 @@ class ModManager {
     public function activateMod(_modID: haxe.Int64): Void {
         var modState: tool.mod.ModManager.ModState = this.findMod(_modID);
         if (modState != null && !modState.activated) {
-            var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = modState.item.getInstallInfo();
+            var inf = modState.item.getInstallInfo();
             if (inf == null) {
                 modState.item.download(true);
                 return;

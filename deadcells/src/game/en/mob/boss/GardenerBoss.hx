@@ -770,9 +770,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickleCd2: tool.Cooldown;
         var value23: Float;
         atkVine.playReleaseSfx(null, null);
-        var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
+        var bossRushModifiers2 = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
-            var bossRushModifiers3: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
+            var bossRushModifiers3 = this.bossRushModifiers;
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 e = this.getOldSkillInfos("sickle");
                 infPower = e.power;
@@ -846,9 +846,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickleCd2: tool.Cooldown;
         var value23: Float;
         atkSpore.playReleaseSfx(null, null);
-        var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
+        var bossRushModifiers2 = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
-            var bossRushModifiers3: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
+            var bossRushModifiers3 = this.bossRushModifiers;
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 e = this.getOldSkillInfos("sickle");
                 infPower = e.power;

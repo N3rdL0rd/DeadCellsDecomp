@@ -345,7 +345,7 @@ class LineSelector extends Process {
         this.curId = newId;
         this.tw.createS(this.wrapperSkin.x, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult);
         for (i in 0...this.getItemNumber()) {
-            var item: { var name: String; var object: h2d.Object; } = this.getItem(i);
+            var item = this.getItem(i);
             this.updateItemScale(item, i);
         }
         this.updateData(this.isCurrentSelected(), this.getItem(this.curId).name, null);

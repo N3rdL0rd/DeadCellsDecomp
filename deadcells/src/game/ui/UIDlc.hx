@@ -45,7 +45,7 @@ class UIDlc extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(Lang.t._("Contenu Additionnel"), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
@@ -519,7 +519,7 @@ class DLCWindow extends h2d.Layers {
         var pixelScale: Float = screen.get_pixelScale();
         var isCurSlot: Bool = true;
         var dlcName: String = tool.DLC.getDLCName(dlcId);
-        var dlcInfo: { var desc: String; var img: String; var kind: String; } = tool.DLC.getDLCInfo(dlcId);
+        var dlcInfo = tool.DLC.getDLCInfo(dlcId);
         var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
         if (installMaskCacheDirty) {
             var installMask = 0;

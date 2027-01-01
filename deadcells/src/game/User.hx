@@ -672,12 +672,12 @@ class User implements hxbit.Serializable {
     }
     if (this.story == null) {
         this.story = new tool.StoryManager();
-        var k: { function hasNext(): Bool; function next(): String; } = this.counters.keys();
+        var k = this.counters.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             this.story.counters.set(k, cast(this.counters.get(k), Int));
         }
-        var k2: { function hasNext(): Bool; function next(): NpcId; } = this.npcs.keys();
+        var k2 = this.npcs.keys();
         while (k2.hasNext()) {
             var k2: NpcId = k2.next();
             this.story.npcProgresses.set(k2, cast(this.npcs.get(k2), Int));

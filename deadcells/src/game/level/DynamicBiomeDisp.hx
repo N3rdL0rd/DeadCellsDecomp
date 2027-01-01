@@ -135,8 +135,8 @@ class DynamicBiomeDisp extends BiomeDisp {
             return;
         }
         var baseConf = Data.lightConf.byId.get(lightKind);
-        var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.mainBiome.id.toString());
-        var conf2: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.otherBiome.id.toString());
+        var conf = this.readOrCacheLightConf(lightKind, this.mainBiome.id.toString());
+        var conf2 = this.readOrCacheLightConf(lightKind, this.otherBiome.id.toString());
         var ratio: Float = this.getBlendRatioAt(light.x, light.y);
         var value: Float = ((conf.color >>> 16 & 255) : UInt) / (255 : UInt);
         var value2: Float = ((conf.color >>> 8 & 255) : UInt) / (255 : UInt);

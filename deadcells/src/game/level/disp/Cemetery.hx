@@ -235,7 +235,7 @@ class Cemetery extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var d: { var space: Int; var tile: String; } = this.rng.arrayPick(cast this.smallDoorTiles);
+        var d = this.rng.arrayPick(cast this.smallDoorTiles);
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;

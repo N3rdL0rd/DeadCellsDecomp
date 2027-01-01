@@ -1137,7 +1137,7 @@ class Mob extends Entity {
     }
 
     public function applyColorSwap(): Void {
-        var colorSwapData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = tool.CdbTypeConverter.getColorSwapData(this.infos);
+        var colorSwapData = tool.CdbTypeConverter.getColorSwapData(this.infos);
         if (colorSwapData.length > 0) {
             for (sprite in this.getMobSprites()) {
                 sprite.removeShader((cast sprite.getShader(ColorSwapping) : ColorSwapping));
@@ -3145,7 +3145,7 @@ class Mob extends Entity {
     public function onTemporaryDeath(): Void {
         for (list in super.getAllAffects().copy()) {
             if (list.length > 0) {
-                var a: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = super.getShortestAffect(null, cast list);
+                var a = super.getShortestAffect(null, cast list);
                 if (a.t < 59940.0) {
                     super.removeAllAffects(a.a);
                 }
@@ -6636,7 +6636,7 @@ class Mob extends Entity {
                 }
                 if (this.queuedOldSkill != null && (this.cd == null || !this.cd.has("tempDeath")) && this.life > 0 && !this.destroyed && !this.aiLocked()) {
                     if (this.affects[23].length <= 0 && this.queuedOldSkill.a.canUse() && (!this.queuedOldSkill.reqTargetInArea || this.queuedOldSkill.a.getTouchingAreaFor(this.aTarget) != null)) {
-                        var q: { @:optional var a: tool.skill.OldMobSkill; @:optional var data: Null<Int>; var reqTargetInArea: Bool; } = this.queuedOldSkill;
+                        var q = this.queuedOldSkill;
                         this.resetQueuedOldSkill();
                         q.a.prepareOnOwnerTarget(true, q.data);
                     }

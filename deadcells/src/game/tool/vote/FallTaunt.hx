@@ -20,7 +20,7 @@ class FallTaunt extends tool.TwitchVote {
         this.words.set("lol", "LOL");
         this.words.set("rofl", "ROFL");
         this.words.set("boy", "Boi!");
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);

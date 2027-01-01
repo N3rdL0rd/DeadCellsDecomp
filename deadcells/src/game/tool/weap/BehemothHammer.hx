@@ -36,7 +36,7 @@ class BehemothHammer extends tool.Weapon {
     };
             skill.dynOnCharging = function(value: Float): Void {
                 var sprGroupName: String = this.owner.spr.groupName;
-                var animation: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = this.animations[this.animIndex];
+                var animation = this.animations[this.animIndex];
                 if (sprGroupName != animation.loadAnim) {
                     this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
                 }

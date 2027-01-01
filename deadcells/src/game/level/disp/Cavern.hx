@@ -46,7 +46,7 @@ class Cavern extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var blueRocks: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var rubyRocks: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+        var k = groups.keys();
         while (k.hasNext()) {
             var k2: String = k.next();
             var frames = (groups.get(k2) : LibGroup).frames;

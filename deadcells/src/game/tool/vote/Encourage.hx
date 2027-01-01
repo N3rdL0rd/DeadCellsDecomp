@@ -23,7 +23,7 @@ class Encourage extends tool.TwitchVote {
         this.words.set("doit", "Do it!");
         this.words.set("boi", "Boi!");
         this.words.set("<3", "<3");
-        var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
+        var k = this.words.keys();
         while (k.hasNext()) {
             var k: String = k.next();
             super.addVoteOption(k, null, null);

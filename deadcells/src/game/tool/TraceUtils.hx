@@ -3,11 +3,11 @@ package tool;
 
 class TraceUtils {
     public static function traceWithException(ex: Dynamic, msg: String, ?pos: haxe.PosInfos): Void {
-        var exceptionInfos: { var message: String; var stack: String; } = tool.TraceUtils.extractExceptionInfos(ex);
+        var exceptionInfos = tool.TraceUtils.extractExceptionInfos(ex);
     }
 
     public static function logWithException(ex: Dynamic, msg: String, ?pos: haxe.PosInfos): Void {
-        var exceptionInfos: { var message: String; var stack: String; } = tool.TraceUtils.extractExceptionInfos(ex);
+        var exceptionInfos = tool.TraceUtils.extractExceptionInfos(ex);
         tool.log.LogUtils.logFatal(msg, pos);
         tool.log.LogUtils.logFatal('${exceptionInfos.message} \n ${exceptionInfos.stack}', pos);
     }

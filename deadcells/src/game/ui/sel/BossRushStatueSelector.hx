@@ -157,7 +157,7 @@ class BossRushStatueSelector extends GridSelector {
     public function getSectionIndex(index: Int): Int {
         var sectionsLength: Int = this.sections.length;
         for (i in 0...sectionsLength) {
-            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; } = this.sections[i];
+            var section = this.sections[i];
             if (index >= section.firstIndex) {
                 if (i + 1 >= this.sections.length) {
                     return i;

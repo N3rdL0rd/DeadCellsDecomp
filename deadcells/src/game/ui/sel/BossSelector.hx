@@ -29,7 +29,7 @@ class BossSelector extends GridSelector {
         super();
         this.closeOnValidate = false;
         this.parentDoor = parentDoor;
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Sélectionner"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
         nativeArray[2] = cast { acts: [15], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
@@ -104,7 +104,7 @@ class BossSelector extends GridSelector {
         var bossesTierData: Data.BossRush = ((Data.bossRush.all))[this.getSectionIndex(i)];
         var bossIndex: Int = i - this.sections[this.getSectionIndex(i)].firstIndex;
         this.bossEntry.set(i, bossesTierData.bosses[bossIndex]);
-        var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = super.addEntryAt(i, cx, cy, sectionIdx);
+        var entry = super.addEntryAt(i, cx, cy, sectionIdx);
         return entry;
     }
 
@@ -228,7 +228,7 @@ class BossSelector extends GridSelector {
     public function getSectionIndex(index: Int): Int {
         var sectionsLength: Int = this.sections.length;
         for (i in 0...sectionsLength) {
-            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; } = this.sections[i];
+            var section = this.sections[i];
             if (index >= section.firstIndex) {
                 if (i + 1 >= this.sections.length) {
                     return i;

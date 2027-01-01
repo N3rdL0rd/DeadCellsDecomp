@@ -176,7 +176,7 @@ class Tooltip extends Window {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var size: { var h: Float; var w: Float; } = this.getSize();
+        var size = this.getSize();
         var wid: Float = size.w;
         var hei: Float = size.h;
         if (this.trackedEnt != null) {

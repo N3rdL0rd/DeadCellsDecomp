@@ -420,7 +420,7 @@ class TwitchVote implements hxbit.Serializable {
             var i: Int = 0;
             var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = cast this.votes;
             while (i < votes.length) {
-                var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } = votes[i];
+                var v = votes[i];
                 i++;
                 var firstWordIs: Bool;
                 firstWordIs = m.firstWordIs(v.cmdId);
@@ -661,7 +661,7 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function getOneBest(rndFunc: ((Int) -> Int)): { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } {
-        var bests: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = this.getBests();
+        var bests = this.getBests();
         if (bests.length == 0) {
             return null;
         }

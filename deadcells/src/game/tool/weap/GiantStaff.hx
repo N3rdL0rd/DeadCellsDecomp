@@ -39,7 +39,7 @@ class GiantStaff extends tool.Weapon {
     }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var blockAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getAffect(100, (this.item.permanentId : Float));
+        var blockAffect = this.owner.getAffect(100, (this.item.permanentId : Float));
         if (a.hitResult == HitResult.Block && !a.hasTag(7) && blockAffect != null) {
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 a.source.dx *= 0.5;

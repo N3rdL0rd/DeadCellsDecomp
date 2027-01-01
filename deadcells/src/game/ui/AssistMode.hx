@@ -44,7 +44,7 @@ class AssistMode extends OptionsBase {
 
     public override function initControlLabel(): Void {
         var isOnTuto: Bool = this.curSection == OptionsSection.AM_Tuto;
-        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        var nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: () -> !isOnTuto };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: () -> !isOnTuto };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));

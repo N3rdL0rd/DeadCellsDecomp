@@ -236,7 +236,7 @@ class SubTeleporter extends en.Interactive {
         }
         var cBy: en.Hero = by;
         var cThis: en.inter.SubTeleporter = this;
-        var cTo: { var isTeleporter: Bool; var pt: tool.CPoint; } = to;
+        var cTo = to;
         new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {
             if (!cTo.isTeleporter) {
                 for (e in cThis._level.getEntities(en.Mob)) {

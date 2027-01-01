@@ -197,7 +197,7 @@ class LightningRod extends Power {
     }
 
     public function isBetween(e: Entity, prevPoint: tool.FPoint): Bool {
-        var points: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(Std.int(prevPoint.x / 24.0), Std.int(prevPoint.y / 24.0) - 1, this.rod.cx, this.rod.cy, null);
+        var points = Bresenham.getFatLine(Std.int(prevPoint.x / 24.0), Std.int(prevPoint.y / 24.0) - 1, this.rod.cx, this.rod.cy, null);
         var eRadius: Float = e.radius;
         var itemData: Data.Item;
         if (this.item == null) {

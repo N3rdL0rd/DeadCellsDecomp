@@ -225,7 +225,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function addSkillLock(str: String, id: Int = -1): Void {
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
+            var lock = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
                 var lock2: Array<String> = cast lock.next();
                 var n: Int = -1;
@@ -263,7 +263,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function removeSkillLock(str: String, id: Int = -1): Void {
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
+            var lock = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
                 var lock2: Array<String> = lock.next();
                 lock2.remove(str);
